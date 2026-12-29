@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import {groups, pilotLessons, lessonHref, allSlots, concepts} from '../lib/curriculum';
+---
+<Base title="Understand. Connect. Question.">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Mathematics · Science · Engineering</span>
+      <h1>Understand.<br/>Connect.<br/><em>Question.</em></h1>
+      <p class="lead">Build intuition from first principles. See how ideas relate, derive the equations, and discover where they stop being true.</p>
+      <div class="hero-actions"><a class="button primary" href={lessonHref('F00-01')} id="continue-link">Explore the first lesson outline <span aria-hidden="true">→</span></a><a href="/curriculum/" class="button">View curriculum</a></div>
+      <p class="small muted hero-status">Development preview · five planned lesson outlines. Full lessons are not yet published.</p>
+    </div>
+    <figure class="hero-figure">
+      <svg viewBox="0 0 500 348" role="img" aria-labelledby="process-title process-desc">
+        <title id="process-title">The relationship between observation, explanation, prediction and evidence</title><desc id="process-desc">Observations suggest explanations. Explanations imply predictions. Observations can be compared with predictions to assess the explanation.</desc>
+        <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="var(--line)" stroke-width=".65" fill="none"/></pattern><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 6 3 0 6" fill="none" stroke="var(--teal)" stroke-width="1"/></marker></defs>
+        <rect x="1" y="1" width="498" height="346" rx="8" fill="var(--panel)"/>
+        <rect x="14" y="14" width="472" height="320" rx="5" fill="url(#grid)" />
+        <g fill="var(--panel)" stroke="var(--control-border)" stroke-width="1.1">
+         <rect x="38" y="43" width="164" height="80" rx="6"/><rect x="298" y="43" width="164" height="80" rx="6"/><rect x="298" y="225" width="164" height="80" rx="6"/><rect x="38" y="225" width="164" height="80" rx="6"/>
+        </g>
+        <g font-family="var(--mono)" font-size="12" fill="var(--muted)" text-anchor="middle">
+          <text x="120" y="66">WHAT WE SEE</text><text x="380" y="66">WHAT MAY EXPLAIN IT</text><text x="380" y="248">WHAT WE EXPECT</text><text x="120" y="248">WHAT WE TEST</text>
+        </g>
+        <g font-family="var(--serif)" fill="var(--ink)" font-size="22" text-anchor="middle">
+          <text x="120" y="97">Observation</text><text x="380" y="97">Hypothesis</text><text x="380" y="279">Prediction</text><text x="120" y="279">Evidence</text>
+        </g>
+        <g fill="none" stroke="var(--teal)" stroke-width="1.7" marker-end="url(#arrow)">
+         <path d="M204 83H293"/><path d="M380 125V220"/><path d="M296 265H207"/><path d="M120 223V128"/>
+        </g>
+        <g font-family="var(--sans)" font-size="11.5" text-anchor="middle" fill="var(--accent-ink)">
+         <text x="250" y="72">motivates</text><text x="419" y="174">implies</text><text x="250" y="254">compare</text><text x="86" y="174">informs</text>
+        </g>
+        <circle cx="250" cy="174" r="44" stroke="var(--line)" stroke-dasharray="3 4" fill="var(--paper)" />
+        <path d="M230 175h40m-20-20v40" stroke="var(--control-border)" stroke-width="1" opacity=".8"/>
+        <circle cx="250" cy="174" r="13" fill="none" stroke="var(--teal)" stroke-width="1.5"/>
+      </svg>
+      <figcaption>Scientific reasoning is iterative: observations motivate hypotheses, whose predictions are tested against evidence.</figcaption>
+    </figure>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>Foundations of understanding</h2><a href="/curriculum/">All {allSlots.length} lesson slots →</a></div>
+    <div class="pilot-list">
+      {pilotLessons.map((l,i)=><a class="pilot-card" data-resume-id={l.id} data-resume-title={l.title} href={lessonHref(l.id)}>
+        <span class="mono muted">{l.id}</span><div><h3>{l.title}</h3><span class="small muted">{l.outcomes.length} planned outcomes · {l.estimated_minutes} min estimate</span></div><span class="status pilot">Outline</span><span class="go" aria-hidden="true">→</span>
+      </a>)}
+    </div>
+  </section>
+  <section class="section atlas-band">
+    <div><span class="eyebrow">Knowledge atlas</span><h2>Every connection has a reason.</h2><p class="muted">Explore {concepts.length} draft concepts and the conditions behind their relationships. Navigate by topic, prerequisite or explanation.</p><a class="button" href="/atlas/">Explore the atlas →</a></div>
+    <div class="atlas-preview" aria-label="Example atlas connection">
+      <div><span class="module-code">F00-02</span><strong>Physical quantity</strong></div><p><span aria-hidden="true">↓ </span>Dimensional categories describe the quantity, not its selected unit.</p><div><span class="module-code">F00-03</span><strong>Base dimension</strong></div>
+    </div>
+  </section>
+  <section class="section"><div class="section-head"><h2>Curriculum</h2><a href="/curriculum/">Browse all →</a></div>
+    <div class="module-grid">{groups.map(g=><a href={'/curriculum/#'+g.id.toLowerCase()}><span class="module-code">{g.id}</span><strong>{g.title}</strong><span class="small muted">{g.slots.length} planned lessons</span></a>)}</div>
+  </section>
+</Base>
+<script>
+  let id;try{id=localStorage.getItem('episteme.lastOutline')}catch{}
+  const match=[...document.querySelectorAll<HTMLAnchorElement>('[data-resume-id]')].find(l=>l.dataset.resumeId===id);
+  const a=document.querySelector<HTMLAnchorElement>('#continue-link');
+  if(match&&a){a.href=match.href;a.textContent='Return to '+match.dataset.resumeTitle+' →'}
+</script>
+<style>
+.hero{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(2rem,6vw,6rem);padding:4rem 0 3.3rem;align-items:center}
+.hero h1{font-size:clamp(3.2rem,6.1vw,6.4rem);line-height:.98;font-weight:600;letter-spacing:-.055em;margin:.2rem 0 1.65rem}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.hero-status{margin:1rem 0 0;max-width:62ch}
+.hero-figure{margin:0;min-width:0}
+.hero-figure svg{width:100%;border:1px solid var(--line);border-radius:8px;display:block;box-shadow:var(--shadow)}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
+.pilot-list{border-top:1px solid var(--line)}
+.pilot-card{display:grid;grid-template-columns:78px 1fr auto 22px;gap:1rem;align-items:center;padding:1.1rem .5rem;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.pilot-card:hover{background:var(--accent-surface)}.pilot-card h3{margin:0 0 .25rem;font-size:1.28rem}
+.go{color:var(--accent);font-size:1.3rem}
+.atlas-band{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.atlas-preview{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.25rem 1.5rem;box-shadow:var(--shadow)}
+.atlas-preview div{display:flex;gap:1rem;align-items:center;padding:.7rem;background:var(--accent-surface);border-radius:4px}
+.atlas-preview p{font-size:.87rem;color:var(--muted);padding:.8rem;margin:0}
+.module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.module-grid a{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:1rem;text-decoration:none;display:flex;flex-direction:column;gap:.3rem;min-height:110px}
+.module-grid a:hover{border-color:var(--accent)}.module-grid strong{line-height:1.3;font-size:.95rem}
+@media(max-width:850px){.hero,.atlas-band{grid-template-columns:1fr;gap:1.7rem}.hero{padding-block:2.5rem}.hero-figure{max-width:580px}.module-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.pilot-card{grid-template-columns:1fr auto;gap:.3rem .6rem}.pilot-card>.mono{grid-column:1/-1}.go{display:none}.module-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:3.3rem}.atlas-preview div{align-items:flex-start;flex-direction:column;gap:.3rem}}
+</style>

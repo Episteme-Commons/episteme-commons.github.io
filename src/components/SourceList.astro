@@ -1,0 +1,8 @@
+---
+import {sourceById} from '../lib/curriculum';
+const {ids} = Astro.props as {ids:string[]};
+---
+<ul class="sources">
+ {ids.map(id=>{const s=sourceById.get(id);return s&&<li><a href={s.url}>{s.author} — {s.title}</a><span>{s.locator}</span></li>})}
+</ul>
+<style>.sources{list-style:none;padding:0;margin:0}.sources li{padding:.8rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.sources li:last-child{border-bottom:0}.sources a{font-weight:550;font-size:.92rem}.sources span{display:block;color:var(--muted);font-size:.84rem;line-height:1.4;margin-top:.25rem}</style>

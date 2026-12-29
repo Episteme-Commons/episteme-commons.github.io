@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource/ibm-plex-mono/400.css';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+const {title, description = 'First-principles mathematics, science and engineering.'} = Astro.props;
+const path=Astro.url.pathname;
+const nav=[['/','Home'],['/curriculum/','Curriculum'],['/atlas/','Knowledge atlas'],['/references/','References']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <meta name="color-scheme" content="light dark" />
+  <title>{title} · Episteme Commons</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>
+    (()=>{let t;try{t=localStorage.getItem('episteme.theme')}catch{};document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})()
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="/" aria-label="Episteme Commons home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.5"/><path d="M9 29 20 8l11 21M12 24h16M9 29h22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="8" r="2.5" fill="currentColor"/><circle cx="9" cy="29" r="2.5" fill="currentColor"/><circle cx="31" cy="29" r="2.5" fill="currentColor"/></svg>
+        Episteme Commons
+      </a>
+      <nav class="nav-main" aria-label="Primary">
+        {nav.map(([href,label])=><a href={href} aria-current={(href==='/'?path==='/':path.startsWith(href))?'page':undefined}>{label}</a>)}
+      </nav>
+      <button class="theme-button" id="theme-toggle" aria-label="Dark theme" aria-pressed="false" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14a8.6 8.6 0 0 1-10.5-10.5A8.8 8.8 0 1 0 20.5 14Z"/></svg><span class="theme-text">Dark theme</span>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="shell"><slot /></main>
+  <footer class="footer"><div class="shell footer-row"><span>Episteme Commons · Development preview</span><a href="https://github.com/Episteme-Commons/episteme-commons.github.io">Source repository</a></div></footer>
+  <script>
+    const button=document.querySelector<HTMLButtonElement>('#theme-toggle');
+    const sync=()=>button?.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));
+    sync();
+    button?.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('episteme.theme',t)}catch{};sync()});
+  </script>
+</body>
+</html>

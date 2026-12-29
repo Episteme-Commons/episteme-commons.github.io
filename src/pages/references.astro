@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import SourceList from '../components/SourceList.astro';
+import {sources} from '../lib/curriculum';
+---
+<Base title="References">
+  <div class="page-intro"><span class="eyebrow">Source register</span><h1>References</h1><p class="lead">Public references for the pilot concepts and outlines. References support future source-checking; the current draft does not claim independent scientific review.</p></div>
+  <section class="panel" aria-label="Public sources"><SourceList ids={sources.map(s=>s.id)} /></section>
+  <p class="small muted" style="margin-top:1rem">External material is linked, not reproduced. Corrections can be reported through <a href="https://github.com/Episteme-Commons/episteme-commons.github.io/issues">GitHub issues</a>.</p>
+  <section class="section"><h2>Third-party typography and mathematics</h2><ul><li><a href="/licenses/inter.txt">Inter — font licence</a></li><li><a href="/licenses/source-serif-4.txt">Source Serif 4 — font licence</a></li><li><a href="/licenses/ibm-plex-mono.txt">IBM Plex Mono — font licence</a></li><li><a href="/licenses/katex.txt">KaTeX — MIT licence</a></li></ul></section>
+</Base>

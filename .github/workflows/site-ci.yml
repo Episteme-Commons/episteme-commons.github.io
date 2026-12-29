@@ -1,0 +1,34 @@
+name: Site interface checks
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'curriculum/**'
+      - 'package*.json'
+      - 'astro.config.mjs'
+      - 'tsconfig.json'
+      - 'playwright.config.ts'
+      - 'scripts/contrast.mjs'
+      - 'tests/**'
+      - '.github/workflows/site-ci.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:contrast
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

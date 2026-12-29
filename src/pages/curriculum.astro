@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import {groups,pilotById,lessonHref,allSlots} from '../lib/curriculum';
+---
+<Base title="Curriculum">
+  <div class="page-intro"><span class="eyebrow">Learning pathway</span><h1>Curriculum</h1><p class="lead">{allSlots.length} planned lessons across fourteen modules. The first five outlines are ready to explore; other lessons are listed for planning, not available to study yet.</p></div>
+  <div class="searchbar"><div><label for="curriculum-search">Search lesson titles or IDs</label><input id="curriculum-search" class="field" placeholder="e.g. entropy, control, M03" type="search" autocomplete="off"/></div><span class="small muted" aria-live="polite" id="result-count">{allSlots.length} lessons</span></div>
+  <div class="curriculum-grid">
+   <nav class="panel module-nav" aria-label="Curriculum modules"><h2>Modules</h2><ul>{groups.map(g=><li><a href={'#'+g.id.toLowerCase()}><span class="module-code">{g.id}</span>{g.title}<span class="small muted count">{g.slots.length}</span></a></li>)}</ul></nav>
+   <div id="module-list">
+    {groups.map(g=><section class="module-section" id={g.id.toLowerCase()} data-module><div class="module-heading"><span class="module-code">{g.id}</span><h2>{g.title}</h2><span class="small muted">{g.slots.length} slots</span></div><ul class="lesson-list">{g.slots.map(s=><li id={s.id.toLowerCase()} data-lesson data-search={(s.id+' '+s.title+' '+g.title).toLowerCase()}><span class="mono muted">{s.id}</span>{pilotById.has(s.id)?<a href={lessonHref(s.id)}>{s.title}</a>:<span>{s.title}</span>}<span class:list={['status',{'pilot':pilotById.has(s.id)}]}>{pilotById.has(s.id)?'Outline':'Planned'}</span></li>)}</ul></section>)}
+    <p id="no-results" class="notice" hidden>No matching lessons. Try another term.</p>
+   </div>
+  </div>
+</Base>
+<script>
+ const q=document.querySelector<HTMLInputElement>('#curriculum-search');
+ const rows=Array.from(document.querySelectorAll<HTMLElement>('[data-lesson]'));
+ const sections=Array.from(document.querySelectorAll<HTMLElement>('[data-module]'));
+ const result=document.querySelector('#result-count');
+ const none=document.querySelector<HTMLElement>('#no-results');
+ q?.addEventListener('input',()=>{let n=0;const text=q.value.toLowerCase().trim();for(const row of rows){row.hidden=!(row.dataset.search??'').includes(text);if(!row.hidden)n++};for(const section of sections)section.hidden=!section.querySelector('[data-lesson]:not([hidden])');if(result)result.textContent=n+' lesson'+(n===1?'':'s');if(none)none.hidden=n!==0});
+ document.querySelectorAll('.module-nav a').forEach(x=>x.addEventListener('click',()=>{if(q?.value){q.value='';q.dispatchEvent(new Event('input'))}}));
+</script>
+<style>
+.curriculum-grid{display:grid;grid-template-columns:265px minmax(0,1fr);gap:2.4rem;align-items:start}
+.module-nav{position:sticky;top:93px;padding:.9rem;max-height:calc(100vh - 110px);overflow:auto}
+.module-nav h2{font-size:1.25rem;margin:.5rem}.module-nav ul,.lesson-list{list-style:none;padding:0;margin:0}
+.module-nav a{display:grid;grid-template-columns:33px 1fr auto;align-items:center;gap:.45rem;color:var(--ink);text-decoration:none;font-size:.79rem;line-height:1.35;padding:.65rem .4rem;border-radius:4px;min-height:44px}
+.module-nav a:hover{background:var(--accent-surface)}.count{font-variant-numeric:tabular-nums}
+.module-section{margin-bottom:2.2rem}
+.module-heading{display:flex;gap:.75rem;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.6rem}.module-heading h2{margin:0;font-size:1.75rem}
+.lesson-list li{display:grid;grid-template-columns:70px 1fr auto;gap:1rem;padding:.85rem 0;align-items:center;border-bottom:1px solid var(--line);font-size:.94rem}
+.lesson-list li:target{background:var(--accent-surface)}
+.lesson-list a{font-weight:550}
+@media(max-width:850px){.curriculum-grid{grid-template-columns:1fr;gap:1.5rem}.module-nav{position:static;max-height:none}.module-nav ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.searchbar{align-items:stretch;flex-direction:column;gap:.5rem}.module-nav ul{grid-template-columns:1fr}.lesson-list li{grid-template-columns:1fr auto;gap:.2rem .7rem}.lesson-list li>.mono{grid-column:1/-1}}
+</style>
