@@ -1,0 +1,1319 @@
+{
+  "schema_version": "0.1",
+  "status": "planning-only",
+  "baseline": "Master specification v1.1",
+  "lessons": [
+    {
+      "id": "F00-01",
+      "module": "F00",
+      "title": "Observation and inference",
+      "prerequisites": [],
+      "status": "planned"
+    },
+    {
+      "id": "F00-02",
+      "module": "F00",
+      "title": "Measurement, units and uncertainty",
+      "prerequisites": [
+        "F00-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "F00-03",
+      "module": "F00",
+      "title": "Dimensions and dimensional consistency",
+      "prerequisites": [
+        "F00-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "F00-04",
+      "module": "F00",
+      "title": "Models, assumptions and falsifiability",
+      "prerequisites": [
+        "F00-01",
+        "F00-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "F00-05",
+      "module": "F00",
+      "title": "Evidence, causation and scientific explanation",
+      "prerequisites": [
+        "F00-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M01-01",
+      "module": "M01",
+      "title": "Numbers and quantities",
+      "prerequisites": [
+        "F00-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M01-02",
+      "module": "M01",
+      "title": "Functions and graphs",
+      "prerequisites": [
+        "M01-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M01-03",
+      "module": "M01",
+      "title": "Ratios, percentages and proportionality",
+      "prerequisites": [
+        "M01-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M01-04",
+      "module": "M01",
+      "title": "Algebraic expressions and rearranging equations",
+      "prerequisites": [
+        "M01-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M01-05",
+      "module": "M01",
+      "title": "Equations, inequalities and systems",
+      "prerequisites": [
+        "M01-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M01-06",
+      "module": "M01",
+      "title": "Powers, roots and scientific notation",
+      "prerequisites": [
+        "M01-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M01-07",
+      "module": "M01",
+      "title": "Exponential and logarithmic functions",
+      "prerequisites": [
+        "M01-02",
+        "M01-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M01-08",
+      "module": "M01",
+      "title": "Sequences, series and approximation",
+      "prerequisites": [
+        "M01-05",
+        "M01-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M02-01",
+      "module": "M02",
+      "title": "Geometry, area and volume",
+      "prerequisites": [
+        "M01-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M02-02",
+      "module": "M02",
+      "title": "Angles and trigonometric ratios",
+      "prerequisites": [
+        "M02-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M02-03",
+      "module": "M02",
+      "title": "Trigonometric functions and identities",
+      "prerequisites": [
+        "M02-02",
+        "M01-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M02-04",
+      "module": "M02",
+      "title": "Cartesian coordinates and vectors",
+      "prerequisites": [
+        "M02-02",
+        "M01-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M02-05",
+      "module": "M02",
+      "title": "Dot products and projections",
+      "prerequisites": [
+        "M02-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M02-06",
+      "module": "M02",
+      "title": "Cross products, moments and coordinate changes",
+      "prerequisites": [
+        "M02-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M03-01",
+      "module": "M03",
+      "title": "Limits and continuity",
+      "prerequisites": [
+        "M01-02",
+        "M01-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M03-02",
+      "module": "M03",
+      "title": "Derivatives and rates of change",
+      "prerequisites": [
+        "M03-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M03-03",
+      "module": "M03",
+      "title": "Differentiation rules and optimisation",
+      "prerequisites": [
+        "M03-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M03-04",
+      "module": "M03",
+      "title": "Integrals and accumulation",
+      "prerequisites": [
+        "M03-02",
+        "M02-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M03-05",
+      "module": "M03",
+      "title": "Integration techniques and the fundamental theorem",
+      "prerequisites": [
+        "M03-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M03-06",
+      "module": "M03",
+      "title": "Multivariable functions and partial derivatives",
+      "prerequisites": [
+        "M03-03",
+        "M02-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M03-07",
+      "module": "M03",
+      "title": "Gradient, divergence and curl",
+      "prerequisites": [
+        "M03-06",
+        "M02-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M03-08",
+      "module": "M03",
+      "title": "First-order ordinary differential equations",
+      "prerequisites": [
+        "M03-05",
+        "M01-07"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M03-09",
+      "module": "M03",
+      "title": "Second-order ordinary differential equations",
+      "prerequisites": [
+        "M03-08",
+        "M02-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M03-10",
+      "module": "M03",
+      "title": "Taylor expansions and numerical approximation",
+      "prerequisites": [
+        "M03-03",
+        "M01-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M04-01",
+      "module": "M04",
+      "title": "Matrices and linear systems",
+      "prerequisites": [
+        "M01-05",
+        "M02-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M04-02",
+      "module": "M04",
+      "title": "Linear transformations and vector spaces",
+      "prerequisites": [
+        "M04-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M04-03",
+      "module": "M04",
+      "title": "Eigenvalues and eigenvectors",
+      "prerequisites": [
+        "M04-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M04-04",
+      "module": "M04",
+      "title": "Probability and conditional probability",
+      "prerequisites": [
+        "M01-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M04-05",
+      "module": "M04",
+      "title": "Random variables and distributions",
+      "prerequisites": [
+        "M04-04",
+        "M01-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M04-06",
+      "module": "M04",
+      "title": "Expectation, variance and sampling",
+      "prerequisites": [
+        "M04-05",
+        "M03-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M04-07",
+      "module": "M04",
+      "title": "Estimation, confidence intervals and testing",
+      "prerequisites": [
+        "M04-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "M04-08",
+      "module": "M04",
+      "title": "Regression, correlation and uncertainty",
+      "prerequisites": [
+        "M04-07",
+        "M04-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "P02-01",
+      "module": "P02",
+      "title": "Motion, velocity and acceleration",
+      "prerequisites": [
+        "M03-02",
+        "M02-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "P02-02",
+      "module": "P02",
+      "title": "Newton’s laws and forces",
+      "prerequisites": [
+        "P02-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "P02-03",
+      "module": "P02",
+      "title": "Work, energy and power",
+      "prerequisites": [
+        "P02-02",
+        "M03-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "P02-04",
+      "module": "P02",
+      "title": "Momentum, impulse and conservation",
+      "prerequisites": [
+        "P02-02",
+        "M03-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "P02-05",
+      "module": "P02",
+      "title": "Rotation, torque and angular momentum",
+      "prerequisites": [
+        "P02-04",
+        "M02-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "P02-06",
+      "module": "P02",
+      "title": "Oscillations and waves",
+      "prerequisites": [
+        "P02-03",
+        "M03-09"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "P02-07",
+      "module": "P02",
+      "title": "Temperature and microscopic matter",
+      "prerequisites": [
+        "P02-03",
+        "F00-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "P02-08",
+      "module": "P02",
+      "title": "Pressure, density and physical properties",
+      "prerequisites": [
+        "P02-02",
+        "M02-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-01",
+      "module": "E03",
+      "title": "Free-body diagrams and constraints",
+      "prerequisites": [
+        "P02-02",
+        "M02-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-02",
+      "module": "E03",
+      "title": "Equilibrium of particles and rigid bodies",
+      "prerequisites": [
+        "E03-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-03",
+      "module": "E03",
+      "title": "Friction and contact",
+      "prerequisites": [
+        "E03-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-04",
+      "module": "E03",
+      "title": "Centroids and area moments of inertia",
+      "prerequisites": [
+        "M03-04",
+        "E03-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-05",
+      "module": "E03",
+      "title": "Kinematics and kinetics of rigid bodies",
+      "prerequisites": [
+        "P02-05",
+        "E03-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-06",
+      "module": "E03",
+      "title": "Stress, strain and material behaviour",
+      "prerequisites": [
+        "E03-01",
+        "P02-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-07",
+      "module": "E03",
+      "title": "Axial deformation and thermal stress",
+      "prerequisites": [
+        "E03-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-08",
+      "module": "E03",
+      "title": "Shear force and bending moment",
+      "prerequisites": [
+        "E03-02",
+        "E03-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-09",
+      "module": "E03",
+      "title": "Beam bending, slope and deflection",
+      "prerequisites": [
+        "E03-08",
+        "E03-06",
+        "M03-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-10",
+      "module": "E03",
+      "title": "Torsion and combined loading",
+      "prerequisites": [
+        "E03-06",
+        "E03-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-11",
+      "module": "E03",
+      "title": "Principal stresses, failure and fatigue",
+      "prerequisites": [
+        "E03-10"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E03-12",
+      "module": "E03",
+      "title": "Materials, microstructure and mechanical properties",
+      "prerequisites": [
+        "E03-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-01",
+      "module": "E04",
+      "title": "Systems, states and properties",
+      "prerequisites": [
+        "P02-03",
+        "F00-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-02",
+      "module": "E04",
+      "title": "Temperature, zeroth law, ideal-gas model",
+      "prerequisites": [
+        "E04-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-03",
+      "module": "E04",
+      "title": "Pure substances and phase change",
+      "prerequisites": [
+        "E04-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-04",
+      "module": "E04",
+      "title": "Work and heat",
+      "prerequisites": [
+        "E04-01",
+        "M03-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-05",
+      "module": "E04",
+      "title": "First law, closed systems",
+      "prerequisites": [
+        "E04-03",
+        "E04-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-06",
+      "module": "E04",
+      "title": "First law, control volumes",
+      "prerequisites": [
+        "E04-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-07",
+      "module": "E04",
+      "title": "Second law and Carnot",
+      "prerequisites": [
+        "E04-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-08",
+      "module": "E04",
+      "title": "Entropy",
+      "prerequisites": [
+        "E04-07",
+        "M03-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-09",
+      "module": "E04",
+      "title": "Isentropic processes and device efficiency",
+      "prerequisites": [
+        "E04-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-10",
+      "module": "E04",
+      "title": "Exergy",
+      "prerequisites": [
+        "E04-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-11",
+      "module": "E04",
+      "title": "Vapour power cycles",
+      "prerequisites": [
+        "E04-09"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-12",
+      "module": "E04",
+      "title": "Gas power cycles",
+      "prerequisites": [
+        "E04-09"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-13",
+      "module": "E04",
+      "title": "Refrigeration and heat pumps",
+      "prerequisites": [
+        "E04-09"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E04-14",
+      "module": "E04",
+      "title": "Mixtures and psychrometrics",
+      "prerequisites": [
+        "E04-02",
+        "E04-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-01",
+      "module": "E05",
+      "title": "Fluid properties and continuum model",
+      "prerequisites": [
+        "P02-08",
+        "E04-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-02",
+      "module": "E05",
+      "title": "Fluid statics and buoyancy",
+      "prerequisites": [
+        "E05-01",
+        "E03-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-03",
+      "module": "E05",
+      "title": "Flow description and kinematics",
+      "prerequisites": [
+        "E05-01",
+        "M03-07"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-04",
+      "module": "E05",
+      "title": "Mass conservation and control volumes",
+      "prerequisites": [
+        "E05-03",
+        "E04-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-05",
+      "module": "E05",
+      "title": "Momentum conservation and forces",
+      "prerequisites": [
+        "E05-04",
+        "P02-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-06",
+      "module": "E05",
+      "title": "Energy equation and Bernoulli’s principle",
+      "prerequisites": [
+        "E05-04",
+        "E04-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-07",
+      "module": "E05",
+      "title": "Dimensional analysis and similarity",
+      "prerequisites": [
+        "E05-06",
+        "F00-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-08",
+      "module": "E05",
+      "title": "Viscous flow and Reynolds number",
+      "prerequisites": [
+        "E05-05",
+        "E05-07"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-09",
+      "module": "E05",
+      "title": "Pipe flow, losses and networks",
+      "prerequisites": [
+        "E05-08",
+        "E05-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-10",
+      "module": "E05",
+      "title": "Boundary layers, drag and lift",
+      "prerequisites": [
+        "E05-08",
+        "E05-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-11",
+      "module": "E05",
+      "title": "Compressible flow and choking",
+      "prerequisites": [
+        "E05-06",
+        "E04-09"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E05-12",
+      "module": "E05",
+      "title": "Pumps, turbines and fluid machinery",
+      "prerequisites": [
+        "E05-09",
+        "E05-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E06-01",
+      "module": "E06",
+      "title": "Heat transfer mechanisms and thermal resistance",
+      "prerequisites": [
+        "E04-05",
+        "M03-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E06-02",
+      "module": "E06",
+      "title": "Steady one-dimensional conduction",
+      "prerequisites": [
+        "E06-01",
+        "M03-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E06-03",
+      "module": "E06",
+      "title": "Multidimensional conduction and fins",
+      "prerequisites": [
+        "E06-02",
+        "M03-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E06-04",
+      "module": "E06",
+      "title": "Transient conduction and lumped capacitance",
+      "prerequisites": [
+        "E06-02",
+        "M03-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E06-05",
+      "module": "E06",
+      "title": "Forced convection and correlations",
+      "prerequisites": [
+        "E06-01",
+        "E05-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E06-06",
+      "module": "E06",
+      "title": "Natural convection and buoyancy",
+      "prerequisites": [
+        "E06-05",
+        "E05-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E06-07",
+      "module": "E06",
+      "title": "Thermal radiation and view factors",
+      "prerequisites": [
+        "E06-01",
+        "M02-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E06-08",
+      "module": "E06",
+      "title": "Heat exchangers: LMTD and effectiveness",
+      "prerequisites": [
+        "E06-05",
+        "E04-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E06-09",
+      "module": "E06",
+      "title": "Boiling and condensation",
+      "prerequisites": [
+        "E06-05",
+        "E04-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E06-10",
+      "module": "E06",
+      "title": "Mass diffusion and coupled heat/mass transfer",
+      "prerequisites": [
+        "E06-05",
+        "E04-14"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E07-01",
+      "module": "E07",
+      "title": "Mechanisms, degrees of freedom and linkages",
+      "prerequisites": [
+        "E03-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E07-02",
+      "module": "E07",
+      "title": "Velocity and acceleration in mechanisms",
+      "prerequisites": [
+        "E07-01",
+        "P02-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E07-03",
+      "module": "E07",
+      "title": "Gears and gear trains",
+      "prerequisites": [
+        "E07-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E07-04",
+      "module": "E07",
+      "title": "Cams, followers and motion profiles",
+      "prerequisites": [
+        "E07-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E07-05",
+      "module": "E07",
+      "title": "Balancing and flywheels",
+      "prerequisites": [
+        "E03-05",
+        "P02-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E07-06",
+      "module": "E07",
+      "title": "Mechanical vibration and isolation",
+      "prerequisites": [
+        "P02-06",
+        "M03-09"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E07-07",
+      "module": "E07",
+      "title": "Design for static and fatigue loading",
+      "prerequisites": [
+        "E03-11",
+        "E03-12"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E07-08",
+      "module": "E07",
+      "title": "Shafts, keys and couplings",
+      "prerequisites": [
+        "E07-07",
+        "E03-10"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E07-09",
+      "module": "E07",
+      "title": "Bearings, lubrication and springs",
+      "prerequisites": [
+        "E07-07",
+        "E05-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E07-10",
+      "module": "E07",
+      "title": "Fasteners, joints, brakes and clutches",
+      "prerequisites": [
+        "E07-07",
+        "E03-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-01",
+      "module": "E08",
+      "title": "Manufacturing processes and tolerances",
+      "prerequisites": [
+        "E03-12",
+        "F00-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-02",
+      "module": "E08",
+      "title": "Casting and solidification",
+      "prerequisites": [
+        "E08-01",
+        "E06-09"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-03",
+      "module": "E08",
+      "title": "Metal forming and plasticity",
+      "prerequisites": [
+        "E08-01",
+        "E03-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-04",
+      "module": "E08",
+      "title": "Machining and cutting mechanics",
+      "prerequisites": [
+        "E08-01",
+        "E03-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-05",
+      "module": "E08",
+      "title": "Joining and welding",
+      "prerequisites": [
+        "E08-01",
+        "E06-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-06",
+      "module": "E08",
+      "title": "Nontraditional and additive manufacturing",
+      "prerequisites": [
+        "E08-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-07",
+      "module": "E08",
+      "title": "Metrology, inspection and surface quality",
+      "prerequisites": [
+        "E08-01",
+        "F00-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-08",
+      "module": "E08",
+      "title": "Quality control and process capability",
+      "prerequisites": [
+        "E08-07",
+        "M04-07"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-09",
+      "module": "E08",
+      "title": "Production planning and inventory",
+      "prerequisites": [
+        "M01-03",
+        "E08-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-10",
+      "module": "E08",
+      "title": "Operations research and linear programming",
+      "prerequisites": [
+        "M04-01",
+        "M03-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-11",
+      "module": "E08",
+      "title": "Work study, productivity and engineering economics",
+      "prerequisites": [
+        "E08-09",
+        "M01-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "E08-12",
+      "module": "E08",
+      "title": "Reliability, maintenance and process improvement",
+      "prerequisites": [
+        "E08-08",
+        "M04-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "C09-01",
+      "module": "C09",
+      "title": "Systems, signals and feedback",
+      "prerequisites": [
+        "M01-02",
+        "F00-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "C09-02",
+      "module": "C09",
+      "title": "Physical modelling and dynamic balances",
+      "prerequisites": [
+        "C09-01",
+        "M03-08",
+        "E04-06"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "C09-03",
+      "module": "C09",
+      "title": "Laplace transforms and transfer functions",
+      "prerequisites": [
+        "C09-02",
+        "M03-09"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "C09-04",
+      "module": "C09",
+      "title": "Block diagrams and feedback interconnections",
+      "prerequisites": [
+        "C09-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "C09-05",
+      "module": "C09",
+      "title": "First- and second-order response",
+      "prerequisites": [
+        "C09-03",
+        "M03-09"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "C09-06",
+      "module": "C09",
+      "title": "Stability, poles and characteristic equations",
+      "prerequisites": [
+        "C09-04",
+        "C09-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "C09-07",
+      "module": "C09",
+      "title": "Frequency response and stability margins",
+      "prerequisites": [
+        "C09-06",
+        "M02-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "C09-08",
+      "module": "C09",
+      "title": "PI/PID control, tuning and anti-windup",
+      "prerequisites": [
+        "C09-06",
+        "C09-07"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "C09-09",
+      "module": "C09",
+      "title": "State-space modelling and controllability",
+      "prerequisites": [
+        "C09-06",
+        "M04-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "C09-10",
+      "module": "C09",
+      "title": "Discrete control and introductory MPC",
+      "prerequisites": [
+        "C09-08",
+        "C09-09",
+        "M03-03"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "R10-01",
+      "module": "R10",
+      "title": "Research question, literature and reproducibility",
+      "prerequisites": [
+        "F00-05"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "R10-02",
+      "module": "R10",
+      "title": "Experimental design and uncertainty budgets",
+      "prerequisites": [
+        "F00-02",
+        "M04-07",
+        "R10-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "R10-03",
+      "module": "R10",
+      "title": "Numerical errors, convergence and verification",
+      "prerequisites": [
+        "M03-10",
+        "F00-04"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "R10-04",
+      "module": "R10",
+      "title": "Root finding and numerical linear systems",
+      "prerequisites": [
+        "R10-03",
+        "M04-01"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "R10-05",
+      "module": "R10",
+      "title": "Numerical integration and ODE time stepping",
+      "prerequisites": [
+        "R10-03",
+        "M03-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "R10-06",
+      "module": "R10",
+      "title": "PDEs and discretisation",
+      "prerequisites": [
+        "R10-05",
+        "M03-07"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "R10-07",
+      "module": "R10",
+      "title": "Finite difference and finite volume models",
+      "prerequisites": [
+        "R10-06",
+        "E05-04",
+        "E06-02"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "R10-08",
+      "module": "R10",
+      "title": "Calibration, identifiability and validation",
+      "prerequisites": [
+        "R10-02",
+        "R10-03",
+        "M04-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "R10-09",
+      "module": "R10",
+      "title": "Data-driven modelling and inverse problems",
+      "prerequisites": [
+        "R10-08",
+        "M04-08"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "R10-10",
+      "module": "R10",
+      "title": "Scientific communication and critical appraisal",
+      "prerequisites": [
+        "R10-01",
+        "R10-08"
+      ],
+      "status": "planned"
+    }
+  ]
+}
