@@ -1,0 +1,669 @@
+{
+  "schema_version": "0.1.0",
+  "scientific_status": "draft",
+  "sources": [
+    {
+      "id": "science-methods",
+      "author": "OpenStax",
+      "title": "Physics",
+      "locator": "§1.2 The Scientific Methods",
+      "url": "https://openstax.org/books/physics/pages/1-2-the-scientific-methods",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "vim-2012",
+      "author": "JCGM",
+      "title": "International Vocabulary of Metrology (JCGM 200:2012, 3rd ed.)",
+      "locator": "§1.1–1.19; §2.1–2.3, 2.9, 2.26",
+      "url": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf/f0e1ad45-d337-bbeb-53a6-15fe649d0ff1?download=true&version=1.8",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "si-9",
+      "author": "BIPM",
+      "title": "SI Brochure, 9th edition",
+      "locator": "§2.3.3, §5.4; quantities, dimensions and values",
+      "url": "https://www.bipm.org/en/web/guest/publications/si-brochure",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-units",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "§1.2 Units and Standards",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/1-2-units-and-standards",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-dimensions",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "§1.4 Dimensional Analysis",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/1-4-dimensional-analysis",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-real",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§1.1 Real Numbers: Algebra Essentials",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/1-1-real-numbers-algebra-essentials",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-functions",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§3.1 Functions and Function Notation",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/3-1-functions-and-function-notation",
+      "usage": "link-and-original-paraphrase-only"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "science.observation",
+      "title": "Observation",
+      "lesson_id": "F00-01",
+      "definition": "An account of something detected under stated circumstances, such as a recorded reading or visible change.",
+      "source_ids": [
+        "science-methods"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.inference",
+      "title": "Inference",
+      "lesson_id": "F00-01",
+      "definition": "A conclusion drawn from observations and other premises by reasoning.",
+      "source_ids": [
+        "science-methods"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.evidence",
+      "title": "Evidence",
+      "lesson_id": "F00-01",
+      "definition": "Information relevant to evaluating a claim, interpreted in light of its reliability and competing explanations.",
+      "source_ids": [
+        "science-methods"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.hypothesis",
+      "title": "Hypothesis",
+      "lesson_id": "F00-01",
+      "definition": "A proposed explanation that can be assessed against observations or experiments.",
+      "source_ids": [
+        "science-methods"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.prediction",
+      "title": "Prediction",
+      "lesson_id": "F00-01",
+      "definition": "An expected result inferred from a claim or model under specified conditions.",
+      "source_ids": [
+        "science-methods"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "measurement.quantity",
+      "title": "Quantity",
+      "lesson_id": "F00-02",
+      "definition": "A property whose magnitude can be expressed using a reference, commonly a number and a unit.",
+      "source_ids": [
+        "vim-2012",
+        "si-9"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "measurement.unit",
+      "title": "Measurement unit",
+      "lesson_id": "F00-02",
+      "definition": "A conventionally specified reference quantity used to express the magnitude of quantities of the same kind.",
+      "source_ids": [
+        "vim-2012",
+        "si-9"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "measurement.measurand",
+      "title": "Measurand",
+      "lesson_id": "F00-02",
+      "definition": "The quantity that a measurement is intended to determine, specified under the relevant conditions.",
+      "source_ids": [
+        "vim-2012"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "measurement.result",
+      "title": "Measurement result",
+      "lesson_id": "F00-02",
+      "definition": "The value or values assigned to a measurand together with relevant information about the determination.",
+      "source_ids": [
+        "vim-2012"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "measurement.uncertainty",
+      "title": "Measurement uncertainty",
+      "lesson_id": "F00-02",
+      "definition": "A nonnegative measure of the spread of plausible quantity values given the available measurement information.",
+      "source_ids": [
+        "vim-2012"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "measurement.conversion",
+      "title": "Unit conversion",
+      "lesson_id": "F00-02",
+      "definition": "Reexpressing the same quantity in another compatible unit using the appropriate conversion relation.",
+      "source_ids": [
+        "physics-units",
+        "si-9"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "dimension.base",
+      "title": "Base dimension",
+      "lesson_id": "F00-03",
+      "definition": "One of the chosen independent dimensional categories used to express dimensions in a quantity system.",
+      "source_ids": [
+        "si-9",
+        "physics-dimensions"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "dimension.derived",
+      "title": "Derived dimension",
+      "lesson_id": "F00-03",
+      "definition": "The dimensional form of a quantity expressed as powers of the base dimensions.",
+      "source_ids": [
+        "si-9",
+        "physics-dimensions"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "dimension.consistency",
+      "title": "Dimensional consistency",
+      "lesson_id": "F00-03",
+      "definition": "The requirement that terms combined by addition or comparison in a physical equation have compatible dimensions.",
+      "source_ids": [
+        "physics-dimensions"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "dimension.dimensionless",
+      "title": "Quantity of dimension one",
+      "lesson_id": "F00-03",
+      "definition": "A quantity whose base-dimension exponents are all zero in the chosen system.",
+      "source_ids": [
+        "si-9",
+        "physics-dimensions"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "number.real",
+      "title": "Real number",
+      "lesson_id": "M01-01",
+      "definition": "A number located on the real number line, including rational and irrational values.",
+      "source_ids": [
+        "algebra-real"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "number.rational",
+      "title": "Rational number",
+      "lesson_id": "M01-01",
+      "definition": "A number expressible as a quotient of two integers with a nonzero denominator.",
+      "source_ids": [
+        "algebra-real"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "number.operation",
+      "title": "Arithmetic operation",
+      "lesson_id": "M01-01",
+      "definition": "A rule such as addition, subtraction, multiplication or division that combines numerical inputs.",
+      "source_ids": [
+        "algebra-real"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "number.quantity-value",
+      "title": "Quantity value",
+      "lesson_id": "M01-01",
+      "definition": "An expression of a quantity magnitude as a number together with a reference, such as a measurement unit.",
+      "source_ids": [
+        "vim-2012",
+        "si-9"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "function.input",
+      "title": "Independent variable",
+      "lesson_id": "M01-02",
+      "definition": "A variable whose permitted values serve as inputs to a function in a particular representation.",
+      "source_ids": [
+        "algebra-functions"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "function.mapping",
+      "title": "Function",
+      "lesson_id": "M01-02",
+      "definition": "A rule or relation assigning one output to each member of its domain.",
+      "source_ids": [
+        "algebra-functions"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "function.domain",
+      "title": "Domain",
+      "lesson_id": "M01-02",
+      "definition": "The set of allowable inputs for a specified function.",
+      "source_ids": [
+        "algebra-functions"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "function.range",
+      "title": "Range",
+      "lesson_id": "M01-02",
+      "definition": "The set of outputs actually attained by the function on its domain.",
+      "source_ids": [
+        "algebra-functions"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "function.graph",
+      "title": "Graph of a function",
+      "lesson_id": "M01-02",
+      "definition": "A representation of its input-output pairs on coordinate axes when the inputs and outputs are real numbers.",
+      "source_ids": [
+        "algebra-functions"
+      ],
+      "scientific_status": "draft"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "edge.001",
+      "from": "science.observation",
+      "to": "science.inference",
+      "type": "supports",
+      "reason": "An observed result can supply a premise for a conclusion, but does not uniquely dictate it.",
+      "conditions": "The observation is relevant and the inference states its assumptions.",
+      "source_ids": [
+        "science-methods"
+      ]
+    },
+    {
+      "id": "edge.002",
+      "from": "science.observation",
+      "to": "science.evidence",
+      "type": "supports",
+      "reason": "An observation becomes useful evidence when it bears on the specific claim being assessed.",
+      "conditions": "Observation quality and relevance are examined.",
+      "source_ids": [
+        "science-methods"
+      ]
+    },
+    {
+      "id": "edge.003",
+      "from": "science.inference",
+      "to": "science.hypothesis",
+      "type": "supports",
+      "reason": "Reasoning from patterns can motivate a hypothesis without establishing its truth.",
+      "conditions": "Alternative explanations remain possible.",
+      "source_ids": [
+        "science-methods"
+      ]
+    },
+    {
+      "id": "edge.004",
+      "from": "science.hypothesis",
+      "to": "science.prediction",
+      "type": "prerequisite_for",
+      "reason": "A hypothesis gives something from which a testable expected outcome can be deduced.",
+      "conditions": "Relevant auxiliary assumptions and initial conditions are specified.",
+      "source_ids": [
+        "science-methods"
+      ]
+    },
+    {
+      "id": "edge.005",
+      "from": "science.prediction",
+      "to": "science.evidence",
+      "type": "relates_to",
+      "reason": "Comparing an expected result with observations informs the assessment of the hypothesis.",
+      "conditions": "Measurement quality, competing hypotheses and uncertainty matter.",
+      "source_ids": [
+        "science-methods"
+      ]
+    },
+    {
+      "id": "edge.006",
+      "from": "science.observation",
+      "to": "science.inference",
+      "type": "distinguishes_from",
+      "reason": "Recording a reading and concluding its cause are separate epistemic acts.",
+      "conditions": "A report may mix the two unless they are explicitly separated.",
+      "source_ids": [
+        "science-methods"
+      ]
+    },
+    {
+      "id": "edge.007",
+      "from": "science.observation",
+      "to": "measurement.result",
+      "type": "relates_to",
+      "reason": "Instrument observations help produce a measurement result through an interpretation or measurement procedure.",
+      "conditions": "The instrument indication alone may not equal the measurand value.",
+      "source_ids": [
+        "vim-2012",
+        "science-methods"
+      ]
+    },
+    {
+      "id": "edge.008",
+      "from": "measurement.quantity",
+      "to": "measurement.measurand",
+      "type": "prerequisite_for",
+      "reason": "A measurand identifies which particular quantity is intended to be determined.",
+      "conditions": "Relevant system and measurement conditions are specified.",
+      "source_ids": [
+        "vim-2012"
+      ]
+    },
+    {
+      "id": "edge.009",
+      "from": "measurement.quantity",
+      "to": "measurement.unit",
+      "type": "prerequisite_for",
+      "reason": "A unit is meaningful relative to a quantity kind and permits their magnitudes to be compared.",
+      "conditions": "A numerical value with a unit is one common expression, not the only reference convention.",
+      "source_ids": [
+        "vim-2012",
+        "si-9"
+      ]
+    },
+    {
+      "id": "edge.010",
+      "from": "measurement.measurand",
+      "to": "measurement.result",
+      "type": "prerequisite_for",
+      "reason": "A measurement result is interpretable only if the intended quantity is identified.",
+      "conditions": "Relevant conditions and the procedure are documented.",
+      "source_ids": [
+        "vim-2012"
+      ]
+    },
+    {
+      "id": "edge.011",
+      "from": "measurement.result",
+      "to": "measurement.uncertainty",
+      "type": "relates_to",
+      "reason": "Measurement uncertainty describes dispersion of values attributable to the intended quantity using available information.",
+      "conditions": "Do not conflate uncertainty with a known error or guarantee of a true value.",
+      "source_ids": [
+        "vim-2012"
+      ]
+    },
+    {
+      "id": "edge.012",
+      "from": "measurement.unit",
+      "to": "measurement.conversion",
+      "type": "prerequisite_for",
+      "reason": "Conversion relates two compatible unit references to preserve the quantity represented.",
+      "conditions": "Use the correct conversion; affine scales may need an offset.",
+      "source_ids": [
+        "physics-units",
+        "si-9"
+      ]
+    },
+    {
+      "id": "edge.013",
+      "from": "measurement.quantity",
+      "to": "dimension.base",
+      "type": "prerequisite_for",
+      "reason": "Dimensions classify quantities within a conventionally selected system of quantities.",
+      "conditions": "The base dimensions depend on the chosen quantity system.",
+      "source_ids": [
+        "si-9",
+        "physics-dimensions"
+      ]
+    },
+    {
+      "id": "edge.014",
+      "from": "dimension.base",
+      "to": "dimension.derived",
+      "type": "prerequisite_for",
+      "reason": "Multiplying or dividing base quantities gives dimensions whose corresponding powers combine algebraically.",
+      "conditions": "Use a consistent system of quantities.",
+      "source_ids": [
+        "physics-dimensions"
+      ]
+    },
+    {
+      "id": "edge.015",
+      "from": "dimension.derived",
+      "to": "dimension.consistency",
+      "type": "prerequisite_for",
+      "reason": "Checking the dimensions of each term detects invalid additions and incompatible sides.",
+      "conditions": "Matching dimensions is necessary for physical equations but not sufficient for correctness.",
+      "source_ids": [
+        "physics-dimensions"
+      ]
+    },
+    {
+      "id": "edge.016",
+      "from": "dimension.base",
+      "to": "dimension.dimensionless",
+      "type": "prerequisite_for",
+      "reason": "Cancellation or absence of all base-dimension powers gives dimension one.",
+      "conditions": "A dimension-one quantity can still carry a named unit or distinct quantity kind.",
+      "source_ids": [
+        "si-9",
+        "physics-dimensions"
+      ]
+    },
+    {
+      "id": "edge.017",
+      "from": "measurement.unit",
+      "to": "dimension.base",
+      "type": "distinguishes_from",
+      "reason": "A length dimension does not change when metres are replaced with centimetres; its unit does.",
+      "conditions": "Use a fixed quantity system.",
+      "source_ids": [
+        "si-9",
+        "physics-units",
+        "physics-dimensions"
+      ]
+    },
+    {
+      "id": "edge.018",
+      "from": "measurement.quantity",
+      "to": "number.quantity-value",
+      "type": "prerequisite_for",
+      "reason": "Expressing a magnitude requires first identifying the quantity and its reference.",
+      "conditions": "For ordinary SI quantities, use the number and chosen unit together.",
+      "source_ids": [
+        "vim-2012",
+        "si-9"
+      ]
+    },
+    {
+      "id": "edge.019",
+      "from": "number.real",
+      "to": "number.rational",
+      "type": "contains",
+      "reason": "Every rational number belongs to the real numbers; some real numbers are not rational.",
+      "conditions": "The denominator of a rational representation is nonzero.",
+      "source_ids": [
+        "algebra-real"
+      ]
+    },
+    {
+      "id": "edge.020",
+      "from": "number.real",
+      "to": "number.operation",
+      "type": "prerequisite_for",
+      "reason": "Arithmetic uses real inputs and specifies when the resulting value is defined.",
+      "conditions": "Division by zero is undefined; some other operations have restricted real domains.",
+      "source_ids": [
+        "algebra-real"
+      ]
+    },
+    {
+      "id": "edge.021",
+      "from": "number.real",
+      "to": "number.quantity-value",
+      "type": "prerequisite_for",
+      "reason": "A real numerical magnitude can be combined with a unit to express a measured quantity value.",
+      "conditions": "Focus here is on scalar quantities expressed with measurement units.",
+      "source_ids": [
+        "vim-2012",
+        "si-9",
+        "algebra-real"
+      ]
+    },
+    {
+      "id": "edge.022",
+      "from": "number.quantity-value",
+      "to": "measurement.conversion",
+      "type": "relates_to",
+      "reason": "Changing the chosen unit changes the numerical factor in a quantity value without changing the quantity itself.",
+      "conditions": "Use a valid conversion for that quantity and distinguish absolute temperatures from differences.",
+      "source_ids": [
+        "si-9",
+        "physics-units"
+      ]
+    },
+    {
+      "id": "edge.023",
+      "from": "number.real",
+      "to": "function.input",
+      "type": "prerequisite_for",
+      "reason": "The pilot uses real-valued independent inputs such as time or distance.",
+      "conditions": "Functions generally need not have real-number inputs.",
+      "source_ids": [
+        "algebra-real",
+        "algebra-functions"
+      ]
+    },
+    {
+      "id": "edge.024",
+      "from": "function.input",
+      "to": "function.domain",
+      "type": "prerequisite_for",
+      "reason": "Specifying an input variable leads to stating which input values are allowed.",
+      "conditions": "Domain restrictions depend on the rule and any physical constraints.",
+      "source_ids": [
+        "algebra-functions"
+      ]
+    },
+    {
+      "id": "edge.025",
+      "from": "function.domain",
+      "to": "function.mapping",
+      "type": "prerequisite_for",
+      "reason": "A function is specified only after its allowable inputs and single-output rule are identified.",
+      "conditions": "Each allowed input has exactly one assigned output.",
+      "source_ids": [
+        "algebra-functions"
+      ]
+    },
+    {
+      "id": "edge.026",
+      "from": "function.mapping",
+      "to": "function.range",
+      "type": "prerequisite_for",
+      "reason": "The attained outputs follow from applying the rule to all permitted inputs.",
+      "conditions": "Range need not equal the declared codomain.",
+      "source_ids": [
+        "algebra-functions"
+      ]
+    },
+    {
+      "id": "edge.027",
+      "from": "function.mapping",
+      "to": "function.graph",
+      "type": "represented_by",
+      "reason": "Each plotted input-output pair records the function relationship.",
+      "conditions": "This Cartesian graph assumes real inputs and real outputs.",
+      "source_ids": [
+        "algebra-functions"
+      ]
+    },
+    {
+      "id": "edge.028",
+      "from": "function.domain",
+      "to": "function.graph",
+      "type": "constrains",
+      "reason": "Only points with allowable input coordinates belong to the graph.",
+      "conditions": "Plotted windows can show only part of the mathematical graph.",
+      "source_ids": [
+        "algebra-functions"
+      ]
+    },
+    {
+      "id": "edge.029",
+      "from": "function.range",
+      "to": "function.graph",
+      "type": "constrains",
+      "reason": "The set of attained vertical coordinates is determined by the function and domain.",
+      "conditions": "Do not infer the exact range solely from a finite sampled plot.",
+      "source_ids": [
+        "algebra-functions"
+      ]
+    },
+    {
+      "id": "edge.030",
+      "from": "measurement.result",
+      "to": "function.graph",
+      "type": "relates_to",
+      "reason": "Plotting paired measured results can reveal patterns suitable for a proposed functional model.",
+      "conditions": "Data points and a model curve differ; measurement and model uncertainty remain.",
+      "source_ids": [
+        "science-methods",
+        "algebra-functions",
+        "vim-2012"
+      ]
+    },
+    {
+      "id": "edge.031",
+      "from": "science.prediction",
+      "to": "function.mapping",
+      "type": "relates_to",
+      "reason": "An explicit mathematical model can give a predicted output for chosen inputs.",
+      "conditions": "A mathematically valid function need not be an empirically adequate model.",
+      "source_ids": [
+        "science-methods",
+        "algebra-functions"
+      ]
+    }
+  ]
+}
