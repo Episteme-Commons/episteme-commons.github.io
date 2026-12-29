@@ -1,0 +1,1 @@
+{"data_status":"synthetic-teaching-example","time_unit":"min","temperature_unit":"°C","domain":[0,4],"intercept":20,"slope":3,"points":[{"t":0,"observed":20.2},{"t":1,"observed":23.1},{"t":2,"observed":25.7},{"t":3,"observed":29.4},{"t":4,"observed":31.6}]}

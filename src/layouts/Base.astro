@@ -6,7 +6,7 @@ import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 const {title, description = 'First-principles mathematics, science and engineering.'} = Astro.props;
 const path=Astro.url.pathname;
-const nav=[['/','Home'],['/curriculum/','Curriculum'],['/atlas/','Knowledge atlas'],['/references/','References']];
+const nav=[['/','Home'],['/curriculum/','Curriculum'],['/atlas/','Knowledge atlas'],['/study/','Study desk'],['/references/','References']];
 ---
 <!doctype html>
 <html lang="en">
@@ -38,7 +38,7 @@ const nav=[['/','Home'],['/curriculum/','Curriculum'],['/atlas/','Knowledge atla
     </div>
   </header>
   <main id="main" class="shell"><slot /></main>
-  <footer class="footer"><div class="shell footer-row"><span>Episteme Commons · Development preview</span><a href="https://github.com/Episteme-Commons/episteme-commons.github.io">Source repository</a></div></footer>
+  <footer class="footer"><div class="shell footer-row"><span>Episteme Commons · Learning pilot · v0.1.0 preview</span><a href="https://github.com/Episteme-Commons/episteme-commons.github.io">Source repository</a></div></footer>
   <script>
     const button=document.querySelector<HTMLButtonElement>('#theme-toggle');
     const sync=()=>button?.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));

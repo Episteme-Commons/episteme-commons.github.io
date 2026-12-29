@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import {groups,pilotById,pilotLessons,lessonHref,allSlots} from '../lib/curriculum';
 ---
 <Base title="Curriculum">
-  <div class="page-intro"><span class="eyebrow">Learning pathway</span><h1>Curriculum</h1><p class="lead">{allSlots.length} planned lessons across fourteen modules. {pilotLessons.filter(l=>l.stage==='authored').length} authored lesson previews and {pilotLessons.filter(l=>l.stage==='planned').length} pilot outlines are available to explore; remaining slots are listed for planning.</p></div>
+  <div class="page-intro"><span class="eyebrow">Learning pathway</span><h1>Curriculum</h1><p class="lead">{allSlots.length} planned lessons across fourteen modules. {pilotLessons.filter(l=>l.stage==='authored').length} authored lesson previews are available to explore; remaining slots are listed for planning.</p></div>
   <div class="searchbar"><div><label for="curriculum-search">Search lesson titles or IDs</label><input id="curriculum-search" class="field" placeholder="e.g. entropy, control, M03" type="search" autocomplete="off"/></div><span class="small muted" aria-live="polite" id="result-count">{allSlots.length} lessons</span></div>
   <div class="curriculum-grid">
    <nav class="panel module-nav" aria-label="Curriculum modules"><h2>Modules</h2><ul>{groups.map(g=><li><a href={'#'+g.id.toLowerCase()}><span class="module-code">{g.id}</span>{g.title}<span class="small muted count">{g.slots.length}</span></a></li>)}</ul></nav>

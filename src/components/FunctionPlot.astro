@@ -1,0 +1,22 @@
+---
+import data from '../../curriculum/examples/m01-02-function.json';
+const x=(t:number)=>68+80*t;
+const y=(temp:number)=>218-13*(temp-18);
+const model=(t:number)=>data.intercept+data.slope*t;
+---
+<figure class="panel function-figure">
+ <svg viewBox="0 0 450 280" role="img" aria-labelledby="fp-title fp-desc">
+  <title id="fp-title">Linear temperature model and synthetic observations</title><desc id="fp-desc">Time in minutes on the horizontal axis, temperature in degrees Celsius on the vertical axis. Model line increases from 20 degrees at zero minutes to 32 at four minutes. Five synthetic observations lie close to, but not exactly on, the line. Exact values are in the table below.</desc>
+  { [18,22,26,30,34].map(v=><g><line x1="68" x2="388" y1={y(v)} y2={y(v)} stroke="var(--line)"/><text x="58" y={y(v)+4} text-anchor="end">{v}</text></g>) }
+  { [0,1,2,3,4].map(t=><g><line x1={x(t)} x2={x(t)} y1="10" y2="218" stroke="var(--line)"/><text x={x(t)} y="240" text-anchor="middle">{t}</text></g>) }
+  <path d="M68 10V218H388" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1={x(0)} y1={y(model(0))} x2={x(4)} y2={y(model(4))} stroke="var(--accent)" stroke-width="3"/>
+  {data.points.map(p=><circle cx={x(p.t)} cy={y(p.observed)} r="5" stroke="var(--ink)" fill="var(--panel)" stroke-width="2"/>)}
+  <text x="228" y="265" text-anchor="middle">Time (min)</text><text x="18" y="114" text-anchor="middle" transform="rotate(-90 18 114)">Temperature (°C)</text>
+ </svg>
+ <figcaption class="small"><strong>Solid line:</strong> model prediction. <strong>Open circles:</strong> invented readings, not experimental data.</figcaption>
+ <table><caption>Model and observations</caption><thead><tr><th scope="col">Time (min)</th><th scope="col">Model (°C)</th><th scope="col">Reading (°C)</th></tr></thead><tbody>{data.points.map(p=><tr><th scope="row">{p.t}</th><td>{model(p.t)}</td><td>{p.observed.toFixed(1)}</td></tr>)}</tbody></table>
+</figure>
+<style>
+.function-figure{margin:1rem 0}.function-figure svg{width:100%;display:block}.function-figure svg text{font:13px var(--sans);fill:var(--ink)}.function-figure table{margin-bottom:0}caption{text-align:left;font-weight:600;padding-top:.7rem}
+</style>

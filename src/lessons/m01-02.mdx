@@ -1,0 +1,32 @@
+import Math from '../components/Math.astro';
+import FunctionPlot from '../components/FunctionPlot.astro';
+
+### What is a function?
+
+A function is a rule that assigns one output to each allowed input. The **domain** is the set of allowable inputs; the **range** is the set of outputs actually obtained. A function can assign the same output to different inputs. It cannot assign two different outputs to the same input under the same rule.
+
+For instance, f(x) = x² over the reals has all real numbers as its domain and nonnegative real numbers as its range. That same rule restricted to x between −2 and 2 has range from 0 to 4, including the endpoints. The stated domain matters.
+
+<Math tex={String.raw`g(x)=\frac{1}{x-2}`} display={true}/>
+
+For real-valued g with its maximal real domain, x = 2 is excluded because division by zero is undefined. Its range includes all real numbers except zero: for any nonzero output y, the input x = 2 + 1/y is allowed.
+
+### Why are a rule, table and graph related?
+
+A rule gives values for arbitrary allowed inputs. A table lists chosen input-output pairs. A graph represents the pairs geometrically (for real-valued inputs and outputs). A finite table or plotted sample does not define the entire rule by itself; many curves can pass through the same points.
+
+Suppose a simplified heating model predicts a temperature increase of 3 K per minute, starting at 20 °C. Define t as elapsed time in minutes and the output as the Celsius temperature reading. We use numerical values in the stated units:
+
+<Math tex={String.raw`f(t)=20+3t,\quad 0\leq t\leq4`} display={true}/>
+
+At t = 2, the predicted reading is 26 °C. Over the stated continuous domain from 0 to 4 minutes, the model's range is 20 to 32 °C, because its slope is positive and the endpoints are included. The slope corresponds to 3 K/min; the intercept corresponds to a temperature reading of 20 °C.
+
+<FunctionPlot />
+
+### Does a line through the points prove the model?
+
+No. The plotted circles are deliberately invented observations. The line is a separate prediction. For example, at 2 min the invented reading is 25.7 °C; the residual (reading minus prediction) is −0.3 K. That mismatch alone cannot establish measurement error, model inadequacy or any physical cause. Real experiments would require instrument uncertainty, repeated observations and appropriate comparison criteria.
+
+The line is only specified on 0–4 min. Extrapolating to 60 min assumes that the same heating rate remains valid, despite possible heat loss or control changes. A rule can be mathematically valid and physically inappropriate. This is the same distinction used when comparing CFD or control models to measurement.
+
+See [OpenStax College Algebra §3.1](https://openstax.org/books/college-algebra-2e/pages/3-1-functions-and-function-notation) for function notation and representations. Interpolation, regression, error propagation, derivatives and dynamic systems are later topics.

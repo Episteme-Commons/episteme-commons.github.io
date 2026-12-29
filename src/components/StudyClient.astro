@@ -1,0 +1,90 @@
+<script>
+ import {readStudy,writeStudy,rateRecall,markComplete,today,dayLabel,addNote,removeNote} from '../lib/study.mjs';
+ const warning=document.querySelector<HTMLElement>('[data-study-warning]');
+ // Access localStorage inside a try/catch: some privacy modes block even the getter.
+ let storage:Storage|undefined;try{storage=window.localStorage}catch{}
+ const unavailable={getItem(){throw Error('Storage unavailable')},setItem(){throw Error('Storage unavailable')}};
+ const backend=storage??unavailable;
+ const read=()=>readStudy(backend);
+ const cards=Array.from(document.querySelectorAll<HTMLElement>('[data-recall-item]'));
+ const dashboard=document.querySelector<HTMLElement>('[data-dashboard]');
+ const complete=document.querySelector<HTMLButtonElement>('[data-mark-complete]');
+ const journal=document.querySelector<HTMLElement>('[data-journal-list]');
+ const showScheduled=document.querySelector<HTMLInputElement>('[data-show-scheduled]');
+ const feedback=document.querySelector<HTMLElement>('[data-study-feedback]');
+ const lessonIds=Array.from(document.querySelectorAll<HTMLElement>('[data-progress-id]')).map(el=>el.dataset.progressId!);
+ const msg=(s:string)=>{if(feedback)feedback.textContent=s};
+ function render(){
+  const {state,ok}=read(), now=today();
+  if(warning)warning.hidden=ok;
+  for(const c of cards){
+   const review=state.reviews.find(r=>r.id===c.dataset.recallItem);
+   const actions=c.querySelector<HTMLElement>('[data-review-actions]');
+   const status=c.querySelector<HTMLElement>('[data-review-status]');
+   if(actions)actions.hidden=!ok;
+   if(status)status.textContent=!ok?'Storage unavailable — use the paper version.':!review?'Not reviewed yet':review.due<=now?'Due for recall · '+dayLabel(review.due):'Next review · '+dayLabel(review.due);
+   if(dashboard)c.hidden=Boolean(ok&&review&&review.due>now&&!showScheduled?.checked);
+  }
+  if(complete){
+   complete.hidden=!ok;
+   const done=state.completed.includes(complete.dataset.markComplete!);complete.setAttribute('aria-pressed',String(done));complete.textContent=done?'Studied — undo':'Mark lesson studied';
+  }
+  for(const row of document.querySelectorAll<HTMLElement>('[data-progress-id]')){
+   const done=state.completed.includes(row.dataset.progressId!);
+   const flag=row.querySelector('[data-progress-status]');if(flag)flag.textContent=done?'Studied':'Not yet studied';
+  }
+  if(dashboard){
+   const total=lessonIds.length, count=lessonIds.filter(id=>state.completed.includes(id)).length;
+   const progress=dashboard.querySelector<HTMLProgressElement>('[data-study-progress]');if(progress){progress.value=count;progress.max=total}
+   const tally=dashboard.querySelector('[data-study-count]');if(tally)tally.textContent=count+' of '+total+' lessons marked studied';
+   const due=cards.filter(c=>state.reviews.some(r=>r.id===c.dataset.recallItem&&r.due<=now)).length;
+   const fresh=cards.filter(c=>!state.reviews.some(r=>r.id===c.dataset.recallItem)).length;
+   const queue=dashboard.querySelector('[data-queue-count]');if(queue)queue.textContent=ok?due+' due · '+fresh+' new':'Storage unavailable · all questions shown';
+   const empty=dashboard.querySelector<HTMLElement>('[data-queue-empty]');if(empty)empty.hidden=cards.some(c=>!c.hidden);
+  }
+  if(journal){
+   journal.replaceChildren();
+   if(!state.journal.length){const p=document.createElement('p');p.textContent='No journal entries yet.';journal.append(p)}
+   for(const n of state.journal){
+    const article=document.createElement('article');article.className='journal-entry panel';
+    const title=document.createElement('h3');title.textContent=n.lesson+' · '+dayLabel(n.date);
+    const error=document.createElement('p');const correction=document.createElement('p');
+    error.textContent='Mistake: '+n.error;correction.textContent='Correction: '+n.correction;
+    const del=document.createElement('button');del.type='button';del.className='button';del.textContent='Delete entry';del.disabled=!ok;del.setAttribute('aria-label','Delete entry from '+n.lesson+' on '+dayLabel(n.date));
+    del.addEventListener('click',()=>{const r=writeStudy(backend,s=>removeNote(s,n.id));msg(r.ok?'Entry deleted.':'Could not save changes.');render()});
+    article.append(title,error,correction,del);journal.append(article);
+   }
+  }
+  const form=document.querySelector<HTMLFormElement>('[data-journal-form]');if(form)form.hidden=!ok;
+  const exportButton=document.querySelector<HTMLButtonElement>('[data-export]');if(exportButton)exportButton.disabled=!ok;
+ }
+ for(const c of cards)for(const button of c.querySelectorAll<HTMLButtonElement>('[data-rating]')){
+  button.addEventListener('click',()=>{
+   const r=writeStudy(backend,s=>rateRecall(s,c.dataset.recallItem!,button.dataset.rating!));
+   if(!r.ok){msg('Review could not be saved.');if(warning)warning.hidden=false;return}
+   // Move focus before hiding a scheduled card in the dashboard.
+   if(dashboard){const heading=dashboard.querySelector<HTMLElement>('#review-queue');heading?.focus()}
+   const details=c.querySelector('details');if(details){if(!dashboard)details.querySelector('summary')?.focus();details.open=false;}
+   msg('Review recorded.');render();
+  });
+ }
+ complete?.addEventListener('click',()=>{
+  const id=complete.dataset.markComplete!;
+  const r=writeStudy(backend,s=>markComplete(s,id,!s.completed.includes(id)));
+  msg(r.ok?'Study progress updated.':'Could not save study progress.');render();if(!r.ok&&warning)warning.hidden=false;
+ });
+ showScheduled?.addEventListener('change',render);
+ const form=document.querySelector<HTMLFormElement>('[data-journal-form]');
+ form?.addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(form);
+  const note={id:crypto.randomUUID?.()??'note-'+Date.now()+'-'+Math.random().toString(36).slice(2),lesson:String(f.get('lesson')),date:today(),error:String(f.get('error')),correction:String(f.get('correction'))};
+  if(!note.error.trim()||!note.correction.trim()){msg('Enter both a mistake and a correction.');return}
+  const r=writeStudy(backend,s=>addNote(s,note));if(r.ok)form.reset();msg(r.ok?'Journal entry saved.':'Could not save entry.');render();if(!r.ok&&warning)warning.hidden=false;
+ });
+ document.querySelector('[data-export]')?.addEventListener('click',()=>{
+  const r=read();if(!r.ok)return;const url=URL.createObjectURL(new Blob([JSON.stringify(r.state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='episteme-study.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ window.addEventListener('storage',render);
+ window.addEventListener('pageshow',render);
+ render();
+</script>

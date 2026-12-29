@@ -62,7 +62,7 @@ class AtlasTests(unittest.TestCase):
     def test_unverified_publication(self):
         self.reject(lambda:self.l["lessons"][0]["review"].update(publication_status="published"))
     def test_authored_without_content(self):
-        self.reject(lambda:self.l["lessons"][1].update(stage="authored"))
+        self.reject(lambda:self.l["lessons"][1].pop("content"))
     def test_missing_introduction(self):
         self.reject(lambda:self.l["lessons"][0]["introduced_concepts"].pop())
     def test_unapproved_revisit(self):

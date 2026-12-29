@@ -1,0 +1,74 @@
+import {test,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+const lessonPaths=['/learn/f00-01/','/learn/f00-02/','/learn/f00-03/','/learn/m01-01/','/learn/m01-02/'];
+test('all five authored lessons can be completed in sequence and remain after reload',async({page})=>{
+ await page.goto(lessonPaths[0]);
+ for(const [i,path] of lessonPaths.entries()){
+  await expect(page).toHaveURL(new RegExp(path+'$'));
+  await expect(page.getByText('Lesson preview',{exact:true})).toBeVisible();
+  await expect(page.locator('[data-exercise]')).toHaveCount(3);
+  await expect(page.locator('[data-recall]')).toHaveCount(5);
+  await page.getByRole('button',{name:'Mark lesson studied'}).click();
+  await expect(page.getByRole('button',{name:'Studied — undo'})).toHaveAttribute('aria-pressed','true');
+  if(i<4)await page.locator('a[rel="next"]').click();
+ }
+ await page.goto('/study/');
+ await expect(page.locator('[data-study-count]')).toHaveText('5 of 5 lessons marked studied');
+ await page.reload();
+ await expect(page.locator('[data-study-count]')).toHaveText('5 of 5 lessons marked studied');
+ await page.goto(lessonPaths[0]);await page.getByRole('button',{name:'Studied — undo'}).click();
+ await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('4 of 5 lessons marked studied');
+});
+test('recall from lesson persists on desk, early success leaves date, again resets',async({page})=>{
+ await page.goto(lessonPaths[0]);
+ const card=page.locator('[data-recall-item]').first();
+ await expect(card.getByRole('button',{name:'Remembered'})).toBeHidden();
+ await card.getByText('Reveal answer').click();await card.getByRole('button',{name:'Remembered'}).click();
+ await expect(card.locator('[data-review-status]')).toContainText('Next review');
+ const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('episteme.study.v1')!));
+ expect(stored.reviews[0].level).toBe(0);
+ await page.goto('/study/');await expect(page.locator('[data-queue-count]')).toHaveText('0 due · 24 new');
+ const match=page.locator('[data-recall-item="'+stored.reviews[0].id+'"]');await expect(match).toBeHidden();
+ await page.getByLabel('Show scheduled reviews, too').check();
+ await expect(match).toBeVisible();await match.getByText('Reveal answer').click();await match.getByRole('button',{name:'Remembered'}).click();
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('episteme.study.v1')!).reviews[0])).toEqual(stored.reviews[0]);
+ await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('episteme.study.v1')!);s.reviews[0].due--;s.reviews[0].lastDay--;localStorage.setItem('episteme.study.v1',JSON.stringify(s));});
+ await page.reload();await expect(page.locator('[data-queue-count]')).toHaveText('1 due · 24 new');
+ await match.getByText('Reveal answer').click();await match.getByRole('button',{name:'Again'}).click();
+ await expect(page.locator('[data-queue-count]')).toHaveText('0 due · 24 new');
+});
+test('journal persists, renders text safely, exports and deletes',async({page})=>{
+ await page.goto('/study/');
+ await page.getByLabel('Lesson',{exact:true}).selectOption('F00-02');
+ await page.getByLabel('My mistake or misconception').fill('<img src=x onerror=alert(1)>');
+ await page.getByLabel('Correct reasoning or next action').fill('Retain units and conversion factors.');
+ await page.getByRole('button',{name:'Save entry'}).click();
+ await expect(page.locator('[data-journal-list]')).toContainText('<img src=x onerror=alert(1)>');
+ await expect(page.locator('[data-journal-list] img')).toHaveCount(0);
+ await page.reload();
+ await expect(page.locator('[data-journal-list]')).toContainText('Retain units');
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export study record'}).click();expect((await download).suggestedFilename()).toBe('episteme-study.json');
+ await page.getByRole('button',{name:/Delete entry from/}).click();await expect(page.locator('[data-journal-list]')).toContainText('No journal entries');
+});
+test('corrupt storage is preserved and paper recall remains usable',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('episteme.study.v1','{invalid'));
+ await page.goto('/study/');
+ await expect(page.locator('[data-study-warning]')).toBeVisible();
+ await expect(page.locator('[data-journal-form]')).toBeHidden();
+ const card=page.locator('[data-recall-item]').first();
+ await card.getByText('Reveal answer').click();await expect(card.locator('[data-answer] p')).toBeVisible();
+ await expect(card.getByRole('button',{name:'Remembered'})).toBeHidden();
+ expect(await page.evaluate(()=>localStorage.getItem('episteme.study.v1'))).toBe('{invalid');
+});
+for(const theme of ['light','dark']){
+ for(const path of ['/study/','/learn/f00-02/','/learn/m01-01/','/learn/m01-02/']){
+  test('G6 mobile axe '+theme+' '+path,async({page})=>{
+   await page.setViewportSize({width:375,height:900});
+   await page.addInitScript(theme=>localStorage.setItem('episteme.theme',theme),theme);
+   await page.goto(path);await page.evaluate(()=>document.fonts.ready);
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+   const report=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+   expect(report.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
+  });
+ }
+}

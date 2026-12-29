@@ -187,7 +187,7 @@
         "F00-01"
       ],
       "authoring_type": "B",
-      "stage": "planned",
+      "stage": "authored",
       "estimated_minutes": 75,
       "estimate_status": "provisional",
       "introduced_concepts": [
@@ -241,12 +241,134 @@
         }
       ],
       "review": {
-        "scientific_status": "draft",
-        "publication_status": "unpublished",
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
         "independent_reviewer": null,
-        "checks": [],
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "ChatGPT (AI-assisted author/source check)",
+            "date": "2026-12-29",
+            "result": "pass",
+            "evidence": "JCGM VIM entries 1.1, 1.9, 2.3, 2.9, 2.26; OpenStax University Physics §1.2; SI Brochure; original examples and exercises; see docs/G6_PILOT_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "ChatGPT (AI-assisted author self-check)",
+            "date": "2026-12-29",
+            "result": "pass",
+            "evidence": "Solution reasoning and known-case arithmetic checked against the three outcomes. No independent review."
+          }
+        ],
         "limitations": [
-          "Outline only; no lesson content or scientific verification."
+          "Source check and self-check only; no human independent reviewer.",
+          "Synthetic examples only. No uncertainty budget, calibration or real measurements; coverage factor alone is not a guarantee of probability.",
+          "Preview only; estimated learner effort and mastery remain unmeasured."
+        ]
+      },
+      "content": {
+        "motivating_question": "If two instruments report 20.0 °C and 20.3 °C, what do the numbers mean and what can we actually conclude?",
+        "explanation_ref": "src/lessons/f00-02.mdx",
+        "visual_model": "Original measurement-context table and unit conversion comparisons.",
+        "equations_and_assumptions": "Compatible SI unit conversions preserve the quantity; squared/cubed units use powers of the conversion factor. Absolute Celsius temperature plus 273.15 gives K, temperature differences do not use the offset. Expanded uncertainty U=k·u.",
+        "worked_example": "Hypothetical tank indication, 1.25 m to 125 cm, and rod length with expanded uncertainty.",
+        "exercises": [
+          {
+            "id": "f00-02.exercise.1",
+            "prompt": "Design a report for a shaft diameter measured with a micrometer. Specify measurand, unit, location, temperature condition, instrument and what could limit the result.",
+            "hints": [
+              "Which diameter, at which cross-section and direction?",
+              "A reading does not define the entire shaft diameter."
+            ],
+            "solution": "Example: external diameter at a marked cross-section along a stated direction at 20 °C, using a calibrated micrometer, in mm. Repeat at several directions if roundness matters; resolution, calibration, force and temperature can affect readings. Mastery: state quantity, reference unit, conditions, procedure and at least one limitation.",
+            "outcome_ids": [
+              "F00-02.specify"
+            ]
+          },
+          {
+            "id": "f00-02.exercise.2",
+            "prompt": "Convert 2.4 m to mm, 0.025 m² to cm² and 54 km/h to m/s. Inverse-check each result.",
+            "hints": [
+              "1000 mm = 1 m; 100 cm = 1 m.",
+              "For area square the length factor; for speed divide by 3600 after multiplying by 1000."
+            ],
+            "solution": "2,400 mm; 250 cm²; 15 m/s. Inverse: divide 2400 by 1000, divide 250 by 10,000, multiply 15 by 3.6. Mastery: all three with units and inverse checks.",
+            "outcome_ids": [
+              "F00-02.convert"
+            ]
+          },
+          {
+            "id": "f00-02.exercise.3",
+            "prompt": "A hypothetical diameter result is 50.1 mm with expanded uncertainty U=0.2 mm and k=2. Give the reported interval and estimated combined standard uncertainty. Can you conclude that the error is precisely 0.2 mm?",
+            "hints": [
+              "An interval has endpoints estimate minus and plus U.",
+              "U=k·u; uncertainty is not known error."
+            ],
+            "solution": "49.9–50.3 mm; u=0.1 mm. No: uncertainty is not a known offset, and the interval does not guarantee coverage without the underlying assumptions. Mastery: both quantities correct and qualified interpretation.",
+            "outcome_ids": [
+              "F00-02.interpret"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "f00-02.recall.1",
+            "prompt": "What is a measurand?",
+            "answer": "The particular quantity intended to be measured, with relevant specification.",
+            "outcome_ids": [
+              "F00-02.specify"
+            ]
+          },
+          {
+            "id": "f00-02.recall.2",
+            "prompt": "Why is a sensor indication not automatically a measurement result?",
+            "answer": "Its interpretation depends on quantity, procedure, calibration and related information.",
+            "outcome_ids": [
+              "F00-02.specify"
+            ]
+          },
+          {
+            "id": "f00-02.recall.3",
+            "prompt": "Why is 1 m² not 100 cm²?",
+            "answer": "Area has two length factors, so 1 m²=10,000 cm².",
+            "outcome_ids": [
+              "F00-02.convert"
+            ]
+          },
+          {
+            "id": "f00-02.recall.4",
+            "prompt": "Convert a temperature difference of 6 °C to kelvin.",
+            "answer": "6 K; offsets cancel in differences.",
+            "outcome_ids": [
+              "F00-02.convert"
+            ]
+          },
+          {
+            "id": "f00-02.recall.5",
+            "prompt": "Is expanded uncertainty the measurement error?",
+            "answer": "No; it describes uncertainty in attributed values, not a known reference difference.",
+            "outcome_ids": [
+              "F00-02.interpret"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, distinguish indication, measurand, result, unit and uncertainty using a hypothetical pressure-sensor comparison. Follow-up: why is repeated agreement not proof of no bias? Mastery: identify the specific quantity and conditions, explain uncertainty without calling it error, and discuss one limit.",
+        "limitations": "Synthetic examples only. No uncertainty budget, calibration or real measurements; coverage factor alone is not a guarantee of probability.",
+        "connection_ids": [
+          "edge.001",
+          "edge.002",
+          "edge.006",
+          "edge.007",
+          "edge.008",
+          "edge.009",
+          "edge.010",
+          "edge.011",
+          "edge.012",
+          "edge.013",
+          "edge.017",
+          "edge.018",
+          "edge.022",
+          "edge.030"
         ]
       }
     },
@@ -420,7 +542,7 @@
           }
         ],
         "oral_challenge": "In 90 seconds, explain why a dimensional check is useful but insufficient. Derive force dimensions, identify a faulty pressure addition, then state why mv² and ½mv² both pass. Follow-up: why must a proportional gain with kelvin error and dimension-one command have units K⁻¹? What does this tell you about stability? Mastery: correct exponent reasoning, a counterexample to sufficiency, and a qualified control explanation.",
-        "limitations": "The four-dimension checker supports curated sums of integer-powered products; other dimensions and arbitrary syntax are outside the lab. Fractional powers appear only in the paper exercise. Unit scales, quantity kinds, model validity, numerical domains and control stability are not checked. F00-02 is still an outline; use its references to bridge any prerequisite gaps.",
+        "limitations": "The four-dimension checker supports curated sums of integer-powered products; other dimensions and arbitrary syntax are outside the lab. Fractional powers appear only in the paper exercise. Unit scales, quantity kinds, model validity, numerical domains and control stability are not checked. Study F00-02 first to bridge any prerequisite gaps.",
         "connection_ids": [
           "edge.013",
           "edge.014",
@@ -437,7 +559,7 @@
         "F00-02"
       ],
       "authoring_type": "A",
-      "stage": "planned",
+      "stage": "authored",
       "estimated_minutes": 45,
       "estimate_status": "provisional",
       "introduced_concepts": [
@@ -487,12 +609,129 @@
         }
       ],
       "review": {
-        "scientific_status": "draft",
-        "publication_status": "unpublished",
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
         "independent_reviewer": null,
-        "checks": [],
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "ChatGPT (AI-assisted author/source check)",
+            "date": "2026-12-29",
+            "result": "pass",
+            "evidence": "OpenStax College Algebra §1.1; JCGM VIM and SI Brochure for quantity/reference; original examples and exercises; see docs/G6_PILOT_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "ChatGPT (AI-assisted author self-check)",
+            "date": "2026-12-29",
+            "result": "pass",
+            "evidence": "Solution reasoning and known-case arithmetic checked against the three outcomes. No independent review."
+          }
+        ],
         "limitations": [
-          "Outline only; no lesson content or scientific verification."
+          "Source check and self-check only; no human independent reviewer.",
+          "Real scalar arithmetic only; no formal irrationality proofs, floating-point analysis or complex numbers.",
+          "Preview only; estimated learner effort and mastery remain unmeasured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why can a model use an exact irrational constant while a computer stores a finite approximation?",
+        "explanation_ref": "src/lessons/m01-01.mdx",
+        "visual_model": "Original number-classification table and arithmetic comparisons.",
+        "equations_and_assumptions": "Rational numbers are integer ratios with nonzero denominator; real arithmetic has order and domain restrictions. Quantity value expressed with ordinary SI units is numerical value times unit.",
+        "worked_example": "Three equal segments of 0.48 m; compare 0.16 m with 160 mm.",
+        "exercises": [
+          {
+            "id": "m01-01.exercise.1",
+            "prompt": "Classify −9, 0, 7/12, 0.06, √5 and π as rational or irrational. Justify a nontrivial case.",
+            "hints": [
+              "A terminating decimal is a ratio to a power of ten.",
+              "The square root of a nonsquare positive integer is irrational."
+            ],
+            "solution": "First four rational: −9/1, 0/1, 7/12, 6/100. √5 and π irrational. Mastery: all six correct and explain why a finite decimal has an integer-ratio representation.",
+            "outcome_ids": [
+              "M01-01.classify"
+            ]
+          },
+          {
+            "id": "m01-01.exercise.2",
+            "prompt": "Evaluate 7+3×4, (7+3)×4, 24÷4×2, and 5÷0 in the real numbers.",
+            "hints": [
+              "Parentheses override the default operation order.",
+              "Multiplication/division have equal precedence; 0 times any real equals 0."
+            ],
+            "solution": "19, 40, 12, undefined. 5÷0 cannot have a real result since 0q cannot equal 5. Mastery: all four with reasoning.",
+            "outcome_ids": [
+              "M01-01.calculate"
+            ]
+          },
+          {
+            "id": "m01-01.exercise.3",
+            "prompt": "Express the same 0.075 m length in cm and mm. Explain what changes and what stays unchanged.",
+            "hints": [
+              "Multiply the numerical factor by 100 or 1000.",
+              "The reference scale changes, not physical length."
+            ],
+            "solution": "7.5 cm and 75 mm; the quantity is invariant, the reference and numerical factor both change. Mastery: both conversions and explanation.",
+            "outcome_ids": [
+              "M01-01.interpret"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m01-01.recall.1",
+            "prompt": "What characterises a rational number?",
+            "answer": "It is an integer ratio with nonzero denominator.",
+            "outcome_ids": [
+              "M01-01.classify"
+            ]
+          },
+          {
+            "id": "m01-01.recall.2",
+            "prompt": "Is 3.14 irrational because π is irrational?",
+            "answer": "No; 3.14=314/100 is rational, unlike exact π.",
+            "outcome_ids": [
+              "M01-01.classify"
+            ]
+          },
+          {
+            "id": "m01-01.recall.3",
+            "prompt": "Why is 0/0 undefined?",
+            "answer": "Every real q satisfies 0q=0, so no unique quotient is defined.",
+            "outcome_ids": [
+              "M01-01.calculate"
+            ]
+          },
+          {
+            "id": "m01-01.recall.4",
+            "prompt": "Compute 16÷4×2.",
+            "answer": "8, evaluating equal-precedence operations left to right.",
+            "outcome_ids": [
+              "M01-01.calculate"
+            ]
+          },
+          {
+            "id": "m01-01.recall.5",
+            "prompt": "What stays invariant when metres become millimetres?",
+            "answer": "The physical length and its dimension, not the numerical factor.",
+            "outcome_ids": [
+              "M01-01.interpret"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain rational versus irrational, why division by zero is undefined, and why using a length in mm as if it were in m can spoil engineering calculations. Mastery: accurate definitions, one nontrivial example, and a unit-consistency explanation.",
+        "limitations": "Real scalar arithmetic only; no formal irrationality proofs, floating-point analysis or complex numbers.",
+        "connection_ids": [
+          "edge.009",
+          "edge.012",
+          "edge.017",
+          "edge.018",
+          "edge.019",
+          "edge.020",
+          "edge.021",
+          "edge.022",
+          "edge.023"
         ]
       }
     },
@@ -503,7 +742,7 @@
         "M01-01"
       ],
       "authoring_type": "B",
-      "stage": "planned",
+      "stage": "authored",
       "estimated_minutes": 60,
       "estimate_status": "provisional",
       "introduced_concepts": [
@@ -557,12 +796,134 @@
         }
       ],
       "review": {
-        "scientific_status": "draft",
-        "publication_status": "unpublished",
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
         "independent_reviewer": null,
-        "checks": [],
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "ChatGPT (AI-assisted author/source check)",
+            "date": "2026-12-29",
+            "result": "pass",
+            "evidence": "OpenStax College Algebra §3.1; VIM measurement result; OpenStax Physics scientific methods; original examples and exercises; see docs/G6_PILOT_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "ChatGPT (AI-assisted author self-check)",
+            "date": "2026-12-29",
+            "result": "pass",
+            "evidence": "Solution reasoning and known-case arithmetic checked against the three outcomes. No independent review."
+          }
+        ],
         "limitations": [
-          "Outline only; no lesson content or scientific verification."
+          "Source check and self-check only; no human independent reviewer.",
+          "Original synthetic dataset and static plot; no real experiment, interpolation algorithm, regression fit, uncertainty estimates or dynamic-system validation.",
+          "Preview only; estimated learner effort and mastery remain unmeasured."
+        ]
+      },
+      "content": {
+        "motivating_question": "When a CFD or heating model draws a curve through measurements, is the curve the same thing as the observations?",
+        "explanation_ref": "src/lessons/m01-02.mdx",
+        "visual_model": "Original labelled static plot using invented temperatures with a separate model line and equivalent data table.",
+        "equations_and_assumptions": "A function assigns exactly one output per domain input; range consists of attained outputs. Synthetic model f(t)=20+3t on [0,4], t numerical min, output numerical °C. Residual reading minus model in K.",
+        "worked_example": "Five synthetic temperature readings and model predictions; domain, range, residual, extrapolation limits.",
+        "exercises": [
+          {
+            "id": "m01-02.exercise.1",
+            "prompt": "For f(x)=x² on [−3,2], and g(x)=1/(x+1) on its maximal real domain, give domain and range.",
+            "hints": [
+              "Does the square function attain zero within the interval?",
+              "For the reciprocal, which input is forbidden and which output is impossible?"
+            ],
+            "solution": "f domain [−3,2], range [0,9]. g domain all reals except −1; range all reals except 0. Mastery: both domain/range pairs with endpoint and excluded-value reasoning.",
+            "outcome_ids": [
+              "M01-02.identify"
+            ]
+          },
+          {
+            "id": "m01-02.exercise.2",
+            "prompt": "For h(t)=4−t on [0,3], make a table at t=0,1,2,3 and plot it on axes. Is the graph merely four dots if the stated domain is continuous?",
+            "hints": [
+              "Substitute each value in the rule.",
+              "A linear rule over a continuous interval contains all intermediate points."
+            ],
+            "solution": "Table (0,4),(1,3),(2,2),(3,1). Connect the endpoints by a straight segment; range [1,4]. Mastery: all four coordinates, labelled axes, and continuous segment with endpoints.",
+            "outcome_ids": [
+              "M01-02.represent"
+            ]
+          },
+          {
+            "id": "m01-02.exercise.3",
+            "prompt": "Invented speed readings at t=0,1,2 s are 1.1, 2.8, 5.2 m/s, while model v=1+2t predicts speed in m/s. Compute residuals (reading − model) and name a limitation of extrapolating to 20 s.",
+            "hints": [
+              "Compute predictions 1,3,5 first.",
+              "A good comparison within a short interval cannot establish behaviour far beyond it."
+            ],
+            "solution": "Residuals +0.1, −0.2, +0.2 m/s. Extrapolation assumes the same acceleration despite possible changed operating conditions; uncertainty also matters. Mastery: all residual signs and values and a specific limitation.",
+            "outcome_ids": [
+              "M01-02.critique"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m01-02.recall.1",
+            "prompt": "What makes a relation a function?",
+            "answer": "Each allowed input is assigned exactly one output.",
+            "outcome_ids": [
+              "M01-02.identify"
+            ]
+          },
+          {
+            "id": "m01-02.recall.2",
+            "prompt": "What distinguishes domain and range?",
+            "answer": "Domain is allowed inputs; range is attained outputs.",
+            "outcome_ids": [
+              "M01-02.identify"
+            ]
+          },
+          {
+            "id": "m01-02.recall.3",
+            "prompt": "For f(x)=3x+2, what is f(4)?",
+            "answer": "14, substituting 4 for x.",
+            "outcome_ids": [
+              "M01-02.represent"
+            ]
+          },
+          {
+            "id": "m01-02.recall.4",
+            "prompt": "Does a finite table uniquely specify a continuous function?",
+            "answer": "No, many rules can match the listed samples.",
+            "outcome_ids": [
+              "M01-02.represent"
+            ]
+          },
+          {
+            "id": "m01-02.recall.5",
+            "prompt": "What does agreement of model and observed points establish?",
+            "answer": "Agreement under the compared conditions, not proof of the model or its extrapolation.",
+            "outcome_ids": [
+              "M01-02.critique"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a graph is a representation of a model or observations, not proof. Derive a line's prediction and explain domain and range. Follow-up: what would you ask before using a temperature curve beyond its tested domain? Mastery: distinguish rules, samples, range, and physical limitations.",
+        "limitations": "Original synthetic dataset and static plot; no real experiment, interpolation algorithm, regression fit, uncertainty estimates or dynamic-system validation.",
+        "connection_ids": [
+          "edge.004",
+          "edge.005",
+          "edge.007",
+          "edge.010",
+          "edge.011",
+          "edge.023",
+          "edge.024",
+          "edge.025",
+          "edge.026",
+          "edge.027",
+          "edge.028",
+          "edge.029",
+          "edge.030",
+          "edge.031"
         ]
       }
     }

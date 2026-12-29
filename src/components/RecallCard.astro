@@ -1,0 +1,19 @@
+---
+const {q,lessonTitle,href}=Astro.props;
+---
+<article class="recall-card" data-recall-item={q.id}>
+ {lessonTitle&&<p class="small muted"><a href={href}>{lessonTitle}</a></p>}
+ <p class="recall-prompt">{q.prompt}</p>
+ <details class="recall-answer" data-answer><summary>Reveal answer</summary><p>{q.answer}</p>
+  <div data-review-actions hidden class="review-actions"><button type="button" class="button" data-rating="again">Again</button><button type="button" class="button primary" data-rating="remembered">Remembered</button></div>
+ </details>
+ <p class="small muted review-status" data-review-status aria-live="polite"></p>
+</article>
+<style>
+.recall-card{padding:.8rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.recall-prompt{font-weight:550;margin-bottom:.4rem}
+.recall-answer summary{color:var(--accent);cursor:pointer;padding:.6rem 0;min-height:44px;font-weight:550}
+.recall-answer p{font-size:.94rem;margin:.25rem 0 .7rem}
+.review-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.4rem}
+.review-status{margin:0}
+</style>
