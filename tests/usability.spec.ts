@@ -89,3 +89,25 @@ for(const width of [375,1280]){
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
  });
 }
+for(const width of [375,1280]){
+ test('trace a mechanical prerequisite through the map at '+width,async({page})=>{
+  await page.setViewportSize({width,height:812});
+  await page.goto('/atlas/');
+  await page.getByRole('link',{name:/Mechanical engineering map/}).click();
+  const current=page.locator('[data-subject]:visible');
+  await expect(current).toHaveCount(1);
+  await expect(current.locator('h2')).toHaveText('Thermodynamics');
+  await current.locator('summary').filter({hasText:'Controls'}).first().click();
+  await expect(current.getByText(/heated tank/)).toBeVisible();
+  await current.getByRole('link',{name:/Trace controls/}).click();
+  await expect(current.locator('h2')).toContainText('Control');
+  await page.goBack();
+  await expect(current.locator('h2')).toHaveText('Thermodynamics');
+  for(const node of await page.locator('[data-node]').all()){
+   await node.click();
+   await expect(node).toHaveAttribute('aria-current','true');
+   await expect(current.locator('.local-links details').first()).toBeVisible();
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  }
+ });
+}

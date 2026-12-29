@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import {groups,slotHref,slotById,pilotById} from '../../lib/curriculum';
+const points = [
+ ['P02','Physics',16,17,'#90bfff'],['E04','Thermodynamics',50,15,'#ffb077'],['C09','Controls',84,17,'#c7abff'],
+ ['E03','Mechanics',27,48,'#84dcd4'],['E05','Fluid mechanics',66,48,'#78caff'],
+ ['E07','Machine design',14,80,'#afc6ff'],['E08','Manufacturing',49,80,'#ffba98'],['E06','Heat transfer',84,80,'#ff927a']
+] as const;
+const subjects=points.map(([id,label,x,y,color])=>({...groups.find(g=>g.id===id)!,label,x,y,color}));
+const why:Record<string,string>={
+ 'P02-E03':'A free-body diagram isolates the forces you need to apply Newton’s laws.',
+ 'P02-E04':'Work transfers energy across the boundary you draw around a system.',
+ 'P02-E05':'Pressure and density describe the local state of a fluid.',
+ 'P02-E07':'The motion of a linkage follows from the velocities and accelerations of its parts.',
+ 'E03-E05':'Balancing forces on a submerged body lets you compare buoyancy with weight.',
+ 'E03-E07':'The constraints on rigid bodies determine how the parts of a mechanism can move.',
+ 'E03-E08':'A material’s response to loading helps determine how it can be shaped.',
+ 'E04-E05':'A control volume lets you track the mass and energy carried by flowing fluid.',
+ 'E04-E06':'An energy balance tells you how much heat must cross a boundary. Heat transfer explains the rate.',
+ 'E04-C09':'For a heated tank, the net energy entering sets the rate of energy storage. That rate helps predict the temperature response to a change in heater power.',
+ 'E05-E06':'Flow speed and viscosity affect the boundary layer that carries heat away from a surface.',
+ 'E05-E07':'The viscosity of the lubricant influences the forces in a bearing.',
+ 'E06-E08':'Heat conduction influences the temperature field around a weld.'
+};
+const links=subjects.flatMap(a=>subjects.filter(b=>a!==b).flatMap(b=>{
+ const pairs=b.slots.flatMap(s=>s.prerequisites.filter(p=>p.startsWith(a.id+'-')).map(p=>[p,s.id]));
+ if(!pairs.length)return [];
+ const reason=why[a.id+'-'+b.id];if(!reason)throw Error('Missing relationship explanation');
+ return [{a,b,reason,pairs}];
+}));
+---
+<Base title="Mechanical engineering atlas">
+ <header class="mast"><div><a href="/atlas/">← Knowledge atlas</a><h1>Mechanical engineering</h1></div><p class="muted">Choose a subject to trace its prerequisites and see where you’ll use it.</p></header>
+ <div class="explorer">
+  <div class="stage">
+   <div class="sky" role="group" aria-label="Mechanical subjects">
+    <canvas aria-hidden="true" data-links={JSON.stringify(links.map(l=>[l.a.id,l.b.id]))}></canvas>
+    {subjects.map(s=><a href={'#'+s.id} data-node={s.id} data-color={s.color} style={'--x:'+s.x+'%;--y:'+s.y+'%;--c:'+s.color}><span>{s.label}</span></a>)}
+   </div>
+   <div class="legend"><span>Prerequisite</span><span class="active">Selected</span><span>Builds on it</span></div>
+  </div>
+  <div class="inspector" aria-live="polite">
+   {subjects.map(s=><section id={s.id} data-subject>
+    <div class="eyebrow">{s.id}  /  {s.slots.length} planned lessons</div>
+    <h2>{s.title}</h2>
+    <div class="local-links">{links.filter(l=>l.a===s||l.b===s).sort((l,r)=>Number(l.a===s)-Number(r.a===s)).map(l=>{
+     const prior=l.b===s, other=prior?l.a:l.b;
+     return <details>
+      <summary><span>{prior?'Builds on':'Leads to'}</span> {other.label}</summary>
+      <p>{l.reason}</p>
+      <a href={'#'+other.id}>Trace {other.label.toLowerCase()} →</a>
+      <ul>{l.pairs.map(([start,end])=><li><a href={slotHref(start)}>{slotById.get(start)?.title}</a> → <a href={slotHref(end)}>{slotById.get(end)?.title}</a></li>)}</ul>
+     </details>
+    })}</div>
+    <details class="lessons"><summary>Explore all {s.slots.length} lessons</summary>
+     <p>These lessons are planned. Select one to see its prerequisites.</p>
+     {s.slots.map(slot=><details><summary>{slot.title}</summary>
+       <p>Study first</p><ul>{slot.prerequisites.map(id=><li><a href={slotHref(id)}>{slotById.get(id)?.title}</a> · {pilotById.has(id)?'Available':'Planned'}</li>)}</ul>
+       <a href={slotHref(slot.id)}>View {slot.id} in curriculum →</a>
+     </details>)}
+    </details>
+   </section>)}
+  </div>
+ </div>
+ <p class="small muted foot">{subjects.length} subjects · {links.length} connections · Each line represents at least one lesson prerequisite. <a href="/curriculum/">Full curriculum</a> · <a href="/atlas/">Search foundational concepts</a></p>
+</Base>
+<script>
+ import {createMap} from '../../lib/mechanical-map';
+ createMap();
+</script>
+<style>
+.mast{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:1.55rem 0 1.3rem}
+.mast a{font-size:.86rem;text-decoration:none}.mast h1{font-size:clamp(2rem,4vw,3.35rem);margin:.35rem 0 0}
+.mast p{max-width:38ch;font-size:.95rem;margin:0}
+.explorer{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(320px,1fr);gap:1.65rem;align-items:start}
+.stage{background:radial-gradient(ellipse at 42% 34%,#132a45,#071222 75%);border-radius:16px;overflow:hidden}
+.sky{position:relative;height:clamp(400px,36vw,540px)}
+canvas{width:100%;height:100%;display:block}
+.sky a{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-40%);height:25%;display:flex;align-items:end;color:#f0f7ff;text-decoration:none;font-size:clamp(.78rem,1.1vw,.94rem);white-space:nowrap;min-width:85px;justify-content:center}
+.sky a span{line-height:1.25;padding:.28rem .42rem;border-radius:6px;background:#091628ed}
+.sky a[aria-current] span,.sky a:hover span{background:var(--c);color:#091628;font-weight:600}
+.sky a:focus-visible{outline-color:white}
+.legend{display:flex;gap:1.2rem;justify-content:center;align-items:center;color:#e3ecff;padding:.65rem .3rem 1rem;font-size:.78rem}
+.legend span{display:flex;align-items:center;gap:.4rem}
+.legend span:before{content:'';display:block;width:18px;border-top:2px dashed #7ad8fc}
+.legend .active:before{width:10px;height:10px;border:1px solid white;border-radius:50%}
+.legend span:last-child:before{border-top:2px solid #ffc791}
+.inspector{max-height:calc(clamp(400px,36vw,540px) + 46px);overflow:auto;padding-right:.5rem}
+section{padding:.75rem 0 1.3rem;scroll-margin-top:1rem}
+h2{font-size:clamp(1.6rem,2.2vw,2rem);overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);font-size:.89rem}
+summary{padding:.78rem 0;cursor:pointer;font-weight:580;line-height:1.45}
+summary span{color:var(--muted);font-weight:430}
+details[open]>summary,.lessons>summary{color:var(--accent)}
+details p{margin:0 0 .65rem}
+ul{padding-left:1rem;font-size:.82rem}li{margin:.45rem 0}
+.foot{margin-top:1rem}
+@media(max-width:900px){.explorer{grid-template-columns:1fr;gap:.8rem}.inspector{max-height:none;overflow:visible}.mast{display:block}.mast p{margin:.5rem 0;max-width:none}.sky{height:410px}}
+@media(max-width:560px){.mast{margin:1rem 0}.mast h1{font-size:1.8rem}.mast p{font-size:.87rem}.sky{height:354px}.sky a{font-size:clamp(.66rem,3vw,.79rem);min-width:0;height:22%}.sky a span{padding:.23rem .15rem}.legend{gap:.65rem;font-size:.68rem}.legend span:before{width:12px}.legend span{gap:.24rem}.sky a[data-node=E07]{left:17%}.sky a[data-node=E06]{left:83%}}
+</style>
