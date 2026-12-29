@@ -1,0 +1,30 @@
+name: Atlas integrity
+on:
+  push:
+    paths:
+      - 'curriculum/**'
+      - 'schemas/**'
+      - 'scripts/**'
+      - 'requirements-atlas.txt'
+      - '.github/workflows/atlas-integrity.yml'
+  pull_request:
+    paths:
+      - 'curriculum/**'
+      - 'schemas/**'
+      - 'scripts/**'
+      - 'requirements-atlas.txt'
+      - '.github/workflows/atlas-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-atlas.txt
+      - run: python scripts/check_atlas.py
+      - run: python -m unittest discover -s scripts -p 'test_atlas.py' -v
