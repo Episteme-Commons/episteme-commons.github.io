@@ -7,32 +7,45 @@ const lessons=pilotLessons.filter(l=>l.stage==='authored');
 const total=lessons.reduce((s,l)=>s+l.estimated_minutes,0);
 ---
 <Base title="My study desk">
- <div class="page-intro"><span class="eyebrow">Learning workspace</span><h1>My study desk</h1><p class="lead">Study, recall, and learn from mistakes. Your self-marked progress and notes stay in this browser; no login or sync.</p></div>
+ <div class="page-intro"><h1>My study desk</h1>
+ <nav class="jump" aria-label="Study desk shortcuts"><a href="#review-queue">Review cards</a><a href="#journal">Error journal</a><a href="#progress">Progress</a><a href="#backup">Export</a></nav>
+ </div>
  <div data-dashboard>
   <p class="notice" data-study-warning hidden>Local storage is unavailable or the saved record is unreadable. Study and paper recall still work, but progress will not be saved.</p>
   <noscript><p class="notice">JavaScript is off. You can read every lesson and reveal recall answers, but progress and notes cannot be saved.</p></noscript>
   <p role="status" data-study-feedback class="small muted"></p>
-  <section class="panel study-overview">
-   <h2>Pilot progress</h2><p data-study-count>0 of {lessons.length} lessons marked studied</p><progress aria-label="Lessons marked studied" data-study-progress max={lessons.length} value="0"></progress>
-   <p class="small muted">{total} min estimated first pass · Study at your own pace. A completed mark is not assessed mastery.</p>
-   <ul class="study-lessons">{lessons.map(l=><li data-progress-id={l.id}><div><a href={lessonHref(l.id)}>{l.title}</a><span class="small muted">{l.id} · {l.estimated_minutes} min estimate</span></div><span class="status" data-progress-status>Not yet studied</span></li>)}</ul>
-  </section>
-  <section class="section"><div class="section-head"><h2 id="review-queue" tabindex="-1">Recall queue</h2><span class="small muted" data-queue-count>{lessons.reduce((s,l)=>s+(l.content?.recall.length??0),0)} new</span></div>
-   <p>Recall the answer before revealing it. Rate it honestly: “Again” resets to tomorrow; “Remembered” advances to the next interval once due (1, 3, 7, 14, 30 days). Early repeat ratings do not postpone the deadline.</p>
-   <label class="show-scheduled"><input type="checkbox" data-show-scheduled/> Show scheduled reviews, too</label>
-   <p class="notice" data-queue-empty hidden>No cards due or new. Come back on your next review date.</p>
-   {lessons.flatMap(l=>l.content?.recall.map(q=><RecallCard q={q} lessonTitle={l.title} href={lessonHref(l.id)+'#recall'}/>)??[])}
-  </section>
-  <section class="section" id="journal"><h2>Error journal</h2><p>Record the reasoning that went wrong and what you would do differently. Keep private or identifying details out of your notes, especially if you export them.</p>
+  <div class="desk-grid">
+   <div class="desk-main">
+   <section class="review-box"><div class="section-head"><h2 id="review-queue" tabindex="-1">Recall queue</h2><span class="small muted" data-queue-count>25 new</span></div>
+    <div data-queue-controls hidden>
+     <label for="queue-filter" class="small">Review by lesson</label>
+     <select class="field" id="queue-filter"><option value="">All lessons</option>{lessons.map(l=><option value={l.id}>{l.title}</option>)}</select>
+     <label class="show-scheduled small"><input type="checkbox" data-show-scheduled/> Show scheduled reviews, too</label>
+    </div>
+    <p class="notice" data-queue-empty hidden>No cards due or new in this selection.</p>
+    <div class="panel" data-deck>
+     {lessons.flatMap(l=>l.content?.recall.map(q=><RecallCard q={q} lessonTitle={l.title} href={lessonHref(l.id)+'#recall'}/>)??[])}
+     <div class="deck-nav" hidden><button type="button" class="button" data-prev>Previous</button><span class="small" data-place aria-live="polite"></span><button type="button" class="button" data-next>Next</button></div>
+    </div>
+    <details class="schedule"><summary>How to review</summary><p>Answer from memory, then reveal and rate. Due cards come first. “Again” resets the card to tomorrow. “Remembered” uses intervals of 1, 3, 7, 14 and 30 days. Early successes keep their current deadline.</p></details>
+   </section>
+  <section class="section" id="journal"><h2>Error journal</h2><p>Notes stay in this browser. Anyone with access to this profile can read them.</p>
    <form data-journal-form class="panel journal-form" hidden>
     <label for="journal-lesson">Lesson</label><select class="field" id="journal-lesson" name="lesson">{lessons.map(l=><option value={l.id}>{l.title}</option>)}</select>
     <label for="journal-error">My mistake or misconception</label><textarea class="field" id="journal-error" name="error" required maxlength="1000" rows="3"></textarea>
     <label for="journal-correction">Correct reasoning or next action</label><textarea class="field" id="journal-correction" name="correction" required maxlength="1000" rows="3"></textarea>
     <button class="button primary" type="submit">Save entry</button>
    </form>
-   <div data-journal-list class="journal-list"></div>
+   <p data-journal-status role="status"></p><div data-journal-list class="journal-list"></div>
   </section>
-  <section class="section"><h2>Study record</h2><p class="muted">Clearing browser data or switching browsers will lose or separate your study record. Export a JSON copy for your own records; importing and cross-device sync are not part of this pilot.</p><button class="button" type="button" data-export disabled>Export study record</button></section>
+  </div>
+  <section class="panel study-overview" id="progress">
+   <h2>Lessons</h2><p data-study-count>0 of {lessons.length} lessons marked studied</p><progress aria-label="Lessons marked studied" data-study-progress max={lessons.length} value="0"></progress>
+   <p class="small muted">{total} min estimated first pass · Self-reported progress</p>
+   <ul class="study-lessons">{lessons.map(l=><li data-progress-id={l.id}><div><a href={lessonHref(l.id)}>{l.title}</a><span class="small muted">{l.id} · {l.estimated_minutes} min estimate</span></div><span class="status" data-progress-status>Not yet studied</span></li>)}</ul>
+  </section>
+  </div>
+  <section class="section" id="backup"><h2>Study record</h2><p class="muted">Clearing browser data or switching browsers will lose or separate your study record. Export your progress, ratings and journal as JSON. Exercise drafts are stored separately and excluded. Importing and cross-device sync are not part of this pilot.</p><button class="button" type="button" data-export disabled>Export study record</button></section>
  </div>
  <StudyClient />
 </Base>
@@ -42,4 +55,16 @@ const total=lessons.reduce((s,l)=>s+l.estimated_minutes,0);
 .show-scheduled{display:flex;align-items:center;gap:.5rem;min-height:44px}.show-scheduled input{width:1.15rem;height:1.15rem;accent-color:var(--accent)}
 .journal-form{display:grid;gap:.55rem;max-width:750px}.journal-form label{font-size:.9rem;font-weight:600}.journal-form textarea{font:inherit;resize:vertical;min-height:5rem}.journal-form button{justify-self:start}
 .journal-list{display:grid;gap:.75rem;margin-top:1rem}.journal-list :global(article){overflow-wrap:anywhere}.journal-list :global(h3){font-size:1.1rem}
+
+.page-intro{padding:1.75rem 0 1.25rem}.page-intro h1{margin-bottom:.55rem}.jump{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;font-size:.93rem}.jump a{padding:.35rem 0}
+.desk-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.3rem,4vw,4rem);align-items:start}
+.desk-main{min-width:0}.study-overview{position:sticky;top:6rem}
+[data-deck] :global(.recall-card){padding-top:0;border-bottom:0}
+[data-deck] :global(.recall-prompt){font:520 1.45rem/1.35 var(--serif)}
+.deck-nav{display:flex;align-items:center;justify-content:space-between;gap:.25rem;padding-top:.85rem;border-top:1px solid var(--line)}
+.deck-nav .button{padding:.35rem .7rem}.deck-nav button:disabled{color:var(--muted);background:var(--paper)}
+.schedule{font-size:.87rem;margin:.9rem 0}.schedule summary{cursor:pointer;color:var(--accent);padding:.5rem 0}
+#queue-filter,.journal-form select{min-width:0;max-width:100%;text-overflow:ellipsis}
+.journal-form{grid-template-columns:minmax(0,1fr)}
+@media(max-width:850px){.desk-grid{grid-template-columns:minmax(0,1fr)}.study-overview{position:static}.page-intro{padding:1rem 0 .65rem}.jump{font-size:.85rem;gap:.5rem .85rem}.section-head{margin-bottom:.45rem}.section{padding:1.35rem 0}.deck-nav .button{padding:.4rem .55rem}}
 </style>

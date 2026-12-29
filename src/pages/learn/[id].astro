@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Math from '../../components/Math.astro';
+import QuickCheck from '../../components/QuickCheck.astro';
 import SourceList from '../../components/SourceList.astro';
 import LessonPractice from '../../components/LessonPractice.astro';
 import StudyClient from '../../components/StudyClient.astro';
@@ -16,47 +16,94 @@ if(authored&&(!content||!ArticleBody))throw new Error('Authored lesson lacks a r
 const index=pilotLessons.findIndex(l=>l.id===lesson.id);
 const prev=pilotLessons[index-1],next=pilotLessons[index+1];
 const edges=relationships.filter(e=>lesson.introduced_concepts.includes(e.from)||lesson.introduced_concepts.includes(e.to));
-const toc=[['outcomes','Learning outcomes'],['prerequisites','Prerequisites'],['concepts','Key concepts'],['connections','Connections'],['sources','References']];
-const mathSample=lesson.id==='F00-03'&&!authored;
 const reviewRecord=lesson.id==='F00-03'?'G5_F00-03_REVIEW.md':lesson.id==='F00-01'?'G4_F00-01_REVIEW.md':'G6_PILOT_REVIEW.md';
-if(authored){toc.splice(2,0,['lesson','Explanation & worked example']);toc.splice(toc.length-1,0,['exercises','Independent exercises'],['recall','Retrieval practice'],['oral','Oral interview challenge']);toc.push(['review','Review status'])}
-if(authored&&lesson.id==='F00-03')toc.splice(3,0,['laboratory','Interactive laboratory']);
-if(mathSample)toc.splice(3,0,['math-sample','Equation rendering sample']);
+const videos={
+ 'F00-01':['Lt3FuRpQNmE','Observation vs Inference','Liz Meredith'],
+ 'F00-02':['DN2KGkJBq9c','Converting units','The Organic Chemistry Tutor'],
+ 'F00-03':['c2KhOBz3y7s','Checking equations with dimensions','Khan Academy India'],
+ 'M01-01':['cLP7INqs3JM','Rational and irrational numbers','Khan Academy'],
+ 'M01-02':['kvGsIo1TmsM','What is a function?','Khan Academy']
+};
+const video=videos[lesson.id];
+const steps=[['lesson','Learn'],['exercises','Practice'],['recall','Recall'],['oral','Interview']];
 ---
 <Base title={lesson.title}>
  <div class="reader">
   <aside class="reader-sidebar" aria-label="Lesson navigation">
-    <details open id="reader-nav"><summary>Pilot lessons</summary><nav aria-label="Pilot lesson navigation"><ul>{pilotLessons.map(l=><li><a href={lessonHref(l.id)} aria-current={l.id===lesson.id?'page':undefined}><span class="mono">{l.id}</span><span>{l.title}</span></a></li>)}</ul><a href="/curriculum/" class="small back-curriculum">← Full curriculum</a></nav></details>
+    <details id="reader-nav"><summary>All five lessons</summary><nav aria-label="Pilot lesson navigation"><ul>{pilotLessons.map(l=><li><a href={lessonHref(l.id)} aria-current={l.id===lesson.id?'page':undefined}><span class="mono">{l.id}</span><span>{l.title}</span></a></li>)}</ul><a href="/curriculum/" class="small back-curriculum">← Full curriculum</a></nav></details>
   </aside>
   <article class="lesson-article" data-lesson-id={lesson.id}>
-    <div class="breadcrumb"><a href="/curriculum/">Curriculum</a><span aria-hidden="true">/</span><a href={'/curriculum/#'+lesson.id.slice(0,3).toLowerCase()}>{moduleTitles[lesson.id.slice(0,3)]}</a><span aria-hidden="true">/</span><span>{lesson.id}</span></div>
-    <div class="lesson-meta"><span class="mono muted">{lesson.id}</span><span class="status pilot">{authored?'Lesson preview':'Draft outline'}</span><span class="small muted">{lesson.estimated_minutes} min estimate</span></div>
+    <div class="lesson-meta"><span class="mono muted">Lesson {index+1} of {pilotLessons.length}</span><span class="small muted">{lesson.estimated_minutes} min estimate</span><a class="small" href="#review">Lesson preview</a></div>
     <h1>{lesson.title}</h1>
-    {authored?<p class="notice">Lesson preview · {lesson.review.scientific_status.replaceAll('-',' ')}. Technical verification and independent review remain pending. {lesson.id==='F00-01'?'The example uses synthetic data.':lesson.id==='F00-03'?'The laboratory checks dimensions only; it is not a validated engineering calculator.':'Examples are original teaching illustrations.'}</p>:<p class="notice">This is a planned lesson outline, not a complete or scientifically verified lesson. Exercises, explanations and solutions will be added in later milestones.</p>}
-    {authored&&content&&<p class="motivating-question">{content.motivating_question}</p>}
-    <section id="outcomes"><h2>Learning outcomes</h2><p class="muted small">{authored?'What you should be able to do after studying this lesson.':'What you should be able to do after the completed lesson.'}</p><ol class="outcomes">{lesson.outcomes.map(o=><li><span class="level">{o.level}</span><h3>{o.action}</h3><div class="evidence"><strong>Evidence task</strong><p>{o.evidence_task}</p></div></li>)}</ol></section>
-    <section id="prerequisites"><h2>Prerequisites</h2>{lesson.prerequisites.length?<ul class="plain-list">{lesson.prerequisites.map(id=><li><span class="module-code">{id}</span> <a href={slotHref(id)}>{slotById.get(id)?.title}</a> <span class="status">{pilotById.get(id)?.stage==='authored'?'Preview':pilotById.has(id)?'Outline':'Planned'}</span></li>)}</ul>:<p>No prerequisite lesson is specified for this starting point.</p>}</section>
-    {authored&&ArticleBody&&<section id="lesson" class="authored-prose"><h2>Explanation &amp; worked example</h2><ArticleBody /></section>}
-    <section id="concepts"><h2>Key concepts</h2><div class="concept-list">{lesson.introduced_concepts.map(id=>{const c=conceptById.get(id);return c&&<div class="concept-item"><h3><a href={conceptHref(id)}>{c.title}</a></h3><p>{c.definition}</p></div>})}</div>{lesson.revisited_concepts.length>0&&<div class="revisited"><h3>Revisited concepts</h3><ul>{lesson.revisited_concepts.map(id=><li><a href={conceptHref(id)}>{conceptById.get(id)?.title}</a></li>)}</ul></div>}</section>
-    {mathSample&&<section id="math-sample"><h2>Equation rendering sample</h2><div class="panel math-panel"><Math tex={String.raw`[v]=\frac{L}{T}=L\,T^{-1}`} display={true}/><p class="small muted">Illustrative typography sample: a speed dimension has length divided by time. Not a complete derivation.</p></div></section>}
-    <section id="connections"><h2>Connections</h2><div class="edge-list">{edges.map(e=><details><summary><span class="edge-type">{relationNames[e.type]}</span><span>{conceptById.get(e.from)?.title} → {conceptById.get(e.to)?.title}</span></summary><div class="edge-body"><p>{e.reason}</p><p><strong>Conditions and limits:</strong> {e.conditions}</p><p class="small"><strong>Sources:</strong> {e.source_ids.map((id,i)=><>{i>0&&', '}<a href={sourceById.get(id)?.url}>{sourceById.get(id)?.author}</a></>)}</p><a class="small" href={conceptHref(e.to)}>Open target concept in atlas →</a></div></details>)}</div></section>
+    <nav class="step-nav" aria-label="Study steps">{steps.map(([id,label])=><a href={'#'+id}>{label}</a>)}</nav>
+    <div id="lesson" data-step>
+     <QuickCheck id={lesson.id}/>
+     <div class="support">
+      <a href={'https://www.youtube.com/watch?v='+video[0]} target="_blank" rel="noopener noreferrer">Watch · {video[1]} ↗</a>
+      <span class="small muted">{video[2]} on YouTube</span>
+      {lesson.id==='F00-03'&&<a href="#laboratory">Open the equation lab →</a>}
+     </div>
+     <section class="authored-prose"><h2 class="sr-only">Explanation &amp; worked example</h2><ArticleBody /></section>
+     <a class="button primary" href="#exercises">Try the exercises →</a>
+    </div>
     {authored&&content&&<LessonPractice exercises={content.exercises} recall={content.recall} oral={content.oral_challenge} outcomes={lesson.outcomes}/>}
+    <div class="finish" data-finish>
+     <p class="small muted">Mark this lesson studied after your attempt. You can revisit each section anytime.</p>
+     <button type="button" class="button primary" data-mark-complete={lesson.id} aria-pressed="false" hidden>Mark lesson studied</button>
+     <div class="reader-bottom">
+      {prev&&<a rel="prev" href={lessonHref(prev.id)}>← {prev.title}</a>}
+      {next?<a class="button" rel="next" href={lessonHref(next.id)}>{next.title} →</a>:<a class="button" href="/study/">Go to my study desk →</a>}
+     </div>
+    </div>
+    <p role="status" data-study-feedback class="small muted"></p>
+    <p class="notice" data-study-warning hidden>Local storage is unavailable or the saved record cannot be read. Use the paper version. Progress cannot be saved.</p>
+    <div class="tools">
+     <a href={'/study/?lesson='+lesson.id+'#journal'}>Log a mistake</a>
+     <a href="/study/">My study desk</a>
+    </div>
+    <details class="notes"><summary>Goals and prerequisites</summary>
+    <section id="prerequisites"><h2>Prerequisites</h2>{lesson.prerequisites.length?<ul class="plain-list">{lesson.prerequisites.map(id=><li><span class="module-code">{id}</span> <a href={slotHref(id)}>{slotById.get(id)?.title}</a> <span class="status">{pilotById.get(id)?.stage==='authored'?'Preview':pilotById.has(id)?'Outline':'Planned'}</span></li>)}</ul>:<p>No prerequisite lesson is specified for this starting point.</p>}</section>
+    <section id="outcomes"><h2>Learning outcomes</h2><p class="muted small">{authored?'What you should be able to do after studying this lesson.':'What you should be able to do after the completed lesson.'}</p><ol class="outcomes">{lesson.outcomes.map(o=><li><span class="level">{o.level}</span><h3>{o.action}</h3><div class="evidence"><strong>Evidence task</strong><p>{o.evidence_task}</p></div></li>)}</ol></section>
+    </details>
+    <details class="notes"><summary>Key concepts and how they connect</summary>
+    <section id="concepts"><h2>Key concepts</h2><div class="concept-list">{lesson.introduced_concepts.map(id=>{const c=conceptById.get(id);return c&&<div class="concept-item"><h3><a href={conceptHref(id)}>{c.title}</a></h3><p>{c.definition}</p></div>})}</div>{lesson.revisited_concepts.length>0&&<div class="revisited"><h3>Revisited concepts</h3><ul>{lesson.revisited_concepts.map(id=><li><a href={conceptHref(id)}>{conceptById.get(id)?.title}</a></li>)}</ul></div>}</section>
+    <section id="connections"><h2>Connections</h2><div class="edge-list">{edges.map(e=><details><summary><span class="edge-type">{relationNames[e.type]}</span><span>{conceptById.get(e.from)?.title} → {conceptById.get(e.to)?.title}</span></summary><div class="edge-body"><p>{e.reason}</p><p><strong>Conditions and limits:</strong> {e.conditions}</p><p class="small"><strong>Sources:</strong> {e.source_ids.map((id,i)=><>{i>0&&', '}<a href={sourceById.get(id)?.url}>{sourceById.get(id)?.author}</a></>)}</p><a class="small" href={conceptHref(e.to)}>Open target concept in atlas →</a></div></details>)}</div></section>
+    </details>
+    <details class="notes"><summary>Sources and review status</summary>
     <section id="sources"><h2>References</h2><SourceList ids={lesson.source_ids}/></section>
     {authored&&content&&<section id="review"><h2>Review status</h2><p><strong>Scientific status:</strong> {lesson.review.scientific_status.replaceAll("-"," ")}. <strong>Publication status:</strong> {lesson.review.publication_status}.</p><p>{content.limitations}</p><ul>{lesson.review.limitations.map(t=><li>{t}</li>)}</ul><p class="small"><a href={'https://github.com/Episteme-Commons/episteme-commons.github.io/blob/main/docs/'+reviewRecord}>Review record and source checks</a></p></section>}
-    <section class="panel"><h2>Study progress</h2><p class="small muted">Mark this lesson studied after attempting its exercises; this is a self-report, not assessed mastery.</p><button type="button" data-mark-complete={lesson.id} aria-pressed="false" class="button primary" hidden>Mark lesson studied</button> <a class="button" href="/study/">My study desk</a><p role="status" data-study-feedback class="small muted"></p><p class="notice" data-study-warning hidden>Local storage is unavailable or the saved record cannot be read. Use the paper version; progress cannot be saved.</p></section><div class="reader-bottom">{prev?<a class="button" rel="prev" href={lessonHref(prev.id)}>← {prev.title}</a>:<a class="button" href="/curriculum/">← Curriculum</a>}{next&&<a class="button primary" rel="next" href={lessonHref(next.id)}>{next.title} →</a>}</div>
+    </details>
   </article>
-  <aside class="toc" aria-label="Article navigation"><h2>On this page</h2><nav aria-label="Article outline"><ul>{toc.map(([id,label])=><li><a href={'#'+id}>{label}</a></li>)}</ul></nav></aside>
  </div>
  <StudyClient />
 </Base>
 <script>
- const lesson=document.querySelector<HTMLElement>('[data-lesson-id]');
- if(lesson?.dataset.lessonId)try{localStorage.setItem('episteme.lastOutline',lesson.dataset.lessonId)}catch{}
- const nav=document.querySelector<HTMLDetailsElement>('#reader-nav');
- if(matchMedia('(max-width: 850px)').matches&&nav)nav.open=false;
+ const lesson=document.querySelector<HTMLElement>('[data-lesson-id]')!;
+ const id=lesson.dataset.lessonId!;
+ try{localStorage.setItem('episteme.lastOutline',id)}catch{}
+ const nav=document.querySelector<HTMLDetailsElement>('#reader-nav')!;
+ const wide=matchMedia('(min-width: 851px)');
+ nav.open=wide.matches;wide.addEventListener('change',()=>nav.open=wide.matches);
+ const panes=[...lesson.querySelectorAll<HTMLElement>('[data-step]')];
+ const links=[...lesson.querySelectorAll<HTMLAnchorElement>('.step-nav a')];
+ function go(move:boolean){
+  const target=document.getElementById(location.hash.slice(1));
+  const section=target?.closest<HTMLElement>('[data-step]')??panes[0];
+  const info=target?.closest<HTMLDetailsElement>('.notes');
+  if(info)info.open=true;
+  panes.forEach(x=>x.hidden=x!==section);
+  lesson.querySelector<HTMLElement>('[data-finish]')!.hidden=section.id!=='oral';
+  links.forEach(a=>a.hash==='#'+section.id?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'));
+  try{localStorage.setItem('episteme.step.'+id,section.id)}catch{}
+  if(move&&target){
+    const focus=info||section!==target?target:section;
+    focus.tabIndex=-1;focus.focus({preventScroll:true});focus.scrollIntoView({block:'start',behavior:'instant'});
+  }
+ }
+ go(Boolean(location.hash));window.addEventListener('hashchange',()=>go(true));
 </script>
 <style>
-.reader{display:grid;grid-template-columns:224px minmax(0,1fr) 155px;gap:clamp(1.4rem,3vw,2.7rem);align-items:start;padding-top:2rem}
+.reader{display:grid;grid-template-columns:218px minmax(0,780px);gap:clamp(1.4rem,3vw,2.7rem);align-items:start;justify-content:center;padding-top:1.55rem}
 .reader-sidebar,.toc{position:sticky;top:96px;font-size:.85rem}
 .reader-sidebar details{border-right:1px solid var(--line);padding-right:1rem}
 .reader-sidebar summary{font-weight:600;cursor:pointer;margin-bottom:.6rem;min-height:44px;display:list-item;padding:.6rem 0}
@@ -72,7 +119,7 @@ if(mathSample)toc.splice(3,0,['math-sample','Equation rendering sample']);
 .toc a:hover{text-decoration:underline;color:var(--accent)}
 .lesson-article{min-width:0;max-width:74ch;margin:0 auto;width:100%}
 .lesson-meta{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.75rem}
-.lesson-article h1{font-size:clamp(2.2rem,4vw,3.8rem);line-height:1.07}
+.lesson-article h1{font-size:clamp(1.95rem,3.5vw,3.15rem);line-height:1.08;margin-bottom:.9rem}
 .lesson-article section{padding:1.8rem 0 0;margin-top:1.8rem;border-top:1px solid var(--line)}
 .lesson-article h2{margin-bottom:.65rem}
 .outcomes{list-style:none;padding:0;margin:0;counter-reset:outcome}
@@ -99,4 +146,37 @@ if(mathSample)toc.splice(3,0,['math-sample','Equation rendering sample']);
 .reader-bottom{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
 @media(max-width:1100px){.reader{grid-template-columns:195px minmax(0,1fr)}.toc{grid-column:2;grid-row:1;position:static;border:0;padding:0;align-self:start;display:none}.lesson-article{grid-column:2}}
 @media(max-width:850px){.reader{grid-template-columns:1fr;padding-top:1rem;gap:1.2rem}.reader-sidebar{position:static}.reader-sidebar details{border:1px solid var(--line);border-radius:8px;padding:.2rem 1rem;background:var(--panel)}.reader-sidebar summary{margin:0}.lesson-article{grid-column:1}.toc{display:none}.lesson-article section{margin-top:1.5rem;padding-top:1.5rem}.reader-bottom .button{width:100%;text-align:center}}
+
+.step-nav{display:flex;align-items:center;gap:1.3rem;position:sticky;top:76px;z-index:3;background:var(--paper);border-bottom:1px solid var(--line);margin-bottom:1.2rem}
+.step-nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:550;padding:.7rem 0}
+.step-nav a[aria-current]{color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+.lecture{min-width:0}.tools,.support{display:flex;align-items:baseline;gap:.45rem 1rem;flex-wrap:wrap;font-size:.91rem}
+.tools{margin:1.75rem 0 .8rem}.support{margin-bottom:1.7rem}
+.notes{border-top:1px solid var(--line)}.notes>summary{cursor:pointer;padding:.85rem 0;font-weight:550;font-size:.93rem}
+.lesson-article section,.lesson-article :global([data-step]),.lesson-article :global(#laboratory){scroll-margin-top:3rem}
+.lesson-article .authored-prose{margin:0;padding:0;border:0}
+.finish{margin-top:1rem}
+.reader-bottom{align-items:center}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1000px){.reader-sidebar{top:75px}.step-nav{top:64px}}
+@media(max-width:850px){.reader{gap:.65rem;padding-top:.45rem}.reader-sidebar summary{margin:0;padding:.6rem 0;font-size:.84rem}.reader-sidebar details{padding:0;border:0;background:transparent}.lesson-meta{gap:.65rem}.lesson-article h1{margin-bottom:.4rem}.step-nav{gap:.5rem;justify-content:space-between;margin-bottom:.9rem}.step-nav a{font-size:.87rem}.reader-sidebar nav{padding-bottom:.8rem}}
+
+.reader{grid-template-columns:196px minmax(0,1fr);gap:clamp(1.5rem,4vw,4.4rem);padding-top:2rem}
+.lesson-article{max-width:none}
+.reader-sidebar details{border:0;padding:0}
+.reader-sidebar a{color:var(--muted);padding:.65rem .8rem;gap:.35rem;line-height:1.4;font-size:.85rem}
+.reader-sidebar a[aria-current="page"]{color:var(--accent-ink);font-weight:550;border:0;border-radius:8px}
+.reader-sidebar summary{margin-bottom:.3rem}
+.lesson-article h1{font-size:clamp(2rem,4vw,3.55rem);letter-spacing:-.05em;font-weight:510}
+.lesson-meta{margin-bottom:.55rem}.lesson-meta a{margin-left:auto;font-size:.78rem}
+.step-nav{gap:2.4rem}.step-nav a{font-size:.92rem;padding:.8rem .1rem}
+.authored-prose,.lesson-article :global(.practice),.tools,.notes,.finish,.support{max-width:690px;margin-inline:auto}
+.lesson-article .authored-prose{margin-inline:auto;font:400 clamp(1.12rem,1.5vw,1.25rem)/1.65 var(--serif);letter-spacing:0}
+.authored-prose :global(h3){font-size:clamp(1.52rem,2.15vw,1.9rem);line-height:1.2;margin:1.8em 0 .6em;font-weight:570}
+.authored-prose :global(table){font-family:var(--sans)}
+.support{font-size:.88rem;margin-block:0 1.3rem;align-items:center}
+.support a{font-weight:550;text-decoration:none}.support a:hover{text-decoration:underline}
+.support a:first-child:before{content:'▶';font-size:.79rem;margin-right:.55rem}
+#lesson>.button{display:flex;width:fit-content;margin:2rem auto}
+@media(max-width:850px){.reader{grid-template-columns:minmax(0,1fr);gap:.6rem;padding-top:.45rem}.lesson-meta .small{font-size:.76rem}.lesson-meta{gap:.55rem}.step-nav{gap:.3rem}.step-nav a{font-size:.88rem}.reader-sidebar summary{margin:0}.lesson-article h1{font-size:clamp(1.82rem,7.85vw,2.65rem)}}
 </style>

@@ -1,0 +1,50 @@
+---
+const {id}=Astro.props;
+const labels={'F00-02':'A temperature probe samples the water at a single depth in a tank.','F00-03':'The cart travels six metres in two seconds.','M01-01':'One bracket measured against two scales in metres and centimetres.','M01-02':'A temperature model starts at 20 degrees Celsius and rises three degrees per minute.'};
+---
+<svg viewBox="0 0 480 218" class="model" role="img" aria-label={labels[id]}>
+ <defs>
+  <linearGradient id={id+"-water"} x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fba570"/><stop offset="1" stop-color="#64ade7"/></linearGradient>
+  <linearGradient id={id+"-body"}><stop stop-color="#6e869f"/><stop offset=".26" stop-color="#e6edf2"/><stop offset="1" stop-color="#9aacbe"/></linearGradient>
+ </defs>
+ {id==='F00-02'&&<g>
+  <path d="M92 35v137c0 34 210 34 210 0V35" stroke="var(--ink)" stroke-width="3" fill={"url(#"+id+"-body)"} fill-opacity=".4"/>
+  <ellipse cx="197" cy="35" rx="105" ry="22" stroke="var(--ink)" fill="none" stroke-width="2"/>
+  <path d="M99 72v99c0 28 196 28 196 0V72Z" fill={"url(#"+id+"-water)"}/>
+  <ellipse cx="197" cy="72" rx="98" ry="18" fill="#ffcca0"/>
+  <rect x="204" y="12" width="12" height="112" rx="6" fill={"url(#"+id+"-body)"} stroke="#304767"/><rect x="198" y="7" width="24" height="37" rx="6" fill="var(--accent)"/>
+  <path d="M213 124H393" stroke="var(--ink)" stroke-dasharray="3 4" stroke-width="2"/>
+  <circle cx="210" cy="124" r="7" fill="#b53910" stroke="white" stroke-width="2"/><text x="366" y="110">42.6 °C</text>
+ </g>}
+ {id==='F00-03'&&<g>
+  <path d="M26 144H454M67 158V185M407 158V185M67 173H407" stroke="var(--muted)" stroke-width="2"/>
+  <path d="M145 90H325l-13-8m13 8-13 8" stroke="var(--accent)" stroke-width="3" fill="none"/>
+  <text x="237" y="67">2 s</text><text x="237" y="203">6 m</text>
+  {[67,407].map((x,i)=><g transform={'translate('+x+' 0)'} opacity={i?1:.54}>
+   <rect x="-44" y="91" width="88" height="36" rx="6" fill="var(--accent)"/><rect x="-25" y="60" width="50" height="31" fill={"url(#"+id+"-body)"} stroke="var(--muted)"/>
+   {[-23,23].map(cx=><g><circle cx={cx} cy="128" r="16" fill="#23374a"/><circle cx={cx} cy="128" r="8" fill={"url(#"+id+"-body)"}/></g>)}
+  </g>)}
+ </g>}
+ {id==='M01-01'&&<g>
+  <rect x="65" y="82" width="350" height="61" rx="8" stroke="#698296" fill={"url(#"+id+"-body)"}/>
+  {[95,385].map(cx=><circle cx={cx} cy="112" r="12" fill="var(--paper)" stroke="#395c74" stroke-width="3"/>)}
+  {[1,-1].map((m,i)=><g transform={'translate(65 '+(i?156:68)+')'}>
+   <path d="M0 0H350" stroke="var(--muted)" stroke-width="2"/>
+   {Array.from({length:36},(_,k)=><path d={'M'+k*10+' 0v'+(k%5?7:15)*-m} stroke="var(--muted)" stroke-width="1.5"/>)}
+   <text y={i?42:-25}>0</text><text x="350" y={i?42:-25}>{i?'35 cm':'0.35 m'}</text>
+  </g>)}
+ </g>}
+ {id==='M01-02'&&<g>
+  {[0,1,2,3,4].map(t=><g><path d={'M'+(85+76*t)+' 17V171H85V'+(167-35*t)+'H392'} stroke="var(--line)" fill="none"/>
+   <text x={85+76*t} y="198">{t}</text><text x="54" y={174-35*t}>{20+3*t}</text></g>)}
+  <text x="440" y="198">min</text><text x="19" y="33">°C</text>
+  <path d="M85 167L389 27" stroke="var(--accent)" stroke-width="4"/>
+  <circle cx="85" cy="167" r="7" fill="var(--accent)"/>
+  <path d="M85 167H161V132" stroke="var(--warm)" stroke-width="3" fill="none"/>
+  <text x="208" y="157">+3 °C</text>
+ </g>}
+</svg>
+<style>
+.model{display:block;width:100%;margin:auto}
+text{font:19px var(--mono);fill:var(--ink);text-anchor:middle}
+</style>

@@ -14,6 +14,14 @@
  const feedback=document.querySelector<HTMLElement>('[data-study-feedback]');
  const lessonIds=Array.from(document.querySelectorAll<HTMLElement>('[data-progress-id]')).map(el=>el.dataset.progressId!);
  const msg=(s:string)=>{if(feedback)feedback.textContent=s};
+ const filter=document.querySelector<HTMLSelectElement>('#queue-filter');
+ const journalStatus=document.querySelector<HTMLElement>('[data-journal-status]');
+ const journalLesson=document.querySelector<HTMLSelectElement>('#journal-lesson');
+ const initial=new URLSearchParams(location.search).get('lesson');
+ if(journalLesson&&initial&&lessonIds.includes(initial)){journalLesson.value=initial}
+ let position=0;
+ const previous=dashboard?.querySelector<HTMLButtonElement>('[data-prev]');
+ const next=dashboard?.querySelector<HTMLButtonElement>('[data-next]');
  function render(){
   const {state,ok}=read(), now=today();
   if(warning)warning.hidden=ok;
@@ -40,6 +48,17 @@
    const due=cards.filter(c=>state.reviews.some(r=>r.id===c.dataset.recallItem&&r.due<=now)).length;
    const fresh=cards.filter(c=>!state.reviews.some(r=>r.id===c.dataset.recallItem)).length;
    const queue=dashboard.querySelector('[data-queue-count]');if(queue)queue.textContent=ok?due+' due · '+fresh+' new':'Storage unavailable · all questions shown';
+   const visible=cards.filter(c=>!c.hidden&&(!filter?.value||c.dataset.recallItem!.startsWith(filter.value.toLowerCase()+'.')));
+   const rank=(c:HTMLElement)=>{const r=state.reviews.find(r=>r.id===c.dataset.recallItem);return !r?0:r.due<=now?r.due-now-1:r.due-now;};
+   visible.sort((a,b)=>rank(a)-rank(b));
+   position=Math.max(0,Math.min(position,visible.length-1));
+   for(const c of cards)c.hidden=c!==visible[position];
+   dashboard.querySelector<HTMLElement>('[data-deck]')!.hidden=!visible.length;
+   dashboard.querySelector<HTMLElement>('[data-queue-controls]')!.hidden=false;
+   dashboard.querySelector<HTMLElement>('.deck-nav')!.hidden=visible.length<2;
+   dashboard.querySelector('[data-place]')!.textContent=(position+1)+' / '+visible.length;
+   if(previous)previous.disabled=position===0;
+   if(next)next.disabled=position>=visible.length-1;
    const empty=dashboard.querySelector<HTMLElement>('[data-queue-empty]');if(empty)empty.hidden=cards.some(c=>!c.hidden);
   }
   if(journal){
@@ -51,7 +70,7 @@
     const error=document.createElement('p');const correction=document.createElement('p');
     error.textContent='Mistake: '+n.error;correction.textContent='Correction: '+n.correction;
     const del=document.createElement('button');del.type='button';del.className='button';del.textContent='Delete entry';del.disabled=!ok;del.setAttribute('aria-label','Delete entry from '+n.lesson+' on '+dayLabel(n.date));
-    del.addEventListener('click',()=>{const r=writeStudy(backend,s=>removeNote(s,n.id));msg(r.ok?'Entry deleted.':'Could not save changes.');render()});
+    del.addEventListener('click',()=>{const r=writeStudy(backend,s=>removeNote(s,n.id));if(journalStatus)journalStatus.textContent=r.ok?'Entry deleted.':'Could not save changes.';render()});
     article.append(title,error,correction,del);journal.append(article);
    }
   }
@@ -63,9 +82,9 @@
    const r=writeStudy(backend,s=>rateRecall(s,c.dataset.recallItem!,button.dataset.rating!));
    if(!r.ok){msg('Review could not be saved.');if(warning)warning.hidden=false;return}
    // Move focus before hiding a scheduled card in the dashboard.
-   if(dashboard){const heading=dashboard.querySelector<HTMLElement>('#review-queue');heading?.focus()}
+   if(dashboard){dashboard.querySelector<HTMLElement>('#review-queue')?.focus({preventScroll:true})}
    const details=c.querySelector('details');if(details){if(!dashboard)details.querySelector('summary')?.focus();details.open=false;}
-   msg('Review recorded.');render();
+   if(dashboard&&showScheduled?.checked){showScheduled.checked=false;position=0}render();if(dashboard)dashboard.querySelector<HTMLElement>('[data-recall-item]:not([hidden]) summary')?.focus({preventScroll:true});
   });
  }
  complete?.addEventListener('click',()=>{
@@ -73,13 +92,26 @@
   const r=writeStudy(backend,s=>markComplete(s,id,!s.completed.includes(id)));
   msg(r.ok?'Study progress updated.':'Could not save study progress.');render();if(!r.ok&&warning)warning.hidden=false;
  });
- showScheduled?.addEventListener('change',render);
+ function changeCard(delta:number){
+  cards.forEach(c=>c.querySelector('details')!.open=false);
+  position+=delta;render();
+ }
+ previous?.addEventListener('click',()=>changeCard(-1));
+ next?.addEventListener('click',()=>changeCard(1));
+ filter?.addEventListener('change',()=>{position=0;changeCard(0)});
+ showScheduled?.addEventListener('change',()=>{
+   position=0;changeCard(0);
+   if(showScheduled.checked){
+    const firstScheduled=cards.filter(c=>!filter?.value||c.dataset.recallItem!.startsWith(filter.value.toLowerCase()+'.')).filter(c=>!read().state.reviews.some(r=>r.id===c.dataset.recallItem&&r.due>today())).length;
+    position=firstScheduled;render();
+   }
+ });
  const form=document.querySelector<HTMLFormElement>('[data-journal-form]');
  form?.addEventListener('submit',e=>{
   e.preventDefault();const f=new FormData(form);
   const note={id:crypto.randomUUID?.()??'note-'+Date.now()+'-'+Math.random().toString(36).slice(2),lesson:String(f.get('lesson')),date:today(),error:String(f.get('error')),correction:String(f.get('correction'))};
-  if(!note.error.trim()||!note.correction.trim()){msg('Enter both a mistake and a correction.');return}
-  const r=writeStudy(backend,s=>addNote(s,note));if(r.ok)form.reset();msg(r.ok?'Journal entry saved.':'Could not save entry.');render();if(!r.ok&&warning)warning.hidden=false;
+  if(!note.error.trim()||!note.correction.trim()){if(journalStatus)journalStatus.textContent='Enter both a mistake and a correction.';return}
+  const r=writeStudy(backend,s=>addNote(s,note));if(r.ok){form.reset();if(journalLesson)journalLesson.value=note.lesson}if(journalStatus)journalStatus.textContent=r.ok?'Journal entry saved.':'Could not save entry.';render();if(!r.ok&&warning)warning.hidden=false;
  });
  document.querySelector('[data-export]')?.addEventListener('click',()=>{
   const r=read();if(!r.ok)return;const url=URL.createObjectURL(new Blob([JSON.stringify(r.state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='episteme-study.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);

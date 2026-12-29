@@ -1,12 +1,10 @@
 import SensorSwap from '../components/SensorSwap.astro';
 
-### 1. What do we actually know?
+### What did the instruments tell us?
 
-Imagine that two temperature displays connected to a metal plate show different numbers. You ask, “Why are they different?”
+“A read 60 °C” is an **observation**. You could check it against a photograph of the display. “The centre was hotter” is an **inference**. To get there, you assumed both sensors were accurate enough to compare.
 
-Before answering, stop. The readings are what you have recorded. A claim about the temperature field, a failed sensor or a heat-loss mechanism is an interpretation. The distinction seems minor until you must decide what to repair, what to model, or what conclusion to defend in a research interview.
-
-The goal of this lesson is not to memorise a universal scientific-method flowchart. It is to practise separating the different jobs that observations and reasoning perform.
+Imagine putting both probes in the same well-mixed bath. If A still reads 10 degrees higher, you have a reason to doubt that the original gap came entirely from the plate. If they agree in the bath, look more closely at where and how they touched the plate.
 
 | Term | What it means in practice | Example |
 | --- | --- | --- |
@@ -20,7 +18,7 @@ Observations are not infallible. Even reading an instrument assumes that it work
 
 For the foundations of this distinction and the use of models, consult [OpenStax Physics, §1.2](https://openstax.org/books/physics/pages/1-2-the-scientific-methods).
 
-### 2. Ask questions that do different work
+### Ask questions that do different work
 
 - **What?** What did we record? State the actual observation before explaining it.
 - **Where and when?** At which point, under what operating condition and at what time?
@@ -31,20 +29,20 @@ For the foundations of this distinction and the use of models, consult [OpenStax
 
 These questions work together. A “why” question without a precisely specified “what” may lead to an elegant explanation of the wrong phenomenon. A “what if” question turns an explanation into a prediction that can be checked.
 
-### 3. From competing explanations to evidence
+### From competing explanations to evidence
 
 Suppose the first reading is greater than the second. Both a real spatial temperature difference and a sensor offset might account for that. Therefore, the original observation by itself has little power to distinguish them. A better investigation aims at a condition where the two explanations predict different outcomes.
 
 An experiment is not simply a repeated measurement. In the example we deliberately change the sensor assignment while seeking to hold other influential conditions constant. [NIST's introduction to experimental design](https://itl.nist.gov/div898/handbook/pri/section1/pri11.htm) provides a broader treatment of controllable factors, responses and uncontrolled influences.
 
-### 4. Worked example: the sensor swap
+### Work through the sensor swap
 
 Consider two possible simplified explanations:
 
 - **H₁ — position:** the centre is genuinely warmer than the edge, and the sensors have negligible bias.
 - **H₂ — instrument:** the plate is uniform and one sensor has a stable positive offset relative to the other.
 
-Both explain the initial readings below. Their idealised predictions after the swap differ. Think through the prediction before revealing the example result.
+Both explain the initial readings. Their idealised predictions after the swap differ. Think through the prediction before revealing the example result.
 
 <SensorSwap />
 
@@ -52,7 +50,7 @@ The important result is not the arithmetic. It is **why the swap is informative*
 
 In a real study, the mechanism may be a mixture of the two, and changing the sensor contact can itself change a reading. The hypothetical result only favours one simplified explanation over another, conditional on the design assumptions. Repeat trials, reverse the order when appropriate, and check measurement uncertainty before making stronger claims.
 
-### 5. What can we conclude?
+### What can we conclude?
 
 Distinguish three statements:
 
@@ -64,7 +62,7 @@ Scientific reasoning is revisable. An explanation can be useful within a defined
 
 Some important conclusions depend on observations we cannot manipulate, not controlled experiments. Astronomers, for instance, cannot rearrange a star to test a prediction. Observation, comparison, modelling and converging evidence can still support scientific claims.
 
-### 6. Transfer to engineering research
+### Transfer to engineering research
 
 A CFD simulation matches one experimental pressure reading. What does that establish? It shows agreement for that reported comparison. It does not establish that the flow field, wall heat transfer, turbulence model or geometry assumptions are all correct.
 

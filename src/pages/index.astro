@@ -1,88 +1,116 @@
 ---
 import Base from '../layouts/Base.astro';
-import {groups, pilotLessons, lessonHref, allSlots, concepts} from '../lib/curriculum';
+import ModelFigure from '../components/ModelFigure.astro';
+import Plate from '../components/Plate.astro';
+import {pilotLessons,lessonHref} from '../lib/curriculum';
+const questions=[
+ 'Two sensors disagree. Is the centre of the plate really hotter, or does one sensor read high?',
+ 'A probe displays 42.6 °C. What does that tell you about the rest of the tank?',
+ 'Can you spot a broken equation before running a simulation?',
+ 'A bracket measures 0.35 m or 35 cm. What changes when you change the unit?',
+ 'How much can five readings tell you about the next hour of heating?'
+];
 ---
-<Base title="Understand. Connect. Question.">
-  <section class="hero">
-    <div>
-      <span class="eyebrow">Mathematics · Science · Engineering</span>
-      <h1>Understand.<br/>Connect.<br/><em>Question.</em></h1>
-      <p class="lead">Build intuition from first principles. See how ideas relate, derive the equations, and discover where they stop being true.</p>
-      <div class="hero-actions"><a class="button primary" href={lessonHref('F00-01')} id="continue-link">Start the first lesson <span aria-hidden="true">→</span></a><a href="/study/" class="button">My study desk</a></div>
-      <p class="small muted hero-status">Learning pilot · {pilotLessons.filter(l=>l.stage==='authored').length} authored lesson previews. Independent scientific review pending.</p>
-    </div>
-    <figure class="hero-figure">
-      <svg viewBox="0 0 500 348" role="img" aria-labelledby="process-title process-desc">
-        <title id="process-title">The relationship between observation, explanation, prediction and evidence</title><desc id="process-desc">Observations suggest explanations. Explanations imply predictions. Observations can be compared with predictions to assess the explanation.</desc>
-        <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="var(--line)" stroke-width=".65" fill="none"/></pattern><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 6 3 0 6" fill="none" stroke="var(--teal)" stroke-width="1"/></marker></defs>
-        <rect x="1" y="1" width="498" height="346" rx="8" fill="var(--panel)"/>
-        <rect x="14" y="14" width="472" height="320" rx="5" fill="url(#grid)" />
-        <g fill="var(--panel)" stroke="var(--control-border)" stroke-width="1.1">
-         <rect x="38" y="43" width="164" height="80" rx="6"/><rect x="298" y="43" width="164" height="80" rx="6"/><rect x="298" y="225" width="164" height="80" rx="6"/><rect x="38" y="225" width="164" height="80" rx="6"/>
-        </g>
-        <g font-family="var(--mono)" font-size="12" fill="var(--muted)" text-anchor="middle">
-          <text x="120" y="66">WHAT WE SEE</text><text x="380" y="66">WHAT MAY EXPLAIN IT</text><text x="380" y="248">WHAT WE EXPECT</text><text x="120" y="248">WHAT WE TEST</text>
-        </g>
-        <g font-family="var(--serif)" fill="var(--ink)" font-size="22" text-anchor="middle">
-          <text x="120" y="97">Observation</text><text x="380" y="97">Hypothesis</text><text x="380" y="279">Prediction</text><text x="120" y="279">Evidence</text>
-        </g>
-        <g fill="none" stroke="var(--teal)" stroke-width="1.7" marker-end="url(#arrow)">
-         <path d="M204 83H293"/><path d="M380 125V220"/><path d="M296 265H207"/><path d="M120 223V128"/>
-        </g>
-        <g font-family="var(--sans)" font-size="11.5" text-anchor="middle" fill="var(--accent-ink)">
-         <text x="250" y="72">motivates</text><text x="419" y="174">implies</text><text x="250" y="254">compare</text><text x="86" y="174">informs</text>
-        </g>
-        <circle cx="250" cy="174" r="44" stroke="var(--line)" stroke-dasharray="3 4" fill="var(--paper)" />
-        <path d="M230 175h40m-20-20v40" stroke="var(--control-border)" stroke-width="1" opacity=".8"/>
-        <circle cx="250" cy="174" r="13" fill="none" stroke="var(--teal)" stroke-width="1.5"/>
-      </svg>
-      <figcaption>Scientific reasoning is iterative: observations motivate hypotheses, whose predictions are tested against evidence.</figcaption>
-    </figure>
+<Base title="Engineering foundations">
+ <div class="workspace">
+  <section class="intro">
+   <div>
+    <p class="eyebrow" id="next-meta">Engineering foundations  /  01</p>
+    <h1 id="next-title">Observation <em>and inference</em></h1>
+    <p class="lead" id="next-question">{questions[0]}</p>
+    <div class="actions"><a class="button primary" href={lessonHref('F00-01')} id="continue-link">Start the first lesson →</a><a href="/study/#review-queue" class="secondary" id="review-link">Review cards</a></div>
+   </div>
+   <figure class="visual" id="plate-visual">
+    <Plate/>
+    <figcaption class="experiment" hidden>
+      <label for="bias">What if A reads <output id="offset" for="bias">0 °C</output> too high?</label>
+      <input id="bias" type="range" min="0" max="10" step="1" value="0" />
+      <p class="small muted">If B is accurate, the centre is <strong id="gap" aria-live="polite">10 °C warmer</strong>.</p>
+    </figcaption>
+    <noscript>Illustrative readings on a metal plate</noscript>
+   </figure>
+   {pilotLessons.slice(1).map(l=><figure hidden class="visual" data-illustration={l.id}><ModelFigure id={l.id}/></figure>)}
+   <div id="progress-visual" class="panel" hidden><h2>Your progress</h2><p id="count"></p><progress aria-label="Lessons studied" value="0" max={pilotLessons.length}></progress><a href="/study/">Open study desk →</a></div>
   </section>
   <section class="section">
-    <div class="section-head"><h2>Foundations of understanding</h2><a href="/curriculum/">All {allSlots.length} lesson slots →</a></div>
-    <div class="pilot-list">
-      {pilotLessons.map((l,i)=><a class="pilot-card" data-resume-id={l.id} data-resume-title={l.title} href={lessonHref(l.id)}>
-        <span class="mono muted">{l.id}</span><div><h3>{l.title}</h3><span class="small muted">{l.outcomes.length} outcomes · {l.estimated_minutes} min estimate</span></div><span class="status pilot">{l.stage === "authored" ? "Preview" : "Outline"}</span><span class="go" aria-hidden="true">→</span>
-      </a>)}
-    </div>
+   <div class="section-head"><h2>Study path</h2><span class="small muted">5 lessons · 5 h 15 min estimated</span></div>
+   {pilotLessons.map((l,i)=><a class="lesson-row" data-id={l.id} data-topic={l.title} data-question={questions[i]} href={lessonHref(l.id)}>
+    <span class="number mono">0{i+1}</span><div><h3>{l.title}</h3><span class="muted small">{i<3?'Scientific reasoning':'Arithmetic & algebra'}</span></div>
+    <span class="small timing">{l.estimated_minutes} min</span><span class="arrow" aria-hidden="true">→</span>
+   </a>)}
+   <p class="small muted bottom">These five lessons are previews awaiting independent review. <a href="/curriculum/">See the full curriculum plan</a> or <a href="/atlas/">explore related concepts</a>.</p>
   </section>
-  <section class="section atlas-band">
-    <div><span class="eyebrow">Knowledge atlas</span><h2>Every connection has a reason.</h2><p class="muted">Explore {concepts.length} draft concepts and the conditions behind their relationships. Navigate by topic, prerequisite or explanation.</p><a class="button" href="/atlas/">Explore the atlas →</a></div>
-    <div class="atlas-preview" aria-label="Example atlas connection">
-      <div><span class="module-code">F00-02</span><strong>Physical quantity</strong></div><p><span aria-hidden="true">↓ </span>Dimensional categories describe the quantity, not its selected unit.</p><div><span class="module-code">F00-03</span><strong>Base dimension</strong></div>
-    </div>
-  </section>
-  <section class="section"><div class="section-head"><h2>Curriculum</h2><a href="/curriculum/">Browse all →</a></div>
-    <div class="module-grid">{groups.map(g=><a href={'/curriculum/#'+g.id.toLowerCase()}><span class="module-code">{g.id}</span><strong>{g.title}</strong><span class="small muted">{g.slots.length} planned lessons</span></a>)}</div>
-  </section>
+ </div>
 </Base>
 <script>
-  let id;try{id=localStorage.getItem('episteme.lastOutline')}catch{}
-  const match=[...document.querySelectorAll<HTMLAnchorElement>('[data-resume-id]')].find(l=>l.dataset.resumeId===id);
-  const a=document.querySelector<HTMLAnchorElement>('#continue-link');
-  if(match&&a){a.href=match.href;a.textContent='Return to '+match.dataset.resumeTitle+' →'}
+ import {readStudy,today} from '../lib/study.mjs';
+ const rows=[...document.querySelectorAll<HTMLAnchorElement>('.lesson-row')];
+ const bias=document.querySelector<HTMLInputElement>('#bias')!;
+ document.querySelector<HTMLElement>('.experiment')!.hidden=false;
+ function adjust(){
+   const value=Number(bias.value);
+   document.querySelector('#offset')!.textContent=value+' °C';
+   document.querySelector('#gap')!.textContent=value===10?'at the same temperature as the edge':(10-value)+' °C warmer';
+   bias.setAttribute('aria-valuetext',value+' degrees Celsius too high');
+ }
+ bias.addEventListener('input',adjust);adjust();
+ function update(){
+  try{
+   const {state,ok}=readStudy(localStorage);
+   if(!ok)return;
+   const last=localStorage.getItem('episteme.lastOutline');
+   const left=rows.filter(x=>!state.completed.includes(x.dataset.id));
+   const active=left.find(x=>x.dataset.id===last)??left[0];
+   const done=rows.length-left.length;
+   const due=state.reviews.filter(r=>r.due<=today()).length;
+   document.querySelector('#review-link')!.textContent=due?'Review '+due+' due':'Review cards';
+   rows.forEach(row=>{row.classList.toggle('current',row===active);if(!left.includes(row))row.querySelector('.timing')!.textContent='Studied ✓'});
+   const button=document.querySelector<HTMLAnchorElement>('#continue-link')!;
+   const start=active?.dataset.id===last;
+   if(active){
+    const step=localStorage.getItem('episteme.step.'+active.dataset.id);
+    button.href=active.href+(start&&['recall','oral','exercises'].includes(step??'')?'#'+step:'');
+    button.textContent=start?'Continue lesson →':done?'Start next lesson →':'Start the first lesson →';
+    document.querySelector('#next-meta')!.textContent='Engineering foundations  /  0'+(rows.indexOf(active)+1);
+    if(active!==rows[0])document.querySelector('#next-title')!.textContent=active.dataset.topic!;
+    document.querySelector('#next-question')!.textContent=active.dataset.question!;
+   }else{
+    document.querySelector('#next-meta')!.textContent='Engineering foundations';
+    document.querySelector('#next-title')!.textContent='All five lessons studied';
+    document.querySelector('#next-question')!.textContent='Use your notes to revisit a mistake and explain how you corrected it.';
+    button.href='/study/#journal';button.textContent='Open error journal →';
+   }
+   document.querySelector<HTMLElement>('#plate-visual')!.hidden=active!==rows[0];
+   document.querySelectorAll<HTMLElement>('[data-illustration]').forEach(x=>x.hidden=x.dataset.illustration!==active?.dataset.id);
+   document.querySelector<HTMLElement>('#progress-visual')!.hidden=Boolean(active);
+   document.querySelector('#count')!.textContent=done+' of 5 studied · '+due+' reviews due';
+   document.querySelector('progress')!.value=done;
+  }catch{}
+ }
+ update();window.addEventListener('pageshow',update);window.addEventListener('storage',update);
 </script>
 <style>
-.hero{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(2rem,6vw,6rem);padding:4rem 0 3.3rem;align-items:center}
-.hero h1{font-size:clamp(3.2rem,6.1vw,6.4rem);line-height:.98;font-weight:600;letter-spacing:-.055em;margin:.2rem 0 1.65rem}
-.hero h1 em{color:var(--accent);font-style:normal}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
-.hero-status{margin:1rem 0 0;max-width:62ch}
-.hero-figure{margin:0;min-width:0}
-.hero-figure svg{width:100%;border:1px solid var(--line);border-radius:8px;display:block;box-shadow:var(--shadow)}
-figcaption{font-size:.82rem;color:var(--muted);margin-top:.7rem;line-height:1.5}
-.pilot-list{border-top:1px solid var(--line)}
-.pilot-card{display:grid;grid-template-columns:78px 1fr auto 22px;gap:1rem;align-items:center;padding:1.1rem .5rem;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.pilot-card:hover{background:var(--accent-surface)}.pilot-card h3{margin:0 0 .25rem;font-size:1.28rem}
-.go{color:var(--accent);font-size:1.3rem}
-.atlas-band{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-.atlas-preview{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.25rem 1.5rem;box-shadow:var(--shadow)}
-.atlas-preview div{display:flex;gap:1rem;align-items:center;padding:.7rem;background:var(--accent-surface);border-radius:4px}
-.atlas-preview p{font-size:.87rem;color:var(--muted);padding:.8rem;margin:0}
-.module-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.module-grid a{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:1rem;text-decoration:none;display:flex;flex-direction:column;gap:.3rem;min-height:110px}
-.module-grid a:hover{border-color:var(--accent)}.module-grid strong{line-height:1.3;font-size:.95rem}
-@media(max-width:850px){.hero,.atlas-band{grid-template-columns:1fr;gap:1.7rem}.hero{padding-block:2.5rem}.hero-figure{max-width:580px}.module-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:500px){.pilot-card{grid-template-columns:1fr auto;gap:.3rem .6rem}.pilot-card>.mono{grid-column:1/-1}.go{display:none}.module-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:3.3rem}.atlas-preview div{align-items:flex-start;flex-direction:column;gap:.3rem}}
+.workspace{max-width:1130px;margin:auto}
+.intro{display:grid;grid-template-columns: .93fr 1.07fr;gap:clamp(1.6rem,4vw,4.2rem);padding:clamp(2rem,4vw,4rem) 0;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:.8rem;margin-bottom:1.55rem}
+.eyebrow:before{content:'';width:26px;height:2px;background:var(--warm)}
+h1{font-size:clamp(2.7rem,5.25vw,4.75rem);line-height:1.02;letter-spacing:-.052em;margin-bottom:1.35rem;font-weight:510;text-wrap:balance}
+h1 em{display:block;color:var(--accent);font-weight:460}
+.lead{max-width:38ch;line-height:1.55;margin-bottom:1.65rem;letter-spacing:-.012em}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem 1.45rem;align-items:center}
+.secondary{font-size:.92rem;color:var(--ink);font-weight:540;text-underline-offset:.36rem;text-decoration-color:var(--control-border)}
+.visual{margin:0;text-align:center;position:relative;isolation:isolate}
+.visual:before{position:absolute;inset:-1rem 0 0;content:'';z-index:-1;background:radial-gradient(var(--control-border) .75px,transparent 1px) center / 17px 17px;mask-image:radial-gradient(ellipse at 50% 37%,black,transparent 72%);opacity:.54}
+.experiment{max-width:385px;margin:-.5rem auto 0;font-size:1rem;font-weight:540;line-height:1.35}
+.experiment output{color:var(--warm);font-family:var(--mono);font-weight:600}
+.experiment input{display:block;margin:.15rem auto;width:85%;height:34px;cursor:ew-resize;accent-color:var(--accent)}
+.experiment p{margin:0;font-weight:430}.experiment strong{color:var(--ink);font-weight:600}
+.intro progress{width:100%;display:block;accent-color:var(--accent);margin-bottom:1rem}
+.section{padding-top:1.5rem;border-top:1px solid var(--ink)}
+.section-head{align-items:center;margin-bottom:1rem}
+.lesson-row{display:grid;grid-template-columns:56px 1fr auto 36px;align-items:center;gap:1.1rem;border-top:1px solid var(--line);padding:1.1rem .7rem;text-decoration:none;color:var(--ink);transition:background .18s}
+.lesson-row h3{margin:0 0 .22rem;font-size:1.38rem;letter-spacing:-.022em}.lesson-row:hover{background:var(--accent-surface)}.current .number{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.number{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:.85rem}
+.arrow{color:var(--accent);font-size:1.4rem}.bottom{margin-top:1.25rem}
+@media(max-width:800px){.intro{grid-template-columns:1fr;gap:1.65rem;padding:1.9rem 0}.visual{max-width:480px;width:100%;margin:auto}.section{padding:1.4rem 0}.lesson-row{grid-template-columns:38px 1fr auto;gap:.7rem;padding:.9rem 0}.number{width:34px;height:34px}.lesson-row h3{font-size:1.1rem}.arrow{display:none}.lesson-row .small{line-height:1.5;font-size:.75rem}.eyebrow{font-size:.69rem;margin-bottom:.9rem}.actions{gap:.9rem}.actions a{padding:.6rem .8rem}.actions .secondary{padding:0;font-size:.86rem}h1{font-size:clamp(2.5rem,11.8vw,3.8rem);margin-bottom:1rem}.lead{margin-bottom:1.1rem}.section-head{gap:.4rem}.experiment{margin:.25rem auto 0;font-size:.93rem}.experiment input{height:42px}}
 </style>

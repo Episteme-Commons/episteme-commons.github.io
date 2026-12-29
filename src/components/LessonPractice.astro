@@ -6,26 +6,41 @@ type Recall={id:string;prompt:string;answer:string;outcome_ids:string[]};
 const {exercises,recall,oral,outcomes}=Astro.props as {exercises:Exercise[];recall:Recall[];oral:string;outcomes:OutcomeItem[]};
 const levels = (ids:string[])=>outcomes.filter(o=>ids.includes(o.id)).map(o=>o.level).join(', ');
 ---
-<section class="practice" id="exercises">
+<section data-step class="practice" id="exercises">
  <h2>Independent exercises</h2>
- <p class="muted">Attempt each problem on paper first. Use hints one at a time; compare your reasoning with the model solution only after making an attempt.</p>
+ <p class="muted">Try your answer here or on paper. Use a hint if you get stuck. Compare your reasoning with the solution.</p>
  {exercises.map((e,i)=><div class="exercise" data-exercise={e.id}>
   <h3>Exercise {i+1} <span class="level">{levels(e.outcome_ids)}</span></h3>
   <p>{e.prompt}</p>
+  <label class="small" for={e.id}>Your answer</label><textarea class="field" rows="3" maxlength="4000" id={e.id} data-answer-draft></textarea><p class="muted small" data-saved aria-live="polite"></p>
   {e.hints.map((h,n)=><details class="reveal"><summary>Hint {n+1}</summary><p>{h}</p></details>)}
   <details class="reveal solution" data-solution><summary>Reveal model solution and mastery check</summary><p>{e.solution}</p></details>
  </div>)}
+<a class="button primary" href="#recall">Recall from memory →</a>
 </section>
-<section class="practice" id="recall">
+<section data-step class="practice" id="recall">
  <h2>Retrieval practice</h2><p class="muted">Answer aloud or write from memory before revealing the answer. Use Again or Remembered after revealing; the next review appears on your study desk.</p>
  <ol class="recall-list">{recall.map(q=><li data-recall={q.id}><RecallCard q={q}/></li>)}</ol>
+<a class="button primary" href="#oral">Try the interview →</a>
 </section>
-<section class="practice" id="oral">
+<section data-step class="practice" id="oral">
  <h2>Oral interview challenge</h2><p>{oral}</p>
  <p class="small muted">If your explanation is incomplete, record the missing reasoning in your own notes and retry tomorrow. A self-check is not an expert assessment.</p>
 </section>
+<script>
+ for(const box of document.querySelectorAll<HTMLTextAreaElement>('[data-answer-draft]')){
+   const key='episteme.draft.'+box.id;
+   const note=box.nextElementSibling!;
+   try{box.value=localStorage.getItem(key)??'';note.textContent=box.value?'Draft saved on this browser.':'Drafts stay in this browser.'}catch{note.textContent='Saving unavailable. Copy your answer before leaving.'}
+   box.addEventListener('input',()=>{
+     try{if(box.value)localStorage.setItem(key,box.value);else localStorage.removeItem(key);note.textContent=box.value?'Draft saved on this browser.':'Draft cleared.'}catch{note.textContent='Saving unavailable. Copy your answer before leaving.'}
+   });
+ }
+</script>
 <style>
-.practice{padding:1.8rem 0 0;margin-top:1.8rem;border-top:1px solid var(--line)}
+textarea{resize:vertical;margin:.35rem 0 0}.practice{scroll-margin-top:3.2rem}
+
+.practice{padding:.4rem 0;margin-top:.5rem}
 .exercise{padding:1rem 1.15rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:1rem 0}
 .exercise h3{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;font-size:1.3rem}
 .level{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;color:var(--accent)}

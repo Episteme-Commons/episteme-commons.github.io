@@ -3,14 +3,16 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('home, pilot reader, and return to last lesson',async({page})=>{
  await page.goto('/');
- await expect(page.getByRole('heading',{level:1})).toContainText('Understand.');
+ await expect(page.getByRole('heading',{level:1})).toContainText('Observation and inference');
  await page.getByRole('link',{name:/Start the first lesson/}).click();
  await expect(page.getByRole('heading',{level:1})).toHaveText('Observation and inference');
  await expect(page.getByText('Lesson preview',{exact:true})).toBeVisible();
+ await page.getByRole('link',{name:'Interview',exact:true}).click();
  await page.locator('a[rel="next"]').click();
  await expect(page.getByRole('heading',{level:1})).toContainText('Measurement');
  await page.getByRole('link',{name:'Episteme Commons home'}).click();
- await expect(page.getByRole('link',{name:/Return to Measurement/})).toBeVisible();
+ await expect(page.getByRole('link',{name:/Continue lesson/})).toHaveAttribute('href',/learn\/f00-02\/$/);
+ await expect(page.locator('h1')).toContainText('Measurement');
 });
 test('curriculum lists exactly 135 slots and filters without fake pages',async({page})=>{
  await page.goto('/curriculum/');

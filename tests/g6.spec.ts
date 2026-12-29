@@ -8,6 +8,11 @@ test('all five authored lessons can be completed in sequence and remain after re
   await expect(page.getByText('Lesson preview',{exact:true})).toBeVisible();
   await expect(page.locator('[data-exercise]')).toHaveCount(3);
   await expect(page.locator('[data-recall]')).toHaveCount(5);
+  await page.getByRole('link',{name:'Practice',exact:true}).click();
+  await expect(page.locator('[data-answer-draft]').first()).toBeVisible();
+  await page.getByRole('link',{name:'Recall',exact:true}).click();
+  await expect(page.locator('[data-recall]').first()).toBeVisible();
+  await page.getByRole('link',{name:'Interview',exact:true}).click();
   await page.getByRole('button',{name:'Mark lesson studied'}).click();
   await expect(page.getByRole('button',{name:'Studied — undo'})).toHaveAttribute('aria-pressed','true');
   if(i<4)await page.locator('a[rel="next"]').click();
@@ -16,11 +21,11 @@ test('all five authored lessons can be completed in sequence and remain after re
  await expect(page.locator('[data-study-count]')).toHaveText('5 of 5 lessons marked studied');
  await page.reload();
  await expect(page.locator('[data-study-count]')).toHaveText('5 of 5 lessons marked studied');
- await page.goto(lessonPaths[0]);await page.getByRole('button',{name:'Studied — undo'}).click();
+ await page.goto(lessonPaths[0]+'#oral');await page.getByRole('button',{name:'Studied — undo'}).click();
  await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('4 of 5 lessons marked studied');
 });
 test('recall from lesson persists on desk, early success leaves date, again resets',async({page})=>{
- await page.goto(lessonPaths[0]);
+ await page.goto(lessonPaths[0]+'#recall');
  const card=page.locator('[data-recall-item]').first();
  await expect(card.getByRole('button',{name:'Remembered'})).toBeHidden();
  await card.getByText('Reveal answer').click();await card.getByRole('button',{name:'Remembered'}).click();

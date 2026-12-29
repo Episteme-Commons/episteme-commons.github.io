@@ -1,0 +1,93 @@
+---
+import ModelFigure from './ModelFigure.astro';
+import Plate from './Plate.astro';
+const {id}=Astro.props;
+const cards={
+ 'F00-01':['A metal plate has two temperature sensors. What do the readings alone establish?',[
+ ['The centre is hotter.','That could be true. What if A always reads high, even on a plate at one temperature? The hotter centre is an inference.'],
+ ['A reads 10 degrees above B.','Yes. You can subtract the readings directly. What caused the gap is still open.'],
+ ['Sensor A is faulty.','A fault is one possible explanation. A real temperature difference would also fit the readings.']],1],
+ 'F00-02':['A probe displays 42.6 °C in a tank. Which quantity could a single probe directly help you estimate?',[
+ ['Water temperature near its tip','Yes. Specify where and when you read it, then check whether the probe has settled.'],
+ ['Average temperature of the entire tank','Only if you can justify that the reading represents the whole tank. Water can be warmer near the top.']],0],
+ 'F00-03':['A cart travels 6 metres in 2 seconds. Which unit should its average speed carry?',[
+ ['m · s','That multiplies distance by time. Speed tells you how far the cart travels per second.'],
+ ['m/s','Yes. Six metres divided by two seconds gives 3 m/s. The time belongs in the denominator.'],
+ ['m/s²','This describes a change in speed per second. Here you have distance divided by time only.']],1],
+ 'M01-01':['A bracket is 0.35 m wide. A drawing labels the same width 35 cm. What changed?',[
+ ['The bracket got wider','Try laying a metre ruler alongside the bracket. The 35 cm mark is exactly 0.35 m from zero.'],
+ ['Only the number changed','The number changed by a factor of 100. The unit also changed, from metres to centimetres.'],
+ ['The number and its unit changed','Yes. A centimetre is one hundredth of a metre, so you need 100 times as many to describe the same width.']],2],
+ 'M01-02':['A heater model starts at 20 °C and gains 3 degrees per minute. What does it predict after 2 minutes?',[
+ ['6 °C','That is the increase. Add it to the starting temperature to get the predicted reading.'],
+ ['26 °C','Yes. Two minutes add 6 degrees to the starting 20 °C. Now consider how a real measurement might differ.'],
+ ['46 °C','Only the rate is multiplied by elapsed time. The starting temperature enters the calculation once.']],1]
+};
+const [question,options,correct]=cards[id];
+---
+<div class="quick" data-quick>
+ <figure>
+  {id==='F00-01'?<Plate/>:<ModelFigure id={id}/>}
+  {id==='F00-01'&&<figcaption class="muted">Illustrative, synthetic data — not experimental measurements.</figcaption>}
+ </figure>
+ <div class="prompt"><p class="eyebrow">Think it through</p>
+ <p class="question">{question}</p>
+ <div data-choices hidden>
+ {options.map(([label,reason],i)=><button type="button" aria-pressed="false" data-option data-correct={i===correct?'yes':'no'} data-reason={reason}><span aria-hidden="true">{String.fromCharCode(i+65)}</span>{label}</button>)}
+ <p class="feedback" aria-live="polite" data-response></p>
+ </div>
+ <noscript><ol>{options.map(([label])=><li>{label}</li>)}</ol><details><summary>Check your reasoning</summary><p>{options[correct][0]} {options[correct][1]}</p></details></noscript>
+ {id==='F00-01'&&<div class="swap" hidden data-swap-panel>
+  <p>Predict which sensor will read higher if you exchange their positions. Then try the swap.</p>
+  <button type="button" class="button" data-swap>Swap sensors</button>
+  <p aria-live="polite" data-swap-result></p>
+ </div>}
+ </div>
+</div>
+<script>
+ const quick=document.querySelector<HTMLElement>('[data-quick]');
+ if(quick){
+  quick.querySelector<HTMLElement>('[data-choices]')!.hidden=false;
+  const buttons=quick.querySelectorAll<HTMLButtonElement>('[data-option]');
+  const feedback=quick.querySelector<HTMLElement>('[data-response]')!;
+  const panel=quick.querySelector<HTMLElement>('[data-swap-panel]');
+  const plate=quick.querySelector<SVGElement>('[data-plate]');
+  const swap=quick.querySelector<HTMLButtonElement>('[data-swap]');
+  function setSwap(active:boolean){
+   if(!plate||!swap)return;
+   plate.toggleAttribute('data-swapped',active);
+   const desc=active?'B now reads 59 °C at the centre. A reads 51 °C at the edge. The higher reading stayed at the centre, even though the sensor changed.':'A reads 60 °C at the centre. B reads 50 °C at the edge.';
+   plate.setAttribute('aria-label',desc);
+   plate.querySelectorAll<SVGElement>('[data-reading]').forEach(x=>x.textContent=(active?x.dataset.after:x.dataset.before)+' °C');
+   swap.textContent=active?'Restore initial positions':'Swap sensors';
+   quick!.querySelector('[data-swap-result]')!.textContent=active?desc:'';
+  }
+  for(const btn of buttons)btn.addEventListener('click',()=>{
+   setSwap(false);
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   feedback.textContent=btn.dataset.reason!;
+   if(panel)panel.hidden=btn.dataset.correct!=='yes';
+  });
+  swap?.addEventListener('click',()=>{
+   setSwap(!plate?.hasAttribute('data-swapped'));
+   if(plate && plate.getBoundingClientRect().top<145)plate.scrollIntoView({block:'center',behavior:'instant'});
+  });
+ }
+</script>
+<style>
+.quick{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:clamp(1rem,2.4vw,2.4rem);padding:1.2rem 0 1.65rem;margin-bottom:1.2rem;border-bottom:1px solid var(--line)}
+figure{margin:0;min-width:0;position:sticky;top:148px}
+figcaption{font-size:.77rem;line-height:1.5;text-align:center;margin:auto;max-width:38ch}
+.eyebrow{margin-bottom:.55rem;font-size:.71rem}
+.question{font:550 clamp(1.23rem,1.66vw,1.45rem)/1.32 var(--serif);letter-spacing:-.02em;margin-bottom:.9rem}
+[data-option]{display:flex;width:100%;align-items:center;text-align:left;gap:.72rem;padding:.61rem .75rem;min-height:48px;background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:.45rem 0;font-size:.94rem;line-height:1.4;transition:background .15s,border-color .15s}
+[data-option] span{font:.8rem var(--mono);color:var(--accent);border:1px solid var(--control-border);border-radius:50%;width:26px;height:26px;flex-shrink:0;display:grid;place-items:center}
+[data-option]:hover,[data-option][aria-pressed=true]{border-color:var(--accent);background:var(--accent-surface)}
+[data-option][aria-pressed=true] span{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+[data-option][data-correct=no][aria-pressed=true]{border-color:var(--warm);background:var(--notice-bg)}
+[data-option][data-correct=no][aria-pressed=true] span{background:var(--warm);border-color:transparent}
+.feedback:not(:empty),[data-swap-result]:not(:empty){margin:.85rem 0 0;color:var(--accent-ink);padding:.8rem 1rem;background:var(--accent-surface);border-radius:7px}
+.feedback:empty,[data-swap-result]:empty{display:none}.swap p{margin:.65rem 0}.feedback,.swap{font-size:.94rem;line-height:1.5}
+@media(max-width:1000px){.quick{grid-template-columns:1fr;padding:.25rem 0 1rem;gap:1.1rem}figure{position:static;width:100%;max-width:400px;margin:auto}.prompt{max-width:560px;margin:auto;width:100%}}
+@media(max-width:550px){.eyebrow{display:none}.quick{gap:.95rem}figcaption{font-size:.73rem}.question{font-size:1.17rem}}
+</style>

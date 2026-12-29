@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
 import '@fontsource-variable/source-serif-4';
 import '@fontsource/ibm-plex-mono/400.css';
 import 'katex/dist/katex.min.css';
@@ -26,10 +27,14 @@ const nav=[['/','Home'],['/curriculum/','Curriculum'],['/atlas/','Knowledge atla
   <header class="site-header">
     <div class="shell header-row">
       <a class="brand" href="/" aria-label="Episteme Commons home">
-        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.5"/><path d="M9 29 20 8l11 21M12 24h16M9 29h22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="8" r="2.5" fill="currentColor"/><circle cx="9" cy="29" r="2.5" fill="currentColor"/><circle cx="31" cy="29" r="2.5" fill="currentColor"/></svg>
+        <svg class="brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+         <g stroke="currentColor" stroke-width="1.85" transform="rotate(-32 21 21)"><ellipse cx="21" cy="21" rx="19" ry="7"/><ellipse cx="21" cy="21" rx="19" ry="14"/><circle cx="21" cy="21" r="19"/></g>
+         <circle cx="21" cy="21" r="3.6" fill="var(--warm)"/>
+        </svg>
         Episteme Commons
       </a>
-      <nav class="nav-main" aria-label="Primary">
+      <button type="button" class="site-menu button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="nav-main" aria-label="Primary">
         {nav.map(([href,label])=><a href={href} aria-current={(href==='/'?path==='/':path.startsWith(href))?'page':undefined}>{label}</a>)}
       </nav>
       <button class="theme-button" id="theme-toggle" aria-label="Dark theme" aria-pressed="false" type="button">
@@ -37,9 +42,16 @@ const nav=[['/','Home'],['/curriculum/','Curriculum'],['/atlas/','Knowledge atla
       </button>
     </div>
   </header>
+  <noscript><style>@media(max-width:1000px){.header-row{flex-wrap:wrap}.site-menu,.theme-button{display:none}.nav-main{display:flex;position:static}.site-header{position:static}.step-nav{position:static!important}}</style></noscript>
   <main id="main" class="shell"><slot /></main>
   <footer class="footer"><div class="shell footer-row"><span>Episteme Commons · Learning pilot · v0.1.0 preview</span><a href="https://github.com/Episteme-Commons/episteme-commons.github.io">Source repository</a></div></footer>
   <script>
+    const menu=document.querySelector<HTMLButtonElement>('.site-menu')!;
+    const primary=document.querySelector<HTMLElement>('#primary-nav')!;
+    const toggle=(on:boolean)=>{primary.classList.toggle('open',on);menu.setAttribute('aria-expanded',String(on))};
+    menu.addEventListener('click',()=>toggle(!primary.classList.contains('open')));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&primary.classList.contains('open')){toggle(false);menu.focus()}});
+    document.addEventListener('click',e=>{if(!menu.contains(e.target as Node))toggle(false)});
     const button=document.querySelector<HTMLButtonElement>('#theme-toggle');
     const sync=()=>button?.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));
     sync();
