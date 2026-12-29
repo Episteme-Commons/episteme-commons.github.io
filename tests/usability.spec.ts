@@ -70,3 +70,22 @@ test('an assumed sensor bias changes the inference while both readings stay fixe
  await slider.press('Home');
  await expect(page.locator('#gap')).toHaveText('10 °C warmer');
 });
+for(const width of [375,1280]){
+ test('follow a relationship in the atlas and return at '+width,async({page})=>{
+  await page.setViewportSize({width,height:812});
+  await page.goto('/atlas/');
+  const current=page.locator('[data-concept]:visible');
+  await expect(current).toHaveCount(1);
+  await expect(current.locator('h2')).toHaveText('Observation');
+  await current.locator('summary').first().click();
+  await expect(current.locator('details[open]')).toContainText('premise');
+  await current.getByRole('link',{name:'Explore Inference'}).click();
+  await expect(current.locator('h2')).toHaveText('Inference');
+  await page.goBack();
+  await expect(current.locator('h2')).toHaveText('Observation');
+  if(width===375)await page.getByLabel('Explore',{exact:true}).selectOption('function.domain');
+  else await page.getByRole('link',{name:'Domain',exact:true}).click();
+  await expect(current.locator('h2')).toHaveText('Domain');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+ });
+}

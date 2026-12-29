@@ -23,7 +23,7 @@ const questions=[
    <figure class="visual" id="plate-visual">
     <Plate/>
     <figcaption class="experiment" hidden>
-      <label for="bias">What if A reads <output id="offset" for="bias">0 °C</output> too high?</label>
+      <label for="bias">Assumed error in sensor A · <output id="offset" for="bias">+0 °C</output></label>
       <input id="bias" type="range" min="0" max="10" step="1" value="0" />
       <p class="small muted">If B is accurate, the centre is <strong id="gap" aria-live="polite">10 °C warmer</strong>.</p>
     </figcaption>
@@ -49,9 +49,9 @@ const questions=[
  document.querySelector<HTMLElement>('.experiment')!.hidden=false;
  function adjust(){
    const value=Number(bias.value);
-   document.querySelector('#offset')!.textContent=value+' °C';
+   document.querySelector('#offset')!.textContent='+'+value+' °C';
    document.querySelector('#gap')!.textContent=value===10?'at the same temperature as the edge':(10-value)+' °C warmer';
-   bias.setAttribute('aria-valuetext',value+' degrees Celsius too high');
+   bias.setAttribute('aria-valuetext',value?value+' degrees Celsius too high':'No error in A');
  }
  bias.addEventListener('input',adjust);adjust();
  function update(){

@@ -72,7 +72,7 @@ img,svg {max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce) {*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
 .site-menu{display:none}
 @media(max-width:1000px){
- .header-row{min-height:64px;padding:0;gap:.55rem;flex-wrap:nowrap}
+ .header-row{min-height:64px;padding-block:0;gap:.55rem;flex-wrap:nowrap}
  .brand,.theme-button{margin-bottom:0}
  .theme-button{margin-left:auto;order:1;padding:0 .55rem}
  .theme-text{display:none}
@@ -107,4 +107,4 @@ h1,h2,h3{font-weight:550;letter-spacing:-.032em}
 @media(min-width:1001px){.header-row{height:76px}.nav-main a{padding:0;line-height:76px}}
 @media(max-width:1000px){.nav-main{gap:.15rem .8rem}.nav-main a{font-size:.89rem}.site-menu{border:0;background:transparent;padding:.4rem;font-size:.95rem;color:var(--accent)}}
 @media(max-width:480px){.brand{font-size:1.2rem;gap:.42rem}.brand-mark{width:30px;height:30px}.header-row{gap:.28rem}.page-intro h1{font-size:2.4rem}}
-@media(max-width:355px){.brand{font-size:1.04rem}.brand-mark{width:24px}}
+@media(max-width:355px){.brand{font-size:.98rem}.brand-mark{width:22px}.header-row{padding-inline:.6rem;gap:.1rem}}

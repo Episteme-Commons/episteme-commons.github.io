@@ -3,12 +3,41 @@ import Base from '../layouts/Base.astro';
 import {concepts,relationships,groups,conceptById,lessonHref,sourceById,relationNames} from '../lib/curriculum';
 ---
 <Base title="Knowledge atlas">
- <div class="page-intro"><h1>Knowledge atlas</h1><p class="muted">Search {concepts.length} draft concepts. Open a relationship to see why it holds and where it stops applying.</p></div>
- <div class="searchbar"><div><label for="atlas-search">Find a concept</label><input id="atlas-search" type="search" class="field" placeholder="e.g. measurement, function, uncertainty" autocomplete="off"/></div><span class="small muted" id="atlas-count" aria-live="polite">{concepts.length} concepts</span></div>
+ <div class="atlas-intro">
+  <div class="page-intro"><h1>Knowledge atlas</h1><p class="muted">Choose a concept. Open a branch to see why two ideas connect and where the relationship breaks down.</p></div>
+  <div class="finder">
+   <label for="atlas-search">Search {concepts.length} concepts</label>
+   <input id="atlas-search" type="search" class="field" placeholder="Try “uncertainty”" autocomplete="off"/>
+   <span class="small muted" id="atlas-count" aria-live="polite">{concepts.length} concepts</span>
+   <div class="picker" hidden><label for="jump-concept">Explore</label><select class="field" id="jump-concept"><option value="" disabled>Choose concept</option>{concepts.map(c=><option value={c.id}>{c.title}</option>)}</select></div>
+  </div>
+ </div>
  <div class="atlas-layout">
   <nav class="panel concept-index" aria-label="Concept index"><h2>Concept index</h2>{groups.filter(g=>g.pilot.length).map(g=><div><h3>{g.title}</h3><ul>{concepts.filter(c=>c.lesson_id.startsWith(g.id)).map(c=><li><a href={'#'+c.id}>{c.title}</a></li>)}</ul></div>)}</nav>
   <div>
-   {concepts.map(c=>{const edges=relationships.filter(e=>e.from===c.id||e.to===c.id);return <article data-concept data-search={(c.id+' '+c.title+' '+c.definition).toLowerCase()} class="panel concept-card" id={c.id}><div class="concept-heading"><div><span class="module-code">{c.lesson_id}</span><h2>{c.title}</h2></div><a class="small" href={lessonHref(c.lesson_id)}>Lesson →</a></div><p>{c.definition}</p><h3>Relationships</h3><ul class="relationships">{edges.map(e=>{const other=e.from===c.id?e.to:e.from;return <li><details><summary><span class="relation-type">{relationNames[e.type]} · {e.from===c.id?'Outgoing':'Incoming'}</span><strong>{conceptById.get(e.from)?.title} → {conceptById.get(e.to)?.title}</strong></summary><div class="relationship-body"><p>{e.reason}</p><p><strong>Conditions and limits:</strong> {e.conditions}</p><p class="small">Sources: {e.source_ids.map((id,i)=><>{i>0&&', '}<a href={sourceById.get(id)?.url}>{sourceById.get(id)?.author}</a></>)}</p><a href={'#'+other}>Explore {conceptById.get(other)?.title} →</a></div></details></li>})}</ul><p class="small muted source-links">Source references: {c.source_ids.map((id,i)=><>{i>0&&', '}<a href={sourceById.get(id)?.url}>{sourceById.get(id)?.author} ({sourceById.get(id)?.locator})</a></>)}</p></article>})}
+   {concepts.map(c=>{
+    const edges=relationships.filter(e=>e.from===c.id||e.to===c.id);
+    return <article data-concept data-search={(c.id+' '+c.title+' '+c.definition).toLowerCase()} class="concept-card" id={c.id}>
+      <div class="concept-heading"><h2>{c.title}</h2><a class="small" href={lessonHref(c.lesson_id)}>Lesson {c.lesson_id} →</a></div>
+      <p class="definition">{c.definition}</p>
+      <div class="branches">
+       <h3>{edges.length===1?'1 connection':edges.length+' connections'}</h3>
+       <ul class="relationships">{edges.map(e=>{
+        const other=e.from===c.id?e.to:e.from;
+        return <li><details>
+         <summary><span class="relation-type">{relationNames[e.type]}</span>
+          <strong>{conceptById.get(e.from)?.title} → {conceptById.get(e.to)?.title}</strong>
+         </summary>
+         <div class="relationship-body"><p>{e.reason}</p><p><strong>Conditions and limits:</strong> {e.conditions}</p>
+           <p class="small">Sources: {e.source_ids.map((id,i)=><>{i>0&&', '}<a href={sourceById.get(id)?.url}>{sourceById.get(id)?.author}</a></>)}</p>
+           <a href={'#'+other}>Explore {conceptById.get(other)?.title} →</a>
+         </div>
+        </details></li>
+       })}</ul>
+      </div>
+      <p class="small muted source-links">Sources: {c.source_ids.map((id,i)=><>{i>0&&', '}<a href={sourceById.get(id)?.url}>{sourceById.get(id)?.author} ({sourceById.get(id)?.locator})</a></>)}</p>
+     </article>
+   })}
    <p id="atlas-empty" class="notice" hidden>No matching concepts. Try another term.</p>
   </div>
  </div>
@@ -18,8 +47,39 @@ import {concepts,relationships,groups,conceptById,lessonHref,sourceById,relation
  const cards=Array.from(document.querySelectorAll<HTMLElement>('[data-concept]'));
  const count=document.querySelector('#atlas-count');
  const none=document.querySelector<HTMLElement>('#atlas-empty');
- q?.addEventListener('input',()=>{let n=0;const text=q.value.toLowerCase().trim();for(const card of cards){card.hidden=!(card.dataset.search??'').includes(text);if(!card.hidden)n++};if(count)count.textContent=n+' concept'+(n===1?'':'s');if(none)none.hidden=n!==0});
- document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(q?.value&&cards.some(c=>c.id===a.hash.slice(1))){q.value='';q.dispatchEvent(new Event('input'))}}));
+ const jump=document.querySelector<HTMLSelectElement>('#jump-concept')!;
+ const index=document.querySelector<HTMLElement>('.concept-index')!;
+ const picker=document.querySelector<HTMLElement>('.picker')!;
+ index.classList.add('enabled');picker.hidden=false;
+ function show(){
+  const term=q?.value.trim().toLowerCase()??'';
+  const selected=cards.find(c=>c.id===location.hash.slice(1))??cards[0];
+  const matches=cards.filter(c=>c.dataset.search?.includes(term));
+  for(const c of cards)c.hidden=term?!matches.includes(c):c!==selected;
+  jump.value=term?'':selected.id;
+  for(const link of index.querySelectorAll('a')){
+    const current=link.hash.slice(1)===selected.id&&!term;
+    if(current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+    link.parentElement!.hidden=!!term&&!matches.some(c=>c.id===link.hash.slice(1));
+  }
+  if(count)count.textContent=term?matches.length+' concept'+(matches.length===1?'':'s'):'';
+  if(none)none.hidden=matches.length!==0;
+  return selected;
+ }
+ function navigate(){
+  if(q)q.value='';
+  const selected=show();
+  selected.tabIndex=-1;selected.focus({preventScroll:true});
+  if(innerWidth>850)selected.scrollIntoView({block:'start',behavior:'instant'});
+  else window.scrollTo({top:0,behavior:'instant'});
+ }
+ q?.addEventListener('input',show);
+ jump.addEventListener('change',()=>{if(location.hash==='#'+jump.value)navigate();else location.hash=jump.value});
+ window.addEventListener('hashchange',navigate);
+ document.querySelectorAll<HTMLAnchorElement>('.atlas-layout a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+   if(a.hash===location.hash){e.preventDefault();navigate()}
+ }));
+ show();
 </script>
 <style>
 .atlas-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:2rem;align-items:start}
@@ -42,4 +102,33 @@ import {concepts,relationships,groups,conceptById,lessonHref,sourceById,relation
 @media(max-width:500px){.searchbar{align-items:stretch;flex-direction:column;gap:.5rem}.concept-index ul{grid-template-columns:1fr 1fr}.concept-card{padding:1rem}.relationship-body{padding:0 .3rem .6rem}}
 .page-intro{padding:1.6rem 0 0}
 @media(max-width:850px){.concept-index{order:2}}
+
+.atlas-intro{display:grid;grid-template-columns:1fr minmax(260px,34%);align-items:center;gap:2rem;margin-bottom:1.55rem}
+.atlas-intro .page-intro p{margin:0}.atlas-intro .page-intro h1{margin-bottom:.35em}
+.finder label{display:block;font-size:.86rem;font-weight:550;margin-bottom:.3rem}
+.picker{display:none}.concept-card{border-top:1px solid var(--ink);padding:1.6rem 0}
+.concept-card:target{outline:none}.concept-heading h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;margin:0}
+.definition{font:400 1.2rem/1.5 var(--serif);margin:1rem 0 1.25rem}
+.concept-index li a{padding:.52rem .55rem;border-radius:6px}
+.concept-index a[aria-current]{background:var(--accent-surface);color:var(--accent-ink);font-weight:600}
+.branches h3{display:flex;align-items:center;gap:.55rem;font-size:.91rem;margin:0}
+.branches h3:before{content:'';border-radius:50%;width:14px;height:14px;background:var(--accent)}
+.relationships{margin-left:6px}
+.relationships li{border:0;padding:1rem 0 0 34px;position:relative}
+.relationships li:before{content:'';position:absolute;left:0;top:0;width:34px;height:54px;border-left:2px solid var(--control-border);border-bottom:2px solid var(--control-border);border-bottom-left-radius:14px}
+.relationships li:not(:last-child):after{content:'';position:absolute;width:2px;left:0;top:0;bottom:0;background:var(--control-border)}
+.relationships details{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.relationships details[open]{border-color:var(--accent)}
+.relationships summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;row-gap:.22rem;padding:.85rem 1rem;font-size:.99rem}
+.relationships summary:after{content:'+';grid-column:2;grid-row:1/3;align-self:center;text-align:center;font-size:1.45rem;color:var(--accent)}
+.relationships details[open] summary:after{content:'−'}
+.relationships strong{font-weight:550}
+.relation-type{font-size:.77rem;grid-column:1;margin:0}.relationship-body{font-size:1rem}
+.source-links{margin-top:1.5rem}
+@media(max-width:850px){
+ .atlas-intro{display:block;margin-bottom:1rem}.finder{display:grid;grid-template-columns:1fr 1.25fr;gap:0 .6rem;margin-top:1rem}
+ .finder label{font-size:.78rem}#atlas-search{grid-row:2}.finder .field{font-size:1rem;padding:.5rem;min-width:0;text-overflow:ellipsis}
+ .picker{display:block;grid-column:2;grid-row:1/3;min-width:0}.concept-index.enabled{display:none}
+ .concept-card{padding:1.1rem 0}.relationships li{padding-left:20px}.relationships li:before{width:20px}.relationships summary{padding:.7rem;font-size:.91rem}.relationship-body{padding:.3rem .7rem .85rem;font-size:.94rem}
+}
 </style>

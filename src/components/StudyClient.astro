@@ -47,7 +47,7 @@
    const tally=dashboard.querySelector('[data-study-count]');if(tally)tally.textContent=count+' of '+total+' lessons marked studied';
    const due=cards.filter(c=>state.reviews.some(r=>r.id===c.dataset.recallItem&&r.due<=now)).length;
    const fresh=cards.filter(c=>!state.reviews.some(r=>r.id===c.dataset.recallItem)).length;
-   const queue=dashboard.querySelector('[data-queue-count]');if(queue)queue.textContent=ok?due+' due · '+fresh+' new':'Storage unavailable · all questions shown';
+   const queue=dashboard.querySelector('[data-queue-count]');if(queue)queue.textContent=ok?due+' due · '+fresh+' new':'Storage unavailable · review without saving';
    const visible=cards.filter(c=>!c.hidden&&(!filter?.value||c.dataset.recallItem!.startsWith(filter.value.toLowerCase()+'.')));
    const rank=(c:HTMLElement)=>{const r=state.reviews.find(r=>r.id===c.dataset.recallItem);return !r?0:r.due<=now?r.due-now-1:r.due-now;};
    visible.sort((a,b)=>rank(a)-rank(b));
@@ -103,7 +103,7 @@
    position=0;changeCard(0);
    if(showScheduled.checked){
     const firstScheduled=cards.filter(c=>!filter?.value||c.dataset.recallItem!.startsWith(filter.value.toLowerCase()+'.')).filter(c=>!read().state.reviews.some(r=>r.id===c.dataset.recallItem&&r.due>today())).length;
-    position=firstScheduled;render();
+    position=firstScheduled<cards.filter(c=>!filter?.value||c.dataset.recallItem!.startsWith(filter.value.toLowerCase()+'.')).length?firstScheduled:0;render();
    }
  });
  const form=document.querySelector<HTMLFormElement>('[data-journal-form]');
