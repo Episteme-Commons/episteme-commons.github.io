@@ -3,7 +3,7 @@ import katex from 'katex';
 const {tex, display=false} = Astro.props;
 const rendered=katex.renderToString(tex,{displayMode:display,output:'htmlAndMathml',throwOnError:true,trust:false});
 ---
-<div class:list={['math-expression',{'display-math':display}]} set:html={rendered} />
+<div class:list={['math-expression',{'display-math':display}]} tabindex={display?0:undefined} role={display?'group':undefined} aria-label={display?'Displayed equation; scroll horizontally if needed':undefined} set:html={rendered} />
 <style>
 .math-expression {display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
 .display-math {display:block;padding:.6rem 0}

@@ -50,7 +50,9 @@ test('no JavaScript paper alternative is usable and full assessment exists',asyn
  await lab.getByText('Paper-and-pencil alternative (works without JavaScript)',{exact:true}).click();
  await lab.locator('.manual').getByText('Mechanics · force',{exact:true}).click();
  await lab.getByText('F = m × a — reveal check',{exact:true}).click();
- await expect(lab.getByText(/Target: M L T\^-2. Right-hand term/)).toBeVisible();
+ const revealed=lab.locator('.manual-case details[open] p');
+ await expect(revealed).toBeVisible();
+ await expect(revealed).toContainText('Target: M L T^-2. Right-hand term: M L T^-2. Consistent.');
  await expect(page.locator('[data-exercise]')).toHaveCount(3);
  await expect(page.locator('[data-recall]')).toHaveCount(5);
  await context.close();
