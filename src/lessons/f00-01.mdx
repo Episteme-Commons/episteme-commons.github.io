@@ -1,0 +1,71 @@
+import SensorSwap from '../components/SensorSwap.astro';
+
+### 1. What do we actually know?
+
+Imagine that two temperature displays connected to a metal plate show different numbers. You ask, “Why are they different?”
+
+Before answering, stop. The readings are what you have recorded. A claim about the temperature field, a failed sensor or a heat-loss mechanism is an interpretation. The distinction seems minor until you must decide what to repair, what to model, or what conclusion to defend in a research interview.
+
+The goal of this lesson is not to memorise a universal scientific-method flowchart. It is to practise separating the different jobs that observations and reasoning perform.
+
+| Term | What it means in practice | Example |
+| --- | --- | --- |
+| Observation | A recorded result, with its context | A display reads 60 °C at the centre of a plate. |
+| Inference | A conclusion made using observations and premises | The centre may be warmer than the edge. |
+| Evidence | Information bearing on a particular claim | Repeated measurements that favour one proposed explanation over another. |
+| Hypothesis | An explanation we can investigate | A spatial temperature difference causes the unequal readings. |
+| Prediction | An expected outcome conditional on a hypothesis and assumptions | Interchanging the sensors leaves the centre reading higher. |
+
+Observations are not infallible. Even reading an instrument assumes that it works, that its output is understood and that the recorded context is accurate. We separate the recorded result from the subsequent interpretation so that these assumptions can be examined.
+
+For the foundations of this distinction and the use of models, consult [OpenStax Physics, §1.2](https://openstax.org/books/physics/pages/1-2-the-scientific-methods).
+
+### 2. Ask questions that do different work
+
+- **What?** What did we record? State the actual observation before explaining it.
+- **Where and when?** At which point, under what operating condition and at what time?
+- **How?** Which instrument, method or model produced the reported result?
+- **Why?** What mechanisms might explain the observation? Name alternatives.
+- **What if?** What would change if one explanation were right and another were wrong?
+- **How do we know?** What evidence distinguishes the alternatives? What might undermine our conclusion?
+
+These questions work together. A “why” question without a precisely specified “what” may lead to an elegant explanation of the wrong phenomenon. A “what if” question turns an explanation into a prediction that can be checked.
+
+### 3. From competing explanations to evidence
+
+Suppose the first reading is greater than the second. Both a real spatial temperature difference and a sensor offset might account for that. Therefore, the original observation by itself has little power to distinguish them. A better investigation aims at a condition where the two explanations predict different outcomes.
+
+An experiment is not simply a repeated measurement. In the example we deliberately change the sensor assignment while seeking to hold other influential conditions constant. [NIST's introduction to experimental design](https://itl.nist.gov/div898/handbook/pri/section1/pri11.htm) provides a broader treatment of controllable factors, responses and uncontrolled influences.
+
+### 4. Worked example: the sensor swap
+
+Consider two possible simplified explanations:
+
+- **H₁ — position:** the centre is genuinely warmer than the edge, and the sensors have negligible bias.
+- **H₂ — instrument:** the plate is uniform and one sensor has a stable positive offset relative to the other.
+
+Both explain the initial readings below. Their idealised predictions after the swap differ. Think through the prediction before revealing the example result.
+
+<SensorSwap />
+
+The important result is not the arithmetic. It is **why the swap is informative**. It changes which sensor is associated with which position, allowing us to ask whether a reading difference follows the location or the device.
+
+In a real study, the mechanism may be a mixture of the two, and changing the sensor contact can itself change a reading. The hypothetical result only favours one simplified explanation over another, conditional on the design assumptions. Repeat trials, reverse the order when appropriate, and check measurement uncertainty before making stronger claims.
+
+### 5. What can we conclude?
+
+Distinguish three statements:
+
+- **The measurement results are compatible with H₁.** A limited statement about agreement.
+- **The results favour H₁ over H₂ under the stated assumptions.** A comparative conclusion based on the different predictions.
+- **H₁ is proven true and no other explanation exists.** Too strong. Other mechanisms and uncertainties have not been exhausted.
+
+Scientific reasoning is revisable. An explanation can be useful within a defined setting without being universally adequate. A prediction that disagrees with observation might point to a wrong hypothesis, a failed auxiliary assumption, a measurement problem or an incomplete model. Examine these possibilities rather than treating a single disagreement as an automatic verdict.
+
+Some important conclusions depend on observations we cannot manipulate, not controlled experiments. Astronomers, for instance, cannot rearrange a star to test a prediction. Observation, comparison, modelling and converging evidence can still support scientific claims.
+
+### 6. Transfer to engineering research
+
+A CFD simulation matches one experimental pressure reading. What does that establish? It shows agreement for that reported comparison. It does not establish that the flow field, wall heat transfer, turbulence model or geometry assumptions are all correct.
+
+For a technical interview, describe the observation, name the model assumptions, identify alternatives, propose a discriminating comparison, and qualify the conclusion. Later modules examine how to quantify uncertainty, verify numerical calculations and evaluate predictive accuracy against independent physical evidence.

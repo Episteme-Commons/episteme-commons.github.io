@@ -6,7 +6,7 @@
       "title": "Observation and inference",
       "prerequisites": [],
       "authoring_type": "A",
-      "stage": "planned",
+      "stage": "authored",
       "estimated_minutes": 45,
       "estimate_status": "provisional",
       "introduced_concepts": [
@@ -18,7 +18,9 @@
       ],
       "revisited_concepts": [],
       "source_ids": [
-        "science-methods"
+        "science-methods",
+        "nist-design",
+        "si-temperature"
       ],
       "outcomes": [
         {
@@ -53,12 +55,128 @@
         }
       ],
       "review": {
-        "scientific_status": "draft",
-        "publication_status": "unpublished",
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
         "independent_reviewer": null,
-        "checks": [],
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "ChatGPT (AI-assisted author/source check)",
+            "date": "2026-12-29",
+            "result": "pass",
+            "evidence": "OpenStax Physics §1.2, NIST/SEMATECH §5.1.1, and BIPM SI Brochure v4.01 temperature interval passage consulted; examples and exercises are original. See docs/G4_F00-01_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "ChatGPT (AI-assisted author self-check)",
+            "date": "2026-12-29",
+            "result": "pass",
+            "evidence": "Reviewed the solution reasoning against each outcome; synthetic difference and ideal prediction sign checked using scripts/test_f00_01.py. This is not an independent review."
+          }
+        ],
         "limitations": [
-          "Outline only; no lesson content or scientific verification."
+          "AI-assisted source check and author self-check only; no human independent reviewer secured.",
+          "Worked example readings are synthetic and not proof of actual sensor behaviour.",
+          "Technical verification and publication acceptance remain pending; preview only."
+        ]
+      },
+      "content": {
+        "motivating_question": "Two sensors on the same metal plate give different readings. Is the plate actually hotter in one place, or is an instrument misleading you? How would you know?",
+        "explanation_ref": "src/lessons/f00-01.mdx",
+        "visual_model": "Original two-sensor plate schematic and a prediction-before-reveal comparison, rendered by src/components/SensorSwap.astro.",
+        "equations_and_assumptions": "Centre-minus-edge reading difference d = t_centre,read − t_edge,read; Celsius reading differences are expressed in K. Assume steady plate conditions, comparable sensor contact, and stable sensor response. No constitutive heat-transfer model is asserted.",
+        "worked_example": "Hypothetical sensor-swap data and ideal hypotheses; canonical synthetic dataset curriculum/examples/f00-01-sensor-swap.json; explanation and model answer in MDX.",
+        "exercises": [
+          {
+            "id": "f00-01.exercise.1",
+            "prompt": "A hypothetical pump test report contains six statements. Classify each as an observation (O) or inference (I), with a reason: (1) the outlet gauge displayed 140 kPa; (2) the vibration monitor displayed 4 mm/s; (3) the impeller is damaged; (4) the operator recorded a rattling sound during the run; (5) a restriction caused the pressure change; (6) the inlet gauge displayed 95 kPa. Assume the display values and sound were actually recorded.",
+            "hints": [
+              "Ask whether the statement reports a recorded signal or proposes an interpretation.",
+              "Instrument readings are observations as reported; a claim about a hidden cause is inferred."
+            ],
+            "solution": "1 O: recorded gauge indication. 2 O: recorded monitor indication. 3 I: the condition of an uninspected component is inferred. 4 O: the operator reported a sound. 5 I: assigns a causal explanation, not established by the readings alone. 6 O: recorded gauge indication. A reading may itself be biased; calling it an observation does not guarantee its accuracy. Mastery: classify all six correctly and explain the observation/inference distinction in your own words.",
+            "outcome_ids": [
+              "F00-01.distinguish"
+            ]
+          },
+          {
+            "id": "f00-01.exercise.2",
+            "prompt": "At a given valve setting, a hypothetical pressure gauge shows a decrease from 120 kPa to 100 kPa compared with a previous run. A colleague concludes the pump performance deteriorated. Give a competing explanation, an observation or comparison that would distinguish it from deterioration, and one condition that should be held constant.",
+            "hints": [
+              "The reading depends on both the physical pressure and the instrument.",
+              "A second independently checked pressure reference at the same location would help separate a gauge problem from a real pressure change."
+            ],
+            "solution": "One alternative is a drifted pressure gauge. Compare the suspect gauge with an independently checked reference at the same measurement location and operating point. If the suspect gauge alone indicates the decrease, instrument drift becomes more plausible. If both indicate a decrease, real pressure change is favoured, but pump deterioration still needs evidence: changed flow, speed or system resistance could also alter pressure. Hold the measurement location, speed, valve setting and fluid conditions consistent as far as relevant. Mastery: state a genuine alternative, a comparison with differing expected results, and at least one control condition.",
+            "outcome_ids": [
+              "F00-01.evaluate"
+            ]
+          },
+          {
+            "id": "f00-01.exercise.3",
+            "prompt": "Design a simple desk experiment to assess the hypothesis that folding an otherwise identical paper strip into a shallow channel decreases its downward deflection when supported at both ends and loaded at the middle. State the measurable response, what you deliberately change, at least three controls, and a prediction that could disagree with the observations. No actual experiment is required.",
+            "hints": [
+              "A response is something you can record, such as the centre displacement in millimetres.",
+              "Compare strips of the same paper dimensions, span, load and placement; decide before observing results how large a difference you can reliably resolve."
+            ],
+            "solution": "Change only the geometry: flat strip versus shallow folded channel, with the same paper stock and material amount. Measure downward centre displacement in mm after applying an identical small load at the same point. Keep support span, paper dimensions/material, loading position, load magnitude and measurement method comparable. If the hypothesis is correct under these conditions, the folded strip should deflect less than the flat strip by more than the chosen measurement-resolution threshold. A repeatable equal or greater deflection, within a test capable of resolving the stated effect, challenges that prediction. Record repetitions and note fold geometry, variability and any buckling. Mastery: a measurable response, one changed factor, three appropriate controls and a conditional, falsifiable prediction.",
+            "outcome_ids": [
+              "F00-01.predict"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "f00-01.recall.observation",
+            "prompt": "What distinguishes an observation from an inference?",
+            "answer": "An observation records a detected result under stated conditions. An inference is a conclusion drawn using results and premises; it may be mistaken even when the observation is accurate.",
+            "outcome_ids": [
+              "F00-01.distinguish"
+            ]
+          },
+          {
+            "id": "f00-01.recall.evidence",
+            "prompt": "When is a reading useful evidence for a claim?",
+            "answer": "When it bears on the specific claim and its reliability, context and plausible alternatives are considered. A reading alone may fit multiple explanations.",
+            "outcome_ids": [
+              "F00-01.evaluate"
+            ]
+          },
+          {
+            "id": "f00-01.recall.hypothesis",
+            "prompt": "What makes a hypothesis useful for empirical investigation?",
+            "answer": "It leads to a prediction that observations could support or challenge under explicit assumptions.",
+            "outcome_ids": [
+              "F00-01.predict"
+            ]
+          },
+          {
+            "id": "f00-01.recall.discriminate",
+            "prompt": "Why does swapping two sensors help distinguish location effects from fixed sensor offsets?",
+            "answer": "It changes which instrument is at each location. A position effect tends to follow the position; a stable sensor offset tends to follow the instrument, when other relevant conditions are comparable.",
+            "outcome_ids": [
+              "F00-01.evaluate"
+            ]
+          },
+          {
+            "id": "f00-01.recall.limits",
+            "prompt": "If a predicted value agrees with an observed value, does that prove the hypothesis? Why?",
+            "answer": "No. Other explanations may predict the same result and agreement depends on the measurement and model assumptions. It supports the claim conditionally, not conclusively.",
+            "outcome_ids": [
+              "F00-01.evaluate"
+            ]
+          }
+        ],
+        "oral_challenge": "Explain the sensor-swap example in 90 seconds to an interviewer without notes. Start with what was observed, then name two hypotheses and their differing predictions. Explain why the experiment distinguishes them and why the conclusion is not proof. Four follow-up probes: (1) Which assumptions does the swap rely on? (2) What would an unexpected sign change indicate? (3) What evidence would you need before claiming a faulty sensor? (4) How would you explain the analogous limitation of one CFD comparison? Check: a clear factual observation, two alternatives, a measurable comparison, and a qualified conclusion.",
+        "limitations": "The example simplifies measurement and causal inference. Real readings require calibration, uncertainty and repeatability checks. No physical experiment or engineering validation was performed; controlled interventions are one way to gather evidence, not the only scientific method.",
+        "connection_ids": [
+          "edge.001",
+          "edge.002",
+          "edge.003",
+          "edge.004",
+          "edge.005",
+          "edge.006",
+          "edge.007",
+          "edge.031"
         ]
       }
     },

@@ -1,0 +1,59 @@
+---
+import data from '../../curriculum/examples/f00-01-sensor-swap.json';
+import Math from './Math.astro';
+const [initial, swapped] = data.trials;
+const difference=(trial:typeof initial)=>trial.centre.reading-trial.edge.reading;
+---
+<div class="worked" data-example="sensor-swap">
+  <p class="small muted">Illustrative, synthetic data — not experimental measurements.</p>
+  <figure>
+    <svg viewBox="0 0 480 185" role="img" aria-labelledby="sensor-title sensor-desc">
+      <title id="sensor-title">Two sensors at different positions on a plate</title>
+      <desc id="sensor-desc">Sensor A at the centre reads 60 degrees Celsius. Sensor B near the edge reads 50 degrees Celsius. The shaded plate is a schematic, not a measured temperature field.</desc>
+      <rect x="30" y="52" width="420" height="93" rx="8" fill="var(--accent-surface)" stroke="var(--control-border)" stroke-width="1.5"/>
+      <path d="M66 74H414M66 99H414M66 124H414M120 59V138M240 59V138M360 59V138" fill="none" stroke="var(--line)" stroke-width="1"/>
+      <circle cx="240" cy="99" r="13" fill="var(--panel)" stroke="var(--teal)" stroke-width="3"/>
+      <circle cx="411" cy="99" r="13" fill="var(--panel)" stroke="var(--cobalt)" stroke-width="3"/>
+      <g fill="var(--ink)" font-size="12" font-family="var(--mono)" text-anchor="middle"><text x="240" y="103">A</text><text x="411" y="103">B</text></g>
+      <path d="M240 85V42M411 85V42" stroke="var(--muted)" stroke-width="1.4"/>
+      <g fill="var(--ink)" font-size="15" font-family="var(--sans)" text-anchor="middle" font-weight="600"><text x="240" y="30">{initial.centre.reading} °C</text><text x="411" y="30">{initial.edge.reading} °C</text></g>
+      <g fill="var(--muted)" font-size="13" font-family="var(--sans)" text-anchor="middle"><text x="240" y="166">Centre</text><text x="411" y="166">Edge</text></g>
+    </svg>
+    <figcaption>Initial sensor placement. A and B label the instruments, not the positions.</figcaption>
+  </figure>
+  <p>Write down what you expect to see after interchanging the instruments without changing the plate conditions. Would the larger reading follow the <strong>position</strong> or the <strong>instrument</strong>?</p>
+  <details data-prediction-reveal>
+    <summary>Reveal the predicted and hypothetical results</summary>
+    <div class="revealed">
+      <p>Calculate the reading difference with a consistent order, centre minus edge:</p>
+      <Math tex={String.raw`d=t_{\mathrm{centre,read}}-t_{\mathrm{edge,read}}`} display={true}/>
+      <div class="table-wrap">
+        <table>
+          <caption>Synthetic readings and differences</caption>
+          <thead><tr><th scope="col">Trial</th><th scope="col">Centre</th><th scope="col">Edge</th><th scope="col">Difference</th></tr></thead>
+          <tbody>{data.trials.map(t=><tr><th scope="row">{t.name}</th><td>{t.centre.sensor}: {t.centre.reading} °C</td><td>{t.edge.sensor}: {t.edge.reading} °C</td><td>{difference(t)>0?'+':''}{difference(t)} K</td></tr>)}</tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Position-only explanation:</strong> if the centre is truly warmer and sensors have negligible bias, the difference remains approximately +{data.ideal_predictions.position_only} K.</li>
+        <li><strong>Fixed-offset-only explanation:</strong> if the plate is uniform and A reads 10 K above B, the difference changes to {data.ideal_predictions.sensor_offset_only} K.</li>
+      </ul>
+      <p>The hypothetical post-swap result is +{difference(swapped)} K, which is positive rather than negative. It favours a position-dependent effect over the fixed-offset-only explanation, assuming the differences are resolvable by the measurement system. It does <strong>not</strong> prove that the sensors are unbiased.</p>
+      <p class="small muted">Temperature readings are expressed in degrees Celsius; a difference of one degree Celsius has the same numerical size as an interval of one kelvin. The comparison assumes steady plate conditions, equivalent contact and stable instrument response. Real measurements would require uncertainty estimates and repetition.</p>
+    </div>
+  </details>
+</div>
+<style>
+.worked{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:clamp(.8rem,2.4vw,1.3rem)}
+.worked figure{margin:.5rem 0 1rem}.worked svg{width:100%;display:block}
+figcaption{font-size:.82rem;color:var(--muted);line-height:1.5}
+.worked summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44px;padding:.7rem 0;line-height:1.45}
+.revealed{padding:.2rem 0}.revealed p{margin-bottom:1rem}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{width:100%;border-collapse:collapse;font-size:.81rem;line-height:1.4}
+caption{text-align:left;font-weight:600;margin-bottom:.3rem}
+th,td{text-align:left;padding:.55rem .35rem;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-weight:600}
+tbody th{font-weight:500}
+@media(max-width:500px){table{font-size:.75rem}th,td{padding:.4rem .24rem}}
+</style>

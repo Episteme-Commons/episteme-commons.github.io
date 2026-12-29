@@ -57,6 +57,22 @@
       "locator": "§3.1 Functions and Function Notation",
       "url": "https://openstax.org/books/college-algebra-2e/pages/3-1-functions-and-function-notation",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nist-design",
+      "author": "NIST/SEMATECH",
+      "title": "e-Handbook of Statistical Methods",
+      "locator": "§5.1.1 What is experimental design?",
+      "url": "https://itl.nist.gov/div898/handbook/pri/section1/pri11.htm",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "si-temperature",
+      "author": "BIPM",
+      "title": "SI Brochure, 9th edition, v4.01",
+      "locator": "p. 19 of PDF; kelvin and degree Celsius temperature intervals",
+      "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0#page=19",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [

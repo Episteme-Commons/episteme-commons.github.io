@@ -1,12 +1,12 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('home, pilot reader, and return to last outline',async({page})=>{
+test('home, pilot reader, and return to last lesson',async({page})=>{
  await page.goto('/');
  await expect(page.getByRole('heading',{level:1})).toContainText('Understand.');
- await page.getByRole('link',{name:/Explore the first lesson outline/}).click();
+ await page.getByRole('link',{name:/Start the first lesson/}).click();
  await expect(page.getByRole('heading',{level:1})).toHaveText('Observation and inference');
- await expect(page.getByText('Draft outline',{exact:true})).toBeVisible();
+ await expect(page.getByText('Lesson preview',{exact:true})).toBeVisible();
  await page.locator('a[rel="next"]').click();
  await expect(page.getByRole('heading',{level:1})).toContainText('Measurement');
  await page.getByRole('link',{name:'Episteme Commons home'}).click();
@@ -51,7 +51,7 @@ test('math includes MathML',async({page})=>{
  await expect(page.getByRole('heading',{name:'Equation rendering sample'})).toBeVisible();
 });
 for(const theme of ['light','dark'] as const){
- for(const path of ['/','/curriculum/','/learn/f00-03/','/atlas/','/references/']){
+ for(const path of ['/','/curriculum/','/learn/f00-03/','/learn/f00-01/','/atlas/','/references/']){
   test(`axe ${theme} ${path}`,async({page})=>{
    await page.addInitScript(theme=>localStorage.setItem('episteme.theme',theme),theme);
    await page.goto(path);
@@ -64,7 +64,7 @@ for(const theme of ['light','dark'] as const){
 for(const width of [375,768,1440]){
  test(`viewport ${width}px has no horizontal page overflow`,async({page})=>{
   await page.setViewportSize({width,height:900});
-  for(const path of ['/','/curriculum/','/learn/f00-03/','/atlas/','/references/']){
+  for(const path of ['/','/curriculum/','/learn/f00-03/','/learn/f00-01/','/atlas/','/references/']){
    await page.goto(path);await page.evaluate(()=>document.fonts.ready);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),path).toBeTruthy();
   }

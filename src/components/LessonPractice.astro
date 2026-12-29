@@ -1,0 +1,39 @@
+---
+type OutcomeItem={id:string;action:string;level:string};
+type Exercise={id:string;prompt:string;hints:string[];solution:string;outcome_ids:string[]};
+type Recall={id:string;prompt:string;answer:string;outcome_ids:string[]};
+const {exercises,recall,oral,outcomes}=Astro.props as {exercises:Exercise[];recall:Recall[];oral:string;outcomes:OutcomeItem[]};
+const levels = (ids:string[])=>outcomes.filter(o=>ids.includes(o.id)).map(o=>o.level).join(', ');
+---
+<section class="practice" id="exercises">
+ <h2>Independent exercises</h2>
+ <p class="muted">Attempt each problem on paper first. Use hints one at a time; compare your reasoning with the model solution only after making an attempt.</p>
+ {exercises.map((e,i)=><div class="exercise" data-exercise={e.id}>
+  <h3>Exercise {i+1} <span class="level">{levels(e.outcome_ids)}</span></h3>
+  <p>{e.prompt}</p>
+  {e.hints.map((h,n)=><details class="reveal"><summary>Hint {n+1}</summary><p>{h}</p></details>)}
+  <details class="reveal solution" data-solution><summary>Reveal model solution and mastery check</summary><p>{e.solution}</p></details>
+ </div>)}
+</section>
+<section class="practice" id="recall">
+ <h2>Retrieval practice</h2><p class="muted">Answer aloud or write from memory before revealing the answer. Revisit the items after 1, 3, 7, 14 and 30 days; scheduling will be integrated in the pilot release.</p>
+ <ol class="recall-list">{recall.map(q=><li data-recall={q.id}><p>{q.prompt}</p><details class="reveal" data-answer><summary>Reveal answer</summary><p>{q.answer}</p></details></li>)}</ol>
+</section>
+<section class="practice" id="oral">
+ <h2>Oral interview challenge</h2><p>{oral}</p>
+ <p class="small muted">If your explanation is incomplete, record the missing reasoning in your own notes and retry tomorrow. A self-check is not an expert assessment.</p>
+</section>
+<style>
+.practice{padding:1.8rem 0 0;margin-top:1.8rem;border-top:1px solid var(--line)}
+.exercise{padding:1rem 1.15rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:1rem 0}
+.exercise h3{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;font-size:1.3rem}
+.level{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;color:var(--accent)}
+.reveal{border-top:1px solid var(--line);margin:0;padding:0}
+.reveal summary{cursor:pointer;color:var(--accent);font-weight:550;padding:.65rem 0;min-height:44px;font-size:.88rem}
+.reveal p{font-size:.94rem;margin:.2rem 0 1rem;line-height:1.6}
+.solution[open]{border-left:3px solid var(--accent);padding-left:.7rem}
+.recall-list{padding-left:1.55rem}
+.recall-list li{border-bottom:1px solid var(--line);padding:.8rem 0}
+.recall-list li>p{margin:0 0 .45rem;font-weight:550}
+@media(max-width:500px){.exercise{padding:.85rem}}
+</style>

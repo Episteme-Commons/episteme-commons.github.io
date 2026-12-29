@@ -8,8 +8,8 @@ import {groups, pilotLessons, lessonHref, allSlots, concepts} from '../lib/curri
       <span class="eyebrow">Mathematics · Science · Engineering</span>
       <h1>Understand.<br/>Connect.<br/><em>Question.</em></h1>
       <p class="lead">Build intuition from first principles. See how ideas relate, derive the equations, and discover where they stop being true.</p>
-      <div class="hero-actions"><a class="button primary" href={lessonHref('F00-01')} id="continue-link">Explore the first lesson outline <span aria-hidden="true">→</span></a><a href="/curriculum/" class="button">View curriculum</a></div>
-      <p class="small muted hero-status">Development preview · five planned lesson outlines. Full lessons are not yet published.</p>
+      <div class="hero-actions"><a class="button primary" href={lessonHref('F00-01')} id="continue-link">Start the first lesson <span aria-hidden="true">→</span></a><a href="/curriculum/" class="button">View curriculum</a></div>
+      <p class="small muted hero-status">Development preview · one authored lesson preview, four planned outlines. Public release pending.</p>
     </div>
     <figure class="hero-figure">
       <svg viewBox="0 0 500 348" role="img" aria-labelledby="process-title process-desc">
@@ -43,7 +43,7 @@ import {groups, pilotLessons, lessonHref, allSlots, concepts} from '../lib/curri
     <div class="section-head"><h2>Foundations of understanding</h2><a href="/curriculum/">All {allSlots.length} lesson slots →</a></div>
     <div class="pilot-list">
       {pilotLessons.map((l,i)=><a class="pilot-card" data-resume-id={l.id} data-resume-title={l.title} href={lessonHref(l.id)}>
-        <span class="mono muted">{l.id}</span><div><h3>{l.title}</h3><span class="small muted">{l.outcomes.length} planned outcomes · {l.estimated_minutes} min estimate</span></div><span class="status pilot">Outline</span><span class="go" aria-hidden="true">→</span>
+        <span class="mono muted">{l.id}</span><div><h3>{l.title}</h3><span class="small muted">{l.outcomes.length} outcomes · {l.estimated_minutes} min estimate</span></div><span class="status pilot">{l.stage === "authored" ? "Preview" : "Outline"}</span><span class="go" aria-hidden="true">→</span>
       </a>)}
     </div>
   </section>

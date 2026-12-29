@@ -1,0 +1,11 @@
+{
+  "id": "f00-01-sensor-swap",
+  "data_status": "synthetic-teaching-example",
+  "reading_unit": "°C",
+  "difference_unit": "K",
+  "trials": [
+    {"name": "Initial placement", "centre": {"sensor":"A","reading":60}, "edge": {"sensor":"B","reading":50}, "expected_difference":10},
+    {"name": "After swap", "centre": {"sensor":"B","reading":59}, "edge": {"sensor":"A","reading":51}, "expected_difference":8}
+  ],
+  "ideal_predictions": {"position_only":10,"sensor_offset_only":-10}
+}

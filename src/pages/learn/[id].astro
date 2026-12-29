@@ -2,32 +2,44 @@
 import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
 import SourceList from '../../components/SourceList.astro';
+import LessonPractice from '../../components/LessonPractice.astro';
 import {pilotLessons,conceptById,relationships,relationNames,sourceById,slotById,pilotById,moduleTitles,lessonHref,slotHref,conceptHref} from '../../lib/curriculum';
 export function getStaticPaths(){return pilotLessons.map(lesson=>({params:{id:lesson.id.toLowerCase()},props:{lesson}}))}
 const {lesson}=Astro.props;
+const authored=lesson.stage==='authored';
+const content=lesson.content;
+const modules=import.meta.glob('../../lessons/*.mdx',{eager:true});
+const articleModule=content?modules['../../'+content.explanation_ref.replace(/^src\//,'')]:undefined;
+const ArticleBody=articleModule?.default;
+if(authored&&(!content||!ArticleBody))throw new Error('Authored lesson lacks a resolvable article: '+lesson.id);
 const index=pilotLessons.findIndex(l=>l.id===lesson.id);
 const prev=pilotLessons[index-1],next=pilotLessons[index+1];
 const edges=relationships.filter(e=>lesson.introduced_concepts.includes(e.from)||lesson.introduced_concepts.includes(e.to));
 const toc=[['outcomes','Learning outcomes'],['prerequisites','Prerequisites'],['concepts','Key concepts'],['connections','Connections'],['sources','References']];
 const mathSample=lesson.id==='F00-03';
+if(authored){toc.splice(2,0,['lesson','Explanation & worked example']);toc.splice(toc.length-1,0,['exercises','Independent exercises'],['recall','Retrieval practice'],['oral','Oral interview challenge']);toc.push(['review','Review status'])}
 if(mathSample)toc.splice(3,0,['math-sample','Equation rendering sample']);
 ---
 <Base title={lesson.title}>
  <div class="reader">
   <aside class="reader-sidebar" aria-label="Lesson navigation">
-    <details open id="reader-nav"><summary>Pilot lesson outlines</summary><nav aria-label="Pilot lesson navigation"><ul>{pilotLessons.map(l=><li><a href={lessonHref(l.id)} aria-current={l.id===lesson.id?'page':undefined}><span class="mono">{l.id}</span><span>{l.title}</span></a></li>)}</ul><a href="/curriculum/" class="small back-curriculum">← Full curriculum</a></nav></details>
+    <details open id="reader-nav"><summary>Pilot lessons</summary><nav aria-label="Pilot lesson navigation"><ul>{pilotLessons.map(l=><li><a href={lessonHref(l.id)} aria-current={l.id===lesson.id?'page':undefined}><span class="mono">{l.id}</span><span>{l.title}</span></a></li>)}</ul><a href="/curriculum/" class="small back-curriculum">← Full curriculum</a></nav></details>
   </aside>
   <article class="lesson-article" data-lesson-id={lesson.id}>
     <div class="breadcrumb"><a href="/curriculum/">Curriculum</a><span aria-hidden="true">/</span><a href={'/curriculum/#'+lesson.id.slice(0,3).toLowerCase()}>{moduleTitles[lesson.id.slice(0,3)]}</a><span aria-hidden="true">/</span><span>{lesson.id}</span></div>
-    <div class="lesson-meta"><span class="mono muted">{lesson.id}</span><span class="status pilot">Draft outline</span><span class="small muted">{lesson.estimated_minutes} min estimate</span></div>
+    <div class="lesson-meta"><span class="mono muted">{lesson.id}</span><span class="status pilot">{authored?'Lesson preview':'Draft outline'}</span><span class="small muted">{lesson.estimated_minutes} min estimate</span></div>
     <h1>{lesson.title}</h1>
-    <p class="notice">This is a planned lesson outline, not a complete or scientifically verified lesson. Exercises, explanations and solutions will be added in later milestones.</p>
-    <section id="outcomes"><h2>Learning outcomes</h2><p class="muted small">What you should be able to do after the completed lesson.</p><ol class="outcomes">{lesson.outcomes.map(o=><li><span class="level">{o.level}</span><h3>{o.action}</h3><div class="evidence"><strong>Evidence task</strong><p>{o.evidence_task}</p></div></li>)}</ol></section>
-    <section id="prerequisites"><h2>Prerequisites</h2>{lesson.prerequisites.length?<ul class="plain-list">{lesson.prerequisites.map(id=><li><span class="module-code">{id}</span> <a href={slotHref(id)}>{slotById.get(id)?.title}</a> <span class="status">{pilotById.has(id)?'Outline':'Planned'}</span></li>)}</ul>:<p>No prerequisite lesson is specified for this starting point.</p>}</section>
+    {authored?<p class="notice">Lesson preview · {lesson.review.scientific_status.replaceAll('-',' ')}. Technical verification and independent review remain pending. The example uses synthetic data.</p>:<p class="notice">This is a planned lesson outline, not a complete or scientifically verified lesson. Exercises, explanations and solutions will be added in later milestones.</p>}
+    {authored&&content&&<p class="motivating-question">{content.motivating_question}</p>}
+    <section id="outcomes"><h2>Learning outcomes</h2><p class="muted small">{authored?'What you should be able to do after studying this lesson.':'What you should be able to do after the completed lesson.'}</p><ol class="outcomes">{lesson.outcomes.map(o=><li><span class="level">{o.level}</span><h3>{o.action}</h3><div class="evidence"><strong>Evidence task</strong><p>{o.evidence_task}</p></div></li>)}</ol></section>
+    <section id="prerequisites"><h2>Prerequisites</h2>{lesson.prerequisites.length?<ul class="plain-list">{lesson.prerequisites.map(id=><li><span class="module-code">{id}</span> <a href={slotHref(id)}>{slotById.get(id)?.title}</a> <span class="status">{pilotById.get(id)?.stage==='authored'?'Preview':pilotById.has(id)?'Outline':'Planned'}</span></li>)}</ul>:<p>No prerequisite lesson is specified for this starting point.</p>}</section>
+    {authored&&ArticleBody&&<section id="lesson" class="authored-prose"><h2>Explanation &amp; worked example</h2><ArticleBody /></section>}
     <section id="concepts"><h2>Key concepts</h2><div class="concept-list">{lesson.introduced_concepts.map(id=>{const c=conceptById.get(id);return c&&<div class="concept-item"><h3><a href={conceptHref(id)}>{c.title}</a></h3><p>{c.definition}</p></div>})}</div>{lesson.revisited_concepts.length>0&&<div class="revisited"><h3>Revisited concepts</h3><ul>{lesson.revisited_concepts.map(id=><li><a href={conceptHref(id)}>{conceptById.get(id)?.title}</a></li>)}</ul></div>}</section>
     {mathSample&&<section id="math-sample"><h2>Equation rendering sample</h2><div class="panel math-panel"><Math tex={String.raw`[v]=\frac{L}{T}=L\,T^{-1}`} display={true}/><p class="small muted">Illustrative typography sample: a speed dimension has length divided by time. Not a complete derivation.</p></div></section>}
     <section id="connections"><h2>Connections</h2><div class="edge-list">{edges.map(e=><details><summary><span class="edge-type">{relationNames[e.type]}</span><span>{conceptById.get(e.from)?.title} → {conceptById.get(e.to)?.title}</span></summary><div class="edge-body"><p>{e.reason}</p><p><strong>Conditions and limits:</strong> {e.conditions}</p><p class="small"><strong>Sources:</strong> {e.source_ids.map((id,i)=><>{i>0&&', '}<a href={sourceById.get(id)?.url}>{sourceById.get(id)?.author}</a></>)}</p><a class="small" href={conceptHref(e.to)}>Open target concept in atlas →</a></div></details>)}</div></section>
+    {authored&&content&&<LessonPractice exercises={content.exercises} recall={content.recall} oral={content.oral_challenge} outcomes={lesson.outcomes}/>}
     <section id="sources"><h2>References</h2><SourceList ids={lesson.source_ids}/></section>
+    {authored&&content&&<section id="review"><h2>Review status</h2><p><strong>Scientific status:</strong> {lesson.review.scientific_status.replaceAll("-"," ")}. <strong>Publication status:</strong> {lesson.review.publication_status}.</p><p>{content.limitations}</p><ul>{lesson.review.limitations.map(t=><li>{t}</li>)}</ul><p class="small"><a href="https://github.com/Episteme-Commons/episteme-commons.github.io/blob/main/docs/G4_F00-01_REVIEW.md">Review record and source checks</a></p></section>}
     <div class="reader-bottom">{prev?<a class="button" rel="prev" href={lessonHref(prev.id)}>← {prev.title}</a>:<a class="button" href="/curriculum/">← Curriculum</a>}{next&&<a class="button primary" rel="next" href={lessonHref(next.id)}>{next.title} →</a>}</div>
   </article>
   <aside class="toc" aria-label="Article navigation"><h2>On this page</h2><nav aria-label="Article outline"><ul>{toc.map(([id,label])=><li><a href={'#'+id}>{label}</a></li>)}</ul></nav></aside>
@@ -68,6 +80,14 @@ if(mathSample)toc.splice(3,0,['math-sample','Equation rendering sample']);
 .plain-list{list-style:none;padding:0}.plain-list li{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .concept-item{border-bottom:1px solid var(--line);padding:.8rem 0}.concept-item h3{font-size:1.27rem;margin-bottom:.4rem}.concept-item p{margin:0;color:var(--muted);line-height:1.55}.revisited{margin-top:1rem}.revisited ul{margin:.4rem 0}
 .math-panel p{margin:0}
+.motivating-question{font-family:var(--serif);font-size:clamp(1.15rem,2vw,1.42rem);line-height:1.55;padding:.9rem 0 0}
+.authored-prose :global(h3){margin:1.5rem 0 .65rem;font-size:1.4rem}
+.authored-prose :global(p),.authored-prose :global(li){line-height:1.65}
+.authored-prose :global(table){width:100%;border-collapse:collapse;font-size:.87rem;line-height:1.4;margin:1.25rem 0;overflow-wrap:anywhere}
+.authored-prose :global(th),.authored-prose :global(td){padding:.55rem .4rem;text-align:left;border-bottom:1px solid var(--line)}
+.authored-prose :global(thead th){background:var(--accent-surface);color:var(--accent-ink)}
+.authored-prose :global(ul){padding-left:1.35rem}
+.toc{max-height:calc(100vh - 110px);overflow:auto}
 .edge-list details{border-bottom:1px solid var(--line);padding:.25rem 0}
 .edge-list summary{cursor:pointer;min-height:44px;padding:.7rem 0;line-height:1.4;font-weight:550;font-size:.9rem}
 .edge-type{display:block;text-transform:uppercase;font-size:.68rem;letter-spacing:.035em;color:var(--accent);margin-bottom:.25rem}

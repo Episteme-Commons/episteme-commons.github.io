@@ -1,0 +1,27 @@
+import {test,expect} from '@playwright/test';
+test('authored content and assessment disclosures stay gated until reveal',async({page})=>{
+ await page.goto('/learn/f00-01/');
+ await expect(page.getByRole('heading',{name:'Explanation & worked example'})).toBeVisible();
+ await expect(page.getByText('Illustrative, synthetic data — not experimental measurements.')).toBeVisible();
+ const prediction=page.locator('[data-prediction-reveal]');
+ await expect(prediction.locator('table')).not.toBeVisible();
+ await prediction.locator('summary').focus();
+ await page.keyboard.press('Enter');
+ await expect(prediction.locator('table')).toBeVisible();
+ await expect(prediction.locator('table')).toContainText('+8 K');
+ await expect(page.locator('[data-exercise]')).toHaveCount(3);
+ await expect(page.locator('[data-recall]')).toHaveCount(5);
+ const ex=page.locator('[data-exercise]').first();
+ await expect(ex.locator('[data-solution] p')).not.toBeVisible();
+ await ex.getByText('Hint 1',{exact:true}).click();
+ await expect(ex.locator('details[open]')).toHaveCount(1);
+ await ex.locator('[data-solution] summary').click();
+ await expect(ex.locator('[data-solution] p')).toBeVisible();
+ const recall=page.locator('[data-recall]').first();
+ await expect(recall.locator('[data-answer] p')).not.toBeVisible();
+ await recall.locator('[data-answer] summary').click();
+ await expect(recall.locator('[data-answer] p')).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Oral interview challenge'})).toBeVisible();
+ await expect(page.locator('#review')).toContainText('source checked');
+ await expect(page.locator('#review')).toContainText('no human independent reviewer');
+});
