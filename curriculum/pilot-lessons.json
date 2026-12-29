@@ -1,0 +1,339 @@
+{
+  "schema_version": "0.1.0",
+  "lessons": [
+    {
+      "id": "F00-01",
+      "title": "Observation and inference",
+      "prerequisites": [],
+      "authoring_type": "A",
+      "stage": "planned",
+      "estimated_minutes": 45,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "science.observation",
+        "science.inference",
+        "science.evidence",
+        "science.hypothesis",
+        "science.prediction"
+      ],
+      "revisited_concepts": [],
+      "source_ids": [
+        "science-methods"
+      ],
+      "outcomes": [
+        {
+          "id": "F00-01.distinguish",
+          "action": "Distinguish observations from inferences in a short engineering report.",
+          "level": "explain",
+          "evidence_task": "Classify six statements and justify the classification.",
+          "concept_ids": [
+            "science.observation",
+            "science.inference"
+          ]
+        },
+        {
+          "id": "F00-01.evaluate",
+          "action": "Evaluate whether a reported observation supports a proposed explanation.",
+          "level": "critique",
+          "evidence_task": "Give one competing explanation and identify an observation that could distinguish them.",
+          "concept_ids": [
+            "science.evidence",
+            "science.hypothesis"
+          ]
+        },
+        {
+          "id": "F00-01.predict",
+          "action": "State a testable prediction under stated assumptions.",
+          "level": "apply",
+          "evidence_task": "Propose a measurable outcome and conditions for a simple original experiment.",
+          "concept_ids": [
+            "science.hypothesis",
+            "science.prediction"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "draft",
+        "publication_status": "unpublished",
+        "independent_reviewer": null,
+        "checks": [],
+        "limitations": [
+          "Outline only; no lesson content or scientific verification."
+        ]
+      }
+    },
+    {
+      "id": "F00-02",
+      "title": "Measurement, units and uncertainty",
+      "prerequisites": [
+        "F00-01"
+      ],
+      "authoring_type": "B",
+      "stage": "planned",
+      "estimated_minutes": 75,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "measurement.quantity",
+        "measurement.unit",
+        "measurement.measurand",
+        "measurement.result",
+        "measurement.uncertainty",
+        "measurement.conversion"
+      ],
+      "revisited_concepts": [
+        "science.observation"
+      ],
+      "source_ids": [
+        "vim-2012",
+        "si-9",
+        "physics-units",
+        "science-methods"
+      ],
+      "outcomes": [
+        {
+          "id": "F00-02.specify",
+          "action": "Specify a measurand, unit and measurement conditions.",
+          "level": "explain",
+          "evidence_task": "Describe what a ruler or sensor reading is intended to determine, including the conditions.",
+          "concept_ids": [
+            "measurement.quantity",
+            "measurement.measurand",
+            "measurement.unit"
+          ]
+        },
+        {
+          "id": "F00-02.convert",
+          "action": "Convert compatible units and retain the quantity magnitude.",
+          "level": "apply",
+          "evidence_task": "Solve three original conversions with units and an inverse check.",
+          "concept_ids": [
+            "measurement.unit",
+            "measurement.conversion"
+          ]
+        },
+        {
+          "id": "F00-02.interpret",
+          "action": "Interpret a reported measurement result and its uncertainty without treating uncertainty as error.",
+          "level": "explain",
+          "evidence_task": "Explain the meaning and limits of a stated result with uncertainty.",
+          "concept_ids": [
+            "measurement.result",
+            "measurement.uncertainty"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "draft",
+        "publication_status": "unpublished",
+        "independent_reviewer": null,
+        "checks": [],
+        "limitations": [
+          "Outline only; no lesson content or scientific verification."
+        ]
+      }
+    },
+    {
+      "id": "F00-03",
+      "title": "Dimensions and dimensional consistency",
+      "prerequisites": [
+        "F00-02"
+      ],
+      "authoring_type": "C",
+      "stage": "planned",
+      "estimated_minutes": 90,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "dimension.base",
+        "dimension.derived",
+        "dimension.consistency",
+        "dimension.dimensionless"
+      ],
+      "revisited_concepts": [
+        "measurement.unit",
+        "measurement.quantity"
+      ],
+      "source_ids": [
+        "si-9",
+        "physics-dimensions",
+        "vim-2012"
+      ],
+      "outcomes": [
+        {
+          "id": "F00-03.derive",
+          "action": "Derive dimensions of area, speed and density from base dimensions.",
+          "level": "derive",
+          "evidence_task": "Show the dimensional products and powers for three original cases.",
+          "concept_ids": [
+            "dimension.base",
+            "dimension.derived"
+          ]
+        },
+        {
+          "id": "F00-03.check",
+          "action": "Check physical expressions for dimensional consistency.",
+          "level": "apply",
+          "evidence_task": "Identify an incompatible term and explain how the dimensional test detects it.",
+          "concept_ids": [
+            "dimension.derived",
+            "dimension.consistency"
+          ]
+        },
+        {
+          "id": "F00-03.criticise",
+          "action": "Explain why dimensional consistency does not prove a physical law.",
+          "level": "critique",
+          "evidence_task": "Compare two dimensionally valid candidate expressions and explain why further evidence is needed.",
+          "concept_ids": [
+            "dimension.consistency",
+            "dimension.dimensionless"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "draft",
+        "publication_status": "unpublished",
+        "independent_reviewer": null,
+        "checks": [],
+        "limitations": [
+          "Outline only; no lesson content or scientific verification."
+        ]
+      }
+    },
+    {
+      "id": "M01-01",
+      "title": "Numbers and quantities",
+      "prerequisites": [
+        "F00-02"
+      ],
+      "authoring_type": "A",
+      "stage": "planned",
+      "estimated_minutes": 45,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "number.real",
+        "number.rational",
+        "number.operation",
+        "number.quantity-value"
+      ],
+      "revisited_concepts": [
+        "measurement.unit"
+      ],
+      "source_ids": [
+        "algebra-real",
+        "vim-2012",
+        "si-9"
+      ],
+      "outcomes": [
+        {
+          "id": "M01-01.classify",
+          "action": "Classify real numbers as rational or irrational in representative examples.",
+          "level": "recall",
+          "evidence_task": "Classify six numbers and justify one nontrivial case.",
+          "concept_ids": [
+            "number.real",
+            "number.rational"
+          ]
+        },
+        {
+          "id": "M01-01.calculate",
+          "action": "Perform arithmetic using the operation order and valid domains.",
+          "level": "apply",
+          "evidence_task": "Evaluate four expressions, including a case of undefined division.",
+          "concept_ids": [
+            "number.operation",
+            "number.real"
+          ]
+        },
+        {
+          "id": "M01-01.interpret",
+          "action": "Distinguish a numerical factor from the measurement reference in a quantity value.",
+          "level": "explain",
+          "evidence_task": "Express the same measured quantity using two unit choices and explain what changes.",
+          "concept_ids": [
+            "number.quantity-value",
+            "measurement.unit"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "draft",
+        "publication_status": "unpublished",
+        "independent_reviewer": null,
+        "checks": [],
+        "limitations": [
+          "Outline only; no lesson content or scientific verification."
+        ]
+      }
+    },
+    {
+      "id": "M01-02",
+      "title": "Functions and graphs",
+      "prerequisites": [
+        "M01-01"
+      ],
+      "authoring_type": "B",
+      "stage": "planned",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "function.input",
+        "function.mapping",
+        "function.domain",
+        "function.range",
+        "function.graph"
+      ],
+      "revisited_concepts": [
+        "measurement.result",
+        "science.prediction"
+      ],
+      "source_ids": [
+        "algebra-functions",
+        "vim-2012",
+        "science-methods"
+      ],
+      "outcomes": [
+        {
+          "id": "M01-02.identify",
+          "action": "Identify the domain and range of a simple real-valued function.",
+          "level": "explain",
+          "evidence_task": "State the allowable inputs and actual outputs for two specified functions.",
+          "concept_ids": [
+            "function.domain",
+            "function.range"
+          ]
+        },
+        {
+          "id": "M01-02.represent",
+          "action": "Translate a function between a rule, table and graph.",
+          "level": "apply",
+          "evidence_task": "Construct a table and plot points from a given function over its stated domain.",
+          "concept_ids": [
+            "function.mapping",
+            "function.graph",
+            "function.input"
+          ]
+        },
+        {
+          "id": "M01-02.critique",
+          "action": "Distinguish measured data from a function used to model those data.",
+          "level": "critique",
+          "evidence_task": "Given a small invented dataset and a proposed curve, identify a limitation of the model.",
+          "concept_ids": [
+            "function.graph",
+            "measurement.result",
+            "science.prediction"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "draft",
+        "publication_status": "unpublished",
+        "independent_reviewer": null,
+        "checks": [],
+        "limitations": [
+          "Outline only; no lesson content or scientific verification."
+        ]
+      }
+    }
+  ]
+}
