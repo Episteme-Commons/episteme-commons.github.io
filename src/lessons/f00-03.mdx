@@ -1,0 +1,55 @@
+import Math from '../components/Math.astro';
+import DimensionLab from '../components/DimensionLab.astro';
+
+### What is a dimension, and why should we care?
+
+A length of 2 m is also 200 cm. The numerical value and the unit change together; the physical quantity does not. Its dimension is length in either representation.
+
+A **unit** sets a scale for expressing a quantity. A **dimension** classifies the quantity by how it depends on chosen base quantities. A conventionally selected system has seven SI base dimensions. In this lesson we use four: mass M, length L, time T and thermodynamic temperature Θ. The remaining three (electric current I, amount of substance N, luminous intensity J) have zero powers in our examples. The symbol T here denotes the time dimension, not temperature.
+
+| Base dimension | Example quantity | SI base unit |
+| --- | --- | --- |
+| M | Mass | kg |
+| L | Length | m |
+| T | Duration | s |
+| Θ | Thermodynamic temperature | K |
+
+See the [SI Brochure](https://www.bipm.org/en/publications/si-brochure) for the full system. If unit conversions or the meaning of a measured quantity are unfamiliar, first study the linked foundational material in F00-02 (currently an outline).
+
+### How do derived dimensions emerge?
+
+Area is constructed from two lengths. Speed is distance divided by elapsed time. Mass density is mass divided by volume. Brackets around a quantity symbol in these equations mean its dimension.
+
+<Math tex={String.raw`[A]=L\cdot L=L^2`} display={true}/>
+<Math tex={String.raw`[v]=\frac{L}{T}=LT^{-1}`} display={true}/>
+<Math tex={String.raw`[\rho]=\frac{M}{L^3}=ML^{-3}`} display={true}/>
+
+Represent these dimensions as exponent lists in the order (M, L, T, Θ). Area is (0, 2, 0, 0), speed is (0, 1, −1, 0), and density is (1, −3, 0, 0). That is what the laboratory computes. Multiplication adds the lists, division subtracts them, and raising a quantity to an integer power multiplies every exponent by that power. Addition and subtraction require matching dimensions; then they preserve the common dimension. Equal dimensions alone do not guarantee that the quantity kinds can be meaningfully added (e.g. torque and energy share dimensions).
+
+### Worked example: why is force not momentum?
+
+Force has unit N = kg·m/s². Try the candidate mass multiplied by speed:
+
+<Math tex={String.raw`[mv]=M(LT^{-1})=MLT^{-1}\ne MLT^{-2}=[F]`} display={true}/>
+
+One power of inverse time is missing. In constant-mass Newtonian mechanics, acceleration is the time derivative of velocity, and multiplying by it rather than by velocity supplies that missing inverse time. The dimensions match, but the physical equation still rests on Newton's law in an inertial frame. Dimensional analysis alone cannot derive that law.
+
+<Math tex={String.raw`[ma]=M(LT^{-2})=MLT^{-2}`} display={true}/>
+
+### Predict, build, and check
+
+<DimensionLab />
+
+### What does a successful check establish?
+
+A consistent equation is a candidate, not proof. For nonrelativistic kinetic energy, both expressions below match the dimensions of energy:
+
+<Math tex={String.raw`\left[\tfrac12mv^2\right]=[mv^2]=ML^2T^{-2}`} display={true}/>
+
+The first is the physical result of classical work–energy reasoning for a particle, while the second is twice that result. The number ½ is dimension one, so dimensional algebra cannot see it. Likewise, a time ratio t/τ has dimension one, but that does not prove a system obeys exponential decay. Exponential and logarithmic arguments require dimension one; domain and physical assumptions still matter.
+
+The same distinction is essential in CFD, heat transfer and controls: a unit-consistent numerical model can still have wrong boundary conditions, unsuitable constitutive assumptions or an incorrect coefficient. The lab checks only the dimensional question, not those broader scientific questions. See [OpenStax University Physics, §1.4](https://openstax.org/books/university-physics-volume-1/pages/1-4-dimensional-analysis) for an additional guided reading.
+
+### Connect this to an interview
+
+If a controller converts a temperature error measured in kelvin into a dimension-one actuator command, ask what dimensions its proportional gain must carry. Because u = Kₚe, the proportional gain carries K⁻¹ in SI units. If command units change, the gain's units may change too. That does not determine the gain's magnitude or establish closed-loop stability; those questions belong to system dynamics and control.

@@ -257,7 +257,7 @@
         "F00-02"
       ],
       "authoring_type": "C",
-      "stage": "planned",
+      "stage": "authored",
       "estimated_minutes": 90,
       "estimate_status": "provisional",
       "introduced_concepts": [
@@ -308,12 +308,125 @@
         }
       ],
       "review": {
-        "scientific_status": "draft",
-        "publication_status": "unpublished",
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
         "independent_reviewer": null,
-        "checks": [],
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "ChatGPT (AI-assisted author/source check)",
+            "date": "2026-12-29",
+            "result": "pass",
+            "evidence": "OpenStax University Physics §1.4 and BIPM SI Brochure v4.01 consulted for dimensional rules and SI system. Original examples and tasks. See docs/G5_F00-03_REVIEW.md."
+          },
+          {
+            "kind": "derivation",
+            "checker": "ChatGPT (AI-assisted author self-check)",
+            "date": "2026-12-29",
+            "result": "pass",
+            "evidence": "Hand-derived reference exponent vectors and solution reasoning; exact regression checks in scripts/test_dimensions.mjs. Bounded checker only, not independent review."
+          }
+        ],
         "limitations": [
-          "Outline only; no lesson content or scientific verification."
+          "AI-assisted source check and author self-check; no independent subject expert reviewer.",
+          "The laboratory checks selected expressions over four base dimensions, not arbitrary equations, numerical domains, unit conversions, quantity-kind compatibility or physical validity.",
+          "Technical verification of the full lesson and publication acceptance remain pending; preview only."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why can an equation look mathematically elegant yet be impossible as a physical statement? What can dimensions tell us before running a simulation?",
+        "explanation_ref": "src/lessons/f00-03.mdx",
+        "visual_model": "Original interactive exponent ledger with six cases and 18 candidates; paper-and-pencil alternative. src/components/DimensionLab.astro.",
+        "equations_and_assumptions": "Ordered integer vectors (M,L,T,Θ); other SI base exponents zero. Products add exponents, quotients negate denominators, integer powers scale vectors; additive terms and target must match. Dimension-one coefficients omitted from the dimensional ledger. No numerical evaluation.",
+        "worked_example": "Force versus momentum, followed by the bounded equation builder with curated mechanics, thermal, fluid and control cases. curriculum/labs/f00-03.json.",
+        "exercises": [
+          {
+            "id": "f00-03.exercise.1",
+            "prompt": "For a rectangular plate (area = width × length), a moving carriage (speed = distance / duration), and a liquid sample (density = mass / volume), derive the dimension and ordered exponent vector (M, L, T, Θ) of each quantity. Keep dimensions separate from chosen units.",
+            "hints": [
+              "Replace each factor with its base dimension.",
+              "Volume has three length factors; a divisor contributes negative exponents."
+            ],
+            "solution": "Area: L² = (0,2,0,0). Speed: LT⁻¹ = (0,1,−1,0). Density: ML⁻³ = (1,−3,0,0). Mastery: all three vectors and dimensional products correct, with no numerical unit conversions needed.",
+            "outcome_ids": [
+              "F00-03.derive"
+            ]
+          },
+          {
+            "id": "f00-03.exercise.2",
+            "prompt": "A proposed pressure equation is p₂ = p₁ + ρv, where p is pressure, ρ is mass density, and v is speed. Determine the dimensions of each right-hand term, identify the incompatible term, and suggest a power of v that would repair its dimensions. Would this prove the corrected equation?",
+            "hints": [
+              "Pressure is force divided by area, with force dimension MLT⁻².",
+              "ρvⁿ has L exponent n−3 and time exponent −n."
+            ],
+            "solution": "Pressure: ML⁻¹T⁻². ρv: ML⁻²T⁻¹, so it cannot be added to pressure. n=2 gives ML⁻¹T⁻². This only repairs the dimensions; model assumptions and coefficients remain unproven. Mastery: both dimensions, incompatibility and repaired exponent correct with a qualified conclusion.",
+            "outcome_ids": [
+              "F00-03.check"
+            ]
+          },
+          {
+            "id": "f00-03.exercise.3",
+            "prompt": "Two candidate expressions for a pendulum time scale are √(ℓ/g) and 2√(ℓ/g), with length ℓ and gravitational acceleration g. Show that both have time dimensions. What additional information is needed to tell which, if either, represents the actual period?",
+            "hints": [
+              "ℓ/g has dimensions L/(LT⁻²).",
+              "A dimension-one coefficient does not affect a dimension vector."
+            ],
+            "solution": "Both have dimension T, because ℓ/g has T² and the square root gives T. Dimensional analysis cannot determine the coefficient or dependence on a dimension-one angle. A dynamical model (for example the small-angle ideal simple pendulum equation), boundary/initial conditions, or suitable experiments are needed. Mastery: correct derivation for both and at least one concrete way to distinguish candidates.",
+            "outcome_ids": [
+              "F00-03.criticise"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "f00-03.recall.unit",
+            "prompt": "What changes when 1 m is expressed as 100 cm?",
+            "answer": "The unit and numerical value change; the length quantity and its dimension L remain the same.",
+            "outcome_ids": [
+              "F00-03.derive"
+            ]
+          },
+          {
+            "id": "f00-03.recall.powers",
+            "prompt": "How do dimension exponents combine when two quantities are multiplied or divided?",
+            "answer": "Add corresponding exponents for multiplication; subtract the denominator exponents for division.",
+            "outcome_ids": [
+              "F00-03.derive"
+            ]
+          },
+          {
+            "id": "f00-03.recall.addition",
+            "prompt": "Can you add two terms with different dimensions?",
+            "answer": "Not as a meaningful physical quantity equation. Each additive term must have matching dimensions, and compatible quantity kinds are also needed.",
+            "outcome_ids": [
+              "F00-03.check"
+            ]
+          },
+          {
+            "id": "f00-03.recall.gain",
+            "prompt": "For dimension-one u = Kₚe and temperature error in K, what is the SI unit of Kₚ?",
+            "answer": "K⁻¹, so the temperature exponents cancel. The magnitude and stability cannot be inferred.",
+            "outcome_ids": [
+              "F00-03.check"
+            ]
+          },
+          {
+            "id": "f00-03.recall.limits",
+            "prompt": "Why does matching dimensions not prove an equation?",
+            "answer": "Dimension-one factors, functional dependencies, assumptions, domains and empirical validity are not determined by the dimensional check.",
+            "outcome_ids": [
+              "F00-03.criticise"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a dimensional check is useful but insufficient. Derive force dimensions, identify a faulty pressure addition, then state why mv² and ½mv² both pass. Follow-up: why must a proportional gain with kelvin error and dimension-one command have units K⁻¹? What does this tell you about stability? Mastery: correct exponent reasoning, a counterexample to sufficiency, and a qualified control explanation.",
+        "limitations": "The four-dimension checker supports curated sums of integer-powered products; other dimensions and arbitrary syntax are outside the lab. Fractional powers appear only in the paper exercise. Unit scales, quantity kinds, model validity, numerical domains and control stability are not checked. F00-02 is still an outline; use its references to bridge any prerequisite gaps.",
+        "connection_ids": [
+          "edge.013",
+          "edge.014",
+          "edge.015",
+          "edge.016",
+          "edge.017"
         ]
       }
     },

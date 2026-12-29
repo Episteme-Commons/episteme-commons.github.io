@@ -1,0 +1,584 @@
+{
+  "id": "F00-03",
+  "basis": [
+    "M",
+    "L",
+    "T",
+    "Θ"
+  ],
+  "quantities": {
+    "F": {
+      "symbol": "F",
+      "name": "force",
+      "unit": "N",
+      "dimension": [
+        1,
+        1,
+        -2,
+        0
+      ]
+    },
+    "m": {
+      "symbol": "m",
+      "name": "mass",
+      "unit": "kg",
+      "dimension": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "a": {
+      "symbol": "a",
+      "name": "acceleration",
+      "unit": "m/s²",
+      "dimension": [
+        0,
+        1,
+        -2,
+        0
+      ]
+    },
+    "v": {
+      "symbol": "v",
+      "name": "speed",
+      "unit": "m/s",
+      "dimension": [
+        0,
+        1,
+        -1,
+        0
+      ]
+    },
+    "Qdot": {
+      "symbol": "Q̇",
+      "name": "heat transfer rate",
+      "unit": "W",
+      "dimension": [
+        1,
+        2,
+        -3,
+        0
+      ]
+    },
+    "mdot": {
+      "symbol": "ṁ",
+      "name": "mass flow rate",
+      "unit": "kg/s",
+      "dimension": [
+        1,
+        0,
+        -1,
+        0
+      ]
+    },
+    "cp": {
+      "symbol": "cₚ",
+      "name": "specific heat capacity",
+      "unit": "J/(kg·K)",
+      "dimension": [
+        0,
+        2,
+        -2,
+        -1
+      ]
+    },
+    "dT": {
+      "symbol": "ΔT",
+      "name": "temperature difference",
+      "unit": "K",
+      "dimension": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "p": {
+      "symbol": "p",
+      "name": "pressure",
+      "unit": "Pa",
+      "dimension": [
+        1,
+        -1,
+        -2,
+        0
+      ]
+    },
+    "p0": {
+      "symbol": "p₀",
+      "name": "reference pressure",
+      "unit": "Pa",
+      "dimension": [
+        1,
+        -1,
+        -2,
+        0
+      ]
+    },
+    "rho": {
+      "symbol": "ρ",
+      "name": "mass density",
+      "unit": "kg/m³",
+      "dimension": [
+        1,
+        -3,
+        0,
+        0
+      ]
+    },
+    "u": {
+      "symbol": "u",
+      "name": "normalised command",
+      "unit": "1",
+      "dimension": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Kp": {
+      "symbol": "Kₚ",
+      "name": "proportional gain",
+      "unit": "1/K",
+      "dimension": [
+        0,
+        0,
+        0,
+        -1
+      ]
+    },
+    "e": {
+      "symbol": "e",
+      "name": "temperature error",
+      "unit": "K",
+      "dimension": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "E": {
+      "symbol": "Eₖ",
+      "name": "kinetic energy",
+      "unit": "J",
+      "dimension": [
+        1,
+        2,
+        -2,
+        0
+      ]
+    },
+    "ratio": {
+      "symbol": "r",
+      "name": "time ratio",
+      "unit": "1",
+      "dimension": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "t": {
+      "symbol": "t",
+      "name": "elapsed time",
+      "unit": "s",
+      "dimension": [
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "tau": {
+      "symbol": "τ",
+      "name": "reference time",
+      "unit": "s",
+      "dimension": [
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "force",
+      "title": "Mechanics · force",
+      "target": "F",
+      "variables": [
+        "m",
+        "a",
+        "v"
+      ],
+      "context": "Construct a candidate for net force. In classical mechanics with constant mass, acceleration is its rate of change of velocity.",
+      "options": [
+        {
+          "expression": "m × a",
+          "terms": [
+            [
+              {
+                "quantity": "m",
+                "power": 1
+              },
+              {
+                "quantity": "a",
+                "power": 1
+              }
+            ]
+          ],
+          "explanation": "Mass × acceleration matches force; Newton’s second law provides the physical relation for constant mass in an inertial frame."
+        },
+        {
+          "expression": "m × v",
+          "terms": [
+            [
+              {
+                "quantity": "m",
+                "power": 1
+              },
+              {
+                "quantity": "v",
+                "power": 1
+              }
+            ]
+          ],
+          "explanation": "This has momentum dimensions, not force."
+        },
+        {
+          "expression": "m ÷ a",
+          "terms": [
+            [
+              {
+                "quantity": "m",
+                "power": 1
+              },
+              {
+                "quantity": "a",
+                "power": -1
+              }
+            ]
+          ],
+          "explanation": "Dividing by acceleration reverses its exponents; this cannot be force."
+        }
+      ]
+    },
+    {
+      "id": "heat-rate",
+      "title": "Thermodynamics · heat rate",
+      "target": "Qdot",
+      "variables": [
+        "mdot",
+        "cp",
+        "dT"
+      ],
+      "context": "A steady stream changes temperature. Assume negligible kinetic/potential energy change, no shaft work, and constant specific heat in a single phase.",
+      "options": [
+        {
+          "expression": "ṁ × cₚ",
+          "terms": [
+            [
+              {
+                "quantity": "mdot",
+                "power": 1
+              },
+              {
+                "quantity": "cp",
+                "power": 1
+              }
+            ]
+          ],
+          "explanation": "The temperature exponent has not cancelled; this is heat capacity flow rate, not heat rate."
+        },
+        {
+          "expression": "ṁ × cₚ × ΔT",
+          "terms": [
+            [
+              {
+                "quantity": "mdot",
+                "power": 1
+              },
+              {
+                "quantity": "cp",
+                "power": 1
+              },
+              {
+                "quantity": "dT",
+                "power": 1
+              }
+            ]
+          ],
+          "explanation": "The product has power dimensions. Under the stated assumptions it gives the signed heat rate into the stream for ΔT = outlet minus inlet."
+        },
+        {
+          "expression": "ṁ × ΔT",
+          "terms": [
+            [
+              {
+                "quantity": "mdot",
+                "power": 1
+              },
+              {
+                "quantity": "dT",
+                "power": 1
+              }
+            ]
+          ],
+          "explanation": "Mass flow times temperature difference cannot equal power."
+        }
+      ]
+    },
+    {
+      "id": "pressure",
+      "title": "Fluid mechanics · pressure terms",
+      "target": "p",
+      "variables": [
+        "p0",
+        "rho",
+        "v"
+      ],
+      "context": "Test candidate pressure expressions. These are dimensional checks only; a flow model and boundary conditions are still needed.",
+      "options": [
+        {
+          "expression": "p₀ + v",
+          "terms": [
+            [
+              {
+                "quantity": "p0",
+                "power": 1
+              }
+            ],
+            [
+              {
+                "quantity": "v",
+                "power": 1
+              }
+            ]
+          ],
+          "explanation": "Pressure and speed have different dimensions and cannot be added as written."
+        },
+        {
+          "expression": "p₀ + ½ρv²",
+          "terms": [
+            [
+              {
+                "quantity": "p0",
+                "power": 1
+              }
+            ],
+            [
+              {
+                "quantity": "rho",
+                "power": 1
+              },
+              {
+                "quantity": "v",
+                "power": 2
+              }
+            ]
+          ],
+          "explanation": "Both summands have pressure dimensions. The second term is dynamic pressure in the usual constant-density mechanical-energy formulation."
+        },
+        {
+          "expression": "p₀ + ρv²",
+          "terms": [
+            [
+              {
+                "quantity": "p0",
+                "power": 1
+              }
+            ],
+            [
+              {
+                "quantity": "rho",
+                "power": 1
+              },
+              {
+                "quantity": "v",
+                "power": 2
+              }
+            ]
+          ],
+          "explanation": "Both summands still have pressure dimensions. Dimensions alone cannot determine the coefficient ½ or whether this expression fits the flow."
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "title": "Control · proportional gain",
+      "target": "u",
+      "variables": [
+        "Kp",
+        "e"
+      ],
+      "context": "A heater controller uses a dimension-one normalised command u and temperature error e in kelvin. The proportional gain is specified in K⁻¹; ignore saturation and bias.",
+      "options": [
+        {
+          "expression": "e",
+          "terms": [
+            [
+              {
+                "quantity": "e",
+                "power": 1
+              }
+            ]
+          ],
+          "explanation": "A temperature difference is not a dimension-one command."
+        },
+        {
+          "expression": "Kₚ ÷ e",
+          "terms": [
+            [
+              {
+                "quantity": "Kp",
+                "power": 1
+              },
+              {
+                "quantity": "e",
+                "power": -1
+              }
+            ]
+          ],
+          "explanation": "The temperature exponent becomes −2; this also has an undefined numerical value at zero error."
+        },
+        {
+          "expression": "Kₚ × e",
+          "terms": [
+            [
+              {
+                "quantity": "Kp",
+                "power": 1
+              },
+              {
+                "quantity": "e",
+                "power": 1
+              }
+            ]
+          ],
+          "explanation": "The kelvin powers cancel. This is the proportional part of the controller under the stated convention; stability is a separate question."
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "title": "Mechanics · kinetic energy",
+      "target": "E",
+      "variables": [
+        "m",
+        "v"
+      ],
+      "context": "Can dimensions alone find the coefficient in the nonrelativistic kinetic energy of a particle?",
+      "options": [
+        {
+          "expression": "½mv²",
+          "terms": [
+            [
+              {
+                "quantity": "m",
+                "power": 1
+              },
+              {
+                "quantity": "v",
+                "power": 2
+              }
+            ]
+          ],
+          "explanation": "Matches energy. Classical work–energy reasoning supplies the coefficient ½."
+        },
+        {
+          "expression": "mv²",
+          "terms": [
+            [
+              {
+                "quantity": "m",
+                "power": 1
+              },
+              {
+                "quantity": "v",
+                "power": 2
+              }
+            ]
+          ],
+          "explanation": "Also matches energy dimensions, but is twice the classical kinetic energy. A dimensional pass cannot determine dimension-one coefficients."
+        },
+        {
+          "expression": "mv",
+          "terms": [
+            [
+              {
+                "quantity": "m",
+                "power": 1
+              },
+              {
+                "quantity": "v",
+                "power": 1
+              }
+            ]
+          ],
+          "explanation": "This has momentum dimensions rather than energy."
+        }
+      ]
+    },
+    {
+      "id": "ratio",
+      "title": "Modelling · dimension-one time",
+      "target": "ratio",
+      "variables": [
+        "t",
+        "tau"
+      ],
+      "context": "Normalize elapsed time by a positive reference time, such as a thermal or control time constant.",
+      "options": [
+        {
+          "expression": "t × τ",
+          "terms": [
+            [
+              {
+                "quantity": "t",
+                "power": 1
+              },
+              {
+                "quantity": "tau",
+                "power": 1
+              }
+            ]
+          ],
+          "explanation": "This has time squared dimensions."
+        },
+        {
+          "expression": "t ÷ τ",
+          "terms": [
+            [
+              {
+                "quantity": "t",
+                "power": 1
+              },
+              {
+                "quantity": "tau",
+                "power": -1
+              }
+            ]
+          ],
+          "explanation": "Time powers cancel. A dimension-one time ratio can be an input to an exponential decay model; the physical model still needs justification."
+        },
+        {
+          "expression": "1 ÷ τ",
+          "terms": [
+            [
+              {
+                "quantity": "tau",
+                "power": -1
+              }
+            ]
+          ],
+          "explanation": "This has inverse time dimensions, not dimension one."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+---
+import data from '../../curriculum/labs/f00-03.json';
+import {checkEquation,dimensionText} from '../lib/dimensions.mjs';
+---
+<div class="lab" data-dimension-lab>
+  <div class="lab-header"><span class="mono small">F00-03 · Laboratory 01</span><h3 id="laboratory">Build and check an equation</h3><p>Choose a physical target, assemble a candidate right-hand side from the options, then predict whether its dimensions match. Check your reasoning against the exponent ledger.</p></div>
+  <form data-lab-form hidden>
+    <div class="lab-controls">
+      <label for="dimension-case">Engineering case</label>
+      <select id="dimension-case" class="field">{data.cases.map(c=><option value={c.id}>{c.title}</option>)}</select>
+      <p data-context class="small"></p>
+      <div class="quantities" data-quantities></div>
+      <label for="dimension-option">Candidate right-hand side</label>
+      <select id="dimension-option" class="field"></select>
+      <div class="equation" data-equation aria-live="polite"></div>
+      <label for="dimension-prediction">Your prediction</label>
+      <select id="dimension-prediction" class="field" required>
+        <option value="">Choose before checking…</option>
+        <option value="consistent">Dimensionally consistent</option>
+        <option value="inconsistent">Dimensionally inconsistent</option>
+      </select>
+      <div class="actions"><button type="submit" class="button primary">Check dimensions</button><button type="button" class="button" data-reset>Reset case</button></div>
+    </div>
+    <div class="result" data-result hidden>
+      <p data-verdict class="verdict" role="status" tabindex="-1"></p>
+      <div class="ledger-wrap"><table class="ledger">
+        <caption>Base-dimension exponent ledger</caption>
+        <thead><tr><th scope="col">Expression</th><th scope="col"><abbr title="Mass">M</abbr></th><th scope="col"><abbr title="Length">L</abbr></th><th scope="col"><abbr title="Time">T</abbr></th><th scope="col"><abbr title="Temperature">Θ</abbr></th></tr></thead>
+        <tbody data-ledger></tbody>
+      </table></div>
+      <p data-explanation></p>
+      <p class="small muted">Matching exponents are necessary, not sufficient, for a physical law. This checker does not evaluate numerical values, domains, quantity kinds or model assumptions.</p>
+    </div>
+  </form>
+  <details class="manual">
+    <summary>Paper-and-pencil alternative (works without JavaScript)</summary>
+    <p>For each case, express target and candidates in M, L, T and Θ. Predict for every candidate before opening the check. Current, amount of substance and luminous intensity are zero throughout.</p>
+    {data.cases.map(c=><details class="manual-case"><summary>{c.title}</summary>
+      <p>{c.context}</p><p><strong>Target:</strong> {data.quantities[c.target].symbol} ({data.quantities[c.target].unit})</p>
+      <ul>{c.variables.map(id=><li>{data.quantities[id].symbol}: {data.quantities[id].name}, {data.quantities[id].unit}</li>)}</ul>
+      {c.options.map(o=>{const r=checkEquation(c.target,o.terms,data.quantities);return <details><summary>{data.quantities[c.target].symbol} = {o.expression} — reveal check</summary><p>Target: {dimensionText(r.lhs)}. Right-hand term{r.rhs.length>1?'s':''}: {r.rhs.map(dimensionText).join('; ')}. {r.matches?'Consistent.':r.homogeneous?'Target mismatch.':'Incompatible sum.'} {o.explanation}</p></details>})}
+    </details>)}
+  </details>
+  <p class="small muted lab-limit">Scope: six curated scenarios, three candidates each, integer powers −3 to +3. SI units shown as clues; the engine compares dimension vectors, not unit scales. No numerical simulation or validated engineering calculator is claimed.</p>
+</div>
+<script>
+ import data from '../../curriculum/labs/f00-03.json';
+ import {checkEquation} from '../lib/dimensions.mjs';
+ const root=document.querySelector<HTMLElement>('[data-dimension-lab]');
+ if(root){
+   const form=root.querySelector<HTMLFormElement>('[data-lab-form]')!;
+   const caseSelect=root.querySelector<HTMLSelectElement>('#dimension-case')!;
+   const optionSelect=root.querySelector<HTMLSelectElement>('#dimension-option')!;
+   const prediction=root.querySelector<HTMLSelectElement>('#dimension-prediction')!;
+   const result=root.querySelector<HTMLElement>('[data-result]')!;
+   const ledger=root.querySelector<HTMLTableSectionElement>('[data-ledger]')!;
+   const getCase=()=>data.cases.find(c=>c.id===caseSelect.value)!;
+   const getOption=()=>getCase().options[Number(optionSelect.value)];
+   const q=(id:string)=>data.quantities[id as keyof typeof data.quantities];
+   function clear(){result.hidden=true;ledger.replaceChildren();prediction.value='';}
+   function equation(){
+     root!.querySelector('[data-equation]')!.textContent=q(getCase().target).symbol+' = '+getOption().expression;
+     clear();
+   }
+   function loadCase(){
+     const c=getCase();
+     root!.querySelector('[data-context]')!.textContent=c.context;
+     const list=root!.querySelector('[data-quantities]')!;
+     list.replaceChildren();
+     for(const id of [c.target,...c.variables]){
+       const item=document.createElement('div');
+       const symbol=document.createElement('strong');symbol.textContent=q(id).symbol;
+       const description=document.createElement('span');description.textContent=q(id).name+' · '+q(id).unit;
+       item.append(symbol,description);list.append(item);
+     }
+     optionSelect.replaceChildren(...c.options.map((o,i)=>new Option(o.expression,String(i))));
+     equation();
+   }
+   function addRow(label:string,values:number[],target?:number[]){
+     const row=document.createElement('tr');
+     const th=document.createElement('th');th.scope='row';th.textContent=label;row.append(th);
+     values.forEach((value,i)=>{
+       const td=document.createElement('td');td.textContent=String(value);
+       if(target&&value!==target[i]){td.className='mismatch';td.setAttribute('aria-label',value+' (differs from target '+target[i]+')');}
+       row.append(td);
+     });
+     ledger.append(row);
+   }
+   form.addEventListener('submit',e=>{
+     e.preventDefault();
+     if(!prediction.value)return;
+     const c=getCase(),o=getOption(),r=checkEquation(c.target,o.terms,data.quantities);
+     const correct=(prediction.value==='consistent')===r.matches;
+     ledger.replaceChildren();addRow('Target',r.lhs);
+     r.rhs.forEach((v,i)=>addRow('RHS term '+(i+1),v,r.lhs));
+     root!.querySelector('[data-verdict]')!.textContent=(correct?'Prediction correct. ':'Reconsider your prediction. ')+(r.matches?'Dimensionally consistent.':r.homogeneous?'Dimensions do not match the target.':'The added terms have incompatible dimensions.');
+     root!.querySelector('[data-explanation]')!.textContent=o.explanation;
+     result.hidden=false;
+     root!.querySelector<HTMLElement>('[data-verdict]')!.focus();
+   });
+   caseSelect.addEventListener('change',loadCase);
+   optionSelect.addEventListener('change',equation);
+   prediction.addEventListener('change',()=>{result.hidden=true;ledger.replaceChildren()});
+   root.querySelector('[data-reset]')!.addEventListener('click',loadCase);
+   loadCase();form.hidden=false;
+ }
+</script>
+<style>
+.lab{border:1px solid var(--control-border);border-radius:8px;padding:clamp(.85rem,2.4vw,1.4rem);background:var(--panel);margin:1.6rem 0}
+.lab-header .mono{color:var(--accent)}.lab-header h3{margin:.5rem 0!important}
+.lab-controls{display:grid;gap:.65rem}.lab-controls label{font-weight:600;font-size:.88rem}
+.lab-controls select{width:100%;min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--control-border);border-radius:5px;padding:.55rem;font:inherit}
+.lab-controls p{margin:0}.quantities{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.5rem;margin:.5rem 0}
+.quantities :global(div){border:1px solid var(--line);border-radius:4px;padding:.55rem;display:flex;flex-direction:column;gap:.25rem}
+.quantities :global(strong){font-family:var(--mono);font-size:1.05rem;color:var(--accent)}
+.quantities :global(span){font-size:.77rem;color:var(--muted)}
+.equation{background:var(--accent-surface);color:var(--accent-ink);padding:1rem;text-align:center;font-family:var(--serif);font-size:clamp(1.25rem,3vw,1.7rem);overflow-wrap:anywhere;border-radius:4px}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.result{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.3rem}
+.verdict{font-weight:650;color:var(--accent);margin-bottom:.5rem}
+.ledger-wrap{overflow-x:auto}.ledger{margin:.5rem 0 1rem!important}.ledger caption{text-align:left;font-weight:600;margin-bottom:.35rem}
+.ledger :global(td){font-family:var(--mono);text-align:center!important;font-size:1rem}
+.ledger thead th:not(:first-child){text-align:center!important}
+.ledger :global(.mismatch){font-weight:700;text-decoration:underline double;text-underline-offset:.2em;color:var(--ink);background:var(--accent-surface)}
+.manual{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:.7rem}.manual summary{min-height:44px;padding:.6rem 0;color:var(--accent);font-weight:600;cursor:pointer}
+.manual-case{margin:.25rem 0 0;padding-left:.6rem;border-left:2px solid var(--line)}
+.manual-case details{padding-left:.6rem}.manual-case p{font-size:.9rem}.lab-limit{margin-bottom:0}
+[hidden]{display:none!important}
+</style>

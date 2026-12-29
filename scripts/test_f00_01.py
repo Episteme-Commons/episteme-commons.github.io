@@ -13,7 +13,7 @@ class F0001Tests(unittest.TestCase):
         self.assertEqual(self.lesson["review"]["scientific_status"],"source-checked")
         self.assertEqual(self.lesson["review"]["publication_status"],"preview")
         self.assertIsNone(self.lesson["review"]["independent_reviewer"])
-        self.assertEqual(sum(l["stage"]=="authored" for l in self.manifest["lessons"]),1)
+        self.assertEqual(self.lesson["authoring_type"],"A")
         self.assertTrue((ROOT/self.lesson["content"]["explanation_ref"]).is_file())
     def test_assessment_coverage(self):
         content=self.lesson["content"]

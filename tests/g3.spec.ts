@@ -47,8 +47,8 @@ test('theme persists and keyboard skip works',async({page})=>{
 });
 test('math includes MathML',async({page})=>{
  await page.goto('/learn/f00-03/');
- await expect(page.locator('.katex math')).toHaveCount(1);
- await expect(page.getByRole('heading',{name:'Equation rendering sample'})).toBeVisible();
+ expect(await page.locator('.katex math').count()).toBeGreaterThan(1);
+ await expect(page.getByRole('heading',{name:'Explanation & worked example'})).toBeVisible();
 });
 for(const theme of ['light','dark'] as const){
  for(const path of ['/','/curriculum/','/learn/f00-03/','/learn/f00-01/','/atlas/','/references/']){
