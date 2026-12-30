@@ -1,0 +1,76 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How can a machine make cold?
+
+It cannot. Cold is not a thing that you can make. You can only **take heat away**. A refrigerator takes heat from the inside and gives it to the kitchen. The second law says that this needs work.
+
+The trick is a fluid that boils at a low temperature: the **refrigerant**. When it boils, it takes up heat. When it condenses, it gives heat off. The pressure decides at which temperature this happens.
+
+| Step | Part | What happens | Per kilogram |
+| --- | --- | --- | --- |
+| 1 → 2 | Compressor | Vapour gets a high pressure and gets hot | Work in: h₂ − h₁ |
+| 2 → 3 | Condenser | It condenses and gives heat to the room | Heat out: h₂ − h₃ |
+| 3 → 4 | Throttle valve | The pressure falls, and it gets cold | h₄ = h₃ |
+| 4 → 1 | Evaporator | It boils and takes heat from the inside | Heat in: h₁ − h₄ |
+
+<Ask id="E04-13.q01" />
+
+<Ask id="E04-13.q02" />
+
+**Why a valve and not a turbine?** A turbine would win back a little work. But the liquid has a small volume, so there is little to win. A valve is cheap and has no moving parts.
+
+### How good is it?
+
+What do you want, and what do you pay for? This gives the coefficient of performance:
+
+<Math tex={String.raw`\mathrm{COP}_{\text{fridge}}=\frac{h_1-h_4}{h_2-h_1}\qquad\mathrm{COP}_{\text{heat pump}}=\frac{h_2-h_3}{h_2-h_1}`} display={true}/>
+
+<Ask id="E04-13.q03" />
+
+The machine is the same in both cases. The heat pump also counts the work, because it ends up as heat on the warm side. So
+
+<Math tex={String.raw`\mathrm{COP}_{\text{heat pump}}=\mathrm{COP}_{\text{fridge}}+1`} display={true}/>
+
+<Ask id="E04-13.q04" />
+
+### What decides the COP?
+
+The two temperatures. The evaporator must be **colder** than the inside and the condenser **hotter** than the room, so that heat flows by itself at both ends.
+
+Engineers draw this cycle in a p–h diagram, because you can read all heats and works as horizontal distances. The refrigerant here is R134a, and it condenses at 40 °C.
+
+<Explore id="E04-13" />
+
+<Ask id="E04-13.q05" />
+
+So here is what helps in daily life:
+
+- Do not set the inside colder than you need.
+- Leave room for air behind the refrigerator.
+- Remove the ice from the evaporator.
+- Heat a house with large, lukewarm surfaces, not with small, hot radiators.
+
+**Refrigerants:** the old CFCs destroyed the ozone layer. Their followers, such as R134a, do not, but they are strong greenhouse gases. So many new machines use propane, isobutane or CO₂.
+
+### Worked engineering example
+
+A freezer must remove 150 W of heat. The refrigerant R134a evaporates at −20 °C and condenses at 40 °C. From a table: h₁ = 387 kJ/kg (saturated vapour), h₃ = 256 kJ/kg (saturated liquid). A perfect compressor would end at h₂ₛ = 429 kJ/kg. The real one has an isentropic efficiency of 70%. Find the COP and the electric power.
+
+1. **Cooling:** h₄ = h₃, so 387 − 256 = 131 kJ/kg.
+2. **Perfect work:** 429 − 387 = 42 kJ/kg.
+3. **Real work:** 42/0.70 = 60 kJ/kg.
+4. **COP:** 131/60 = **2.2**.
+5. **Power:** 150/2.2 = **69 W**.
+6. **Refrigerant flow:** 0.150/131 = 0.00115 kg/s, about 1.1 g/s.
+
+**Compare with the limit:** T_L/(T_H − T_L) = 253/60 = 4.2. The machine reaches about half of it.
+
+**What do you see?** The kitchen gets 150 + 69 = 219 W of heat. A refrigerator is also a small heater.
+
+**Check:** the limit is not exceeded, and h₄ lies between liquid and vapour at −20 °C, so the evaporator really gets a boiling mixture. ✓
+
+The values for R134a were calculated with the program CoolProp.
+
+For more, read about [refrigerators and heat pumps](https://people.ohio.edu/urieli/thermo/Intro/Chapt.1_6/Chapter4c.html) by Israel Urieli and [the basic idea](https://pressbooks.bccampus.ca/thermo1/chapter/6-2-refrigerator-and-heat-pump/) in Introduction to Engineering Thermodynamics.

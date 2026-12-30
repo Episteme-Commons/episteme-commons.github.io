@@ -1,0 +1,82 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How do we simplify a real engine?
+
+In a car engine, fuel burns in a fraction of a second, valves open and close, and hot gas leaves through the exhaust. To see what matters, we use the **air-standard model**:
+
+- The gas is air, an ideal gas with constant specific heats.
+- Burning becomes heat from outside. The exhaust becomes cooling.
+- Compression and expansion are isentropic.
+
+The results are too good. But they show how the design changes the efficiency.
+
+### What happens in a piston engine?
+
+**Otto cycle** (petrol engine):
+
+1. Isentropic compression from V₁ to V₂
+2. Heat at constant volume: the spark lights the mixture, and it burns very fast
+3. Isentropic expansion: this step gives the work
+4. Cooling at constant volume, in place of the exhaust
+
+The key number is the **compression ratio** r = V₁/V₂.
+
+<Ask id="E04-12.q01" />
+
+<Ask id="E04-12.q02" />
+
+With T₂/T₁ = r^(k−1), the efficiency becomes
+
+<Math tex={String.raw`\eta_{\text{Otto}}=1-\frac{T_1}{T_2}=1-\frac{1}{r^{\,k-1}}`} display={true}/>
+
+For r = 10 and k = 1.4 this gives 60%. Real petrol engines reach about 35 to 40%. A higher ratio would be better, but then the mixture catches fire too early. This is called **knocking**.
+
+**Diesel cycle:** only air is compressed, so it cannot knock. Ratios of 15 to 20 are possible. The air gets so hot that the injected fuel burns by itself. In the model, this heat goes in at **constant pressure**, while the piston already moves down. At the same ratio, the diesel cycle would be a little worse than the Otto cycle. It wins because its ratio is higher.
+
+<Ask id="E04-12.q03" />
+
+### What happens in a gas turbine?
+
+Here the air flows through three machines without a break. This is the **Brayton cycle**:
+
+1. Isentropic compression in the compressor
+2. Heat at constant pressure in the combustion chamber
+3. Isentropic expansion in the turbine
+4. Cooling at constant pressure in the air outside
+
+<Ask id="E04-12.q04" />
+
+The key number is the **pressure ratio** r_p = p₂/p₁:
+
+<Math tex={String.raw`\eta_{\text{Brayton}}=1-\frac{T_1}{T_2}=1-\frac{1}{r_p^{\,(k-1)/k}}`} display={true}/>
+
+<Ask id="E04-12.q05" />
+
+A steam turbine gives almost all its work to the generator. A gas turbine must give about **half** of it to its own compressor, because gas has a large volume. So small losses in both machines cost much.
+
+Air enters at 290 K, and the blades allow 1500 K at the turbine inlet. Which pressure ratio would you choose?
+
+<Explore id="E04-12" />
+
+The efficiency always grows with the ratio, but the net work does not. If the compressor alone makes the air very hot, there is hardly any room left for heat. The work is largest at T₂ = √(T₁T₃).
+
+**Better ideas:** cool the air between two compressor stages, warm the compressed air with the exhaust (regeneration), or make steam with the exhaust (combined cycle).
+
+### Worked engineering example
+
+A gas turbine takes in air at 290 K. Its pressure ratio is 12, and the turbine inlet has 1500 K. The isentropic efficiencies are 85% for the compressor and 88% for the turbine. Use c_p = 1.005 kJ/(kg·K) and k = 1.4. Find the efficiency.
+
+1. **Temperature ratio:** 12^0.286 = 2.03.
+2. **Compressor:** T₂ₛ = 290 × 2.034 = 590 K. The real rise is (590 − 290)/0.85 = 353 K, so T₂ = 643 K. Work: 1.005 × 353 = 355 kJ/kg.
+3. **Turbine:** T₄ₛ = 1500/2.034 = 737 K. The real fall is 0.88 × (1500 − 737) = 671 K. Work: 674 kJ/kg.
+4. **Net work:** 674 − 355 = **320 kJ/kg**.
+5. **Heat:** 1.005 × (1500 − 643) = 862 kJ/kg.
+6. **Efficiency:** 320/862 = **37%**.
+
+**What do you see?** The ideal cycle would reach 51%. Losses of only 12 to 15% in the two machines cost more than a quarter of this. The compressor takes 53% of the turbine work.
+
+**Check:** the exhaust has 1500 − 671 = 829 K, or 556 °C. This is hot enough to make steam, so a combined cycle makes sense. ✓
+
+For more, read about the [Otto cycle](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node26.html), the [diesel cycle](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node27.html) and the [Brayton cycle](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node28.html) in the MIT notes on thermodynamics.
