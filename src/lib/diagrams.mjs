@@ -40,6 +40,61 @@ export const grains=(c,first,rest,x=316,y=106)=>{const H=9.5,cells=[];for(let r=
 // One body on the ramp of a race; u is its share of the way.
 export const roller=(kind,u,y)=>{const a=Math.atan2(46,290),x=52+262*u,q=y+22+(x-40)*46/290,r=13,cx=x+r*Math.sin(a),cy=q-r*Math.cos(a)-1,t=262*u/r;
  return kind==='block'?`<g transform="rotate(${n(a*180/Math.PI)} ${n(x)} ${n(q)})">${box(x-13,q-20,26,19)}</g>`:`<circle cx="${n(cx)}" cy="${n(cy)}" r="${r}" fill="${BLUE}" fill-opacity="${kind==='ring'?0:.25}" stroke="${kind==='ring'?BLUE:INK}" stroke-width="${kind==='ring'?5:2}"/>`+line(cx,cy,cx+10*Math.cos(t),cy+10*Math.sin(t),INK,kind==='ring'?0:2)};
+// Ideal-gas cycles and single processes, with p = v = T = 1 at the start. Kinds of a step: s without heat, v and p at constant volume and pressure, T at constant temperature.
+export function gasPlan({kind,r='8',rc='2',ra='1.5',rp='8',t,k='1.4'}){
+ const K=Number(k),R=Number(r),RC=Number(rc),RP=Number(rp),A=Number(ra),q=x=>x**K;let P;
+ if(kind==='otto'){const a=t?Number(t)/R**(K-1):2.2;P=[[1,1,'s'],[q(R),1/R,'v'],[a*q(R),1/R,'s'],[a,1,'v']]}
+ else if(kind==='diesel')P=[[1,1,'s'],[q(R),1/R,'p'],[q(R),RC/R,'s'],[q(RC),1,'v']];
+ else if(kind==='dual')P=[[1,1,'s'],[q(R),1/R,'v'],[A*q(R),1/R,'p'],[A*q(R),RC/R,'s'],[A*q(RC),1,'v']];
+ else if(kind==='brayton'){const v2=RP**(-1/K),T2=RP*v2,T3=t?Number(t):T2*2,v3=T3/RP;P=[[1,1,'s'],[RP,v2,'p'],[RP,v3,'s'],[1,v3*RP**(1/K),'p']]}
+ else if(kind==='carnot'){const T=Number(t??2),c=T**(1/(K-1));P=[[1,1,'T'],[2,.5,'s'],[2*T**(K/(K-1)),.5/c,'T'],[T**(K/(K-1)),1/c,'s']]}
+ else if(kind==='stirling'){const T=Number(t??2);P=[[1,1,'T'],[R,1/R,'v'],[T*R,1/R,'T'],[T,1,'v']]}
+ else throw new Error('Unknown gas cycle: '+kind);
+ const steps=P.map(([p,v,how],i)=>{const [p2,v2]=P[(i+1)%P.length],pts=Array.from({length:25},(_,j)=>{const u=j/24;if(how==='v')return [p+(p2-p)*u,v];if(how==='p')return [p,v+(v2-v)*u];const w=v*(v2/v)**u;return [how==='s'?p*(v/w)**K:p*v/w,w]});return {how,pts}});
+ const all=steps.flatMap(x=>x.pts),S=([p,v])=>Math.log(p*v)/(K-1)+Math.log(v),m=(f,g)=>g(...all.map(f)),box=(x,w,f,lo,hi)=>q=>x+(f(q)-lo)/(hi-lo||1)*w,top=m(q=>q[0],Math.max),vt=m(q=>q[1],Math.max),s0=m(S,Math.min),s1=m(S,Math.max),Tt=m(q=>q[0]*q[1],Math.max),Tl=m(q=>q[0]*q[1],Math.min)*.4;
+ return {P,steps,K,pv:q=>[30+q[1]/vt*130,164-q[0]/top*122],ts:q=>[232+(S(q)-s0)/(s1-s0||1)*108,164-(q[0]*q[1]-Tl)/(Tt-Tl)*122],piston:kind!=='brayton'};
+}
+const dot=(x,y,c,r)=>`<circle cx="${n(x)}" cy="${n(y)}" r="${r}" fill="${c}"/>`;
+// Saturation lines of water (s and h) and of R134a (s): temperature in °C, liquid, vapour. Good enough to draw with.
+const DOMES={s:[[0,0,9.16],[25,.37,8.56],[50,.7,8.08],[75,1.02,7.68],[100,1.31,7.36],[125,1.58,7.08],[150,1.84,6.84],[175,2.09,6.62],[200,2.33,6.43],[225,2.56,6.25],[250,2.79,6.07],[275,3.02,5.89],[300,3.25,5.7],[325,3.5,5.47],[350,3.78,5.21],[365,4.01,4.94],[374,4.41,4.41]],
+ h:[[0,0,2501],[50,209,2592],[100,419,2676],[150,632,2746],[200,852,2793],[250,1085,2801],[300,1344,2749],[325,1494,2688],[350,1671,2564],[365,1817,2425],[374,2085,2085]],
+ r:[[-40,0,.969],[-20,.106,.946],[0,.204,.931],[20,.301,.922],[40,.395,.915],[60,.489,.906],[80,.589,.888],[90,.645,.868],[98,.7,.835],[101,.764,.764]]};
+// kind: rankine (lo, hi = saturation temperatures; t = turbine inlet; re = reheat pressure as saturation temperature; eta), carnot, fridge (lo, hi, eta) or line (hi, x)
+export function steamPlan({kind='rankine',lo='45',hi='250',t,re,eta='1',x,on='s'}){
+ const cold=kind==='fridge'||on==='r',D=DOMES[cold?'r':on],L=Number(lo),H=Number(hi),E=Number(eta),T3=Number(t??H);
+ const at=(T,c)=>{const i=Math.max(1,D.findIndex(q=>q[0]>=T)),a=D[i-1],b=D[i]??a;return a[c]+(b[c]-a[c])*(T-a[0])/(b[0]-a[0]||1)},c=cold?1:2.1,K=T=>T+273,gas=(T0,T)=>at(T0,2)+c*Math.log(K(T)/K(T0)),hot=(T0,s)=>K(T0)*Math.exp((s-at(T0,2))/c)-273;
+ const tHi=cold?112:Math.max(400,T3+20),tLo=cold?-45:0,sLo=0,sHi=on==='h'?2900:cold?1.05:9.2,S=([s,T])=>[30+(s-sLo)/(sHi-sLo)*150,168-(T-tLo)/(tHi-tLo)*142];
+ const range=(a,b,f,m=16)=>Array.from({length:m+1},(_,i)=>f(a+(b-a)*i/m)),P=[],steps=[],go=(pts,how)=>{P.push(pts[0]);steps.push({pts,how})},down=(T,s,T0,how)=>{const g=at(T0,2),end=s>g?hot(T0,s):T0,sr=E<1?s+(1-E)*(cold?.18:4)*Math.log(K(T)/K(T0))*.55:s;return range(0,1,u=>[s+(sr-s)*u,T+((sr>g?hot(T0,sr):T0)-T)*u])};
+ if(kind==='line');
+ else if(kind==='rankine'){const a=at(L,1),dt=(H-L)*.05,p2=[a,L+dt],boil=[...range(L+dt*1.4,H,T=>[at(T,1),T]),[at(H,2),H],...(T3>H?range(H,T3,T=>[gas(H,T),T]):[])],s3=boil.at(-1)[0];go([[a,L],p2],'pump');go([p2,...boil],'boiler');
+  if(re){const R=Number(re),e=down(T3,s3,R),q=e.at(-1),h=q[0]<at(R,2)?[q,[at(R,2),R],...range(R,T3,T=>[gas(R,T),T])]:range(q[1],T3,T=>[gas(R,T),T]);go(e,'turbine');go(h,'reheat');const f=down(T3,h.at(-1)[0],L);go(f,'turbine');go([f.at(-1),...(f.at(-1)[1]>L?[[at(L,2),L]]:[]),[a,L]],'condenser')}
+  else{const f=down(T3,s3,L);go(f,'turbine');go([f.at(-1),...(f.at(-1)[1]>L?[[at(L,2),L]]:[]),[a,L]],'condenser')}}
+ else if(kind==='carnot'){const a=at(H,1),b=at(H,2);go([[a,L],[a,H]],'compress');go([[a,H],[b,H]],'boiler');go([[b,H],[b,L]],'turbine');go([[b,L],[a,L]],'condenser')}
+ else if(cold){const a=at(L,2),e=hot(H,a),sr=a+(1-E)*.18,b=at(H,1),i=(at(H,2)*0+b)+.012;go(range(0,1,u=>[a+(sr-a)*u,L+(hot(H,sr)-L)*u]),'compressor');go([...range(hot(H,sr),H,T=>[gas(H,T),T]),[b,H]],'condenser');go(range(0,1,u=>[b+(i-b)*u+.02*u,H+(L-H)*u]),'valve');go([[b+.032,L],[a,L]],'evaporator')}
+ else throw new Error('Unknown steam figure: '+kind);
+ const ends=kind==='line'?[[at(H,1),H],[at(H,2),H]]:null;
+ return {P,steps,S,cold,ends,x:x===undefined?null:Number(x),dome:[...D.map(q=>[q[1],q[0]]),...[...D].reverse().map(q=>[q[2],q[0]])],plant:kind==='rankine'||kind==='fridge'};
+}
+export function plant(cold,re,live=''){
+ const list=cold?{compressor:[354,94],condenser:[299,38],valve:[244,94],evaporator:[299,150]}:{pump:[244,94],boiler:[299,38],turbine:[354,94],condenser:[299,150]};
+ const order=cold?['compressor','condenser','valve','evaporator']:['pump','boiler','turbine','condenser'];
+ let o=`<path d="M244 38H354V150H244Z" fill="none" stroke="${BLUE}" stroke-width="2"/>`;
+ for(const k of order){const [x,y]=list[k],on=k===live||k==='boiler'&&live==='reheat',name=k[0].toUpperCase()+k.slice(1);o+=`<rect x="${x-43}" y="${y-13}" width="86" height="26" rx="5" fill="var(--panel)" stroke="${on?WARM:INK}" stroke-width="${on?3:1.5}"/>`+text(x,y+4,name)}
+ return o;
+}
+// A gas in a cylinder. go lists its steps after the start "p v": how and the new value, as in "T 0.4 / v 100". p, T, s and n1.3 aim at a volume, v aims at a pressure, line aims at "p v".
+export function pathPlan({from,go,k='1.4',vmax,pmax}){
+ let [p,v]=String(from).split(' ').map(Number);const K=Number(k),P=[[p,v]],steps=[];
+ for(const part of String(go).split(' / ')){const [how,a,b]=part.trim().split(' '),x=Number(a),n=how==='p'?0:how==='T'?1:how==='s'?K:Number(how.slice(1)),q=how==='v'?[x,v]:how==='line'?[x,Number(b)]:[p*(v/x)**n,x];
+  if(![...q].every(Number.isFinite))throw new Error('Unknown step of a gas: '+part);
+  const [p0,v0]=[p,v];steps.push({how:/^n/.test(how)?'n':how,pts:Array.from({length:25},(_,i)=>{const u=i/24;return how==='v'||how==='line'?[p0+(q[0]-p0)*u,v0+(q[1]-v0)*u]:[p0*(v0/(v0+(q[1]-v0)*u))**n,v0+(q[1]-v0)*u]})});[p,v]=q;P.push(q)}
+ const closed=P.length>2&&P.at(-1).every((x,i)=>Math.abs(x-P[0][i])<.004*Math.abs(P[0][i]));if(closed)P.pop();
+ const all=steps.flatMap(q=>q.pts),pm=Number(pmax??Math.max(...all.map(q=>q[0]))*1.12),vm=Number(vmax??Math.max(...all.map(q=>q[1]))*1.12);
+ return {P,steps,closed,S:([p,v])=>[52+v/vm*230,168-p/pm*140]};
+}
+export const cylinder=(x,c=.3)=>`<rect x="52" y="196" width="${n(x-52)}" height="26" fill="${WARM}" fill-opacity="${n(c*100)/100}"/>`+line(52,194,52,224,INK,3)+line(52,194,300,194,INK,2)+line(52,224,300,224,INK,2)+line(x+3,195,x+3,223,INK,6)+line(x+3,209,x+34,209,INK,3);
+export const enginePlan=({kind='engine',H='10',L='6'})=>{const h=Number(H),l=Number(L);return {pump:kind==='pump',H:h,L:l,W:h-l,w:x=>Math.max(0,x)/Math.max(h,1e-9)*30}};
+const FLOWS={turbine:'M100 78L200 48V152L100 122Z',compressor:'M100 48L200 78V122L100 152Z',pump:'M150 60A40 40 0 1 0 150.1 60Z',nozzle:'M90 56L210 84V116L90 144Z',diffuser:'M90 84L210 56V144L90 116Z',valve:'M100 76L200 124V76L100 124Z',heater:'M90 70H210V130H90Z',mixer:'M100 60H200V140H100Z',tank:'M100 50H200V150H100Z',device:'M90 62H210V138H90Z'};
 const muText=m=>/\d/.test(m)?'μ = '+m:m;
 const draws={
  // A round shaft. parts: "label|height|length / …"; torques: "position|label|1 or -1 / …"; wall marks at the ends.
@@ -251,6 +306,42 @@ const draws={
   let s='';for(const a of C)for(const b of C)if(a.reduce((k,v,i)=>k+(v!==b[i]),0)===1&&a.join()<b.join())s+=line(...P(...a).slice(0,2),...P(...b).slice(0,2),MUTED,1.3);
   s+=[...C.map(p=>[...P(...p),0]),...more.map(p=>[...P(...p),1])].sort((a,b)=>a[2]-b[2]).map(([x,y,,m])=>`<circle cx="${n(x)}" cy="${n(y)}" r="${m?13:11}" fill="${m?WARM:BLUE}" stroke="var(--paper)" stroke-width="1.5"/>`).join('');
   return {svg:s,size:[360,225],label:{simple:'A simple cubic cell with atoms at the corners',bcc:'A cubic cell with atoms at the corners and one in the middle',fcc:'A cubic cell with atoms at the corners and in the middle of each face'}[kind]}},
+ // A gas cycle on the p-v and the T-s diagram. kind: otto, diesel, dual, brayton, carnot or stirling; r, rc, ra, rp and t are its ratios.
+ gas(a){
+  const {pv,ts,steps,P,piston}=gasPlan({kind:a.kind,r:a.r,rc:a.rc,ra:a.ra,rp:a.rp,t:a.t,k:a.k}),mark=(f,c)=>{const used=[];return P.map((q,i)=>{const [x,y]=f(q),l=x<c?-1:1,low=P.some((o,j)=>{const [u,w]=f(o);return j!==i&&w<y&&Math.hypot(u-x,w-y)<16}),spots=[[9*l,low?15:-5],[9*l,low?-5:15],[-9*l,-7],[-9*l,15],[0,-10]],[dx,dy]=spots.find(([a,b])=>used.every(([u,w])=>Math.hypot(u-x-a,w-y-b)>12))??spots[0];used.push([x+dx,y+dy]);return `<circle cx="${n(x)}" cy="${n(y)}" r="3.5" fill="${INK}"/>`+text(x+dx,y+dy,i+1,dx<0?'end':dx?'start':'middle')}).join('')};
+  const axes=(x,u,v)=>line(x,24,x,168,INK,2)+line(x,168,x+144,168,INK,2)+text(x-4,18,u)+text(x+146,184,v,'end');
+  return {svg:axes(24,'p','v')+axes(214,'T','s')+steps.map(({pts})=>pathOf(pts.map(pv),BLUE,2.5)+pathOf(pts.map(ts),BLUE,2.5)).join('')+mark(pv,70)+mark(ts,285),size:[380,piston?224:194],label:'A gas cycle as a loop on a pressure-volume and a temperature-entropy diagram'}},
+ // A gas in a cylinder: its way through the p-v diagram, with the piston below. p and v name the units; ticks=none hides the values.
+ path(a){
+  const {P,steps,S}=pathPlan(a),used=[],show=a.ticks!=='none';let o=line(52,18,52,170,INK,2)+line(52,170,300,170,INK,2)+text(56,14,a.p??'p in kPa','start')+text(318,188,a.v??'V in m³','end');
+  const near=(list,x)=>list.some(y=>Math.abs(x-y)<15),px=[],vx=[];
+  if(show)for(const q of P){const [x,y]=S(q);o+=line(52,y,x,y,MUTED,1,dash)+line(x,y,x,168,MUTED,1,dash);if(!near(px,y)){px.push(y);o+=text(47,y+4,Number(q[0].toPrecision(3)),'end')}if(!vx.some(z=>Math.abs(x-z)<34)&&x<250){vx.push(x);o+=text(x,185,Number(q[1].toPrecision(3)))}}
+  o+=steps.map(q=>pathOf(q.pts.map(S),BLUE,3)).join('');
+  P.forEach((q,i)=>{const [x,y]=S(q),spots=[[9,-7],[9,16],[-9,-7],[-9,16]],[dx,dy]=spots.find(([u,w])=>used.every(([c,d])=>Math.hypot(c-x-u,d-y-w)>13))??spots[0];used.push([x+dx,y+dy]);o+=dot(x,y,INK,4)+text(x+dx,y+dy,i+1,dx<0?'end':'start')});
+  return {svg:o+cylinder(S(P[0])[0]),size:[340,230],label:'The way of a gas through a pressure-volume diagram, above a cylinder with a piston'}},
+ // A machine with flow through it. in and out are "label / label"; W and Q name what crosses the wall, with < for out of the machine.
+ flow(a){
+  const shape=FLOWS[a.kind];if(!shape)throw new Error('Unknown machine: '+a.kind);
+  const ins=String(a.in??'').split(' | ').filter(Boolean),outs=String(a.out??'').split(' | ').filter(Boolean),ys=l=>l.length>1?[82,118]:[100];let o='';
+  const labels=(t,x,y,anchor)=>t.split(' / ').map((q,i,all)=>text(x,y-12-(all.length-1-i)*17,q,anchor)).join(''),low=(t,x,y,anchor)=>t.split(' / ').map((q,i)=>text(x,y+22+i*17,q,anchor)).join('');
+  ins.forEach((t,i)=>{const y=ys(ins)[i];o+=arrow(8,y,94,y,BLUE,3)+(i?low(t,8,y,'start'):labels(t,8,y,'start'))});outs.forEach((t,i)=>{const y=ys(outs)[i];o+=arrow(206,y,292,y,BLUE,3)+(i?low(t,212,y,'start'):labels(t,212,y,'start'))});
+  o+=`<path d="${shape}" fill="var(--panel)"/><path d="${shape}" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2"/>`+text(150,a.kind==='valve'?66:104,a.name??a.kind[0].toUpperCase()+a.kind.slice(1));
+  for(const [key,y1,y2,ty] of [['W',146,188,206],['Q',14,56,10]])if(a[key]){const out=a[key][0]==='<',t=a[key].replace(/^[<>] ?/,''),up=key==='Q',[f,g]=up?(out?[56,20]:[20,58]):(out?[142,184]:[186,144]);o+=arrow(150,f,150,g,WARM,3)+text(162,up?28:178,t,'start')}
+  return {svg:o,size:[300,200],label:'A '+(a.kind==='device'?'machine':a.kind)+' with its flows of mass and energy'}},
+ // Two heat reservoirs with an engine or a heat pump between them. Arrows are as wide as their energy.
+ engine(a){
+  const {pump,H,L,W,w}=enginePlan(a);let o=box(40,8,220,34)+text(150,30,a.hot??'Hot')+box(40,198,220,34)+text(150,220,a.cold??'Cold');
+  const beam=(x1,y1,x2,y2,k)=>line(x1,y1,x2,y2,WARM,Math.max(3,k))+'';
+  o+=(pump?beam(110,198,110,142,w(L))+beam(110,98,110,42,w(H)):beam(110,42,110,98,w(H))+beam(110,142,110,198,w(L)))+line(130,120,232,120,BLUE,Math.max(3,w(W)));
+  const tip=(x,y,d,c)=>head(x,y,d*Math.PI/180,c);o+=pump?tip(110,44,-90,INK)+tip(110,146,-90,INK)+tip(136,120,180,INK):tip(110,96,90,INK)+tip(110,196,90,INK)+tip(232,120,0,INK);
+  o+=`<circle cx="110" cy="120" r="24" fill="var(--panel)" stroke="${INK}" stroke-width="2"/>`+text(110,125,a.name??(pump?'HP':'E'));
+  return {svg:o+text(130,74,a.QH??'','start')+text(130,178,a.QL??'','start')+text(180,120-Math.max(8,w(W)/2+6),a.W??'','start'),size:[300,240],label:(pump?'A heat pump':'A heat engine')+' between a hot and a cold reservoir'}},
+ // Steam or a refrigerant under its dome in the T-s diagram, with the plant beside it.
+ steam(a){
+  const {P,steps,S,cold,ends,x,dome,plant:side}=steamPlan(a),used=[];let o=pathOf(dome.map(S),'var(--muted)',1.8)+line(30,20,30,170,INK,2)+line(30,170,186,170,INK,2)+text(26,16,'T')+text(186,186,a.on==='h'?'h':'s','end')+(a.kind==='line'?text(36,44,cold?'liquid':'water','start')+text(a.on==='r'?214:184,a.on==='h'?30:60,cold?'vapour':'steam','end'):'');
+  if(ends){o+=line(...S(ends[0]),...S(ends[1]),BLUE,2.5);if(a.show!=='none')o+=text(S(ends[0])[0]-6,S(ends[0])[1]-6,'0','end')+text(S(ends[1])[0]+6,S(ends[1])[1]-6,'1','start');if(x!==null){const q=S([ends[0][0]+(ends[1][0]-ends[0][0])*x,ends[0][1]]);o+=dot(...q,WARM,5)}}
+  o+=steps.map(q=>pathOf(q.pts.map(S),BLUE,2.5)).join('')+P.map((q,i)=>{const [x,y]=S(q),[dx,dy]=[[-8,-5],[-8,14],[8,-6],[8,14]].sort((p,r)=>(x<105?0:p[0]<0?1:0)-(x<105?0:r[0]<0?1:0)).find(([p,r])=>used.every(([u,w])=>Math.hypot(u-x-p,w-y-r)>12))??[0,-10];used.push([x+dx,y+dy]);return dot(x,y,INK,3.5)+text(x+dx,y+dy,i+1,dx<0?'end':'start')}).join('');
+  return {svg:o+(side?plant(cold,a.re):''),size:[side?400:220,194],label:ends?'A line of constant temperature under the dome between water and steam':cold?'A refrigeration cycle in the temperature-entropy diagram, beside its four machines':'A steam cycle in the temperature-entropy diagram'}},
  // Any body with its supports, in its own units, y upwards. bars, ropes and solid (floors and walls): "x1 y1 x2 y2 / …"; round: "x y r / …"; wheels: the same, but not part of the body;
  // sup: "x y kind / …" with hinge, roller, pin (on a wall), wall; P: "x y angle label / …", angle counted from the right, against the clock; marks: "x y text / …"; dims: "x1 x2 text / …"; joint: "x y" of the force that is asked for.
  rig(a){
@@ -316,7 +407,7 @@ export function drawing({draw,args={}}){
  const read=new Set(),d=draws[draw](new Proxy(plain,{get:(o,k)=>{read.add(k);return o[k]}})),lost=Object.keys(args).find(k=>!read.has(k));
  if(lost)throw new Error(`Drawing ${draw} has no option ${lost}`);
  // Drawings that are described by lists of positions name the texts that they show.
- const labels=['steps','beam','vm','section','shaft','parallel','truss','slope','rig','slide'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge','kind','turn'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
+ const labels=['steps','beam','vm','section','shaft','parallel','truss','slope','rig','slide'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge','kind','turn','r','rc','ra','rp','t','k','lo','hi','re','eta','x','on','show','from','go','vmax','pmax','ticks','p','v','in','out','name','W','Q','hot','cold','H','L','QH','QL'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
  const label=d.label+(labels.length?'. Labels: '+labels.join(', ')+'.':'.');
  return `<svg viewBox="0 0 ${d.size[0]} ${d.size[1]}" role="img" aria-label="${esc(label)}" class="drawing" style="max-width:${d.size[0]*1.15}px">${d.svg}</svg>`;
 }

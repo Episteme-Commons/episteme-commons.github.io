@@ -9089,7 +9089,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 75,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "firstlaw.closed",
@@ -9110,7 +9110,8 @@
         "thermo-work",
         "thermo-ideal-gas",
         "thermo-tables",
-        "physics-energy"
+        "physics-energy",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -9165,7 +9166,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Specific heats that change with temperature, chemical energy and systems with mass flow are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -9278,7 +9279,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "flow.steady",
@@ -9297,7 +9298,8 @@
         "thermo-system",
         "thermo-tables",
         "physics-first-law",
-        "thermo-first-law"
+        "thermo-first-law",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -9352,7 +9354,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Flows that change with time, except for one simple tank, and flow with chemical reactions are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -10212,7 +10214,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 75,
+      "estimated_minutes": 325,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "steam.rankine",
@@ -10231,7 +10233,8 @@
         "thermo-devices",
         "urieli-entropy",
         "thermo-phase",
-        "thermo-tables"
+        "thermo-tables",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -10285,7 +10288,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Calculations with feedwater heaters, cycles above the critical pressure and the design of boilers are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -10398,7 +10401,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 75,
+      "estimated_minutes": 325,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "gascycle.air-standard",
@@ -10419,7 +10422,8 @@
         "thermo-specific-entropy",
         "urieli-entropy",
         "thermo-devices",
-        "thermo-ideal-gas"
+        "thermo-ideal-gas",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -10477,7 +10481,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The efficiency formula of the diesel cycle, burning in detail, two-stroke engines and cycles with regeneration in numbers are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -10591,7 +10595,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 305,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "refrigeration.vapour-compression",
@@ -10607,7 +10611,8 @@
         "urieli-refrigeration",
         "thermo-second-law",
         "thermo-phase",
-        "thermo-devices"
+        "thermo-devices",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -10662,7 +10667,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Cycles with several stages, absorption machines and cooling with gases are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

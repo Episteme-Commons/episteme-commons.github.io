@@ -1,0 +1,74 @@
+---
+minutes: 80
+goals:
+  - Follow the cooling cycle in the T–s diagram.
+  - Find the vapour share behind the valve.
+  - Calculate cooling, work, mass flow and COP from tables.
+  - Compare a real machine with the Carnot limit.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The cycle in the T–s diagram
+
+<Diagram draw="steam" args={{kind:'fridge',lo:'-20',hi:'40'}} />
+
+Four states are enough for every problem:
+
+| State | Where | How to find h |
+| --- | --- | --- |
+| 1 | Before the compressor | Dry vapour at the cold temperature |
+| 2 | Behind it | Same s as state 1, pressure of the condenser |
+| 3 | Behind the condenser | Boiling liquid at the warm temperature |
+| 4 | Behind the valve | **h₄ = h₃** |
+
+Then
+
+<Math tex={String.raw`q_{cold}=h_1-h_4,\qquad w=h_2-h_1,\qquad COP=\frac{h_1-h_4}{h_2-h_1}`} display={true}/>
+
+**Example 1.** R134a between −20 and 40 °C: h₁ = 386.6, h₂ = 429.0, h₃ = 256.4 kJ/kg.
+
+1. Cooling: 386.6 − 256.4 = 130.2 kJ/kg.
+2. Work: 42.4 kJ/kg.
+3. COP = **3.07**.
+4. Carnot limit: 253/60 = 4.22. So the cycle reaches 73% of it.
+
+### Why is a part already vapour behind the valve?
+
+The liquid of 40 °C is too hot for the low pressure. A part evaporates at once and cools the rest to −20 °C. This flash vapour can do no more cooling.
+
+<Ask id="E04-13.q31" />
+
+**Subcooling** the liquid before the valve makes less flash vapour. You get more cooling for the same work.
+
+### The real compressor
+
+A real compressor needs more work: w = (h₂ₛ − h₁)/η. The cooling per kilogram stays the same.
+
+<Ask id="E04-13.q32" />
+
+### Mass flow and size
+
+- Mass flow: m = Q<sub>cold</sub>/(h₁ − h₄)
+- Volume flow at the inlet: V = m·v₁. It decides the size of the compressor.
+
+A colder evaporator hurts twice: the vapour is thinner, and the span is larger.
+
+**One ton of refrigeration** (1 TR) is 3.517 kW of cooling.
+
+### Heat pump or refrigerator?
+
+It is the same machine. Only the useful side changes:
+
+COP<sub>heat pump</sub> = COP<sub>refrigerator</sub> + 1
+
+The limits are
+
+<Math tex={String.raw`COP_{ref}=\frac{T_c}{T_h-T_c},\qquad COP_{hp}=\frac{T_h}{T_h-T_c}`} display={true}/>
+
+with kelvin. **The span decides.** Keep it small: large heat exchangers, no ice, free air flow, floor heating in place of hot radiators.
+
+<Ask id="E04-13.q33" />
+
+The R134a values were calculated with CoolProp.

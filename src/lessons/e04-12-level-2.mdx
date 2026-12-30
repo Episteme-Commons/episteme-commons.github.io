@@ -1,0 +1,87 @@
+---
+minutes: 85
+goals:
+  - Follow the Otto, Diesel and Brayton cycles in the p–v and the T–s diagram.
+  - Find all temperatures, the heat and the work of an ideal cycle.
+  - Use the mean effective pressure and the work ratio.
+  - Compare cycles on fair terms.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### One method for every gas cycle
+
+You need no long list of formulas. For each cycle, do the same four steps:
+
+1. **Sketch the loop** and number its corners.
+2. **Find the temperature in each corner.** Only three rules are needed.
+3. **Find the heat:** q = c<sub>v</sub>·ΔT at constant volume, q = c<sub>p</sub>·ΔT at constant pressure.
+4. **Work = heat in − heat out.** Then η = w/q<sub>in</sub>.
+
+| Step | Rule for the temperature |
+| --- | --- |
+| Isentropic | T·v<sup>k−1</sup> is constant, or T/p<sup>(k−1)/k</sup> is constant |
+| Constant volume | T/p is constant |
+| Constant pressure | T/v is constant |
+
+For air, k = 1.4. So the powers are k − 1 = 0.4 for volumes and (k − 1)/k = 0.286 for pressures.
+
+### Otto: heat at constant volume
+
+<Diagram draw="gas" args={{kind:'otto',r:'8'}} />
+
+In the p–v diagram, the area is the **work**. In the T–s diagram, the area is the **net heat**. Both are equal for a full loop.
+
+**Example 1.** r = 9, T₁ = 300 K, and 900 kJ/kg of heat go in. c<sub>v</sub> = 0.718 kJ/(kg·K).
+
+1. T₂ = 300 × 9<sup>0.4</sup> = 722 K.
+2. T₃ = 722 + 900/0.718 = 1976 K.
+3. T₄ = 1976/9<sup>0.4</sup> = 820 K.
+4. Heat out: 0.718 × (820 − 300) = 374 kJ/kg.
+5. Work: 900 − 374 = 526 kJ/kg, so η = **58%**.
+
+Check: 1 − 1/9<sup>0.4</sup> = 58%. ✓
+
+<Ask id="E04-12.q31" />
+
+### Mean effective pressure
+
+A large engine gives more work than a small one. To compare them, divide the work by the swept volume:
+
+<Math tex={String.raw`p_m=\frac{w}{v_1-v_2}`} display={true}/>
+
+In Example 1, v₁ = 0.861 m³/kg at 100 kPa. So p<sub>m</sub> = 526/(0.861 × 8/9) = **687 kPa**.
+
+### Diesel: heat at constant pressure
+
+<Diagram draw="gas" args={{kind:'diesel',r:'16',rc:'2'}} />
+
+Two ratios now count: the compression ratio r = v₁/v₂ and the **cut-off ratio** r<sub>c</sub> = v₃/v₂. The longer the fuel burns, the larger r<sub>c</sub>.
+
+<Math tex={String.raw`\eta=1-\frac{1}{r^{\,k-1}}\cdot\frac{r_c^{\,k}-1}{k\,(r_c-1)}`} display={true}/>
+
+The last fraction is always larger than 1. So for the **same r**, Diesel is worse than Otto.
+
+**Example 2.** r = 16, r<sub>c</sub> = 2: the fraction is (2.639 − 1)/(1.4 × 1) = 1.171. So η = 1 − 1.171/3.031 = **61%**. Otto with r = 16 would reach 67%, but it would knock.
+
+<Ask id="E04-12.q33" />
+
+**A fair comparison** asks what limits the engine. For the same peak pressure, Diesel wins.
+
+### Brayton: a flow through machines
+
+<Diagram draw="gas" args={{kind:'brayton',rp:'8',t:'4'}} />
+
+Gas flows through each machine, so use **c<sub>p</sub>** for work and heat.
+
+- Compressor: w<sub>C</sub> = c<sub>p</sub>(T₂ − T₁)
+- Turbine: w<sub>T</sub> = c<sub>p</sub>(T₃ − T₄)
+
+**Real machines** need the isentropic efficiency. The compressor needs more: divide the ideal rise by η<sub>C</sub>. The turbine gives less: multiply the ideal fall by η<sub>T</sub>.
+
+<Ask id="E04-12.q32" />
+
+The share w<sub>C</sub>/w<sub>T</sub> is the **back work ratio**. For gas turbines, it is 40 to 60%. For steam plants, it is about 1%. Why? Work of flow is ∫v dp, and gas has a volume about a thousand times larger than water.
+
+For more, read about the [Otto cycle](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node26.html), the [diesel cycle](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node27.html) and the [Brayton cycle](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node28.html).

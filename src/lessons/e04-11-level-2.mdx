@@ -1,0 +1,75 @@
+---
+minutes: 85
+goals:
+  - Follow the steam cycle in the T–s diagram.
+  - Find the state at the turbine outlet from tables.
+  - Calculate a cycle with a real turbine and a real pump.
+  - Go from the cycle to steam, coal and cooling water.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The cycle in the T–s diagram
+
+Press play. The point in the diagram and the machine belong together.
+
+<Diagram draw="steam" args={{lo:'46',hi:'276',t:'500'}} />
+
+- **1 → 2, pump:** states 1 and 2 almost touch. Water hardly gets warmer when it is pressed.
+- **2 → 3, boiler:** three parts: warm the water, boil it, superheat the steam.
+- **3 → 4, turbine:** straight down in the ideal case.
+- **4 → 1, condenser:** a level line, since condensing happens at constant temperature.
+
+The area under 2 → 3 is the heat in. The area under 4 → 1 is the heat out. The area between them is the work.
+
+### How do you find state 4?
+
+You know p₄ and, for an ideal turbine, s₄ = s₃. Look up the water line and the steam line at p₄. Then
+
+<Math tex={String.raw`x_4=\frac{s_3-s_f}{s_g-s_f},\qquad h_4=h_f+x_4\,(h_g-h_f)`} display={true}/>
+
+This is a lever rule again: the way from the water line, divided by the full width.
+
+<Ask id="E04-11.q31" />
+
+**Example 1.** Steam with 6 MPa and 500 °C: h₃ = 3423 kJ/kg, s₃ = 6.882 kJ/(kg·K). Condenser at 10 kPa: h = 192 and 2584, s = 0.649 and 8.149.
+
+1. x₄ = (6.882 − 0.649)/7.5 = 0.831.
+2. h₄ = 192 + 0.831 × 2392 = 2180 kJ/kg.
+3. Pump: 0.00101 × 5990 = 6 kJ/kg, so h₂ = 198 kJ/kg.
+4. Net work: 3423 − 2180 − 6 = 1237 kJ/kg.
+5. Heat: 3423 − 198 = 3225 kJ/kg. η = **38%**.
+
+### Real machines
+
+Take the ideal outlet first, then correct the work:
+
+- Turbine: h₃ − h₄ = η<sub>T</sub>·(h₃ − h₄ₛ)
+- Pump: h₂ − h₁ = v·Δp/η<sub>P</sub>
+
+With η<sub>T</sub> = 85%, Example 1 gives 1057 kJ/kg and h₄ = 2366 kJ/kg. Now x₄ = 0.91. The outlet is drier, because friction keeps heat in the steam. η falls to **33%**.
+
+### One idea explains all improvements
+
+<Math tex={String.raw`\eta=1-\frac{T_{m,out}}{T_{m,in}}`} display={true}/>
+
+Take the mean temperatures of heat in and heat out, in kelvin.
+
+<Ask id="E04-11.q32" />
+
+- **Superheat:** heat goes in hotter, and the outlet gets drier.
+- **Higher boiler pressure:** boiling gets hotter, but the outlet gets wetter.
+- **Lower condenser pressure:** heat goes out colder, but the outlet gets wetter and larger.
+
+### From the cycle to the plant
+
+**Specific steam consumption** = 3600/w<sub>net</sub> in kg/kWh.
+
+<Ask id="E04-11.q33" />
+
+**Overall efficiency** = boiler × cycle × shaft and generator.
+
+**Example 2.** 90% × 42% × 97% = 37%. A plant of 600 MW then needs 1640 MW from the fuel. With 24 MJ/kg, it burns 68 kg/s of coal. About 160 MW go up the chimney, and about 860 MW go into the condenser.
+
+For more, read about [steam power cycles](https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter8a.html) by Israel Urieli and [Rankine cycles](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node65.html) in the MIT notes on thermodynamics.

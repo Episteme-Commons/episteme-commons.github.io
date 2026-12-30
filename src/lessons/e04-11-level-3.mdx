@@ -1,0 +1,81 @@
+---
+minutes: 90
+goals:
+  - Calculate reheat and feedwater heating with losses.
+  - Find the share of steam for a heater from a balance.
+  - Analyse nuclear, supercritical and combined plants.
+  - Explain what warm cooling water, air leaks and throttling do.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Reheat
+
+<Diagram draw="steam" args={{lo:'46',hi:'295',t:'500',re:'180'}} />
+
+The steam leaves the first turbine before it gets wet, goes back to the boiler and expands again.
+
+- Work: (h₃ − h₄) + (h₅ − h₆) − w<sub>P</sub>
+- Heat: (h₃ − h₂) + (h₅ − h₄). **Do not forget the second part.**
+
+**Example 1.** 8 MPa, 500 °C, reheat at 1 MPa to 500 °C, condenser 10 kPa, ideal turbines. h₂ = 200, h₃ = 3399, h₄ = 2843, h₅ = 3479, h₆ = 2461 kJ/kg.
+
+1. Work: 556 + 1018 − 8 = 1566 kJ/kg.
+2. Heat: 3199 + 636 = 3835 kJ/kg.
+3. η = **40.8%**. Without reheat, it is 39.4%.
+4. x₆ = 0.95 in place of 0.81.
+
+The efficiency grows a little. The dry outlet is the main gain.
+
+<Ask id="E04-11.q46" />
+
+With real turbines, h₄ is higher than in the ideal case. So the reheater needs **less** heat. This is a frequent trap.
+
+<Ask id="E04-11.q47" />
+
+### Feedwater heating
+
+Cold water in the boiler pulls the mean temperature down. So take some steam from the turbine and warm the water with it. In an **open** heater, both mix. The balance for 1 kg at the outlet is
+
+<Math tex={String.raw`y\,h_{steam}+(1-y)\,h_{cold}=h_{out}`} display={true}/>
+
+<Ask id="E04-11.q45" />
+
+**Example 2.** Same boiler and condenser as above, without reheat. Steam leaves at 500 kPa with h = 2708. The water leaves the heater just boiling with 640. The cold water has 193.
+
+1. y = (640 − 193)/(2708 − 193) = 0.178.
+2. Work of the turbine: (3399 − 2708) + 0.822 × (2708 − 2130) = 1166 kJ/kg.
+3. Second pump: 0.00109 × 7500 = 8 kJ/kg.
+4. Heat: 3399 − 648 = 2751 kJ/kg.
+5. η = 1158/2751 = **42.1%**. Without the heater: 39.4%.
+
+The turbine gives 8% less work per kilogram. But the boiler needs 14% less heat.
+
+### Saturated steam from a reactor
+
+Pressurised and boiling water reactors make steam of about 6 to 7 MPa, almost without superheat.
+
+<Diagram draw="steam" args={{lo:'46',hi:'276'}} />
+
+An ideal expansion would end at x = 0.70. This would destroy the blades. So the steam goes through a **moisture separator** and a reheater between the turbines.
+
+### Above the critical point
+
+Above 22.1 MPa, water turns into steam without boiling. There is no drum. In the T–s diagram, the line of the boiler passes over the top of the dome. With 600 °C and reheat, such plants reach about 45%.
+
+### Heat recovery behind a gas turbine
+
+Draw gas and water temperatures over the heat. The gas line falls evenly. The water line has a level part where it boils. Where both come closest, you find the **pinch**, usually 8 to 15 K. It decides how much steam you get:
+
+m<sub>steam</sub>·(h<sub>out</sub> − h<sub>boiling water</sub>) = m<sub>gas</sub>·c<sub>p</sub>·(T<sub>in</sub> − T<sub>pinch</sub>)
+
+Two or three pressures bring both lines closer together.
+
+### Exam traps
+
+- For η, divide by h₃ − h₂, not by h₃.
+- Feedwater heating changes the flow. Count which share passes each machine.
+- Each open heater needs a second pump.
+- The pump work is v·Δp with kPa and m³/kg. Then you get kJ/kg.
+- The entropy, not the enthalpy, stays constant in an ideal turbine. In a valve, it is the opposite.

@@ -44,7 +44,10 @@ const rounded=(x,n)=>n===undefined?x:Number(x.toFixed(n));
 export const show=x=>String(tidy(x)).replace('-','−');
 // {a/3|1} shows one decimal.
 // Powers are written as 10^3 or 10^{a} in the banks and shown as 10³.
-const raised=t=>t.replace(/\^([-−]?\d+)/g,(_,n)=>[...n].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]??'⁻').join(''));
+const raised=t=>t.replace(/\^([-−]?\d+)(?!\.?\d)/g,(_,n)=>[...n].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]??'⁻').join(''));
+// T_hot, r^0.4 and e^(−3t) are kept as text and split here into plain, lowered and raised parts.
+export const parts=t=>String(t).split(/(_(?:∞|[A-Za-z0-9]+)|\^\([^()]+\)|\^[-−]?(?:[\d.]*\d|[a-zµ½]))/).filter(Boolean).map((x,i,all)=>x[0]==='_'&&/[A-Za-zΑ-ω]$/.test(all[i-1]??'')?{as:'sub',text:x.slice(1)}:x[0]==='^'&&x.length>1&&i?{as:'sup',text:x.slice(1).replace(/^\((.*)\)$/,'$1')}:{text:x});
+export const markup=t=>parts(t).map(({as,text})=>{const x=text.replace(/&/g,'&amp;').replace(/</g,'&lt;');return as?`<${as}>${x}</${as}>`:x}).join('');
 export const fill=(text,vars)=>raised(text.replace(/\{([^}|]+)(?:\|(\d))?\}/g,(_,e,n)=>show(rounded(evaluate(e,vars),n))));
 export const close=(x,answer)=>Math.abs(x-answer)<=Math.max(Math.abs(answer)*.005,1e-9);
 // Accepts 1,000 · 0,5 · 1e3 · −4 · 3/4. Returns null when it is not a plain number.

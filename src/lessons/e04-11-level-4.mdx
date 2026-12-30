@@ -1,0 +1,57 @@
+---
+minutes: 75
+goals:
+  - Judge fluids, temperatures and pressures of steam plants.
+  - Explain where a plant really loses its ability to do work.
+  - Describe what happens after a reactor is shut down.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where is the real loss?
+
+A plant with 40% efficiency gives 50% of the heat to the river. Is the condenser the bad part? No. Its heat has about 40 °C. Next to a river of 20 °C, even a Carnot engine could turn only 6% of it into work.
+
+The big loss is in the boiler. A flame of 1500 °C heats water of 250 °C. The energy stays, but its **ability to do work** falls. Burning and this heat transfer destroy about half of the exergy of the fuel.
+
+So better plants need hotter steam, warmer feedwater, or a gas turbine that uses the first 1000 K.
+
+<Ask id="E04-11.q61" />
+
+### Limits of the material
+
+At 600 °C, steel under stress stretches slowly. This is **creep**. Tubes are designed for 100 000 to 200 000 hours. Each 10 to 20 K more halves the life. So the step from 540 to 600 °C took decades of new steels.
+
+Thick walls bring another problem: when the plant starts, the inside gets hot first. The wall wants to stretch unevenly and cracks after many starts. Plants that follow wind and sun start often.
+
+### Nuclear steam
+
+<Ask id="E04-11.q60" />
+
+| Type | Steam | Efficiency |
+| --- | --- | --- |
+| Pressurised water | 6 to 7 MPa, 280 °C | 33 to 36% |
+| Heavy water, as in India | about 4 MPa, 250 °C | 29 to 31% |
+| Fast reactor with sodium | about 17 MPa, 490 °C | about 40% |
+
+The values are typical. In a **heavy water reactor**, the coolant is under pressure in many tubes. In a **fast reactor**, sodium boils only at 880 °C. So it gets very hot without pressure and makes superheated steam. But it burns in air and reacts with water.
+
+### Decay heat
+
+After the shutdown, the split atoms go on decaying. A common rule for the power after t seconds is
+
+P/P₀ ≈ 0.066·t<sup>−0.2</sup>
+
+This holds after a long time of operation. After 1 hour, it gives 1.3%. For 3000 MW of heat, this is 39 MW. It must be removed for months. Modern designs do this without pumps: warm water rises, cold water falls, and tanks stand high above the reactor.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Why not send the exhaust steam back to the boiler with a compressor?** Steam has a volume more than 10 000 times larger than water. The compressor would eat all the work of the turbine. And without a cold side, the second law allows no net work.
+2. **Why is the condenser under vacuum?** Nobody pumps it empty. The steam condenses at 40 °C, and water boils at 7 kPa at this temperature. The small pumps only remove the air.
+3. **Raise the boiler pressure at the same steam temperature. What happens to the efficiency?** It rises first, since boiling gets hotter. But less heat is needed for boiling, the outlet gets wet, and the pump work grows. At very high pressure, the gain vanishes. So pressure and temperature must grow together.
+4. **What is the deaerator for?** Oxygen in the water makes the boiler rust. Boiling water holds almost no gas. So steam boils it in an open heater, and the gases leave. It also stores water for the pump.
+5. **The power must fall quickly in a grid with much solar power. What is hard for a steam plant?** Thick parts must not cool too fast. The fire needs a minimum load. Below about 30 to 40%, the efficiency falls strongly. Sliding pressure helps.

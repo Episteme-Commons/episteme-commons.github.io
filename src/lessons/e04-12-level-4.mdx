@@ -1,0 +1,67 @@
+---
+minutes: 75
+goals:
+  - Explain where real engines lose against the ideal cycle.
+  - Judge gas turbines with hot blades, warm air and other gases.
+  - Compare all cycles by mean temperatures.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### One idea behind all cycles
+
+Heat goes in at changing temperatures. Replace them by one constant temperature that brings the same heat and the same entropy:
+
+<Math tex={String.raw`T_m=\frac{q}{\Delta s},\qquad \eta=1-\frac{T_{m,out}}{T_{m,in}}`} display={true}/>
+
+This is true for **every** ideal cycle. So there are only two ways to a better one: take heat in at a higher mean temperature, or let it out at a lower one. Regeneration, reheat, higher ratios and combined cycles all do one of them.
+
+For a line of constant pressure or volume, T<sub>m</sub> = (T₃ − T₂)/ln(T₃/T₂).
+
+<Ask id="E04-12.q63" />
+
+### Where does a real piston engine lose?
+
+| Step down | Efficiency for r = 10 |
+| --- | --- |
+| Air with constant k = 1.4 | 60% |
+| Real gases with fuel and burnt gas | about 47% |
+| Burning takes time, heat goes to the walls | about 40% |
+| Friction and gas exchange | about 35% |
+
+These are typical values for a petrol engine near its best point. At part load, the **throttle** costs even more.
+
+**Knocking.** The flame needs a few milliseconds. It presses and heats the gas in front of it. If this rest lights by itself, a pressure wave hits the piston. Three things help: fuel with a high octane number, cooler air, later ignition.
+
+In a **diesel** engine, it is the opposite: the fuel should light fast. This is the cetane number. If it waits too long, much fuel burns at once, and the engine knocks too.
+
+### Hot blades
+
+The turbine inlet limits everything. In 1940, it had about 1050 K. Today it is above 1900 K, hotter than the melting point of the blades. This works with air inside the blade, a film of cool air outside, a ceramic layer, and blades made of one single crystal.
+
+### Small stages, large machines
+
+The isentropic efficiency depends on the pressure ratio, even if all stages are equally good. Losses of the first stage heat the gas. In a compressor, each later stage then needs more work. In a turbine, later stages use a part of the heat again.
+
+So engineers compare the **polytropic** (small-stage) efficiency. For a compressor, T₂/T₁ = r<sub>p</sub><sup>(k−1)/(kη)</sup>.
+
+<Ask id="E04-12.q64" />
+
+### Other gases for reactors
+
+A closed Brayton cycle may use any gas.
+
+- **Helium** does not react and takes in no neutrons. It conducts heat well. But it is light, so each stage gives only a small pressure rise.
+- **CO₂** above its critical point (31 °C, 7.4 MPa) is almost as dense as a liquid. The compressor needs little work, and the machine becomes very small. This cycle is studied for sodium-cooled and very hot reactors.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Why does a diesel engine have no spark plug, and a petrol engine no injection at the last moment?** Diesel compresses air only. It is about 900 K hot, so the fuel lights at once. Petrol lights badly by itself, which is good against knocking, so it needs a spark.
+2. **The efficiency formula of the Otto cycle has no T₃. So why add more fuel?** More fuel gives more work per cycle, so more power from the same engine. The ideal efficiency stays.
+3. **Why did the gas turbine come 50 years after the steam turbine?** Its compressor takes half of the work. With poor machines and cool gas, nothing was left. It needed good aerodynamics and hot materials.
+4. **What does a turbocharger do to the cycle?** It uses the pressure left at the end of expansion. The engine gets denser air, so more fuel burns per stroke. The mean pressure rises, not mainly the compression ratio.
+5. **Would you build a peak-load plant with the best efficiency?** Perhaps not. It runs few hours, so a low price and a fast start count more. A simple gas turbine starts within minutes. For base load, take the combined cycle.
