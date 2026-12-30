@@ -11641,6 +11641,927 @@
           "edge.374"
         ]
       }
+    },
+    {
+      "id": "E05-08",
+      "title": "Viscous flow and Reynolds number",
+      "prerequisites": [
+        "E05-05",
+        "E05-07"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 55,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "viscous.laminar",
+        "viscous.turbulent",
+        "viscous.hagen-poiseuille"
+      ],
+      "revisited_concepts": [
+        "fluid.viscosity",
+        "fluid.no-slip",
+        "similarity.reynolds-number"
+      ],
+      "source_ids": [
+        "physics-viscosity",
+        "wassgren-losses",
+        "stern-properties",
+        "cimbala-dimensional"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-08.regime",
+          "action": "Decide whether a flow is laminar or turbulent.",
+          "level": "apply",
+          "evidence_task": "Find the Reynolds number for one pipe.",
+          "concept_ids": [
+            "viscous.laminar",
+            "similarity.reynolds-number"
+          ]
+        },
+        {
+          "id": "E05-08.laminar",
+          "action": "Calculate laminar flow in a round pipe.",
+          "level": "derive",
+          "evidence_task": "Find the pressure drop for one oil pipe.",
+          "concept_ids": [
+            "viscous.hagen-poiseuille"
+          ]
+        },
+        {
+          "id": "E05-08.turbulence",
+          "action": "Explain what turbulence changes.",
+          "level": "explain",
+          "evidence_task": "Compare the two velocity profiles.",
+          "concept_ids": [
+            "viscous.turbulent"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, §14.9; C. Wassgren, Pipe Flows; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The Navier–Stokes equations, the inlet length and turbulence models are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a thin jet from a tap look like glass?",
+        "explanation_ref": "src/lessons/e05-08.mdx",
+        "visual_model": "Interactive pipe with a dye line and a changing Reynolds number.",
+        "equations_and_assumptions": "Re = ρVD/μ. Laminar: Q = πR⁴Δp/(8μL).",
+        "worked_example": "An oil line of 50 m with Re = 352 needs 100 kPa.",
+        "exercises": [
+          {
+            "id": "e05-08.exercise.1",
+            "prompt": "Glycerin (ρ = 1260 kg/m³, μ = 1.4 Pa·s) flows with 0.5 m/s through a pipe of 20 mm diameter and 2 m length. Find Re and the pressure drop.",
+            "hints": [
+              "Re = ρVD/μ.",
+              "Δp = 32μVL/D² if the flow is laminar."
+            ],
+            "solution": "Re = 1260 × 0.5 × 0.02/1.4 = 9, laminar. Δp = 32 × 1.4 × 0.5 × 2/0.02² = 112 kPa. Mastery: Re first, the decision, then the pressure.",
+            "outcome_ids": [
+              "E05-08.regime",
+              "E05-08.laminar"
+            ]
+          },
+          {
+            "id": "e05-08.exercise.2",
+            "prompt": "Start with a cylinder of fluid of radius r in a pipe. Show why the shear stress grows evenly with r. What is it in the middle?",
+            "hints": [
+              "Pressure on the two ends, stress on the outside.",
+              "The fluid does not accelerate."
+            ],
+            "solution": "Δp·πr² = τ·2πrL, so τ = Δp·r/(2L). It is zero in the middle and largest at the wall. Mastery: both forces, the balance and the result.",
+            "outcome_ids": [
+              "E05-08.laminar"
+            ]
+          },
+          {
+            "id": "e05-08.exercise.3",
+            "prompt": "Draw the velocity profile of a laminar and of a turbulent pipe flow with the same average speed. Mark the peaks. Which one rubs more at the wall, and why?",
+            "hints": [
+              "Laminar: a parabola.",
+              "Look at how steep the profile is at the wall."
+            ],
+            "solution": "The parabola has a peak of twice the average. The turbulent profile is flat, with a peak of about 1.2 times the average, and steep at the wall. Steeper means more stress. Mastery: both shapes, both peaks, the reason.",
+            "outcome_ids": [
+              "E05-08.turbulence"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-08.recall.1",
+            "prompt": "Which number tells you if a flow is laminar?",
+            "answer": "The Reynolds number VD/ν; below about 2300 in a round pipe.",
+            "outcome_ids": [
+              "E05-08.regime"
+            ]
+          },
+          {
+            "id": "e05-08.recall.2",
+            "prompt": "How does laminar flow depend on the radius of the pipe?",
+            "answer": "With the fourth power.",
+            "outcome_ids": [
+              "E05-08.laminar"
+            ]
+          },
+          {
+            "id": "e05-08.recall.3",
+            "prompt": "How much faster than the average is the middle in laminar pipe flow?",
+            "answer": "Twice as fast.",
+            "outcome_ids": [
+              "E05-08.laminar"
+            ]
+          },
+          {
+            "id": "e05-08.recall.4",
+            "prompt": "Why does turbulence mix so well?",
+            "answer": "Eddies carry fluid across the flow.",
+            "outcome_ids": [
+              "E05-08.turbulence"
+            ]
+          },
+          {
+            "id": "e05-08.recall.5",
+            "prompt": "What stays the same at the wall in both kinds of flow?",
+            "answer": "The fluid at the wall rests.",
+            "outcome_ids": [
+              "E05-08.turbulence"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a straw that is half as wide makes drinking so hard. Mastery: laminar flow, the fourth power, the factor 16 and the pressure.",
+        "limitations": "Newtonian fluid, round pipe, far from the inlet.",
+        "connection_ids": [
+          "edge.375",
+          "edge.376",
+          "edge.377",
+          "edge.378",
+          "edge.379",
+          "edge.380",
+          "edge.381",
+          "edge.388"
+        ]
+      }
+    },
+    {
+      "id": "E05-09",
+      "title": "Pipe flow, losses and networks",
+      "prerequisites": [
+        "E05-08",
+        "E05-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "pipe.friction-factor",
+        "pipe.head-loss",
+        "pipe.minor-loss",
+        "pipe.network"
+      ],
+      "revisited_concepts": [
+        "fluidlaw.head",
+        "fluidlaw.continuity"
+      ],
+      "source_ids": [
+        "wassgren-losses",
+        "physics-bernoulli",
+        "physics-flow-rate",
+        "cimbala-cv"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-09.friction",
+          "action": "Calculate the friction loss of a pipe.",
+          "level": "apply",
+          "evidence_task": "Find f and the loss for one steel pipe.",
+          "concept_ids": [
+            "pipe.friction-factor",
+            "pipe.head-loss"
+          ]
+        },
+        {
+          "id": "E05-09.fittings",
+          "action": "Include bends, valves, inlets and outlets.",
+          "level": "apply",
+          "evidence_task": "Add the losses of all fittings in one line.",
+          "concept_ids": [
+            "pipe.minor-loss"
+          ]
+        },
+        {
+          "id": "E05-09.network",
+          "action": "Combine pipes in series and in parallel.",
+          "level": "apply",
+          "evidence_task": "Split the flow between two pipes.",
+          "concept_ids": [
+            "pipe.network"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Wassgren, Pipe Flows; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Loops that need a computer, pressure surges and open channels are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How much pressure does a long pipe eat?",
+        "explanation_ref": "src/lessons/e05-09.mdx",
+        "visual_model": "Interactive pipe with a changing diameter and its head loss.",
+        "equations_and_assumptions": "h = (f·L/D + ΣK)·V²/(2g).",
+        "worked_example": "200 m of steel pipe with 15 l/s lose 7.4 m of head.",
+        "exercises": [
+          {
+            "id": "e05-09.exercise.1",
+            "prompt": "A pipe of 50 m length and 50 mm diameter has f = 0.02. The water has 2 m/s. Find the lost head and the pressure loss. Use g = 9.81 m/s².",
+            "hints": [
+              "V²/(2g) = 0.204 m.",
+              "L/D = 1000."
+            ],
+            "solution": "h = 0.02 × 1000 × 0.204 = 4.08 m. Δp = 1000 × 9.81 × 4.08 = 40 kPa. Mastery: L/D, head of the motion, the loss and the pressure.",
+            "outcome_ids": [
+              "E05-09.friction"
+            ]
+          },
+          {
+            "id": "e05-09.exercise.2",
+            "prompt": "The same pipe now has an inlet (K = 0.5), six bends (K = 0.3), a valve (K = 5) and an outlet into a tank (K = 1). How much head do the fittings cost? Compare with the friction.",
+            "hints": [
+              "Add all K.",
+              "Multiply by V²/(2g) = 0.204 m."
+            ],
+            "solution": "ΣK = 0.5 + 1.8 + 5 + 1 = 8.3. h = 1.69 m, about 40% of the friction loss. Mastery: every fitting counted, the sum, the loss and the comparison.",
+            "outcome_ids": [
+              "E05-09.fittings"
+            ]
+          },
+          {
+            "id": "e05-09.exercise.3",
+            "prompt": "Two pipes of the same length and the same f join two tanks side by side. One is twice as wide. How does the flow split?",
+            "hints": [
+              "The loss is the same in both.",
+              "For the same loss, Q² grows with D⁵."
+            ],
+            "solution": "Q ~ D^2.5. 2^2.5 = 5.7. The wide pipe carries 85% of the flow, the narrow one 15%. Mastery: equal loss, the power 2.5 and the shares.",
+            "outcome_ids": [
+              "E05-09.network"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-09.recall.1",
+            "prompt": "What is f in laminar flow?",
+            "answer": "64/Re.",
+            "outcome_ids": [
+              "E05-09.friction"
+            ]
+          },
+          {
+            "id": "e05-09.recall.2",
+            "prompt": "What does the Moody chart need?",
+            "answer": "The Reynolds number and the relative roughness.",
+            "outcome_ids": [
+              "E05-09.friction"
+            ]
+          },
+          {
+            "id": "e05-09.recall.3",
+            "prompt": "What does a fitting cost?",
+            "answer": "K times V²/(2g).",
+            "outcome_ids": [
+              "E05-09.fittings"
+            ]
+          },
+          {
+            "id": "e05-09.recall.4",
+            "prompt": "What adds up in series, and what in parallel?",
+            "answer": "In series the losses, in parallel the flows.",
+            "outcome_ids": [
+              "E05-09.network"
+            ]
+          },
+          {
+            "id": "e05-09.recall.5",
+            "prompt": "How does the loss change with the diameter at a fixed flow?",
+            "answer": "With 1/D⁵, if f is constant.",
+            "outcome_ids": [
+              "E05-09.friction"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a plumber why a slightly thicker pipe helps so much. Mastery: the speed, the square, the power of five, and the price of the pipe against the energy of the pump.",
+        "limitations": "Steady flow, full pipes, constant density.",
+        "connection_ids": [
+          "edge.380",
+          "edge.381",
+          "edge.382",
+          "edge.383",
+          "edge.384",
+          "edge.385",
+          "edge.386",
+          "edge.404"
+        ]
+      }
+    },
+    {
+      "id": "E05-10",
+      "title": "Boundary layers, drag and lift",
+      "prerequisites": [
+        "E05-08",
+        "E05-05"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "external.boundary-layer",
+        "external.separation",
+        "external.drag",
+        "external.lift"
+      ],
+      "revisited_concepts": [
+        "fluid.no-slip",
+        "fluidlaw.momentum-balance"
+      ],
+      "source_ids": [
+        "wassgren-layer",
+        "cimbala-plate",
+        "nasa-lift",
+        "nasa-drag",
+        "stern-properties",
+        "cimbala-momentum"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-10.layer",
+          "action": "Explain and estimate a boundary layer.",
+          "level": "explain",
+          "evidence_task": "Find the thickness on one flat plate.",
+          "concept_ids": [
+            "external.boundary-layer"
+          ]
+        },
+        {
+          "id": "E05-10.drag",
+          "action": "Calculate drag and explain its two causes.",
+          "level": "apply",
+          "evidence_task": "Find the drag and power of one vehicle.",
+          "concept_ids": [
+            "external.drag",
+            "external.separation"
+          ]
+        },
+        {
+          "id": "E05-10.lift",
+          "action": "Calculate lift and explain a stall.",
+          "level": "apply",
+          "evidence_task": "Find the lift of one wing.",
+          "concept_ids": [
+            "external.lift"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Wassgren, Laminar Boundary Layers; J. M. Cimbala, Lesson 13D; NASA, Shape Effects on Drag and Inclination Effects on Lift; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The exact solution for the layer, induced drag of wings and unsteady wakes are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Where does friction act on a wing?",
+        "explanation_ref": "src/lessons/e05-10.mdx",
+        "visual_model": "Interactive wing with a changing angle of attack.",
+        "equations_and_assumptions": "F = C·½ρV²·A. Laminar layer: δ = 5x/√Re.",
+        "worked_example": "A cyclist needs 270 W against the air at 10 m/s and 467 W at 12 m/s.",
+        "exercises": [
+          {
+            "id": "e05-10.exercise.1",
+            "prompt": "Air (ν = 15 mm²/s) flows with 3 m/s along a plate of 0.5 m length. Is the layer laminar at the end? How thick is it there?",
+            "hints": [
+              "Re = Ux/ν.",
+              "δ = 5x/√Re."
+            ],
+            "solution": "Re = 3 × 0.5/0.000015 = 100 000, below 500 000, so laminar. δ = 5 × 0.5/316 = 7.9 mm. Mastery: Re, the decision and the thickness.",
+            "outcome_ids": [
+              "E05-10.layer"
+            ]
+          },
+          {
+            "id": "e05-10.exercise.2",
+            "prompt": "A car (C_D = 0.3, A = 2.2 m²) drives at 30 m/s and at 40 m/s. Find the drag and the power for both. Use ρ = 1.2 kg/m³.",
+            "hints": [
+              "Force: C_D·½ρV²·A.",
+              "Power: F·V."
+            ],
+            "solution": "30 m/s: 356 N and 10.7 kW. 40 m/s: 634 N and 25.3 kW. A third more speed needs 2.4 times the power. Mastery: both forces, both powers and the cube.",
+            "outcome_ids": [
+              "E05-10.drag"
+            ]
+          },
+          {
+            "id": "e05-10.exercise.3",
+            "prompt": "An aircraft of 60 000 kg flies level at 230 m/s, where the air has 0.4 kg/m³. The wing has 120 m². Find C_L. Why must the pilot not simply fly half as fast at this height?",
+            "hints": [
+              "Lift = weight.",
+              "At half of the speed, C_L must be four times as large."
+            ],
+            "solution": "½ρV² = 10 580 Pa. C_L = 589 000/(10 580 × 120) = 0.46. At half the speed it would need 1.86, more than a plain wing can give, so it would stall. Mastery: the balance, C_L, the factor 4 and the stall.",
+            "outcome_ids": [
+              "E05-10.lift"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-10.recall.1",
+            "prompt": "Where does viscosity matter around a wing?",
+            "answer": "In the thin boundary layer and in the wake.",
+            "outcome_ids": [
+              "E05-10.layer"
+            ]
+          },
+          {
+            "id": "e05-10.recall.2",
+            "prompt": "What are the two kinds of drag?",
+            "answer": "Friction drag and pressure drag.",
+            "outcome_ids": [
+              "E05-10.drag"
+            ]
+          },
+          {
+            "id": "e05-10.recall.3",
+            "prompt": "Why does flow separate?",
+            "answer": "Slow fluid near the wall cannot move against a rising pressure.",
+            "outcome_ids": [
+              "E05-10.drag"
+            ]
+          },
+          {
+            "id": "e05-10.recall.4",
+            "prompt": "How does a wing make lift, in terms of momentum?",
+            "answer": "It turns the air downwards.",
+            "outcome_ids": [
+              "E05-10.lift"
+            ]
+          },
+          {
+            "id": "e05-10.recall.5",
+            "prompt": "What is a stall?",
+            "answer": "The flow separates above the wing, and the lift falls.",
+            "outcome_ids": [
+              "E05-10.lift"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a drop shape has less drag than a ball. Mastery: the pressure behind the body, the separation, the wake, and why more friction can still be a good deal.",
+        "limitations": "Steady flow, low Mach number, coefficients from tests.",
+        "connection_ids": [
+          "edge.387",
+          "edge.388",
+          "edge.389",
+          "edge.390",
+          "edge.391",
+          "edge.392",
+          "edge.393"
+        ]
+      }
+    },
+    {
+      "id": "E05-11",
+      "title": "Compressible flow and choking",
+      "prerequisites": [
+        "E05-06",
+        "E04-09"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "gasflow.mach-number",
+        "gasflow.stagnation-state",
+        "gasflow.area-rule",
+        "gasflow.choking"
+      ],
+      "revisited_concepts": [
+        "isentropic.ideal-gas",
+        "fluidlaw.stagnation-pressure",
+        "flow.energy-balance"
+      ],
+      "source_ids": [
+        "nasa-isentropic",
+        "nasa-choking",
+        "thermo-specific-entropy",
+        "physics-bernoulli",
+        "thermo-steady-flow"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-11.mach",
+          "action": "Use the Mach number and the stagnation state.",
+          "level": "apply",
+          "evidence_task": "Find the temperature at the nose of one aircraft.",
+          "concept_ids": [
+            "gasflow.mach-number",
+            "gasflow.stagnation-state"
+          ]
+        },
+        {
+          "id": "E05-11.nozzle",
+          "action": "Explain how a nozzle must be shaped.",
+          "level": "explain",
+          "evidence_task": "Choose the shape for two flows.",
+          "concept_ids": [
+            "gasflow.area-rule"
+          ]
+        },
+        {
+          "id": "E05-11.choking",
+          "action": "Decide if a flow is choked and find the mass flow.",
+          "level": "apply",
+          "evidence_task": "Find the leak rate of one tank.",
+          "concept_ids": [
+            "gasflow.choking"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "NASA, Mass Flow Choking and Isentropic Flow Equations; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Tables for shocks, oblique shocks and flows with friction or heat are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "When does air stop behaving like water?",
+        "explanation_ref": "src/lessons/e05-11.mdx",
+        "visual_model": "Interactive nozzle with a changing pressure in the room.",
+        "equations_and_assumptions": "T₀/T = 1 + (γ − 1)M²/2. Choked air: p*/p₀ = 0.528.",
+        "worked_example": "A hole of 5 mm² in a tank with 8 bar loses 9.3 g of air per second.",
+        "exercises": [
+          {
+            "id": "e05-11.exercise.1",
+            "prompt": "An aircraft flies at M = 0.8 through air of 220 K and 25 kPa. Find the speed, and the temperature and pressure at its nose. Use γ = 1.4 and R = 287 J/(kg·K).",
+            "hints": [
+              "a = √(γRT).",
+              "T₀ = T(1 + 0.2M²), p₀/p = (T₀/T)^3.5."
+            ],
+            "solution": "a = 297 m/s, V = 238 m/s. T₀ = 248 K. p₀ = 25 × 1.128^3.5 = 38 kPa. Mastery: speed of sound, both ratios and the right power.",
+            "outcome_ids": [
+              "E05-11.mach"
+            ]
+          },
+          {
+            "id": "e05-11.exercise.2",
+            "prompt": "You want air to flow (a) from rest to M = 0.9 and (b) from rest to M = 2. Which shape does the nozzle need? Why?",
+            "hints": [
+              "Look at dA/A = (M² − 1)dV/V.",
+              "Where is M = 1 possible?"
+            ],
+            "solution": "(a) A narrowing nozzle. (b) First narrowing to a throat with M = 1, then widening. Above M = 1 the density falls faster than the speed rises. Mastery: both shapes, the throat and the reason.",
+            "outcome_ids": [
+              "E05-11.nozzle"
+            ]
+          },
+          {
+            "id": "e05-11.exercise.3",
+            "prompt": "A tank with 3 bar (absolute) and 290 K blows through a hole of 10 mm² into the air (1 bar). Is the flow choked? Find the mass flow. What happens at a tank pressure of 1.5 bar?",
+            "hints": [
+              "Compare p_room/p₀ with 0.528.",
+              "ṁ = 0.0404·A·p₀/√T₀."
+            ],
+            "solution": "1/3 is below 0.528, so choked. ṁ = 0.0404 × 0.00001 × 300 000/17.03 = 7.1 g/s. At 1.5 bar the ratio is 0.67: not choked, and this formula no longer holds. Mastery: both decisions and the mass flow.",
+            "outcome_ids": [
+              "E05-11.choking"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-11.recall.1",
+            "prompt": "What is the Mach number?",
+            "answer": "The speed of the flow divided by the speed of sound.",
+            "outcome_ids": [
+              "E05-11.mach"
+            ]
+          },
+          {
+            "id": "e05-11.recall.2",
+            "prompt": "Up to which M may you treat air like water?",
+            "answer": "About 0.3.",
+            "outcome_ids": [
+              "E05-11.mach"
+            ]
+          },
+          {
+            "id": "e05-11.recall.3",
+            "prompt": "Where does a nozzle reach M = 1?",
+            "answer": "In the throat.",
+            "outcome_ids": [
+              "E05-11.nozzle"
+            ]
+          },
+          {
+            "id": "e05-11.recall.4",
+            "prompt": "When is a nozzle for air choked?",
+            "answer": "If the pressure behind it is below 0.528 of the tank pressure.",
+            "outcome_ids": [
+              "E05-11.choking"
+            ]
+          },
+          {
+            "id": "e05-11.recall.5",
+            "prompt": "What changes the mass flow of a choked nozzle?",
+            "answer": "The pressure and temperature of the tank and the area of the throat.",
+            "outcome_ids": [
+              "E05-11.choking"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why the leak of a tank does not grow when the room pressure falls. Mastery: speed of sound, the throat, the news that cannot pass, and what does change the leak.",
+        "limitations": "Ideal gas with constant specific heats, no losses outside of shocks.",
+        "connection_ids": [
+          "edge.394",
+          "edge.395",
+          "edge.396",
+          "edge.397",
+          "edge.398",
+          "edge.399",
+          "edge.400"
+        ]
+      }
+    },
+    {
+      "id": "E05-12",
+      "title": "Pumps, turbines and fluid machinery",
+      "prerequisites": [
+        "E05-09",
+        "E05-05"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "machine.euler-equation",
+        "machine.operating-point",
+        "machine.affinity",
+        "machine.specific-speed",
+        "machine.npsh"
+      ],
+      "revisited_concepts": [
+        "fluidlaw.momentum-balance",
+        "pipe.head-loss",
+        "fluid.cavitation"
+      ],
+      "source_ids": [
+        "hos-machines",
+        "cimbala-momentum",
+        "wassgren-losses",
+        "stern-properties"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-12.euler",
+          "action": "Calculate the energy transfer and power of a wheel.",
+          "level": "apply",
+          "evidence_task": "Find head and power for one pump.",
+          "concept_ids": [
+            "machine.euler-equation"
+          ]
+        },
+        {
+          "id": "E05-12.operation",
+          "action": "Find the operating point and change it.",
+          "level": "apply",
+          "evidence_task": "Cross one pump curve and one system curve.",
+          "concept_ids": [
+            "machine.operating-point",
+            "machine.affinity"
+          ]
+        },
+        {
+          "id": "E05-12.choice",
+          "action": "Choose a machine and check it for cavitation.",
+          "level": "critique",
+          "evidence_task": "Choose turbines for two power plants.",
+          "concept_ids": [
+            "machine.specific-speed",
+            "machine.npsh"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Hős, Fluid Machinery lecture notes; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The design of blades, the losses inside machines, piston pumps and wind turbines are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How does a spinning wheel lift water?",
+        "explanation_ref": "src/lessons/e05-12.mdx",
+        "visual_model": "Interactive pump curve and system curve with a changing motor speed.",
+        "equations_and_assumptions": "gH = u₂c_u2 − u₁c_u1. P = ρgQH/η.",
+        "worked_example": "A pump and its pipe meet at 10 l/s and 30 m; the motor needs 4.2 kW.",
+        "exercises": [
+          {
+            "id": "e05-12.exercise.1",
+            "prompt": "An impeller has an outer radius of 0.12 m and turns 3000 times per minute. The water enters without rotation and leaves with c_u = 20 m/s. Find the ideal head. The real head is 60 m: how large is the hydraulic efficiency?",
+            "hints": [
+              "u = ωr with ω = 314 rad/s.",
+              "gH = u₂c_u2."
+            ],
+            "solution": "u = 37.7 m/s. H = 37.7 × 20/9.81 = 76.9 m. Efficiency: 60/76.9 = 78%. Mastery: blade speed, ideal head and the ratio.",
+            "outcome_ids": [
+              "E05-12.euler"
+            ]
+          },
+          {
+            "id": "e05-12.exercise.2",
+            "prompt": "A pump has H = 50 − 0.2Q², the pipe needs H = 20 + 0.1Q² (Q in l/s). Find the operating point. How fast must the pump turn, in percent, to give 5 l/s?",
+            "hints": [
+              "Set both equal.",
+              "At speed s: H = 50s² − 0.2Q²."
+            ],
+            "solution": "Q = 10 l/s, H = 30 m. At 5 l/s the pipe needs 22.5 m: 50s² = 27.5, s = 0.74, so 74%. Mastery: the crossing, the need at 5 l/s and the speed.",
+            "outcome_ids": [
+              "E05-12.operation"
+            ]
+          },
+          {
+            "id": "e05-12.exercise.3",
+            "prompt": "A colleague wants to place a pump 7 m above a tank with warm water of 60 °C (vapour pressure 20 kPa). The suction pipe loses 0.5 m, and the pump needs an NPSH of 3 m. Air pressure: 101 kPa. Judge the plan.",
+            "hints": [
+              "Turn the pressures into heads.",
+              "Compare what is there with what is needed."
+            ],
+            "solution": "(101 000 − 20 000)/9810 = 8.3 m. 8.3 − 7 − 0.5 = 0.8 m, far below 3 m. The pump would cavitate. It may stand at most 4.8 m above the tank. Mastery: the available NPSH, the comparison and a better plan.",
+            "outcome_ids": [
+              "E05-12.choice"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-12.recall.1",
+            "prompt": "What does the Euler equation say?",
+            "answer": "gH is the change of u times c_u.",
+            "outcome_ids": [
+              "E05-12.euler"
+            ]
+          },
+          {
+            "id": "e05-12.recall.2",
+            "prompt": "How do you find the power that a pump needs?",
+            "answer": "ρgQH divided by the efficiency.",
+            "outcome_ids": [
+              "E05-12.euler"
+            ]
+          },
+          {
+            "id": "e05-12.recall.3",
+            "prompt": "Where does a pump work?",
+            "answer": "Where its curve crosses the system curve.",
+            "outcome_ids": [
+              "E05-12.operation"
+            ]
+          },
+          {
+            "id": "e05-12.recall.4",
+            "prompt": "What do the affinity laws say?",
+            "answer": "Flow grows with n, head with n², power with n³.",
+            "outcome_ids": [
+              "E05-12.operation"
+            ]
+          },
+          {
+            "id": "e05-12.recall.5",
+            "prompt": "Which turbine fits much head and little flow?",
+            "answer": "A Pelton turbine.",
+            "outcome_ids": [
+              "E05-12.choice"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a slower motor saves more energy than a half-closed valve. Mastery: both curves, the new crossing, the head that the valve destroys, and one case with a large height.",
+        "limitations": "Steady operation; Reynolds number effects on the affinity laws are ignored.",
+        "connection_ids": [
+          "edge.401",
+          "edge.402",
+          "edge.403",
+          "edge.404",
+          "edge.405",
+          "edge.406",
+          "edge.407",
+          "edge.408"
+        ]
+      }
     }
   ]
 }

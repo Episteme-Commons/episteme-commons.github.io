@@ -921,6 +921,70 @@
       "locator": "Dimensional Analysis and Similarity",
       "url": "https://www.me.psu.edu/cimbala/Learning/Fluid/Dim_anal/dim_anal.htm",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "wassgren-losses",
+      "author": "C. Wassgren",
+      "title": "Fluid mechanics notes, Purdue University",
+      "locator": "Pipe Flows: Losses (reading)",
+      "url": "https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/PipeFlows_Losses_Reading.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "wassgren-layer",
+      "author": "C. Wassgren",
+      "title": "Fluid mechanics notes, Purdue University",
+      "locator": "Laminar Boundary Layers (reading)",
+      "url": "https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/BoundaryLayer_LaminarBL_Reading.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "cimbala-plate",
+      "author": "J. M. Cimbala",
+      "title": "Fluid mechanics lesson notes, Penn State",
+      "locator": "Lesson 13D: turbulent flat plate boundary layer",
+      "url": "https://me.psu.edu/cimbala/me320/Lesson_Notes/Fluid_Mechanics_Lesson_13D.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nasa-drag",
+      "author": "NASA Glenn Research Center",
+      "title": "Beginner’s Guide to Aeronautics",
+      "locator": "Shape Effects on Drag",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/shape-effects-on-drag/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nasa-lift",
+      "author": "NASA Glenn Research Center",
+      "title": "Beginner’s Guide to Aeronautics",
+      "locator": "Inclination Effects on Lift",
+      "url": "https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/incline.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nasa-choking",
+      "author": "NASA",
+      "title": "Beginner’s Guide to Aeronautics",
+      "locator": "Mass Flow Choking",
+      "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/mass-flow-choking/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nasa-isentropic",
+      "author": "NASA Glenn Research Center",
+      "title": "Beginner’s Guide to Aeronautics",
+      "locator": "Isentropic Flow Equations",
+      "url": "https://www.grc.nasa.gov/WWW/K-12/airplane/isentrop.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "hos-machines",
+      "author": "C. Hős",
+      "title": "Fluid Machinery, lecture notes, Budapest University of Technology and Economics",
+      "locator": "Pumps, characteristic curves, affinity, specific speed and cavitation",
+      "url": "https://www.hds.bme.hu/letoltesek/targyak/BMEGEVGBX01_ENG/fluid_machinery_lecture_notes.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -3379,6 +3443,210 @@
       "definition": "Model and original have the same shape and the same values of all important groups.",
       "source_ids": [
         "cimbala-dimensional"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "viscous.laminar",
+      "title": "Laminar flow",
+      "lesson_id": "E05-08",
+      "definition": "Flow in layers that slide over each other and do not mix.",
+      "source_ids": [
+        "physics-viscosity",
+        "wassgren-losses"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "viscous.turbulent",
+      "title": "Turbulent flow",
+      "lesson_id": "E05-08",
+      "definition": "Flow with eddies of many sizes that mix the fluid.",
+      "source_ids": [
+        "physics-viscosity",
+        "wassgren-losses"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "viscous.hagen-poiseuille",
+      "title": "Law of Hagen and Poiseuille",
+      "lesson_id": "E05-08",
+      "definition": "In laminar pipe flow, the volume flow is πR⁴Δp/(8μL).",
+      "source_ids": [
+        "physics-viscosity",
+        "wassgren-losses"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "pipe.friction-factor",
+      "title": "Friction factor",
+      "lesson_id": "E05-09",
+      "definition": "The number f in h = f(L/D)V²/(2g). It depends on the Reynolds number and the relative roughness.",
+      "source_ids": [
+        "wassgren-losses"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "pipe.head-loss",
+      "title": "Head loss",
+      "lesson_id": "E05-09",
+      "definition": "The head that friction and fittings turn into heat.",
+      "source_ids": [
+        "wassgren-losses"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "pipe.minor-loss",
+      "title": "Loss coefficient of a fitting",
+      "lesson_id": "E05-09",
+      "definition": "The number K of velocity heads that a fitting costs.",
+      "source_ids": [
+        "wassgren-losses"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "pipe.network",
+      "title": "Pipes in series and in parallel",
+      "lesson_id": "E05-09",
+      "definition": "In series the losses add up at one flow; in parallel the flows add up at one loss.",
+      "source_ids": [
+        "wassgren-losses"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "external.boundary-layer",
+      "title": "Boundary layer",
+      "lesson_id": "E05-10",
+      "definition": "The thin layer near a wall where the speed rises from zero to the outer speed.",
+      "source_ids": [
+        "wassgren-layer",
+        "cimbala-plate"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "external.separation",
+      "title": "Flow separation",
+      "lesson_id": "E05-10",
+      "definition": "The slow fluid near the wall stops against a rising pressure, and the flow leaves the surface.",
+      "source_ids": [
+        "nasa-lift"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "external.drag",
+      "title": "Drag",
+      "lesson_id": "E05-10",
+      "definition": "The force of a flow on a body in the direction of the flow.",
+      "source_ids": [
+        "nasa-drag"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "external.lift",
+      "title": "Lift",
+      "lesson_id": "E05-10",
+      "definition": "The force of a flow on a body at a right angle to the flow.",
+      "source_ids": [
+        "nasa-lift"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gasflow.mach-number",
+      "title": "Mach number",
+      "lesson_id": "E05-11",
+      "definition": "The speed of the flow divided by the speed of sound.",
+      "source_ids": [
+        "nasa-isentropic"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gasflow.stagnation-state",
+      "title": "Stagnation temperature and pressure",
+      "lesson_id": "E05-11",
+      "definition": "The state that a gas reaches when it is brought to rest without heat and losses.",
+      "source_ids": [
+        "nasa-isentropic"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gasflow.area-rule",
+      "title": "Area and speed of a gas flow",
+      "lesson_id": "E05-11",
+      "definition": "Below the speed of sound a gas speeds up in a narrowing channel, above it in a widening one.",
+      "source_ids": [
+        "nasa-choking"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gasflow.choking",
+      "title": "Choked flow",
+      "lesson_id": "E05-11",
+      "definition": "The throat has reached the speed of sound, so changes downstream no longer change the mass flow.",
+      "source_ids": [
+        "nasa-choking"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "machine.euler-equation",
+      "title": "Euler equation of fluid machines",
+      "lesson_id": "E05-12",
+      "definition": "The energy per mass that a wheel gives to the fluid is u₂c_u2 − u₁c_u1.",
+      "source_ids": [
+        "hos-machines"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "machine.operating-point",
+      "title": "Operating point",
+      "lesson_id": "E05-12",
+      "definition": "The crossing of the pump curve and the system curve.",
+      "source_ids": [
+        "hos-machines"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "machine.affinity",
+      "title": "Affinity laws",
+      "lesson_id": "E05-12",
+      "definition": "For the same pump, the flow grows with n, the head with n² and the power with n³.",
+      "source_ids": [
+        "hos-machines"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "machine.specific-speed",
+      "title": "Specific speed",
+      "lesson_id": "E05-12",
+      "definition": "A number from speed, flow and head that points to the fitting shape of a wheel.",
+      "source_ids": [
+        "hos-machines"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "machine.npsh",
+      "title": "Net positive suction head",
+      "lesson_id": "E05-12",
+      "definition": "The head above the vapour pressure at the inlet of a pump.",
+      "source_ids": [
+        "hos-machines"
       ],
       "scientific_status": "draft"
     }
@@ -7704,6 +7972,381 @@
       "conditions": "Same shape.",
       "source_ids": [
         "cimbala-dimensional"
+      ]
+    },
+    {
+      "id": "edge.375",
+      "from": "similarity.reynolds-number",
+      "to": "viscous.laminar",
+      "type": "prerequisite_for",
+      "reason": "A small value means that viscosity keeps the layers in order.",
+      "conditions": "Round pipe: below about 2300.",
+      "source_ids": [
+        "wassgren-losses"
+      ]
+    },
+    {
+      "id": "edge.376",
+      "from": "viscous.laminar",
+      "to": "viscous.turbulent",
+      "type": "distinguishes_from",
+      "reason": "Laminar layers do not mix, turbulent eddies do.",
+      "conditions": "Same fluid, different Reynolds number.",
+      "source_ids": [
+        "physics-viscosity"
+      ]
+    },
+    {
+      "id": "edge.377",
+      "from": "viscous.laminar",
+      "to": "viscous.hagen-poiseuille",
+      "type": "prerequisite_for",
+      "reason": "The law holds for flow in layers only.",
+      "conditions": "Round pipe, far from the inlet.",
+      "source_ids": [
+        "physics-viscosity"
+      ]
+    },
+    {
+      "id": "edge.378",
+      "from": "fluid.viscosity",
+      "to": "viscous.hagen-poiseuille",
+      "type": "prerequisite_for",
+      "reason": "The viscous stress holds back the flow.",
+      "conditions": "Newtonian fluid.",
+      "source_ids": [
+        "physics-viscosity"
+      ]
+    },
+    {
+      "id": "edge.379",
+      "from": "fluid.no-slip",
+      "to": "viscous.hagen-poiseuille",
+      "type": "prerequisite_for",
+      "reason": "The fluid rests at the wall.",
+      "conditions": "Fluid as a continuum.",
+      "source_ids": [
+        "wassgren-losses"
+      ]
+    },
+    {
+      "id": "edge.380",
+      "from": "viscous.hagen-poiseuille",
+      "to": "pipe.friction-factor",
+      "type": "prerequisite_for",
+      "reason": "It gives f = 64/Re.",
+      "conditions": "Laminar flow.",
+      "source_ids": [
+        "wassgren-losses"
+      ]
+    },
+    {
+      "id": "edge.381",
+      "from": "viscous.turbulent",
+      "to": "pipe.friction-factor",
+      "type": "prerequisite_for",
+      "reason": "In turbulent flow, f comes from tests.",
+      "conditions": "Pipe flow.",
+      "source_ids": [
+        "wassgren-losses"
+      ]
+    },
+    {
+      "id": "edge.382",
+      "from": "pipe.friction-factor",
+      "to": "pipe.head-loss",
+      "type": "prerequisite_for",
+      "reason": "It turns length and speed into a loss.",
+      "conditions": "Steady flow in a full pipe.",
+      "source_ids": [
+        "wassgren-losses"
+      ]
+    },
+    {
+      "id": "edge.383",
+      "from": "fluidlaw.head",
+      "to": "pipe.head-loss",
+      "type": "prerequisite_for",
+      "reason": "The loss is part of the energy equation in heads.",
+      "conditions": "Constant density.",
+      "source_ids": [
+        "wassgren-losses"
+      ]
+    },
+    {
+      "id": "edge.384",
+      "from": "pipe.minor-loss",
+      "to": "pipe.head-loss",
+      "type": "prerequisite_for",
+      "reason": "The fittings add their own losses.",
+      "conditions": "Same average speed.",
+      "source_ids": [
+        "wassgren-losses"
+      ]
+    },
+    {
+      "id": "edge.385",
+      "from": "pipe.head-loss",
+      "to": "pipe.network",
+      "type": "prerequisite_for",
+      "reason": "Losses decide how the flow splits.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "wassgren-losses"
+      ]
+    },
+    {
+      "id": "edge.386",
+      "from": "fluidlaw.continuity",
+      "to": "pipe.network",
+      "type": "prerequisite_for",
+      "reason": "The flows balance at each junction.",
+      "conditions": "Constant density.",
+      "source_ids": [
+        "wassgren-losses"
+      ]
+    },
+    {
+      "id": "edge.387",
+      "from": "fluid.no-slip",
+      "to": "external.boundary-layer",
+      "type": "prerequisite_for",
+      "reason": "The fluid rests at the wall and moves fast further out.",
+      "conditions": "Large Reynolds number.",
+      "source_ids": [
+        "wassgren-layer"
+      ]
+    },
+    {
+      "id": "edge.388",
+      "from": "viscous.turbulent",
+      "to": "external.boundary-layer",
+      "type": "relates_to",
+      "reason": "The layer can be laminar or turbulent.",
+      "conditions": "Flat plate: change at about 500 000.",
+      "source_ids": [
+        "cimbala-plate"
+      ]
+    },
+    {
+      "id": "edge.389",
+      "from": "external.boundary-layer",
+      "to": "external.separation",
+      "type": "prerequisite_for",
+      "reason": "The slow fluid in the layer cannot move against a rising pressure.",
+      "conditions": "Curved body or large angle.",
+      "source_ids": [
+        "nasa-lift"
+      ]
+    },
+    {
+      "id": "edge.390",
+      "from": "external.separation",
+      "to": "external.drag",
+      "type": "prerequisite_for",
+      "reason": "It leaves a wake with a low pressure.",
+      "conditions": "Blunt bodies.",
+      "source_ids": [
+        "nasa-drag"
+      ]
+    },
+    {
+      "id": "edge.391",
+      "from": "fluidlaw.momentum-balance",
+      "to": "external.lift",
+      "type": "prerequisite_for",
+      "reason": "The wing turns the air downwards and is pushed up.",
+      "conditions": "Flow around the whole wing.",
+      "source_ids": [
+        "nasa-lift"
+      ]
+    },
+    {
+      "id": "edge.392",
+      "from": "external.separation",
+      "to": "external.lift",
+      "type": "relates_to",
+      "reason": "Separation above the wing ends the growth of the lift.",
+      "conditions": "Large angle of attack.",
+      "source_ids": [
+        "nasa-lift"
+      ]
+    },
+    {
+      "id": "edge.393",
+      "from": "external.lift",
+      "to": "external.drag",
+      "type": "distinguishes_from",
+      "reason": "Lift acts across the flow, drag along it.",
+      "conditions": "Same body.",
+      "source_ids": [
+        "nasa-lift",
+        "nasa-drag"
+      ]
+    },
+    {
+      "id": "edge.394",
+      "from": "isentropic.ideal-gas",
+      "to": "gasflow.stagnation-state",
+      "type": "prerequisite_for",
+      "reason": "It connects the pressure and the temperature.",
+      "conditions": "No losses, constant specific heats.",
+      "source_ids": [
+        "nasa-isentropic"
+      ]
+    },
+    {
+      "id": "edge.395",
+      "from": "flow.energy-balance",
+      "to": "gasflow.stagnation-state",
+      "type": "prerequisite_for",
+      "reason": "The energy of motion becomes enthalpy.",
+      "conditions": "No heat, no work.",
+      "source_ids": [
+        "nasa-isentropic"
+      ]
+    },
+    {
+      "id": "edge.396",
+      "from": "gasflow.mach-number",
+      "to": "gasflow.stagnation-state",
+      "type": "prerequisite_for",
+      "reason": "The ratio T₀/T depends on the Mach number.",
+      "conditions": "Ideal gas.",
+      "source_ids": [
+        "nasa-isentropic"
+      ]
+    },
+    {
+      "id": "edge.397",
+      "from": "fluidlaw.stagnation-pressure",
+      "to": "gasflow.stagnation-state",
+      "type": "relates_to",
+      "reason": "At a low Mach number, both give the same pressure.",
+      "conditions": "Below about 0.3.",
+      "source_ids": [
+        "nasa-isentropic"
+      ]
+    },
+    {
+      "id": "edge.398",
+      "from": "fluidlaw.continuity",
+      "to": "gasflow.area-rule",
+      "type": "prerequisite_for",
+      "reason": "The mass flow is the same at each place, but the density changes.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "nasa-choking"
+      ]
+    },
+    {
+      "id": "edge.399",
+      "from": "gasflow.mach-number",
+      "to": "gasflow.area-rule",
+      "type": "prerequisite_for",
+      "reason": "It decides whether a gas needs less or more area.",
+      "conditions": "No losses.",
+      "source_ids": [
+        "nasa-choking"
+      ]
+    },
+    {
+      "id": "edge.400",
+      "from": "gasflow.area-rule",
+      "to": "gasflow.choking",
+      "type": "prerequisite_for",
+      "reason": "The flow can reach the speed of sound only in the throat.",
+      "conditions": "Nozzle with a throat.",
+      "source_ids": [
+        "nasa-choking"
+      ]
+    },
+    {
+      "id": "edge.401",
+      "from": "fluidlaw.momentum-balance",
+      "to": "machine.euler-equation",
+      "type": "relates_to",
+      "reason": "Both follow from the change of the momentum of the fluid.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "hos-machines"
+      ]
+    },
+    {
+      "id": "edge.402",
+      "from": "rotation.angular-momentum",
+      "to": "machine.euler-equation",
+      "type": "relates_to",
+      "reason": "The torque is the change of angular momentum per second.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "hos-machines"
+      ]
+    },
+    {
+      "id": "edge.403",
+      "from": "machine.euler-equation",
+      "to": "machine.operating-point",
+      "type": "relates_to",
+      "reason": "It gives the ideal form of the pump curve.",
+      "conditions": "No losses.",
+      "source_ids": [
+        "hos-machines"
+      ]
+    },
+    {
+      "id": "edge.404",
+      "from": "pipe.head-loss",
+      "to": "machine.operating-point",
+      "type": "prerequisite_for",
+      "reason": "The losses give the system curve its shape.",
+      "conditions": "Turbulent flow with a constant friction factor.",
+      "source_ids": [
+        "hos-machines"
+      ]
+    },
+    {
+      "id": "edge.405",
+      "from": "machine.operating-point",
+      "to": "machine.affinity",
+      "type": "relates_to",
+      "reason": "A new speed moves the pump curve and so the crossing.",
+      "conditions": "Same pump.",
+      "source_ids": [
+        "hos-machines"
+      ]
+    },
+    {
+      "id": "edge.406",
+      "from": "similarity.dynamic",
+      "to": "machine.affinity",
+      "type": "prerequisite_for",
+      "reason": "Similar flows in the same pump give the powers of n.",
+      "conditions": "Viscosity plays a small role.",
+      "source_ids": [
+        "hos-machines"
+      ]
+    },
+    {
+      "id": "edge.407",
+      "from": "machine.affinity",
+      "to": "machine.specific-speed",
+      "type": "prerequisite_for",
+      "reason": "Speed and size drop out of the two laws.",
+      "conditions": "Similar wheels.",
+      "source_ids": [
+        "hos-machines"
+      ]
+    },
+    {
+      "id": "edge.408",
+      "from": "fluid.cavitation",
+      "to": "machine.npsh",
+      "type": "prerequisite_for",
+      "reason": "The head must keep the pressure above the vapour pressure.",
+      "conditions": "Inlet of a pump.",
+      "source_ids": [
+        "hos-machines"
       ]
     }
   ]

@@ -57,7 +57,12 @@ const figures=[
  ['e05-04','40','30','four times the speed'],
  ['e05-05','60','180','twice as large as on a flat plate'],
  ['e05-06','40','30','the whole gauge pressure is used up'],
- ['e05-07','3','10','the density of the air begins to change']
+ ['e05-07','3','10','the density of the air begins to change'],
+ ['e05-08','1000','5000','Eddies tear the dye apart'],
+ ['e05-09','80','60','works mostly against friction'],
+ ['e05-10','6','18','the flow has left the upper side'],
+ ['e05-11','80','40','the room no longer matters'],
+ ['e05-12','90','100','both curves meet at 10 l/s and 30 m']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

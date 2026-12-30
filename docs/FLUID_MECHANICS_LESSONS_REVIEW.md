@@ -15,8 +15,13 @@
 | E05-05 Momentum conservation and forces | J. M. Cimbala, Conservation of Momentum using Control Volumes | A blade that turns a jet |
 | E05-06 Energy equation and Bernoulli’s principle | University Physics Volume 1, §14.8 | A Venturi tube |
 | E05-07 Dimensional analysis and similarity | J. M. Cimbala, Dimensional Analysis and Similarity | A car model in a wind tunnel |
+| E05-08 Viscous flow and Reynolds number | University Physics Volume 1, §14.9; C. Wassgren, Pipe Flows | A line of dye in a pipe |
+| E05-09 Pipe flow, losses and networks | C. Wassgren, Pipe Flows | A pipe with a changing diameter |
+| E05-10 Boundary layers, drag and lift | C. Wassgren, Laminar Boundary Layers; J. M. Cimbala, Lesson 13D; NASA, Shape Effects on Drag and Inclination Effects on Lift | A wing with a changing angle |
+| E05-11 Compressible flow and choking | NASA, Mass Flow Choking and Isentropic Flow Equations | A nozzle and the pressure in the room |
+| E05-12 Pumps, turbines and fluid machinery | C. Hős, Fluid Machinery | A pump curve and a pipe curve |
 
-The two maths lessons come first, because the description of flows needs them. Each lesson has three exercises, five recall cards, an oral challenge and a bank of 30 questions. The first five lessons add 21 concepts, 29 relationships and 9 sources to the atlas. E05-04 to E05-07 add 12 concepts, 20 relationships and 5 sources.
+The two maths lessons come first, because the description of flows needs them. Each lesson has three exercises, five recall cards, an oral challenge and a bank of 30 questions. The first five lessons add 21 concepts, 29 relationships and 9 sources to the atlas. E05-04 to E05-07 add 12 concepts, 20 relationships and 5 sources. E05-08 to E05-12 add 20 concepts, 34 relationships and 8 sources.
 
 ## What was checked
 
@@ -31,8 +36,10 @@ The two maths lessons come first, because the description of flows needs them. E
 - The formula BM = I/V was not readable in the source. It is the standard one.
 - The statement that the curl of a gradient is zero is standard, but that part of §6.5 was not readable.
 - The law h ∝ 1/r for thin tubes and the bulk modulus of water, 2.2 GPa, are common knowledge. The mean free path in air is given as about 10⁻⁸ m in the class notes by Stern. The lesson uses the common value of about 0.07 µm, rounded.
-- Only E05-06 has a linked video. Its title and channel were checked on the page of the publisher. The video was not watched. For the other lessons, no suitable one was confirmed.
+- Only E05-06 and E05-12 have a linked video. Title and channel were checked on the page of the publisher. The videos were not watched. For the other lessons, no suitable one was confirmed.
 - The energy equation with heads, the speed from a hole √(2gh), the Venturi tube and the groups Fr, Ma and We were not in the pages that were read. They are standard.
+- The Colebrook equation, the typical values of K, the rules for pipes in series and in parallel, the values of the drag coefficient for a car and a streamlined body, the effect of dimples, the area rule dA/A = (M² − 1)dV/V, the jump across a shock and the use of Pelton, Francis and Kaplan turbines were not in the text that was read. They are standard.
+- The wing figure uses simplified lift values: 0.1 per degree up to 14°, then falling values chosen for the picture. The turbulent profile uses the 1/7 power law, and its friction factor the Blasius formula for smooth pipes.
 - The limit of about 100 m/s for treating air as a fluid of constant density is a common rule (30% of the speed of sound).
 - Worked examples, exercise solutions and the answers of choice questions were checked by the AI author only.
 - Study times are estimates. Nobody has measured them.

@@ -637,6 +637,52 @@ function windTunnel(n){
  return {svg,label:'A car and its small model in a wind tunnel. Arrows show the wind speed. The smaller the model, the longer its arrow.',rows:[['Wind for the same Reynolds number',num(V,0)+' m/s'],['Mach number of this wind',num(M)],['Drag of the model','as large as for the car']],text:n===1?'The full-size car itself: no scaling needed, but a huge wind tunnel.':M>.3?'Too fast: above about 100 m/s, the density of the air begins to change.':'Half the length needs twice the wind. Then the pattern of the flow is the same.'};
 }
 
+function dyeLine(re){
+ const lam=re<2300,mid=!lam&&re<4000,f=lam?64/re:.316/re**.25,W=70,cy=78,x0=60;
+ const prof=k=>{const p=[];for(let i=-20;i<=20;i++){const r=Math.abs(i/20);p.push([x0+30+(k==='l'?2*(1-r*r):1.224*(1-r)**(1/7))*50,206+i*2.6])}return path(p)};
+ let svg=`<rect x="20" y="${cy-W/2}" width="430" height="${W}" fill="var(--accent)" fill-opacity=".16"/>`+line(20,cy-W/2,450,cy-W/2,'var(--ink)',4)+line(20,cy+W/2,450,cy+W/2,'var(--ink)',4);
+ const dye=[];for(let x=24;x<=446;x+=3){const g=lam?0:Math.min(1,Math.max(0,(x-110)/160))*(mid?(x>210&&x<330?.8:.12):1);dye.push([x,cy+g*(13*Math.sin(x*.11)+9*Math.sin(x*.27+1)+5*Math.sin(x*.61+re/900))])}
+ svg+=`<path d="${path(dye)}" fill="none" stroke="var(--warm)" stroke-width="4"/>`+text(24,30,'a line of dye in the water','start');
+ svg+=line(x0+30,154,x0+30,258,'var(--ink)',2.5)+line(x0+80,154,x0+80,258,'var(--muted)',1.5,'stroke-dasharray="5 4"')+text(x0+80,274,'average');
+ if(lam||mid)svg+=`<path d="${prof('l')}" fill="none" stroke="var(--accent)" stroke-width="4"${mid?' stroke-dasharray="7 5"':''}/>`;if(!lam)svg+=`<path d="${prof('t')}" fill="none" stroke="var(--warm)" stroke-width="4"${mid?' stroke-dasharray="7 5"':''}/>`;
+ svg+=text(240,196,'speed across the pipe','start')+text(240,218,lam?'a parabola':mid?'jumps between both shapes':'flat, but steep at the wall','start');
+ return {svg,label:'A pipe with a line of dye and, below it, the speed across the pipe. In laminar flow the line is straight and the profile is a parabola.',rows:[['Kind of flow',lam?'laminar':mid?'changes back and forth':'turbulent'],['Peak speed',lam?'2 times the average':mid?'between 1.2 and 2 times the average':'about 1.2 times the average'],['Friction factor f',mid?'not steady':num(f,3)]],text:lam?'The layers do not mix. The dye stays a thin line.':mid?'Calm and wild pieces follow each other.':'Eddies tear the dye apart. The flow mixes well, but it rubs more than calm flow would.'};
+}
+
+function pipeLoss(d){
+ const loss=mm=>{const D=mm/1000,V=.015/(Math.PI*D*D/4),re=V*D/1e-6;let f=.02;for(let i=0;i<40;i++)f=(-2*Math.log10(.045e-3/D/3.7+2.51/(re*Math.sqrt(f))))**-2;return {V,h:f*200/D*V*V/19.62}},q=loss(d),X=x=>190+(x-60)*2.4,Y=h=>230-h*1.95;
+ const p=[];for(let x=60;x<=160;x+=2)p.push([X(x),Y(loss(x).h)]);
+ let svg=line(190,230,440,230,'var(--ink)',2.5)+line(190,230,190,36,'var(--ink)',2.5)+`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="4"/>`+line(X(d),230,X(d),Y(q.h).toFixed(1),'var(--warm)',5)+`<circle cx="${X(d)}" cy="${Y(q.h).toFixed(1)}" r="7" fill="var(--warm)"/>`;
+ svg+=text(200,30,'lost head in 200 m','start')+text(315,268,'diameter of the pipe')+text(190,250,'60')+text(418,250,'160 mm')+`<circle cx="90" cy="130" r="${d*.42}" fill="var(--accent)" fill-opacity=".3" stroke="var(--ink)" stroke-width="5"/>`+text(90,226,d+' mm');
+ return {svg,label:'A curve shows the lost head against the diameter of the pipe. It falls very steeply. A circle shows the size of the pipe.',rows:[['Speed of the water',num(q.V)+' m/s'],['Lost head in 200 m',num(q.h,1)+' m'],['Power lost to friction',num(9.81*15*q.h/1000)+' kW']],text:d<=70?'Far too narrow: the pump works mostly against friction.':d<=110?'Each step of 10 mm still saves a lot of energy.':'The loss is small now. A thicker pipe costs more and saves little.'};
+}
+
+function wing(a){
+ const cl=a<=14?a/10:({16:1.2,18:1,20:.85})[a],st=a>14,t=rad(a),c=Math.cos(t),s=Math.sin(t),o=[170,150],T=(x,y)=>[o[0]+x*c-y*s,o[1]+x*s+y*c],up=[],lo=[];
+ for(let i=0;i<=30;i++){const z=(i/30)**2,h=.6*170*(.2969*Math.sqrt(z)-.126*z-.3516*z*z+.2843*z**3-.1036*z**4);up.push(T(-60+170*z,-h));lo.push(T(-60+170*z,h))}
+ let svg=`<path d="${path([...up,...lo.reverse()])}Z" fill="var(--accent)" fill-opacity=".4" stroke="var(--ink)" stroke-width="3.5"/>`;
+ const te=T(110,0);
+ for(let k=0;k<3;k++){const g=16+k*20,pts=[[24,150-g+4]];const m=st?up.slice(0,14):up;m.forEach(([x,y],i)=>{if(i%3===0)pts.push([x-8*(1-i/30),y-g*.75])});const e=pts.at(-1);pts.push([st?430:e[0]+60,st?e[1]+6:e[1]+60*s*.8]);if(!st)pts.push([440,e[1]+(440-e[0])*s*.5]);svg+=`<path d="${path(pts)}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>`}
+ if(st)for(const [x,y] of [[210,142],[262,150],[318,152]])svg+=`<path d="M${x} ${y}a11 11 0 1 1 -8 -14" fill="none" stroke="var(--warm)" stroke-width="3"/>`;
+ svg+=(cl?arrow(150,140,150,140-cl*78,'var(--warm)',6):'')+text(160,26,cl?'lift':'no lift','start')+text(24,196,'wind','start')+arrow(24,206,80,206,'var(--ink)',3)+text(te[0]+6,te[1]+26,a+'°','start');
+ return {svg,label:'A wing in the wind, seen from the side. The lift arrow grows with the angle until the flow leaves the upper side.',rows:[['Lift coefficient',num(cl)],['Lift on 1 m² at 50 m/s',num(1500*cl,0)+' N'],['Flow above the wing',st?'separated':'attached']],text:a===0?'A symmetric wing at zero angle turns no air downwards.':st?'Stall: the flow has left the upper side, and the lift falls.':a===14?'Close to the limit. A little more, and the flow will separate.':'The wing turns the air downwards, and the air pushes it up.'};
+}
+
+function choke(r){
+ const g=1.4,pc=(2/(g+1))**(g/(g-1)),p=Math.max(r/100,pc),M=Math.sqrt(5*(p**(-1/3.5)-1)),flow=m=>m/(1+.2*m*m)**3*1.728,m=flow(M),ch=r/100<=pc,X=x=>250+x*1.8,Y=q=>220-q*130;
+ const pts=[];for(let x=0;x<=100;x+=2){const q=Math.max(x/100,pc);pts.push([X(x),Y(flow(Math.sqrt(Math.max(0,5*(q**(-1/3.5)-1)))))])}
+ let svg=`<path d="M20 60H90V60Q140 70 190 112V148Q140 190 90 200H20Z" fill="var(--accent)" fill-opacity="${(.12+.2).toFixed(2)}"/>`+`<path d="M20 60H90Q140 70 190 112M20 200H90Q140 190 190 148" fill="none" stroke="var(--ink)" stroke-width="5"/>`+(M>.01?arrow(110,130,110+Math.max(14,M*70),130,'var(--warm)',5):'')+text(50,122,'tank')+text(50,142,'100%')+text(200,176,'room','middle')+text(200,196,r+'%','middle');
+ svg+=line(250,220,440,220,'var(--ink)',2.5)+line(250,220,250,70,'var(--ink)',2.5)+`<path d="${path(pts)}" fill="none" stroke="var(--accent)" stroke-width="4"/>`+`<circle cx="${X(r).toFixed(1)}" cy="${Y(m).toFixed(1)}" r="7" fill="var(--warm)"/>`+text(256,58,'mass flow','start')+text(345,262,'pressure in the room')+text(250,240,'0')+text(430,240,'100%');
+ return {svg,label:'A tank blows through a narrowing nozzle into a room. A curve shows the mass flow against the pressure in the room. It becomes level at low pressure.',rows:[['Mach number in the throat',num(M)],['Pressure in the throat',num(100*p,0)+'% of the tank'],['Mass flow',num(100*m,0)+'% of the largest']],text:r===100?'Equal pressures: nothing flows.':ch?'Choked: the throat has the speed of sound, and the room no longer matters.':'A lower pressure in the room still brings more flow.'};
+}
+
+function pumpCurve(n){
+ const s=n/100,Q=Math.sqrt(Math.max(0,(40*s*s-15)/.25)),H=15+.15*Q*Q,P=9.81*Q*H,X=q=>60+q*26,Y=h=>230-h*4.6,cur=(f,qm)=>{const p=[];for(let q=0;q<=qm+1e-9;q+=.25)p.push([X(q),Y(f(q))]);return path(p)};
+ let svg=line(60,230,440,230,'var(--ink)',2.5)+line(60,230,60,30,'var(--ink)',2.5)+(n<100?`<path d="${cur(q=>40-.1*q*q,14)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>`:'')+`<path d="${cur(q=>40*s*s-.1*q*q,Math.min(14,Math.floor(20*s)))}" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="${cur(q=>15+.15*q*q,12)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+ svg+=line(X(Q).toFixed(1),230,X(Q).toFixed(1),Y(H).toFixed(1),'var(--warm)',2,'stroke-dasharray="4 4"')+`<circle cx="${X(Q).toFixed(1)}" cy="${Y(H).toFixed(1)}" r="8" fill="var(--warm)"/>`+text(70,30,'head','start')+text(250,264,'volume flow')+text(352,58,'pipe','end')+text(442,(Y(40*s*s-.1*Math.min(14,Math.floor(20*s))**2)+(s<.85?-26:18)).toFixed(1),'pump','end')+text(60,250,'0')+text(X(10),250,'10 l/s');
+ return {svg,label:'A falling pump curve and a rising pipe curve cross at the operating point. A slower motor moves the pump curve down.',rows:[['Volume flow',num(Q,1)+' l/s'],['Head',num(H,1)+' m'],['Power into the water',num(P/1000)+' kW']],text:n===100?'Full speed: both curves meet at 10 l/s and 30 m.':n===65?'The pump can hardly lift the water by 15 m. Slightly slower, and nothing would flow.':'A slower motor gives less flow and needs much less power.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -695,6 +741,11 @@ export const figures={
  'E05-04':{title:'Squeeze the water',control:'Diameter of the narrow part',min:30,max:60,step:5,start:40,unit:'mm',draw:squeeze},
  'E05-05':{title:'Turn a jet with a blade',control:'Turning angle',min:0,max:180,step:15,start:60,unit:'°',draw:blade},
  'E05-06':{title:'Speed for pressure',control:'Diameter of the throat',min:30,max:60,step:5,start:40,unit:'mm',draw:venturi},
- 'E05-07':{title:'Test a small model',control:'Model smaller by the factor',min:1,max:10,step:1,start:3,unit:'',draw:windTunnel}
+ 'E05-07':{title:'Test a small model',control:'Model smaller by the factor',min:1,max:10,step:1,start:3,unit:'',draw:windTunnel},
+ 'E05-08':{title:'Watch a line of dye',control:'Reynolds number',min:1000,max:10000,step:1000,start:1000,unit:'',draw:dyeLine},
+ 'E05-09':{title:'Choose a pipe for 15 l/s',control:'Inner diameter',min:60,max:160,step:10,start:80,unit:'mm',draw:pipeLoss},
+ 'E05-10':{title:'Tilt a wing',control:'Angle of attack',min:0,max:20,step:2,start:6,unit:'°',draw:wing},
+ 'E05-11':{title:'Lower the pressure in the room',control:'Room pressure, share of the tank pressure',min:10,max:100,step:5,start:80,unit:'%',draw:choke},
+ 'E05-12':{title:'Slow down a pump',control:'Speed of the motor',min:65,max:100,step:5,start:90,unit:'%',draw:pumpCurve}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

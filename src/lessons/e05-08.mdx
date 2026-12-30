@@ -1,0 +1,71 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why does a thin jet from a tap look like glass?
+
+Open a tap a little: the jet is clear and smooth. Open it fully: it gets rough and white. Two kinds of flow exist.
+
+- **Laminar:** the fluid moves in layers. They slide over each other and do not mix.
+- **Turbulent:** eddies of all sizes mix the fluid. The velocity jumps up and down at every point.
+
+The **Reynolds number** tells which one to expect. For a round pipe:
+
+<Math tex={String.raw`Re=\frac{\rho VD}{\mu}=\frac{VD}{\nu}`} display={true}/>
+
+Below about 2300 the flow in a pipe is laminar. Above about 4000 it is usually turbulent. In between, it can change back and forth.
+
+<Ask id="E05-08.q01" />
+
+**Why does size matter?** Viscosity calms small disturbances. In a small, slow or sticky flow it wins. In a large, fast flow, inertia lets the disturbances grow.
+
+<Ask id="E05-08.q02" />
+
+### How fast is the water in the middle of a pipe?
+
+In a laminar pipe flow you can calculate everything. Take a cylinder of fluid with radius r inside the pipe. The pressure pushes it, and the viscous stress at its surface holds it back:
+
+<Math tex={String.raw`\Delta p\cdot\pi r^2=\tau\cdot2\pi rL\quad\Rightarrow\quad\tau=\frac{\Delta p\,r}{2L}`} display={true}/>
+
+So the stress grows evenly from zero in the middle to its largest value at the wall. With τ = −μ du/dr this gives a **parabola**:
+
+<Math tex={String.raw`u=\frac{\Delta p}{4\mu L}\,(R^2-r^2)`} display={true}/>
+
+The speed in the middle is **twice** the average speed.
+
+<Ask id="E05-08.q03" />
+
+### How much flows through?
+
+Add up all rings of the pipe. This is the law of Hagen and Poiseuille:
+
+<Math tex={String.raw`Q=\frac{\pi R^4\,\Delta p}{8\mu L}`} display={true}/>
+
+Look at the fourth power. Half the radius lets only 1/16 of the flow pass. This is why a slightly narrowed blood vessel is so dangerous.
+
+<Ask id="E05-08.q04" />
+
+### What changes in a turbulent flow?
+
+Eddies carry fast fluid to the wall and slow fluid to the middle. So the profile gets **flat** in the middle and very steep at the wall. A steep profile means more friction. In return, heat and dye mix much better.
+
+<Explore id="E05-08" />
+
+There is no simple formula for turbulent flow. You split the velocity into an average and a fluctuation, u = ū + u′. The fluctuations act like an extra stress. Engineers use measurements and models for it.
+
+<Ask id="E05-08.q05" />
+
+### Worked engineering example
+
+Oil with a density of 880 kg/m³ and a viscosity of 0.1 Pa·s flows through a pipe with an inner diameter of 40 mm and a length of 50 m. The average speed is 1 m/s. Find the pressure drop and the pump power.
+
+1. **Kind of flow:** Re = 880 × 1 × 0.04/0.1 = 352. It is laminar.
+2. **Pressure drop** from the law above, written with V: Δp = 32μVL/D² = 32 × 0.1 × 1 × 50/0.04² = 100 000 Pa = **100 kPa**.
+3. **Flow:** Q = 1 × π × 0.04²/4 = 0.001 26 m³/s.
+4. **Power:** Δp·Q = 100 000 × 0.001 26 = **126 W**.
+
+**What if the oil is cold and ten times as viscous?** Then you need ten times the pressure for the same flow. This is why oil pipelines are often heated.
+
+**Always check Re first.** For water in the same pipe, Re would be 40 000, and these formulas would be wrong.
+
+For more, read about [viscosity and turbulence](https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.09%3A_Viscosity_and_Turbulence) in University Physics.

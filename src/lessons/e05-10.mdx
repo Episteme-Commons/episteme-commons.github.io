@@ -1,0 +1,68 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Where does friction act on a wing?
+
+Air sticks to the wing. A few millimetres away it already moves at full speed. All the friction happens in this thin layer. It is the **boundary layer**.
+
+This idea of Ludwig Prandtl from 1904 split the hard problem into two easy ones: outside the layer you may forget viscosity, inside you must not.
+
+<Ask id="E05-10.q01" />
+
+### How thick is the layer?
+
+On a flat plate, the slowing effect spreads further and further into the flow. For a **laminar** layer:
+
+<Math tex={String.raw`\frac{\delta}{x}\approx\frac{5}{\sqrt{Re_x}}\qquad Re_x=\frac{Ux}{\nu}`} display={true}/>
+
+So δ grows with √x: at four times the distance, the layer is twice as thick. At about Re = 500 000 it turns turbulent. Then it grows faster and rubs more.
+
+The friction force on one side of a laminar plate of length L is F = C_f · ½ρU² · A with C_f = 1.33/√Re_L.
+
+<Ask id="E05-10.q02" />
+
+### Why does a ball have so much drag?
+
+Behind the widest point of a ball, the outer flow slows down and the pressure rises. The slow air close to the surface cannot climb against this pressure. It stops and turns back. The flow **separates** and leaves a wide wake with low pressure. The high pressure in front then pushes the ball back.
+
+So there are two kinds of drag:
+
+- **Friction drag:** large for thin bodies along the flow.
+- **Pressure drag:** large for blunt bodies with a wake.
+
+<Math tex={String.raw`F_D=C_D\cdot\tfrac12\rho V^2\cdot A`} display={true}/>
+
+C_D comes from tests. Typical values: flat disc 1.1, ball 0.5, modern car 0.25, streamlined body 0.05.
+
+<Ask id="E05-10.q03" />
+
+**Why does a golf ball have dimples?** They make the layer turbulent. A turbulent layer has more energy near the surface. So it stays attached for longer, the wake gets smaller, and the drag falls to about a half. More friction, but much less pressure drag!
+
+### What holds an aircraft up?
+
+A wing turns the air **downwards**. By Newton's third law, the air pushes the wing up. In the picture of pressure: above the wing it is lower than below. Both pictures tell the same story.
+
+<Math tex={String.raw`F_L=C_L\cdot\tfrac12\rho V^2\cdot A`} display={true}/>
+
+Here A is the area of the wing seen from above. C_L grows with the **angle of attack**, by about 0.1 per degree. Beyond about 15° the flow separates from the upper side. The lift collapses. This is a **stall**.
+
+<Ask id="E05-10.q04" />
+
+<Explore id="E05-10" />
+
+<Ask id="E05-10.q05" />
+
+### Worked engineering example
+
+A cyclist with an area of 0.5 m² and C_D = 0.9 rides at 10 m/s. How much power goes into the air? How much at 12 m/s? Use ρ = 1.2 kg/m³.
+
+1. **Drag at 10 m/s:** ½ × 1.2 × 10² = 60 Pa. F = 0.9 × 60 × 0.5 = 27 N.
+2. **Power:** 27 × 10 = **270 W**.
+3. **At 12 m/s:** the force grows with V², the power with V³. So 270 × 1.2³ = **467 W**.
+
+**What do you see?** 20% more speed costs 73% more power. Few people can hold 467 W for long.
+
+**What helps?** A lower position makes both A and C_D smaller. Riding close behind another cyclist helps even more: there you are in the wake, where the air already moves with you.
+
+For more, read about [laminar boundary layers](https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/BoundaryLayer_LaminarBL_Reading.pdf) by Carl Wassgren and [turbulent ones](https://me.psu.edu/cimbala/me320/Lesson_Notes/Fluid_Mechanics_Lesson_13D.pdf) by John Cimbala.

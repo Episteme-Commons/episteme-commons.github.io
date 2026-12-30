@@ -1,0 +1,90 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How does a spinning wheel lift water?
+
+In a **centrifugal pump**, water enters in the middle of a wheel, the **impeller**. The blades make it turn faster and faster on its way out. The pressure rises. In the case around the wheel, the water slows down, and its speed also turns into pressure.
+
+A **turbine** does the opposite: the water gives its rotation to the wheel and turns a shaft.
+
+Both obey one law. The torque is the change of angular momentum per second. With power = torque × ω this gives the **Euler equation**:
+
+<Math tex={String.raw`gH=u_2c_{u2}-u_1c_{u1}`} display={true}/>
+
+- u = ωr is the speed of the blade.
+- c_u is the part of the water's speed in the direction of the rotation.
+- 1 is the inlet and 2 the outlet. If the water enters without rotation, the last part is zero.
+
+<Ask id="E05-12.q01" />
+
+### How much power does a pump need?
+
+<Math tex={String.raw`P=\frac{\rho gQH}{\eta}`} display={true}/>
+
+H is the **head**: how many metres the pump lifts the water, including losses. η is the efficiency, often 0.6 to 0.85. For a turbine, multiply by η instead: you get less than the water gives.
+
+<Ask id="E05-12.q02" />
+
+### Where does a pump work?
+
+A pump does not decide alone how much flows. Two curves meet:
+
+- The **pump curve:** more flow, less head.
+- The **system curve:** the height plus the losses. H = H_static + r·Q².
+
+They cross at the **operating point**. There the pump gives just what the pipe needs.
+
+<Ask id="E05-12.q03" />
+
+<Explore id="E05-12" />
+
+### What if you change the speed?
+
+For the same pump at a new speed n:
+
+<Math tex={String.raw`Q\sim n\qquad H\sim n^2\qquad P\sim n^3`} display={true}/>
+
+These are the **affinity laws**. At 80% of the speed, a pump needs only 51% of the power. So a slower motor saves much more than a half-closed valve.
+
+**Pumps together:** in series their heads add up. In parallel their flows add up at the same head.
+
+<Ask id="E05-12.q04" />
+
+### Which machine for which job?
+
+The **specific speed** compares machines:
+
+<Math tex={String.raw`n_q=n\,\frac{\sqrt Q}{H^{3/4}}`} display={true}/>
+
+- Small value (much head, little flow): a **radial** wheel. For turbines: **Pelton**, with free jets.
+- Medium value: mixed flow. For turbines: **Francis**.
+- Large value (little head, much flow): an **axial** wheel like a ship's propeller. For turbines: **Kaplan**.
+
+### Why must a pump not suck too hard?
+
+In the inlet the pressure is low. If it falls below the vapour pressure, bubbles form. They collapse on the blades and destroy them. This is **cavitation**. So the head above vapour pressure at the inlet must be larger than the pump needs:
+
+NPSH available > NPSH required.
+
+<Math tex={String.raw`NPSH_a=\frac{p_{atm}-p_v}{\rho g}-h_{suction}-h_{loss}`} display={true}/>
+
+<Ask id="E05-12.q05" />
+
+### Worked engineering example
+
+A pump has the curve H = 40 − 0.1 Q² (Q in l/s, H in m). The tank is 15 m higher. The pipe needs 0.15 Q² for losses. Its efficiency is 70%. Find the operating point and the power.
+
+1. **System curve:** H = 15 + 0.15 Q².
+2. **Cross them:** 40 − 0.1 Q² = 15 + 0.15 Q². So Q² = 25/0.25 = 100 and **Q = 10 l/s**.
+3. **Head:** 40 − 0.1 × 100 = **30 m**.
+4. **Power:** 1000 × 9.81 × 0.01 × 30/0.7 = **4.2 kW**.
+
+**What if you want only 6 l/s?**
+
+- **With a valve:** the pump goes up its curve to H = 40 − 3.6 = 36.4 m. The pipe needs only 15 + 5.4 = 20.4 m. The valve destroys 16 m.
+- **With a slower motor:** the pump gives just 20.4 m. In this case you save more than 40% of the useful power.
+
+**A check for the inlet:** if the pump stands 8 m above the lower tank, only about 10 − 8 = 2 m remain, less the losses and the vapour pressure. This is too little for most pumps. Put it lower.
+
+For more, see the [lecture notes on fluid machinery](https://www.hds.bme.hu/letoltesek/targyak/BMEGEVGBX01_ENG/fluid_machinery_lecture_notes.pdf) by Csaba Hős.
