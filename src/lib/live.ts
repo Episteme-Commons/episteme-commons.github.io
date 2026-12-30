@@ -1,5 +1,6 @@
 // The moving part of a question: a figure that can be loaded, an answer given on the figure, and the solution in pictures.
 import {scene,frame,acting,say} from './motion.mjs';
+import {actNames} from './flow.mjs';
 type View=any;type Answer=number|string|null;
 const el=(tag:string,cls='',text='')=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,12 +25,12 @@ export function addLoad(host:HTMLElement,v:View){
 // The answer is set by dragging on the figure or with the sliders below it.
 export function addAct(host:HTMLElement,v:View,answer:Answer,change:(a:Answer)=>void){
  const act=v.act,many=act.kind==='sketch',points:any[]=many?act.points:[act],min=act.min,max=act.kind==='place'?Math.min(act.max,Number(v.figure.args.L)):act.max;
- const values:number[]=answer===null?points.map(()=>many?0:act.kind==='place'?(min+max)/2:0):String(answer).split(';').map(Number);
+ const values:number[]=answer===null?points.map(()=>many?0:act.kind==='place'?(min+max)/2:Math.max(0,min)):String(answer).split(';').map(Number);
  const draw=()=>acting(v.figure,act,many?values:values[0]) as any,first=draw();
  host.innerHTML=frame(first.svg,first.size,first.label);const svg=host.querySelector('svg')!;svg.classList.add('q-act');
  const rows=el('div','q-sliders'),inputs=points.map((p,i)=>{
   const row=el('label'),input=el('input') as HTMLInputElement,out=el('span','q-value');
-  row.append(el('span','',many?(act.shows==='V'?'Shear':'Moment')+' at '+say(p.x)+' m':act.kind==='place'?'Place':act.kind==='axis'?'Height':act.kind==='aim'?'Direction':act.kind==='alloy'?'Carbon':act.kind==='stop'?'Volume':act.kind==='climb'?'Temperature':act.kind==='dew'?'Temperature':act.kind==='level'?'Difference of the levels':act.kind==='waste'?'Heat given off':act.kind==='mix'?'Share of vapour':act.kind==='squeeze'?'Compression ratio':'Angle'),input,out);
+  row.append(el('span','',many?(act.shows==='V'?'Shear':'Moment')+' at '+say(p.x)+' m':act.kind==='place'?'Place':act.kind==='axis'?'Height':act.kind==='aim'?'Direction':act.kind==='alloy'?'Carbon':(actNames as any)[act.kind]?(actNames as any)[act.kind]:act.kind==='stop'?'Volume':act.kind==='climb'?'Temperature':act.kind==='dew'?'Temperature':act.kind==='level'?'Difference of the levels':act.kind==='waste'?'Heat given off':act.kind==='mix'?'Share of vapour':act.kind==='squeeze'?'Compression ratio':'Angle'),input,out);
   input.type='range';input.min=String(min);input.max=String(max);input.step=String(act.step);input.value=String(values[i]);rows.append(row);
   input.addEventListener('input',()=>set(i,Number(input.value)));return {input,out};
  });

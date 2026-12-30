@@ -1,0 +1,74 @@
+---
+minutes: 55
+goals:
+  - Find the friction of a film in bearings and on slopes.
+  - Read stress over rate of shear for fluids that are not Newtonian.
+  - Find the height of a liquid in a thin tube.
+  - Use bulk modulus and vapour pressure.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The film: one idea, many machines
+
+A thin film between two surfaces has a straight velocity profile. So
+
+<Math tex={String.raw`\tau=\mu\,\frac{V}{h}\qquad F=\tau A\qquad P=FV`} display={true}/>
+
+<Diagram draw="film" args={{V:'V',h:'h',F:'F'}} />
+
+<Ask id="E05-01.q31" />
+
+Only the area A and the speed V change from case to case:
+
+| Case | V | A |
+| --- | --- | --- |
+| Plate or block on a slope | speed of the block | its base |
+| Shaft in a sleeve | π·d·n | π·d·L |
+| Thin plate between two walls | speed of the plate | both sides count |
+
+**Steady speed** means that the friction equals the pull. On a slope, the pull is m·g·sin α.
+
+**Example 1.** A block of 10 kg with a base of 0.05 m² slides down 15° on 0.1 mm of oil with 0.05 Pa·s. m·g·sin 15° = 25.4 N. V = 25.4 × 0.0001/(0.05 × 0.05) = **1.02 m/s**.
+
+### Fluids that do not follow Newton
+
+Plot τ over the rate of shear du/dy:
+
+<Diagram draw="plot" args={{f:'x / 1.9*sqrt(x) / 2+0.6*x',names:'Newton / paint / paste',xmax:'5',ymax:'6',xl:'du/dy',yl:'τ',ticks:'none'}} />
+
+- **Newtonian:** a straight line through zero. Its slope is μ.
+- **Shear-thinning:** the line gets flatter. Paint, blood, melted plastics.
+- **Shear-thickening:** the line gets steeper. Starch in water.
+- **Bingham:** nothing moves below a yield stress. Toothpaste, fresh concrete.
+
+The **apparent viscosity** is τ divided by du/dy at one point.
+
+<Ask id="E05-01.q33" />
+
+### Water in a thin tube
+
+The edge of the liquid pulls along the wall with σ for each metre of edge. The column hangs on it:
+
+<Math tex={String.raw`\sigma\cos\theta\cdot\pi d=\rho g h\cdot\frac{\pi d^2}{4}\quad\Rightarrow\quad h=\frac{4\sigma\cos\theta}{\rho g d}`} display={true}/>
+
+- θ < 90° (water on glass): the liquid climbs.
+- θ > 90° (mercury on glass): it goes down.
+
+<Ask id="E05-01.q32" />
+
+**Drop or bubble?** A drop has one surface: Δp = 2σ/R. A soap bubble has two: Δp = 4σ/R.
+
+### Squeeze and boil
+
+- Δp = K·ΔV/V. For water, 22 MPa change the volume by 1%.
+- Boiling starts when p falls to the vapour pressure. At 20 °C, this is 2.3 kPa, at 80 °C already 47 kPa. So pumps for hot water need more pressure at the inlet.
+
+**Example 2.** The lowest pressure in a pump is 50 kPa below its inlet. With water of 80 °C, the inlet needs at least 47 + 50 = **97 kPa** absolute.
+
+### Common mistakes
+
+- Taking the difference of the diameters as the gap. The gap is half of it.
+- Mixing up d and R in the formulas for tubes and drops.
+- Forgetting the second side of a plate in the middle of a gap.

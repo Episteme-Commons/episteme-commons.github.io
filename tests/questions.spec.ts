@@ -211,9 +211,9 @@ test('choose the carbon content of a steel on its diagram',async({page})=>{
 });
 test('push the piston and find a state under the dome',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
- for(const [topic,find,value] of [['e04-12',/of (\d+)%/,(a:number)=>(100/(100-a))**2.5],['e04-11',/s = ([\d.]+) kJ/,(a:number)=>(a-.649)/7.5],['e04-08',/by ([\d.]+) kJ/,(a:number)=>300*Math.exp(a/4.18)],['e04-07',/at (\d+) K/,(a:number)=>30000/a],['e04-01',/has (\d+) kPa more/,(a:number)=>5*Math.round(200*a/9.81)],['e04-14',/holds (\d+) g/,(a:number)=>{const L=Math.log(a*101.325/(622+a)/.6112);return 243.12*L/(17.62-L)}]] as const){
-  await page.goto(`/learn/${topic}/#level-2`);const ask=live(page,topic.toUpperCase()+'.q31'),a=Number((await ask.locator('.q-prompt').innerText()).match(find)![1]),step=topic==='e04-12'?1:topic==='e04-11'?2:0;
-  await ask.locator('.q-sliders input').fill(value(a).toFixed(step));await ask.getByRole('button',{name:'Check'}).click();await expect(ask).toContainText('Right.');await expect(ask).toContainText('See the solution in pictures');
+ for(const [topic,find,value] of [['e04-12',/of (\d+)%/,(a:number)=>(100/(100-a))**2.5],['e04-11',/s = ([\d.]+) kJ/,(a:number)=>(a-.649)/7.5],['e04-08',/by ([\d.]+) kJ/,(a:number)=>300*Math.exp(a/4.18)],['e04-07',/at (\d+) K/,(a:number)=>30000/a],['e04-01',/has (\d+) kPa more/,(a:number)=>5*Math.round(200*a/9.81)],['e04-14',/holds (\d+) g/,(a:number)=>{const L=Math.log(a*101.325/(622+a)/.6112);return 243.12*L/(17.62-L)}],['e05-02',/lies (\d+) m below/,(a:number)=>Math.round((1.5+.75/(a+1.5))/.05)*.05]] as const){
+  await page.goto(`/learn/${topic}/#level-2`);const ask=live(page,topic.toUpperCase()+'.q31'),a=Number((await ask.locator('.q-prompt').innerText()).match(find)![1]),step=topic==='e04-12'?1:topic==='e04-11'||topic==='e05-02'?2:0;
+  await ask.locator('.q-sliders input').fill(String(Number(value(a).toFixed(step))));await ask.getByRole('button',{name:'Check'}).click();await expect(ask).toContainText('Right.');await expect(ask).toContainText('See the solution in pictures');
  }
  await expect(page.locator('body')).not.toContainText('r^0');
 });

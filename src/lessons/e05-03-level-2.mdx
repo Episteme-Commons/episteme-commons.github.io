@@ -1,0 +1,71 @@
+---
+minutes: 55
+goals:
+  - Check if a velocity field keeps the volume.
+  - Find streamlines and the streamfunction.
+  - Find accelerations in given fields.
+  - Find rotation and shear of a small square.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From a formula to a picture
+
+A velocity field gives two numbers at each place: u to the right and v upwards. The arrow at a point has the direction
+
+<Math tex={String.raw`\tan\alpha=\frac vu`} display={true}/>
+
+Watch the signs. They tell you in which quarter the arrow points.
+
+<Ask id="E05-03.q31" />
+
+### First check: is it possible?
+
+For a liquid in a plane:
+
+<Math tex={String.raw`\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0`} display={true}/>
+
+What gets longer in one direction must get thinner in the other one.
+
+<Diagram draw="patch" args={{a:'2',d:'-2'}} />
+
+<Ask id="E05-03.q33" />
+
+### Streamlines and streamfunction
+
+Solve dy/dx = v/u. For u = x and v = −y you get x·y = constant.
+
+The **streamfunction** ψ does this for you:
+
+<Math tex={String.raw`u=\frac{\partial\psi}{\partial y}\qquad v=-\frac{\partial\psi}{\partial x}`} display={true}/>
+
+- ψ is constant along each streamline.
+- The difference between two streamlines is the volume flow between them.
+
+**Example 1.** u = 4x, v = −4y. ψ = 4xy. Between ψ = 4 and ψ = 12, 8 m²/s flow for each metre of width.
+
+### Acceleration in a field
+
+<Math tex={String.raw`a_x=\frac{\partial u}{\partial t}+u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}`} display={true}/>
+
+For a_y, take the same line with v in place of the u that is differentiated.
+
+<Ask id="E05-03.q32" />
+
+**Example 2.** u = 2x, v = −2y. At (3, 1): a_x = 6 × 2 = 12, a_y = −2 × (−2) = 4. Together **12.6 m/s²**.
+
+### Rotation and shear
+
+<Diagram draw="patch" args={{b:'2'}} />
+
+- Turning rate: ω = ½·(∂v/∂x − ∂u/∂y). The vorticity is 2ω.
+- Rate of shear: γ̇ = ∂v/∂x + ∂u/∂y.
+
+Between two plates (u = c·y), both happen at once. In a solid rotation (u = −ω·y, v = ω·x), only the first one.
+
+### Common mistakes
+
+- Taking “steady” as “without acceleration”.
+- Forgetting the half in the turning rate.
+- Reading the present wind from a line of smoke, although the wind has turned.

@@ -10970,7 +10970,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 235,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluid.fluid",
@@ -10987,7 +10987,8 @@
       "source_ids": [
         "stern-properties",
         "physics-viscosity",
-        "physics-fluids"
+        "physics-fluids",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -11044,7 +11045,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Laws for fluids that are not Newtonian and the flow of very thin gases are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -11157,7 +11158,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluid.manometer",
@@ -11172,7 +11173,8 @@
       "source_ids": [
         "cimbala-plane",
         "techet-stability",
-        "physics-fluids"
+        "physics-fluids",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -11225,7 +11227,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Liquids in moving or turning tanks, large angles of lean and the full calculation for curved walls are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -11333,7 +11335,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 240,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "flow.eulerian",
@@ -11350,7 +11352,8 @@
         "cimbala-flows",
         "iowa-kinematics",
         "calc3-divergence",
-        "calc3-partial"
+        "calc3-partial",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -11404,7 +11407,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The stream function, the full strain-rate tensor and flows in three dimensions are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

@@ -1,0 +1,63 @@
+---
+minutes: 70
+goals:
+  - Tell free and forced vortices apart.
+  - Use streamfunction and potential.
+  - Find paths in flows that change with time.
+  - Find accelerations in nozzles and on curved paths.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two kinds of vortex
+
+| | Forced vortex | Free vortex |
+| --- | --- | --- |
+| Speed | V = ω·r | V = C/r |
+| Vorticity | 2ω everywhere | 0, except in the middle |
+| Example | tank that turns | water above a drain |
+
+<Diagram draw="patch" args={{b:'-1',c:'1'}} />
+
+<Ask id="E05-03.q45" />
+
+A cork in the forced vortex turns about itself. In the free one, it goes round but keeps its direction. In both, the acceleration is V²/r towards the middle, so the pressure falls inwards.
+
+### Potential and streamfunction
+
+- ψ exists if the **volume** is kept (plane flow).
+- φ exists if there is **no vorticity**: u = ∂φ/∂x, v = ∂φ/∂y.
+- If both hold, the lines φ = constant and ψ = constant cross at right angles.
+
+**Example 1.** φ = x² − y². u = 2x, v = −2y. So ψ = 2xy. At (1, 2): V = √(4 + 16) = **4.47 m/s**.
+
+<Ask id="E05-03.q44" />
+
+### Paths when the flow changes with time
+
+- **Streamline:** freeze the time and solve dy/dx = v/u.
+- **Pathline:** follow one particle: dx/dt = u, dy/dt = v. Solve with the time.
+- **Streakline:** follow many particles with different starting times.
+
+**Example 2.** u = 3, v = 2t. The particle starts at 0. After 2 s: x = 6 m, y = 4 m. The path is y = x²/9. The streamline at this moment is a straight line with the slope 4/3.
+
+### Acceleration in a nozzle
+
+For one-dimensional flow, V = Q/A(x). So
+
+<Math tex={String.raw`a=V\frac{\mathrm dV}{\mathrm dx}=-\frac{Q^2}{A^3}\,\frac{\mathrm dA}{\mathrm dx}`} display={true}/>
+
+For a round nozzle with a straight wall: dV/dx = −2·(V/D)·dD/dx. The acceleration grows strongly towards the narrow end.
+
+If Q changes with time, add ∂V/∂t.
+
+### Rates and Mohr's circle
+
+Rates of strain follow the same rules as strains. In a shear flow with γ̇, the largest stretching is γ̇/2 at 45°. So a drop in a shear flow gets long and tilted.
+
+### Exam traps
+
+- In u = −y/r² and v = x/r², the vorticity is zero. At r = 0, the formula does not hold.
+- For ψ, some books use the opposite signs. Check with the direction of the flow.
+- “Uniform” means the same at every place. “Steady” means the same at every time.
