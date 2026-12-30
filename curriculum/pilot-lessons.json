@@ -2033,6 +2033,555 @@
       }
     },
     {
+      "id": "M02-01",
+      "title": "Geometry, area and volume",
+      "prerequisites": [
+        "M01-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 55,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "geometry.area",
+        "geometry.volume",
+        "geometry.pythagoras",
+        "geometry.surface-ratio"
+      ],
+      "revisited_concepts": [
+        "ratio.power"
+      ],
+      "source_ids": [
+        "geometry-key",
+        "geometry-solids",
+        "trig-right-triangle",
+        "algebra-variation"
+      ],
+      "outcomes": [
+        {
+          "id": "M02-01.calculate",
+          "action": "Calculate lengths, areas and volumes of basic shapes.",
+          "level": "apply",
+          "evidence_task": "Calculate one area, one volume and one length with the right units.",
+          "concept_ids": [
+            "geometry.area",
+            "geometry.volume",
+            "geometry.pythagoras"
+          ]
+        },
+        {
+          "id": "M02-01.split",
+          "action": "Split a real part into basic shapes, with holes as negative parts.",
+          "level": "apply",
+          "evidence_task": "Find the cross-section and volume of one part with a hole.",
+          "concept_ids": [
+            "geometry.area",
+            "geometry.volume"
+          ]
+        },
+        {
+          "id": "M02-01.compare",
+          "action": "Compare surface and volume when a shape is scaled.",
+          "level": "explain",
+          "evidence_task": "Explain one effect of size on cooling, mass or flow.",
+          "concept_ids": [
+            "geometry.surface-ratio"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Prealgebra 2e §9.6 and the key concepts of chapter 9; Algebra and Trigonometry 2e §7.2; original examples and exercises; see docs/M02_M03_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Proofs of the formulas for cones and balls, and angles in polygons, are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a small part cool so much faster than a large one?",
+        "explanation_ref": "src/lessons/m02-01.mdx",
+        "visual_model": "Interactive cube that is cut into smaller cubes with the same total volume.",
+        "equations_and_assumptions": "A = πr², V = base area × height, a² + b² = c² for a right angle. Ideal shapes with exact dimensions.",
+        "worked_example": "A steel pipe of 60 mm outer diameter, 5 mm wall and 2 m length: about 13.6 kg.",
+        "exercises": [
+          {
+            "id": "m02-01.exercise.1",
+            "prompt": "A washer has an outer diameter of 20 mm, a hole of 10 mm diameter and a thickness of 2 mm. Find its volume in mm³.",
+            "hints": [
+              "Turn both diameters into radii.",
+              "Subtract the hole, then multiply by the thickness."
+            ],
+            "solution": "Area: π(10² − 5²) = 75π mm². Volume: 150π ≈ 471 mm³. Mastery: radii instead of diameters, squares before the subtraction and the unit mm³.",
+            "outcome_ids": [
+              "M02-01.calculate",
+              "M02-01.split"
+            ]
+          },
+          {
+            "id": "m02-01.exercise.2",
+            "prompt": "A ladder of 6.5 m leans against a wall. Its foot stands 2.5 m from the wall. How high does it reach? State what you assume.",
+            "hints": [
+              "Which side is the longest?",
+              "6.5² − 2.5² = 36."
+            ],
+            "solution": "√(42.25 − 6.25) = √36 = 6 m, if the wall is vertical and the floor horizontal. Mastery: the ladder as the longest side, the subtraction of squares and the assumption of a right angle.",
+            "outcome_ids": [
+              "M02-01.calculate"
+            ]
+          },
+          {
+            "id": "m02-01.exercise.3",
+            "prompt": "A chocolate company makes a bar twice as long, wide and high as before. By which factors do the amount of chocolate and the area of the wrapper grow? Which grows faster?",
+            "hints": [
+              "One is a volume, the other an area.",
+              "Use k = 2."
+            ],
+            "solution": "Chocolate: 2³ = 8 times. Wrapper: 2² = 4 times. The volume grows faster, so the large bar needs half as much wrapper per gram. Mastery: both factors and the conclusion per gram.",
+            "outcome_ids": [
+              "M02-01.compare"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m02-01.recall.1",
+            "prompt": "State the area of a circle and the volume of a cylinder.",
+            "answer": "πr² and πr²h.",
+            "outcome_ids": [
+              "M02-01.calculate"
+            ]
+          },
+          {
+            "id": "m02-01.recall.2",
+            "prompt": "How do you find the area of a tube’s cross-section?",
+            "answer": "π(R² − r²): outer circle minus inner circle.",
+            "outcome_ids": [
+              "M02-01.split"
+            ]
+          },
+          {
+            "id": "m02-01.recall.3",
+            "prompt": "What does the Pythagorean theorem need?",
+            "answer": "A triangle with a right angle.",
+            "outcome_ids": [
+              "M02-01.calculate"
+            ]
+          },
+          {
+            "id": "m02-01.recall.4",
+            "prompt": "All lengths double. What happens to area and volume?",
+            "answer": "Area becomes 4 times and volume 8 times as large.",
+            "outcome_ids": [
+              "M02-01.compare"
+            ]
+          },
+          {
+            "id": "m02-01.recall.5",
+            "prompt": "Why do small bodies cool faster?",
+            "answer": "They have more surface for each unit of volume.",
+            "outcome_ids": [
+              "M02-01.compare"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why an elephant needs thicker legs, relative to its size, than an ant. Mastery: weight grows with volume, the cross-section of the legs with area, and what follows for the load per area.",
+        "limitations": "Plane shapes and simple solids. Centroids and area moments follow in mechanics.",
+        "connection_ids": [
+          "edge.076",
+          "edge.077",
+          "edge.078",
+          "edge.079",
+          "edge.080",
+          "edge.083",
+          "edge.088",
+          "edge.091"
+        ]
+      }
+    },
+    {
+      "id": "M02-02",
+      "title": "Angles and trigonometric ratios",
+      "prerequisites": [
+        "M02-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 55,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "angle.radian",
+        "angle.ratios",
+        "angle.inverse",
+        "angle.small"
+      ],
+      "revisited_concepts": [
+        "geometry.pythagoras",
+        "ratio.ratio"
+      ],
+      "source_ids": [
+        "trig-key",
+        "trig-right-triangle",
+        "algebra-variation"
+      ],
+      "outcomes": [
+        {
+          "id": "M02-02.convert",
+          "action": "Convert angles between degrees, radians and arc lengths.",
+          "level": "apply",
+          "evidence_task": "Convert three angles and find one arc length.",
+          "concept_ids": [
+            "angle.radian"
+          ]
+        },
+        {
+          "id": "M02-02.solve",
+          "action": "Find sides and angles of right triangles.",
+          "level": "apply",
+          "evidence_task": "Find one side and one angle from given data, and check the result.",
+          "concept_ids": [
+            "angle.ratios",
+            "angle.inverse"
+          ]
+        },
+        {
+          "id": "M02-02.interpret",
+          "action": "Judge trigonometric results, slopes and small-angle estimates.",
+          "level": "explain",
+          "evidence_task": "Find one wrong result and give the limit of one estimate.",
+          "concept_ids": [
+            "angle.ratios",
+            "angle.small"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Algebra and Trigonometry 2e §7.2 and the key concepts of chapter 7; original examples and exercises; see docs/M02_M03_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Angles beyond 90°, identities and general triangles are not covered here.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can you measure the height of a tower without climbing it?",
+        "explanation_ref": "src/lessons/m02-02.mdx",
+        "visual_model": "Interactive right triangle with a long side of length 1.",
+        "equations_and_assumptions": "θ = arc/radius in radians. Sine, cosine and tangent as side ratios in a right triangle. sin θ ≈ θ for small θ in radians.",
+        "worked_example": "A conveyor belt that rises 3 m at 20° must be about 8.8 m long.",
+        "exercises": [
+          {
+            "id": "m02-02.exercise.1",
+            "prompt": "A bicycle wheel has a radius of 0.35 m. It turns through 8 full turns without slipping. What angle is this in radians, and how far does the bicycle roll?",
+            "hints": [
+              "One turn is 2π rad.",
+              "Use s = rθ."
+            ],
+            "solution": "θ = 16π ≈ 50.3 rad and s = 0.35 × 50.3 ≈ 17.6 m. Mastery: the angle in radians, the product with the radius and the condition of no slipping.",
+            "outcome_ids": [
+              "M02-02.convert"
+            ]
+          },
+          {
+            "id": "m02-02.exercise.2",
+            "prompt": "A roof rises 2.4 m over a horizontal distance of 4 m. Find its angle and the length of the slope. Check with the Pythagorean theorem.",
+            "hints": [
+              "Which ratio uses the two sides you know?",
+              "tan θ = 2.4/4 = 0.6."
+            ],
+            "solution": "θ = tan⁻¹(0.6) ≈ 31°. Length = 4/cos 31° ≈ 4.67 m. Check: √(2.4² + 4²) = √21.76 ≈ 4.66 m. Mastery: the tangent, the inverse and a check that fits apart from rounding.",
+            "outcome_ids": [
+              "M02-02.solve"
+            ]
+          },
+          {
+            "id": "m02-02.exercise.3",
+            "prompt": "Someone calculates that a mirror tilted by 2° moves a light spot, because sin 2 ≈ 2, by “2 m for every metre of distance”. Find the error and correct the estimate for the tilt alone.",
+            "hints": [
+              "In which unit does sin θ ≈ θ hold?",
+              "2° is 2 × π/180 rad."
+            ],
+            "solution": "2° ≈ 0.035 rad, so the estimate for an arm of 1 m is 0.035 m, or 3.5 cm. A sine can never be 2. Mastery: radians, the corrected number and the sanity check. (A reflected beam turns by twice the tilt, which doubles this.)",
+            "outcome_ids": [
+              "M02-02.interpret",
+              "M02-02.convert"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m02-02.recall.1",
+            "prompt": "What is one radian?",
+            "answer": "The angle whose arc is as long as the radius, about 57.3°.",
+            "outcome_ids": [
+              "M02-02.convert"
+            ]
+          },
+          {
+            "id": "m02-02.recall.2",
+            "prompt": "Define sine, cosine and tangent.",
+            "answer": "Opposite/hypotenuse, adjacent/hypotenuse and opposite/adjacent.",
+            "outcome_ids": [
+              "M02-02.solve"
+            ]
+          },
+          {
+            "id": "m02-02.recall.3",
+            "prompt": "What does tan⁻¹ give you?",
+            "answer": "The angle that has the given tangent.",
+            "outcome_ids": [
+              "M02-02.solve"
+            ]
+          },
+          {
+            "id": "m02-02.recall.4",
+            "prompt": "Why can a sine never be larger than 1?",
+            "answer": "The hypotenuse is the longest side.",
+            "outcome_ids": [
+              "M02-02.interpret"
+            ]
+          },
+          {
+            "id": "m02-02.recall.5",
+            "prompt": "When is sin θ ≈ θ good?",
+            "answer": "For small angles in radians.",
+            "outcome_ids": [
+              "M02-02.interpret"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why the sine of 30° is the same for a tiny triangle and a huge one. Mastery: similar triangles, equal ratios and one practical use.",
+        "limitations": "Acute angles in right triangles. General angles and identities follow later.",
+        "connection_ids": [
+          "edge.081",
+          "edge.082",
+          "edge.083",
+          "edge.084",
+          "edge.085",
+          "edge.086"
+        ]
+      }
+    },
+    {
+      "id": "M02-04",
+      "title": "Cartesian coordinates and vectors",
+      "prerequisites": [
+        "M02-02",
+        "M01-05"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "vector.vector",
+        "vector.component",
+        "vector.sum",
+        "vector.axes"
+      ],
+      "revisited_concepts": [
+        "angle.ratios",
+        "geometry.pythagoras"
+      ],
+      "source_ids": [
+        "trig-vectors",
+        "physics-components",
+        "trig-right-triangle"
+      ],
+      "outcomes": [
+        {
+          "id": "M02-04.components",
+          "action": "Move between size and direction and the components of a vector.",
+          "level": "apply",
+          "evidence_task": "Find the components of one vector, and the size and direction of another.",
+          "concept_ids": [
+            "vector.vector",
+            "vector.component"
+          ]
+        },
+        {
+          "id": "M02-04.combine",
+          "action": "Add, subtract and scale vectors with components and drawings.",
+          "level": "apply",
+          "evidence_task": "Find one sum of forces and one force that brings balance.",
+          "concept_ids": [
+            "vector.sum"
+          ]
+        },
+        {
+          "id": "M02-04.interpret",
+          "action": "Choose axes and explain what components and vector sums mean.",
+          "level": "explain",
+          "evidence_task": "Choose axes for one slope problem and explain one surprising force.",
+          "concept_ids": [
+            "vector.axes",
+            "vector.component",
+            "vector.sum"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Algebra and Trigonometry 2e §10.8 with the key concepts of chapter 10, and University Physics Volume 1 §2.2; original examples and exercises; see docs/M02_M03_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Dot and cross products, moments and changes of axes in general are not covered. University Physics §2.2 is linked but was not compared in detail.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a nearly straight cable pull so hard when it holds a small weight?",
+        "explanation_ref": "src/lessons/m02-04.mdx",
+        "visual_model": "Interactive sum of two equal forces at any angle.",
+        "equations_and_assumptions": "Fx = F cos θ and Fy = F sin θ, with θ from the x-axis. Axes at a right angle.",
+        "worked_example": "A lamp of 80 N on a cable that rises at 10°: about 230 N in each half.",
+        "exercises": [
+          {
+            "id": "m02-04.exercise.1",
+            "prompt": "A force of 200 N points 35° above the x-axis. A second force is (−100, 40) N. Find the sum, its size and its direction.",
+            "hints": [
+              "Find the components of the first force.",
+              "200 cos 35° ≈ 163.8 and 200 sin 35° ≈ 114.7."
+            ],
+            "solution": "Sum: (63.8, 154.7) N. Size: √(63.8² + 154.7²) ≈ 167 N. Direction: tan⁻¹(154.7/63.8) ≈ 67.6° above the x-axis. Both components are positive, so this is the right quadrant. Mastery: components, sum, size and a checked direction.",
+            "outcome_ids": [
+              "M02-04.components",
+              "M02-04.combine"
+            ]
+          },
+          {
+            "id": "m02-04.exercise.2",
+            "prompt": "Three cables pull on a ring at rest. Two of them pull with (50, 0) N and (−20, 60) N. Find the third force and its size.",
+            "hints": [
+              "What must the three forces add up to?",
+              "Add the two known forces first."
+            ],
+            "solution": "The known forces add up to (30, 60) N. The third is (−30, −60) N, with a size of √4500 ≈ 67 N. Mastery: the zero sum, both signs and the size.",
+            "outcome_ids": [
+              "M02-04.combine"
+            ]
+          },
+          {
+            "id": "m02-04.exercise.3",
+            "prompt": "A crate of 400 N rests on a ramp at 25°. Choose suitable axes and split the weight into two parts. What does each part do?",
+            "hints": [
+              "Put one axis along the ramp.",
+              "The angle between the weight and the line at right angles to the ramp is 25°."
+            ],
+            "solution": "Along the ramp: 400 sin 25° ≈ 169 N, which tries to make the crate slide. At right angles: 400 cos 25° ≈ 363 N, which presses it onto the ramp. Mastery: the axes, the right choice of sine and cosine, and both meanings. Check: at 0° the first part would be zero.",
+            "outcome_ids": [
+              "M02-04.interpret",
+              "M02-04.components"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m02-04.recall.1",
+            "prompt": "What makes a quantity a vector?",
+            "answer": "It has a size and a direction.",
+            "outcome_ids": [
+              "M02-04.components"
+            ]
+          },
+          {
+            "id": "m02-04.recall.2",
+            "prompt": "How do you get the size from the components?",
+            "answer": "Take the square root of the sum of the squares.",
+            "outcome_ids": [
+              "M02-04.components"
+            ]
+          },
+          {
+            "id": "m02-04.recall.3",
+            "prompt": "How do you add vectors with numbers?",
+            "answer": "Add matching components separately.",
+            "outcome_ids": [
+              "M02-04.combine"
+            ]
+          },
+          {
+            "id": "m02-04.recall.4",
+            "prompt": "Two forces of 10 N act on a body. Between which values can their sum lie?",
+            "answer": "Between 0 N and 20 N, depending on the angle.",
+            "outcome_ids": [
+              "M02-04.combine",
+              "M02-04.interpret"
+            ]
+          },
+          {
+            "id": "m02-04.recall.5",
+            "prompt": "What changes when you turn the axes?",
+            "answer": "The components change. The vector does not.",
+            "outcome_ids": [
+              "M02-04.interpret"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a colleague why a washing line sags, however hard you pull it. Mastery: the upward components, their balance with the weight, and what happens to the pull as the angle goes to zero.",
+        "limitations": "Vectors in a plane, with a short look at space. Products of vectors follow later.",
+        "connection_ids": [
+          "edge.086",
+          "edge.087",
+          "edge.088",
+          "edge.089",
+          "edge.090"
+        ]
+      }
+    },
+    {
       "id": "M03-01",
       "title": "Limits and continuity",
       "prerequisites": [
@@ -2575,6 +3124,380 @@
           "edge.073",
           "edge.074",
           "edge.075"
+        ]
+      }
+    },
+    {
+      "id": "M03-04",
+      "title": "Integrals and accumulation",
+      "prerequisites": [
+        "M03-02",
+        "M02-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "integral.sum",
+        "integral.definite",
+        "integral.net-area",
+        "integral.average"
+      ],
+      "revisited_concepts": [
+        "geometry.area",
+        "limit.limit"
+      ],
+      "source_ids": [
+        "calculus-integral-key",
+        "calculus-integral",
+        "geometry-key",
+        "calculus-limits"
+      ],
+      "outcomes": [
+        {
+          "id": "M03-04.approximate",
+          "action": "Estimate an accumulated amount with strips and say how to improve it.",
+          "level": "apply",
+          "evidence_task": "Estimate one total from readings and state whether it is too large or too small.",
+          "concept_ids": [
+            "integral.sum"
+          ]
+        },
+        {
+          "id": "M03-04.compute",
+          "action": "Find definite integrals from geometry and the rules for integrals.",
+          "level": "apply",
+          "evidence_task": "Find three integrals without an antiderivative.",
+          "concept_ids": [
+            "integral.definite",
+            "integral.net-area",
+            "integral.average"
+          ]
+        },
+        {
+          "id": "M03-04.interpret",
+          "action": "Interpret an integral, its unit and its sign.",
+          "level": "explain",
+          "evidence_task": "Say what two integrals mean in a real system.",
+          "concept_ids": [
+            "integral.net-area",
+            "integral.definite",
+            "integral.average"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Calculus Volume 1 §5.2 and the key concepts of chapter 5; original examples and exercises; see docs/M02_M03_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Error bounds, improper integrals and integrals over areas and volumes are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How far have you travelled if your speed keeps changing?",
+        "explanation_ref": "src/lessons/m03-04.mdx",
+        "visual_model": "Interactive strips under x² that approach the exact area.",
+        "equations_and_assumptions": "The integral is the limit of sums f(xᵢ)Δx. It exists for every continuous function on a closed range.",
+        "worked_example": "A shelf with a load that grows from 0 to 300 N/m over 2 m carries 300 N.",
+        "exercises": [
+          {
+            "id": "m03-04.exercise.1",
+            "prompt": "A cyclist’s speed is read every 10 s: 0, 3, 5, 6 and 6 m/s at 0, 10, 20, 30 and 40 s. The speed never falls. Give a lower and an upper estimate for the distance over the 40 s.",
+            "hints": [
+              "Use the smallest speed in each interval for the lower estimate.",
+              "Use the largest speed for the upper one."
+            ],
+            "solution": "Lower: 10 × (0 + 3 + 5 + 6) = 140 m. Upper: 10 × (3 + 5 + 6 + 6) = 200 m. The true distance lies in between. Readings at shorter intervals would narrow the gap. Mastery: both sums, the reason for the bounds and one improvement.",
+            "outcome_ids": [
+              "M03-04.approximate"
+            ]
+          },
+          {
+            "id": "m03-04.exercise.2",
+            "prompt": "f(x) = 4 − 2x. Find the integral from 0 to 3 with a sketch and triangles. What is the total area between the line and the axis?",
+            "hints": [
+              "The line crosses the axis at x = 2.",
+              "One triangle is above the axis and one below it."
+            ],
+            "solution": "Above: ½ × 2 × 4 = 4. Below: ½ × 1 × 2 = 1. The integral is 4 − 1 = 3, and the total area is 5. Mastery: the zero, both triangles and the difference between net and total area.",
+            "outcome_ids": [
+              "M03-04.compute",
+              "M03-04.interpret"
+            ]
+          },
+          {
+            "id": "m03-04.exercise.3",
+            "prompt": "The power of a solar panel over a day is P(t), in watts, with t in hours. The integral over the day is 2400. State the unit and the meaning. What is the average power over 24 h?",
+            "hints": [
+              "Multiply the units of height and width.",
+              "Average = integral ÷ width."
+            ],
+            "solution": "The panel supplied 2400 W·h = 2.4 kW·h = 8.64 MJ of energy. The average power is 2400/24 = 100 W. Mastery: the unit, energy instead of power, and the average.",
+            "outcome_ids": [
+              "M03-04.interpret"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m03-04.recall.1",
+            "prompt": "What does a Riemann sum add up?",
+            "answer": "Products of height and width over narrow strips.",
+            "outcome_ids": [
+              "M03-04.approximate"
+            ]
+          },
+          {
+            "id": "m03-04.recall.2",
+            "prompt": "How does the integral follow from it?",
+            "answer": "It is the limit as the strips become thinner.",
+            "outcome_ids": [
+              "M03-04.approximate",
+              "M03-04.compute"
+            ]
+          },
+          {
+            "id": "m03-04.recall.3",
+            "prompt": "What does the integral of velocity over time give?",
+            "answer": "The change of position.",
+            "outcome_ids": [
+              "M03-04.interpret"
+            ]
+          },
+          {
+            "id": "m03-04.recall.4",
+            "prompt": "How do areas below the axis count?",
+            "answer": "As negative.",
+            "outcome_ids": [
+              "M03-04.compute",
+              "M03-04.interpret"
+            ]
+          },
+          {
+            "id": "m03-04.recall.5",
+            "prompt": "How do you find the average value of a function?",
+            "answer": "Divide the integral by the width of the range.",
+            "outcome_ids": [
+              "M03-04.compute"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you could find the volume of a lake from depth readings. Mastery: small patches, depth times area, the sum, and how the result depends on the number of readings.",
+        "limitations": "Definite integrals of functions of one variable, from sums and geometry. Antiderivatives follow in the next lesson.",
+        "connection_ids": [
+          "edge.091",
+          "edge.092",
+          "edge.093",
+          "edge.094",
+          "edge.095",
+          "edge.096",
+          "edge.098"
+        ]
+      }
+    },
+    {
+      "id": "M03-05",
+      "title": "Integration techniques and the fundamental theorem",
+      "prerequisites": [
+        "M03-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "integral.antiderivative",
+        "integral.fundamental-theorem",
+        "integral.net-change",
+        "integral.substitution"
+      ],
+      "revisited_concepts": [
+        "integral.definite",
+        "derivative.derivative"
+      ],
+      "source_ids": [
+        "calculus-ftc",
+        "calculus-integral-key",
+        "calculus-substitution",
+        "calculus-integral",
+        "calculus-derivative"
+      ],
+      "outcomes": [
+        {
+          "id": "M03-05.antidifferentiate",
+          "action": "Find antiderivatives with the power rule, sums and substitution.",
+          "level": "apply",
+          "evidence_task": "Find three antiderivatives, one by substitution, and check each.",
+          "concept_ids": [
+            "integral.antiderivative",
+            "integral.substitution"
+          ]
+        },
+        {
+          "id": "M03-05.evaluate",
+          "action": "Evaluate definite integrals with the fundamental theorem.",
+          "level": "apply",
+          "evidence_task": "Evaluate two integrals and one net change.",
+          "concept_ids": [
+            "integral.fundamental-theorem",
+            "integral.net-change"
+          ]
+        },
+        {
+          "id": "M03-05.check",
+          "action": "Check an integral and decide whether the theorem applies.",
+          "level": "critique",
+          "evidence_task": "Reject one false result and give the reason.",
+          "concept_ids": [
+            "integral.fundamental-theorem",
+            "integral.antiderivative"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Calculus Volume 1 §5.3 and §5.5, and the key concepts of chapter 5; original examples and exercises; see docs/M02_M03_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Integration by parts, partial fractions and improper integrals are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why do slopes and areas turn out to be two sides of one idea?",
+        "explanation_ref": "src/lessons/m03-05.mdx",
+        "visual_model": "Interactive velocity graph with the collected area drawn below it.",
+        "equations_and_assumptions": "If f is continuous from a to b and F′ = f, the integral is F(b) − F(a).",
+        "worked_example": "A train that brakes with v = 30 − 1.5t stops after 20 s and 300 m.",
+        "exercises": [
+          {
+            "id": "m03-05.exercise.1",
+            "prompt": "Find an antiderivative of 6x² − 4x + 5 and check it. Then find the integral from 0 to 2.",
+            "hints": [
+              "Work term by term.",
+              "Subtract F(0) from F(2)."
+            ],
+            "solution": "F(x) = 2x³ − 2x² + 5x. Check: F′ = 6x² − 4x + 5. F(2) − F(0) = 16 − 8 + 10 = 18. Mastery: all three terms, the check and the value.",
+            "outcome_ids": [
+              "M03-05.antidifferentiate",
+              "M03-05.evaluate"
+            ]
+          },
+          {
+            "id": "m03-05.exercise.2",
+            "prompt": "Find the integral of 3x²(x³ + 1)² from 0 to 1 by substitution. Change the limits.",
+            "hints": [
+              "Choose u = x³ + 1.",
+              "For x = 0 and x = 1, u is 1 and 2."
+            ],
+            "solution": "du = 3x² dx, so the integral is ∫ u² du from 1 to 2 = (8 − 1)/3 = 7/3 ≈ 2.33. Mastery: u, du, the new limits and the value.",
+            "outcome_ids": [
+              "M03-05.antidifferentiate",
+              "M03-05.evaluate"
+            ]
+          },
+          {
+            "id": "m03-05.exercise.3",
+            "prompt": "A tank holds 50 L at t = 0. Water flows in at the rate 6 − 2t, in L/min. How much is in the tank after 5 min? When does it hold the most? Judge whether the model can hold for ever.",
+            "hints": [
+              "Net change = integral of the rate.",
+              "The content grows as long as the rate is positive."
+            ],
+            "solution": "Change: 6t − t² at t = 5 gives 5 L, so 55 L. The most is at t = 3 min: 50 + 9 = 59 L. Later the content falls without end, and the formula would even give a negative content after about 10.7 min. So the model must stop at the latest when the tank is empty. Mastery: the net change, the maximum and the limit of the model.",
+            "outcome_ids": [
+              "M03-05.evaluate",
+              "M03-05.check"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m03-05.recall.1",
+            "prompt": "What is an antiderivative?",
+            "answer": "A function whose derivative is the given function.",
+            "outcome_ids": [
+              "M03-05.antidifferentiate"
+            ]
+          },
+          {
+            "id": "m03-05.recall.2",
+            "prompt": "State the power rule for integrals.",
+            "answer": "xⁿ⁺¹/(n + 1) + C, for n other than −1.",
+            "outcome_ids": [
+              "M03-05.antidifferentiate"
+            ]
+          },
+          {
+            "id": "m03-05.recall.3",
+            "prompt": "State the fundamental theorem for a definite integral.",
+            "answer": "The integral of f from a to b is F(b) − F(a), if f is continuous and F′ = f.",
+            "outcome_ids": [
+              "M03-05.evaluate"
+            ]
+          },
+          {
+            "id": "m03-05.recall.4",
+            "prompt": "What must change together with the variable in a substitution?",
+            "answer": "dx and the limits.",
+            "outcome_ids": [
+              "M03-05.antidifferentiate",
+              "M03-05.evaluate"
+            ]
+          },
+          {
+            "id": "m03-05.recall.5",
+            "prompt": "How do you check an antiderivative?",
+            "answer": "Differentiate it.",
+            "outcome_ids": [
+              "M03-05.check"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why the area under a curve grows at a rate equal to the height of the curve. Mastery: a thin strip, its width dx, the ratio, and why the function must be continuous.",
+        "limitations": "Powers, sums and simple substitutions for functions of one variable. Other techniques follow when needed.",
+        "connection_ids": [
+          "edge.097",
+          "edge.098",
+          "edge.099",
+          "edge.100",
+          "edge.101"
         ]
       }
     }

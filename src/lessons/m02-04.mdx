@@ -1,0 +1,56 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why is a number not always enough?
+
+“Push with 50 N” is an incomplete instruction. In which direction? Forces, velocities and displacements have a size **and** a direction. Such quantities are **vectors**. Mass, temperature and time have a size only. They are **scalars**.
+
+<Ask id="M02-04.q01" />
+
+Draw a vector as an arrow. Its length shows the size, and its tip shows the direction. An arrow that you slide sideways without turning it is still the same vector. For a force on a real body, though, the point where it acts also matters. The lesson on moments comes back to this.
+
+### How do you turn an arrow into numbers?
+
+Choose an x-axis and a y-axis at a right angle. The shadow of the arrow on each axis is a **component**. With the angle θ measured from the x-axis:
+
+<Math tex={String.raw`F_x=F\cos\theta\qquad F_y=F\sin\theta\qquad F=\sqrt{F_x^2+F_y^2}`} display={true}/>
+
+A negative component means that the arrow points against the axis. This is the right triangle from the lesson on angles, with the vector as the longest side.
+
+<Ask id="M02-04.q02" />
+
+To find the direction from the components, use tan θ = F_y/F_x. Then check with a sketch. The vectors (3, 3) and (−3, −3) give the same ratio, but they point in opposite directions.
+
+### How do you add vectors?
+
+Add the x-components, and separately the y-components. In a drawing, put the start of the second arrow at the tip of the first. The sum runs from the first start to the last tip.
+
+<Ask id="M02-04.q03" />
+
+<Ask id="M02-04.q04" />
+
+The sizes do **not** simply add up. Two ropes pull on a ring with 10 N each. Change the angle between them.
+
+<Explore id="M02-04" />
+
+At 0° you get the full 20 N. At 120° the two ropes together pull no harder than one. At 180° they cancel. Multiplying a vector by a number stretches it. A negative number also reverses it.
+
+### Which axes should you choose?
+
+Any you like. The vector does not change, only its components do. Good axes make most components zero. On a slope, choose one axis along the slope.
+
+<Ask id="M02-04.q05" />
+
+### Worked engineering example
+
+A lamp weighing 80 N hangs from the middle of a cable. Both halves of the cable rise at 10° to the horizontal. How hard does each half pull?
+
+1. Let T be the pull in each half. By symmetry, both are equal.
+2. The horizontal parts point left and right and cancel.
+3. The upward parts must carry the lamp: 2T sin 10° = 80 N.
+4. T = 80/(2 × 0.1736) ≈ 230 N.
+
+Each half pulls with almost three times the weight of the lamp. A tighter cable makes it worse: at 5°, T is about 459 N. A perfectly straight cable could not carry any weight at all, because it would have no upward part.
+
+For more, read OpenStax Algebra and Trigonometry 2e, [§10.8 on vectors](https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-8-vectors), or University Physics Volume 1, [§2.2 on components](https://openstax.org/books/university-physics-volume-1/pages/2-2-coordinate-systems-and-components-of-a-vector).

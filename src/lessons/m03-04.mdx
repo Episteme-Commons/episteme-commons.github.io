@@ -1,0 +1,64 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How do you add up something that keeps changing?
+
+A pump that delivers a steady 4 L/s gives 40 L in 10 s. You multiply. But what if the flow changes all the time? Cut the time into short pieces. In each piece the flow hardly changes, so multiplying works again. Then add all the pieces.
+
+<Ask id="M03-04.q01" />
+
+On a graph of the rate, each product is a thin rectangle: height × width. Their sum is close to the area under the curve. The narrower the strips, the smaller the error.
+
+<Explore id="M03-04" />
+
+<Ask id="M03-04.q02" />
+
+### What is an integral?
+
+The **definite integral** is the number that these sums approach as the strips get thinner and thinner:
+
+<Math tex={String.raw`\int_a^b f(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^{n}f(x_i)\,\Delta x,\qquad \Delta x=\frac{b-a}{n}`} display={true}/>
+
+Read it aloud: “the sum of f(x) times a tiny width dx, from a to b”. The sign ∫ is a stretched S for sum. For every continuous f, this limit exists. It does not matter where in each strip you take the height.
+
+If the area is a simple shape, you need no limit at all. Use geometry.
+
+<Ask id="M03-04.q03" />
+
+### What does the result mean?
+
+Multiply the units, height × width. This tells you what you have added up.
+
+| Integral of | Over | Gives |
+| --- | --- | --- |
+| Velocity (m/s) | Time (s) | Change of position (m) |
+| Power (W) | Time (s) | Energy (J) |
+| Force (N) | Distance (m) | Work (J) |
+| Load (N/m) | Length (m) | Total force (N) |
+
+<Ask id="M03-04.q04" />
+
+### What about parts below the axis?
+
+There the height is negative, so the strips count as negative. The integral is a **net** amount: the area above minus the area below. A car that drives 50 m forward and 50 m back has the net change zero, although it covered 100 m.
+
+<Ask id="M03-04.q05" />
+
+Three rules save work:
+
+- Two ranges side by side add up: from a to b plus from b to c is from a to c.
+- A constant factor can go in front of the integral.
+- The average height of f over a range is the integral divided by the width of the range.
+
+### Worked engineering example
+
+A shelf 2 m long carries a load that grows evenly from 0 at the left end to 300 N/m at the right end. What total force acts on it?
+
+1. A piece of length dx at x carries q(x) dx, with q(x) = 150x in N/m.
+2. The total force is the integral of q from 0 to 2.
+3. The area is a triangle: ½ × 2 m × 300 N/m = 300 N.
+
+Check: the average load is 150 N/m, times 2 m gives 300 N. Half of the load does not lie on each half of the shelf. The left half carries ½ × 1 × 150 = 75 N, and the right half carries 225 N. Such loads return in the mechanics lessons.
+
+For more, read OpenStax Calculus Volume 1, [§5.2 on the definite integral](https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral).

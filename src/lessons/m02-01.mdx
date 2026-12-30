@@ -1,0 +1,61 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why do engineers care about area and volume?
+
+Area and volume decide how things behave. A thick rod carries more load, because more area shares it. A pipe lets through more water if its opening is larger. A large tank holds more, but it also has more wall to lose heat through. So you need these quantities long before you need difficult formulas.
+
+### Which shapes do you need?
+
+Area counts unit squares, and volume counts unit cubes. Almost everything builds on a few shapes.
+
+| Shape | Area or volume | Why |
+| --- | --- | --- |
+| Rectangle | a × b | Rows of squares |
+| Triangle | ½ × base × height | Half of a parallelogram |
+| Circle | πr² | Thin wedges form a strip of r × πr |
+| Block, cylinder | Base area × height | Equal layers on top of each other |
+| Cone | ⅓ × base area × height | One third of its cylinder |
+| Ball | 4πr³/3, surface 4πr² | Found with integrals |
+
+The height is always measured at a right angle to the base. Check whether a drawing shows the radius or the diameter. Mixing them up changes an area by a factor of four.
+
+<Ask id="M02-01.q01" />
+
+<Ask id="M02-01.q02" />
+
+<Ask id="M02-01.q03" />
+
+One more rule connects lengths. In a triangle with a right angle, the two short sides a and b and the longest side c obey the **Pythagorean theorem**:
+
+<Math tex={String.raw`a^2+b^2=c^2`} display={true}/>
+
+### How do you handle a real part?
+
+Real parts are rarely one simple shape. Split them. Add the parts, and subtract the holes. A tube is a large circle minus a small one: π(R² − r²). It is not π(R − r)². Each piece of the shape must be counted exactly once.
+
+<Ask id="M02-01.q04" />
+
+### What happens when things get larger or smaller?
+
+Make every length k times larger. Areas grow by k², volumes by k³. So a small body has a lot of surface for its volume. Cut a cube into smaller cubes and see what changes and what does not.
+
+<Explore id="M02-01" />
+
+This is why sugar dissolves faster as powder, why small parts cool quickly, and why heat exchangers have many thin tubes.
+
+<Ask id="M02-01.q05" />
+
+### Worked engineering example
+
+A steel pipe has an outer diameter of 60 mm, a wall 5 mm thick and a length of 2 m. Steel has a density of about 7850 kg/m³. How heavy is the pipe?
+
+1. Outer radius 30 mm, inner radius 30 − 5 = 25 mm.
+2. Metal area: π(30² − 25²) = 275π ≈ 864 mm² = 8.64 × 10⁻⁴ m².
+3. Volume: 8.64 × 10⁻⁴ m² × 2 m = 1.73 × 10⁻³ m³.
+4. Mass: 1.73 × 10⁻³ × 7850 ≈ 13.6 kg.
+
+Check in another way: the wall is thin, so unroll it. Its middle circumference is π × 55 mm ≈ 173 mm. Times 5 mm this gives 864 mm² again.
+
+For more, read OpenStax Prealgebra 2e, [§9.6 on volume and surface area](https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area).

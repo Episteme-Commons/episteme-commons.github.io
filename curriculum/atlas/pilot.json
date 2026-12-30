@@ -249,6 +249,86 @@
       "locator": "§4.7 Applied Optimization Problems",
       "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "geometry-key",
+      "author": "OpenStax",
+      "title": "Prealgebra 2e",
+      "locator": "Chapter 9 Key Concepts; triangles, circles and solids",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/9-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "geometry-solids",
+      "author": "OpenStax",
+      "title": "Prealgebra 2e",
+      "locator": "§9.6 Solve Geometry Applications: Volume and Surface Area",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/9-6-solve-geometry-applications-volume-and-surface-area",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "trig-key",
+      "author": "OpenStax",
+      "title": "Algebra and Trigonometry 2e",
+      "locator": "Chapter 7 Key Concepts; angles and right triangles",
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "trig-right-triangle",
+      "author": "OpenStax",
+      "title": "Algebra and Trigonometry 2e",
+      "locator": "§7.2 Right Triangle Trigonometry",
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "trig-vectors",
+      "author": "OpenStax",
+      "title": "Algebra and Trigonometry 2e",
+      "locator": "§10.8 Vectors",
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-8-vectors",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-components",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "§2.2 Coordinate Systems and Components of a Vector",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/2-2-coordinate-systems-and-components-of-a-vector",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-integral",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "§5.2 The Definite Integral",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-integral-key",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "Chapter 5 Key Concepts; areas, integrals and net change",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-ftc",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "§5.3 The Fundamental Theorem of Calculus",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-substitution",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "§5.5 Substitution",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -856,6 +936,206 @@
       "definition": "Finding the largest or smallest value of a quantity by comparing critical points and ends of the allowed range.",
       "source_ids": [
         "calculus-optimisation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "geometry.area",
+      "title": "Area",
+      "lesson_id": "M02-01",
+      "definition": "The size of a surface, counted in unit squares.",
+      "source_ids": [
+        "geometry-key"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "geometry.volume",
+      "title": "Volume",
+      "lesson_id": "M02-01",
+      "definition": "The size of a space, counted in unit cubes.",
+      "source_ids": [
+        "geometry-solids"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "geometry.pythagoras",
+      "title": "Pythagorean theorem",
+      "lesson_id": "M02-01",
+      "definition": "In a triangle with a right angle, the squares of the two short sides add up to the square of the longest side.",
+      "source_ids": [
+        "trig-right-triangle"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "geometry.surface-ratio",
+      "title": "Surface-to-volume ratio",
+      "lesson_id": "M02-01",
+      "definition": "Surface divided by volume. For one shape it falls as 1/k when all lengths grow by a factor k.",
+      "source_ids": [
+        "geometry-solids"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "angle.radian",
+      "title": "Radian measure",
+      "lesson_id": "M02-02",
+      "definition": "An angle given as arc length divided by radius. A full turn is 2π rad.",
+      "source_ids": [
+        "trig-key"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "angle.ratios",
+      "title": "Sine, cosine and tangent",
+      "lesson_id": "M02-02",
+      "definition": "The ratios of the sides of a right triangle, which depend only on the angle.",
+      "source_ids": [
+        "trig-right-triangle"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "angle.inverse",
+      "title": "Inverse trigonometric functions",
+      "lesson_id": "M02-02",
+      "definition": "Functions that give the angle for a known sine, cosine or tangent.",
+      "source_ids": [
+        "trig-right-triangle"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "angle.small",
+      "title": "Small-angle approximation",
+      "lesson_id": "M02-02",
+      "definition": "For small angles in radians, sine and tangent are close to the angle itself.",
+      "source_ids": [
+        "trig-key"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vector.vector",
+      "title": "Vector",
+      "lesson_id": "M02-04",
+      "definition": "A quantity with a size and a direction.",
+      "source_ids": [
+        "trig-vectors"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vector.component",
+      "title": "Vector component",
+      "lesson_id": "M02-04",
+      "definition": "The part of a vector along one axis.",
+      "source_ids": [
+        "physics-components"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vector.sum",
+      "title": "Vector sum",
+      "lesson_id": "M02-04",
+      "definition": "The vector whose components are the sums of the matching components.",
+      "source_ids": [
+        "trig-vectors"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vector.axes",
+      "title": "Choice of axes",
+      "lesson_id": "M02-04",
+      "definition": "The directions used for the components. They change the components, not the vector.",
+      "source_ids": [
+        "physics-components"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "integral.sum",
+      "title": "Riemann sum",
+      "lesson_id": "M03-04",
+      "definition": "A sum of products height × width over narrow strips of a range.",
+      "source_ids": [
+        "calculus-integral-key"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "integral.definite",
+      "title": "Definite integral",
+      "lesson_id": "M03-04",
+      "definition": "The limit of Riemann sums as the strips become thinner; the net area under a curve.",
+      "source_ids": [
+        "calculus-integral"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "integral.net-area",
+      "title": "Net area",
+      "lesson_id": "M03-04",
+      "definition": "The area above the axis minus the area below it.",
+      "source_ids": [
+        "calculus-integral-key"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "integral.average",
+      "title": "Average value of a function",
+      "lesson_id": "M03-04",
+      "definition": "The integral over a range divided by the width of the range.",
+      "source_ids": [
+        "calculus-integral-key"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "integral.antiderivative",
+      "title": "Antiderivative",
+      "lesson_id": "M03-05",
+      "definition": "A function F with F′ = f. It is fixed only up to a constant.",
+      "source_ids": [
+        "calculus-ftc"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "integral.fundamental-theorem",
+      "title": "Fundamental theorem of calculus",
+      "lesson_id": "M03-05",
+      "definition": "For a continuous f, the integral from a to b is F(b) − F(a), and the area up to x has the slope f(x).",
+      "source_ids": [
+        "calculus-ftc"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "integral.net-change",
+      "title": "Net change",
+      "lesson_id": "M03-05",
+      "definition": "The integral of a rate of change is the end value minus the start value.",
+      "source_ids": [
+        "calculus-integral-key"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "integral.substitution",
+      "title": "Substitution",
+      "lesson_id": "M03-05",
+      "definition": "The chain rule in reverse: an inner function becomes the new variable.",
+      "source_ids": [
+        "calculus-substitution"
       ],
       "scientific_status": "draft"
     }
@@ -1730,6 +2010,306 @@
       "source_ids": [
         "calculus-extrema",
         "calculus-optimisation"
+      ]
+    },
+    {
+      "id": "edge.076",
+      "from": "ratio.power",
+      "to": "geometry.area",
+      "type": "prerequisite_for",
+      "reason": "An area is a product of two lengths, so it grows with the square of the scale.",
+      "conditions": "For similar shapes.",
+      "source_ids": [
+        "geometry-key"
+      ]
+    },
+    {
+      "id": "edge.077",
+      "from": "geometry.area",
+      "to": "geometry.volume",
+      "type": "prerequisite_for",
+      "reason": "A volume of equal layers is base area times height.",
+      "conditions": "For blocks and cylinders; cones and balls need another factor.",
+      "source_ids": [
+        "geometry-key",
+        "geometry-solids"
+      ]
+    },
+    {
+      "id": "edge.078",
+      "from": "geometry.area",
+      "to": "geometry.surface-ratio",
+      "type": "prerequisite_for",
+      "reason": "The ratio compares an area with a volume.",
+      "conditions": "For bodies of the same shape.",
+      "source_ids": [
+        "geometry-solids"
+      ]
+    },
+    {
+      "id": "edge.079",
+      "from": "geometry.volume",
+      "to": "geometry.surface-ratio",
+      "type": "prerequisite_for",
+      "reason": "Volume grows faster than surface when a body gets larger.",
+      "conditions": "For bodies of the same shape.",
+      "source_ids": [
+        "geometry-solids"
+      ]
+    },
+    {
+      "id": "edge.080",
+      "from": "power.root",
+      "to": "geometry.pythagoras",
+      "type": "relates_to",
+      "reason": "Finding a side means taking a square root.",
+      "conditions": "Only for triangles with a right angle.",
+      "source_ids": [
+        "algebra-exponents",
+        "trig-right-triangle"
+      ]
+    },
+    {
+      "id": "edge.081",
+      "from": "ratio.ratio",
+      "to": "angle.radian",
+      "type": "prerequisite_for",
+      "reason": "A radian is a ratio of two lengths.",
+      "conditions": "Arc and radius in the same unit.",
+      "source_ids": [
+        "trig-key"
+      ]
+    },
+    {
+      "id": "edge.082",
+      "from": "ratio.ratio",
+      "to": "angle.ratios",
+      "type": "prerequisite_for",
+      "reason": "Sine, cosine and tangent are ratios of sides.",
+      "conditions": "For acute angles of a right triangle.",
+      "source_ids": [
+        "trig-key",
+        "trig-right-triangle"
+      ]
+    },
+    {
+      "id": "edge.083",
+      "from": "geometry.pythagoras",
+      "to": "angle.ratios",
+      "type": "relates_to",
+      "reason": "Dividing a² + b² = c² by c² gives sin² + cos² = 1.",
+      "conditions": "For one angle in a right triangle.",
+      "source_ids": [
+        "trig-right-triangle"
+      ]
+    },
+    {
+      "id": "edge.084",
+      "from": "angle.ratios",
+      "to": "angle.inverse",
+      "type": "prerequisite_for",
+      "reason": "The inverse reads a ratio backwards to give the angle.",
+      "conditions": "A sine or cosine must lie between −1 and 1.",
+      "source_ids": [
+        "trig-right-triangle"
+      ]
+    },
+    {
+      "id": "edge.085",
+      "from": "angle.radian",
+      "to": "angle.small",
+      "type": "prerequisite_for",
+      "reason": "The approximation compares an arc with a straight side.",
+      "conditions": "Angles in radians and much smaller than 1.",
+      "source_ids": [
+        "trig-key"
+      ]
+    },
+    {
+      "id": "edge.086",
+      "from": "angle.ratios",
+      "to": "vector.component",
+      "type": "prerequisite_for",
+      "reason": "A vector and its components form a right triangle.",
+      "conditions": "The angle is measured from the x-axis.",
+      "source_ids": [
+        "trig-vectors",
+        "physics-components"
+      ]
+    },
+    {
+      "id": "edge.087",
+      "from": "vector.vector",
+      "to": "vector.component",
+      "type": "prerequisite_for",
+      "reason": "Components describe a vector by numbers.",
+      "conditions": "The axes must be stated.",
+      "source_ids": [
+        "trig-vectors",
+        "physics-components"
+      ]
+    },
+    {
+      "id": "edge.088",
+      "from": "geometry.pythagoras",
+      "to": "vector.component",
+      "type": "relates_to",
+      "reason": "The size of a vector follows from its components.",
+      "conditions": "For axes at a right angle.",
+      "source_ids": [
+        "trig-vectors"
+      ]
+    },
+    {
+      "id": "edge.089",
+      "from": "vector.component",
+      "to": "vector.sum",
+      "type": "prerequisite_for",
+      "reason": "Vectors add component by component.",
+      "conditions": "Same kind of quantity and the same axes.",
+      "source_ids": [
+        "trig-vectors"
+      ]
+    },
+    {
+      "id": "edge.090",
+      "from": "vector.component",
+      "to": "vector.axes",
+      "type": "relates_to",
+      "reason": "Turning the axes changes the components but not the vector.",
+      "conditions": "For axes at a right angle.",
+      "source_ids": [
+        "physics-components"
+      ]
+    },
+    {
+      "id": "edge.091",
+      "from": "geometry.area",
+      "to": "integral.sum",
+      "type": "prerequisite_for",
+      "reason": "Each strip is a rectangle with a known area.",
+      "conditions": "Strips must be narrow compared with the changes of the curve.",
+      "source_ids": [
+        "geometry-key",
+        "calculus-integral-key"
+      ]
+    },
+    {
+      "id": "edge.092",
+      "from": "series.sum",
+      "to": "integral.sum",
+      "type": "relates_to",
+      "reason": "A Riemann sum is a finite sum of many small terms.",
+      "conditions": "State the number of strips.",
+      "source_ids": [
+        "algebra-series",
+        "calculus-integral-key"
+      ]
+    },
+    {
+      "id": "edge.093",
+      "from": "integral.sum",
+      "to": "integral.definite",
+      "type": "prerequisite_for",
+      "reason": "The integral is the limit of the sums.",
+      "conditions": "For every continuous function on a closed range.",
+      "source_ids": [
+        "calculus-integral",
+        "calculus-integral-key"
+      ]
+    },
+    {
+      "id": "edge.094",
+      "from": "limit.limit",
+      "to": "integral.definite",
+      "type": "prerequisite_for",
+      "reason": "The strips become thinner without end.",
+      "conditions": "The limit must exist.",
+      "source_ids": [
+        "calculus-limits",
+        "calculus-integral"
+      ]
+    },
+    {
+      "id": "edge.095",
+      "from": "integral.definite",
+      "to": "integral.net-area",
+      "type": "prerequisite_for",
+      "reason": "Strips below the axis count as negative.",
+      "conditions": "Total area needs separate treatment of each part.",
+      "source_ids": [
+        "calculus-integral",
+        "calculus-integral-key"
+      ]
+    },
+    {
+      "id": "edge.096",
+      "from": "integral.definite",
+      "to": "integral.average",
+      "type": "prerequisite_for",
+      "reason": "The average height gives a rectangle of equal area.",
+      "conditions": "The range must have a width above zero.",
+      "source_ids": [
+        "calculus-integral-key"
+      ]
+    },
+    {
+      "id": "edge.097",
+      "from": "derivative.rules",
+      "to": "integral.antiderivative",
+      "type": "relates_to",
+      "reason": "Antiderivatives come from reading the rules backwards.",
+      "conditions": "The power rule fails for the exponent −1.",
+      "source_ids": [
+        "calculus-rules",
+        "calculus-ftc"
+      ]
+    },
+    {
+      "id": "edge.098",
+      "from": "integral.definite",
+      "to": "integral.fundamental-theorem",
+      "type": "prerequisite_for",
+      "reason": "The theorem gives the value of a definite integral.",
+      "conditions": "The function must be continuous on the whole range.",
+      "source_ids": [
+        "calculus-integral",
+        "calculus-ftc"
+      ]
+    },
+    {
+      "id": "edge.099",
+      "from": "integral.antiderivative",
+      "to": "integral.fundamental-theorem",
+      "type": "prerequisite_for",
+      "reason": "The integral is a difference of two values of an antiderivative.",
+      "conditions": "Any antiderivative will do; the constant cancels.",
+      "source_ids": [
+        "calculus-ftc"
+      ]
+    },
+    {
+      "id": "edge.100",
+      "from": "integral.fundamental-theorem",
+      "to": "integral.net-change",
+      "type": "prerequisite_for",
+      "reason": "The integral of a rate gives the total change of the quantity.",
+      "conditions": "The rate must be continuous on the range.",
+      "source_ids": [
+        "calculus-ftc",
+        "calculus-integral-key"
+      ]
+    },
+    {
+      "id": "edge.101",
+      "from": "derivative.chain-rule",
+      "to": "integral.substitution",
+      "type": "relates_to",
+      "reason": "Substitution undoes the chain rule.",
+      "conditions": "Change the limits together with the variable.",
+      "source_ids": [
+        "calculus-chain",
+        "calculus-substitution"
       ]
     }
   ]

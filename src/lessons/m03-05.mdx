@@ -1,0 +1,65 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Is there a faster way than adding strips?
+
+Yes, and it is one of the great surprises of mathematics. Adding up and finding slopes seem unrelated. In fact, each undoes the other. So you can find an area by running differentiation backwards.
+
+F is an **antiderivative** of f if F′ = f. For example, x² is an antiderivative of 2x. So is x² + 7, because a constant has the slope zero. We write
+
+<Math tex={String.raw`\int f(x)\,dx=F(x)+C`} display={true}/>
+
+This is an **indefinite** integral. It stands for a family of functions. A definite integral has limits and is one number.
+
+<Ask id="M03-05.q01" />
+
+Turn the power rule around: raise the exponent by one, then divide by the new exponent.
+
+<Math tex={String.raw`\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\qquad(n\neq-1)`} display={true}/>
+
+<Ask id="M03-05.q02" />
+
+### Why does this give the area?
+
+Let G(x) be the area under f from a fixed start up to x. Move x by a tiny step dx. The area grows by a thin strip of height f(x) and width dx. So the rate at which G grows is f(x): **G′ = f**. The area itself is an antiderivative.
+
+Move the time below. The upper graph shows a velocity, the lower one the area collected so far. When the velocity is zero, the area stops growing. When it is negative, the area shrinks.
+
+<Explore id="M03-05" />
+
+All antiderivatives differ only by a constant, and the constant cancels when you subtract. This gives the **fundamental theorem of calculus**. For a function f that is continuous from a to b, with F′ = f:
+
+<Math tex={String.raw`\int_a^b f(x)\,dx=F(b)-F(a)`} display={true}/>
+
+<Ask id="M03-05.q03" />
+
+<Ask id="M03-05.q04" />
+
+If f is itself a rate of change, the theorem says something very practical: the end value is the start value plus the integral of the rate.
+
+### What if there is a function inside a function?
+
+Then try the chain rule backwards. This is called **substitution**. Look for an inner part u whose derivative also appears. In ∫ 2x(x² + 1)⁵ dx, choose u = x² + 1. Then du = 2x dx, and the integral becomes ∫ u⁵ du = u⁶/6. For a definite integral, change the limits to u as well.
+
+Be careful with products. The integral of f·g is **not** the product of the two integrals.
+
+<Ask id="M03-05.q05" />
+
+### When should you be careful?
+
+- **Breaks.** 1/x² has no value at 0. From −1 to 1, the rule gives −2 for a function that is never negative. The theorem does not apply there.
+- **No simple antiderivative.** e^(−x²) has none that you can write with the usual functions. Then a computer adds up strips.
+- **A lost constant.** For a function rather than a number, you need one known value to fix C.
+
+### Worked engineering example
+
+The speed of a train while braking is v(t) = 30 − 1.5t, in m/s. How long is its braking distance?
+
+1. It stops when 30 − 1.5t = 0, so at t = 20 s.
+2. An antiderivative of v is s(t) = 30t − 0.75t².
+3. The distance is s(20) − s(0) = 600 − 300 = 300 m.
+
+Check with geometry: a triangle of 20 s × 30 m/s has the area ½ × 600 = 300 m. If you integrated up to 25 s by mistake, the result would be smaller, 281 m. The formula would let the train roll backwards. Always ask for which range a model holds.
+
+For more, read OpenStax Calculus Volume 1, [§5.3 on the fundamental theorem](https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus) and [§5.5 on substitution](https://openstax.org/books/calculus-volume-1/pages/5-5-substitution).

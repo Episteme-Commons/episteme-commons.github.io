@@ -124,6 +124,65 @@ function box(x){
  return {svg,label:'Volume of the box against the size of the cut, with the tangent at the chosen cut.',rows:[['Base',`${num(12-2*x)} × ${num(12-2*x)} cm`],['Volume',num(V(x),1)+' cm³'],['Slope',num(s,1)+' cm²']],text:Math.abs(s)<1e-9?'The tangent is horizontal. This cut gives the largest box, 128 cm³.':s>0?'The slope is positive, so a larger cut gives more volume.':'The slope is negative, so the cut is already too large.'};
 }
 
+function pieces(n){
+ // Isometric cube, 6 cm along each edge, cut into n × n × n equal cubes.
+ const s=110,cx=225,top=36,dx=s*.866,dy=s/2,P=(a,b,c)=>[cx+(a-b)*dx,top+(a+b)*dy+c*s];
+ const face=(pts,c,o)=>`<path d="${path(pts)}Z" fill="${c}" fill-opacity="${o}" stroke="var(--ink)" stroke-width="1.5"/>`;
+ let svg=face([P(0,0,0),P(1,0,0),P(1,1,0),P(0,1,0)],'var(--accent)',.35)+face([P(0,1,0),P(1,1,0),P(1,1,1),P(0,1,1)],'var(--accent)',.7)+face([P(1,0,0),P(1,1,0),P(1,1,1),P(1,0,1)],'var(--accent)',.95);
+ const seg=(a,b)=>{const p=P(...a),q=P(...b);svg+=line(...p.map(v=>v.toFixed(1)),...q.map(v=>v.toFixed(1)),'var(--panel)',2.5)};
+ for(let k=1;k<n;k++){const t=k/n;seg([t,0,0],[t,1,0]);seg([0,t,0],[1,t,0]);seg([t,1,0],[t,1,1]);seg([0,1,t],[1,1,t]);seg([1,t,0],[1,t,1]);seg([1,0,t],[1,1,t])}
+ svg+=text(225,275,'Whole cube: 6 cm along each edge');
+ return {svg,label:'A cube of six centimetres, cut into equal smaller cubes.',rows:[['Small cubes',num(n**3)],['Total volume','216 cm³'],['Total surface',num(216*n)+' cm²'],['Surface ÷ volume',num(n)+' per cm']],text:n===1?'One cube has 6 faces of 36 cm². Cut it into smaller cubes.':`${n**3} small cubes hold the same 216 cm³, but have ${n} times the surface. All the cut faces are new surface.`};
+}
+
+const rad=d=>d*Math.PI/180;
+function triangle(a){
+ const R=200,x0=110,y0=236,c=Math.cos(rad(a)),s=Math.sin(rad(a)),x=x0+R*c,y=y0-R*s;
+ let svg=`<path d="M${x0+R} ${y0}A${R} ${R} 0 0 0 ${x0} ${y0-R}" fill="none" stroke="var(--line)" stroke-width="1.5"/>`+line(x0,y0,x0+R+24,y0)+line(x0,y0,x0,y0-R-14);
+ svg+=line(x0,y0,x,y0,'var(--accent)',4)+line(x,y0,x,y,'var(--warm)',4)+line(x0,y0,x,y,'var(--ink)',3);
+ if(a>=10)svg+=`<path d="M${x0+36} ${y0}A36 36 0 0 0 ${(x0+36*c).toFixed(1)} ${(y0-36*s).toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+ svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="var(--ink)"/>`+text(x0+R*c/2,y0+20,'cos θ')+text(x+10,(y0+y)/2+4,'sin θ','start')+text(x0+R*c/2-14,y0-R*s/2-8,'1','end');
+ return {svg,label:'A right triangle in a quarter circle of radius one. Its sides are the cosine and the sine of the angle.',rows:[['Angle',num(rad(a),3)+' rad'],['sin θ',num(s,3)],['cos θ',num(c,3)],['tan θ',a===90?'No value':num(s/c,3)]],
+  text:a===0?'The triangle is flat: sine 0 and cosine 1.':a===90?'The adjacent side is gone, so the tangent has no value.':a<=10?`The sine, ${num(s,3)}, is almost equal to the angle in radians, ${num(rad(a),3)}.`:a===45?'Both short sides are equal, so the tangent is 1.':a<45?'The side next to the angle is longer than the side facing it.':'The side facing the angle is longer than the side next to it.'};
+}
+
+function ropes(a){
+ const k=9,x0=70,y0=150,h=rad(a/2),c=Math.cos(h),s=Math.sin(h),sum=20*c;
+ const A=[x0+10*k*c,y0-10*k*s],B=[x0+10*k*c,y0+10*k*s],S=[x0+sum*k,y0];
+ const arrow=([x1,y1],[x2,y2],col,w)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<3)return '';const ux=(x2-x1)/L,uy=(y2-y1)/L,t=Math.min(13,L*.6),bx=x2-ux*t,by=y2-uy*t,f=v=>v.toFixed(1);return line(f(x1),f(y1),f(bx),f(by),col,w)+`<path d="M${f(x2)} ${f(y2)}L${f(bx-uy*t*.5)} ${f(by+ux*t*.5)}L${f(bx+uy*t*.5)} ${f(by-ux*t*.5)}Z" fill="${col}"/>`};
+ let svg='';for(let v=0;v<=20;v+=5)svg+=line(x0+v*k*1,262,x0+v*k,256,'var(--ink)',1.5)+text(x0+v*k,278,v);
+ svg+=line(x0,256,x0+20*k,256,'var(--ink)',1.5)+text(x0+20*k+20,278,'N','start');
+ const dash='stroke-dasharray="5 5"',f=v=>v.toFixed(1);
+ svg+=line(f(A[0]),f(A[1]),f(S[0]),y0,'var(--muted)',1.5,dash)+line(f(B[0]),f(B[1]),f(S[0]),y0,'var(--muted)',1.5,dash);
+ svg+=arrow([x0,y0],S,'var(--warm)',5)+arrow([x0,y0],A,'var(--accent)',3.5)+arrow([x0,y0],B,'var(--accent)',3.5)+`<circle cx="${x0}" cy="${y0}" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ return {svg,label:'Two equal forces on a ring, with an arrow for their sum.',rows:[['Each force','10 N'],['Plain addition','20 N'],['Vector sum',num(sum,1)+' N']],text:a===0?'Both pull the same way. Only now do the sizes simply add up.':a===180?'The forces are opposite and cancel.':a===120?'At 120° the sum is as large as one of the forces.':`At ${a}° the sum is ${num(sum,1)} N. The parts across the middle line cancel.`};
+}
+
+const stripCounts=[1,2,4,8,16,32,64];
+function strips(i){
+ const n=stripCounts[i],w=3/n,X=x=>62+x*104,Y=y=>232-y*21;let svg='',sum=0;
+ for(const y of [0,3,6,9])svg+=line(62,Y(y),390,Y(y))+text(54,Y(y)+4,y,'end');
+ for(let k=0;k<n;k++){const x=k*w,h=x*x;sum+=h*w;if(h>0)svg+=`<rect x="${X(x).toFixed(1)}" y="${Y(h).toFixed(1)}" width="${(w*104).toFixed(1)}" height="${(h*21).toFixed(1)}" fill="var(--accent)" fill-opacity=".35" stroke="var(--accent)" stroke-width="${n>16?.4:1.2}"/>`}
+ const p=[];for(let x=0;x<=3.001;x+=.05)p.push([X(x),Y(x*x)]);
+ svg+=`<path d="${path(p)}" fill="none" stroke="var(--warm)" stroke-width="3"/>`;
+ for(const x of [0,1,2,3])svg+=text(X(x),250,x);svg+=text(226,272,'x');
+ return {svg,label:'Rectangles under the curve x squared from 0 to 3. Each has the height of the curve at its left end.',rows:[['Strips',num(n)],['Width of each',num(w,3)],['Sum of areas',num(sum,3)],['Still missing',num(9-sum,3)]],text:n===1?'One strip with the height at x = 0 has no area at all. Add more strips.':`${n} strips add up to ${num(sum,3)}. The exact area is 9. The gap shrinks to about half each time you double the strips.`};
+}
+
+function collect(t){
+ const X=v=>62+v*54,V=v=>72-v*8,S=v=>250-v*10,s=6*t-t*t,v=6-2*t;let svg=text(62,14,'Velocity (m/s)','start')+text(62,146,'Area so far (m)','start');
+ for(const y of [-6,0,6])svg+=line(62,V(y),386,V(y),y?'var(--line)':'var(--muted)')+text(54,V(y)+4,num(y),'end');
+ for(const y of [0,5,10])svg+=line(62,S(y),386,S(y))+text(54,S(y)+4,y,'end');
+ for(let k=0;k<=6;k++)svg+=line(X(k),24,X(k),120)+line(X(k),150,X(k),250)+text(X(k),268,k);
+ const a=Math.min(t,3);if(a>0)svg+=`<path d="M${X(0)} ${V(0)}L${X(0)} ${V(6)}L${X(a)} ${V(6-2*a)}L${X(a)} ${V(0)}Z" fill="var(--accent)" fill-opacity=".35"/>`;
+ if(t>3)svg+=`<path d="M${X(3)} ${V(0)}L${X(t)} ${V(v)}L${X(t)} ${V(0)}Z" fill="var(--warm)" fill-opacity=".45"/>`;
+ svg+=line(X(0),V(6),X(6),V(-6),'var(--accent)',3);
+ const p=[];for(let q=0;q<=t+1e-9;q+=.05)p.push([X(q),S(6*q-q*q)]);p.push([X(t),S(s)]);
+ svg+=`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`+line(X(t),24,X(t),250,'var(--ink)',1.5,'stroke-dasharray="4 4"');
+ svg+=`<circle cx="${X(t)}" cy="${V(v)}" r="5" fill="var(--ink)"/><circle cx="${X(t)}" cy="${S(s)}" r="5" fill="var(--ink)"/>`+text(404,268,'t (s)','start');
+ return {svg,label:'A falling velocity line above, and the area collected under it below.',rows:[['Velocity',num(v)+' m/s'],['Area so far',num(s)+' m'],['Slope of the area',num(v)+' m/s']],text:t===0?'No time has passed, so there is no area yet.':t===3?'The velocity is zero. The collected area has reached its highest value, 9 m.':t<3?'The velocity is positive, so the area grows. Its slope equals the velocity.':t===6?'The area below the axis has cancelled the area above it. The object is back at the start.':'The velocity is negative, so the collected area shrinks.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -133,6 +192,11 @@ export const figures={
  'M01-08':{title:'Add up 1 + ½ + ¼ + …',control:'Number of terms',min:1,max:8,step:1,start:3,unit:'',draw:halves},
  'M03-01':{title:'Move closer to x = 2',control:'Step',min:0,max:4,step:1,start:0,unit:'',draw:approach,shift:1},
  'M03-02':{title:'From a secant to the tangent',control:'Step',min:0,max:5,step:1,start:0,unit:'',draw:secant,shift:1},
- 'M03-03':{title:'Find the best cut for an open box',control:'Cut',min:.5,max:5.5,step:.25,start:1,unit:'cm',draw:box}
+ 'M03-03':{title:'Find the best cut for an open box',control:'Cut',min:.5,max:5.5,step:.25,start:1,unit:'cm',draw:box},
+ 'M02-01':{title:'Cut a cube into smaller cubes',control:'Pieces along each edge',min:1,max:6,step:1,start:2,unit:'',draw:pieces},
+ 'M02-02':{title:'One angle, three ratios',control:'Angle',min:0,max:90,step:5,start:30,unit:'°',draw:triangle},
+ 'M02-04':{title:'Two ropes, one ring',control:'Angle between the ropes',min:0,max:180,step:10,start:60,unit:'°',draw:ropes},
+ 'M03-04':{title:'Fill the area under x² with strips',control:'Step',min:0,max:6,step:1,start:2,unit:'',draw:strips,shift:1},
+ 'M03-05':{title:'Collect the area under a velocity',control:'Time',min:0,max:6,step:.5,start:2,unit:'s',draw:collect}
 };
-export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?' '+f.unit:'');
+export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');
