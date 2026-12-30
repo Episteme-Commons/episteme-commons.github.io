@@ -1,0 +1,53 @@
+---
+minutes: 55
+goals:
+  - Choose a good frame for a problem.
+  - Follow loads through vehicles, ropes and drag.
+  - Unmask machines that cannot work.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Frames
+
+Newton's laws hold in frames that do not accelerate. In a car that brakes, you can still calculate if you add −m·a to each body. In a turning frame, add m·ω²·r outwards, and the Coriolis force for bodies that move.
+
+These extra forces have **no partner**. This is how you recognise them.
+
+<Ask id="P02-02.q56" />
+
+### Load shift
+
+The road pushes on the tyres, but the mass sits higher. So speeding up and braking turn the car:
+
+<Math tex={String.raw`\Delta N=\frac{m\,a\,h}{L}`} display={true}/>
+
+Braking loads the front axle. So the front brakes are larger. Low cars and long cars shift less.
+
+### Rope around a post
+
+<Math tex={String.raw`\frac{S_2}{S_1}=e^{\mu\varphi}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'exp(0.0174533*0.2*x) / exp(0.0174533*0.4*x)',names:'μ = 0.2 / 0.4',xmin:'0',xmax:'360',ymin:'0',ymax:'13',xl:'angle on the post in °',yl:'S₂/S₁'}} />
+
+The diameter does not matter.
+
+<Ask id="P02-02.q57" />
+
+### Drag and steady fall
+
+Drag grows with v². So a falling body reaches a steady speed v = √(m·g/k). Weight grows with L³ and area with L². So small things fall slowly: a mouse survives a fall that kills a horse.
+
+### No pull by its own boots
+
+Inner forces cancel in pairs. To speed up, a body must push something away: road, water, air or gas. Test each "new drive" with this question: **what does it push against?**
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why does a truck need the same braking way as a car, in theory?** The mass cancels in μ·m·g = m·a. In practice, its brakes and tyres reach less.
+2. **Why do wide tyres help, if friction does not depend on area?** Rubber is not that simple. It grips better at lower pressure, and it stays cooler.
+3. **Why does a cyclist lean in a curve?** The push of the road must pass through the centre of mass.
+4. **Can friction speed up a body?** Yes. It drives a car, and a parcel on a belt.

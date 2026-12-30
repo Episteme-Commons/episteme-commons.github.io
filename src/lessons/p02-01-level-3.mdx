@@ -1,0 +1,64 @@
+---
+minutes: 70
+goals:
+  - Solve throws with a target or a height.
+  - Handle acceleration that depends on time, way or speed.
+  - Use relative motion.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Throw at a target
+
+Put t = x/(v·cos α) into y:
+
+<Math tex={String.raw`y=x\tan\alpha-\frac{g x^2}{2v^2\cos^2\alpha}`} display={true}/>
+
+For a target on the ground, sin 2α = g·R/v². There are **two** angles: α and 90° − α.
+
+<Diagram draw="toss" args={{v:'17',angle:'25',goal:'22.6',path:'1'}} />
+
+<Ask id="P02-01.q44" />
+
+**Example 1.** 14 m/s, target 15 m away: sin 2α = 0.751. 2α = 48.7° or 131.3°. α = **24.3° or 65.7°**.
+
+### Acceleration that changes
+
+Write a in the form that fits:
+
+| Given | Use |
+| --- | --- |
+| a(t) | dv = a·dt |
+| a(x) | v·dv = a·dx |
+| a(v) | dt = dv/a or dx = v·dv/a |
+
+**Example 2.** a = −0.2·v². v·dv/dx = −0.2·v², so dv/v = −0.2·dx and v = v₀·e^(−0.2x). It halves after ln 2/0.2 = **3.5 m**.
+
+### Fastest trip between two stops
+
+Speed up as long as possible, then brake. The v–t graph is a triangle. Its area is the way, its two slopes are the accelerations.
+
+If the speed has a limit, the triangle becomes a trapezium.
+
+### Path and displacement
+
+Find the zeros of v first. Integrate each part, and add the sizes for the path.
+
+### Relative motion
+
+Two bodies that fall have no relative acceleration. So from one of them, the other moves with constant velocity.
+
+<Ask id="P02-01.q45" />
+
+**Shortest crossing** of a river: point upstream, so that the sum goes straight across. **Fastest crossing:** point straight across and accept the drift.
+
+### Radius of curvature
+
+At any point of a path: ρ = v²/a_n, with a_n as the part of the acceleration at a right angle to the velocity. For a throw at the start: a_n = g·cos α.
+
+### Exam traps
+
+- Average speed is way over time, not the mean of two speeds.
+- "Just before it lands" means the velocity has both parts.
+- In v² = u² + 2as, s is the displacement.

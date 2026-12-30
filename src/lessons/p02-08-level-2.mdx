@@ -1,0 +1,62 @@
+---
+minutes: 55
+goals:
+  - Find densities of mixtures and hollow bodies.
+  - Find pressure in layers and presses.
+  - Use buoyancy for bodies that float or sink.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Density of a mixture
+
+Mass adds, always. Volume adds only nearly.
+
+<Math tex={String.raw`\rho=\frac{m_1+m_2}{V_1+V_2}`} display={true}/>
+
+- known parts of the **volume**: ρ = x₁·ρ₁ + x₂·ρ₂
+- known parts of the **mass**: 1/ρ = w₁/ρ₁ + w₂/ρ₂
+
+<Ask id="P02-08.q32" />
+
+For gases: ρ = p/(R·T), with T in kelvin.
+
+### Pressure in depth
+
+<Math tex={String.raw`p=p_0+\rho\,g\,h`} display={true}/>
+
+<Diagram draw="plot" args={{f:'7.8*x / 9.81*x / 12*x',names:'oil / water / brine',xmin:'0',xmax:'5',ymin:'0',ymax:'60',xl:'depth in m',yl:'pressure in kPa'}} />
+
+- Layers add: Σ ρ·g·h.
+- The shape of the tank does not matter.
+- At the same level in the same liquid at rest, the pressure is the same.
+
+<Ask id="P02-08.q31" />
+
+**Example 1.** A U-pipe with mercury shows 120 mm. Δp = 13 600 × 9.81 × 0.12 = **16 kPa**.
+
+### The press
+
+A pressure change goes to each place in the liquid. So F₁/A₁ = F₂/A₂. The force grows, the way gets smaller, the work stays.
+
+### Buoyancy
+
+The pressure below a body is larger than above it. The difference is the weight of the liquid that it pushes aside:
+
+<Math tex={String.raw`F_B=\rho_{\text{liquid}}\,g\,V_{\text{below}}`} display={true}/>
+
+<Diagram draw="hull" args={{b:'4',d:'1.5',kg:'1.2',high:'3'}} />
+
+- floats: F_B = m·g, so the part below is ρ_body/ρ_liquid
+- hangs in the liquid: the rope carries m·g − F_B
+
+**Example 2.** A stone has 50 N in air and 32 N in water. F_B = 18 N. Density: 1000 × 50/18 = **2780 kg/m³**.
+
+<Ask id="P02-08.q33" />
+
+### Common mistakes
+
+- °C in the gas law.
+- Buoyancy with the density of the body.
+- Gauge pressure mixed up with the full pressure.

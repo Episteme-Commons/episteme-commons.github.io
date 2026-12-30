@@ -1,0 +1,52 @@
+---
+minutes: 65
+goals:
+  - Integrate pressure over walls and depth.
+  - Solve bodies between two liquids and on ropes.
+  - Use liquids that speed up.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Force on a wall
+
+The pressure grows evenly, so use its value in the middle:
+
+<Math tex={String.raw`F=\rho\,g\,h_{\text{middle}}\,A`} display={true}/>
+
+<Diagram draw="gate" args={{top:'0',tall:'3.5',angle:'90'}} />
+
+If the wall starts at the surface, the force acts at **two thirds** of the depth.
+
+<Ask id="P02-08.q44" />
+
+**Example 1.** A gate 2 m wide and 3.5 m high, hinge at the bottom. F = 9.81 × 1.75 × 7 = 120 kN at 1.17 m above the hinge. Holding force at the top: 120 × 1.17/3.5 = **40 kN**.
+
+### Density that changes
+
+If ρ changes with depth, integrate: p = ∫ρ·g·dy. For ρ = ρ₀ + c·y this gives ρ₀·g·h + ½·c·g·h².
+
+### Air under water
+
+At equal temperature, p·V stays. In 10 m of water, the pressure is twice that of the air, so the volume is halved.
+
+### Three kinds of buoyancy tasks
+
+1. **Two liquids:** ρ₁·V₁ + ρ₂·V₂ = ρ·V.
+2. **On a rope:** weight, buoyancy and rope force are in balance.
+3. **Water level:** compare the volume pushed aside before and after.
+
+<Ask id="P02-08.q45" />
+
+**Example 2.** An anchor of 780 kg (7800 kg/m³) lies in a boat on a pool of 50 m². In the boat, it pushes aside 0.78 m³, on the ground 0.1 m³. The level falls by 0.68/50 = **13.6 mm**.
+
+### Liquids that speed up
+
+The surface stands at a right angle to the felt gravity: tan α = a/g. In a tank that goes up with a, use g + a for the pressure.
+
+### GATE habits
+
+- Draw the pressure triangle first.
+- Take moments about the hinge, so its force drops out.
+- Per metre of width is often the easiest.

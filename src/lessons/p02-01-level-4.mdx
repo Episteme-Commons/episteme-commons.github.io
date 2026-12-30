@@ -1,0 +1,53 @@
+---
+minutes: 50
+goals:
+  - Plan motions of machines with limited acceleration and jerk.
+  - Judge measured motion data.
+  - Explain orbits, drag and frames.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Best throws
+
+To reach a point at the distance d and the height h with the **smallest speed**:
+
+<Math tex={String.raw`v_{min}^2=g\left(h+\sqrt{h^2+d^2}\right)`} display={true}/>
+
+The best direction halves the angle between the vertical and the line to the target. For a target on the ground, this gives 45°.
+
+<Ask id="P02-01.q56" />
+
+### With air
+
+Drag acts against the velocity and grows with v². The path is no longer mirrored: the end is steep. The best angle falls below 45°. Spin gives lift or side force.
+
+### Data from sensors
+
+Differences make noise larger: an error e at the time step Δt gives about 2.4·e/Δt² in the acceleration. Integrals make constant errors larger: ½·b·t² for the way.
+
+So navigation systems **combine** both: a fast sensor for acceleration, and a slow, exact position from satellites.
+
+<Ask id="P02-01.q57" />
+
+### Jerk
+
+People stand well with 1 m/s², if it comes slowly. The change of the acceleration, the jerk, throws them over. So lifts, trains and robots limit three things: speed, acceleration and jerk.
+
+<Diagram draw="plot" args={{f:'x*x/2 / x',names:'way / speed',xmin:'0',xmax:'1.5',ymin:'0',ymax:'2.2',xl:'time in s, a = 1 m/s²',yl:'m and m/s'}} />
+
+At t = 0, the speed curve has a corner. This is a jump of the acceleration.
+
+### Orbits
+
+A satellite falls all the time. On a low circle: v = √(g·r) = 7.9 km/s, one turn in 84 min. A person inside falls in the same way, and so feels no weight.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Is a body with v = 0 always at rest?** No. At the top of a throw, v = 0 for a moment, but a = g.
+2. **How would you measure the acceleration of a car with a phone?** Fix it level, take away the zero error, smooth the data, check it with the change of speed.
+3. **Why do trains lean into curves?** So that the sum of weight and inertia stands at a right angle to the floor.
+4. **How long does a brake test need to be?** As long as the way v²/(2a), with the smallest friction that can occur.

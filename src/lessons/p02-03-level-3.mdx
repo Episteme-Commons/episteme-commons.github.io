@@ -1,0 +1,63 @@
+---
+minutes: 70
+goals:
+  - Combine energy with forces on curves.
+  - Solve springs that are hit by falling weights.
+  - Use constant power and power laws.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Energy and force together
+
+A task on a curve often needs both:
+
+- energy gives v at a place,
+- ΣF = m·v²/r gives the push of the track there.
+
+"It leaves the track" means N = 0.
+
+<Diagram draw="loop" args={{h:'4.6',R:'2.1'}} />
+
+Here, the start is too low. The body leaves the loop before the top.
+
+<Ask id="P02-03.q44" />
+
+**Example 1.** A body slides from the top of a smooth ball of radius R. It leaves where cos α = 2/3, at the height **R/3 below the top**.
+
+**Example 2.** Loop with h = 2.5·R. Push at the bottom: v² = 5·g·R, N = m·g + 5·m·g = **6·m·g**.
+
+### Weight falls on a spring
+
+The weight also falls along the way x of the spring:
+
+<Math tex={String.raw`mg(h+x)=\tfrac12kx^2`} display={true}/>
+
+For h = 0 (let go suddenly), x is **twice** the static value.
+
+### Bodies that roll
+
+E = ½·m·v²·(1 + c), with c = 1 for a ring, ½ for a disc, 2/5 for a ball. So v = √(2·g·h/(1 + c)). Without slip, friction does no work.
+
+### Work depends on the frame
+
+<Ask id="P02-03.q45" />
+
+But the **law** holds in each steady frame.
+
+### Constant power
+
+F = P/v. So the acceleration falls with speed. From ½·m·v² = P·t: v grows like √t.
+
+**Against drag:** P ∝ v³. The energy for a fixed way ∝ v².
+
+### Potential energy curves
+
+F = −dU/dx. A flat place of U is a balance: a valley is stable, a hill is not.
+
+### Exam traps
+
+- Highest speed on a spring that falls: where k·x = m·g, not at the first touch.
+- For a cord, not a rod, the condition at the top is v² ≥ g·R. For a rod, v ≥ 0 is enough: h = 2R.
+- Mean power and power at the end differ: for constant force, the end has twice the mean.

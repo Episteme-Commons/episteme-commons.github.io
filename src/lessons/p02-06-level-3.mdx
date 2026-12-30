@@ -1,0 +1,61 @@
+---
+minutes: 70
+goals:
+  - Find ω for bodies, liquids and mixed springs.
+  - Add two swings.
+  - Use beats and the Doppler effect.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### One method for all
+
+1. Move the system a bit from rest.
+2. Find the force (or torque) back.
+3. Write it as k·x. Find all the mass that moves.
+4. ω² = k/m.
+
+| System | k | m | ω² |
+|---|---|---|---|
+| U-pipe | 2·ρ·g·A | ρ·A·L | 2g/L |
+| floating log | ρ·g·A | ρ·A·d | g/d |
+| disc on its rim | m·g·R | 1.5·m·R² | 2g/(3R) |
+
+Springs side by side: k₁ + k₂. In a row: 1/k = 1/k₁ + 1/k₂.
+
+<Ask id="P02-06.q44" />
+
+### Start values
+
+x = A·cos ωt + B·sin ωt, with A = x₀ and B = v₀/ω. Both parts are a quarter of a swing apart. So the amplitude is √(A² + B²).
+
+**Example 1.** x₀ = 6 mm, v₀ = 0.4 m/s, ω = 50 rad/s. B = 8 mm. Amplitude: **10 mm**.
+
+### Two near tones
+
+<Math tex={String.raw`\cos a+\cos b=2\cos\frac{a-b}{2}\cos\frac{a+b}{2}`} display={true}/>
+
+<Diagram draw="plot" args={{fine:'1',f:'cos(720*x)*cos(6480*x)',names:'sum',xmin:'0',xmax:'1',ymin:'-1',ymax:'1',xl:'t in s',yl:'sound'}} />
+
+You hear the mean tone. It gets loud |f₁ − f₂| times per second.
+
+### Pipes and overtones
+
+<Diagram draw="wave" args={{L:'0.6',loops:'2',ends:'pipe'}} />
+
+<Ask id="P02-06.q45" />
+
+### Moving source or listener
+
+<Math tex={String.raw`f'=f\,\frac{v\pm v_{\text{you}}}{v\mp v_{\text{source}}}`} display={true}/>
+
+Upper signs: they come closer. If the source moves, the waves themselves get shorter. If you move, you only meet them faster.
+
+**Example 2.** An ambulance with 700 Hz comes with 25 m/s: 700 × 340/315 = **756 Hz**. When it leaves: 652 Hz.
+
+### GATE habits
+
+- Decide first: rad/s or Hz?
+- For a body on a pin: J about the pin, not about the centre.
+- Energy ½·k·A² grows with the square of the amplitude.

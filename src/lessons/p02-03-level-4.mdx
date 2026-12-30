@@ -1,0 +1,57 @@
+---
+minutes: 55
+goals:
+  - Estimate energy and power of real machines.
+  - Use potential energy for stability and escape.
+  - Test claims with the energy account.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Orders of size
+
+| Thing | Value |
+| --- | --- |
+| person, all day | 100 W |
+| cyclist, one hour | 200 W |
+| car at 100 km/h | 15 kW at the wheels |
+| litre of petrol | 9 kWh of heat |
+| large power plant | 1 GW |
+
+Know these. In an interview, a guess with reasons counts more than a formula.
+
+### Braking energy
+
+E = ½·m·v². An electric car takes a part back. Town traffic gains a lot, a motorway hardly anything.
+
+For safety, the mechanical brake must take **all** energy alone. So its mass is chosen by heat: ΔT = E/(m·c).
+
+<Ask id="P02-03.q57" />
+
+### Crash zones
+
+The energy is given, and the force on people is limited. So the way must be long: s = E/F. The best zone keeps the force **constant**. A spring would be bad: it starts too soft, ends too hard, and throws the car back.
+
+### Hills and valleys
+
+<Diagram draw="plot" args={{f:'4*x*x-2*x*x*x',names:'U',xmin:'-0.6',xmax:'2.1',ymin:'0',ymax:'3',xl:'x',yl:'potential energy'}} />
+
+A body near x = 0 stays in the valley as long as its energy is below the hill at x = 4/3. Its small swings have ω = √(U″/m).
+
+**Escape from a planet:** the hill has the height G·M·m/r. So v = √(2·g·R), √2 times the speed on a low circle.
+
+### Machines that run forever
+
+For each closed way in a field of gravity, or of magnets at rest, the work is zero. So no order of weights or magnets gives energy. Ask: **what has changed after one turn?** If nothing has changed, nothing was won.
+
+<Ask id="P02-03.q56" />
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Does a car use more fuel with the same speed uphill and downhill than on a flat road?** Without braking, nearly the same. With braking, more.
+2. **Why do ships travel slowly to save fuel?** Drag per way grows with v². Half the speed needs about a quarter of the energy.
+3. **Where does the energy of an inelastic crash go?** Bending of metal, heat, sound.
+4. **Why is a flat force–way curve good for a bow and for a crash zone?** Both want the largest area for a given peak force.

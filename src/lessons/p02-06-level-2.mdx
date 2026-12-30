@@ -1,0 +1,64 @@
+---
+minutes: 60
+goals:
+  - Find the period of springs and pendulums.
+  - Describe a swing with sine and cosine.
+  - Find the tones of strings and pipes.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### When does something swing?
+
+If the pull back grows in a straight line with the way, F = −k·x, then
+
+<Math tex={String.raw`x=A\cos\omega t,\qquad \omega=\sqrt{\frac{k}{m}},\qquad T=\frac{2\pi}{\omega}`} display={true}/>
+
+| System | ω² |
+|---|---|
+| mass on a spring | k/m |
+| hanging weight, stretch δ | g/δ |
+| small weight on a string | g/L |
+| body on a pin | m·g·s/J |
+
+<Ask id="P02-06.q33" />
+
+**Example 1.** A car body sinks 100 mm when its springs carry it. ω = √(9.81/0.1) = 9.9 rad/s, f = **1.6 Hz**. No mass is needed.
+
+### Way, speed, acceleration
+
+<Diagram draw="plot" args={{f:'cos(x) / 0-sin(x) / 0-cos(x)',names:'x / v / a',xmin:'0',xmax:'400',ymin:'-1',ymax:'1',xl:'ωt in °',yl:'part of the largest value'}} />
+
+- largest speed ω·A, in the middle
+- largest acceleration ω²·A, at the ends
+- in between: v = ω·√(A² − x²)
+
+<Ask id="P02-06.q32" />
+
+### Waves
+
+A wave carries a swing from place to place. One period moves it by one wave length:
+
+<Math tex={String.raw`v=\lambda\,f`} display={true}/>
+
+The material sets v: √(F/μ) for a string, about 340 m/s for sound in air. The source sets f. Then λ follows.
+
+### Standing waves
+
+Between two ends, only some waves fit.
+
+<Diagram draw="wave" args={{L:'0.9',loops:'3'}} />
+
+- string, or pipe open at both ends: L = n·λ/2, so f = n·v/(2L)
+- pipe closed at one end: L = λ/4, 3λ/4 …, so f = v/(4L), then 3, 5, 7 times this
+
+**Example 2.** A 0.9 m string with 180 m/s: f₁ = 180/1.8 = **100 Hz**, then 200, 300 …
+
+<Ask id="P02-06.q31" />
+
+### Common mistakes
+
+- Hz put into ω·A. Multiply by 2π first.
+- A bigger mass makes a pendulum slower. It does not.
+- Even tones given for a pipe with one closed end.

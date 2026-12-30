@@ -1,0 +1,54 @@
+---
+minutes: 55
+goals:
+  - Derive the pressure law and its limits.
+  - Explain why bodies float upright or tip over.
+  - Connect density with engineering choices.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Derive it
+
+Take a thin layer dy at rest. The push from below minus that from above carries its weight:
+
+<Math tex={String.raw`\frac{dp}{dy}=\rho\,g`} display={true}/>
+
+- ρ constant (water): a straight line
+- gas at constant temperature, ρ = p/(R·T): p = p₀·e^(−h/H) with H = R·T/g, about 8 km for air
+
+<Diagram draw="plot" args={{f:'1000*exp(0-x/8) / 1000-125*x',names:'air / ρ fixed',xmin:'0',xmax:'20',ymin:'0',ymax:'1000',xl:'height in km',yl:'p in hPa'}} />
+
+<Ask id="P02-08.q57" />
+
+### Only differences load a wall
+
+<Ask id="P02-08.q56" />
+
+This is why large steel tanks can fall in when they are pumped empty with a closed vent. They are strong against pressure from inside, but thin walls buckle under pressure from outside.
+
+### Does it float upright?
+
+The buoyancy acts in the middle B of the volume under water. If the body leans, B moves to the low side.
+
+<Diagram draw="hull" args={{b:'5',d:'1.4',kg:'1.6',high:'3',show:'1'}} />
+
+The body comes back if M lies above the centre of mass G:
+
+<Math tex={String.raw`\overline{BM}=\frac{I}{V}`} display={true}/>
+
+I is the second moment of the area at the water line. It grows with the **cube** of the width. So width helps far more than depth.
+
+### Flow without a pump
+
+If a loop is hot on one side and cold on the other, the densities differ. This drives a flow: Δp = Δρ·g·h. It heats old houses and cools reactors when the pumps stop. A large height helps, so the heat exchanger stands far above the core.
+
+### Interview questions
+
+Answer aloud first.
+
+- Why is a dam thick at its foot? Does the length of the lake matter? <br/>**Idea:** the load grows with depth; the length does not count.
+- Does a body on the sea floor always feel buoyancy? <br/>**Idea:** only if water can get below it.
+- How would you measure the density of a powder with pores? <br/>**Idea:** weigh it, then push gas or liquid into the pores and measure the volume.
+- What happens to a ship that sails from the sea into a river? <br/>**Idea:** fresh water is lighter, so it sinks a bit deeper.

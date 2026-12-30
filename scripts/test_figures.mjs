@@ -1,3 +1,4 @@
+import {throwPlan,crashPlan,pullPlan,spinPlan,loopPlan,waveAt} from '../src/lib/move.mjs';
 import {barPlan,pistonPlan,planetPlan,camAt,rotorPlan,shakeAt} from '../src/lib/mech.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
 import {nozzlePlan} from '../src/lib/flow.mjs';
@@ -281,4 +282,14 @@ test('linkage, piston, planetary gear, cam, rotor and vibration match independen
  near(camAt({h:20,r0:30,rise:90,top:40,back:100,law:'harmonic'},30).s,5);
  const r=rotorPlan({parts:'3 0 / 4 90'});near(r.size,5);near(r.angle,180+Math.atan2(4,3)*180/Math.PI);
  near(shakeAt(1,.1),5);near(shakeAt(2,0),1/3);near(shakeAt(Math.SQRT2,.3,'floor'),1);
+});
+test('motion figures: throws, hits, ropes, spin, loops and standing waves',()=>{
+  const t=throwPlan({v:20,angle:30,h:15,g:10});near(t.T,3);near(t.R,60*Math.cos(Math.PI/6));near(t.H,20);
+  const c=crashPlan({m1:2,v1:6,m2:1,v2:-3,e:0.5});near(2*c.w1+c.w2,9);near(c.w2-c.w1,4.5);
+  near(c.lost,(2*36+9)/2-(2*c.w1**2+c.w2**2)/2);
+  const p=pullPlan({m1:3,m2:2,angle:0,mu:0.25});near(p.S,3*(9.81-p.a));near(p.S-0.25*2*9.81,2*p.a);
+  const s=spinPlan({J:1,m:2,r:1,to:0.5,w:2});near(s.I1*2,s.I2*s.w2);
+  const l=loopPlan({h:5,R:2});assert.ok(l.through);near(l.need,5);assert.ok(!loopPlan({h:4.9,R:2}).through);
+  for(const x of [0,1/3,2/3,1])near(waveAt(x,{loops:3}),0);
+  near(waveAt(0,{loops:2,ends:'pipe'}),0);near(Math.abs(waveAt(1,{loops:2,ends:'pipe'})),1);
 });

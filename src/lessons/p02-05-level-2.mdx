@@ -1,0 +1,69 @@
+---
+minutes: 60
+goals:
+  - Use the laws for turning like those for a line.
+  - Find moments of inertia for simple bodies.
+  - Use energy and momentum of turning bodies.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The same laws again
+
+| Along a line | Turning |
+|---|---|
+| x, v, a | φ, ω, α |
+| m | J = Σ m·r² |
+| F = m·a | M = J·α |
+| ½·m·v² | ½·J·ω² |
+| m·v | J·ω |
+
+So with a constant α: ω = ω₀ + α·t and φ = ω₀·t + ½·α·t². Count φ in radians: one turn is 2π.
+
+<Ask id="P02-05.q33" />
+
+### How far is the mass from the axis?
+
+| Body | J |
+|---|---|
+| ring, m on radius R | m·R² |
+| full cylinder, disc | ½·m·R² |
+| ball | ⅖·m·R² |
+| rod, about its middle | m·L²/12 |
+
+For another axis at the distance d from the centre, add m·d²:
+
+<Math tex={String.raw`J=J_S+m\,d^2`} display={true}/>
+
+**Example 1.** Rod about its end: m·L²/12 + m·(L/2)² = **m·L²/3**.
+
+### A drum with a weight
+
+<Diagram draw="pull" args={{m1:'7',m2:'4',angle:'90',mu:'0'}} />
+
+If the wheel has mass, the rope forces on both sides differ. Write one equation for each body: F = m·a for the weights, M = J·α for the wheel, and a = R·α for the rope.
+
+### Rolling
+
+A rolling body moves and turns: v = ω·R. Its energy is ½·m·v²·(1 + J/(m·R²)). So on a slope
+
+<Math tex={String.raw`a=\frac{g\sin\beta}{1+J/(mR^2)}`} display={true}/>
+
+<Ask id="P02-05.q32" />
+
+### Angular momentum
+
+Without a torque from outside, J·ω stays:
+
+<Diagram draw="whirl" args={{J:'1',m:'2',r:'0.9',to:'0.3',w:'3'}} />
+
+**Example 2.** J falls from 1 + 2 × 2 × 0.81 = 4.24 to 1 + 2 × 2 × 0.09 = 1.36. ω grows from 3 to 3 × 4.24/1.36 = **9.35 rad/s**. The energy also grows. The arms do this work.
+
+<Ask id="P02-05.q31" />
+
+### Common mistakes
+
+- Turns or degrees used in formulas that need radians.
+- m·g taken as the rope force while the weight speeds up.
+- J·ω kept although a motor or a brake acts.

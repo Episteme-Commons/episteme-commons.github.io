@@ -1,0 +1,53 @@
+---
+minutes: 55
+goals:
+  - Explain tops and gyros with vectors.
+  - Derive why angular momentum stays.
+  - Discuss real cases: wheels, cats, stars.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A vector
+
+Angular momentum has a direction: along the axis, by the right-hand rule. The law is
+
+<Math tex={String.raw`\vec M=\frac{d\vec L}{dt}`} display={true}/>
+
+A torque along the axis changes the size of L. A torque **at a right angle** changes only its direction.
+
+<Ask id="P02-05.q56" />
+
+### The slow circle of a top
+
+The weight gives the torque m·g·s·sin θ. The tip of L moves on a circle with radius L·sin θ. So
+
+<Math tex={String.raw`\Omega=\frac{m\,g\,s}{J\,\omega}`} display={true}/>
+
+- θ cancels.
+- A faster top moves round more slowly.
+- When friction slows the top, Ω grows and it falls.
+
+<Ask id="P02-05.q57" />
+
+**Example.** A turbine rotor of a ship: J·ω = 2·10⁵ kg·m²/s. The ship turns with 0.03 rad/s. The bearings must carry 6 kN·m, up and down, while the ship turns to the side.
+
+### Why it stays
+
+Two inner forces lie on the same line and have the same lever, so their torques cancel. The deeper reason: space has no preferred direction. In the same way, momentum belongs to "no preferred place" and energy to "no preferred time".
+
+<Diagram draw="whirl" args={{J:'0.2',m:'1',r:'1',to:'0.1',w:'1'}} />
+
+### Three axes
+
+Each body has three main axes. Turning about the axis with the smallest or the largest J is stable. About the middle one, it tumbles. Throw a book with a spin about its three axes and see it. Real satellites lose energy inside, so they end up turning about the axis with the **largest** J.
+
+### Interview questions
+
+Answer aloud first.
+
+- A raw and a boiled egg spin. How do you tell them apart? <br/>**Idea:** stop them for a moment; the liquid in the raw one turns on and starts it again.
+- Why do helicopters have a tail rotor? <br/>**Idea:** the torque on the main rotor has a partner on the body.
+- Why does a flywheel have its mass at the rim, and what limits it? <br/>**Idea:** J ~ r²; the stress grows with ρ·v², so the strength per density decides.
+- Does friction help or brake a wheel that is driven? <br/>**Idea:** it points forwards on the driven wheel, backwards on a free one.
