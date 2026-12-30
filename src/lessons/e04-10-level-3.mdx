@@ -1,0 +1,74 @@
+---
+minutes: 75
+goals:
+  - Rate turbines, heat exchangers and mixers with exergy.
+  - See how the gap in a heat exchanger sets the loss.
+  - Find the exergy of flue gas, ice and vacuum.
+  - Avoid the usual traps with T₀.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Lost exergy leaves as heat
+
+Energy does not vanish. If an engine loses 10 kJ of possible work, the river gets 10 kJ more heat.
+
+<Ask id="E04-10.q45" />
+
+### Turbine: two efficiencies
+
+- **Isentropic:** compares with the ideal turbine to the same pressure.
+- **Second-law:** compares with the best work between the same two states.
+
+The second one is a little higher, because the hot outlet still holds exergy.
+
+**Example 1.** Air from 1100 K to 700 K, pressure falls to 1/6, T₀ = 300 K.
+
+1. Work: 1.005 × 400 = 402 kJ/kg.
+2. Δs = 1.005·ln(700/1100) + 0.287·ln 6 = −0.454 + 0.514 = 0.060.
+3. Destroyed: 18 kJ/kg. η = 402/420 = **96%**.
+4. Isentropic: T₂ₛ = 1100/6<sup>0.286</sup> = 659 K, so 400/441 = 91%.
+
+### Heat exchanger: the gap is the loss
+
+No energy is lost in a good exchanger. Still, exergy goes down, because heat falls over a gap.
+
+For a small gap ΔT at the temperature T, each kJ of heat destroys about T₀·ΔT/T². So the same gap is
+
+- harmless at 1000 K
+- bad at 300 K
+- terrible at 100 K
+
+**Opposite flow** keeps the gap small everywhere. With equal heat capacities, the gap is constant.
+
+### Mixing
+
+<Ask id="E04-10.q44" />
+
+Mixing hot and cold is a heat exchanger with no wall. It destroys much. If you need lukewarm water, do not heat it to 90 °C first.
+
+### Exergy of a flame
+
+The fuel is nearly pure exergy. The gas of a flame holds only 1 − T₀·ln(T/T₀)/(T − T₀) of its energy as exergy. For 2000 K, this is 67%.
+
+**Example 2.** Chain of a steam plant, per 100 kJ of fuel exergy (typical values):
+
+| Step | Destroyed |
+| --- | --- |
+| Burning | 30 |
+| Heat from flame to steam | 20 |
+| Chimney | 4 |
+| Turbine, pumps, pipes | 6 |
+| Condenser | 3 |
+| Electric energy | 37 left |
+
+The boiler side causes half of the loss. The condenser gives off half of the **energy**, but hardly any exergy.
+
+### Exam traps
+
+- T₀ is the temperature of the surroundings, not of the cold fluid in the exchanger.
+- “Irreversibility”, “lost work” and “destroyed exergy” are the same thing: T₀·S<sub>gen</sub>.
+- “Availability” is an old word for exergy.
+- For heat **out** of a hot body with changing T, use the mean temperature ΔT/ln(T₂/T₁).
+- In a steady flow, use (h − T₀·s). The dead state cancels in differences.

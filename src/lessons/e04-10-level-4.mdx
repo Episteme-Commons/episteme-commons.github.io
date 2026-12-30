@@ -1,0 +1,61 @@
+---
+minutes: 65
+goals:
+  - Use exergy to judge prices, plants and new ideas.
+  - Explain why low temperatures are so costly.
+  - Find the best size of a machine, not only the smallest loss.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Quality has a price
+
+<Ask id="E04-10.q56" />
+
+| Source | Exergy/energy |
+| --- | --- |
+| Electric energy, motion | 100% |
+| Natural gas, coal | about 100% |
+| Heat at 600 °C | 66% |
+| Heat at 100 °C | 21% |
+| Hot water of 60 °C, cooled to 20 °C | 6% |
+
+(T₀ = 20 °C.)
+
+Heating houses with gas uses a source of 100% for a need of about 7%. The first-law efficiency of the boiler is 95%, the second-law efficiency about 5 to 7%. This gap is the reason for heat pumps and for heat from power stations.
+
+### Separation
+
+Mixing is easy, separation costs work. The least work for one mole out of a mixture is
+
+<Math tex={String.raw`W_{min}=R\,T_0\,\ln\frac1x`} display={true}/>
+
+<Ask id="E04-10.q57" />
+
+This formula tells you which ideas have a chance. **Enriching uranium** needs only a tiny amount of ideal work. But the two kinds of atoms are so alike that real plants need many thousand times more. A centrifuge needs about 50 times less energy than the old method with membranes.
+
+### Cold is precious
+
+At 20 K, friction of 1 kJ costs 15 kJ of work. So in very cold plants:
+
+- gaps in heat exchangers are 1 to 3 K, not 20 K
+- pipes are wide and smooth
+- the last expansion runs through a turbine, not through a valve
+- each watt that leaks in is counted
+
+### The best is not the smallest loss
+
+A larger heat exchanger destroys less but costs more. The sum of the cost of the machine and the cost of the lost exergy has a minimum. Engineers call this method **thermoeconomics**. It asks for each part: does one more square metre pay for itself?
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Energy crisis or exergy crisis?** Energy is never used up. What runs out is exergy: fuel, height, difference. “Saving energy” really means destroying less exergy.
+2. **The condenser throws away half of the energy. Should we improve it?** Hardly. Its heat has 35 °C and holds only a few percent of exergy. Improve the boiler and the steam temperature.
+3. **Can the second-law efficiency be 100%?** Only for an ideal process without gaps and friction. It would be endlessly slow.
+4. **Why is a throttle valve still used, if it destroys exergy?** It is cheap, small and safe. In a refrigerator, the loss is small, and a turbine for wet fluid would cost more than it saves.
+5. **Is a nuclear reactor bad in exergy terms?** Splitting atoms could give extremely hot heat. The fuel rods make it a coolant of about 300 °C. So most of the exergy is lost before the turbine. Reactors with gas or liquid metal lose less.
+6. **What does T₀ mean on the Moon or in space?** There is no air. A machine can only radiate heat. The best T₀ follows from the size of the radiator, not from the 3 K of space.

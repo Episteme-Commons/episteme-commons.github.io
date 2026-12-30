@@ -9470,7 +9470,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "secondlaw.heat-engine",
@@ -9490,7 +9490,8 @@
         "thermo-first-law",
         "physics-first-law",
         "physics-heat",
-        "thermo-state"
+        "thermo-state",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -9546,7 +9547,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The proof of the Carnot principles and the thermodynamic temperature scale are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -10035,7 +10036,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 275,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "exergy.exergy",
@@ -10051,7 +10052,8 @@
         "urieli-exergy",
         "mit-availability",
         "thermo-carnot",
-        "thermo-entropy"
+        "thermo-entropy",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -10105,7 +10107,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The exergy of fuels and of mixtures, and the full exergy balance of a closed system, are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
