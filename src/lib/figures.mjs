@@ -765,6 +765,48 @@ function wetCloth(rh){
  return {svg,label:'A wet cloth in warm air. Arrows show heat that comes in and vapour that leaves. Both shrink when the air gets more humid.',rows:[['Temperature of the cloth',num(T,1)+' °C'],['Colder than the air by',num(30-T,1)+' K'],['Water lost, 1 m² in one hour',num(ev,0)+' g']],text:rh===100?'The air is full of vapour: no evaporation and no cooling.':rh<=30?'Dry air: strong evaporation makes the cloth very cold.':'More humidity: less evaporation, and the cloth gets warmer.'};
 }
 
+function wheelWave(d){
+ const t=d*Math.PI/180,c=Math.cos(t),s=Math.sin(t),cx=95,cy=130,R=70,x=cx+R*c,y=cy-R*s,X=a=>205+a*.6,p=[],o=((180-d)%360+360)%360;for(let a=0;a<=360;a+=5)p.push([X(a),cy-R*Math.sin(a*Math.PI/180)]);
+ let svg=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+line(10,cy,180,cy,'var(--muted)',1.5)+line(cx,45,cx,215,'var(--muted)',1.5)+line(cx,cy,x,y,'var(--ink)',4)+line(x,y,x,cy,'var(--warm)',5)+line(cx,cy,x,cy,'var(--accent)',5)+`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="var(--warm)"/>`;
+ svg+=line(205,cy,430,cy,'var(--ink)',2)+line(205,50,205,210,'var(--ink)',2)+`<path d="${path(p)}" fill="none" stroke="var(--warm)" stroke-width="4"/>`+line(x,y,X(d),y,'var(--muted)',1.5,'stroke-dasharray="4 4"')+`<circle cx="${X(d).toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="var(--warm)"/>`+text(214,46,'height = sin θ','start')+text(X(180),232,'180°')+text(X(360)-4,232,'360°')+text(cx,238,'radius 1');
+ return {svg,label:'A point on a circle of radius 1. Its height is drawn against the angle and gives a sine wave.',rows:[['cos θ (blue)',num(c,3)],['sin θ (red)',num(s,3)],['Same sine at',Math.abs(o-d)<1e-9?'no other angle':num(o,0)+'°']],text:d%90===0?'The point is on an axis: one of the two values is zero.':d<90?'First quarter: both values are positive.':d<180?'Second quarter: the point is on the left, so the cosine is negative.':d<270?'Third quarter: both values are negative.':'Fourth quarter: the point is low, so the sine is negative.'};
+}
+
+function damper(b){
+ const k=4,D=b*b-16,y=t=>{if(Math.abs(D)<1e-9)return (1+2*t)*Math.exp(-2*t);if(D<0){const a=-b/2,w=Math.sqrt(-D)/2;return Math.exp(a*t)*(Math.cos(w*t)-a/w*Math.sin(w*t))}const q=Math.sqrt(D),r=(-b+q)/2,s=(-b-q)/2;return (s*Math.exp(r*t)-r*Math.exp(s*t))/(s-r)},X=t=>160+t*45,Y=v=>140-v*80,p=[];let low=0;for(let t=0;t<=6.001;t+=.04){p.push([X(t),Y(y(t))]);low=Math.min(low,y(t))}
+ const spring=[[60,40]];for(let i=0;i<9;i++)spring.push([i%2?44:76,48+i*8]);spring.push([60,120]);
+ let svg=line(30,40,120,40,'var(--ink)',5)+`<path d="${path(spring)}" fill="none" stroke="var(--accent)" stroke-width="4"/>`+line(98,40,98,78,'var(--ink)',3)+`<rect x="88" y="${b?72:74}" width="20" height="26" fill="var(--muted)" fill-opacity="${(b/6*.9).toFixed(2)}" stroke="var(--ink)" stroke-width="3"/>`+line(98,98,98,120,'var(--ink)',3)+`<rect x="40" y="120" width="76" height="40" fill="var(--warm)" fill-opacity=".6" stroke="var(--ink)" stroke-width="3"/>`+text(78,145,'1 kg')+text(78,186,'spring 4 N/m');
+ svg+=line(160,140,435,140,'var(--ink)',2)+line(160,50,160,225,'var(--ink)',2)+`<path d="${path(p)}" fill="none" stroke="var(--warm)" stroke-width="4"/>`+text(170,46,'displacement','start')+text(X(6)-6,160,'6 s');
+ const root=D<-1e-9?`${num(-b/2,2)} ± ${num(Math.sqrt(-D)/2,2)} i`:D>1e-9?`${num((-b+Math.sqrt(D))/2,2)} and ${num((-b-Math.sqrt(D))/2,2)}`:'−2, twice';
+ return {svg,label:'A weight on a spring with a damper, and a curve of its displacement after it is let go.',rows:[['b² − 4mk',num(D,2)],['Roots',root],['Swings past the middle by',num(-low*100,0)+'%']],text:b===0?'No damping: it swings for ever.':D<-1e-9?'Underdamped: it swings and fades.':D>1e-9?'Overdamped: it creeps back, and more damping makes it slower.':'Critical damping: the fastest return without swinging.'};
+}
+
+function stringModes(n){
+ const L=.65,v=286,lam=2*L/n,f=n*v/2/L,X=s=>40+s*390,y0=130,A=62,top=[],low=[],mid=[];for(let i=0;i<=120;i++){const s=i/120,h=A*Math.sin(n*Math.PI*s);top.push([X(s),y0-h]);low.push([X(s),y0+h]);mid.push([X(s),y0-h*.4])}
+ let svg=line(40,60,40,200,'var(--ink)',6)+line(430,60,430,200,'var(--ink)',6)+`<path d="${path(top)}" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="${path(low)}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="7 5"/><path d="${path(mid)}" fill="none" stroke="var(--muted)" stroke-width="2"/>`;
+ for(let i=0;i<=n;i++)svg+=`<circle cx="${X(i/n).toFixed(1)}" cy="${y0}" r="6" fill="var(--warm)"/>`;
+ svg+=text(235,36,n===1?'one half wave':n+' half waves')+text(235,232,'red points: nodes, they never move');
+ return {svg,label:'A string between two walls that swings with a whole number of half waves. Red points mark the nodes.',rows:[['Wavelength',num(lam*100,1)+' cm'],['Frequency',num(f,0)+' Hz'],['Nodes, with both ends',String(n+1)]],text:n===1?'The lowest tone: only half a wave fits on the string.':n===2?'Twice the frequency: the same note, one octave higher.':'More half waves: a shorter wave and a higher tone.'};
+}
+
+function fourBar(c){
+ const g=100,b=80,r=70,ok=c+g<=b+r,ang=(p,q,o)=>Math.acos((p*p+q*q-o*o)/(2*p*q)),S=1.4,ax=135,ay=160,dx=ax+g*S;
+ const place=(t)=>{const B=[c*Math.cos(t),c*Math.sin(t)],d=Math.hypot(g-B[0],B[1]),u=Math.atan2(-B[1],g-B[0]),e=Math.acos(Math.max(-1,Math.min(1,(d*d+b*b-r*r)/(2*d*b))));return [B,[B[0]+b*Math.cos(u+e),B[1]+b*Math.sin(u+e)]]};
+ const draw=([B,C],o)=>`<g opacity="${o}">`+line(ax,ay,ax+B[0]*S,ay-B[1]*S,'var(--warm)',8)+line(ax+B[0]*S,ay-B[1]*S,ax+C[0]*S,ay-C[1]*S,'var(--ink)',6)+line(ax+C[0]*S,ay-C[1]*S,dx,ay,'var(--accent)',8)+[B,C].map(p=>`<circle cx="${(ax+p[0]*S).toFixed(1)}" cy="${(ay-p[1]*S).toFixed(1)}" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>`).join('')+'</g>';
+ let svg=`<circle cx="${ax}" cy="${ay}" r="${c*S}" fill="none" stroke="var(--warm)" stroke-width="2" stroke-dasharray="5 5"/>`,swing,turn='all the way';
+ if(ok){const a1=ang(g,r,b+c),a2=ang(g,r,b-c);swing=(a1-a2)*180/Math.PI;svg+=draw(place(ang(g,b+c,r)),.35)+draw(place(ang(g,b-c,r)+Math.PI),.35);turn='all the way'}
+ else{const m=ang(g,c,b+r);turn='only '+num(2*m*180/Math.PI,0)+'°';svg+=draw(place(m),.35)}
+ svg+=draw(place(1.1),1)+line(ax,ay,dx,ay,'var(--muted)',3)+`<path d="M${ax} ${ay}l-11 18h22ZM${dx} ${ay}l-11 18h22Z" fill="var(--muted)" stroke="var(--ink)" stroke-width="2"/>`+text(dx+18,ay+14,'rocker','start')+text(ax,270,'motor side');
+ return {svg,label:'A linkage of four bars. The short bar at the motor turns, and the bar on the right swings. Pale bars show the end positions.',rows:[['Shortest + longest',c+' + 100 = '+(c+100)+' mm'],['The other two','80 + 70 = 150 mm'],['The crank can turn',turn],['The rocker swings by',ok?num(swing,0)+'°':'—']],text:c<50?'Grashof holds: the crank turns fully and the rocker swings.':c===50?'The limit: all bars can fall into one line, and the motion is not certain there.':'Grashof fails: the motor jams before a full turn.'};
+}
+
+function pistonCrank(d){
+ const r=.05,l=.15,w=100*Math.PI,t=d*Math.PI/180,q=a=>{const s=Math.sin(a),c=Math.cos(a),z=Math.sqrt(l*l-r*r*s*s);return {x:r+l-r*c-z,v:r*w*s*(1+r*c/z),a:r*w*w*(c+r*(c*c-s*s)/z+r**3*s*s*c*c/z**3)}},m=q(t),ax=100,ay=205,S=560,px=ax+r*S*Math.sin(t),py=ay-r*S*Math.cos(t),top=ay-(r+l)*S+m.x*S,X=a=>215+a*.6,p=[];for(let a=0;a<=360;a+=5)p.push([X(a),130-q(a*Math.PI/180).v*4.4]);
+ let svg=`<path d="M70 58V150M130 58V150" stroke="var(--ink)" stroke-width="5"/><path d="M70 58H130" stroke="var(--ink)" stroke-width="5"/><circle cx="${ax}" cy="${ay}" r="${r*S}" fill="none" stroke="var(--muted)" stroke-width="2"/>`+`<rect x="74" y="${(top-16).toFixed(1)}" width="52" height="30" fill="var(--accent)" fill-opacity=".55" stroke="var(--ink)" stroke-width="3"/>`+line(ax,top,px,py,'var(--ink)',6)+line(ax,ay,px,py,'var(--warm)',8)+`<circle cx="${ax}" cy="${ay}" r="6" fill="var(--ink)"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>`;
+ svg+=line(215,130,440,130,'var(--ink)',2)+line(215,45,215,215,'var(--ink)',2)+`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="${X(d).toFixed(1)}" cy="${(130-m.v*4.4).toFixed(1)}" r="7" fill="var(--warm)"/>`+text(224,42,'speed of the piston','start')+text(X(180)-6,236,'crank angle 0 to 360°');
+ return {svg,label:'A piston in a cylinder, driven by a crank with a rod. A curve shows the speed of the piston over one turn.',rows:[['Way from the top',num(m.x*1000,1)+' mm'],['Speed',num(Math.abs(m.v)<.005?0:m.v,1)+' m/s'],['Acceleration',num(m.a,0)+' m/s²']],text:d===0||d===360?'Top: the piston stands still, but its acceleration is at its largest.':d===180?'Bottom: it stands still again, with half the acceleration of the top.':Math.abs(m.v)>16?'Close to its greatest speed: hardly any acceleration here.':m.v*m.a>0?'The piston gets faster.':'The piston gets slower.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -838,6 +880,11 @@ export const figures={
  'E06-07':{title:'Put shiny sheets between two plates',control:'Number of sheets',min:0,max:4,step:1,start:0,unit:'',draw:shields},
  'E06-08':{title:'Make a cooler larger',control:'Area',min:2,max:40,step:2,start:6,unit:'m²',draw:cooler},
  'E06-09':{title:'Follow the boiling curve',control:'Wall hotter than the boiling point by',min:5,max:300,step:5,start:10,unit:'K',draw:boilCurve},
- 'E06-10':{title:'Dry a wet cloth',control:'Humidity of the air',min:0,max:100,step:10,start:50,unit:'%',draw:wetCloth}
+ 'E06-10':{title:'Dry a wet cloth',control:'Humidity of the air',min:0,max:100,step:10,start:50,unit:'%',draw:wetCloth},
+ 'M02-03':{title:'Turn the wheel',control:'Angle θ',min:0,max:360,step:15,start:45,unit:'°',draw:wheelWave},
+ 'M03-09':{title:'Set the damper',control:'Damping b',min:0,max:8,step:.5,start:1,unit:'N·s/m',draw:damper},
+ 'P02-06':{title:'Fit waves on a guitar string',control:'Number of half waves',min:1,max:6,step:1,start:1,unit:'',draw:stringModes},
+ 'E07-01':{title:'Make the crank longer',control:'Length of the crank',min:20,max:65,step:5,start:20,unit:'mm',draw:fourBar},
+ 'E07-02':{title:'Turn an engine at 3000 rev/min',control:'Crank angle from the top',min:0,max:360,step:15,start:45,unit:'°',draw:pistonCrank}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

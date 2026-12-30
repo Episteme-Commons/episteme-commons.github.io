@@ -1,0 +1,99 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What has a triangle to do with a wheel?
+
+In a right triangle, an angle stops at 90°. But a wheel turns on and on. So we need a sine for **every** angle.
+
+Draw a circle with radius 1 around the origin. Start on the right and turn against the clock by the angle θ. You reach a point. Its coordinates are the definition:
+
+<Math tex={String.raw`x=\cos\theta\qquad y=\sin\theta`} display={true}/>
+
+For angles below 90°, this is the old triangle. For larger angles, x and y can be negative.
+
+<Ask id="M02-03.q01" />
+
+| Quarter | Angle | cos | sin |
+| --- | --- | --- | --- |
+| 1 | 0 to 90° | + | + |
+| 2 | 90 to 180° | − | + |
+| 3 | 180 to 270° | − | − |
+| 4 | 270 to 360° | + | − |
+
+After a full turn you are back at the same point. So sine and cosine **repeat every 360°**, or 2π rad. That is their **period**.
+
+### Why does a turning wheel make a wave?
+
+Follow only the height of the point while the wheel turns. Draw it against the angle. You get the sine wave.
+
+<Explore id="M02-03" />
+
+<Ask id="M02-03.q02" />
+
+A line at half height cuts the wave **twice** in each turn. So sin θ = 0.5 has two solutions: 30° and 180° − 30° = 150°. Your calculator shows only the first. **Always look for the second one.**
+
+### How do you read a wave?
+
+Most waves in engineering have the form
+
+<Math tex={String.raw`y=A\sin(Bt+\varphi)+D`} display={true}/>
+
+- **A** is the amplitude: the distance from the middle to the top.
+- **B** sets how fast it repeats. The period is T = 2π/B.
+- **φ** is the phase. It shifts the wave to the left by φ/B.
+- **D** is the middle line.
+
+<Ask id="M02-03.q03" />
+
+If t is a time, B is the angular frequency ω in rad/s. The number of cycles per second is the frequency f = 1/T = ω/2π, in hertz.
+
+**Quick method:** middle = (top + bottom)/2. Amplitude = (top − bottom)/2.
+
+### Which identities are worth knowing?
+
+An **identity** is true for every angle. Three are enough for a long time.
+
+**1. Pythagoras on the circle.** The radius is 1:
+
+<Math tex={String.raw`\sin^2\theta+\cos^2\theta=1`} display={true}/>
+
+<Ask id="M02-03.q04" />
+
+**2. The sum of two angles.**
+
+<Math tex={String.raw`\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta`} display={true}/>
+
+<Math tex={String.raw`\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta`} display={true}/>
+
+**Be careful:** sin(α + β) is not sin α + sin β. Test it with 90° + 90°: the left side is 0, the right side would be 2.
+
+**3. The double angle.** Put β = α:
+
+<Math tex={String.raw`\sin2\alpha=2\sin\alpha\cos\alpha\qquad\cos2\alpha=1-2\sin^2\alpha`} display={true}/>
+
+Read the last one backwards: sin²α = (1 − cos 2α)/2. The square of a sine is a wave with **twice the frequency** and a mean of ½. This is why the average power in an electric heater is half of its peak.
+
+<Ask id="M02-03.q05" />
+
+### Can two waves make one?
+
+Yes. If both have the same frequency, the sum is again one wave:
+
+<Math tex={String.raw`a\cos\theta+b\sin\theta=R\cos(\theta-\delta)\qquad R=\sqrt{a^2+b^2}\quad\tan\delta=\frac ba`} display={true}/>
+
+It is the same as adding two arrows that stand at a right angle. The amplitudes add up like arrows, not like plain numbers. You need this for vibrations.
+
+### Worked engineering example
+
+A big wheel has a radius of 20 m. Its axle is 22 m above the ground. It turns once in 120 s. You get in at the bottom. How high are you after 40 s? When are you at 32 m for the first time?
+
+1. **Middle and amplitude:** D = 22 m, A = 20 m.
+2. **Angular frequency:** ω = 2π/120 = 0.0524 rad/s. This is 3° per second.
+3. **Start:** at t = 0 you are at the lowest point, so use −cos: h = 22 − 20 cos(3°·t).
+4. **After 40 s:** the angle is 120° and cos 120° = −0.5. So h = 22 + 10 = **32 m**.
+5. **First time at 32 m:** that was it, 40 s. The second time is at the angle 360° − 120° = 240°, after **80 s**.
+
+**Check:** the top is at 22 + 20 = 42 m, after half a turn. Both times lie at the same distance from it. Good.
+
+For more, see OpenStax on [sine and cosine graphs](https://openstax.org/books/algebra-and-trigonometry-2e/pages/8-key-concepts) and on [identities](https://openstax.org/books/algebra-and-trigonometry-2e/pages/9-key-concepts).

@@ -2398,6 +2398,188 @@
       }
     },
     {
+      "id": "M02-03",
+      "title": "Trigonometric functions and identities",
+      "prerequisites": [
+        "M02-02",
+        "M01-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "angle.unit-circle",
+        "wave.sinusoid",
+        "angle.identities"
+      ],
+      "revisited_concepts": [
+        "angle.ratios",
+        "geometry.pythagoras",
+        "function.graph"
+      ],
+      "source_ids": [
+        "trig-key",
+        "trig-graphs",
+        "trig-identities",
+        "trig-right-triangle",
+        "algebra-functions"
+      ],
+      "outcomes": [
+        {
+          "id": "M02-03.circle",
+          "action": "Find sine and cosine of any angle on the unit circle.",
+          "level": "explain",
+          "evidence_task": "Explain the signs and both solutions for one value.",
+          "concept_ids": [
+            "angle.unit-circle"
+          ]
+        },
+        {
+          "id": "M02-03.wave",
+          "action": "Read and write a sine wave.",
+          "level": "apply",
+          "evidence_task": "Write the formula of one measured wave.",
+          "concept_ids": [
+            "wave.sinusoid"
+          ]
+        },
+        {
+          "id": "M02-03.identities",
+          "action": "Use three identities to simplify and check.",
+          "level": "apply",
+          "evidence_task": "Simplify one expression and test it with numbers.",
+          "concept_ids": [
+            "angle.identities"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Algebra and Trigonometry 2e, key concepts of chapters 8 and 9; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The proofs of the sum formulas, the secant family and general triangles are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "What does a triangle have to do with a turning wheel?",
+        "explanation_ref": "src/lessons/m02-03.mdx",
+        "visual_model": "Interactive unit circle that draws a sine wave.",
+        "equations_and_assumptions": "x = cos θ and y = sin θ on the unit circle. y = A sin(Bt + φ) + D with T = 2π/B.",
+        "worked_example": "A big wheel with one turn in 120 s lifts you to 32 m after 40 s.",
+        "exercises": [
+          {
+            "id": "m02-03.exercise.1",
+            "prompt": "Find all angles between 0° and 360° with cos θ = −0.5. Explain with the unit circle. Note: cos 60° = 0.5.",
+            "hints": [
+              "Where is x negative?",
+              "The two points lie mirrored at the x-axis."
+            ],
+            "solution": "x = −0.5 is on the left side. 180° − 60° = 120° and 180° + 60° = 240°. Mastery: both angles and the reason from the circle.",
+            "outcome_ids": [
+              "M02-03.circle"
+            ]
+          },
+          {
+            "id": "m02-03.exercise.2",
+            "prompt": "The temperature in a hall is lowest at 4 h with 14 °C and highest at 16 h with 22 °C. Write it as a cosine wave with the time t in hours. What is the temperature at 10 h?",
+            "hints": [
+              "Middle and amplitude first.",
+              "The period is 24 h. A cosine starts at its top."
+            ],
+            "solution": "Middle 18 °C, amplitude 4 K, ω = 2π/24 per hour. T = 18 + 4 cos(2π(t − 16)/24). At 10 h: the angle is −90°, so T = 18 °C. Mastery: the four numbers and the check at one more time.",
+            "outcome_ids": [
+              "M02-03.wave"
+            ]
+          },
+          {
+            "id": "m02-03.exercise.3",
+            "prompt": "The power in a resistor is P = RI² with I = I₀ sin ωt. Use an identity to find the average power and the frequency of P.",
+            "hints": [
+              "sin²α = (1 − cos 2α)/2.",
+              "A cosine averages to zero."
+            ],
+            "solution": "P = RI₀²(1 − cos 2ωt)/2. The average is RI₀²/2, and P has twice the frequency of the current. Mastery: the identity, the average and the frequency.",
+            "outcome_ids": [
+              "M02-03.identities"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m02-03.recall.1",
+            "prompt": "How does the unit circle define sine and cosine?",
+            "answer": "They are the y and the x of the point at the angle θ.",
+            "outcome_ids": [
+              "M02-03.circle"
+            ]
+          },
+          {
+            "id": "m02-03.recall.2",
+            "prompt": "Which other angle has the same sine as θ?",
+            "answer": "180° − θ.",
+            "outcome_ids": [
+              "M02-03.circle"
+            ]
+          },
+          {
+            "id": "m02-03.recall.3",
+            "prompt": "How do you get the period from sin(Bt)?",
+            "answer": "T = 2π/B.",
+            "outcome_ids": [
+              "M02-03.wave"
+            ]
+          },
+          {
+            "id": "m02-03.recall.4",
+            "prompt": "How do you find the amplitude of a measured wave?",
+            "answer": "Half of the distance from bottom to top.",
+            "outcome_ids": [
+              "M02-03.wave"
+            ]
+          },
+          {
+            "id": "m02-03.recall.5",
+            "prompt": "What is sin 2α?",
+            "answer": "2 sin α cos α.",
+            "outcome_ids": [
+              "M02-03.identities"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how a turning wheel makes a sine wave. Mastery: the circle of radius 1, the height against the angle, the period, and why each height comes twice.",
+        "limitations": "Angles in radians in B and ω.",
+        "connection_ids": [
+          "edge.463",
+          "edge.464",
+          "edge.465",
+          "edge.466",
+          "edge.467",
+          "edge.470",
+          "edge.478"
+        ]
+      }
+    },
+    {
       "id": "M02-04",
       "title": "Cartesian coordinates and vectors",
       "prerequisites": [
@@ -4423,6 +4605,190 @@
       }
     },
     {
+      "id": "M03-09",
+      "title": "Second-order ordinary differential equations",
+      "prerequisites": [
+        "M03-08",
+        "M02-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "ode.characteristic",
+        "ode.damping-cases",
+        "ode.particular-solution",
+        "ode.boundary-value"
+      ],
+      "revisited_concepts": [
+        "ode.equation",
+        "ode.initial-value",
+        "ode.steady-state",
+        "wave.sinusoid"
+      ],
+      "source_ids": [
+        "calc3-second-order",
+        "calculus-ode",
+        "trig-graphs"
+      ],
+      "outcomes": [
+        {
+          "id": "M03-09.roots",
+          "action": "Solve a linear equation with constant coefficients.",
+          "level": "apply",
+          "evidence_task": "Solve one free equation with two starting values.",
+          "concept_ids": [
+            "ode.characteristic"
+          ]
+        },
+        {
+          "id": "M03-09.cases",
+          "action": "Tell the kind of motion from the roots.",
+          "level": "explain",
+          "evidence_task": "Explain three motions with b² − 4mk.",
+          "concept_ids": [
+            "ode.damping-cases"
+          ]
+        },
+        {
+          "id": "M03-09.forced",
+          "action": "Find the solution with a force from outside.",
+          "level": "apply",
+          "evidence_task": "Find one steady state and name the transient part.",
+          "concept_ids": [
+            "ode.particular-solution",
+            "ode.boundary-value"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Calculus Volume 3, key concepts of chapter 7; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Variable coefficients, variation of parameters and series solutions are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why do things swing at all?",
+        "explanation_ref": "src/lessons/m03-09.mdx",
+        "visual_model": "Interactive weight on a spring with a damper that you can change.",
+        "equations_and_assumptions": "my″ + by′ + ky = F(t). mr² + br + k = 0.",
+        "worked_example": "A door closer with r = −1 ± 2i overshoots its steady state of 2 m by 0.4 m.",
+        "exercises": [
+          {
+            "id": "m03-09.exercise.1",
+            "prompt": "Solve y″ + 5y′ + 6y = 0 with y(0) = 1 and y′(0) = 0. Check your result.",
+            "hints": [
+              "r² + 5r + 6 = (r + 2)(r + 3).",
+              "C₁ + C₂ = 1 and −2C₁ − 3C₂ = 0."
+            ],
+            "solution": "y = 3e^(−2t) − 2e^(−3t). Check: y(0) = 1, y′(0) = −6 + 6 = 0. Mastery: both roots, both constants and the check.",
+            "outcome_ids": [
+              "M03-09.roots"
+            ]
+          },
+          {
+            "id": "m03-09.exercise.2",
+            "prompt": "A weight of 2 kg hangs on a spring of 50 N/m. Describe the motion for b = 0, 12, 20 and 30 N·s/m.",
+            "hints": [
+              "4mk = 400.",
+              "Compare b² with 400."
+            ],
+            "solution": "b = 0: swings for ever with ω = 5 rad/s. 12: 144 < 400, swings and fades. 20: critical. 30: 900 > 400, creeps back. Mastery: four right cases with the comparison.",
+            "outcome_ids": [
+              "M03-09.cases"
+            ]
+          },
+          {
+            "id": "m03-09.exercise.3",
+            "prompt": "Find the general solution of y″ + 2y′ + y = 3e^(2t). Which part is the transient one?",
+            "hints": [
+              "r = −1 twice.",
+              "Guess Ae^(2t): 4A + 4A + A = 3."
+            ],
+            "solution": "y = (C₁ + C₂t)e^(−t) + e^(2t)/3. The part with C₁ and C₂ dies out. Mastery: the double root, A = 1/3 and the right name.",
+            "outcome_ids": [
+              "M03-09.forced"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m03-09.recall.1",
+            "prompt": "How do you get the characteristic equation?",
+            "answer": "Put in e^(rt): y″ becomes r², y′ becomes r, y becomes 1.",
+            "outcome_ids": [
+              "M03-09.roots"
+            ]
+          },
+          {
+            "id": "m03-09.recall.2",
+            "prompt": "What does b² − 4mk decide?",
+            "answer": "Whether the motion creeps, is critical, or swings.",
+            "outcome_ids": [
+              "M03-09.cases"
+            ]
+          },
+          {
+            "id": "m03-09.recall.3",
+            "prompt": "What do the two parts of α ± iβ mean?",
+            "answer": "α sets how fast it fades, β how fast it swings.",
+            "outcome_ids": [
+              "M03-09.cases"
+            ]
+          },
+          {
+            "id": "m03-09.recall.4",
+            "prompt": "Which part of the solution dies out?",
+            "answer": "The free part, if there is damping.",
+            "outcome_ids": [
+              "M03-09.forced"
+            ]
+          },
+          {
+            "id": "m03-09.recall.5",
+            "prompt": "What if the guess already solves the free equation?",
+            "answer": "Multiply it by t.",
+            "outcome_ids": [
+              "M03-09.forced"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you see from three numbers m, b and k whether a door slams. Mastery: the characteristic equation, b² − 4mk, the three cases and the critical damping.",
+        "limitations": "Linear equation, constant m, b and k.",
+        "connection_ids": [
+          "edge.468",
+          "edge.469",
+          "edge.470",
+          "edge.471",
+          "edge.472",
+          "edge.474",
+          "edge.477",
+          "edge.480"
+        ]
+      }
+    },
+    {
       "id": "P02-01",
       "title": "Motion, velocity and acceleration",
       "prerequisites": [
@@ -5355,6 +5721,195 @@
           "edge.223",
           "edge.224",
           "edge.229"
+        ]
+      }
+    },
+    {
+      "id": "P02-06",
+      "title": "Oscillations and waves",
+      "prerequisites": [
+        "P02-03",
+        "M03-09"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "oscillation.simple-harmonic",
+        "oscillation.period",
+        "oscillation.resonance",
+        "wave.travelling",
+        "wave.standing"
+      ],
+      "revisited_concepts": [
+        "force.second-law",
+        "ode.characteristic",
+        "ode.particular-solution",
+        "wave.sinusoid"
+      ],
+      "source_ids": [
+        "physics-oscillations",
+        "physics-waves",
+        "physics-second-law",
+        "calc3-second-order",
+        "trig-graphs"
+      ],
+      "outcomes": [
+        {
+          "id": "P02-06.period",
+          "action": "Calculate the period and frequency of springs and pendulums.",
+          "level": "apply",
+          "evidence_task": "Find the natural frequency of one machine on springs.",
+          "concept_ids": [
+            "oscillation.simple-harmonic",
+            "oscillation.period"
+          ]
+        },
+        {
+          "id": "P02-06.motion",
+          "action": "Explain speed, force and energy during a swing, and resonance.",
+          "level": "explain",
+          "evidence_task": "Explain where speed and force are largest.",
+          "concept_ids": [
+            "oscillation.simple-harmonic",
+            "oscillation.resonance"
+          ]
+        },
+        {
+          "id": "P02-06.waves",
+          "action": "Use v = λf and the standing waves of a string.",
+          "level": "apply",
+          "evidence_task": "Find the lowest two frequencies of one string.",
+          "concept_ids": [
+            "wave.travelling",
+            "wave.standing"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, summaries of chapters 15 and 16; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The wave equation, reflection, the Doppler effect and vibration with damping in numbers are not covered. Vibration of machines has its own lesson.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a guitar string play only certain notes?",
+        "explanation_ref": "src/lessons/p02-06.mdx",
+        "visual_model": "Interactive string with a changing number of half waves.",
+        "equations_and_assumptions": "ω = √(k/m), T = 2π√(L/g), v = λf, f_n = nv/(2L).",
+        "worked_example": "A machine that sinks its springs by 4 mm has a natural frequency of 7.9 Hz.",
+        "exercises": [
+          {
+            "id": "p02-06.exercise.1",
+            "prompt": "A car body sinks by 25 cm when it is put on its springs. Find its natural frequency. Is it a comfortable value? (People like 1 to 1.5 Hz.) Note: √39.2 = 6.26.",
+            "hints": [
+              "ω² = g/δ.",
+              "f = ω/2π."
+            ],
+            "solution": "ω² = 9.81/0.25 = 39.2, so ω = 6.26 rad/s and f = 1.0 Hz. Yes, it is at the soft end. Mastery: the sink, ω, f and the judgement.",
+            "outcome_ids": [
+              "P02-06.period"
+            ]
+          },
+          {
+            "id": "p02-06.exercise.2",
+            "prompt": "A weight swings on a spring. Say for the middle and for the end: speed, force, acceleration, energy in the spring. What changes if the amplitude doubles?",
+            "hints": [
+              "a = −ω²x.",
+              "E = ½kA²."
+            ],
+            "solution": "Middle: largest speed, no force, no acceleration, no energy in the spring. End: the opposite. Double amplitude: double speed, force and acceleration, four times the energy, the same period. Mastery: both places and the five changes.",
+            "outcome_ids": [
+              "P02-06.motion"
+            ]
+          },
+          {
+            "id": "p02-06.exercise.3",
+            "prompt": "A string of 0.65 m carries waves with 286 m/s. Find its two lowest frequencies. The player presses the string so that only 0.52 m can swing. Which lowest tone sounds now?",
+            "hints": [
+              "λ = 2L for the lowest tone.",
+              "f = v/(2L)."
+            ],
+            "solution": "220 Hz and 440 Hz. With 0.52 m: 286/1.04 = 275 Hz. Mastery: the wavelength, both tones and the higher tone of the short string.",
+            "outcome_ids": [
+              "P02-06.waves"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "p02-06.recall.1",
+            "prompt": "What is the period of a weight on a spring?",
+            "answer": "2π√(m/k).",
+            "outcome_ids": [
+              "P02-06.period"
+            ]
+          },
+          {
+            "id": "p02-06.recall.2",
+            "prompt": "Does the period depend on the amplitude?",
+            "answer": "No, for a linear spring and for a pendulum with small angles.",
+            "outcome_ids": [
+              "P02-06.period"
+            ]
+          },
+          {
+            "id": "p02-06.recall.3",
+            "prompt": "What is resonance?",
+            "answer": "A large answer to a push at the natural frequency.",
+            "outcome_ids": [
+              "P02-06.motion"
+            ]
+          },
+          {
+            "id": "p02-06.recall.4",
+            "prompt": "How are speed, wavelength and frequency linked?",
+            "answer": "v = λf.",
+            "outcome_ids": [
+              "P02-06.waves"
+            ]
+          },
+          {
+            "id": "p02-06.recall.5",
+            "prompt": "Which waves fit on a string with fixed ends?",
+            "answer": "Those with a whole number of half waves.",
+            "outcome_ids": [
+              "P02-06.waves"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a machine shakes for a moment when it starts, although it runs calmly later. Mastery: natural frequency, resonance, passing through it quickly, and the sink of the springs.",
+        "limitations": "Linear spring, small angles, weak damping.",
+        "connection_ids": [
+          "edge.473",
+          "edge.474",
+          "edge.475",
+          "edge.476",
+          "edge.477",
+          "edge.478",
+          "edge.479",
+          "edge.480"
         ]
       }
     },
@@ -12629,7 +13184,7 @@
             "checker": "Claude (AI-assisted author/source check)",
             "date": "2026-12-30",
             "result": "pass",
-            "evidence": "J. H. Lienhard IV and V, A Heat Transfer Textbook, §1.3 and §2.3; T. Rodgers, Heat Transfer notes; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+            "evidence": "J. H. Lienhard IV and V, A Heat Transfer Textbook, §1.3 and §2.3; T. Rodgers, Heat Transfer notes; original examples and exercises; see docs/HEAT_TRANSFER_LESSONS_REVIEW.md."
           },
           {
             "kind": "solution",
@@ -12819,7 +13374,7 @@
             "checker": "Claude (AI-assisted author/source check)",
             "date": "2026-12-30",
             "result": "pass",
-            "evidence": "T. Rodgers, Heat Transfer notes; MIT 16.Unified notes, §18.1; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+            "evidence": "T. Rodgers, Heat Transfer notes; MIT 16.Unified notes, §18.1; original examples and exercises; see docs/HEAT_TRANSFER_LESSONS_REVIEW.md."
           },
           {
             "kind": "solution",
@@ -13002,7 +13557,7 @@
             "checker": "Claude (AI-assisted author/source check)",
             "date": "2026-12-30",
             "result": "pass",
-            "evidence": "MIT 16.Unified notes, §18.2; NPTEL, Multi-Dimensional Steady State Heat Conduction; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+            "evidence": "MIT 16.Unified notes, §18.2; NPTEL, Multi-Dimensional Steady State Heat Conduction; original examples and exercises; see docs/HEAT_TRANSFER_LESSONS_REVIEW.md."
           },
           {
             "kind": "solution",
@@ -13186,7 +13741,7 @@
             "checker": "Claude (AI-assisted author/source check)",
             "date": "2026-12-30",
             "result": "pass",
-            "evidence": "MIT 16.Unified notes, §18.3; J. H. Lienhard IV and V, A Heat Transfer Textbook, §1.3; F. S. Alvi, spatial effects; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+            "evidence": "MIT 16.Unified notes, §18.3; J. H. Lienhard IV and V, A Heat Transfer Textbook, §1.3; F. S. Alvi, spatial effects; original examples and exercises; see docs/HEAT_TRANSFER_LESSONS_REVIEW.md."
           },
           {
             "kind": "solution",
@@ -13369,7 +13924,7 @@
             "checker": "Claude (AI-assisted author/source check)",
             "date": "2026-12-30",
             "result": "pass",
-            "evidence": "University of Waterloo, ECE 309, Convection Heat Transfer; T. Rodgers, Heat Transfer notes; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+            "evidence": "University of Waterloo, ECE 309, Convection Heat Transfer; T. Rodgers, Heat Transfer notes; original examples and exercises; see docs/HEAT_TRANSFER_LESSONS_REVIEW.md."
           },
           {
             "kind": "solution",
@@ -13551,7 +14106,7 @@
             "checker": "Claude (AI-assisted author/source check)",
             "date": "2026-12-30",
             "result": "pass",
-            "evidence": "M. Bahrami, Natural Convection; University of Waterloo, ECE 309, Convection Heat Transfer; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+            "evidence": "M. Bahrami, Natural Convection; University of Waterloo, ECE 309, Convection Heat Transfer; original examples and exercises; see docs/HEAT_TRANSFER_LESSONS_REVIEW.md."
           },
           {
             "kind": "solution",
@@ -13728,7 +14283,7 @@
             "checker": "Claude (AI-assisted author/source check)",
             "date": "2026-12-30",
             "result": "pass",
-            "evidence": "University of Waterloo, ECE 309, Radiation Heat Transfer; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+            "evidence": "University of Waterloo, ECE 309, Radiation Heat Transfer; original examples and exercises; see docs/HEAT_TRANSFER_LESSONS_REVIEW.md."
           },
           {
             "kind": "solution",
@@ -13906,7 +14461,7 @@
             "checker": "Claude (AI-assisted author/source check)",
             "date": "2026-12-30",
             "result": "pass",
-            "evidence": "NPTEL, Heat Exchangers; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+            "evidence": "NPTEL, Heat Exchangers; original examples and exercises; see docs/HEAT_TRANSFER_LESSONS_REVIEW.md."
           },
           {
             "kind": "solution",
@@ -14085,7 +14640,7 @@
             "checker": "Claude (AI-assisted author/source check)",
             "date": "2026-12-30",
             "result": "pass",
-            "evidence": "NPTEL, Boiling and Condensation; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+            "evidence": "NPTEL, Boiling and Condensation; original examples and exercises; see docs/HEAT_TRANSFER_LESSONS_REVIEW.md."
           },
           {
             "kind": "solution",
@@ -14264,7 +14819,7 @@
             "checker": "Claude (AI-assisted author/source check)",
             "date": "2026-12-30",
             "result": "pass",
-            "evidence": "NPTEL, Mass Transfer; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+            "evidence": "NPTEL, Mass Transfer; original examples and exercises; see docs/HEAT_TRANSFER_LESSONS_REVIEW.md."
           },
           {
             "kind": "solution",
@@ -14375,6 +14930,372 @@
           "edge.460",
           "edge.461",
           "edge.462"
+        ]
+      }
+    },
+    {
+      "id": "E07-01",
+      "title": "Mechanisms, degrees of freedom and linkages",
+      "prerequisites": [
+        "E03-05"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "mechanism.link-joint",
+        "mechanism.mobility",
+        "mechanism.grashof",
+        "mechanism.inversion",
+        "mechanism.transmission-angle"
+      ],
+      "revisited_concepts": [
+        "body.plane-motion"
+      ],
+      "source_ids": [
+        "arizona-mechanisms",
+        "sommer-mobility",
+        "mechanics-map-relative-motion",
+        "mechanics-map-plane-motion"
+      ],
+      "outcomes": [
+        {
+          "id": "E07-01.mobility",
+          "action": "Count links and joints and find the mobility.",
+          "level": "apply",
+          "evidence_task": "Find the mobility of one drawing.",
+          "concept_ids": [
+            "mechanism.link-joint",
+            "mechanism.mobility"
+          ]
+        },
+        {
+          "id": "E07-01.grashof",
+          "action": "Decide which link of a four-bar can turn fully.",
+          "level": "apply",
+          "evidence_task": "Check one set of lengths and find the swing.",
+          "concept_ids": [
+            "mechanism.grashof"
+          ]
+        },
+        {
+          "id": "E07-01.inversion",
+          "action": "Explain inversions, dead centres and the transmission angle.",
+          "level": "explain",
+          "evidence_task": "Name the inversions of one chain.",
+          "concept_ids": [
+            "mechanism.inversion",
+            "mechanism.transmission-angle"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "University of Arizona, AME 352, Fundamentals; H. J. Sommer, ME 481 notes; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Space mechanisms, coupler curves and the design of a linkage for given positions are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How does a turning motor make a wiper swing?",
+        "explanation_ref": "src/lessons/e07-01.mdx",
+        "visual_model": "Interactive four-bar linkage with a changing crank.",
+        "equations_and_assumptions": "M = 3(n − 1) − 2j₁ − j₂. S + L ≤ P + Q.",
+        "worked_example": "A wiper linkage with a crank of 20 mm has mobility 1 and swings by 33°.",
+        "exercises": [
+          {
+            "id": "e07-01.exercise.1",
+            "prompt": "A mechanism has 6 links with the frame and 7 pins. Find its mobility. Then someone adds one more bar with a pin at each end between two links. What is the new mobility?",
+            "hints": [
+              "n and j₁ both change.",
+              "The bar adds one link and two pins."
+            ],
+            "solution": "M = 3 × 5 − 14 = 1. Now n = 7 and j₁ = 9: M = 18 − 18 = 0. The bar takes away one freedom and locks it. Mastery: both counts and the meaning.",
+            "outcome_ids": [
+              "E07-01.mobility"
+            ]
+          },
+          {
+            "id": "e07-01.exercise.2",
+            "prompt": "A four-bar has a frame of 120 mm, a coupler of 110 mm, a rocker of 80 mm and a crank of 40 mm. Can the crank turn fully? How far is the end of the rocker from the axle of the crank at both ends of the swing?",
+            "hints": [
+              "S + L ≤ P + Q.",
+              "Crank and coupler lie in one line at both ends."
+            ],
+            "solution": "40 + 120 = 160 ≤ 190, so yes: a crank-rocker. The distances are 110 + 40 = 150 mm and 110 − 40 = 70 mm. Mastery: the condition, the type and both distances.",
+            "outcome_ids": [
+              "E07-01.grashof"
+            ]
+          },
+          {
+            "id": "e07-01.exercise.3",
+            "prompt": "The links have 30, 70, 80 and 90 mm, in this order around the chain. Name the type for each fixed link.",
+            "hints": [
+              "30 + 90 ≤ 70 + 80.",
+              "What is next to the shortest link?"
+            ],
+            "solution": "120 ≤ 150 holds. Fixed 30: double crank. Fixed 70 or 90 (neighbours of 30): crank-rocker. Fixed 80 (opposite): double rocker. Mastery: the check and four right types.",
+            "outcome_ids": [
+              "E07-01.inversion"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e07-01.recall.1",
+            "prompt": "What is the formula for the mobility in a plane?",
+            "answer": "M = 3(n − 1) − 2j₁ − j₂.",
+            "outcome_ids": [
+              "E07-01.mobility"
+            ]
+          },
+          {
+            "id": "e07-01.recall.2",
+            "prompt": "Does the frame count as a link?",
+            "answer": "Yes.",
+            "outcome_ids": [
+              "E07-01.mobility"
+            ]
+          },
+          {
+            "id": "e07-01.recall.3",
+            "prompt": "What is the condition of Grashof?",
+            "answer": "S + L ≤ P + Q.",
+            "outcome_ids": [
+              "E07-01.grashof"
+            ]
+          },
+          {
+            "id": "e07-01.recall.4",
+            "prompt": "Which link do you fix for a double crank?",
+            "answer": "The shortest one, if Grashof holds.",
+            "outcome_ids": [
+              "E07-01.inversion"
+            ]
+          },
+          {
+            "id": "e07-01.recall.5",
+            "prompt": "What happens at a dead centre?",
+            "answer": "A push along the coupler cannot turn the crank.",
+            "outcome_ids": [
+              "E07-01.inversion"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you check whether a motor can drive a four-bar. Mastery: mobility 1, S + L ≤ P + Q, the place of the shortest link, and the transmission angle.",
+        "limitations": "Plane mechanism, rigid links, no play in the joints.",
+        "connection_ids": [
+          "edge.481",
+          "edge.482",
+          "edge.483",
+          "edge.484"
+        ]
+      }
+    },
+    {
+      "id": "E07-02",
+      "title": "Velocity and acceleration in mechanisms",
+      "prerequisites": [
+        "E07-01",
+        "P02-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "mechanism.relative-velocity",
+        "mechanism.acceleration-parts",
+        "mechanism.coriolis",
+        "mechanism.kennedy",
+        "mechanism.slider-crank-motion"
+      ],
+      "revisited_concepts": [
+        "body.plane-motion",
+        "body.instantaneous-centre",
+        "motion.acceleration"
+      ],
+      "source_ids": [
+        "sathyabama-velocity",
+        "vssut-machines",
+        "mechanics-map-relative-motion",
+        "mechanics-map-plane-motion",
+        "physics-motion"
+      ],
+      "outcomes": [
+        {
+          "id": "E07-02.velocity",
+          "action": "Find velocities with the relative velocity of a link.",
+          "level": "apply",
+          "evidence_task": "Find the speed of one slider.",
+          "concept_ids": [
+            "mechanism.relative-velocity",
+            "mechanism.slider-crank-motion"
+          ]
+        },
+        {
+          "id": "E07-02.acceleration",
+          "action": "Name and calculate all parts of the acceleration.",
+          "level": "apply",
+          "evidence_task": "Find the load on one piston.",
+          "concept_ids": [
+            "mechanism.acceleration-parts",
+            "mechanism.coriolis",
+            "mechanism.slider-crank-motion"
+          ]
+        },
+        {
+          "id": "E07-02.centres",
+          "action": "Find and use instantaneous centres.",
+          "level": "explain",
+          "evidence_task": "Explain a velocity with a centre.",
+          "concept_ids": [
+            "mechanism.kennedy"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Sathyabama Institute, unit II; VSSUT lecture notes; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Drawn acceleration polygons for longer chains and the forces in the links are not covered. The formulas for the piston are the usual approximation for a long rod.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How fast is the piston in your engine?",
+        "explanation_ref": "src/lessons/e07-02.mdx",
+        "visual_model": "Interactive engine with a turning crank.",
+        "equations_and_assumptions": "v_BA = ω·AB. a_n = ω²r, a_t = αr, a_C = 2ωv. a ≈ rω²(cos θ + cos 2θ/n).",
+        "worked_example": "A piston at 3000 rev/min has 6580 m/s² at the top, 670 times g.",
+        "exercises": [
+          {
+            "id": "e07-02.exercise.1",
+            "prompt": "A pump has a crank of 40 mm, a rod of 200 mm and runs at 100 rad/s. Find the speed of the piston at 90° and its acceleration at the top and at the bottom.",
+            "hints": [
+              "rω = 4 m/s.",
+              "n = 5."
+            ],
+            "solution": "v = 4 m/s. rω² = 400 m/s². Top: 400 × 1.2 = 480 m/s². Bottom: 400 × 0.8 = 320 m/s². Mastery: rω, rω², n and both values.",
+            "outcome_ids": [
+              "E07-02.velocity",
+              "E07-02.acceleration"
+            ]
+          },
+          {
+            "id": "e07-02.exercise.2",
+            "prompt": "A slotted bar turns with 5 rad/s and speeds up with 10 rad/s². A block in it is 0.2 m from the pin and slides outwards with a constant 0.6 m/s. Find all parts of its acceleration.",
+            "hints": [
+              "Three parts are not zero.",
+              "a_n = ω²r, a_t = αr, a_C = 2ωv."
+            ],
+            "solution": "Towards the pin: 25 × 0.2 = 5 m/s². Across the bar: 10 × 0.2 = 2 m/s² and 2 × 5 × 0.6 = 6 m/s², both in the sense of the turn. Together 5 and 8 m/s². Mastery: three parts with the right directions.",
+            "outcome_ids": [
+              "E07-02.acceleration"
+            ]
+          },
+          {
+            "id": "e07-02.exercise.3",
+            "prompt": "A ladder of 5 m leans on a wall. Its foot is 3 m from the wall and slides away with 1.2 m/s. Find the instantaneous centre, the angular velocity and the speed of the top.",
+            "hints": [
+              "The velocities are level and upright.",
+              "The top is 4 m high."
+            ],
+            "solution": "The centre is 3 m from the wall and 4 m high. ω = 1.2/4 = 0.3 rad/s. The top moves down with 0.3 × 3 = 0.9 m/s. Mastery: the centre, ω and the speed.",
+            "outcome_ids": [
+              "E07-02.centres"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e07-02.recall.1",
+            "prompt": "What direction has the relative velocity of two points of a link?",
+            "answer": "A right angle to the line between them.",
+            "outcome_ids": [
+              "E07-02.velocity"
+            ]
+          },
+          {
+            "id": "e07-02.recall.2",
+            "prompt": "Which acceleration does a point on an evenly turning crank have?",
+            "answer": "ω²r towards the axle.",
+            "outcome_ids": [
+              "E07-02.acceleration"
+            ]
+          },
+          {
+            "id": "e07-02.recall.3",
+            "prompt": "When is there a Coriolis acceleration?",
+            "answer": "When a point slides along a turning link.",
+            "outcome_ids": [
+              "E07-02.acceleration"
+            ]
+          },
+          {
+            "id": "e07-02.recall.4",
+            "prompt": "How many instantaneous centres do n links have?",
+            "answer": "n(n − 1)/2.",
+            "outcome_ids": [
+              "E07-02.centres"
+            ]
+          },
+          {
+            "id": "e07-02.recall.5",
+            "prompt": "What does the theorem of Kennedy say?",
+            "answer": "The three centres of any three links lie on one line.",
+            "outcome_ids": [
+              "E07-02.centres"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a fast engine needs light pistons. Mastery: the largest acceleration at the top, rω²(1 + 1/n), the square of the speed, and the force on the rod.",
+        "limitations": "Rigid links, even rotation of the crank, rod at least three times as long as the crank.",
+        "connection_ids": [
+          "edge.485",
+          "edge.486",
+          "edge.487",
+          "edge.488",
+          "edge.489",
+          "edge.490"
         ]
       }
     }

@@ -1,0 +1,85 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How does a wiper motor turn round and round, while the wiper goes to and fro?
+
+Between them sit a few bars with pins. Such a set of parts that guides motion is a **mechanism**. The parts are called **links**, and their connections are **joints**. A link is taken as rigid.
+
+The frame counts as a link too. **Never forget it when you count.**
+
+<Ask id="E07-01.q01" />
+
+### How many inputs does it need?
+
+A free body in a plane can move in three ways: left and right, up and down, and turn. So it has 3 **degrees of freedom**. Each joint takes some away.
+
+- A **pin** or a **slider** leaves one motion and takes away two. (Rolling without slipping also counts here.)
+- A **pin in a slot**, a cam on its follower or two gear teeth leave two motions and take away one.
+
+Count links n (with the frame), joints of the first kind j₁ and of the second kind j₂:
+
+<Math tex={String.raw`M=3(n-1)-2j_1-j_2`} display={true}/>
+
+This is the formula of **Grübler and Kutzbach**. M is the **mobility**.
+
+- M = 1: one motor moves everything in a fixed way.
+- M = 0: a **structure**. Nothing moves, like a truss.
+- M = 2: you need two inputs.
+- M < 0: more connections than needed. It can jam or be under stress.
+
+<Ask id="E07-01.q02" />
+
+**Be careful at a pin that joins three links:** it counts as two joints. In general, k links at one pin count as k − 1.
+
+**The formula only counts. It does not see the shape.** Three equal parallel bars between two beams give M = 0, but the thing moves. The third bar does the same as the other two.
+
+### Which bar can turn all the way?
+
+The **four-bar linkage** is the simplest closed chain: a frame, two bars at the frame and a **coupler** between them. Call the shortest bar S, the longest L, and the others P and Q. At least one bar can make full turns if
+
+<Math tex={String.raw`S+L\le P+Q`} display={true}/>
+
+This is the **condition of Grashof**.
+
+<Ask id="E07-01.q03" />
+
+<Explore id="E07-01" />
+
+If the condition holds, it matters **which link you hold fixed**. The lengths stay the same, but the motion looks different. This is called an **inversion**:
+
+| Fixed link | Result |
+| --- | --- |
+| next to the shortest | **crank-rocker**: one turns, one swings |
+| the shortest | **double crank**: both turn |
+| opposite the shortest | **double rocker**: both swing, the coupler turns |
+
+If the condition does not hold, every version is a double rocker.
+
+<Ask id="E07-01.q04" />
+
+### And with a slider?
+
+Replace one pin by a slide and you get the **slider-crank**. It has four links and four joints, so M = 1. A piston engine uses it to turn a stroke into a rotation, a pump the other way round. Its inversions give the quick return of a shaping machine, the swinging cylinder and the hand pump.
+
+### Where does it get stuck?
+
+When crank and coupler lie in one line, a push on the other end cannot turn the crank. This is a **dead centre**. Engines need a flywheel to get past it. A locking plier uses it on purpose.
+
+The **transmission angle** μ stands between the coupler and the output bar. At 90° the push works fully. Designers often keep it above about 40°. At small angles, most of the force only loads the pins.
+
+<Ask id="E07-01.q05" />
+
+### Worked engineering example
+
+A wiper: frame 100 mm, crank 20 mm, coupler 80 mm, rocker 70 mm. Check the mobility. Can the motor turn all the way? How far does the wiper swing?
+
+1. **Mobility:** n = 4, j₁ = 4, so M = 3 × 3 − 2 × 4 = **1**. One motor is enough.
+2. **Grashof:** 20 + 100 = 120, and 80 + 70 = 150. 120 ≤ 150 holds. The shortest bar is next to the frame, so it is a crank-rocker. **Yes.**
+3. **Outer end:** crank and coupler in one line, 80 + 20 = 100 mm from the motor to the end of the rocker. The cosine rule at the pivot of the rocker: cos θ = (100² + 70² − 100²)/(2 × 100 × 70) = 0.35, so θ = 69.5°.
+4. **Inner end:** folded, 80 − 20 = 60 mm. cos θ = (100² + 70² − 60²)/14 000 = 0.807, so θ = 36.2°.
+5. **Swing:** 69.5° − 36.2° = **33°**.
+
+**How do you get a larger swing?** Take a longer crank. With 40 mm it is 70°. But at 50 mm the condition only just holds, and beyond that the motor jams.
+
+For more, see the notes on [mechanisms](https://www.u.arizona.edu/~pen/ame352/Notes%20PDF/1%20Fundamentals.pdf) of the University of Arizona.

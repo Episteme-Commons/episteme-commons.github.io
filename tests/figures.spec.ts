@@ -72,7 +72,12 @@ const figures=[
  ['e06-07','0','1','holds back 96% of the heat'],
  ['e06-08','6','20','Only counterflow can do this'],
  ['e06-09','10','150','A closed film of steam'],
- ['e06-10','50','100','no evaporation and no cooling']
+ ['e06-10','50','100','no evaporation and no cooling'],
+ ['m02-03','45','210','both values are negative'],
+ ['m03-09','1','4','the fastest return without swinging'],
+ ['p02-06','1','3','a shorter wave and a higher tone'],
+ ['e07-01','20','60','the motor jams before a full turn'],
+ ['e07-02','45','0','its acceleration is at its largest']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');
