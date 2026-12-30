@@ -19,7 +19,7 @@ const total=lessons.reduce((s,l)=>s+l.estimated_minutes,0);
   <p role="status" data-study-feedback class="small muted"></p>
   <div class="desk-grid">
    <div class="desk-main">
-   <section class="review-box"><div class="section-head"><h2 id="review-queue" tabindex="-1">Recall queue</h2><span class="small muted" data-queue-count>455 new</span></div>
+   <section class="review-box"><div class="section-head"><h2 id="review-queue" tabindex="-1">Recall queue</h2><span class="small muted" data-queue-count>475 new</span></div>
     <div data-queue-controls hidden>
      <label for="queue-filter" class="small">Review by lesson</label>
      <select class="field" id="queue-filter"><option value="">All lessons</option>{lessons.map(l=><option value={l.id}>{l.title}</option>)}</select>

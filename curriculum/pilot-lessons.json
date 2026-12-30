@@ -16871,6 +16871,756 @@
           "edge.546"
         ]
       }
+    },
+    {
+      "id": "E08-01",
+      "title": "Manufacturing processes and tolerances",
+      "prerequisites": [
+        "E03-12",
+        "F00-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 255,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "process.family",
+        "process.break-even",
+        "tolerance.tolerance",
+        "tolerance.fit",
+        "tolerance.stack-up"
+      ],
+      "revisited_concepts": [
+        "material.strengthening",
+        "measurement.uncertainty"
+      ],
+      "source_ids": [
+        "njit-casting",
+        "mit-process-performance",
+        "ksu-fits",
+        "ufl-fits",
+        "materials-dislocations",
+        "vim-2012",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-01.choose",
+          "action": "Choose a process for a part.",
+          "level": "critique",
+          "evidence_task": "Compare three ways to make one part.",
+          "concept_ids": [
+            "process.family",
+            "process.break-even"
+          ]
+        },
+        {
+          "id": "E08-01.fit",
+          "action": "Find the clearance or interference of a fit.",
+          "level": "apply",
+          "evidence_task": "Calculate one fit with its limits.",
+          "concept_ids": [
+            "tolerance.tolerance",
+            "tolerance.fit"
+          ]
+        },
+        {
+          "id": "E08-01.stack",
+          "action": "Add tolerances in a chain of sizes.",
+          "level": "apply",
+          "evidence_task": "Find the limits of one gap.",
+          "concept_ids": [
+            "tolerance.stack-up"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "King Saud University, tolerances and fits; University of Florida, ABE 4171; MIT 2.810, lecture 4; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does one more decimal on a drawing cost money?",
+        "explanation_ref": "src/lessons/e08-01.mdx",
+        "visual_model": "Interactive cost per part for three processes.",
+        "equations_and_assumptions": "N* = (F₂ − F₁)/(V₁ − V₂). Largest clearance = largest hole − smallest shaft.",
+        "worked_example": "A 30 H7/g6 fit has a clearance of 7 to 41 µm.",
+        "exercises": [
+          {
+            "id": "e08-01.exercise.1",
+            "prompt": "A bracket costs 40 € per piece from a 3D printer. Machining costs 600 € for the setup and 15 € per piece. A die costs 12 000 € and then 3 € per piece. Which process is the cheapest for 10, 200 and 5000 pieces?",
+            "hints": [
+              "Set two costs equal.",
+              "600/(40 − 15) = 24."
+            ],
+            "solution": "Printer to machining: 24 pieces. Machining to die: 11 400/12 = 950 pieces. So: print 10, machine 200, use the die for 5000. Mastery: both break-even numbers and three choices.",
+            "outcome_ids": [
+              "E08-01.choose"
+            ]
+          },
+          {
+            "id": "e08-01.exercise.2",
+            "prompt": "A hole is 40.000 to 40.025 mm. A shaft is 39.975 to 39.991 mm. Find the largest and the smallest clearance. What kind of fit is it? The shaft is now made 40 µm thicker. What changes?",
+            "hints": [
+              "Largest hole with smallest shaft.",
+              "Work in µm."
+            ],
+            "solution": "Largest: 50 µm. Smallest: 9 µm. A clearance fit. With 40 µm more: from +10 to −31 µm, so a transition fit. Mastery: both pairs, the names and the new limits.",
+            "outcome_ids": [
+              "E08-01.fit"
+            ]
+          },
+          {
+            "id": "e08-01.exercise.3",
+            "prompt": "A housing is 50 ± 0.1 mm wide inside. Two bearings of 15 ± 0.05 mm and a spacer of 19.7 ± 0.05 mm sit in it. Find the gap and its limits. Which tolerance would you change if the gap must never be below 0.1 mm?",
+            "hints": [
+              "Middle values first.",
+              "Add all tolerances."
+            ],
+            "solution": "Gap 0.3 mm. Tolerance 0.1 + 3 × 0.05 = 0.25. So 0.05 to 0.55 mm. The housing has the largest part of it: ± 0.05 gives 0.1 to 0.5 mm. Mastery: middle value, worst case, and a sensible change.",
+            "outcome_ids": [
+              "E08-01.stack"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-01.recall.1",
+            "prompt": "What are the five families of processes?",
+            "answer": "Pour, press, cut, join, build up.",
+            "outcome_ids": [
+              "E08-01.choose"
+            ]
+          },
+          {
+            "id": "e08-01.recall.2",
+            "prompt": "When does an expensive die pay?",
+            "answer": "When many parts share its price.",
+            "outcome_ids": [
+              "E08-01.choose"
+            ]
+          },
+          {
+            "id": "e08-01.recall.3",
+            "prompt": "What is the largest clearance?",
+            "answer": "Largest hole minus smallest shaft.",
+            "outcome_ids": [
+              "E08-01.fit"
+            ]
+          },
+          {
+            "id": "e08-01.recall.4",
+            "prompt": "What does H7 mean for a hole?",
+            "answer": "Its lower limit is the basic size, and its tolerance has grade 7.",
+            "outcome_ids": [
+              "E08-01.fit"
+            ]
+          },
+          {
+            "id": "e08-01.recall.5",
+            "prompt": "How do tolerances add up in the worst case?",
+            "answer": "All of them add, also for sizes that are subtracted.",
+            "outcome_ids": [
+              "E08-01.stack"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you choose a process and a tolerance for a gearbox housing. Mastery: number of parts, material, shape, the few faces that need machining, and why not all of them.",
+        "limitations": "Costs are linear in the number of parts, sizes at 20 °C.",
+        "connection_ids": [
+          "edge.547",
+          "edge.548",
+          "edge.549",
+          "edge.550",
+          "edge.551",
+          "edge.552",
+          "edge.575"
+        ]
+      }
+    },
+    {
+      "id": "E08-02",
+      "title": "Casting and solidification",
+      "prerequisites": [
+        "E08-01",
+        "E06-09"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 265,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "casting.chvorinov",
+        "casting.riser",
+        "casting.gating",
+        "casting.shrinkage",
+        "casting.directional"
+      ],
+      "revisited_concepts": [
+        "heat.conduction",
+        "fluidlaw.bernoulli"
+      ],
+      "source_ids": [
+        "mit-casting",
+        "njit-casting",
+        "mustansiriyah-casting",
+        "nptel-gating",
+        "lienhard-heat",
+        "rodgers-heat",
+        "physics-bernoulli",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-02.freeze",
+          "action": "Find the time to freeze and the size of a riser.",
+          "level": "apply",
+          "evidence_task": "Find a riser for one plate.",
+          "concept_ids": [
+            "casting.chvorinov",
+            "casting.riser",
+            "casting.directional"
+          ]
+        },
+        {
+          "id": "E08-02.fill",
+          "action": "Find the speed and the time of filling.",
+          "level": "apply",
+          "evidence_task": "Find the time to fill one mould.",
+          "concept_ids": [
+            "casting.gating"
+          ]
+        },
+        {
+          "id": "E08-02.defect",
+          "action": "Explain shrinkage and typical defects.",
+          "level": "explain",
+          "evidence_task": "Find the causes of three defects.",
+          "concept_ids": [
+            "casting.shrinkage"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "MIT 2.008, casting; NJIT, ME 215; Mustansiriyah University; NPTEL, gating; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why is there a hole in the middle of a thick casting?",
+        "explanation_ref": "src/lessons/e08-02.mdx",
+        "visual_model": "Interactive casting with a riser of changing size.",
+        "equations_and_assumptions": "t = C·(V/A)². v = √(2gh). t_fill = V/(A·v).",
+        "worked_example": "A plate needs 4.8 min to freeze, and its riser 7.5 min.",
+        "exercises": [
+          {
+            "id": "e08-02.exercise.1",
+            "prompt": "A cube with sides of 60 mm freezes in 5 min. How long does a cube of 120 mm take? And a plate of 120 × 120 × 20 mm? Use the same mould and count all six faces.",
+            "hints": [
+              "V/A of a cube is a/6.",
+              "Plate: 288 000/38 400 = 7.5 mm."
+            ],
+            "solution": "V/A: 10 mm and 20 mm, so 20 min. The plate: 7.5 mm, so 5 × 0.5625 = 2.8 min. Mastery: three moduli and the square.",
+            "outcome_ids": [
+              "E08-02.freeze"
+            ]
+          },
+          {
+            "id": "e08-02.exercise.2",
+            "prompt": "A sprue is 200 mm high and has an area of 400 mm² at its lower end. The mould holds 2 litres. Find the speed at the lower end and the shortest time to fill. Use g = 10 m/s².",
+            "hints": [
+              "v = √(2gh).",
+              "2 l = 2 000 000 mm³."
+            ],
+            "solution": "v = √(2 × 10 × 0.2) = 2 m/s. Flow: 400 × 2000 = 800 000 mm³/s. Time: 2.5 s. Friction makes it longer. Mastery: speed, flow, time and one limit of the model.",
+            "outcome_ids": [
+              "E08-02.fill"
+            ]
+          },
+          {
+            "id": "e08-02.exercise.3",
+            "prompt": "Three castings are bad: (a) one has a large hole with a rough surface under its thickest part, (b) one has small round, smooth holes, (c) one has an open line where two streams met. Name each defect, its cause and one cure.",
+            "hints": [
+              "Rough or smooth?",
+              "Think of heat, gas and flow."
+            ],
+            "solution": "(a) Shrinkage: no liquid metal could follow. Riser at the thick part, or a chill. (b) Gas: from the melt or from wet sand. Dry the sand, remove the gas. (c) Cold shut: metal too cold or too slow. Pour hotter or faster. Mastery: three names, causes and cures.",
+            "outcome_ids": [
+              "E08-02.defect"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-02.recall.1",
+            "prompt": "What does Chvorinov’s rule say?",
+            "answer": "The time to freeze goes with (V/A)².",
+            "outcome_ids": [
+              "E08-02.freeze"
+            ]
+          },
+          {
+            "id": "e08-02.recall.2",
+            "prompt": "What must a riser do?",
+            "answer": "Freeze last, and hold enough liquid metal.",
+            "outcome_ids": [
+              "E08-02.freeze"
+            ]
+          },
+          {
+            "id": "e08-02.recall.3",
+            "prompt": "Why does a sprue get thinner downwards?",
+            "answer": "The falling metal gets faster and thinner. A straight sprue would suck in air.",
+            "outcome_ids": [
+              "E08-02.fill"
+            ]
+          },
+          {
+            "id": "e08-02.recall.4",
+            "prompt": "In which three steps does metal shrink?",
+            "answer": "As liquid, during freezing, and as solid.",
+            "outcome_ids": [
+              "E08-02.defect"
+            ]
+          },
+          {
+            "id": "e08-02.recall.5",
+            "prompt": "Which shrinkage does the pattern make up for?",
+            "answer": "The one of the solid.",
+            "outcome_ids": [
+              "E08-02.defect"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you get a thick casting without holes. Mastery: three kinds of shrinkage, V/A, riser, directional solidification and chills.",
+        "limitations": "Heat leaves only through the sand, no losses in the sprue.",
+        "connection_ids": [
+          "edge.553",
+          "edge.554",
+          "edge.555",
+          "edge.556",
+          "edge.557",
+          "edge.558",
+          "edge.559",
+          "edge.560",
+          "edge.561"
+        ]
+      }
+    },
+    {
+      "id": "E08-03",
+      "title": "Metal forming and plasticity",
+      "prerequisites": [
+        "E08-01",
+        "E03-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 285,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "forming.true-strain",
+        "forming.flow-stress",
+        "forming.rolling-draft",
+        "forming.wire-drawing",
+        "forming.springback",
+        "forming.drawing-ratio"
+      ],
+      "revisited_concepts": [
+        "solid.yielding",
+        "solid.strain"
+      ],
+      "source_ids": [
+        "vssut-forming",
+        "iitg-forming",
+        "mit-deforming",
+        "mustansiriyah-sheet",
+        "physics-equilibrium-summary",
+        "physics-stress",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-03.flow",
+          "action": "Calculate true strain and flow stress.",
+          "level": "apply",
+          "evidence_task": "Find strain and stress for one upset part.",
+          "concept_ids": [
+            "forming.true-strain",
+            "forming.flow-stress"
+          ]
+        },
+        {
+          "id": "E08-03.bulk",
+          "action": "Find draft, force and limits in rolling and drawing.",
+          "level": "apply",
+          "evidence_task": "Find the largest draft of one mill.",
+          "concept_ids": [
+            "forming.rolling-draft",
+            "forming.wire-drawing"
+          ]
+        },
+        {
+          "id": "E08-03.sheet",
+          "action": "Explain and calculate cutting, bending and deep drawing of sheet.",
+          "level": "apply",
+          "evidence_task": "Find the force and the steps for one cup.",
+          "concept_ids": [
+            "forming.springback",
+            "forming.drawing-ratio"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "VSSUT, metal forming; IIT Guwahati; MIT 2.008, lecture 13; Mustansiriyah University, sheet metal; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a paper clip stay bent, but not quite as far as you bent it?",
+        "explanation_ref": "src/lessons/e08-03.mdx",
+        "visual_model": "Interactive rolling mill with a changing draft.",
+        "equations_and_assumptions": "ε = ln(h₀/h). σ = K·εⁿ. Δh_max = μ²R. F = L·t·τ.",
+        "worked_example": "A plate of 20 mm can lose 5 mm at most in one pass.",
+        "exercises": [
+          {
+            "id": "e08-03.exercise.1",
+            "prompt": "A block is pressed from 50 mm to 25 mm height. Find the engineering strain and the true strain. The flow stress is σ = 500·ε^0.2 MPa. Find the flow stress at the end. Notes: ln 2 = 0.693, 0.693^0.2 = 0.929.",
+            "hints": [
+              "ε = ln(h₀/h).",
+              "Engineering strain uses the first height."
+            ],
+            "solution": "Engineering: 0.5. True: 0.693. σ = 500 × 0.929 = 465 MPa. Mastery: both strains, the difference, and the stress.",
+            "outcome_ids": [
+              "E08-03.flow"
+            ]
+          },
+          {
+            "id": "e08-03.exercise.2",
+            "prompt": "A mill has rolls with R = 400 mm and μ = 0.1. How much thinner can a plate of 30 mm get in one pass? How many passes do you need for 18 mm? What changes with μ = 0.2?",
+            "hints": [
+              "Δh = μ²R.",
+              "The draft per pass stays the same."
+            ],
+            "solution": "Δh = 0.01 × 400 = 4 mm. From 30 to 18 mm: 3 passes. With μ = 0.2: 16 mm, so one pass is possible by friction. The force may still be too large. Mastery: draft, passes, the square of μ, and the second limit.",
+            "outcome_ids": [
+              "E08-03.bulk"
+            ]
+          },
+          {
+            "id": "e08-03.exercise.3",
+            "prompt": "A round disc of 80 mm is cut from a sheet of 2 mm (shear strength 300 MPa). Then it becomes a cup with a diameter of 50 mm. Find the cutting force and the drawing ratio. Is one step enough? What happens for a cup of 35 mm?",
+            "hints": [
+              "Cut area = edge × thickness.",
+              "The limit is about 2."
+            ],
+            "solution": "F = π × 80 × 2 × 300 = 151 kN. Ratio 1.6, one step is enough. For 35 mm: 2.29, too much. The bottom tears, so draw in two steps. Mastery: the edge, the force, both ratios and the reason.",
+            "outcome_ids": [
+              "E08-03.sheet"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-03.recall.1",
+            "prompt": "Why do we use true strain?",
+            "answer": "It adds up over several steps, and the volume stays constant.",
+            "outcome_ids": [
+              "E08-03.flow"
+            ]
+          },
+          {
+            "id": "e08-03.recall.2",
+            "prompt": "What does n in σ = K·εⁿ tell you?",
+            "answer": "How strongly the metal hardens.",
+            "outcome_ids": [
+              "E08-03.flow"
+            ]
+          },
+          {
+            "id": "e08-03.recall.3",
+            "prompt": "What limits the draft in rolling?",
+            "answer": "Friction must pull the plate in: μ²R.",
+            "outcome_ids": [
+              "E08-03.bulk"
+            ]
+          },
+          {
+            "id": "e08-03.recall.4",
+            "prompt": "What limits the reduction in wire drawing?",
+            "answer": "The pulled wire must not flow itself.",
+            "outcome_ids": [
+              "E08-03.bulk"
+            ]
+          },
+          {
+            "id": "e08-03.recall.5",
+            "prompt": "Why does a bent sheet spring back?",
+            "answer": "The elastic part of the bend comes back.",
+            "outcome_ids": [
+              "E08-03.sheet"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain the choice between hot and cold rolling. Mastery: flow stress, grains, force, surface, size, and hardening.",
+        "limitations": "Constant volume, no change of width in rolling, constant friction.",
+        "connection_ids": [
+          "edge.562",
+          "edge.563",
+          "edge.564",
+          "edge.565",
+          "edge.566",
+          "edge.567",
+          "edge.568",
+          "edge.569"
+        ]
+      }
+    },
+    {
+      "id": "E08-04",
+      "title": "Machining and cutting mechanics",
+      "prerequisites": [
+        "E08-01",
+        "E03-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 280,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "cutting.chip-ratio",
+        "cutting.shear-angle",
+        "cutting.specific-energy",
+        "cutting.tool-wear",
+        "cutting.tool-life"
+      ],
+      "revisited_concepts": [
+        "friction.coefficient"
+      ],
+      "source_ids": [
+        "ksu-cutting",
+        "mit-cutting",
+        "msu-machining",
+        "mechanics-map-friction",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-04.chip",
+          "action": "Find the shear angle from the chip.",
+          "level": "apply",
+          "evidence_task": "Find the shear angle of one cut.",
+          "concept_ids": [
+            "cutting.chip-ratio",
+            "cutting.shear-angle"
+          ]
+        },
+        {
+          "id": "E08-04.power",
+          "action": "Find time, power and force of a cut.",
+          "level": "apply",
+          "evidence_task": "Find power and time for one shaft.",
+          "concept_ids": [
+            "cutting.specific-energy"
+          ]
+        },
+        {
+          "id": "E08-04.life",
+          "action": "Find the life of a tool and a good speed.",
+          "level": "apply",
+          "evidence_task": "Compare two cutting speeds.",
+          "concept_ids": [
+            "cutting.tool-wear",
+            "cutting.tool-life"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "King Saud University, metal cutting; MIT 2.008, cutting; Michigan State University, ME 478; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a tool that runs only a little faster wear out so much sooner?",
+        "explanation_ref": "src/lessons/e08-04.mdx",
+        "visual_model": "Interactive cutting speed with tool life and cost.",
+        "equations_and_assumptions": "tan φ = r cos α/(1 − r sin α). P = u·v·f·d. V·Tⁿ = C.",
+        "worked_example": "Turning a shaft takes 1.6 min and 4 kW.",
+        "exercises": [
+          {
+            "id": "e08-04.exercise.1",
+            "prompt": "A tool with a rake angle of 0° cuts 0.2 mm deep. The chip is 0.4 mm thick. Find the chip ratio and the shear angle. The rake angle is now 10°, and the chip is 0.3 mm thick. Notes: atan 0.5 = 26.6°, atan 0.743 = 36.6°, sin 10° = 0.174, cos 10° = 0.985.",
+            "hints": [
+              "r = t₀/t_c.",
+              "tan φ = r cos α/(1 − r sin α)."
+            ],
+            "solution": "First: r = 0.5, tan φ = 0.5, φ = 26.6°. Then: r = 0.667, tan φ = 0.657/0.884 = 0.743, φ = 36.6°. The chip is thinner and the cut is easier. Mastery: both ratios, both angles, and the meaning.",
+            "outcome_ids": [
+              "E08-04.chip"
+            ]
+          },
+          {
+            "id": "e08-04.exercise.2",
+            "prompt": "A shaft of 100 mm turns at 382 rev/min. The feed is 0.25 mm per turn, the depth 2 mm, the length 191 mm. The metal needs 3 J per mm³. Find the cutting speed, the time and the power.",
+            "hints": [
+              "v = πDN.",
+              "Volume per second = v·f·d."
+            ],
+            "solution": "v = 120 m/min = 2 m/s. Time: 191/(0.25 × 382) = 2 min. Volume rate: 2000 × 0.25 × 2 = 1000 mm³/s. Power 3 kW. Mastery: speed, time, volume rate and power with units.",
+            "outcome_ids": [
+              "E08-04.power"
+            ]
+          },
+          {
+            "id": "e08-04.exercise.3",
+            "prompt": "A tool follows V·T^0.25 = 200 (V in m/min, T in min). Find T for 100 and for 200 m/min. What happens to the tool and to the time per part? Which speed would you choose?",
+            "hints": [
+              "T = (C/V)⁴.",
+              "200/100 = 2."
+            ],
+            "solution": "T = 16 min and 1 min. Twice the speed halves the cutting time, but uses 16 times as many minutes of tool life per minute. The cheapest speed lies between, and depends on the price of tools and machine time. Mastery: both lives, the fourth power, and a reason for the choice.",
+            "outcome_ids": [
+              "E08-04.life"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-04.recall.1",
+            "prompt": "Why is the chip thicker than the cut?",
+            "answer": "The metal is sheared and slows down. The volume stays the same.",
+            "outcome_ids": [
+              "E08-04.chip"
+            ]
+          },
+          {
+            "id": "e08-04.recall.2",
+            "prompt": "What makes the shear angle larger?",
+            "answer": "A larger rake angle and less friction.",
+            "outcome_ids": [
+              "E08-04.chip"
+            ]
+          },
+          {
+            "id": "e08-04.recall.3",
+            "prompt": "How do you find the cutting power?",
+            "answer": "Specific energy times volume per second.",
+            "outcome_ids": [
+              "E08-04.power"
+            ]
+          },
+          {
+            "id": "e08-04.recall.4",
+            "prompt": "Where does a tool wear?",
+            "answer": "At the flank and as a crater on its face.",
+            "outcome_ids": [
+              "E08-04.life"
+            ]
+          },
+          {
+            "id": "e08-04.recall.5",
+            "prompt": "What does Taylor’s equation say?",
+            "answer": "V·Tⁿ = C.",
+            "outcome_ids": [
+              "E08-04.life"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you choose the cutting speed for a shaft. Mastery: tool life, Taylor, cost of tools and machine, power, surface, and the material of the tool.",
+        "limitations": "Straight edge at right angles to the cut, sharp tool, continuous chip.",
+        "connection_ids": [
+          "edge.570",
+          "edge.571",
+          "edge.572",
+          "edge.573",
+          "edge.574",
+          "edge.575"
+        ]
+      }
     }
   ]
 }

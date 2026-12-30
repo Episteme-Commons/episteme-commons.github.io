@@ -1,6 +1,7 @@
 import {stripsSum,slopeAt,gradAt} from '../src/lib/maths.mjs';
 import {throwPlan,crashPlan,pullPlan,spinPlan,loopPlan,waveAt} from '../src/lib/move.mjs';
 import {barPlan,pistonPlan,planetPlan,camAt,rotorPlan,shakeAt} from '../src/lib/mech.mjs';
+import {fitPlan,mouldPlan,rollPlan,diePlan,pressPlan,cupPlan,chipPlan,forcePlan,lathePlan} from '../src/lib/make.mjs';
 import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/lib/parts.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
 import {nozzlePlan} from '../src/lib/flow.mjs';
@@ -325,4 +326,38 @@ test('machine parts: bolt group, joint, shoe brake, clutch and spring match inde
  assert.ok(shoePlan({F:300,a:600,b:50,c:200,mu:.3,way:1}).locks);
  const c=clutchPlan({I1:2,I2:3,w1:100,w2:0});near(5*c.w,200);near(c.lost,.5*2*1e4-.5*5*c.w**2);
  near(coilPlan({d:5,D:40,coils:8}).k,12.20703,1e-4);near(journalAt(.999).angle,2,1.1);assert.ok(journalAt(.1).angle>80);
+});
+test('Cost per part, riser, rolling gap and cutting speed match independent values',()=>{
+ const n=x=>Number(x.replace(/(\d)[ ,\u202f](?=\d{3}(\D|$))/g,'$1').split(' ')[0]);
+ // Pay the start first, then part by part.
+ for(const N of [10,20,30,200,940,950,960,2000]){const r=rows('E08-01',N),pay=(F,V)=>{let s=F;for(let i=0;i<N;i++)s+=V;return s/N};assert.ok(Math.abs(n(r['3D printing'])-pay(0,40))<.006);assert.ok(Math.abs(n(r['Machining'])-pay(600,15))<.006);assert.ok(Math.abs(n(r['Die'])-pay(12000,3))<.006)}
+ // The surface is the volume of a thin skin divided by its thickness.
+ for(let d=40;d<=160;d+=5){const e=1e-6,q=d/10,v=x=>Math.PI*x**3/4,A=(v(q+2*e)-v(q))/e,box=t=>(20+2*t)**2*(4+2*t),B=(box(e)-box(0))/e,r=rows('E08-02',d);assert.ok(Math.abs(n(r['V/A of the riser'])-v(q)/A)<.0052);assert.ok(Math.abs(n(r['Riser is solid after'])-2.35*(v(q)/A)**2)<.052);assert.ok(Math.abs(n(r['Plate is solid after'])-2.35*(1600/B)**2)<.052)}
+ // Follow the roll as a circle to the place where it touches the plate. The plate enters if friction beats the slope there.
+ for(let h=1;h<=10;h++){let x=0;while(500-Math.sqrt(250000-x*x)<h/2)x+=.001;const r=rows('E08-03',h);assert.ok(Math.abs(n(r['Length of contact'])-x)<.25);const enters=.1+1e-3>x/500;assert.equal(r['Force of the rolls']!=='none',enters,h+'');if(enters)assert.ok(Math.abs(n(r['Exit speed at 1 m/s entry'])*(20-h)-20)<.1)}
+ // Tool life by logarithms, and the time by adding turns.
+ for(let v=60;v<=300;v+=10){const T=Math.exp(4*(Math.log(300)-Math.log(v))),t=1200*Math.PI*.06/v,r=rows('E08-04',v);assert.ok(Math.abs(n(r['Life of the tool'])-T)<.051);assert.ok(Math.abs(n(r['Cutting time per part'])-t)<.0051);assert.ok(Math.abs(n(r['Cost per part'])-(t+1+8*t/T))<.0051)}
+});
+
+test('fits, casting, forming and cutting figures match independent values',()=>{
+ const near=(a,b,e=1e-3)=>assert.ok(Math.abs(a-b)<=e*Math.max(1,Math.abs(b)),`${a} and ${b}`);
+ // H7/g6 for 40 mm by hand: loosest 0.050, tightest 0.009.
+ const f=fitPlan({hole:'0 25',shaft:'-25 -9'});near(f.loose,50);near(f.tight,9);
+ // A riser with 1.2 times the modulus freezes 1.44 times later; the thin part is done at 1/1.44 of the time.
+ const m=mouldPlan({Mc:'10',Mr:'12'});near(m.ratio,1.44);assert.equal(m.feeds,true);near(m.solid(1/1.44)[0],1);near(m.solid(1)[1],1);
+ // The arc under the roll: add up small pieces, and find the bite from the drop of the circle.
+ const r=rollPlan({h0:'25',h1:'20',R:'400'});near(r.L,Math.sqrt(2000));near(2*(400-400*Math.cos(r.angle*Math.PI/180)),5);near(r.speed,1.25);
+ // Strain as a sum of many small steps.
+ let e=0;for(let i=0;i<20000;i++){const a=8100-(8100-900)*(i+.5)/20000;e+=7200/20000/a}
+ const d=diePlan({D0:'90',D1:'30'});near(d.strain,e);near(d.R,9);near(d.cut,8/9);
+ // The volume stays the same.
+ const p=pressPlan({d:'40',h0:'60',h1:'30'});near(p.d1**2*30,40**2*60);near(p.strain,Math.LN2);
+ const c=cupPlan({D:'100',d:'50'});near(50**2+4*50*c.height,100**2);
+ // A point of the metal moved by the shear: the chip speed is the sum of the cutting speed and the shear speed.
+ const k=chipPlan({rake:'10',phi:'28'}),q=Math.PI/180,x=1-k.shearSpeed*Math.cos(28*q),y=k.shearSpeed*Math.sin(28*q);near(Math.hypot(x,y),k.r);near(k.strain,k.shearSpeed/Math.sin(28*q));
+ // Each pair of forces has the same sum.
+ const g=forcePlan({Fc:'900',Ft:'400',rake:'10',phi:'28'});near(Math.hypot(g.F,g.N),g.R);near(Math.hypot(g.Fs,g.Fn),g.R);
+ // The power is the same, seen from the tool or from the metal.
+ near(g.Fs*k.shearSpeed+g.F*k.r,900);
+ const l=lathePlan({D:'60',N:'750',f:'0.2',L:'240'});near(l.time,1.6);near(l.v,2*Math.PI*30*750/1000);
 });

@@ -1,0 +1,81 @@
+---
+minutes: 65
+goals:
+  - Size a riser from the modulus and from the volume.
+  - Calculate the filling time and the shape of a sprue.
+  - Find the size of a pattern.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two rules for a riser
+
+**Rule 1: time.** The riser must freeze later. With the modulus M = V/A:
+
+<Math tex={String.raw`M_\text{riser}\ge1.2\,M_\text{casting}`} display={true}/>
+
+<Diagram draw="mould" args={{Mc:'1.2',Mr:'1.5',on:1}} caption="The larger modulus freezes last and takes the hole." />
+
+Useful moduli:
+
+| Shape | V/A |
+| --- | --- |
+| Cube with side a, or ball in a cube | a/6 |
+| Large plate with thickness t | t/2 |
+| Long round bar | d/4 |
+| Long square bar | a/4 |
+| Cylinder with h = d | d/6 |
+| The same, but its lower face loses no heat | d/5 |
+
+<Ask id="E08-02.q31" />
+
+**Rule 2: volume.** A riser can give only a part of its metal, about 14% for a plain cylinder:
+
+<Math tex={String.raw`V_\text{riser}\ge\frac{\beta\,V_\text{casting}}{0.14}`} display={true}/>
+
+β is the loss as a liquid and during freezing, 3% to 7%. (More exactly, the riser loses volume itself.) For chunky castings, the time decides. For thin, wide ones, the volume decides.
+
+**Example 1.** A steel plate of 300 × 200 × 30 mm. V = 1800 cm³, A = 1500 cm². M = 1.2 cm. Riser: 1.44 cm = d/6, so d = **86 mm**. Its volume is 500 cm³. With β = 4%, you need 1800 × 0.04/0.14 = 514 cm³. So take **90 mm**.
+
+### Filling
+
+From the surface of the metal in the cup down to the lower end of the sprue: v = √(2gh). The flow is Q = A·v, and the time t = V/Q.
+
+**The shape of the sprue.** The speed grows with √h, so the area must shrink with 1/√h:
+
+<Math tex={String.raw`\frac{A_\text{top}}{A_\text{bottom}}=\sqrt{\frac{h_\text{bottom}}{h_\text{top}}}`} display={true}/>
+
+Both heights count from the **surface of the metal**.
+
+<Diagram draw="plot" args={{f:'sqrt(50/x)',names:'needed area',xmin:50,xmax:300,ymax:1,xl:'way down from the surface in mm',yl:'area/area at the top'}} caption="The falling stream gets thinner. A tapered sprue follows it, so no air gets in." />
+
+<Ask id="E08-02.q32" />
+
+**The gating ratio** compares areas: sprue : runners : gates.
+
+- **1 : 2 : 2, unpressurized:** the sprue is the choke. Slow and calm. For aluminium.
+- **1 : 0.75 : 0.5, pressurized:** the gates are the choke. Always full, but fast. For iron.
+
+### Shrinking and the pattern
+
+| Metal | Freezing (volume) | Solid (length) |
+| --- | --- | --- |
+| Aluminium | 6.5% | 1.3% |
+| Steel | 2.5 to 4% | 1.6 to 2.1% |
+| Grey iron | −2.5 to 1.6% | 0.8 to 1.3% |
+
+Grey iron hardly shrinks, because light **graphite** forms.
+
+The pattern gets: the size of the part + machining allowance, then × (1 + shrinkage), and slanted sides.
+
+**Example 2.** An aluminium block must be 300 mm long, with 3 mm for machining on each end. 306 × 1.013 = **310 mm**.
+
+<Ask id="E08-02.q33" />
+
+### Exam traps
+
+- The time goes with (V/A)², not with V/A.
+- Faces that touch another hot part lose no heat. Leave them out of A.
+- Solid shrinkage has nothing to do with the riser. Only the pattern helps.
+- Allowance first, then shrinkage: (L + 2a)·(1 + s).

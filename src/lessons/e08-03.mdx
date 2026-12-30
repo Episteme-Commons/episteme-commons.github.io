@@ -1,0 +1,86 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why does a paper clip stay bent?
+
+Bend it a little, and it jumps back. Bend it more, and it stays bent, but not quite as far as you bent it. A small **elastic** part always comes back. The rest is **plastic** and stays.
+
+Forming uses this. You press the metal beyond its yield strength, and it flows into a new shape. **Its volume stays the same.** No chips fall, and the metal gets stronger on the way.
+
+<Ask id="E08-03.q01" />
+
+### How do you measure a large strain?
+
+Press a block from 40 to 20 mm. The engineering strain is 0.5. Press it again, to 10 mm: again 0.5. But the sum, 1.0, is not the strain from 40 to 10 mm, which is 0.75. Something is wrong.
+
+The **true strain** compares each small step with the present size:
+
+<Math tex={String.raw`\varepsilon=\int_{h}^{h_0}\frac{dh}{h}=\ln\frac{h_0}{h}`} display={true}/>
+
+Now the steps add up: ln 2 + ln 2 = ln 4. As the volume is constant, A·h = A₀·h₀, you can also use the areas: ε = ln(A/A₀).
+
+### How strong must you press?
+
+Cold metal **hardens** as it flows. The stress that keeps it flowing is the **flow stress**:
+
+<Math tex={String.raw`\sigma=K\,\varepsilon^{\,n}`} display={true}/>
+
+n is between 0.1 and 0.5. A large n means strong hardening. The mean value on the way to ε is K·ε<sup>n</sup>/(1 + n).
+
+**Hot or cold?** Above about half of the melting temperature (in kelvin), new grains form all the time, and the metal does not harden.
+
+- **Hot:** small forces, large changes. But the surface gets rough with scale, and sizes are less exact.
+- **Cold:** smooth, exact and stronger. But large forces, and the metal gets brittle.
+
+<Ask id="E08-03.q02" />
+
+### How do rolls thin a plate?
+
+**Rolling** makes plates, sheets and rails. Two rolls turn and pull the plate into a gap that is smaller than the plate. The change in thickness is the **draft** Δh. Only friction pulls the plate in. So the draft has a limit:
+
+<Math tex={String.raw`\Delta h_\text{max}=\mu^2R`} display={true}/>
+
+Large rolls and rough rolls bite better. This is why hot mills have large, rough rolls.
+
+<Explore id="E08-03" />
+
+The plate gets thinner, but hardly wider. So it must get **longer**, and it leaves faster than it came in.
+
+<Ask id="E08-03.q03" />
+
+**Other ways to press a lump:**
+
+- **Forging:** hammer or press. Friction holds the ends back, so the block bulges like a barrel.
+- **Extrusion:** push the metal through a hole, like toothpaste.
+- **Wire drawing:** pull the metal through a hole. The pull must stay below the strength of the thin wire. So one step can take away at most about 63% of the area in theory, and 20 to 40% in practice.
+
+<Ask id="E08-03.q04" />
+
+### What can you do with a sheet?
+
+**Cut it.** A punch presses a disc through a hole. The cut area is the edge length times the thickness:
+
+<Math tex={String.raw`F=L\,t\,\tau`} display={true}/>
+
+The hole in the die is a little larger than the punch. If you want the **disc** (blanking), the die has the right size. If you want the **hole** (piercing), the punch has it.
+
+**Bend it.** The outer side is stretched, the inner side is pressed. After the bend, it **springs back**. So you bend a bit too far. A strong metal with a small E springs back most.
+
+**Draw it.** Deep drawing pulls a round disc into a cup, for a pan or a can. The **drawing ratio** is D/d, blank to punch. Above about 2, the bottom tears off. Too little pressure on the edge gives folds, called **wrinkles**.
+
+<Ask id="E08-03.q05" />
+
+### Worked engineering example
+
+A steel plate, 20 mm thick, goes through a mill. R = 500 mm, μ = 0.1, the plate is 1000 mm wide. The mean flow stress is 200 MPa.
+
+1. **Largest draft:** 0.1² × 500 = **5 mm**. We choose 4 mm.
+2. **Length of contact:** √(R·Δh) = √(500 × 4) = 44.7 mm.
+3. **Force:** stress × width × length = 200 × 1000 × 44.7 = 8.9 MN. This is the weight of about 900 tonnes.
+4. **Exit speed:** the plate enters with 1 m/s. 20 × 1 = 16 × v, so v = **1.25 m/s**.
+5. **True strain:** ln(20/16) = 0.22.
+
+**What if the force is too large for the mill?** Take a smaller draft, heat the plate, or use thinner rolls. Thin rolls bend, so thick ones support them from behind.
+
+For more, see the notes on [metal forming](https://www.iitg.ac.in/engfac/ganu/public_html/Metal%20forming%20processes_full.pdf) of IIT Guwahati.

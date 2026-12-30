@@ -873,6 +873,36 @@ function boltJoint(P){
  return {svg,label:'Two plates held by a bolt while an outer force pulls them apart. A diagram shows the force in the bolt and the force between the plates.',rows:[['Force in the bolt',num(b,1)+' kN'],['Force between the parts',num(m,1)+' kN'],['The joint opens at',num(sep,1)+' kN']],text:P===0?'Only the preload acts.':open?'The joint is open. Now the bolt carries the whole force.':P>=30?'Close to the limit: the parts hardly press on each other.':'The bolt feels only a fifth of the outer force.'};
 }
 
+function partCost(N){
+ const P=[['3D printing',0,40],['machining',600,15],['die',12000,3]],c=P.map(([,F,V])=>F/N+V),best=Math.min(...c),top=60,Y=v=>205-Math.min(v,top)*2.5;let svg=line(50,205,430,205,'var(--ink)',2.5);
+ P.forEach(([name],i)=>{const x=85+i*120,win=Math.abs(c[i]-best)<.01,over=c[i]>top;svg+=`<rect x="${x}" y="${Y(c[i]).toFixed(1)}" width="70" height="${(205-Y(c[i])).toFixed(1)}" fill="${win?'var(--accent)':'var(--muted)'}" fill-opacity="${win?.8:.4}" stroke="var(--ink)" stroke-width="3"/>`+text(x+35,228,name)+text(x+35,Y(c[i])-9,num(c[i],c[i]<100?2:0)+' €')+(over?line(x-6,82,x+76,70,'var(--paper)',7):'')});
+ const tie=c.filter(v=>Math.abs(v-best)<.01).length>1;
+ return {svg,label:'Three bars show the cost per part for 3D printing, machining and a die.',rows:P.map(([name],i)=>[name[0].toUpperCase()+name.slice(1),num(c[i],2)+' € per part']),text:tie?'Machining and the die cost the same here.':best===c[0]?'Printing is the cheapest: nothing to pay before the first part.':best===c[1]?'Machining is the cheapest: its small start is shared by many.':'The die is the cheapest: so many parts share its price.'};
+}
+
+function feedCasting(d){
+ const C=2.35,Mc=1600/1120,Mr=d/60,tc=C*Mc*Mc,tr=C*Mr*Mr,k=.9,ok=tr>tc,close=ok&&d<100,base=210,w=200*k,h=40*k,x=40,r=d*k,cx=x+w+40+r/2;
+ let svg=`<rect x="14" y="40" width="432" height="${base+16-40}" fill="var(--muted)" fill-opacity=".22" stroke="var(--ink)" stroke-width="2"/><rect x="${x}" y="${base-h}" width="${w}" height="${h}" fill="var(--accent)" fill-opacity=".6" stroke="var(--ink)" stroke-width="3"/><rect x="${x+w}" y="${base-h*.75}" width="40" height="${h*.6}" fill="var(--accent)" fill-opacity=".6" stroke="var(--ink)" stroke-width="3"/><rect x="${cx-r/2}" y="${(base-r).toFixed(1)}" width="${r}" height="${r}" fill="var(--warm)" fill-opacity=".55" stroke="var(--ink)" stroke-width="3"/>`;
+ svg+=ok?`<path d="M${cx-r*.3} ${(base-r).toFixed(1)}Q${cx} ${(base-r*.35).toFixed(1)} ${cx+r*.3} ${(base-r).toFixed(1)}Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>`:`<path d="M${x+w*.36} ${base-h*.5}q8 -10 18 -4q10 -8 20 0q12 -6 16 5q-10 9 -20 4q-12 8 -20 0q-10 4 -14 -5Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ svg+=text(x+w/2,base-h-12,'casting')+text(Math.min(cx,400),base-r-10,'riser');
+ return {svg,label:'A plate in sand beside a cylinder as a riser. A hole appears in the part that freezes last.',rows:[['V/A of the plate',num(Mc,2)+' cm'],['V/A of the riser',num(Mr,2)+' cm'],['Plate is solid after',num(tc,1)+' min'],['Riser is solid after',num(tr,1)+' min']],text:!ok?'The riser freezes first. The hole is in the plate.':close?'The riser freezes just a bit later. This is risky.':d>130?'It works, but you melt much metal only to cut it off.':'The riser freezes last. The hole is in the riser.'};
+}
+
+function rollGap(dh){
+ const R=500,mu=.1,h0=20,h1=h0-dh,L=Math.sqrt(R*dh),F=200*1000*L/1e6,slip=dh>mu*mu*R,k=3.4,cx=235,cy=130,r=78,a=h0*k/2,b=h1*k/2,l=Math.min(70,L*.95);
+ let svg=`<circle cx="${cx}" cy="${(cy-b-r).toFixed(1)}" r="${r}" fill="var(--muted)" fill-opacity=".35" stroke="var(--ink)" stroke-width="3"/><circle cx="${cx}" cy="${(cy+b+r).toFixed(1)}" r="${r}" fill="var(--muted)" fill-opacity=".35" stroke="var(--ink)" stroke-width="3"/>`;
+ svg+=slip?`<rect x="40" y="${cy-a}" width="${cx-l-46}" height="${2*a}" fill="var(--warm)" fill-opacity=".6" stroke="var(--ink)" stroke-width="3"/>`:`<path d="M40 ${cy-a}H${(cx-l).toFixed(1)}Q${(cx-l*.4).toFixed(1)} ${(cy-b).toFixed(1)} ${cx} ${(cy-b).toFixed(1)}H430V${(cy+b).toFixed(1)}H${cx}Q${(cx-l*.4).toFixed(1)} ${(cy+b).toFixed(1)} ${(cx-l).toFixed(1)} ${cy+a}H40Z" fill="var(--accent)" fill-opacity=".6" stroke="var(--ink)" stroke-width="3"/>`+arrow(360,cy,415,cy,'var(--ink)',4);
+ svg+=arrow(56,cy,108,cy,'var(--ink)',4)+text(76,cy-a-12,'20 mm')+(slip?'':text(400,cy-b-12,h1+' mm'));
+ return {svg,label:slip?'Two rolls slip in front of a plate that does not enter the gap.':'Two rolls press a plate to a smaller thickness.',rows:[['Length of contact',num(L,1)+' mm'],['Force of the rolls',slip?'none':num(F,1)+' MN'],['Exit speed at 1 m/s entry',slip?'none':num(h0/h1,2)+' m/s']],text:slip?'The rolls slip. Friction cannot pull the plate in.':dh===5?'This is the limit: μ²R = 5 mm.':'The plate is pulled in. It gets thinner, longer and faster.'};
+}
+
+function cutSpeed(v){
+ const time=v=>240/(.2*v/(Math.PI*.06)),life=v=>(300/v)**4,cost=v=>time(v)+1+8*time(v)/life(v),X=q=>55+(q-60)*1.55,Y=c=>215-Math.min(c,10)*17,all=[],m=[],w=[];
+ for(let q=60;q<=300;q+=4){all.push([X(q),Y(cost(q))]);m.push([X(q),Y(time(q)+1)]);w.push([X(q),Y(8*time(q)/life(q))])}
+ const svg=line(55,215,440,215,'var(--ink)',2.5)+line(55,215,55,30,'var(--ink)',2.5)+`<path d="${path(m)}" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="7 5"/><path d="${path(w)}" fill="none" stroke="var(--warm)" stroke-width="3" stroke-dasharray="3 5"/><path d="${path(all)}" fill="none" stroke="var(--accent)" stroke-width="5"/><circle cx="${X(v)}" cy="${Y(cost(v)).toFixed(1)}" r="8" fill="var(--ink)"/>`+text(150,40,'blue: cost per part','start')+text(150,60,'grey: machine time','start')+text(150,80,'red: tools','start')+text(438,238,'speed 60 to 300 m/min','end')+text(48,24,'€','start');
+ return {svg,label:'A curve of the cost per part against the cutting speed, with a lowest point between slow and fast.',rows:[['Cutting time per part',num(time(v),2)+' min'],['Life of the tool',num(life(v),1)+' min'],['Cost per part',num(cost(v),2)+' €']],text:v<110?'The tool lives long, but the machine is busy for long, too.':v<=160?'Close to the cheapest speed.':v<=200?'Faster, but the tools begin to cost.':'You change tools all the time. Each part gets dearer.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -959,6 +989,10 @@ export const figures={
  'E07-07':{title:'Add a steady pull',control:'Mean stress σₘ',min:0,max:400,step:20,start:120,unit:'MPa',draw:goodmanLine},
  'E07-08':{title:'Make a shaft thicker',control:'Diameter',min:20,max:60,step:5,start:30,unit:'mm',draw:shaftSize},
  'E07-09':{title:'Load a ball bearing',control:'Load P',min:2,max:15,step:1,start:5,unit:'kN',draw:bearingLife},
- 'E07-10':{title:'Pull at a bolted joint',control:'Outer force P',min:0,max:60,step:5,start:15,unit:'kN',draw:boltJoint}
+ 'E07-10':{title:'Pull at a bolted joint',control:'Outer force P',min:0,max:60,step:5,start:15,unit:'kN',draw:boltJoint},
+ 'E08-01':{title:'Order more parts',control:'Number of parts',min:10,max:2000,step:10,start:10,unit:'parts',draw:partCost},
+ 'E08-02':{title:'Make the riser larger',control:'Diameter and height of the riser',min:40,max:160,step:5,start:60,unit:'mm',draw:feedCasting},
+ 'E08-03':{title:'Take more off a 20 mm plate',control:'Draft Δh',min:1,max:10,step:1,start:3,unit:'mm',draw:rollGap},
+ 'E08-04':{title:'Turn faster',control:'Cutting speed',min:60,max:300,step:10,start:100,unit:'m/min',draw:cutSpeed}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

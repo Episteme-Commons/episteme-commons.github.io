@@ -1,0 +1,75 @@
+---
+minutes: 70
+goals:
+  - Find the shear angle, the shear strain and Merchant’s angle.
+  - Calculate time, power and friction in turning, drilling and milling.
+  - Use Taylor’s equation and the roughness formula.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The geometry of the chip
+
+Everything starts at two triangles with the same shear plane: t₀ = L·sin φ and t<sub>c</sub> = L·cos(φ − α). So
+
+<Math tex={String.raw`r=\frac{t_0}{t_c}=\frac{\sin\varphi}{\cos(\varphi-\alpha)}\qquad\tan\varphi=\frac{r\cos\alpha}{1-r\sin\alpha}`} display={true}/>
+
+<Diagram draw="chip" args={{rake:'10',phi:'28'}} caption="The metal shears along one plane and slides up the tool like cards." />
+
+<Ask id="E08-04.q31" />
+
+You cannot always measure t<sub>c</sub>. The volume stays the same, so the **lengths** or the **speeds** also give r:
+
+<Math tex={String.raw`r=\frac{t_0}{t_c}=\frac{L_c}{L}=\frac{V_c}{V}`} display={true}/>
+
+**Shear strain:** γ = cot φ + tan(φ − α). Values of 2 to 4 are normal.
+
+**Merchant's rule:** the metal shears where it needs the least power. This gives φ = 45° + α/2 − β/2. It shows the right trend, but real angles are often smaller.
+
+**Example 1.** t₀ = 0.25, t<sub>c</sub> = 0.6 mm, α = 5°. r = 0.417. tan φ = 0.415/0.964 = 0.431. φ = **23.3°**. γ = 2.32 + tan 18.3° = 2.65.
+
+### Time and power
+
+| Process | Time | Volume rate |
+| --- | --- | --- |
+| Turning | L/(f·N) | v·f·d |
+| Drilling | (L + tip)/(f·N) | (π·D²/4)·f·N |
+| Milling | (L + run-in)/(f<sub>z</sub>·z·N) | width × depth × table speed |
+
+<Diagram draw="lathe" args={{D:'60',L:'240',N:'750',f:'0.2',d:'3'}} />
+
+<Ask id="E08-04.q32" />
+
+Power P = u·Q. Motor power = P/efficiency. Cutting force F<sub>c</sub> = P/v.
+
+### Friction on the tool
+
+In a simple cut, measure two forces: F<sub>c</sub> along the speed and F<sub>t</sub> at right angles. On the tool face:
+
+<Math tex={String.raw`F=F_c\sin\alpha+F_t\cos\alpha\qquad N=F_c\cos\alpha-F_t\sin\alpha\qquad\mu=\tan\beta=\frac FN`} display={true}/>
+
+For α = 0, this is just F = F<sub>t</sub> and N = F<sub>c</sub>. Values of μ from 0.5 to 1 are normal: the chip nearly sticks.
+
+### The life of the tool
+
+V·T<sup>n</sup> = C is a straight line on paper with logarithmic axes. Two tests give both numbers:
+
+<Math tex={String.raw`n=\frac{\ln(V_2/V_1)}{\ln(T_1/T_2)}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'(300/x)^4',names:'life',xmin:90,xmax:300,ymax:100,xl:'speed in m/min',yl:'life in min',mark:'150 16'}} caption="n = 0.25 and C = 300 m/min. A little more speed costs much life." />
+
+<Ask id="E08-04.q33" />
+
+**Example 2.** 60 min at 100 m/min, 10 min at 150 m/min. n = ln 1.5/ln 6 = **0.226**. C = 100 × 60<sup>0.226</sup> = 252 m/min.
+
+### The surface
+
+A tool with the nose radius R leaves marks with the height h = f²/(8R). With R = 0.8 mm and f = 0.2 mm: 6 µm.
+
+### Exam traps
+
+- t₀ is measured at right angles to the cutting edge. In a simple turning cut with a straight edge, it is the **feed**, and the width is the depth of cut.
+- v in m/min, but power in watts: divide by 60.
+- r is below 1. Some books use its inverse, the chip reduction factor.
+- Check the angle: φ usually lies between 10° and 45°.

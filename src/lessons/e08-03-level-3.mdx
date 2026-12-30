@@ -1,0 +1,83 @@
+---
+minutes: 75
+goals:
+  - Find the start of a neck and the tensile strength.
+  - Find limits, torque and power in rolling, drawing and extrusion.
+  - Calculate shear on a punch, springback and several drawing steps.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### When does a bar get a neck?
+
+The load is F = σ·A. Hardening raises σ, stretching lowers A. The load has its peak when both effects are equal:
+
+<Math tex={String.raw`\frac{d\sigma}{d\varepsilon}=\sigma\quad\Rightarrow\quad\varepsilon=n`} display={true}/>
+
+The tensile strength is this peak load over the **first** area:
+
+<Math tex={String.raw`S_{ut}=K\,n^n\,e^{-n}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'700*x^0.25 / 175/x^0.75',names:'stress / slope',xmin:0.05,xmax:0.6,ymax:900,xl:'true strain',yl:'MPa',mark:'0.25 495'}} caption="K = 700 MPa, n = 0.25. Both curves meet at 0.25: here the neck starts." />
+
+**Example 1.** K = 700, n = 0.25: true stress 495 MPa, S<sub>ut</sub> = 495 × e<sup>−0.25</sup> = **385 MPa**. The engineering strain there is e<sup>0.25</sup> − 1 = 28%.
+
+**Work.** The ideal work per volume is the area under the curve: K·ε<sup>n+1</sup>/(n + 1). Real processes also need work for **friction** and for **redundant** shearing to and fro.
+
+### Rolling: bite, torque, power
+
+At the entry, the pressure pushes the plate back and friction pulls it in. The angle of bite θ must fulfil tan θ ≤ μ. With tan θ ≈ √(Δh/R), you get Δh = μ²R.
+
+The force acts at about half of the length of contact. Both rolls together need
+
+<Math tex={String.raw`T=2F\,\frac L2=F\,L\qquad P=T\,\omega`} display={true}/>
+
+**Example 2.** F = 5 MN, L = 40 mm, 60 rev/min: T = 200 kN·m, P = 200 × 6.28 = **1.26 MW**.
+
+### The largest reduction of a wire
+
+Set the drawing stress equal to the flow stress. No friction, no hardening: ln(A₀/A₁) = 1, so
+
+<Math tex={String.raw`r_\text{max}=1-\frac1e=63\%`} display={true}/>
+
+With hardening, the thin wire is stronger than the mean: r = 1 − e<sup>−(n+1)</sup>. With friction, it is less.
+
+<Ask id="E08-03.q44" />
+
+### Extrusion
+
+Ideal pressure: p = σ̄·ln(A₀/A₁) on the full area of the billet. In practice, p = K<sub>e</sub>·ln R, where K<sub>e</sub> includes friction and redundant work.
+
+<Diagram draw="die" args={{D0:'90',D1:'30',way:'push'}} caption="Three times thinner means nine times longer: ln 9 = 2.2." />
+
+- **Forward:** the billet slides in the container. The force falls as the billet gets shorter.
+- **Backward:** no sliding, smaller and constant force.
+
+### Shear on a punch
+
+A flat punch cuts the whole edge at once: a high, short peak. A slanted punch cuts step by step. **The work stays the same:**
+
+<Math tex={String.raw`F\,(K t+S)=F_\text{max}\,K t`} display={true}/>
+
+K is the share of the thickness before the break, S the slant. For **blanking**, slant the die. For **piercing**, slant the punch. So the good part stays flat.
+
+<Ask id="E08-03.q45" />
+
+### Springback
+
+<Math tex={String.raw`\frac{R_i}{R_f}=4x^3-3x+1\qquad x=\frac{R_i\,Y}{E\,t}`} display={true}/>
+
+Large x means much springback: strong metal, small E, thin sheet, wide radius.
+
+### Several drawing steps
+
+The first step may reach a ratio of 1.8 to 2 (reduction 45 to 50%). Then the wall is hard: 25%, 20%, … Soften the metal between them if needed.
+
+Can you leave out the blank holder? A usual rule: yes, if D − d is below about 18 to 20·t.
+
+### Exam traps
+
+- "Reduction" in rolling is Δh/h₀, in drawing (A₀ − A₁)/A₀, in deep drawing (D − d)/D.
+- With hardening, use K·ε<sup>n</sup>/(1 + n) in σ<sub>d</sub>, but K·ε<sup>n</sup> as the limit.
+- Total force of several punches: add only those that cut at the same time.

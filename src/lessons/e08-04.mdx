@@ -1,0 +1,89 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What does a cutting tool really do?
+
+A knife splits an apple. A cutting tool for metal does something else. It **pushes** the metal in front of it, until a thin layer shears off, like cards that slide in a deck. This layer is the **chip**.
+
+The shearing happens in one thin zone. It starts at the edge of the tool and goes up to the surface. Its angle is the **shear angle** φ.
+
+<Ask id="E08-04.q01" />
+
+### What does the chip tell you?
+
+Measure the chip. It is **thicker** than the layer t₀ that you cut. The metal slows down, and the volume stays the same. The **chip ratio** is always below 1:
+
+<Math tex={String.raw`r=\frac{t_0}{t_c}`} display={true}/>
+
+With the **rake angle** α, by which the face of the tool leans back, the shear angle follows:
+
+<Math tex={String.raw`\tan\varphi=\frac{r\cos\alpha}{1-r\sin\alpha}`} display={true}/>
+
+**A large shear angle is good.** The shear zone is short, the chip is thin, and the force is small. You get it with a larger rake angle and with less friction. Merchant's model says φ = 45° + α/2 − β/2, where tan β is the friction coefficient.
+
+Why not a very large rake angle? The edge gets thin and breaks.
+
+**Three kinds of chips:**
+
+- **Continuous:** soft metal, fast cut. Smooth surface, but long, dangerous chips.
+- **With a built-up edge:** metal sticks to the edge and breaks off again. Rough surface. Cut faster or use a coolant.
+- **Broken:** brittle metal, such as cast iron. Short chips, easy to handle.
+
+<Ask id="E08-04.q02" />
+
+### How much time and power?
+
+In **turning**, the part rotates and the tool moves along. Three numbers set the cut:
+
+- **Speed** v = π·D·N, at the surface.
+- **Feed** f, the way of the tool per turn.
+- **Depth** d.
+
+The time for a length L and the volume per second are
+
+<Math tex={String.raw`t=\frac L{f\,N}\qquad Q=v\,f\,d`} display={true}/>
+
+Each metal needs a certain energy per volume, the **specific energy** u: about 1 J/mm³ for aluminium and 3 J/mm³ for steel. So
+
+<Math tex={String.raw`P=u\,Q\qquad F_c=\frac Pv=u\,f\,d`} display={true}/>
+
+Nearly all of this power becomes **heat**. The chip carries most of it away.
+
+<Ask id="E08-04.q03" />
+
+### How long does a tool live?
+
+The edge gets as hot as a stove plate or hotter, and it rubs all the time. It wears at two places: at the **flank**, which touches the new surface, and on the **face**, where the chip digs a **crater**.
+
+F. W. Taylor cut metal for years and found a simple law. V is the speed in m/min, T the life in min:
+
+<Math tex={String.raw`V\,T^{\,n}=C`} display={true}/>
+
+C is the speed for a life of one minute. n is about 0.1 for high-speed steel, 0.25 for carbide and 0.5 or more for ceramics.
+
+**A small n is cruel.** With n = 0.25, T goes with 1/V⁴. Twice the speed leaves one sixteenth of the life.
+
+<Explore id="E08-04" />
+
+<Ask id="E08-04.q04" />
+
+**So which speed is the best?** Slow: the machine and the worker cost much per part. Fast: you change tools all the time. The cheapest speed lies between. If a machine is dear, go faster.
+
+**The surface** gets smooth with a small feed and a large nose radius R of the tool. The height of the marks is about f²/(8R).
+
+<Ask id="E08-04.q05" />
+
+### Worked engineering example
+
+A steel shaft, D = 60 mm, is turned over 240 mm. N = 750 rev/min, f = 0.2 mm, d = 3 mm, u = 2.8 J/mm³.
+
+1. **Speed:** π × 0.06 × 750 = **141 m/min** = 2.36 m/s.
+2. **Time:** 240/(0.2 × 750) = **1.6 min**.
+3. **Volume rate:** 2360 × 0.2 × 3 = 1410 mm³/s.
+4. **Power:** 2.8 × 1410 = 3960 W, so about **4 kW**.
+5. **Force:** 3960/2.36 = 1680 N.
+
+**How many parts per tool?** The tool follows V·T<sup>0.25</sup> = 300. T = (300/141)⁴ = 20 min. This is enough for 12 parts. At 200 m/min, one part takes 1.13 min, but the tool lives only 5 min: 4 parts.
+
+For more, see the notes on [the mechanics of metal cutting](https://faculty.ksu.edu.sa/sites/default/files/lecture-03-mechanics_of_metal_cutting_-_dr_saqib.pdf) of King Saud University.

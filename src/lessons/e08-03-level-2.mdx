@@ -1,0 +1,80 @@
+---
+minutes: 70
+goals:
+  - Use true strain and the mean flow stress.
+  - Find draft, force and drawing stress.
+  - Find the size of a blank and the force of a punch.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two facts carry everything
+
+1. **The volume stays the same:** A₀·h₀ = A₁·h₁.
+2. **The metal hardens:** σ = K·ε<sup>n</sup>, with the true strain ε = ln(A₁/A₀) in pressing and ln(A₀/A₁) in pulling.
+
+<Diagram draw="upset" args={{d:'40',h0:'60',h1:'60'}} caption="Halve the height, and the area doubles. The diameter grows by √2." />
+
+<Ask id="E08-03.q31" />
+
+While the strain grows from 0 to ε, the stress rises. The force of a whole step needs the **mean flow stress**:
+
+<Math tex={String.raw`\bar\sigma=\frac1\varepsilon\int_0^{\varepsilon}K\varepsilon^n\,d\varepsilon=\frac{K\varepsilon^n}{1+n}`} display={true}/>
+
+**Use the end value** for the force at the end of a press stroke. **Use the mean value** for rolling, drawing and work.
+
+<Diagram draw="plot" args={{f:'500*x^0.2 / 417',names:'flow stress / mean',xmax:1,ymax:600,xl:'true strain',yl:'stress in MPa'}} caption="K = 500 MPa and n = 0.2. Up to a strain of 1, the mean value is 500/1.2 = 417 MPa." />
+
+### Forging
+
+Friction at the plates adds pressure. For a cylinder:
+
+<Math tex={String.raw`F=\sigma A\left(1+0.4\,\mu\,\frac dh\right)`} display={true}/>
+
+**Example 1.** d = 40, h = 60 mm, pressed to 30 mm. σ = 400·ε<sup>0.2</sup>, μ = 0.15. ε = 0.693, σ = 372 MPa. d₁ = 56.6 mm, A₁ = 2513 mm². Factor: 1 + 0.4 × 0.15 × 56.6/30 = 1.11. F = **1.04 MN**.
+
+### Rolling
+
+| Quantity | Formula |
+| --- | --- |
+| Draft | Δh = h₀ − h₁ |
+| Largest draft | μ²·R |
+| Length of contact | L = √(R·Δh) |
+| Force | F = mean pressure × L × width |
+| Speeds | h₀·v₀ = h₁·v₁ |
+
+<Diagram draw="rolls" args={{h0:'25',h1:'20',R:'400',mu:'0.12'}} />
+
+<Ask id="E08-03.q32" />
+
+The plate enters slower than the rolls and leaves faster. At the **neutral point**, both speeds are equal. The pressure has its peak there.
+
+### Drawing a wire
+
+Without friction, the pulling stress is
+
+<Math tex={String.raw`\sigma_d=\bar\sigma\,\ln\frac{A_0}{A_1}=2\,\bar\sigma\,\ln\frac{D_0}{D_1}`} display={true}/>
+
+It must stay below the flow stress of the thin wire.
+
+### Sheet
+
+**Cutting:** F = π·d·t·τ. The gap between punch and die is about 5% of the thickness on each side. Blanking: the die has the size of the disc. Piercing: the punch has the size of the hole.
+
+**Bending:** the bent part has the length of the neutral line: angle × (R + K·t), with K = 0.5 for wide bends and about 0.33 for sharp ones.
+
+**Deep drawing:** the area of the sheet stays about the same. For a cup with the diameter d and the height h:
+
+<Math tex={String.raw`D=\sqrt{d^2+4dh}`} display={true}/>
+
+**Example 2.** d = 50, h = 30 mm: D = √(2500 + 6000) = **92 mm**. Ratio 92/50 = 1.84: one step is enough.
+
+<Ask id="E08-03.q33" />
+
+### Exam traps
+
+- Reduction r and strain are not the same: ε = ln(1/(1 − r)).
+- Areas go with d². So ln(A₀/A₁) = 2·ln(d₀/d₁).
+- R is the radius of the roll. The problem often gives the diameter.
+- A punch cuts along an edge, so the area is edge × thickness.

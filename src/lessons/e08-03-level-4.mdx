@@ -1,0 +1,66 @@
+---
+minutes: 65
+goals:
+  - Explain rate, heat and grains in forming.
+  - Explain the friction hill and typical inner cracks.
+  - Explain anisotropy and the forming limit.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Hot, warm, cold
+
+Above about half of the melting temperature in kelvin, new grains replace the hardened ones. Then the **rate** matters more than the strain:
+
+<Math tex={String.raw`\sigma=C\,\dot\varepsilon^{\,m}`} display={true}/>
+
+m is about 0 for cold metal and 0.05 to 0.3 for hot metal. Above 0.5, a neck slows itself down: it stretches faster, so it gets stronger. Such **superplastic** metals stretch to ten times their length. They need tiny grains and much time.
+
+**Forming makes heat.** About 90% of the plastic work heats the metal: ΔT = 0.9·σ·ε/(ρ·c). A fast blow gives the heat no time to leave. It gathers in thin bands, the metal gets soft there, and cracks start.
+
+### The friction hill
+
+Take a thin slice of a pressed strip, and balance its forces. Friction at both faces makes the pressure grow towards the middle:
+
+<Math tex={String.raw`p=Y'\,e^{\,2\mu(a-x)/h}`} display={true}/>
+
+Y' = 1.155·Y for plane strain. a is half of the width.
+
+<Diagram draw="plot" args={{f:'exp(0.02*(50-x)) / exp(0.01*(50-x))',names:'μ = 0.1 / μ = 0.05',xmax:50,ymax:3,xl:'distance from the middle in mm',yl:'p/Y'}} caption="h = 10 mm, a = 50 mm. Half of the friction makes the hill much lower." />
+
+<Ask id="E08-03.q56" />
+
+This explains many tricks:
+
+- Thin strip needs **thin rolls**, supported by thick ones.
+- **Pulling the strip** at both ends lowers the whole hill.
+- Below some thickness, the rolls get flat instead of the strip. Foil is rolled in two layers.
+
+### Cracks inside
+
+Compare the height of the forming zone with its length: Δ = h/L. If Δ is large (small reduction, steep die), only the skin flows. It pulls the core apart. Arrow-shaped **chevron cracks** appear, one behind the other. You do not see them from outside. Use a larger reduction or a flatter die.
+
+**Piping** in extrusion: at the end of the stroke, the oxidized skin flows into the core. So the last 10% are cut off.
+
+### Sheets have a direction
+
+Rolling turns the grains. A tensile test shows it: **r** = width strain/thickness strain.
+
+- **Large mean r:** the sheet resists thinning. Good for deep cups.
+- **Different r in different directions:** the cup gets **ears**.
+
+<Ask id="E08-03.q57" />
+
+**The forming limit diagram.** Print small circles on a sheet and press it. The circles become ellipses. Plot their two strains. Above the limit curve, the sheet tears. The lowest point is **plane strain**: stretched one way, held the other way.
+
+**Strong and light.** New steels are twice as strong and spring back twice as much. The way out is **press hardening**: form at 900 °C, then harden in the cold die.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why can hot metal be formed so far?** New soft grains form during and between the steps.
+2. **Why does E matter for springback, though the bend is plastic?** The elastic part comes back, and it is stress/E.
+3. **What does a larger n give you?** The strain spreads evenly, so the neck comes later.
+4. **Forged or machined from a bar?** In a forging, the fibres of the metal follow the shape. In a machined part, they are cut. This matters in fatigue.
