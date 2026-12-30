@@ -4,6 +4,7 @@
 import {pen,plainDraw,trussPlan,rigPlan,crankPlan,slidePlan,roller,ironPlan,grains,gasPlan,steamPlan,plant,pathPlan,cylinder,enginePlan,heatPlan,airPlan} from './diagrams.mjs';
 import {flowScenes,flowAct} from './flow.mjs';
 import {heatScenes,heatAct} from './heat.mjs';
+import {mechScenes,mechAct} from './mech.mjs';
 import {solveBeam} from './beam.mjs';
 import {solveTruss} from './truss.mjs';
 const {line,arrow,both,curl,box,text,pathOf,n,INK,BLUE,WARM,MUTED,dash}=pen;
@@ -435,13 +436,13 @@ function engine(args){
   if(which!=='W')(pump?go(110,94,110,46,H):go(110,46,110,94,H));if(which!=='W')(pump?go(110,196,110,146,L):go(110,146,110,196,L));if(pump)go(232,120,138,120,W);else go(136,120,228,120,W);return o};
  return {size:still.size,label:still.label,follow:'Run the machine',load:u=>still.svg+bits(u),steps:[{say:pump?'First law: the heat given to the hot side is the heat from the cold side plus the work.':'First law: the heat from the hot side leaves as work and as heat to the cold side.',draw:u=>still.svg+bits(u)},{say:pump?'Second law: heat goes from cold to hot only if you pay with work.':'Second law: some heat must always go to the cold side.',draw:u=>still.svg+bits(u)}]};
 }
-const scenes={...flowScenes,...heatScenes,centre,rig,gas,steam,path,ts,pair,air,tube,flow,engine,iron,cell,roll,crank,slide,swing,race,slope,push,belt,drive,ladder,truss,lap,punch,scarf,taper,fan,curve,shearing,twist,plastic,bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
+const scenes={...flowScenes,...heatScenes,...mechScenes,centre,rig,gas,steam,path,ts,pair,air,tube,flow,engine,iron,cell,roll,crank,slide,swing,race,slope,push,belt,drive,ladder,truss,lap,punch,scarf,taper,fan,curve,shearing,twist,plastic,bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
 export const sceneNames=Object.keys(scenes);
 export function scene(figure){return figure&&Object.hasOwn(scenes,figure.draw)?scenes[figure.draw](figure.args??{}):null}
 // ---- Answers that are given on the figure
 // value: the number or the list so far, or null. at(x, y) turns a place on the figure into a value.
 export function acting(figure,act,value){
- const own=flowAct(figure,act,value)??heatAct(figure,act,value);if(own)return own;
+ const own=flowAct(figure,act,value)??heatAct(figure,act,value)??mechAct(figure,act,value);if(own)return own;
  if(act.kind==='turn'){
   const still=plainDraw('element',figure.args),v=value??0,p=(a,r)=>[180+r*Math.cos(a*rad),125-r*Math.sin(a*rad)],c=[45,135,225,315,45].map(a=>p(a+v,46*Math.SQRT2)),[nx,ny]=p(v,84);
   return {size:still.size,label:still.label,svg:`<g opacity=".45">${still.svg}</g>`+pathOf(c,INK,3)+line(180,125,nx,ny,INK,2)+dot(nx,ny,INK,9)+(v?text(...p(v/2,108),say(v)+'°'):''),at:(x,y)=>Math.atan2(125-y,x-180)/rad};

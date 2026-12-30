@@ -1,0 +1,64 @@
+---
+minutes: 55
+goals:
+  - Read vibration faults and balance on site.
+  - Choose engine layouts and balance shafts.
+  - Compare flywheels with other stores.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Balancing on site
+
+You have no balancing machine, only a sensor for size and angle.
+
+1. Run and note the arrow A.
+2. Add a trial weight, run again: arrow B.
+3. The effect of the trial weight is B − A.
+4. Choose size and angle so that the effect becomes −A.
+
+This works as long as the swing is proportional to the weight. A loose machine does not fulfil this.
+
+### Is it unbalance at all?
+
+| Fault | Tone | Sign |
+| --- | --- | --- |
+| unbalance | 1 × speed | grows with n², steady angle |
+| bad alignment | 1 × and 2 × | strong along the axis |
+| loose foot | many multiples | unsteady |
+| bearing damage | no whole multiple | high tones |
+| oil whirl | 0.4 to 0.48 × | only plain bearings |
+
+<Ask id="E07-05.q56" />
+
+### Stiff and flexible rotors
+
+Below about 70% of the first critical speed, a rotor counts as stiff. Two planes are enough. Above it, the shaft bends, and the unbalance bends with it. Then one needs more planes and tests at full speed.
+
+### Engines
+
+Four in line have the secondary force 4·m·r·ω²·r/l. Two shafts with 2ω cancel it. Light pistons and long rods make it small from the start.
+
+### Shape of a flywheel
+
+For a given stress, the energy per kilogram is
+
+<Math tex={String.raw`\frac Em=K\,\frac{\sigma}{\rho}`} display={true}/>
+
+K is 1 for the best disc (thick inside, thin outside), 0.6 for a flat disc and 0.5 for a thin ring. So **strength over density** decides. Carbon fibre beats steel.
+
+<Ask id="E07-05.q57" />
+
+### Where are flywheels used?
+
+Presses, tests of fusion reactors, trams, the first seconds after a grid failure. In a power grid, the turning generators themselves are the flywheel.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why not balance the rod fully with the crank?** Its lower part turns, its upper part moves to and fro. Only the first part can be balanced by a turning weight.
+2. **Why does a pump of a reactor have a large flywheel?** After a power failure, it keeps the coolant moving for a while.
+3. **Why does a fan shake after some months?** Dust sits on the blades and falls off on one side.
+4. **How can a static balance make things worse?** The weight in the wrong plane adds a couple.

@@ -1,0 +1,64 @@
+---
+minutes: 70
+goals:
+  - Solve special positions quickly.
+  - Find speeds and accelerations in slider and lever drives.
+  - Count and use centres in exam tasks.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Look for the special position
+
+Most exam tasks use a position with a simple answer:
+
+| Position | What follows |
+| --- | --- |
+| crank and rocker parallel | the coupler does not turn, both pins have the same v |
+| crank and coupler in line | the rocker rests |
+| coupler and rocker in line | the crank rests |
+| slider at its end | v = 0, a is large |
+| crank ⟂ slotted lever | the lever rests |
+
+**Example 1.** Crank and coupler in line, crank 40 mm with 9 rad/s, coupler 120 mm. The far end rests. So the coupler turns about it: ω = 40 × 9/120 = **3 rad/s**.
+
+### Crank and slotted lever
+
+<Diagram draw="plot" args={{f:'(1+2.5*cos(x))/(1+6.25+5*cos(x))',names:'lever',xmin:'0',xmax:'360',ymin:'-1',ymax:'0.5',xl:'crank angle in °',yl:'ω lever/ω crank'}} />
+
+With the pin distance d and the crank r, the lever has
+
+- in the outer position: ω·r/(d + r), slow,
+- in the inner position: ω·r/(d − r), fast and the other way,
+- zero where crank and lever form a right angle.
+
+<Ask id="E07-02.q44" />
+
+### Coriolis in this drive
+
+The block slides in the lever, and the lever turns. The part 2·ω_lever·v_slide is zero where one of both is zero.
+
+**The direction:** turn the sliding velocity by 90° in the sense of ω.
+
+<Ask id="E07-02.q45" />
+
+### Add in the right way
+
+Parts at a right angle add with Pythagoras.
+
+**Example 2.** Block at 0.4 m on a rod with ω = 5 rad/s, sliding out with 1.5 m/s. Inwards: 10. Across: 15. Total: √325 = **18.0 m/s²**.
+
+### Angular acceleration of the rod
+
+For a slider-crank: ω_rod = ω·cos θ/√(n² − sin²θ), with n = l/r. It is largest at the ends of the stroke and zero at 90°.
+
+### Centres in exams
+
+For a mechanism with one freedom and only pins: j = (3n − 4)/2. All other centres come from Kennedy's rule. For a slider, its centre with the frame lies at **infinity**, at a right angle to the guide.
+
+### Exam traps
+
+- θ from the outer end or from the inner end? The sign of the second part changes.
+- "Angle between velocity and link" is always 90° in pure turning. The angle of the **acceleration** is not.
+- For a constant crank speed, the pin still has r·ω².

@@ -1,0 +1,62 @@
+---
+minutes: 60
+goals:
+  - Choose ratio and type of gear for a drive.
+  - Weigh strength, noise and play.
+  - Explain planetary gears in cars and robots.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The best ratio
+
+A motor must also speed up itself. With a large ratio, most torque goes into its own rotor. With a small one, the load is too heavy.
+
+<Diagram draw="plot" args={{f:'x/(x*x+36)*12',names:'acceleration',xmin:'0',xmax:'30',ymin:'0',ymax:'1.2',xl:'ratio i',yl:'part of the best value'}} />
+
+The best place is i = √(J_L/J_m). The curve is flat there. So ±30% hardly matters.
+
+<Ask id="E07-03.q56" />
+
+### Noise
+
+Each time a tooth comes into contact, the load on the others changes. This gives a tone with z·n/60 and its multiples.
+
+- Helical teeth enter softly.
+- A little less material at the tip makes room for the bending of the loaded teeth.
+- Numbers of teeth without a common factor spread faults.
+
+<Ask id="E07-03.q57" />
+
+### Play
+
+Gears need some play for oil and heat. A robot or a machine tool must not have it. Ways: two half gears pressed apart by a spring, a harmonic drive, a pair adjusted by its distance, or no gear at all.
+
+### Planetary gears in use
+
+Three planets share the load, and the radial forces cancel. So the gear is small, and the bearings carry little.
+
+- **Automatic car gear box:** brakes hold one part or another. The teeth never leave each other.
+- **Hybrid car:** engine at the carrier, generator at the sun, wheels at the ring. The torque splits in a fixed ratio, the speeds are free.
+- **Wind turbine:** the slow rotor turns the carrier.
+
+### Which gear for which job?
+
+| Type | Ratio in one stage | Loss | Note |
+| --- | --- | --- | --- |
+| straight | up to 6 | 1 to 2% | loud |
+| helical | up to 8 | 1 to 2% | axial force |
+| bevel | up to 5 | 2 to 3% | shafts at 90° |
+| worm | 10 to 80 | 10 to 60% | quiet, can lock |
+| planetary | 3 to 10 | 1 to 3% | small, in line |
+| harmonic | 50 to 160 | 15 to 30% | no play |
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why are gears hardened only at the surface?** Contact stress is high at the skin. A soft core stops cracks.
+2. **Why is the pinion made harder than the wheel?** Its teeth meet more often.
+3. **What happens if one planet carries more than the others?** It fails first. A sun without its own bearing moves and shares the load.
+4. **How do you find a damaged tooth without opening the box?** Look for one knock per turn, and for side tones around the tone of the teeth.

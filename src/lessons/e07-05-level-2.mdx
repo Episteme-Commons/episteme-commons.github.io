@@ -1,0 +1,61 @@
+---
+minutes: 60
+goals:
+  - Balance weights in one plane and see the need for two.
+  - Name primary and secondary forces of a piston.
+  - Size a flywheel.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Weights in one plane
+
+Each weight pulls outwards with m·r·ω². All have the same ω. So only **m·r** counts. Draw it as an arrow at the angle of the weight. The sum must be zero.
+
+<Diagram draw="rotor" args={{parts:'4 20 / 3 130',close:'1'}} />
+
+1. Split each m·r into x and y.
+2. Add both columns.
+3. The balance weight has the size of the sum and points the **other way**.
+
+**Example 1.** 4 at 0° and 3 at 90°: sum 5 at 36.9°. Balance: 5 at **216.9°**.
+
+<Ask id="E07-05.q31" />
+
+### Two planes
+
+Two equal weights on opposite sides, but at both ends of a drum, have no resulting force. They still turn the shaft over: a **couple** m·r·ω²·distance.
+
+- Static balance: the sum of forces is zero.
+- Dynamic balance: the sum of moments is zero, too.
+
+So a long rotor needs weights in two planes.
+
+### One piston
+
+<Math tex={String.raw`F=m r\omega^2\cos\theta+m r\omega^2\,\frac rl\cos2\theta`} display={true}/>
+
+The first part is **primary**, with the speed of the engine. The second part is **secondary**, twice as fast and smaller by r/l.
+
+Both swing along the cylinder. A weight on the crank gives a turning force. It can only move a part of the shaking into the cross direction.
+
+<Ask id="E07-05.q32" />
+
+**Four in line:** the primary forces cancel, the secondary forces add.
+
+### The flywheel
+
+It stores energy when the moment is above the mean, and gives it back later.
+
+<Math tex={String.raw`\Delta E=J\,\omega^2C_s=2E\,C_s,\qquad C_s=\frac{\omega_{max}-\omega_{min}}{\omega_{mean}}`} display={true}/>
+
+**Example 2.** ΔE = 800 J, ω = 50 rad/s, C_s = 4%: J = 800/(2500 × 0.04) = **8 kg·m²**.
+
+<Ask id="E07-05.q33" />
+
+### Common mistakes
+
+- The angle of the sum is given in place of the opposite angle.
+- C_s is taken as ± around the mean. It is the whole swing.
+- Weight and m·r are mixed up. A small weight far outside does the same.

@@ -1,0 +1,63 @@
+---
+minutes: 65
+goals:
+  - Calculate peak speed and acceleration for each law.
+  - Check spring force and jump.
+  - Choose base circle, roller and offset.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Position on the curve
+
+With x = θ/β:
+
+- harmonic: s = h/2·(1 − cos(180°·x))
+- cycloid: s = h·(x − sin(360°·x)/(2π))
+- parabola: s = 2·h·x² in the first half
+
+<Diagram draw="plot" args={{f:'4.93*cos(180*x) / 6.283*sin(360*x)',names:'harmonic / cycloid',xmin:'0',xmax:'1',ymin:'-7',ymax:'7',xl:'part of the rise x',yl:'a in h·ω²/β²'}} />
+
+The harmonic law starts with its peak: the force jumps. The cycloid starts at zero.
+
+<Ask id="E07-04.q44" />
+
+### Will it jump?
+
+During braking, only the spring holds the follower on the cam.
+
+<Math tex={String.raw`F_{contact}=F_{spring}-m\,|a|>0`} display={true}/>
+
+The braking grows with ω². So each spring has a highest speed. A lighter follower raises it.
+
+**Example 1.** m = 0.25 kg, F = 60 N. Largest braking: 240 m/s². If a = 0.06·ω², ω = **63 rad/s** = 604 rev/min.
+
+### The size of the cam
+
+Take the steepest point of the lift. For harmonic motion, it lies near s = h/2 with ds/dθ = π·h/(2β).
+
+**Example 2.** h = 16 mm, β = 90°: ds/dθ = 16 mm/rad. For φ = 30°: r_b + 8 = 16/0.577 = 27.7. r_b = **19.7 mm**. The true worst point lies a bit earlier, so add some reserve.
+
+### Offset
+
+<Math tex={String.raw`\tan\varphi=\frac{ds/d\theta-e}{\sqrt{r_b^2-e^2}+s}`} display={true}/>
+
+It helps the rise and harms the return.
+
+### Undercut
+
+The roller centre runs on the **pitch curve**. The cam surface lies one roller radius inside.
+
+- Hump: ρ_cam = ρ_path − r_roller. It must stay above zero.
+- Hollow part: the roller must be smaller than the hollow.
+
+<Ask id="E07-04.q45" />
+
+**Flat follower:** no hollow parts are possible. The contact point wanders by ds/dθ to the side.
+
+### Exam traps
+
+- Base circle with roller: r_b often means the radius to the roller **centre**. Read the task.
+- Mean speed is h·ω/β, not the peak.
+- "Jerk" is the change of the acceleration. For the parabola it is endless at three places.

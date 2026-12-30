@@ -1,0 +1,64 @@
+---
+minutes: 55
+goals:
+  - Choose a linkage for a wanted motion or force.
+  - Use exact constraint in machines.
+  - Judge a design with tolerances.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From the task to the links
+
+A task often gives the swing of the rocker and the time ratio.
+
+1. Choose the rocker c. Its end must move by 2·c·sin(swing/2).
+2. For equal times, this is 2·r. So r = c·sin(swing/2).
+3. Choose the frame d. For equal times, b² + r² = c² + d².
+4. Check Grashof and the worst transmission angle.
+5. If μ is too small, make the frame longer.
+
+<Ask id="E07-01.q56" />
+
+### Force from geometry
+
+<Diagram draw="plot" args={{f:'1/(2*tan(x))',names:'P/F',xmin:'2',xmax:'45',ymin:'0',ymax:'15',xl:'angle to the straight line in °',yl:'force ratio'}} />
+
+A toggle joins two links nearly in one line. The work is the same on both sides. The end hardly moves, so its force is huge. Presses, clamps and stone crushers use this.
+
+**The limit** is the frame. It bends, and this keeps the links away from the straight line.
+
+### Exact constraint
+
+A body in a plane has 3 freedoms, in space 6. Give it just as many supports as you want to take away.
+
+- **Too few:** it moves.
+- **Just right:** it sits without stress, also when it gets warm.
+- **Too many:** it jams or wobbles, unless the parts are exact or soft.
+
+One bearing of a shaft is fixed along the axis, the other can slide. This is the same rule.
+
+<Ask id="E07-01.q57" />
+
+### Tolerances
+
+Real links differ by some tenths of a millimetre. Pins have play. Keep S + L well below P + Q. Near the change point, a mechanism can turn over to its other form.
+
+### In a row or in parallel
+
+| | Arm with joints in a row | Platform on parallel legs |
+| --- | --- | --- |
+| space of work | large | small |
+| stiffness | low | high |
+| errors | add up | average out |
+| moving mass | motors move, too | small |
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why has a mechanism with M = 0 sometimes a motion?** Special lengths repeat a condition. The formula cannot see this.
+2. **How do you make a motion fast in one direction?** With a quick return: slotted lever or an offset.
+3. **Why are cams replaced by motors?** The motion can be changed in the program. Cams stay where speed and price count.
+4. **How would you find the mobility of a robot hand?** Count bodies and joints, then check with a small push of each finger.

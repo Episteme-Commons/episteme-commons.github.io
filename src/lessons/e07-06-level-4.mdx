@@ -1,0 +1,64 @@
+---
+minutes: 55
+goals:
+  - Handle two masses, spring mass and absorbers.
+  - Recognise vibration that feeds itself.
+  - Choose a cure for a real machine.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### More than one mass
+
+Each new mass gives one more natural frequency, with its own shape.
+
+Two free masses with one spring swing against each other:
+
+<Math tex={String.raw`\omega=\sqrt{\frac{k}{m_{red}}},\qquad \frac1{m_{red}}=\frac1{m_1}+\frac1{m_2}`} display={true}/>
+
+**Rayleigh:** guess a shape and compare the energies. A spring adds a third of its own mass, a cantilever 0.236 of its mass at the end. The result is always a bit too high.
+
+### The absorber
+
+A small mass on a spring, tuned to ω. It swings so that its spring force cancels the exciting force. The machine rests.
+
+<Diagram draw="plot" args={{f:'1/sqrt((1-x*x)*(1-x*x)+0.0004) / sqrt((1-x*x)*(1-x*x)+0.0001)/sqrt(((1-x*x)*(1.2-x*x)-0.2)*((1-x*x)*(1.2-x*x)-0.2)+0.0004)',names:'alone / absorber',xmin:'0',xmax:'1.35',ymin:'0',ymax:'10',xl:'ω/ωₙ',yl:'swing'}} />
+
+One peak becomes two. So a pure absorber fits only a machine with a **constant speed**. With damping in the absorber, both peaks get low. Towers use masses of hundreds of tonnes for this.
+
+<Ask id="E07-06.q57" />
+
+### Vibration that feeds itself
+
+In resonance, an outer force swings. In a self-excited vibration, **a steady source** feeds the motion, and the motion itself controls it.
+
+- flutter of wings and bridges
+- brakes that squeal
+- chatter of a cutting tool
+- oil whirl in plain bearings
+
+The sign: the tone stays near a natural frequency, even when the speed changes.
+
+<Ask id="E07-06.q56" />
+
+### Which cure?
+
+1. Reduce the source: balance, align, slow down.
+2. Move the natural frequency: add a support, change the mass.
+3. Add damping: it helps **only near resonance**.
+4. Isolate with soft mounts. Do not forget pipes and cables, since they bypass the mount.
+5. Add an absorber.
+
+### In a nuclear plant
+
+Pipes must grow with heat, but must not swing in an earthquake. **Snubbers** let slow motion pass and lock for fast motion. Tubes in a steam generator get supports at short distances, since the cross flow can shake them.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why does a soldier troop break step on a bridge?** Equal steps could match a natural frequency.
+2. **Why is ζ = 0.7 used in sensors?** Up to about 0.6·ω_n, the answer stays nearly flat.
+3. **How do you measure ζ?** From the decay, or from the width of the resonance peak: ζ ≈ Δf/(2·f_n) at 71% of the height.
+4. **Why does a heavy block under a machine help, although T stays the same?** The force to the floor is the same, but the machine itself moves less.

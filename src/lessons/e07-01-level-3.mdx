@@ -1,0 +1,63 @@
+---
+minutes: 70
+goals:
+  - Count mechanisms with special joints and extra links.
+  - Find length ranges for a wanted type.
+  - Calculate worst transmission angle, stroke and time ratio.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### When the count fails
+
+The formula knows only numbers, not lengths. So it can be wrong in two ways:
+
+1. **Extra links.** A parallelogram with a third equal bar moves, although M = 0. The extra bar repeats a condition.
+2. **Useless freedoms.** A roller or a rod with balls spins about itself. M is too large by one.
+
+In an exam, look for equal parallel bars, for rollers, and for three planets in a gear.
+
+<Ask id="E07-01.q45" />
+
+### Ranges for the fourth length
+
+Three lengths are given, the fourth is x. x can be the shortest, the longest, or in between. Write S + L ≤ P + Q for **each case**, and keep only the part that fits the case.
+
+**Example 1.** 50, 70, 100 and x, with x as the longest: 50 + x ≤ 170, so 100 ≤ x ≤ 120. In between: 50 + 100 ≤ 70 + x, so 80 ≤ x ≤ 100. As the shortest: x + 100 ≤ 120, so x ≤ 20.
+
+### The worst angle
+
+<Diagram draw="bar4" args={{a:'25',b:'75',c:'55',d:'80',t:'40',show:'mu'}} />
+
+The distance s between the free ends of coupler and rocker decides the transmission angle:
+
+<Math tex={String.raw`\cos\mu=\frac{b^2+c^2-s^2}{2bc}`} display={true}/>
+
+s is smallest at d − a and largest at d + a. So μ has its limits where **crank and frame** form one line. Do not mix this with the limits of the rocker, where **crank and coupler** form one line.
+
+<Ask id="E07-01.q44" />
+
+### Slider-crank with offset
+
+The line of the slider passes the crank shaft at the distance e. Both ends are right-angled triangles with the height e:
+
+<Math tex={String.raw`\text{stroke}=\sqrt{(l+r)^2-e^2}-\sqrt{(l-r)^2-e^2}`} display={true}/>
+
+**Example 2.** r = 30, l = 100, e = 40. √(16 900 − 1600) − √(4900 − 1600) = 123.7 − 57.4 = **66.3 mm**. Without offset: 60 mm.
+
+### Crank and slotted lever
+
+A shaper has the crank r and the pin distance d. The lever turns back where it touches the crank circle. There, crank and lever form a right angle.
+
+<Math tex={String.raw`\sin\varphi=\frac rd,\qquad q=\frac{180^\circ+2\varphi}{180^\circ-2\varphi}`} display={true}/>
+
+If the frame is **shorter** than the crank, the lever turns fully: the Whitworth drive.
+
+**Example 3.** r/d = 0.4: φ = 23.6°. q = 227.2/132.8 = **1.71**.
+
+### Exam traps
+
+- "Inversion" changes the fixed link. The relative motion stays the same.
+- S + L = P + Q counts as Grashof, but has a change point.
+- For position **and** direction in a plane, a robot needs three freedoms.

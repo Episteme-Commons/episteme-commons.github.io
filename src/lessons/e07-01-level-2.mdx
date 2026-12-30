@@ -1,0 +1,74 @@
+---
+minutes: 55
+goals:
+  - Count the freedoms of mechanisms with pins, slides and rolling contacts.
+  - Sort four-bars with the Grashof rule.
+  - Find the limits and the time ratio of a linkage.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Count the freedoms
+
+<Math tex={String.raw`M=3(n-1)-2j_1-j_2`} display={true}/>
+
+n counts all links, **with the frame**. j₁ counts pins and slides. Each leaves one freedom, so it takes away two. j₂ counts contacts that roll **and** slide, such as cam or gear teeth. Each takes away one.
+
+- M = 1: one motor moves it in a fixed way.
+- M = 0: a frame that carries loads.
+- M < 0: more bars than needed. The parts must fit exactly.
+
+If k bars meet at one pin, count k − 1 joints.
+
+**Example 1.** Slider-crank: n = 4, three pins and one slide. M = 3 × 3 − 2 × 4 = **1**.
+
+<Ask id="E07-01.q32" />
+
+**One trap:** a roller on a cam can spin about its own pin. This freedom does not change the output. Weld it to the rod in your mind before you count.
+
+### Who can turn fully?
+
+S is the shortest link, L the longest, P and Q the others.
+
+<Math tex={String.raw`S+L\le P+Q`} display={true}/>
+
+If this holds, the shortest link can turn fully against the others. What you get depends on the link that you hold:
+
+| Fixed link | Result |
+| --- | --- |
+| neighbour of the shortest | crank-rocker |
+| the shortest | double crank |
+| opposite the shortest | double rocker |
+
+<Diagram draw="bar4" args={{a:'25',b:'75',c:'55',d:'80',t:'60'}} />
+
+If the rule does not hold, no link turns fully: a triple rocker.
+
+**Example 2.** 30, 70, 80, 100 mm. S + L = 130, P + Q = 150. It holds. If the 30 mm link is hinged to the frame, it is the crank.
+
+<Ask id="E07-01.q33" />
+
+### The two limits
+
+The rocker turns back when crank and coupler form **one straight line**. This happens twice: once with the length b + a, once with b − a. Both are triangles with known sides. The law of cosines gives the angles.
+
+<Ask id="E07-01.q31" />
+
+### Quick return
+
+Between both limits, the crank turns through two different angles. At constant speed, angles stand for times:
+
+<Math tex={String.raw`q=\frac{\text{slow angle}}{\text{fast angle}},\qquad \text{slow}+\text{fast}=360^\circ`} display={true}/>
+
+**Example 3.** Slow stroke 216°. Fast: 144°. q = **1.5**.
+
+### How well does it push?
+
+The **transmission angle** μ stands between coupler and rocker. At 90°, the full force turns the rocker. Below about 40°, much of it only loads the pins.
+
+### Common mistakes
+
+- The frame is forgotten in n.
+- A pin with three bars is counted once.
+- Grashof is used without sorting the links by length.

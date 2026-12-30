@@ -1,0 +1,66 @@
+---
+minutes: 75
+goals:
+  - Design trains with fitting shafts and torques.
+  - Use contact ratio and undercut.
+  - Solve planetary gears with two inputs.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Trains with conditions
+
+<Diagram draw="gears" args={{z:'20 25 45'}} />
+
+**In line.** Input and output lie in one axis. Both pairs then need the same distance: m₁·(z₁ + z₂) = m₂·(z₃ + z₄).
+
+<Ask id="E07-03.q44" />
+
+**Example 1.** Ratio 12 in line, equal modules. Take 3 and 4. z₁ = 20, z₂ = 60: sum 80. Second pair: z₃ + z₄ = 80 with z₄ = 4·z₃: **16 and 64**.
+
+**Hoists.** Power is the same everywhere, apart from losses. Work with P = T·ω at each shaft.
+
+### Contact ratio
+
+<Math tex={String.raw`\varepsilon=\frac{\text{length of the path of contact}}{\pi m\cos\alpha}`} display={true}/>
+
+It must be above 1, better above 1.2. ε = 1.6 means: during 60% of the time, two pairs carry the load.
+
+More teeth and a smaller pressure angle raise ε.
+
+### Undercut
+
+The tip of the cutter digs into the foot if the gear is too small. For a rack:
+
+<Math tex={String.raw`z_{min}=\frac{2}{\sin^2\alpha}`} display={true}/>
+
+At 20°: 17.1. Ways out: shift the cutter, use shorter teeth, a larger angle, or helical teeth.
+
+<Ask id="E07-03.q45" />
+
+### How teeth fail
+
+| Picture | Cause | Help |
+| --- | --- | --- |
+| crack at the foot | bending fatigue | larger module, better fillet |
+| small pits near the pitch line | contact fatigue | harder surface, larger diameter |
+| scratches at the tips | oil film breaks | better oil, better surface |
+| thin teeth | wear by dirt | seals, clean oil |
+
+### Two inputs
+
+The rule of the lever: put sun, carrier and ring on a line.
+
+<Math tex={String.raw`n_c=\frac{z_sn_s+z_rn_r}{z_s+z_r}`} display={true}/>
+
+**Example 2.** z_s = 30, z_r = 70. Sun 500, ring −100 rev/min. n_c = (15 000 − 7000)/100 = **80 rev/min**.
+
+The torques follow the same lever: T_s : T_r : T_c = z_s : z_r : −(z_s + z_r). They do not depend on the speeds.
+
+### Exam traps
+
+- Speeds in opposite directions need a sign.
+- With a fixed ring, n_r = 0, but n_r − n_c is not zero.
+- An efficiency belongs to **each** stage: 0.97³ for three.
+- A worm gear with an efficiency below 50% locks itself.

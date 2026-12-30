@@ -1,0 +1,60 @@
+---
+minutes: 50
+goals:
+  - Read a cam program.
+  - Compare laws of motion by speed and acceleration.
+  - Find the pressure angle and the size of the cam.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The program
+
+Unroll the cam: the angle goes to the right, the lift goes up. A usual program is **rise, rest, return, rest**. All angles add up to 360°.
+
+<Diagram draw="cam" args={{h:'18',r0:'28',rise:'110',top:'50',back:'100',law:'harmonic',t:'70'}} />
+
+Time comes from the speed: t = β/ω.
+
+<Ask id="E07-04.q32" />
+
+### Four laws for the same rise
+
+Lift h during the angle β, at the speed ω:
+
+| Law | v_max | a_max | Note |
+| --- | --- | --- | --- |
+| steady | h·ω/β | endless at the ends | only for slow cams |
+| parabola | 2·h·ω/β | 4·h·ω²/β² | smallest peak, but jumps |
+| harmonic | 1.57·h·ω/β | 4.93·h·ω²/β² | jumps at the ends |
+| cycloid | 2·h·ω/β | 6.28·h·ω²/β² | no jumps |
+
+β stands in **radians**.
+
+**Example 1.** h = 20 mm, β = 90°, ω = 40 rad/s, harmonic. v_max = 1.57 × 0.02 × 40/1.571 = **0.8 m/s**. a_max = 4.93 × 0.02 × 1600/2.467 = **64 m/s²**.
+
+<Ask id="E07-04.q31" />
+
+### The pressure angle
+
+It stands between the push of the cam and the way of the follower.
+
+<Math tex={String.raw`\tan\varphi=\frac{ds/d\theta}{r_b+s}`} display={true}/>
+
+The slope ds/dθ is in mm per **radian**. Large φ means a large side force, F·tan φ. Rods in a guide: φ up to 30°. Swinging levers: up to 45°.
+
+<Ask id="E07-04.q33" />
+
+### What helps?
+
+- a larger base circle,
+- a longer angle for the rise,
+- a smaller lift,
+- an offset of the rod.
+
+### Common mistakes
+
+- Angles in degrees in the formulas for v and a.
+- The speed of the follower is mixed up with the speed of the rim.
+- "Smallest peak" is taken as "best law".
