@@ -1,0 +1,70 @@
+---
+minutes: 75
+goals:
+  - Find the state of water from any two values.
+  - Calculate x from h, u, s or v.
+  - Follow water in a rigid tank and under a piston.
+  - Read and interpolate tables in both directions.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Under the dome
+
+Draw the states of boiling water and dry steam for all pressures. They form a **dome**. Its top is the critical point.
+
+<Diagram draw="steam" args={{kind:'line',hi:'99.6',on:'h',x:'0.4'}} />
+
+- Left of the dome: liquid.
+- Right of the dome: superheated steam.
+- Inside: a mixture. Boiling at constant pressure is a **level line**.
+
+The share of vapour is a ratio of lengths: the way from the water line, divided by the full width. It works for v, h, u and s:
+
+<Math tex={String.raw`x=\frac{h-h_f}{h_g-h_f}=\frac{v-v_f}{v_g-v_f}=\frac{s-s_f}{s_g-s_f}`} display={true}/>
+
+<Ask id="E04-03.q31" />
+
+### Which state is it?
+
+1. Take the pressure (or the temperature) and find its row.
+2. Compare your second value with the values f and g.
+3. Below f: liquid. Above g: superheated. Between: mixture, so calculate x.
+
+<Ask id="E04-03.q33" />
+
+If p and T are given, compare T with the boiling temperature at p.
+
+### Two ways to add heat
+
+| Container | What stays | Heat per kilogram |
+| --- | --- | --- |
+| Loose piston, open pot, steady flow | p | Δh |
+| Closed, rigid tank | v | Δu |
+
+**Example 1.** A rigid tank of 0.2 m³ holds 1 kg of water at 100 kPa. v = 0.2, so x = 0.199/1.693 = 0.118. You heat it to 1 MPa. There, v<sub>g</sub> = 0.1943. Our v is a little larger, so the steam is just superheated. At v = 0.1943, it would have been dry steam.
+
+**Trick:** in a rigid tank, go straight up in a diagram with v on the lower axis.
+
+### Mass or volume?
+
+Steam at 100 kPa takes 1600 times more room than water. So a share of the **mass** of 1% is already 94% of the **volume**. A pipe with wet steam looks almost empty.
+
+### Interpolate
+
+Between two rows, go in a straight line:
+
+<Math tex={String.raw`y=y_1+\frac{x-x_1}{x_2-x_1}\,(y_2-y_1)`} display={true}/>
+
+**Example 2.** At 1 MPa: h = 2828 at 200 °C and 2943 at 250 °C. At 230 °C: 2828 + 0.6 × 115 = **2897 kJ/kg**. In reverse, h = 2900 gives 200 + 72/115 × 50 = **231 °C**.
+
+### Pressure sets the boiling point
+
+<Ask id="E04-03.q32" />
+
+- A pressure cooker at 200 kPa: 120 °C.
+- A high mountain at 60 kPa: 86 °C.
+- A condenser at 10 kPa: 46 °C.
+
+For more, read about [phase diagrams](https://pressbooks.bccampus.ca/thermo1/chapter/phase-diagrams/) and [thermodynamic tables](https://pressbooks.bccampus.ca/thermo1/chapter/thermodynamic-tables/) in Introduction to Engineering Thermodynamics.

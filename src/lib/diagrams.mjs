@@ -92,6 +92,18 @@ export function pathPlan({from,go,k='1.4',vmax,pmax}){
  const all=steps.flatMap(q=>q.pts),pm=Number(pmax??Math.max(...all.map(q=>q[0]))*1.12),vm=Number(vmax??Math.max(...all.map(q=>q[1]))*1.12);
  return {P,steps,closed,S:([p,v])=>[52+v/vm*230,168-p/pm*140]};
 }
+// The chart of moist air at 101.3 kPa: temperature in °C to the right, water in g per kg of dry air upwards. from="T w"; go: "T 20" heats or cools without a change of water, "wet 12" cools down to this temperature and lets water drip off if needed, "spray 24" evaporates water into the air, "steam 12" adds steam up to this content, "mix T w" goes to another air.
+const wetLimit=(T,phi=1)=>{const v=phi*.6112*Math.exp(17.62*T/(243.12+T));return 622*v/(101.325-v)};
+export function airPlan({from,go='',tmin=0,tmax=45,wmax=28}){
+ let [T,w]=String(from).split(' ').map(Number);const P=[[T,w]],steps=[];
+ for(const part of go?String(go).split(' / '):[]){const [how,a,b]=part.trim().split(' '),x=Number(a);let pts,q;
+  if(how==='T'){q=[x,w];pts=[[T,w],q]}else if(how==='steam'){q=[T,x];pts=[[T,w],q]}else if(how==='mix'){q=[x,Number(b)];pts=[[T,w],q]}
+  else if(how==='spray'){const h=1.005*T+w/1000*(2501+1.88*T);q=[x,(h-1.005*x)/(2501+1.88*x)*1000];pts=[[T,w],q]}
+  else if(how==='wet'){let d=T;while(d>x&&wetLimit(d)>w)d-=.05;pts=[[T,w],[d,w]];for(let i=1;i<=10;i++){const t=d+(x-d)*i/10;pts.push([t,Math.min(w,wetLimit(t))])}q=pts.at(-1)}
+  if(!q||!q.every(Number.isFinite))throw new Error('Unknown step of moist air: '+part);
+  steps.push({how,pts});[T,w]=q;P.push(q)}
+ return {P,steps,S:([t,x])=>[40+(t-tmin)/(tmax-tmin)*250,170-x/wmax*146],limit:wetLimit,t0:+tmin,t1:+tmax,w1:+wmax,back:x=>+tmin+(x-40)/250*(tmax-tmin)};
+}
 // A way through the T-s diagram. from="T s"; go: "T s2" at constant temperature, "s T2" straight up or down, "c1.005 T2" along a curve with this specific heat, "line T s", "real T s" with losses. iso: "c T s label / …" for lines of constant pressure through a point.
 export function heatPlan({from,go='',iso='',ideal,tmin=0,tmax,smin,smax}){
  let [T,s]=String(from).split(' ').map(Number);const P=[[T,s]],steps=[],list=t=>t?String(t).split(' / '):[];
@@ -343,6 +355,17 @@ const draws={
  pair({hot,cold,Ca,Cb,Q,names='Hot body / Cold body'}){
   const [a,b]=names.split(' / '),body=(x,name,T,C)=>`<rect x="${x}" y="50" width="104" height="80" rx="6" fill="${x<100?WARM:BLUE}" fill-opacity=".2" stroke="${INK}" stroke-width="2"/>`+text(x+52,38,name)+text(x+52,86,T+(/[a-zK]/.test(T)?'':' K'))+(C===undefined?'':text(x+52,110,C+' kJ/K','middle',MUTED));
   return {svg:body(24,a,hot,Ca)+body(232,b,cold,Cb)+arrow(134,90,226,90,WARM)+text(180,78,Q??'Q','middle',WARM),size:[360,146],label:`Heat goes from one body to the other: ${a}, ${b}`}},
+ // The chart of moist air with the lines of 100 % and 50 %.
+ air(a){
+  const {P,steps,S,limit,t0,t1,w1}=airPlan(a),show=a.ticks!=='none';let o=line(40,170,294,170,INK,2)+line(290,170,290,20,INK,2)+text(290,204,'T in °C','end')+text(296,16,'water','start')+text(296,31,'in g/kg','start');
+  for(const f of [1,.5]){const Q=Array.from({length:46},(_,i)=>{const t=t0+(t1-t0)*i/45;return [t,limit(t,f)]}).filter(q=>q[1]<=w1),e=S(Q.at(-1));o+=pathOf(Q.map(S),f===1?INK:MUTED,f===1?2.5:1.3)+text(e[0]+8,Math.max(e[1]-6,24),f===1?'100%':'50%','end',f===1?INK:MUTED)}
+  for(let t=Math.ceil(t0/10)*10;t<=t1;t+=10)o+=text(S([t,0])[0],186,t);for(let w=10;w<=w1;w+=10)o+=text(296,S([0,w])[1]+4,w,'start')+line(286,S([0,w])[1],290,S([0,w])[1],INK,1.5);
+  o+=steps.map(q=>pathOf(q.pts.map(S),BLUE,3)).join('');P.forEach((q,i)=>{const [x,y]=S(q);if(show)o+=line(x,y,x,170,MUTED,1,dash);o+=dot(x,y,INK,4)+text(x+8,y+(i%2?16:-7),i+1,'start')});
+  return {svg:o,size:[345,212],label:'The chart of moist air: temperature to the right, water content upwards'}},
+ // A bent tube with liquid. The higher pressure on the left pushes its level down. h in the unit of the label, full is the largest h.
+ tube({h='0',full='100',left='p',right='outside air',fluid='water',unit='mm',ask}){
+  const k=Number(h)/Number(full)*100,y=130,a=y+k/2,b=y-k/2,w=(x,t)=>`<rect x="${x}" y="${n(t)}" width="24" height="${n(196-t)}" fill="${BLUE}" fill-opacity=".45"/>`;
+  return {svg:w(100,a)+w(200,b)+`<path d="M100 196H224V214Q224 220 218 220H106Q100 220 100 214Z" fill="${BLUE}" fill-opacity=".45"/><path d="M100 40V214Q100 220 106 220H218Q224 220 224 214V40M124 40V196H200V40" fill="none" stroke="${INK}" stroke-width="2.5"/>`+text(112,28,left)+text(212,28,right)+line(100,a,262,a,MUTED,1,dash)+line(200,b,262,b,MUTED,1,dash)+(k>14?both(256,a,256,b):'')+text(264,y+5,ask??say(h)+' '+unit,'start')+text(162,212,fluid),size:[350,232],label:'A bent tube with liquid. The levels show a difference in pressure'}},
  // A machine with flow through it. in and out are "label / label"; W and Q name what crosses the wall, with < for out of the machine.
  flow(a){
   const shape=FLOWS[a.kind];if(!shape)throw new Error('Unknown machine: '+a.kind);
@@ -431,7 +454,7 @@ export function drawing({draw,args={}}){
  const read=new Set(),d=draws[draw](new Proxy(plain,{get:(o,k)=>{read.add(k);return o[k]}})),lost=Object.keys(args).find(k=>!read.has(k));
  if(lost)throw new Error(`Drawing ${draw} has no option ${lost}`);
  // Drawings that are described by lists of positions name the texts that they show.
- const labels=['steps','beam','vm','section','shaft','parallel','truss','slope','rig','slide'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge','kind','turn','r','rc','ra','rp','t','k','lo','hi','re','eta','x','on','show','from','go','iso','ideal','tmin','tmax','smin','smax','cold','hot','Ca','Cb','vmax','pmax','ticks','p','v','in','out','name','W','Q','hot','cold','H','L','QH','QL'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
+ const labels=['steps','beam','vm','section','shaft','parallel','truss','slope','rig','slide'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge','kind','turn','r','rc','ra','rp','t','k','lo','hi','re','eta','x','on','show','from','go','full','h','left','right','unit','ask','iso','ideal','tmin','tmax','smin','smax','cold','hot','Ca','Cb','vmax','pmax','ticks','p','v','in','out','name','W','Q','hot','cold','H','L','QH','QL'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
  const label=d.label+(labels.length?'. Labels: '+labels.join(', ')+'.':'.');
  return `<svg viewBox="0 0 ${d.size[0]} ${d.size[1]}" role="img" aria-label="${esc(label)}" class="drawing" style="max-width:${d.size[0]*1.15}px">${d.svg}</svg>`;
 }

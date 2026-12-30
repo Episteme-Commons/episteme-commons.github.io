@@ -1,0 +1,65 @@
+---
+minutes: 60
+goals:
+  - Average gas mixtures by mass and by molecules.
+  - Find dew points and the amount of water in a room.
+  - Draw heating, cooling, mixing and evaporation in the chart.
+  - Calculate water and heat for each process.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two ways to count
+
+A mixture has shares by **molecules** (y) and shares by **mass** (x). Each has its job:
+
+| You look for | Average with |
+| --- | --- |
+| partial pressure, molar mass M | y |
+| c_p, R, h per kg | x |
+
+To change from mass to molecules, divide each mass by its molar mass.
+
+**Example 1.** 1 kg of methane (16) and 1 kg of air (29): 0.0625 and 0.0345 kmol. So methane has y = 0.644, although x = 0.5.
+
+<Ask id="E04-14.q32" />
+
+### Three questions about moist air
+
+**How much water is there?** Treat the vapour as an ideal gas that is alone in the room: m = p_v·V/(R_v·T) with R_v = 0.4615 kJ/(kg·K).
+
+**When does it drip?** Compare p_v with the saturation pressure at the **coldest** surface. This gives the highest humidity without a wet window.
+
+**Where is the dew point?** Move to the left in the chart until you meet the border.
+
+<Ask id="E04-14.q31" />
+
+### Four moves in the chart
+
+<Diagram draw="air" args={{from:'30 16',go:'wet 12 / T 20'}} />
+
+This is an air conditioner: cool, let the water drip off, and heat again.
+
+- **Heating or dry cooling:** along a horizontal line. Q̇ = ṁ·(1.005 + 1.88·ω)·ΔT.
+- **Cooling below the dew point:** along the border. Water: ṁ·(ω₁ − ω₂).
+- **Evaporating water into the air:** up to the left. The air pays the heat, about 2.4 K for each g/kg.
+- **Blowing in steam:** almost straight up. The steam brings its heat along.
+
+<Ask id="E04-14.q33" />
+
+<Diagram draw="air" args={{from:'38 8',go:'spray 24'}} />
+
+ṁ always means the flow of **dry** air, because this flow does not change.
+
+### Mixing two flows
+
+Water and energy add up. So both ω and h are means with the flows as weights. The mixture lies on the straight line between the two points, closer to the larger flow.
+
+**Example 2.** 3 kg/s with 8 g/kg and 1 kg/s with 16 g/kg give (24 + 16)/4 = **10 g/kg**.
+
+### Common mistakes
+
+- Comparing two rooms by φ. The same φ means much more water in the warm room.
+- Heating against dry air. It makes φ fall further.
+- Counting the heat of evaporation when vapour is only heated.

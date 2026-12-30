@@ -1,0 +1,72 @@
+---
+minutes: 75
+goals:
+  - Integrate p·dV for springs, balloons and given curves.
+  - Find net work from heats, and heats from work.
+  - Find the highest temperature on a straight line.
+  - Treat fast processes and cooling with time.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Write p as a function of V
+
+Any problem of this kind has three steps:
+
+1. Balance the forces on the piston. This gives p.
+2. Express p with V (or with a length).
+3. Integrate.
+
+**Spring:** the force grows evenly, so p grows evenly with V. The area is a trapezium.
+
+<Ask id="E04-04.q44" />
+
+**Balloon:** p grows with the diameter D, and V = πD³/6. Then ∫p dV holds D³·dD, and W grows with D⁴.
+
+**Example 1.** p = 200·D kPa (D in m), from 0.5 to 0.7 m. W = 200 × (π/2) × (0.7⁴ − 0.5⁴)/4 = **13.9 kJ**.
+
+### Cycles: count the heats
+
+After one round, ΔU = 0. So
+
+<Math tex={String.raw`\sum Q=\sum W`} display={true}/>
+
+<Ask id="E04-04.q45" />
+
+If one heat or one work is missing in a table, use this sum. Then use Q = ΔU + W for each step.
+
+### Heat on the way p·Vⁿ
+
+For an ideal gas:
+
+<Math tex={String.raw`\frac{Q}{W}=\frac{k-n}{k-1}`} display={true}/>
+
+- n = 1: Q = W.
+- n = k: Q = 0.
+- n > k during an expansion: the gas gives work **and** heat.
+
+**Example 2.** Air expands with n = 1.25 and gives 80 kJ. Q = 80 × 0.15/0.4 = **30 kJ**. The other 50 kJ come out of the gas, so it cools.
+
+### The straight line
+
+<Diagram draw="path" args={{from:'400 0.1',go:'line 100 0.4'}} />
+
+Both ends have p·V = 40 kJ, so the same temperature. In the middle, p·V = 250 × 0.25 = 62.5 kJ. So the gas is 1.56 times hotter there. To find the peak, set d(p·V)/dV = 0.
+
+This has a surprise: the gas first takes in heat. Later, on the same line, it gives heat off, although it still expands. The change comes where the line touches a curve without heat flow: there, −k·p/V equals the slope of the line.
+
+### Fast processes
+
+If a weight is suddenly taken off, the gas has no single pressure. Use what is known **outside**: W = p<sub>outside</sub>·ΔV. A formula with p·V<sup>k</sup> gives a wrong result.
+
+### Cooling with time
+
+If a body loses heat in proportion to its difference to the room, this difference falls as e<sup>−t/τ</sup>. The time τ = m·c/(h·A) is large for heavy bodies with a small surface.
+
+### Exam traps
+
+- Read the sign rule of the paper. Some old books count work **into** the system as positive.
+- A stirrer does work with W = M·ω·t, although V is constant.
+- Pressure in p·V is absolute, not the reading of the gauge.
+- The area under a line counts down to p = 0. The area inside a loop does not.

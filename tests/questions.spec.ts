@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
-import {view,show} from '../src/lib/questions.mjs';
+import {view,show,parts} from '../src/lib/questions.mjs';
 const lessons=['F00-01','F00-02','F00-03','M01-01','M01-02','M01-03','M01-04','M01-05','M01-06','M01-07','M01-08','M02-01','M02-02','M02-04','M02-05','M02-06','M03-01','M03-02','M03-03','M03-04','M03-05','M03-08','P02-01','P02-02','P02-03','P02-04','P02-05','P02-08','E03-01','E03-02','E03-03','E03-04','E03-05','E03-06','E03-07','E03-08','E03-09','E03-10','E03-11','E03-12','E04-01','E04-02','E04-03','E04-04','E04-05','E04-06','E04-07','E04-08','E04-09','E04-10','E04-11','E04-12','E04-13','E04-14','M03-06','M03-07','E05-01','E05-02','E05-03','E05-04','E05-05','E05-06','E05-07','E05-08','E05-09','E05-10','E05-11','E05-12','E06-01','E06-02','E06-03','E06-04','E06-05','E06-06','E06-07','E06-08','E06-09','E06-10','M02-03','M03-09','P02-06','E07-01','E07-02','E07-03','E07-04','E07-05','E07-06'];
 const banks=lessons.map(id=>JSON.parse(fs.readFileSync('curriculum/questions/'+id.toLowerCase()+'.json','utf8')));
 const find=(id:string)=>banks.flatMap(b=>b.questions).find((q:any)=>q.id===id);
@@ -10,7 +10,7 @@ const study=(page:Page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('epis
 const complete=(page:Page,ids=lessons)=>page.addInitScript(ids=>{if(!localStorage.getItem('episteme.study.v1'))localStorage.setItem('episteme.study.v1',JSON.stringify({version:1,completed:ids,reviews:[],journal:[]}))},ids);
 async function fill(page:Page,item:any,how:'right'|'wrong',asChoice:boolean){
  const v:any=view(find(item.id),item,asChoice),box=page.locator('[data-question]');
- await expect(box.locator('.q-prompt')).toHaveText(v.prompt);
+ await expect(box.locator('.q-prompt')).toHaveText(parts(v.prompt).map((p:any)=>p.text).join(''));
  if(v.act){const values=v.kind==='sketch'?v.answer:[v.answer],sliders=box.locator('.q-sliders input');for(const [i,x] of values.entries())await sliders.nth(i).fill(String(how==='right'?v.act.min+Math.round((x-v.act.min)/v.act.step)*v.act.step:v.act.max))}
  else if(v.kind==='number')await box.getByRole('textbox').fill(how==='right'?show(v.answer):'98765');
  else await box.locator('.q-option').nth(v.options.findIndex((o:any)=>o.right===(how==='right'))).click();
@@ -211,8 +211,8 @@ test('choose the carbon content of a steel on its diagram',async({page})=>{
 });
 test('push the piston and find a state under the dome',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
- for(const [topic,find,value] of [['e04-12',/of (\d+)%/,(a:number)=>(100/(100-a))**2.5],['e04-11',/s = ([\d.]+) kJ/,(a:number)=>(a-.649)/7.5],['e04-08',/by ([\d.]+) kJ/,(a:number)=>300*Math.exp(a/4.18)],['e04-07',/at (\d+) K/,(a:number)=>30000/a]] as const){
-  await page.goto(`/learn/${topic}/#level-2`);const ask=live(page,topic.toUpperCase()+'.q31'),a=Number((await ask.locator('.q-prompt').innerText()).match(find)![1]),step=topic==='e04-12'?1:topic==='e04-08'||topic==='e04-07'?0:2;
+ for(const [topic,find,value] of [['e04-12',/of (\d+)%/,(a:number)=>(100/(100-a))**2.5],['e04-11',/s = ([\d.]+) kJ/,(a:number)=>(a-.649)/7.5],['e04-08',/by ([\d.]+) kJ/,(a:number)=>300*Math.exp(a/4.18)],['e04-07',/at (\d+) K/,(a:number)=>30000/a],['e04-01',/has (\d+) kPa more/,(a:number)=>5*Math.round(200*a/9.81)],['e04-14',/holds (\d+) g/,(a:number)=>{const L=Math.log(a*101.325/(622+a)/.6112);return 243.12*L/(17.62-L)}]] as const){
+  await page.goto(`/learn/${topic}/#level-2`);const ask=live(page,topic.toUpperCase()+'.q31'),a=Number((await ask.locator('.q-prompt').innerText()).match(find)![1]),step=topic==='e04-12'?1:topic==='e04-11'?2:0;
   await ask.locator('.q-sliders input').fill(value(a).toFixed(step));await ask.getByRole('button',{name:'Check'}).click();await expect(ask).toContainText('Right.');await expect(ask).toContainText('See the solution in pictures');
  }
  await expect(page.locator('body')).not.toContainText('r^0');

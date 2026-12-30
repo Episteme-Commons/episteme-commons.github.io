@@ -1,0 +1,54 @@
+---
+minutes: 65
+goals:
+  - Explain why boiling needs a start.
+  - Describe water above the critical pressure.
+  - Connect boiling with the safety of reactors.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Boiling needs a start
+
+<Ask id="E04-03.q57" />
+
+A small bubble is under high pressure from surface tension. So water can be hotter than its boiling point without boiling. Real walls have tiny holes with gas in them. There, bubbles start.
+
+<Ask id="E04-03.q56" />
+
+The reverse also exists: steam can be colder than its boiling point without drops. In the last stages of a turbine, steam stays dry for a moment. Then many tiny drops appear at once.
+
+### Above the critical pressure
+
+At 25 MPa, water passes from liquid to gas without a step. Between 380 and 390 °C, the density falls by about a half, and c<sub>p</sub> rises to about 70 kJ/(kg·K). Modern coal plants run at 25 to 30 MPa. Their boiler has no drum, since there is nothing to separate.
+
+### Water in a reactor
+
+| Reactor | State of the water |
+| --- | --- |
+| Pressurised water, 15.5 MPa | about 325 °C at the outlet, liquid, 20 K below boiling |
+| Boiling water, 7 MPa | mixture, x about 0.15 at the outlet |
+| Heavy water in tubes, 10 MPa | about 310 °C, just at boiling |
+
+(Typical values.)
+
+**What happens if a pipe breaks?** The pressure falls. The water is now far above its boiling point and flashes into steam. A mixture shoots out. The core must then be cooled by water from tanks. Evaporating this water carries the decay heat away.
+
+**The limit of cooling.** Bubbles cool a wall very well. But if there are too many, they join and form a layer of steam. Then the wall gets several hundred kelvin hotter within seconds. This is the **boiling crisis**. Reactors must keep a safe distance from it at every point.
+
+### Two speeds
+
+Steam flows faster than water. So the share of the volume follows from x **and** from the ratio of the speeds. In a boiling water reactor, more steam means less water between the fuel rods. The neutrons are slowed down less, and the power falls. This effect keeps the reactor stable.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Why does boiling water stay at 100 °C?** At the given pressure, both phases are in balance at only one temperature. More heat makes more steam.
+2. **What is the difference between vapour and gas?** Vapour is below its critical temperature. You can make it liquid by pressure alone. A gas above this temperature never becomes liquid, whatever the pressure is.
+3. **Why do we use water in power plants?** It is cheap, safe and carries much heat. It needs little pump work. Its weak point: the high pressure at useful temperatures.
+4. **Is ice at −5 °C under 100 bar still ice?** Yes. 100 bar lower the melting point by less than 1 K.
+5. **A sealed tank of steam cools overnight. In the morning, it is crushed. Why?** The steam became water, and the pressure fell almost to zero. The outside air pushes with 100 kN on each square metre. So tanks need a valve that lets air in.
+6. **What does a steam table hide?** It holds only states in balance. Water above its boiling point and dry steam below it exist for a while, but you will not find them there.
