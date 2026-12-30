@@ -1,0 +1,102 @@
+---
+minutes: 85
+goals:
+  - Calculate density, slip stress and phase shares.
+  - Match each heat treatment to its cooling and its result.
+  - Use diffusion for case hardening.
+  - Select materials against fracture, corrosion and radiation.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From the cell to the density
+
+<Math tex={String.raw`\rho=\frac{n\,M}{N_A\,a^3}`} display={true}/>
+
+**Example 1.** Copper is fcc with r = 0.128 nm and M = 63.5 g/mol.
+
+1. a = 2√2·r = 0.362 nm, so a³ = 4.75 × 10⁻²³ cm³.
+2. Four atoms weigh 4 × 63.5/(6.022 × 10²³) = 4.22 × 10⁻²² g.
+3. ρ = **8.9 g/cm³**. This is the measured value.
+
+### Slip in a crystal
+
+A plane slips when the shear stress **in the slip direction** reaches a critical value:
+
+<Math tex={String.raw`\tau=\sigma\cos\varphi\cos\lambda`} display={true}/>
+
+φ is the angle of the normal of the plane, λ that of the slip direction, both from the pull. The product is at most ½. So a single crystal needs at least σ = 2τ<sub>c</sub>. In a piece with many grains, each grain lies differently and must fit its neighbours, so about 3τ<sub>c</sub> is needed.
+
+### Steel with much carbon
+
+Above 0.77%, **cementite** forms first. It lies as a net around the grains.
+
+<Diagram draw="iron" args={{c:'1.2',T:'727'}} />
+
+<Ask id="E03-12.q44" />
+
+The **phase rule** at a fixed pressure says F = C − P + 1. With two components and three phases, F = 0. So the change at 727 °C has a fixed temperature and fixed compositions, like the melting of a pure metal.
+
+### The speed of cooling decides
+
+The change from austenite needs time, because carbon must move. If you cool faster, it happens at a lower temperature and gives finer layers. If you cool very fast, carbon cannot move at all: the crystal flips to **martensite**.
+
+| Treatment | Cooling | Result |
+| --- | --- | --- |
+| Full anneal | in the furnace | coarse pearlite, soft, easy to cut |
+| Normalise | in air | fine pearlite, stronger |
+| Austemper | held at 250 to 400 °C | bainite, strong and tough |
+| Quench | in oil or water | martensite, hard and brittle |
+| Temper | reheat to 150 to 650 °C | less hard, much tougher |
+
+Martensite needs a cooling faster than the **critical rate**. Its hardness depends almost only on the carbon. Its depth depends on the alloying elements, which delay pearlite.
+
+<Ask id="E03-12.q45" />
+
+### Hard skin, tough core
+
+For gears and shafts, only the surface must be hard.
+
+- **Carburise:** low-carbon steel in a carbon-rich gas at about 930 °C, then quench.
+- **Nitride:** nitrogen at about 520 °C. No quench, so little distortion.
+- **Induction or flame:** heat only the skin of a steel with enough carbon.
+
+Diffusion sets the time: **x is proportional to √(D·t)**. Twice the depth needs four times as long. D grows with exp(−Q/RT), so a few more degrees help much.
+
+### Cracks choose the stress
+
+<Math tex={String.raw`K=Y\sigma\sqrt{\pi c}\le K_{Ic}`} display={true}/>
+
+**Example 2.** Steel A: yield 500 MPa, toughness 100 MPa·√m. Steel B: yield 1500 MPa, toughness 50. Load both to half of the yield stress, with Y = 1.
+
+1. A: c = (100/250)²/π = 51 mm.
+2. B: c = (50/750)²/π = **1.4 mm**.
+
+You can find a crack of 51 mm with your eyes. Can you find 1.4 mm in every part? The stronger steel is not always the safer one.
+
+<Ask id="E03-12.q46" />
+
+### Corrosion in short
+
+Corrosion is a battery. It needs a less noble metal, a more noble one, contact between them, and water with ions.
+
+- The **less noble** metal dissolves. A small one next to a large noble one dissolves fast. So never use steel rivets in a copper plate.
+- **Stainless steel** needs about 11% of chromium in the metal for its oxide film. Between 500 and 800 °C, carbon can take the chromium at the grain boundaries.
+- Chloride and tension together crack austenitic steels.
+
+### Materials in a reactor
+
+| Part | Common choice | Why |
+| --- | --- | --- |
+| Fuel tubes | zirconium alloy | hardly absorbs neutrons, resists hot water |
+| Vessel | low-alloy steel with a stainless layer inside | tough in thick walls, layer against corrosion |
+| Control rods | boron carbide, cadmium alloys, hafnium | absorb neutrons strongly |
+| Moderator | light water, heavy water, graphite | light atoms slow neutrons down |
+
+### Traps that cost marks
+
+- Percent of carbon: by mass. The lever rule uses the compositions at the ends of the tie line.
+- Hardness is not hardenability. Strength is not toughness. Stiffness is not strength.
+- E of all steels is about 210 GPa. No heat treatment changes it.
+- Total ferrite is more than the ferrite that forms first. Pearlite also contains ferrite.

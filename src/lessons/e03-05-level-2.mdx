@@ -1,0 +1,83 @@
+---
+minutes: 80
+goals:
+  - Find velocities with a shift and a turn, or with the instantaneous centre.
+  - Find moments of inertia of rods, discs and other axes.
+  - Solve rolling bodies and pulleys that have mass.
+  - Use energy for turning bodies.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A shift plus a turn
+
+Every plane movement of a rigid body is a shift with one point A and a turn about A:
+
+<Math tex={String.raw`\vec v_B=\vec v_A+\vec\omega\times\vec r_{AB}`} display={true}/>
+
+The second part has the size ω·r and stands at a **right angle** to the line AB. Along the line AB, both points have the same speed. A rigid body cannot get longer.
+
+**Rolling without slipping:** the lowest point of the wheel has the speed v − ωr, and this is zero. So v = ωr. The top moves with 2v.
+
+<Ask id="E03-05.q31" />
+
+### The instantaneous centre
+
+At each moment, a turning body has one point C with zero velocity. If you know C, everything is easy: each point moves at a right angle to its line from C, with v = ω × distance.
+
+**How do you find C?** Take two points whose directions you know. Draw a right angle to each velocity. C is the crossing.
+
+<Diagram draw="slide" args={{foot:'3',tall:'4',v:'2 m/s'}} />
+
+**Example 1.** The foot moves with 2 m/s. C lies straight above the foot, at the height of the top.
+
+1. The foot is 4 m from C: ω = 2/4 = 0.5 rad/s.
+2. The top is 3 m from C: it moves down with 0.5 × 3 = **1.5 m/s**.
+3. The middle is 2.5 m from C: it moves with 1.25 m/s.
+
+If both velocities are parallel and at a right angle to the line between the points, compare their sizes. C lies where the speed would be zero.
+
+### Moments of inertia
+
+I tells you how hard it is to start a turn. Mass far from the axis counts with the square of its distance.
+
+| Body, mass m | I about its centre |
+| --- | --- |
+| Thin ring, radius r | mr² |
+| Solid disc or cylinder | ½mr² |
+| Solid ball | 0.4mr² |
+| Thin rod, length L | mL²/12 |
+
+For another parallel axis, add m·d². A rod about its end: mL²/12 + m(L/2)² = **mL²/3**. The radius of gyration i is defined by I = m·i².
+
+### The equations of motion
+
+1. ΣF = m·a for the **centre of mass**.
+2. ΣM = I·α about the centre of mass, or about a fixed hinge.
+3. One relation for the contact: a = αr for rolling or for a rope that does not slip.
+
+<Ask id="E03-05.q32" />
+
+**Example 2.** A solid disc of 10 kg is pulled at its centre with 60 N. It rolls.
+
+1. Force: 60 − f = 10a.
+2. Moment: f·r = ½ × 10 × r² × a/r, so f = 5a.
+3. Together: 60 = 15a, so a = **4 m/s²** and f = 20 N.
+4. Check: friction may be at most μN. With N = 100 N, you need μ ≥ 0.2.
+
+**A pulley with mass.** Now the pulls on both sides differ: (T₁ − T₂)·r = I·α. For a solid disc, it acts like an extra mass of half the pulley mass at the rope.
+
+### Energy
+
+<Math tex={String.raw`E_k=\tfrac12mv^2+\tfrac12I\omega^2`} display={true}/>
+
+Both v and I belong to the centre of mass. For a turn about a fixed hinge, use ½I<sub>hinge</sub>·ω² alone. Choose energy when the question connects **speed and way**. Choose the equations of motion when it asks for forces or times.
+
+<Ask id="E03-05.q33" />
+
+**Example 3.** A thin rod of 1.2 m stands upright on a hinge and falls. Its centre drops by 0.6 m: mg × 0.6 = ½ × (m × 1.2²/3) × ω². So ω² = 25 and ω = **5 rad/s**. The tip hits the floor with 6 m/s, faster than in free fall from 1.2 m (4.9 m/s).
+
+A **moment** M over an angle φ does the work M·φ. Its power is M·ω.
+
+For more, read the [Mechanics Map page on relative motion](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_(Moore_et_al.)/11%3A_Rigid_Body_Kinematics/11.4%3A_Relative_Motion_Analysis).

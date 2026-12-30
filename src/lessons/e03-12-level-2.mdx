@@ -1,0 +1,85 @@
+---
+minutes: 80
+goals:
+  - Read the steel part of the iron-carbon diagram with the lever rule.
+  - Compare crystal cells and find the size of the atoms in them.
+  - Use cold work, grain size and particles to make a metal stronger.
+  - Choose a material for stiffness, cold or wet places.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Atoms in a cube
+
+Most metals build one of two cubes.
+
+<Diagram draw="cell" args={{kind:'bcc'}} />
+
+- **bcc:** one atom in the middle. Atoms touch along the diagonal of the cube: 4r = √3·a. Two atoms per cell, 68% filled. Iron at room temperature, chromium, tungsten.
+
+<Diagram draw="cell" args={{kind:'fcc'}} />
+
+- **fcc:** one atom in each face. Atoms touch along the diagonal of a face: 4r = √2·a. Four atoms per cell, 74% filled. Aluminium, copper, nickel, hot iron.
+
+**Count the atoms:** a corner belongs to 8 cells, a face to 2. For fcc: 8/8 + 6/2 = 4.
+
+Why does this matter? Fcc metals have many dense planes, so dislocations slide easily, also in the cold. Bcc metals become brittle when they get cold.
+
+### Two phases and the lever rule
+
+A **phase** is a region with one structure and one composition. In a two-phase region, ask two questions: which phases, and how much of each?
+
+Let the alloy hold C₀ of the element B. Phase α holds C<sub>α</sub>, phase β holds C<sub>β</sub>. All atoms B must be somewhere, so
+
+<Math tex={String.raw`W_\beta=\frac{C_0-C_\alpha}{C_\beta-C_\alpha}`} display={true}/>
+
+It is a balance like a seesaw: the share of a phase belongs to the **opposite** arm.
+
+### Steel, cooled slowly
+
+<Diagram draw="iron" args={{}} />
+
+- **Austenite** (fcc) holds up to 2.1% of carbon.
+- **Ferrite** (bcc) holds almost none: 0.02%.
+- **Cementite**, Fe₃C, holds 6.67% and is hard and brittle.
+- **Pearlite** is made of thin layers of ferrite and cementite. On average it holds 0.77%.
+
+**Example 1.** Steel with 0.40% of carbon.
+
+1. Below the upper line, ferrite forms at the grain boundaries. The rest of the austenite gets richer in carbon.
+2. Just above 727 °C, it holds 0.77%. Its share is (0.40 − 0.02)/(0.77 − 0.02) = **51%**.
+3. At 727 °C, this part turns into pearlite. The other 49% are ferrite.
+
+<Ask id="E03-12.q31" />
+
+### Four ways to stop dislocations
+
+A metal yields when dislocations move. **Everything that stops them makes the metal stronger.**
+
+1. **Other dislocations:** cold work. CW = (A₀ − A)/A₀.
+2. **Grain boundaries:** σ<sub>y</sub> = σ₀ + k/√d (Hall-Petch).
+3. **Foreign atoms:** they bend the crystal around them.
+4. **Fine particles:** the dislocation must cut them or bow around them.
+
+<Ask id="E03-12.q32" />
+
+**Example 2.** σ₀ = 70 MPa, k = 600 MPa·√µm. Grains of 36 µm give 70 + 100 = 170 MPa. Grains of 9 µm give 70 + 200 = **270 MPa**.
+
+The first way costs ductility. Heat brings it back in three stages: recovery, **new grains**, and grain growth. Stop before the third.
+
+### Choose by the job
+
+For each job, find the right mix of properties. Fix what is given, and let the free size disappear.
+
+- Rod in tension with a given stiffness: E/ρ.
+- Beam with a free square section: √E/ρ.
+- Plate with a free thickness: ∛E/ρ.
+
+<Ask id="E03-12.q33" />
+
+Steel, aluminium and titanium have nearly the same E/ρ. But as a plate, light materials win. So aircraft skins are not made of steel.
+
+Then ask the hard questions: How cold does it get? How hot? Is it wet? Does the load repeat? Can it be welded? What does it cost?
+
+For more, read about the [dislocation basis of yield](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06:_Yield_and_Fracture/6.02:_Dislocation_Basis_of_Yield_and_Creep).

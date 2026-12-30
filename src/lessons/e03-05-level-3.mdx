@@ -1,0 +1,88 @@
+---
+minutes: 90
+goals:
+  - Solve crank and rod mechanisms at one moment.
+  - Find the friction that rolling needs, with the right sign.
+  - Use angular momentum when a body slips first or is joined.
+  - Find hinge forces and the point for a soft blow.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three ways to a velocity
+
+Take a crank r, a rod l and a piston.
+
+<Diagram draw="crank" args={{r:'0.3',l:'0.4',angle:'53.1301',w:'20 rad/s'}} />
+
+**Example 1.** r = 0.3 m, l = 0.4 m, ω = 20 rad/s. Crank and rod stand at a right angle. The pin A moves with 6 m/s.
+
+1. **Along the rod.** Both ends have the same speed along the rod. A moves exactly along it. The rod leans by arctan(0.3/0.4) = 36.9°. So v × cos 36.9° = 6 and v = **7.5 m/s**.
+2. **Instantaneous centre.** C lies on the line of the crank and straight above the piston. AC = 0.533 m, BC = 0.667 m. v = 6 × 0.667/0.533 = 7.5 m/s. The rod turns with 6/0.533 = 11.25 rad/s.
+3. **Derivative.** x = r cos θ + √(l² − r² sin²θ). This is best for a computer.
+
+The first way is the fastest in an exam.
+
+<Ask id="E03-05.q45" />
+
+**Do not use C for accelerations.** C is at rest only for a moment. The lowest point of a rolling wheel has the acceleration v²/r upwards.
+
+### Rolling on a slope
+
+Write I = k·mr². Force: mg sin θ − f = ma. Moment: f = k·m·a. So
+
+<Math tex={String.raw`a=\frac{g\sin\theta}{1+k}\qquad f=\frac{k}{1+k}\,mg\sin\theta\qquad \mu\ge\frac{k}{1+k}\tan\theta`} display={true}/>
+
+| Body | k | needed μ |
+| --- | --- | --- |
+| Ring | 1 | ½ tan θ |
+| Disc | ½ | ⅓ tan θ |
+| Ball | 0.4 | 2/7 tan θ |
+
+<Ask id="E03-05.q46" />
+
+<Ask id="E03-05.q47" />
+
+If μ is too small, the body slips. Then use f = μN, and **a = αr no longer holds**.
+
+### Which way does friction point?
+
+Do not guess. Choose a direction, solve, and look at the sign.
+
+- Pull at the centre: friction points **backwards**, F/3 for a disc.
+- Pull at the top: friction points **forwards**, F/3 for a disc.
+- Pull at the height 1.5r above the floor: no friction for a disc.
+
+At this last height, the pull alone gives the right mix of shift and turn. A billiard ball needs 1.4r. This is why the cushions of the table are higher than the centre of the ball.
+
+### Slip first, roll later
+
+A ball or disc starts with v₀ and no turn. Friction slows the shift and speeds up the turn, until v = ωr. Take the angular momentum about a point of the floor. Friction has no moment there:
+
+<Math tex={String.raw`mv_0r=mvr+k\,mr^2\frac vr\qquad\Rightarrow\qquad v=\frac{v_0}{1+k}`} display={true}/>
+
+Disc: ⅔v₀. Ball: 5/7 v₀. **Energy is not conserved here**, but you did not need μ.
+
+The same idea works for a clutch: I₁ω₁ = (I₁ + I₂)ω. The lost energy does not depend on the clutch.
+
+### Hinge forces
+
+**Example 2.** A rod with the weight W falls from the level position about a hinge at its end.
+
+1. **At the start:** α = 3g/(2L), so the middle speeds up with ¾g. The hinge carries W − ¾W = **W/4**.
+2. **At the bottom:** ω² = 3g/L. The middle needs m·ω²·L/2 = 1.5W to the hinge. The hinge carries **2.5W**.
+
+Use this order: energy gives ω, moments about the hinge give α, and the force equation of the centre of mass gives the hinge force.
+
+### The point for a soft blow
+
+Hit a hanging rod at the distance x from its hinge. The hinge feels nothing if x = I<sub>hinge</sub>/(m·s), where s is the distance of the centre of mass. For a uniform rod, x = 2L/3. This is the **centre of percussion**. Hammers, bats and impact testers are built around it. As a pendulum, the rod swings like a point mass at exactly this distance.
+
+### Traps that cost marks
+
+- ΣM = Iα holds about the centre of mass or a fixed point. Not about any moving point.
+- Diameter or radius? Many questions give the diameter.
+- For the energy about a hinge, do not add ½mv² again.
+- Turns to radians: multiply by 2π. Turns per minute to rad/s: multiply by 2π/60.
+- For a loop, the ball needs 2.7R, not 2.5R.

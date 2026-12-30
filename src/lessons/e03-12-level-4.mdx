@@ -1,0 +1,75 @@
+---
+minutes: 70
+goals:
+  - Explain strength, seeds and grain boundaries from the atoms up.
+  - Judge how long a part lives in heat and radiation.
+  - Tell why brittle materials need statistics.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The great gap
+
+Take two planes of atoms and slide one over the other as a whole. This needs a shear stress of about G/10 to G/30. For copper, that is over 1000 MPa. A pure copper crystal yields below 1 MPa.
+
+The answer is the **dislocation**: an extra half plane that ends inside the crystal. When it moves by one step, only a few bonds open and close. In the end, the whole upper part has moved.
+
+<Ask id="E03-12.q58" />
+
+So there are two ways to a strong material: **no** dislocations (whiskers, thin fibres) or **very many obstacles** (all engineering metals).
+
+An obstacle at the distance L forces a dislocation to bow. The stress is
+
+<Math tex={String.raw`\tau\approx\frac{G\,b}{L}`} display={true}/>
+
+For G = 27 GPa, b = 0.29 nm and L = 50 nm: τ ≈ 160 MPa. Particles must be fine and close together. Heat lets the large ones grow and the small ones vanish. So a strong aluminium alloy fails in a fire long before it melts.
+
+### Why grains are born
+
+A small solid seed in a melt gains energy with its **volume** and pays for its **surface**. Below the critical radius r* = 2γ/ΔG, it melts again. Strong cooling makes ΔG larger and r* smaller. Then many seeds live, and the grains get fine.
+
+Founders help the seeds: they add tiny foreign particles. Welders and 3D printers fight with the opposite: the melt grows on the grains below it and gives long columns.
+
+### Heat and time
+
+Above about 0.4 of the melting point in kelvin, atoms move. Then a steady load gives steady **creep**. Its rate follows
+
+<Math tex={String.raw`\dot\varepsilon=A\,\sigma^n\,e^{-Q/(RT)}`} display={true}/>
+
+At high stress, dislocations climb around obstacles, and n is 3 to 8. At low stress, atoms wander from side to side of a grain, and n is 1. Then **small grains are bad**. This is why a cold bridge wants fine grains and a turbine blade wants none.
+
+The Larson-Miller rule joins time and temperature: T(20 + log₁₀ t) is constant at a given stress. **Example:** 1000 h at 900 K means 100 000 h at 900 × 23/25 = 828 K.
+
+Such a rule is a line through data, not a law of nature. If the structure of the steel changes after ten years, a test of six weeks does not see it.
+
+### Neutrons and metals
+
+A fast neutron knocks an atom out of its place. This one knocks out others. Most return at once. The rest leave holes, clusters and loops.
+
+- **Hardening and brittleness:** the transition temperature of vessel steel rises.
+- **Swelling:** holes gather in bubbles, mostly in fcc steels at 400 to 600 °C.
+- **Helium:** some reactions make gas in the metal, which weakens the grain boundaries.
+
+<Ask id="E03-12.q59" />
+
+Older vessels can be annealed at about 450 °C. This lets many defects heal.
+
+### The weakest link
+
+Glass and ceramics have no plastic flow at a crack tip. They break at their **worst flaw**. A larger part has a greater chance of a bad flaw. So strength depends on size, and you need statistics:
+
+<Math tex={String.raw`P_\text{survive}=\exp\left[-\frac{V}{V_0}\left(\frac{\sigma}{\sigma_0}\right)^m\right]`} display={true}/>
+
+m is large for a reliable material: about 5 for chalk, 10 to 20 for good ceramics, 100 for steel. You cannot say “the strength of this ceramic is 400 MPa” without a size and a probability.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Why does E of steel not change when you harden it?** E comes from the bonds between atoms. Hardening changes only how easily dislocations move.
+2. **What happens in a tensile test, step by step?** Bonds stretch, dislocations start to move, they multiply and block each other, a neck forms when hardening no longer makes up for the smaller area, holes join, and the part breaks.
+3. **Why is martensite hard?** Carbon is trapped, stretches the crystal and blocks dislocations. The flip also makes very many dislocations and boundaries.
+4. **Which steel would you use for a pressure vessel, and why not the strongest one?** One with much toughness that you can weld. The wall should leak before it breaks. A very strong steel allows only tiny cracks.
+5. **A part broke. What do you look at first?** The face of the break, before anyone cleans it. Beach marks mean fatigue. A dull, fibrous face means tough overload. Bright facets mean brittle fracture. A path along the grains points to hydrogen, creep or corrosion.
