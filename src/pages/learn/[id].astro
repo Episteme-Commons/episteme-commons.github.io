@@ -4,6 +4,7 @@ import QuickCheck from '../../components/QuickCheck.astro';
 import SourceList from '../../components/SourceList.astro';
 import LessonPractice from '../../components/LessonPractice.astro';
 import StudyClient from '../../components/StudyClient.astro';
+import {closeHref} from '../../lib/topics';
 import {pilotLessons,conceptById,relationships,relationNames,sourceById,slotById,pilotById,moduleTitles,lessonHref,slotHref,conceptHref} from '../../lib/curriculum';
 export function getStaticPaths(){return pilotLessons.map(lesson=>({params:{id:lesson.id.toLowerCase()},props:{lesson}}))}
 const {lesson}=Astro.props;
@@ -48,8 +49,10 @@ const steps=[['lesson','Learn'],['exercises','Practice'],['recall','Recall'],['o
     </div>
     {authored&&content&&<LessonPractice exercises={content.exercises} recall={content.recall} oral={content.oral_challenge} outcomes={lesson.outcomes}/>}
     <div class="finish" data-finish>
-     <p class="small muted">Mark this lesson studied after your attempt. You can revisit each section anytime.</p>
-     <button type="button" class="button primary" data-mark-complete={lesson.id} aria-pressed="false" hidden>Mark lesson studied</button>
+     <h2 class="finish-title">Close this topic</h2>
+     <p class="small muted">Ten random questions on this lesson. Get eight right to complete it.</p>
+     <p class="small" data-topic-status={lesson.id} hidden></p>
+     <div class="finish-actions"><a class="button primary" href={closeHref(lesson.id)}>Take the closing set</a><button type="button" class="button" data-reopen={lesson.id} hidden>Reopen topic</button></div>
      <div class="reader-bottom">
       {prev&&<a rel="prev" href={lessonHref(prev.id)}>← {prev.title}</a>}
       {next?<a class="button" rel="next" href={lessonHref(next.id)}>{next.title} →</a>:<a class="button" href="/study/">Go to my study desk →</a>}
@@ -155,7 +158,7 @@ const steps=[['lesson','Learn'],['exercises','Practice'],['recall','Recall'],['o
 .notes{border-top:1px solid var(--line)}.notes>summary{cursor:pointer;padding:.85rem 0;font-weight:550;font-size:.93rem}
 .lesson-article section,.lesson-article :global([data-step]),.lesson-article :global(#laboratory){scroll-margin-top:3rem}
 .lesson-article .authored-prose{margin:0;padding:0;border:0}
-.finish{margin-top:1rem}
+.finish{margin-top:1rem}.finish-title{font-size:1.5rem}.finish-actions{display:flex;flex-wrap:wrap;gap:.7rem}
 .reader-bottom{align-items:center}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:1000px){.reader-sidebar{top:75px}.step-nav{top:64px}}

@@ -1,0 +1,230 @@
+---
+import '../styles/questions.css';
+// Shared by the closing set (untimed, typed numbers) and the final exam (BARC marking, four choices, timed).
+type Topic={id:string;title:string;href:string;goals:{id:string;action:string}[]};
+const {kind,topics,next}=Astro.props as {kind:'close'|'exam';topics:Topic[];next?:{title:string;href:string}|null};
+---
+<div data-runner={JSON.stringify({kind,topics})} class="runner">
+ <p class="notice" data-storage hidden>This browser is not saving question records, or the saved one is unreadable. You can still answer questions, but the result will not be kept.</p>
+ <p class="notice" data-error hidden>The questions did not load. Check your connection, then reload this page.</p>
+ <section data-start><slot/></section>
+ <section data-result hidden>
+  <h1 tabindex="-1"><span data-marks></span> <span class="of" data-of></span></h1>
+  <p class="lead" data-summary></p>
+  <p data-extra></p>
+  <div data-weak hidden></div>
+  <div class="actions">
+   {kind==='close'&&(next?<a class="button primary" data-onward href={next.href}>Next: {next.title}</a>:<a class="button primary" data-onward href="/exam/">Take a final exam</a>)}
+   <button type="button" class="button" data-again>{kind==='close'?'Take a new set':'Set up another exam'}</button>
+   {kind==='close'&&<a class="button" data-reread href={topics[0].href}>Read the lesson again</a>}
+  </div>
+  <p class="small muted" data-misses hidden>Missed questions come back on your <a href="/study/#retry">study desk</a>. Wrong answers are in your <a href="/study/#journal">error journal</a>.</p>
+  <div class="review-head"><h2>Working</h2><label class="small"><input type="checkbox" data-only-missed/> Hide questions I got right</label></div>
+  <div data-review></div>
+ </section>
+ <p class="sr" role="status" data-announce></p>
+ <div data-run hidden>
+  <div class="bar"><span class="time" data-time role="timer" aria-label="Time left" hidden></span><span class="small" data-answered></span><button type="button" class="button" data-submit>Submit</button></div>
+  <div class="confirm panel" data-confirm hidden><p tabindex="-1" data-confirm-text></p><button type="button" class="button primary" data-submit-now>Submit now</button><button type="button" class="button" data-keep>Keep going</button></div>
+  <div class="layout">
+   <div class="main"><div data-question></div><p class="small hint" role="status" data-hint></p>
+    <div class="controls"><button type="button" class="button" data-prev>Previous</button><button type="button" class="button" data-mark aria-pressed="false">Mark to revisit</button><button type="button" class="button" data-clear>Clear answer</button><button type="button" class="button primary" data-next>Next</button></div>
+   </div>
+   <aside class="side"><div class="palette" role="group" aria-label="Go to question" data-palette></div><p class="small muted legend"><span class="key"></span> Answered <span class="key flag"></span> Marked to revisit</p></aside>
+  </div>
+ </div>
+</div>
+<script>
+ import * as Q from '../lib/questions.mjs';
+ import {readStudy,writeStudy,markComplete,today} from '../lib/study.mjs';
+ import {drawQuestion,showMarked,loadBanks,getStorage} from '../lib/question-view';
+ const root=document.querySelector<HTMLElement>('[data-runner]')!;
+ const {kind,topics}=JSON.parse(root.dataset.runner!) as {kind:'close'|'exam';topics:any[]};
+ const exam=kind==='exam',lesson=topics[0].id;
+ const $=<T extends HTMLElement=HTMLElement>(s:string)=>root.querySelector<T>('[data-'+s+']')!;
+ const storage=getStorage(),loaded=Q.readRecord(storage);
+ let state:any=loaded.state,saves=loaded.ok,tick=0,warned=0;
+ let banks:any[]=[],views:any[]=[];
+ const need=async(ids:string[])=>{const missing=[...new Set(ids)].filter(id=>topics.some(t=>t.id===id)&&!banks.some(b=>b.lesson===id));banks.push(...await loadBanks(missing))};
+ const update=(change:(s:any)=>any)=>{
+  if(saves){const r:any=Q.writeRecord(storage,change);saves=r.ok;if(r.ok){state=r.state;return}}
+  state=change(state);$('storage').hidden=false;
+ };
+ const active=()=>exam?state.exam:Q.closingOf(state,lesson).active;
+ const patch=(change:(a:any)=>any)=>update(s=>{
+  const a=exam?s.exam:Q.closingOf(s,lesson).active;if(!a)return s;
+  return exam?{...s,exam:{...a,...change(a)}}:{...s,closings:{...s.closings,[lesson]:{...Q.closingOf(s,lesson),active:{...a,...change(a)}}}};
+ });
+ const usable=(items:any[])=>items.every(i=>{const q:any=Q.findQuestion(banks,i.id),v:any[]=Object.values(q?.vars??{});return q&&v.length===i.vars.length&&v.every((x,k)=>i.vars[k]<x.length)});
+ const viewsOf=(items:any[])=>items.map(i=>Q.view(Q.findQuestion(banks,i.id),i,exam));
+ const announce=(s:string)=>{$('announce').textContent=s};
+ const plural=(n:number,w:string)=>n+' '+w+(n===1?'':'s');
+ const completed=()=>readStudy(storage).state.completed as string[];
+
+ function mode(name:'start'|'run'|'result'){
+  for(const x of ['start','run','result'])$(x).hidden=x!==name;
+  $('confirm').hidden=true;clearInterval(tick);
+ }
+ async function showStart(){
+  mode('start');$('storage').hidden=saves;
+  if(!exam){
+   const c=Q.closingOf(state,lesson),done=completed().includes(lesson),p=$('standing');
+   p.textContent=c.passedAt!==null&&done?'You completed this topic. Your best result is '+c.best+' out of '+Q.CLOSING_SIZE+'.':done?'You marked this lesson studied before closing sets existed. It still counts as completed.':c.tries?'Your best result so far is '+c.best+' out of '+Q.CLOSING_SIZE+'.':'';
+   p.hidden=!p.textContent;return;
+  }
+  const mine=topics.filter(t=>completed().includes(t.id));
+  await need([...mine.map(t=>t.id),...state.exams.flatMap((e:any)=>e.items.map((i:any)=>Q.lessonOf(i.id)))]);
+  $('builder').hidden=!mine.length;$('no-topics').hidden=Boolean(mine.length);
+  $('topics').replaceChildren(...mine.map(t=>{const li=document.createElement('li'),a=document.createElement('a');a.href=t.href;a.textContent=t.title;li.append(a);return li}));
+  const room=mine.reduce((n,t)=>n+Q.poolOf(banks.find(b=>b.lesson===t.id)).length,0);
+  const lengths=Q.EXAM_LENGTHS.filter(n=>n<=room),keep=Number(root.querySelector<HTMLInputElement>('[name=length]:checked')?.value??20);
+  const chosen=lengths.includes(keep)?keep:lengths[0];
+  $('lengths').replaceChildren(...lengths.map(n=>{
+   const label=document.createElement('label'),input=document.createElement('input'),b=document.createElement('strong'),s=document.createElement('span');
+   input.type='radio';input.name='length';input.value=String(n);input.checked=n===chosen;b.textContent=n+' questions';s.textContent=Q.examSeconds(n)/60+' min · '+n*Q.EXAM.correct+' marks';
+   label.append(input,b,s);return label;
+  }));
+  const rows=state.exams.map((e:any,i:number)=>{
+   const li=document.createElement('li');if(!usable(e.items)){li.textContent=new Date(e.finishedAt).toLocaleDateString()+' · questions have since changed';return li}
+   const vs=viewsOf(e.items),s=Q.examScore(vs.map((v,k)=>Q.mark(v,e.answers[k]).result)),b=document.createElement('button');
+   b.type='button';b.className='link';b.textContent=new Date(e.finishedAt).toLocaleDateString()+' · '+Q.show(s.marks)+' out of '+s.max;b.addEventListener('click',()=>{showResult(e);focusResult()});li.append(b);return li;
+  });
+  $('history').querySelector('ul')!.replaceChildren(...rows);$('history').hidden=!rows.length;
+ }
+ function drawTime(){
+  const s=Q.secondsLeft(active(),Date.now());$('time').textContent=Q.clock(s)+' left';root.querySelector('.bar')!.classList.toggle('late',s<=120);
+  if(s<=300&&s>60&&warned<1){warned=1;announce('5 minutes left')}
+  if(s<=60&&s>0&&warned<2){warned=2;announce('1 minute left')}
+  if(s===0)finish('Time is up. Your answers were submitted.');
+ }
+ function drawStatus(){
+  const a=active(),n=a.items.length;
+  [...$('palette').children].forEach((x,i)=>{
+   const b=x as HTMLElement,done=a.answers[i]!==null;
+   b.classList.toggle('done',done);b.classList.toggle('flag',a.marked[i]);
+   b.setAttribute('aria-label','Question '+(i+1)+(done?', answered':', not answered')+(a.marked[i]?', marked to revisit':''));
+   if(i===a.current)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+  });
+  $('answered').textContent=a.answers.filter((x:any)=>x!==null).length+' of '+n+' answered';
+  $('mark').setAttribute('aria-pressed',String(a.marked[a.current]));
+  $<HTMLButtonElement>('clear').disabled=a.answers[a.current]===null;
+  $<HTMLButtonElement>('prev').disabled=a.current===0;$('next').textContent=a.current===n-1?'Finish':'Next';
+ }
+ function drawCurrent(focus=false){
+  const a=active(),i=a.current,box=drawQuestion(views[i],'run-'+i,a.answers[i],x=>{
+   if(!active())return;$('hint').textContent='';patch(a=>({answers:a.answers.map((y:any,k:number)=>k===i?x:y)}));drawStatus();
+  },'Question '+(i+1)+' of '+a.items.length);
+  $('question').replaceChildren(box);$('hint').textContent='';$('confirm').hidden=true;drawStatus();
+  if(focus){(box.querySelector('input:checked')??box.querySelector('input') as any).focus({preventScroll:true});if(root.querySelector('[data-run]')!.getBoundingClientRect().top<0)window.scrollTo(0,0)}
+ }
+ function showRun(){
+  mode('run');const a=active();views=viewsOf(a.items);
+  $('palette').replaceChildren(...a.items.map((_:any,i:number)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.addEventListener('click',()=>move(i));return b}));
+  drawCurrent();
+  if(exam){const left=Q.secondsLeft(a,Date.now());warned=left<=60?2:left<=300?1:0;$('time').hidden=false;tick=window.setInterval(drawTime,250);drawTime()}
+ }
+ const notNumber=(i:number)=>{const a=active();return views[i].kind==='number'&&a.answers[i]!==null&&Q.parseNumber(a.answers[i])===null};
+ function move(i:number){patch(()=>({current:i}));drawCurrent(true)}
+ function forward(){
+  const a=active();if(notNumber(a.current)){$('hint').textContent='Enter a number only. The unit is already given.';return}
+  a.current===a.items.length-1?ask():move(a.current+1);
+ }
+ function ask(){
+  const a=active(),blank=a.answers.filter((x:any)=>x===null).length,bad=a.items.map((_:any,i:number)=>i).filter(notNumber);
+  $('confirm-text').textContent=(bad.length?'Question '+(bad[0]+1)+' does not hold a plain number, so it would count as wrong. ':'')+(blank?plural(blank,'question')+(blank===1?' is':' are')+' blank. Submit anyway?':bad.length?'Submit anyway?':'All questions are answered. Submit?');
+  $('confirm').hidden=false;window.scrollTo(0,0);$('confirm-text').focus({preventScroll:true});
+ }
+ const focusResult=()=>{window.scrollTo(0,0);$('result').querySelector('h1')!.focus({preventScroll:true})};
+ function finish(message:string){
+  clearInterval(tick);const a=active();if(!a)return;
+  const now=Date.now(),day=today(),marks=views.map((v,i)=>Q.mark(v,a.answers[i]).result);
+  const wrong=views.flatMap((v,i)=>marks[i]==='wrong'?[Q.journalEntry(v,a.answers[i],day)]:[]);
+  update(s=>exam?Q.finishExam(s,marks,now,day):Q.finishClosing(s,lesson,marks,now,day));
+  const passed=!exam&&marks.filter(m=>m==='right').length>=Q.CLOSING_PASS;
+  if(passed||wrong.length){const r=writeStudy(storage,(s:any)=>{const n=Q.journalMisses(s,wrong);return passed?markComplete(n,lesson,true):n});if(!r.ok)$('storage').hidden=false}
+  showResult(exam?state.exams[0]:Q.closingOf(state,lesson).last);announce(message);focusResult();
+ }
+ function showResult(done:any){
+  mode('result');views=viewsOf(done.items);
+  const marks=views.map((v,i)=>Q.mark(v,done.answers[i])),s=Q.examScore(marks.map(m=>m.result)),weak=$('weak');weak.replaceChildren();
+  const head=(t:string)=>{const h=document.createElement('h2');h.textContent=t;return h};
+  if(exam){
+   $('marks').textContent=Q.show(s.marks);$('of').textContent='out of '+s.max;
+   $('summary').textContent=s.right+' right, '+s.wrong+' wrong, '+s.blank+' blank. Time used: '+Q.clock(done.seconds)+'.';
+   $('extra').textContent=s.wrong?'Wrong answers cost you '+plural(s.wrong,'mark')+' on top of the marks you missed.':'You lost nothing to negative marking.';
+   const table=document.createElement('table'),rows=topics.flatMap(t=>{const mine=marks.filter((_,i)=>Q.lessonOf(done.items[i].id)===t.id);return mine.length?[{t,...Q.examScore(mine.map(m=>m.result))}]:[]}).sort((a,b)=>a.marks/a.max-b.marks/b.max);
+   const tr=(cells:(string|Node)[],tag:string)=>{const r=document.createElement('tr');cells.forEach((c,i)=>{const d=document.createElement(i===0&&tag==='td'?'th':tag);if(tag==='th')d.setAttribute('scope','col');else if(i===0)d.setAttribute('scope','row');d.append(c);r.append(d)});return r};
+   const thead=document.createElement('thead'),tbody=document.createElement('tbody');thead.append(tr(['Topic','Right','Wrong','Blank','Marks'],'th'));
+   tbody.append(...rows.map(r=>{const a=document.createElement('a');a.href=r.t.href;a.textContent=r.t.title;return tr([a,String(r.right),String(r.wrong),String(r.blank),Q.show(r.marks)+' / '+r.max],'td')}));
+   table.append(thead,tbody);weak.append(head('By topic, weakest first'),table);weak.hidden=false;
+  }else{
+   const passed=s.right>=Q.CLOSING_PASS;
+   $('marks').textContent=String(s.right);$('of').textContent='out of '+done.items.length;
+   $('summary').textContent=passed?'Topic completed. It now counts towards your final exam.':completed().includes(lesson)?'You needed '+Q.CLOSING_PASS+'. The topic stays completed.':'You need '+Q.CLOSING_PASS+' to complete the topic. A new set draws different questions.';
+   $('extra').textContent=s.blank?plural(s.blank,'blank answer')+' counted as missed.':'';
+   $('onward').hidden=!passed;$('reread').hidden=passed;$('again').classList.toggle('primary',!passed);
+   const goals=topics[0].goals.filter((g:any)=>marks.some((m,i)=>m.result!=='right'&&Q.findQuestion(banks,done.items[i].id).outcome===g.id));
+   if(goals.length){const ul=document.createElement('ul');ul.append(...goals.map((g:any)=>{const li=document.createElement('li');li.textContent=g.action;return li}));weak.append(head('Look again at'),ul)}
+   weak.hidden=!goals.length;
+  }
+  $('misses').hidden=!s.wrong&&!s.blank;
+  $('review').replaceChildren(...views.map((v,i)=>{const box=drawQuestion(v,'done-'+i,done.answers[i],()=>{},'Question '+(i+1)+' of '+views.length);showMarked(box,v,done.answers[i],marks[i]);return box}));
+  $<HTMLInputElement>('only-missed').checked=false;root.classList.remove('only-missed');
+ }
+ function begin(){
+  const now=Date.now();
+  if(exam){
+   const mine=completed(),n=Number(root.querySelector<HTMLInputElement>('[name=length]:checked')!.value);
+   const items=Q.drawExam(banks.filter(b=>mine.includes(b.lesson)),n,state.seen);update(s=>Q.startExam(s,items,now));
+  }else{const items=Q.drawClosing(banks[0],state.seen);update(s=>Q.startClosing(s,lesson,items,now))}
+  showRun();window.scrollTo(0,0);root.querySelector<HTMLElement>('[data-question] input')!.focus({preventScroll:true});
+ }
+ async function init(){
+  try{
+   const a=active();
+   await need(exam?(a?a.items.map((i:any)=>Q.lessonOf(i.id)):[]):[lesson]);
+   if(a&&!usable(a.items))update(s=>exam?{...s,exam:null}:{...s,closings:{...s.closings,[lesson]:{...Q.closingOf(s,lesson),active:null}}});
+   if(active()){
+    if(exam&&!Q.secondsLeft(active(),Date.now())){views=viewsOf(active().items);finish('Time ran out while you were away. Your answers were submitted.')}else showRun();
+   }else await showStart();
+   $<HTMLButtonElement>('begin').disabled=false;
+  }catch{$('error').hidden=false}
+ }
+ $('begin').addEventListener('click',begin);
+ $('again').addEventListener('click',()=>{if(exam)showStart().then(()=>window.scrollTo(0,0));else begin()});
+ $('prev').addEventListener('click',()=>move(active().current-1));$('next').addEventListener('click',forward);
+ $('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target as HTMLElement).matches('input')){e.preventDefault();forward()}});
+ $('mark').addEventListener('click',()=>{patch(a=>({marked:a.marked.map((m:boolean,i:number)=>i===a.current?!m:m)}));drawStatus()});
+ $('clear').addEventListener('click',()=>{patch(a=>({answers:a.answers.map((x:any,i:number)=>i===a.current?null:x)}));drawCurrent(true)});
+ $('submit').addEventListener('click',ask);$('submit-now').addEventListener('click',()=>finish('Submitted.'));$('keep').addEventListener('click',()=>drawCurrent(true));
+ $('only-missed').addEventListener('change',e=>root.classList.toggle('only-missed',(e.target as HTMLInputElement).checked));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&exam&&active()&&!$('run').hidden)drawTime()});
+ init();
+</script>
+<style is:global>
+.runner h1{font-size:clamp(2.1rem,4vw,3.3rem);font-weight:510}.runner h1:focus,.runner [data-confirm-text]:focus{outline:none}
+.runner>section{max-width:760px}.runner .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.runner .of{color:var(--muted);font-size:.55em;letter-spacing:-.02em}
+.runner section h2{font-size:1.35rem;margin-top:1.6rem}.runner section ul{padding-left:1.1rem}
+.runner .rules{display:flex;gap:2.6rem;margin:1.4rem 0}.runner .rules dt{font-size:.85rem;color:var(--muted)}.runner .rules dd{margin:0;font:550 1.7rem/1.2 var(--serif)}
+.runner .link{border:0;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:.2em;padding:.5rem 0;min-height:44px}
+.runner .actions{margin:1.4rem 0 1rem}
+.runner table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.4}.runner th,.runner td{text-align:right;padding:.6rem .35rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.runner th:first-child{text-align:left;font-weight:500}.runner thead th{font-size:.8rem;color:var(--muted);font-weight:550}
+.runner .review-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;margin-top:1.8rem}.runner .review-head h2{margin:0}
+.runner .review-head label{display:flex;align-items:center;gap:.5rem;min-height:44px}.runner .review-head input{width:1.15rem;height:1.15rem;accent-color:var(--accent)}
+.runner [data-review] .q{padding:1.7rem 0;border-top:1px solid var(--line)}.runner.only-missed .q[data-result=right]{display:none}
+.runner .bar{position:sticky;top:77px;z-index:5;display:flex;align-items:center;gap:1.2rem;background:var(--paper);border-bottom:1px solid var(--line);padding:.6rem 0;margin-bottom:1.4rem}
+.runner .time{font:1.15rem var(--mono);font-variant-numeric:tabular-nums}.runner .late .time{color:var(--warm)}.runner .bar .button{margin-left:auto}
+.runner .confirm{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-bottom:1.4rem}.runner .confirm p{margin:0 auto 0 0}
+.runner .layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:1.4rem 3rem;align-items:start}.runner .main{min-width:0;max-width:760px}
+.runner .hint{min-height:1.5em;margin:.7rem 0;color:var(--notice)}
+.runner .controls{display:flex;flex-wrap:wrap;gap:.6rem}.runner .controls [data-next]{margin-left:auto;min-width:6.5rem}.runner .controls button:disabled{color:var(--muted);background:var(--paper)}
+.runner [data-mark][aria-pressed=true]{border-color:var(--notice);background:var(--notice-bg);color:var(--notice)}
+.runner .palette{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}.runner .palette button{min-height:44px;border:1px solid var(--control-border);border-radius:7px;background:var(--panel);font-size:.9rem;position:relative}
+.runner .palette .done{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.runner .palette [aria-current]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.runner .palette .flag:after{content:'';position:absolute;top:-4px;right:-4px;width:13px;height:13px;border-radius:50%;background:var(--warm);border:2px solid var(--paper)}
+.runner .legend{display:flex;align-items:center;gap:.45rem;margin-top:.9rem;flex-wrap:wrap}.runner .key{width:12px;height:12px;border-radius:3px;background:var(--accent)}.runner .key.flag{border-radius:50%;background:var(--warm);margin-left:.6rem}
+@media(max-width:1000px){.runner .bar{top:65px}}
+@media(max-width:850px){.runner .layout{grid-template-columns:minmax(0,1fr)}.runner .palette{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.runner .bar{gap:.8rem;margin-bottom:1rem}}
+@media(max-width:480px){.runner .controls{display:grid;grid-template-columns:1fr 1fr}.runner .controls [data-next]{margin:0;order:2}.runner .controls [data-prev]{order:1}.runner .controls [data-mark]{order:3}.runner .controls [data-clear]{order:4}.runner .rules{gap:2rem}}
+</style>

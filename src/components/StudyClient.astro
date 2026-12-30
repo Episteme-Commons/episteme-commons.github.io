@@ -1,5 +1,6 @@
 <script>
  import {readStudy,writeStudy,rateRecall,markComplete,today,dayLabel,addNote,removeNote} from '../lib/study.mjs';
+ import {readRecord,closingOf} from '../lib/questions.mjs';
  const warning=document.querySelector<HTMLElement>('[data-study-warning]');
  // Access localStorage inside a try/catch: some privacy modes block even the getter.
  let storage:Storage|undefined;try{storage=window.localStorage}catch{}
@@ -8,7 +9,8 @@
  const read=()=>readStudy(backend);
  const cards=Array.from(document.querySelectorAll<HTMLElement>('[data-recall-item]'));
  const dashboard=document.querySelector<HTMLElement>('[data-dashboard]');
- const complete=document.querySelector<HTMLButtonElement>('[data-mark-complete]');
+ const reopen=document.querySelector<HTMLButtonElement>('[data-reopen]');
+ const topicStatus=document.querySelector<HTMLElement>('[data-topic-status]');
  const journal=document.querySelector<HTMLElement>('[data-journal-list]');
  const showScheduled=document.querySelector<HTMLInputElement>('[data-show-scheduled]');
  const feedback=document.querySelector<HTMLElement>('[data-study-feedback]');
@@ -33,18 +35,19 @@
    if(status)status.textContent=!ok?'Storage unavailable — use the paper version.':!review?'Not reviewed yet':review.due<=now?'Due for recall · '+dayLabel(review.due):'Next review · '+dayLabel(review.due);
    if(dashboard)c.hidden=Boolean(ok&&review&&review.due>now&&!showScheduled?.checked);
   }
-  if(complete){
-   complete.hidden=!ok;
-   const done=state.completed.includes(complete.dataset.markComplete!);complete.setAttribute('aria-pressed',String(done));complete.textContent=done?'Studied — undo':'Mark lesson studied';
+  if(reopen&&topicStatus){
+   const id=reopen.dataset.reopen!,done=state.completed.includes(id),c=closingOf(readRecord(backend).state,id);
+   reopen.hidden=!ok||!done;topicStatus.hidden=!done;
+   topicStatus.textContent=c.passedAt!==null?'Topic completed. Best result: '+c.best+' out of 10.':'Marked studied before closing sets existed. It counts as completed.';
   }
   for(const row of document.querySelectorAll<HTMLElement>('[data-progress-id]')){
    const done=state.completed.includes(row.dataset.progressId!);
-   const flag=row.querySelector('[data-progress-status]');if(flag)flag.textContent=done?'Studied':'Not yet studied';
+   const flag=row.querySelector('[data-progress-status]');if(flag)flag.textContent=done?'Completed':'Not completed';
   }
   if(dashboard){
    const total=lessonIds.length, count=lessonIds.filter(id=>state.completed.includes(id)).length;
    const progress=dashboard.querySelector<HTMLProgressElement>('[data-study-progress]');if(progress){progress.value=count;progress.max=total}
-   const tally=dashboard.querySelector('[data-study-count]');if(tally)tally.textContent=count+' of '+total+' lessons marked studied';
+   const tally=dashboard.querySelector('[data-study-count]');if(tally)tally.textContent=count+' of '+total+' topics completed';
    const due=cards.filter(c=>state.reviews.some(r=>r.id===c.dataset.recallItem&&r.due<=now)).length;
    const fresh=cards.filter(c=>!state.reviews.some(r=>r.id===c.dataset.recallItem)).length;
    const queue=dashboard.querySelector('[data-queue-count]');if(queue)queue.textContent=ok?due+' due · '+fresh+' new':'Storage unavailable · review without saving';
@@ -87,10 +90,9 @@
    if(dashboard&&showScheduled?.checked){showScheduled.checked=false;position=0}render();if(dashboard)dashboard.querySelector<HTMLElement>('[data-recall-item]:not([hidden]) summary')?.focus({preventScroll:true});
   });
  }
- complete?.addEventListener('click',()=>{
-  const id=complete.dataset.markComplete!;
-  const r=writeStudy(backend,s=>markComplete(s,id,!s.completed.includes(id)));
-  msg(r.ok?'Study progress updated.':'Could not save study progress.');render();if(!r.ok&&warning)warning.hidden=false;
+ reopen?.addEventListener('click',()=>{
+  const r=writeStudy(backend,s=>markComplete(s,reopen.dataset.reopen!,false));
+  msg(r.ok?'Topic reopened. Pass a closing set to complete it again.':'Could not save study progress.');render();if(!r.ok&&warning)warning.hidden=false;
  });
  function changeCard(delta:number){
   cards.forEach(c=>c.querySelector('details')!.open=false);
@@ -114,7 +116,7 @@
   const r=writeStudy(backend,s=>addNote(s,note));if(r.ok){form.reset();if(journalLesson)journalLesson.value=note.lesson}if(journalStatus)journalStatus.textContent=r.ok?'Journal entry saved.':'Could not save entry.';render();if(!r.ok&&warning)warning.hidden=false;
  });
  document.querySelector('[data-export]')?.addEventListener('click',()=>{
-  const r=read();if(!r.ok)return;const url=URL.createObjectURL(new Blob([JSON.stringify(r.state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='episteme-study.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  const r=read();if(!r.ok)return;const q=readRecord(backend);const url=URL.createObjectURL(new Blob([JSON.stringify({...r.state,questions:q.ok?q.state:null},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='episteme-study.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
  window.addEventListener('storage',render);
  window.addEventListener('pageshow',render);

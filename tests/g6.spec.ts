@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs';
+import {view,show} from '../src/lib/questions.mjs';
 const lessonPaths=['/learn/f00-01/','/learn/f00-02/','/learn/f00-03/','/learn/m01-01/','/learn/m01-02/'];
 test('all five authored lessons can be completed in sequence and remain after reload',async({page})=>{
  await page.goto(lessonPaths[0]);
@@ -13,16 +15,28 @@ test('all five authored lessons can be completed in sequence and remain after re
   await page.getByRole('link',{name:'Recall',exact:true}).click();
   await expect(page.locator('[data-recall]').first()).toBeVisible();
   await page.getByRole('link',{name:'Interview',exact:true}).click();
-  await page.getByRole('button',{name:'Mark lesson studied'}).click();
-  await expect(page.getByRole('button',{name:'Studied — undo'})).toHaveAttribute('aria-pressed','true');
-  if(i<4)await page.locator('a[rel="next"]').click();
+  // Completing a lesson now means passing its closing set of ten questions.
+  await page.getByRole('link',{name:'Take the closing set'}).click();
+  await page.getByRole('button',{name:'Start'}).click();
+  const id=path.split('/')[2].toUpperCase(),bank=JSON.parse(fs.readFileSync('curriculum/questions/'+id.toLowerCase()+'.json','utf8'));
+  const items=await page.evaluate(id=>JSON.parse(localStorage.getItem('episteme.questions.v1')!).closings[id].active.items,id);
+  for(const item of items){
+   const v:any=view(bank.questions.find((q:any)=>q.id===item.id),item);
+   if(v.kind==='number')await page.locator('[data-question]').getByRole('textbox').fill(show(v.answer));
+   else await page.locator('[data-question] .q-option').nth(v.options.findIndex((o:any)=>o.right)).click();
+   await page.locator('[data-next]').click();
+  }
+  await page.getByRole('button',{name:'Submit now'}).click();
+  await expect(page.locator('[data-result] h1')).toHaveText('10 out of 10');
+  await expect(page.locator('[data-summary]')).toContainText('Topic completed');
+  if(i<4)await page.getByRole('link',{name:/^Next: /}).click();
  }
  await page.goto('/study/');
- await expect(page.locator('[data-study-count]')).toHaveText('5 of 5 lessons marked studied');
+ await expect(page.locator('[data-study-count]')).toHaveText('5 of 5 topics completed');
  await page.reload();
- await expect(page.locator('[data-study-count]')).toHaveText('5 of 5 lessons marked studied');
- await page.goto(lessonPaths[0]+'#oral');await page.getByRole('button',{name:'Studied — undo'}).click();
- await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('4 of 5 lessons marked studied');
+ await expect(page.locator('[data-study-count]')).toHaveText('5 of 5 topics completed');
+ await page.goto(lessonPaths[0]+'#oral');await page.getByRole('button',{name:'Reopen topic'}).click();
+ await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('4 of 5 topics completed');
 });
 test('recall from lesson persists on desk, early success leaves date, again resets',async({page})=>{
  await page.goto(lessonPaths[0]+'#recall');

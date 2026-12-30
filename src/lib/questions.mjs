@@ -1,0 +1,173 @@
+// Question engine: drawing, marking and the browser-local record. No answers leave the device.
+export const QUESTION_KEY='episteme.questions.v1';
+export const CLOSING_SIZE=10, CLOSING_PASS=8;
+// BARC OCES/DGFS online exam: 100 questions in 120 minutes, +3 right, −1 wrong, 0 blank.
+export const EXAM=Object.freeze({correct:3,wrong:-1,blank:0,seconds:72});
+export const EXAM_LENGTHS=Object.freeze([10,20,30,50,100]);
+const HISTORY=20, DAY_MS=1e15;
+
+// ---- Arithmetic in question templates. A small parser, so no code is ever evaluated.
+export function evaluate(source,vars={}){
+ const tokens=source.match(/\d+(?:\.\d+)?|[a-z]+|[-+*/^()]/g)??[];
+ if(tokens.join('')!==source.replace(/\s/g,''))throw new Error('Bad expression: '+source);
+ let i=0;
+ const sum=()=>{let x=product();while(tokens[i]==='+'||tokens[i]==='-')x=tokens[i++]==='+'?x+product():x-product();return x};
+ const product=()=>{let x=unary();while(tokens[i]==='*'||tokens[i]==='/')x=tokens[i++]==='*'?x*unary():x/unary();return x};
+ const unary=()=>tokens[i]==='-'?(i++,-unary()):power();
+ const power=()=>{const x=atom();return tokens[i]==='^'?(i++,x**unary()):x};
+ const atom=()=>{
+  const t=tokens[i++];
+  if(t==='('){const x=sum();if(tokens[i++]!==')')throw new Error('Unclosed bracket: '+source);return x}
+  if(/^\d/.test(t??''))return Number(t);
+  if(t!==undefined&&Object.hasOwn(vars,t))return vars[t];
+  throw new Error('Unknown value in: '+source);
+ };
+ const x=sum();
+ if(i!==tokens.length||!Number.isFinite(x))throw new Error('Bad expression: '+source);
+ return x;
+}
+export const tidy=x=>Number(x.toPrecision(6));
+export const show=x=>String(tidy(x)).replace('-','−');
+export const fill=(text,vars)=>text.replace(/\{([^}]+)\}/g,(_,e)=>show(evaluate(e,vars)));
+export const close=(x,answer)=>Math.abs(x-answer)<=Math.max(Math.abs(answer)*.005,1e-9);
+// Accepts 1,000 · 0,5 · 1e3 · −4 · 3/4. Returns null when it is not a plain number.
+export function parseNumber(text){
+ let s=String(text).trim().replace(/[−–]/g,'-').replace(/[\s\u00a0\u202f]/g,'');
+ s=/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(s)?s.replaceAll(',',''):s.replace(',','.');
+ const n='[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[-+]?\\d+)?';
+ const m=new RegExp('^('+n+')(?:/('+n+'))?$','i').exec(s);if(!m)return null;
+ const x=Number(m[1])/(m[2]===undefined?1:Number(m[2]));
+ return Number.isFinite(x)?x:null;
+}
+
+// ---- Drawing
+export function shuffle(list,rng=Math.random){
+ const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
+}
+// A drawn item stores only choices, so a reload shows the same question.
+export function drawItem(q,rng=Math.random){
+ return {id:q.id,vars:Object.values(q.vars??{}).map(v=>Math.floor(rng()*v.length)),order:shuffle([0,1,2,3],rng)};
+}
+export function valuesOf(q,item){return Object.fromEntries(Object.entries(q.vars??{}).map(([k,v],i)=>[k,v[item.vars[i]]]))}
+// Returns everything needed to show and mark one drawn question.
+// asChoice turns a typed-number question into four choices, because the BARC exam has only those.
+export function view(q,item,asChoice=false){
+ const vars=valuesOf(q,item);
+ if(q.type==='number'){
+  const answer=tidy(evaluate(q.answer,vars));vars.ans=answer;
+  const mistakes=[];
+  for(const m of q.mistakes){
+   const value=tidy(evaluate(m.value,vars));
+   if(!close(value,answer)&&!mistakes.some(x=>show(x.value)===show(value)))mistakes.push({value,why:m.why?fill(m.why,vars):''});
+  }
+  const base={id:q.id,prompt:fill(q.prompt,vars),working:fill(q.working,vars),unit:q.unit??'',answer};
+  if(!asChoice)return {...base,kind:'number',mistakes};
+  const unit=base.unit?' '+base.unit:'';
+  const all=[{text:show(answer)+unit,right:true,why:''},...mistakes.slice(0,3).map(m=>({text:show(m.value)+unit,right:false,why:m.why}))];
+  return {...base,kind:'choice',options:item.order.map(i=>all[i])};
+ }
+ return {id:q.id,kind:'choice',prompt:q.prompt,working:q.working,unit:'',options:item.order.map(i=>({text:q.options[i].text,right:i===0,why:q.options[i].why??''}))};
+}
+export const rightText=v=>v.kind==='number'?show(v.answer)+(v.unit?' '+v.unit:''):v.options.find(o=>o.right).text;
+// mark → 'right' | 'wrong' | 'blank', plus the reason for a recognised mistake.
+export function mark(v,answer){
+ if(answer===null||answer===undefined||answer==='')return {result:'blank',why:''};
+ if(v.kind==='choice'){const o=v.options[answer];return {result:o?.right?'right':'wrong',why:o?.why??''}}
+ const x=parseNumber(answer);
+ if(x!==null&&close(x,v.answer))return {result:'right',why:''};
+ return {result:'wrong',why:x===null?'':v.mistakes.find(m=>close(x,m.value))?.why??''};
+}
+// Takes questions evenly across learning goals, the least recently seen first.
+export function pickFrom(pool,n,seen={},rng=Math.random,mixGoals=false){
+ const goals=new Map();
+ for(const q of shuffle(pool,rng))goals.set(q.outcome,[...(goals.get(q.outcome)??[]),q]);
+ let groups=[...goals.values()].map(g=>g.sort((a,b)=>(seen[a.id]??0)-(seen[b.id]??0)));
+ groups=mixGoals?shuffle(groups,rng):groups.sort((a,b)=>b.length-a.length);
+ const out=[];
+ while(out.length<n&&groups.some(g=>g.length))for(const g of groups)if(g.length&&out.length<n)out.push(g.shift());
+ return out;
+}
+export const poolOf=bank=>bank.questions.filter(q=>!q.quick);
+export function drawClosing(bank,seen={},rng=Math.random){
+ return shuffle(pickFrom(poolOf(bank),CLOSING_SIZE,seen,rng),rng).map(q=>drawItem(q,rng));
+}
+export function drawExam(banks,n,seen={},rng=Math.random){
+ const topics=shuffle(banks,rng),room=topics.map(b=>poolOf(b).length),share=topics.map(()=>0);
+ let left=Math.min(n,room.reduce((s,x)=>s+x,0));
+ while(left)for(let i=0;i<topics.length&&left;i++)if(share[i]<room[i]){share[i]++;left--}
+ return shuffle(topics.flatMap((b,i)=>pickFrom(poolOf(b),share[i],seen,rng,true)),rng).map(q=>drawItem(q,rng));
+}
+export const findQuestion=(banks,id)=>banks.find(b=>id.startsWith(b.lesson+'.'))?.questions.find(q=>q.id===id);
+export const lessonOf=id=>id.split('.')[0];
+export function examScore(results){
+ const n=k=>results.filter(r=>r===k).length,right=n('right'),wrong=n('wrong'),blank=n('blank');
+ return {right,wrong,blank,marks:right*EXAM.correct+wrong*EXAM.wrong+blank*EXAM.blank,max:results.length*EXAM.correct};
+}
+export const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+export const examSeconds=n=>n*EXAM.seconds;
+// The clock follows real time, so a reload or a sleeping tab does not add minutes.
+export const secondsLeft=(a,now)=>Math.max(0,Math.min(examSeconds(a.items.length),Math.ceil((a.startedAt+examSeconds(a.items.length)*1000-now)/1000)));
+
+// ---- Browser record
+export const emptyRecord=()=>({version:1,seen:{},missed:[],closings:{},exam:null,exams:[]});
+const id=x=>typeof x==='string'&&/^[A-Z]\d\d-\d\d\.q\d\d$/.test(x);
+const lesson=x=>typeof x==='string'&&/^[A-Z]\d\d-\d\d$/.test(x);
+const count=(x,max)=>Number.isSafeInteger(x)&&x>=0&&x<=max;
+const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const validItem=x=>plain(x)&&id(x.id)&&Array.isArray(x.vars)&&x.vars.length<=6&&x.vars.every(v=>count(v,50))&&Array.isArray(x.order)&&x.order.length===4&&[0,1,2,3].every(i=>x.order.includes(i));
+const validAnswer=x=>x===null||count(x,3)||(typeof x==='string'&&x.length<=40);
+const validSet=(a,time)=>plain(a)&&count(a[time],DAY_MS)&&Array.isArray(a.items)&&a.items.length>0&&a.items.length<=200&&a.items.every(validItem)&&Array.isArray(a.answers)&&a.answers.length===a.items.length&&a.answers.every(validAnswer);
+const validActive=a=>a===null||(validSet(a,'startedAt')&&count(a.current,a.items.length-1)&&Array.isArray(a.marked)&&a.marked.length===a.items.length&&a.marked.every(m=>typeof m==='boolean'));
+export function validateRecord(s){
+ return plain(s)&&s.version===1&&plain(s.seen)&&Object.entries(s.seen).every(([k,v])=>id(k)&&count(v,DAY_MS))
+ &&Array.isArray(s.missed)&&s.missed.every(m=>plain(m)&&id(m.id)&&count(m.due,1e5)&&count(m.streak,1))&&new Set(s.missed.map(m=>m.id)).size===s.missed.length
+ &&plain(s.closings)&&Object.entries(s.closings).every(([k,c])=>lesson(k)&&plain(c)&&count(c.tries,1e6)&&count(c.best,CLOSING_SIZE)&&(c.passedAt===null||count(c.passedAt,DAY_MS))&&validActive(c.active)&&(c.last===null||validSet(c.last,'finishedAt')))
+ &&validActive(s.exam)&&Array.isArray(s.exams)&&s.exams.length<=HISTORY&&s.exams.every(e=>validSet(e,'finishedAt')&&count(e.seconds,examSeconds(200)));
+}
+export function readRecord(storage){
+ try{
+  const raw=storage.getItem(QUESTION_KEY),state=raw===null?emptyRecord():JSON.parse(raw);
+  if(!validateRecord(state))throw new Error('Unrecognized question record');
+  return {state,ok:true};
+ }catch{return {state:emptyRecord(),ok:false}}
+}
+// Reads again before writing, and never overwrites a record it cannot read.
+export function writeRecord(storage,change){
+ const loaded=readRecord(storage);if(!loaded.ok)return loaded;
+ try{
+  const state=change(loaded.state);if(!validateRecord(state))throw new Error('Invalid question record');
+  storage.setItem(QUESTION_KEY,JSON.stringify(state));return {state,ok:true};
+ }catch{return {state:loaded.state,ok:false}}
+}
+export const newAttempt=(items,now)=>({startedAt:now,items,answers:items.map(()=>null),marked:items.map(()=>false),current:0});
+export const closingOf=(s,id)=>s.closings[id]??{tries:0,best:0,passedAt:null,active:null,last:null};
+const sawItems=(s,items,now)=>({...s.seen,...Object.fromEntries(items.map(i=>[i.id,now]))});
+export const startClosing=(s,id,items,now)=>({...s,seen:sawItems(s,items,now),closings:{...s.closings,[id]:{...closingOf(s,id),active:newAttempt(items,now)}}});
+export const startExam=(s,items,now)=>({...s,seen:sawItems(s,items,now),exam:newAttempt(items,now)});
+// A miss returns tomorrow. A right answer moves it three days on; a second one clears it.
+export function noteResult(missed,id,right,day){
+ const old=missed.find(m=>m.id===id),rest=missed.filter(m=>m.id!==id);
+ if(!right)return [...rest,{id,due:day+1,streak:0}];
+ return !old||old.streak===1?rest:[...rest,{id,due:day+3,streak:1}];
+}
+const noteAll=(missed,items,results,day)=>items.reduce((m,x,i)=>noteResult(m,x.id,results[i]==='right',day),missed);
+export function finishClosing(s,id,results,now,day){
+ const c=closingOf(s,id),a=c.active;if(!a)return s;
+ const right=results.filter(r=>r==='right').length;
+ return {...s,missed:noteAll(s.missed,a.items,results,day),closings:{...s.closings,[id]:{tries:c.tries+1,best:Math.max(c.best,right),passedAt:right>=CLOSING_PASS?now:c.passedAt,active:null,last:{finishedAt:now,items:a.items,answers:a.answers}}}};
+}
+export function finishExam(s,results,now,day){
+ const a=s.exam;if(!a)return s;
+ const seconds=examSeconds(a.items.length)-secondsLeft(a,now);
+ const entry={finishedAt:Math.min(now,a.startedAt+examSeconds(a.items.length)*1000),seconds,items:a.items,answers:a.answers};
+ return {...s,missed:noteAll(s.missed,a.items,results,day),exam:null,exams:[entry,...s.exams].slice(0,HISTORY)};
+}
+// One journal entry per question: a repeat miss replaces the earlier entry.
+export function journalMisses(study,entries){
+ const ids=new Set(entries.map(e=>e.id));
+ return {...study,journal:[...entries,...study.journal.filter(n=>!ids.has(n.id))].slice(0,1000)};
+}
+export function journalEntry(v,answer,day){
+ const given=v.kind==='number'?answer+(v.unit?' '+v.unit:''):v.options[answer].text;
+ return {id:v.id,lesson:lessonOf(v.id),date:day,error:(v.prompt+' I answered: '+given).slice(0,1000),correction:('Answer: '+rightText(v)+'. '+v.working).slice(0,1000)};
+}

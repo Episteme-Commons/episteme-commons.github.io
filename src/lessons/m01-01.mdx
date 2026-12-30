@@ -1,3 +1,4 @@
+import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 
 ### Why do we need different kinds of numbers?
@@ -15,6 +16,8 @@ Counting components gives whole numbers; a change in a reading may be negative; 
 
 A finite decimal is rational: for example 0.125 = 125/1000. An endlessly repeating decimal is also rational. An irrational decimal neither terminates nor repeats periodically. The approximate decimal 1.732 is rational, whereas √3 is not. Rational and irrational numbers together form the real numbers; complex numbers are outside this lesson.
 
+<Ask id="M01-01.q01" />
+
 ### Why do arithmetic rules matter?
 
 Operations have defined meanings and domains. Parentheses determine grouping; powers precede multiplication and division, which share precedence and are evaluated left-to-right when ungrouped; addition and subtraction likewise share precedence. Use parentheses whenever ambiguity might arise.
@@ -23,15 +26,23 @@ Operations have defined meanings and domains. Parentheses determine grouping; po
 <Math tex={String.raw`(3+2)\times 4=20`} display={true}/>
 <Math tex={String.raw`18\div 3\times 2=12`} display={true}/>
 
+<Ask id="M01-01.q02" />
+
 A quotient a/b asks for a number q such that bq = a. If b = 0 and a is nonzero, no number meets that condition. If both are zero, every q meets it, so there is no unique quotient. Division by zero is undefined, including 0/0. For real square roots, negative inputs are also excluded.
+
+<Ask id="M01-01.q03" />
 
 ### What changes when a physical quantity is written in another unit?
 
 A length of 0.35 m equals 35 cm. The numerical factor varies with the choice of unit, while the length is unchanged. Taking just the numerical factor and inserting it into a formula expecting metres may create an error by a factor of 100. Think of numbers as the mathematical part of the representation, not the physical quantity on their own.
 
+<Ask id="M01-01.q04" />
+
 ### Worked engineering example
 
 A hypothetical length measurement is 0.48 m. Divide by 3 to obtain the equal lengths of three ideal segments: 0.16 m each. Expressed in millimetres they are 160 mm each; 3 × 160 mm = 480 mm = 0.48 m. Arithmetic and unit conversion agree, because the operation acts on the same quantity.
+
+<Ask id="M01-01.q05" />
 
 A geometry model might use √2 exactly while the simulation uses a finite floating-point approximation. Do not equate exact mathematical constants with approximate numerical representations.
 
