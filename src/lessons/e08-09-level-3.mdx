@@ -1,0 +1,77 @@
+---
+minutes: 75
+goals:
+  - Fit a trend, use seasons and the tracking signal.
+  - Handle discounts, own production and safety stock.
+  - Use Johnson’s rule, critical ratios and backward plans.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A line through the months
+
+If sales rise steadily, fit a line by least squares. Count time from the **middle** month, and the sums get easy:
+
+<Math tex={String.raw`b=\frac{\sum(t-\bar t)(y-\bar y)}{\sum(t-\bar t)^2}\qquad F=\bar y+b\,(t-\bar t)`} display={true}/>
+
+**Example 1.** Months 1 to 5: 100, 110, 130, 140, 170. Mean 130. b = (−2 × 100 − 110 + 140 + 2 × 170)/10 = 17. Month 6: 130 + 3 × 17 = **181**.
+
+<Ask id="E08-09.q44" />
+
+**Seasons:** forecast = trend × factor. Find the factor as sales/trend, and take the mean of several years.
+
+**Tracking signal** = sum of the errors/MAD. Errors by chance cancel, so the signal stays near zero. Beyond about ±4, the method is always wrong in one direction.
+
+**Age of the data.** With smoothing, a value from k periods earlier has the weight α(1 − α)<sup>k</sup>. This is why it is called exponential.
+
+### More about lots
+
+**Discount.** For large orders, the price falls. Then compare the **full** yearly cost, with the price of the parts:
+
+<Math tex={String.raw`TC=D\,c+\frac DQ S+\frac Q2 H`} display={true}/>
+
+Check two points: the best order size without the discount, and the smallest size that gets the discount. Take the cheaper one.
+
+**Own production.** The store fills while you make parts (p per day) and use them (d per day):
+
+<Math tex={String.raw`Q^*=\sqrt{\frac{2DS}{H\,(1-d/p)}}\qquad \text{highest stock}=Q\left(1-\frac dp\right)`} display={true}/>
+
+**Example 2.** 2DS/H = 96 000, d/p = 0.4: Q = √160 000 = **400**. The stock never gets above 240.
+
+**Safety stock.** Sales during the delivery scatter with σ<sub>L</sub>. For independent days, σ<sub>L</sub> = σ<sub>day</sub>·√L.
+
+<Math tex={String.raw`R=d\,L+k\,\sigma_L`} display={true}/>
+
+| No stock-out in | k |
+| --- | --- |
+| 90% of the cycles | 1.28 |
+| 95% | 1.645 |
+| 99% | 2.33 |
+
+<Diagram draw="plot" args={{f:'100/sqrt(6.2832)*exp(0-x*x/2)',names:'chance',xmin:-3,xmax:3,ymax:45,xl:'standard deviations above the mean',yl:'relative chance'}} caption="The bell curve. Only 5% of its area lies above k = 1.645." />
+
+<Ask id="E08-09.q45" />
+
+### Johnson's rule for two machines
+
+1. Find the smallest time in the whole table.
+2. Is it on machine 1? Put the job as **early** as possible. On machine 2? As **late** as possible.
+3. Cross out the job, and repeat.
+
+**Example 3.** A 3/6, B 7/2, C 4/7, D 5/4. The 2 of B: B last. The 3 of A: A first. The 4 of C on machine 1: C next. D fills the gap. Order **A C D B**.
+
+<Diagram draw="jobs" args={{jobs:'A 3 6 / B 7 2 / C 4 7 / D 5 4',order:'A C D B',on:'1'}} caption="All is ready after 22 h. No other order is faster." />
+
+**Critical ratio** = time until due/work left. Below 1, the job is already late. The smallest ratio goes first.
+
+**Plan backward.** Start at the due week and subtract each lead time. Parts for a gearbox in week 10: 1 week of assembly, 3 weeks for gears, 4 weeks for steel. Order the steel in week **2**.
+
+**Level or chase?** Make the same amount each month and store it, or follow the demand and change the number of people. Compare the cost of both.
+
+### Exam traps
+
+- D and H must use the same time: per year, or per month.
+- H is often given as a percentage of the price. With a discount, H falls, too.
+- Mean stock with safety stock: Q/2 + s.
+- "Mean flow time" counts from the start until ready. "Mean lateness" subtracts the due day.

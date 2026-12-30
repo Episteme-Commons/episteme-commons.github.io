@@ -1,0 +1,69 @@
+---
+minutes: 70
+goals:
+  - Find how many readings a study needs, and use learning curves.
+  - Balance a line with an order of tasks.
+  - Compare plans by yearly cost, internal rate and break-even.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### How many readings are enough?
+
+You want the mean within ±e (5% = 0.05) at 95% certainty. The mean of n readings scatters with s/√n. Set 1.96·s/√n = e·x̄:
+
+<Math tex={String.raw`n=\left(\frac{1.96\,s}{e\,\bar x}\right)^2\qquad n=\frac{1.96^2\,p\,(1-p)}{e^2}`} display={true}/>
+
+The left one is for a **watch**, the right one for **work sampling**, where e is an absolute error.
+
+<Ask id="E08-11.q44" />
+
+**Example 1.** Idle about 20%, wanted within ±4% points: 3.84 × 0.16/0.0016 = **384 looks**. Half of the error needs four times as many.
+
+**One worker, many machines.** Loading takes l, the machine runs alone for m. One person can serve (l + m)/l machines. 2 and 9 min: 5.5, so 5 machines without waiting.
+
+**Learning curve.** Each time the number doubles, the time falls to the same share, for example 80%:
+
+<Math tex={String.raw`T_n=T_1\,n^{\,\log_2 0.8}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'100*x^(0-0.321928)',names:'time per part',xmin:1,xmax:16,ymax:110,xl:'number of the part',yl:'hours',mark:'8 51.2'}} caption="80% curve: 100 h, then 80, 64, and 51.2 h for part 8." />
+
+### Balance with an order
+
+Some tasks must wait for others. A method that works well by hand (ranked positional weight):
+
+1. For each task, add its time and the times of **all** tasks after it.
+2. Sort by this weight, the largest first.
+3. Fill the stations in this order. Never exceed C, and never break the order.
+
+**Example 2.** A 4, B 5, C 3 (after A), D 6 (after B). C = 9 min. Weights: B 11, D 6, A 7, C 3. Station 1: B and A (9 min). Station 2: D and C (9 min). Efficiency **100%**.
+
+<Diagram draw="stations" args={{st:'5+4 / 6+3',c:'9'}} caption="Two full stations. No balance can be better." />
+
+<Ask id="E08-11.q45" />
+
+**A task longer than C** needs parallel places: task time/C, rounded up.
+
+**No store between machines:** all of them must run at once. Two machines with 90% each give 0.9 × 0.9 = 81%.
+
+### Compare plans
+
+**Equal yearly cost.** Turn a price P into n equal payments:
+
+<Math tex={String.raw`A=P\,\frac{i(1+i)^n}{(1+i)^n-1}`} display={true}/>
+
+Use it when plans have **different lives**. Present worth would favour the short one, which must be bought again.
+
+**Example 3.** Pump 4000 €, 5 years, 10%: 4000 × 0.2638 = 1055 €. Plus 900 € of power: **1955 € per year**.
+
+**Internal rate of return (IRR):** the interest at which PW = 0. Calculate PW at two rates and draw a line. +300 at 10%, −200 at 15%: 10 + 5 × 300/500 = **13%**. If it is above the interest that you can get elsewhere, the plan is good.
+
+**Break-even with profit:** N = (fixed costs + profit)/(price − variable cost).
+
+### Exam traps
+
+- Allowance as a share of the **working day** instead of the normal time: T/(1 − A).
+- Round stations up, and machines per worker down.
+- The efficiency uses the real C, not the wished one, if the line runs slower.
+- Payments at the start of a year earn one more year of interest.

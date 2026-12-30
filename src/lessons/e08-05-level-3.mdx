@@ -1,0 +1,66 @@
+---
+minutes: 70
+goals:
+  - Find the working point of an arc and its largest power.
+  - Calculate cooling, preheat and dilution.
+  - Find the stress in welds under pull and torque.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where does the arc burn?
+
+The power source and the arc each have their own line in a plot of voltage over current. The arc burns where both lines meet.
+
+<Diagram draw="plot" args={{f:'80-0.2*x / 20+0.04*x',names:'source / arc',xmax:400,ymax:100,xl:'current in A',yl:'voltage in V',mark:'250 30'}} caption="Source U = 80 − 0.2·I, arc U = 20 + 0.04·I. They meet at 250 A and 30 V." />
+
+<Ask id="E08-05.q44" />
+
+**Longer arcs need more voltage:** U = 20 + k·L. With a source U = U₀ − m·I, the power is U·(U₀ − U)/m. This is a parabola. Its top lies at **half of the open voltage**: U = U₀/2.
+
+**Example 1.** U₀ = 80 V, U = 20 + 5·L. Largest power at 40 V, so L = **4 mm**.
+
+**Steep or flat line?** In hand welding, the arc length shakes. A steep line keeps the current constant. With a wire feeder, you want a flat line: a longer arc then takes less current, less wire melts, and the arc gets short again by itself.
+
+### How efficient is the heat?
+
+The heat to melt metal is about u = K·T<sub>m</sub>² with K = 3.33·10<sup>−6</sup> and T in **kelvin**. Steel at 1760 K: 10.3 J/mm³.
+
+<Ask id="E08-05.q45" />
+
+In spot welding, much heat goes into the copper electrodes. Shares of 20 to 40% are normal.
+
+**Dilution** = melted plate/(melted plate + filler). With 30 mm² of plate and 20 mm² of filler: 60%. This matters when plate and filler are different alloys.
+
+### How fast does it cool?
+
+For a **thick** plate, the cooling rate beside the seam is
+
+<Math tex={String.raw`R=\frac{2\pi k\,(T-T_0)^2}{H}`} display={true}/>
+
+The rate falls with more heat input H, and even faster with a warmer plate T₀.
+
+<Diagram draw="plot" args={{f:'0.000251327*(550-x)^2.0',names:'cooling rate',xmax:400,ymax:80,xl:'plate temperature in °C',yl:'°C per second',mark:'200 30.8'}} caption="k = 0.04 W/(mm·K), T = 550 °C, H = 1000 J/mm. Preheating slows the cooling." />
+
+**Example 2.** From 25 °C to 200 °C: the rate falls by (350/525)² = 0.44. So 200 °C of preheat cuts it to less than a half.
+
+**Stainless steel** has its own problem. At 500 to 800 °C, carbon takes chromium out of the steel at the grain edges. The strip that had this temperature rusts. Use steel with less than 0.03% C, or with titanium.
+
+### Stress in fillet welds
+
+Take the throat h as the thickness, 0.707 × leg.
+
+| Load | Stress |
+| --- | --- |
+| Pull along two seams | τ = F/(2·h·L) |
+| Torque on a ring of radius r | τ = T/(2πr²·h) |
+
+**Example 3.** Tube of 60 mm, h = 4 mm, T = 500 N·m: τ = 500 000/(2π × 30² × 4) = **22.1 MPa**.
+
+### Exam traps
+
+- Kelvin in K·T², but only the difference of temperatures in the cooling rate.
+- V·A gives watts. Speed in mm/s, not in mm/min.
+- Leg or throat? Read it twice.
+- A second spot weld near the first one gets less current: a part flows through the first one (**shunting**).

@@ -89,7 +89,12 @@ const figures=[
  ['e08-01','10','1500','The die is the cheapest'],
  ['e08-02','60','110','The riser freezes last'],
  ['e08-03','3','8','The rolls slip'],
- ['e08-04','100','240','You change tools all the time']
+ ['e08-04','100','240','You change tools all the time'],
+ ['e08-05','5','15','Fast and cold'],
+ ['e08-06','0.2','0.4','Quick and rough'],
+ ['e08-07','50','150','At steep angles'],
+ ['e08-09','80','200','The best size'],
+ ['e08-11','5','20','the bank is better']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

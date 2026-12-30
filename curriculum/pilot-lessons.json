@@ -17621,6 +17621,951 @@
           "edge.575"
         ]
       }
+    },
+    {
+      "id": "E08-05",
+      "title": "Joining and welding",
+      "prerequisites": [
+        "E08-01",
+        "E06-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 240,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "joining.heat-input",
+        "joining.heat-affected-zone",
+        "joining.residual-stress",
+        "joining.resistance-welding",
+        "joining.brazing"
+      ],
+      "revisited_concepts": [
+        "material.heat-treatment",
+        "heat.conduction"
+      ],
+      "source_ids": [
+        "iitg-welding",
+        "ksu-welding",
+        "materials-steels",
+        "materials-iron",
+        "materials-dislocations",
+        "lienhard-heat",
+        "rodgers-heat",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-05.arc",
+          "action": "Find the heat input and the size of a weld.",
+          "level": "apply",
+          "evidence_task": "Find the heat per length of one seam.",
+          "concept_ids": [
+            "joining.heat-input"
+          ]
+        },
+        {
+          "id": "E08-05.zone",
+          "action": "Explain what the heat does beside the weld.",
+          "level": "explain",
+          "evidence_task": "Find the cause and cure of three defects.",
+          "concept_ids": [
+            "joining.heat-affected-zone",
+            "joining.residual-stress"
+          ]
+        },
+        {
+          "id": "E08-05.join",
+          "action": "Choose and calculate a joint.",
+          "level": "apply",
+          "evidence_task": "Find the heat and the load of a spot weld.",
+          "concept_ids": [
+            "joining.resistance-welding",
+            "joining.brazing"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "IIT Guwahati, welding; King Saud University, fusion welding; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a weld often break beside the seam, not in it?",
+        "explanation_ref": "src/lessons/e08-05.mdx",
+        "visual_model": "Interactive seam with a changing welding speed.",
+        "equations_and_assumptions": "H = η·U·I/v. Q = I²Rt.",
+        "worked_example": "An arc with 5 kW and 5 mm/s gives 0.8 kJ per mm.",
+        "exercises": [
+          {
+            "id": "e08-05.exercise.1",
+            "prompt": "An arc has 24 V and 250 A. 75% of its heat reaches the plate. The arc moves with 5 mm/s. Find the heat per mm. Half of it melts steel, and 1 mm³ needs 10 J. How large is the seam? What changes at 10 mm/s?",
+            "hints": [
+              "H = η·U·I/v.",
+              "Area = melting heat per mm/10."
+            ],
+            "solution": "P = 6000 W. H = 0.75 × 6000/5 = 900 J/mm. Melting: 450 J/mm, so 45 mm². At 10 mm/s: half of all, 22.5 mm². Mastery: power, share, speed, area, and the change.",
+            "outcome_ids": [
+              "E08-05.arc"
+            ]
+          },
+          {
+            "id": "e08-05.exercise.2",
+            "prompt": "Three welds are bad: (a) a crack beside the seam in thick steel with much carbon, a day after welding, (b) round holes in the seam, (c) a thin plate that bends upwards. Name the cause and one cure for each.",
+            "hints": [
+              "Cooling, gas, shrinking.",
+              "What did the heat do?"
+            ],
+            "solution": "(a) Hard martensite and hydrogen. Heat the plate before, use dry electrodes. (b) Gas from damp or dirty metal. Dry and clean it. (c) The seam shrinks on one side. Clamp the plate, weld in short steps or from both sides. Mastery: three causes and cures.",
+            "outcome_ids": [
+              "E08-05.zone"
+            ]
+          },
+          {
+            "id": "e08-05.exercise.3",
+            "prompt": "A spot weld uses 9 kA for 150 ms. The resistance is 100 µΩ. Find the heat. Then the current falls to 6 kA. Which time gives the same heat? Why is this not equally good?",
+            "hints": [
+              "Q = I²Rt.",
+              "(9/6)² = 2.25."
+            ],
+            "solution": "Q = 8.1·10⁷ × 10⁻⁴ × 0.15 = 1215 J. At 6 kA: 2.25 times as long, 338 ms. In this time, more heat flows into the sheet and the electrodes, so the weld gets smaller. Mastery: heat, square of the current, and the loss.",
+            "outcome_ids": [
+              "E08-05.join"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-05.recall.1",
+            "prompt": "What is heat input?",
+            "answer": "Power that reaches the plate, divided by the speed.",
+            "outcome_ids": [
+              "E08-05.arc"
+            ]
+          },
+          {
+            "id": "e08-05.recall.2",
+            "prompt": "Why must air stay away from the liquid metal?",
+            "answer": "Oxygen and nitrogen make pores and brittle metal.",
+            "outcome_ids": [
+              "E08-05.arc"
+            ]
+          },
+          {
+            "id": "e08-05.recall.3",
+            "prompt": "What is the heat-affected zone?",
+            "answer": "Metal that did not melt, but changed its grains.",
+            "outcome_ids": [
+              "E08-05.zone"
+            ]
+          },
+          {
+            "id": "e08-05.recall.4",
+            "prompt": "Why do welded plates bend?",
+            "answer": "The hot seam shrinks and pulls.",
+            "outcome_ids": [
+              "E08-05.zone"
+            ]
+          },
+          {
+            "id": "e08-05.recall.5",
+            "prompt": "How do brazing and welding differ?",
+            "answer": "In brazing, only the filler melts.",
+            "outcome_ids": [
+              "E08-05.join"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you weld two thick steel plates without cracks. Mastery: heat input, cooling speed, carbon, hydrogen, preheating, and testing.",
+        "limitations": "Steady arc, constant share of heat, constant resistance.",
+        "connection_ids": [
+          "edge.576",
+          "edge.577",
+          "edge.578",
+          "edge.579",
+          "edge.580",
+          "edge.581",
+          "edge.582",
+          "edge.583",
+          "edge.584"
+        ]
+      }
+    },
+    {
+      "id": "E08-06",
+      "title": "Nontraditional and additive manufacturing",
+      "prerequisites": [
+        "E08-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 225,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "erosion.spark",
+        "erosion.electrochemical",
+        "erosion.grains",
+        "additive.layer",
+        "additive.stair-step"
+      ],
+      "revisited_concepts": [
+        "process.family",
+        "process.break-even"
+      ],
+      "source_ids": [
+        "vssut-nontraditional",
+        "montana-prototyping",
+        "njit-casting",
+        "mit-process-performance",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-06.remove",
+          "action": "Explain how sparks, currents, grains and beams remove material.",
+          "level": "explain",
+          "evidence_task": "Compare four processes by their mechanism.",
+          "concept_ids": [
+            "erosion.spark",
+            "erosion.electrochemical",
+            "erosion.grains"
+          ]
+        },
+        {
+          "id": "E08-06.choose",
+          "action": "Choose a process for a hard or complex part.",
+          "level": "critique",
+          "evidence_task": "Choose a process for three parts.",
+          "concept_ids": [
+            "erosion.spark",
+            "additive.layer"
+          ]
+        },
+        {
+          "id": "E08-06.layer",
+          "action": "Find the time and explain the quality of printed parts.",
+          "level": "apply",
+          "evidence_task": "Find layers, time and direction for one part.",
+          "concept_ids": [
+            "additive.layer",
+            "additive.stair-step"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "VSSUT, non-traditional machining; Montana State University, rapid prototyping; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How do you make a square hole in glass?",
+        "explanation_ref": "src/lessons/e08-06.mdx",
+        "visual_model": "Interactive print with changing layers.",
+        "equations_and_assumptions": "N = h/t. MRR = I·M/(z·F·ρ).",
+        "worked_example": "A part of 60 mm with layers of 0.2 mm has 300 layers.",
+        "exercises": [
+          {
+            "id": "e08-06.exercise.1",
+            "prompt": "Explain in two sentences each how EDM, electrochemical machining and ultrasonic machining remove material. Which of them works for glass? Which one has a tool without wear?",
+            "hints": [
+              "What touches the part?",
+              "Glass does not conduct."
+            ],
+            "solution": "EDM: sparks melt tiny craters. ECM: a current dissolves the part in salt water. Ultrasonic: a shaking tool drives grains into the part. Only the last works for glass. In ECM, the tool does not wear. Mastery: three mechanisms and both answers with reasons.",
+            "outcome_ids": [
+              "E08-06.remove"
+            ]
+          },
+          {
+            "id": "e08-06.exercise.2",
+            "prompt": "Choose a process and give a reason: (a) a slot of 0.3 mm in hardened steel, (b) one titanium bracket with a hollow shape like a bone, (c) 50 cm thick foam blocks for seats.",
+            "hints": [
+              "Hardness, shape, heat.",
+              "More than one answer can be right."
+            ],
+            "solution": "(a) Wire EDM: hardness does not matter and the wire is thin. (b) Printing from powder: no mould, hollow shape. (c) Water jet: cold and clean. Mastery: a process, a reason and one drawback for each.",
+            "outcome_ids": [
+              "E08-06.choose"
+            ]
+          },
+          {
+            "id": "e08-06.exercise.3",
+            "prompt": "A part is 48 mm high. Find the number of layers and the time for layers of 0.3 mm and of 0.1 mm. Each layer takes 40 s. What do you gain with the thin layers?",
+            "hints": [
+              "N = h/t.",
+              "160 and 480 layers."
+            ],
+            "solution": "0.3 mm: 160 layers, 6400 s = 1.8 h. 0.1 mm: 480 layers, 5.3 h. Slopes get three times finer steps. Vertical walls gain little. Mastery: both times and where it helps.",
+            "outcome_ids": [
+              "E08-06.layer"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-06.recall.1",
+            "prompt": "Which property must a part have for EDM?",
+            "answer": "It must conduct electricity.",
+            "outcome_ids": [
+              "E08-06.remove"
+            ]
+          },
+          {
+            "id": "e08-06.recall.2",
+            "prompt": "Which law gives the rate of electrochemical machining?",
+            "answer": "Faraday’s law: mass goes with current times time.",
+            "outcome_ids": [
+              "E08-06.remove"
+            ]
+          },
+          {
+            "id": "e08-06.recall.3",
+            "prompt": "Which process makes holes in glass?",
+            "answer": "Ultrasonic machining, with shaken grains.",
+            "outcome_ids": [
+              "E08-06.choose"
+            ]
+          },
+          {
+            "id": "e08-06.recall.4",
+            "prompt": "When does printing pay?",
+            "answer": "For few parts with complex shapes.",
+            "outcome_ids": [
+              "E08-06.choose"
+            ]
+          },
+          {
+            "id": "e08-06.recall.5",
+            "prompt": "Why are printed parts weak between the layers?",
+            "answer": "The bond between two layers is weaker than the layer.",
+            "outcome_ids": [
+              "E08-06.layer"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain when you would print a metal part. Mastery: number, shape, weight, surface, time, and strength between layers.",
+        "limitations": "Constant time per layer, all current dissolves metal.",
+        "connection_ids": [
+          "edge.585",
+          "edge.586",
+          "edge.587",
+          "edge.588",
+          "edge.589",
+          "edge.590",
+          "edge.591"
+        ]
+      }
+    },
+    {
+      "id": "E08-07",
+      "title": "Metrology, inspection and surface quality",
+      "prerequisites": [
+        "E08-01",
+        "F00-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 230,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "metrology.systematic-error",
+        "metrology.gauge-block",
+        "metrology.limit-gauge",
+        "metrology.sine-bar",
+        "metrology.fringe",
+        "metrology.roughness"
+      ],
+      "revisited_concepts": [
+        "measurement.uncertainty",
+        "tolerance.tolerance"
+      ],
+      "source_ids": [
+        "vssut-metrology",
+        "nist-surface",
+        "vim-2012",
+        "ksu-fits",
+        "ufl-fits",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-07.gauge",
+          "action": "Find errors and choose a gauge for a size.",
+          "level": "apply",
+          "evidence_task": "Correct one reading and design one plug gauge.",
+          "concept_ids": [
+            "metrology.systematic-error",
+            "metrology.gauge-block",
+            "metrology.limit-gauge"
+          ]
+        },
+        {
+          "id": "E08-07.angle",
+          "action": "Measure angles, threads and flatness.",
+          "level": "apply",
+          "evidence_task": "Set one angle and read one fringe picture.",
+          "concept_ids": [
+            "metrology.sine-bar",
+            "metrology.fringe"
+          ]
+        },
+        {
+          "id": "E08-07.surface",
+          "action": "Calculate and explain surface roughness.",
+          "level": "apply",
+          "evidence_task": "Find Ra for one profile.",
+          "concept_ids": [
+            "metrology.roughness"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "VSSUT, metrology; NIST, surface finish tutorial; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How do you measure something to a thousandth of a millimetre?",
+        "explanation_ref": "src/lessons/e08-07.mdx",
+        "visual_model": "Interactive sine bar.",
+        "equations_and_assumptions": "sin θ = h/L. Ra = mean |y|.",
+        "worked_example": "A bar of 200 mm on 51.764 mm shows 15°.",
+        "exercises": [
+          {
+            "id": "e08-07.exercise.1",
+            "prompt": "A steel shaft at 32 °C reads 60.013 mm. Your micrometer shows 0.004 mm too much. How long is the shaft at 20 °C? Use 12 µm per metre and degree.",
+            "hints": [
+              "Subtract both errors.",
+              "Heat: 12 × 0.06 × 12 = 8.6 µm."
+            ],
+            "solution": "Constant error: −4 µm. Heat: −8.6 µm. 60.013 − 0.0126 = 60.0004 mm. Both errors are systematic, so a mean of ten readings would not help. Mastery: both corrections, the result and the kind of error.",
+            "outcome_ids": [
+              "E08-07.gauge"
+            ]
+          },
+          {
+            "id": "e08-07.exercise.2",
+            "prompt": "Set 30° with a sine bar of 100 mm, and then 20° (sin 20° = 0.342). Which heights do you need? An error of 5 µm in the height: is it worse at 20° or at 60°?",
+            "hints": [
+              "h = L·sin θ.",
+              "At steep angles, the height changes little."
+            ],
+            "solution": "50.000 mm and 34.202 mm. At 60°, the height grows more slowly with the angle, so the same error means more angle. That is why sine bars are used below 45°. Mastery: both heights and the reason.",
+            "outcome_ids": [
+              "E08-07.angle"
+            ]
+          },
+          {
+            "id": "e08-07.exercise.3",
+            "prompt": "Heights in µm at eight points: 3, 7, 2, 6, 1, 7, 2, 4. Find the mean line, Ra and the total height. One deep scratch of −8 is added at one point. Which number changes more?",
+            "hints": [
+              "Mean first.",
+              "Mean = 4."
+            ],
+            "solution": "Mean 4. Distances: 1, 3, 2, 2, 3, 3, 2, 0. Ra = 16/8 = 2 µm. Total: 6 µm. The scratch changes the total height far more. Mastery: mean line, Ra, total height and the comparison.",
+            "outcome_ids": [
+              "E08-07.surface"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-07.recall.1",
+            "prompt": "Which error does a mean not remove?",
+            "answer": "The systematic one.",
+            "outcome_ids": [
+              "E08-07.gauge"
+            ]
+          },
+          {
+            "id": "e08-07.recall.2",
+            "prompt": "Which limit does the GO side have?",
+            "answer": "The one with the most metal: the smallest hole or the largest shaft.",
+            "outcome_ids": [
+              "E08-07.gauge"
+            ]
+          },
+          {
+            "id": "e08-07.recall.3",
+            "prompt": "How does a sine bar give an angle?",
+            "answer": "sin θ = height of the blocks/length of the bar.",
+            "outcome_ids": [
+              "E08-07.angle"
+            ]
+          },
+          {
+            "id": "e08-07.recall.4",
+            "prompt": "What do straight, even fringes show?",
+            "answer": "A flat face.",
+            "outcome_ids": [
+              "E08-07.angle"
+            ]
+          },
+          {
+            "id": "e08-07.recall.5",
+            "prompt": "What is Ra?",
+            "answer": "The mean distance of the profile from the mean line.",
+            "outcome_ids": [
+              "E08-07.surface"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you check 5000 holes per day and how you check one master part. Mastery: gauge, tolerance, temperature, error, standard, and time.",
+        "limitations": "Steel at nearly 20 °C, stiff bar, profile measured at equal steps.",
+        "connection_ids": [
+          "edge.592",
+          "edge.593",
+          "edge.594",
+          "edge.595",
+          "edge.596",
+          "edge.597",
+          "edge.598",
+          "edge.599",
+          "edge.600"
+        ]
+      }
+    },
+    {
+      "id": "E08-09",
+      "title": "Production planning and inventory",
+      "prerequisites": [
+        "M01-03",
+        "E08-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 250,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "planning.forecast",
+        "planning.forecast-error",
+        "planning.order-quantity",
+        "planning.reorder-point",
+        "planning.sequence",
+        "planning.requirements"
+      ],
+      "revisited_concepts": [
+        "process.break-even"
+      ],
+      "source_ids": [
+        "uky-forecast",
+        "mit-inventory",
+        "mit-demand",
+        "uky-schedule",
+        "mit-process-performance",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-09.forecast",
+          "action": "Make a forecast and judge its error.",
+          "level": "apply",
+          "evidence_task": "Find a forecast and its error for one product.",
+          "concept_ids": [
+            "planning.forecast",
+            "planning.forecast-error"
+          ]
+        },
+        {
+          "id": "E08-09.stock",
+          "action": "Find how much and when to order.",
+          "level": "apply",
+          "evidence_task": "Find order size and reorder point for one part.",
+          "concept_ids": [
+            "planning.order-quantity",
+            "planning.reorder-point"
+          ]
+        },
+        {
+          "id": "E08-09.plan",
+          "action": "Find needed parts and a good order of jobs.",
+          "level": "apply",
+          "evidence_task": "Plan one product and three jobs.",
+          "concept_ids": [
+            "planning.requirements",
+            "planning.sequence"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "MIT 15.760B, inventory; MIT ESD.260J; University of Kentucky, forecasting and scheduling; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a shop have either too much or too little?",
+        "explanation_ref": "src/lessons/e08-09.mdx",
+        "visual_model": "Interactive order size with its yearly cost.",
+        "equations_and_assumptions": "EOQ = √(2DS/H). R = d·L + s. F = F + α(A − F).",
+        "worked_example": "With 1200 parts per year, 50 € per order and 3 € per part and year, the best order is 200.",
+        "exercises": [
+          {
+            "id": "e08-09.exercise.1",
+            "prompt": "Sales of four months: 200, 240, 220, 260. Make a forecast for month 5: (a) mean of the last three, (b) smoothing with α = 0.5, starting with 200 for month 1. Then 270 were sold. Which one was closer?",
+            "hints": [
+              "(a) add and divide.",
+              "(b) 200, 200, 220, 220, 240."
+            ],
+            "solution": "(a) 720/3 = 240. (b) Forecasts: month 2: 200, month 3: 220, month 4: 220, month 5: 240. Both miss by 30. Sales grow, so both lag behind. Mastery: both forecasts, the error and the reason.",
+            "outcome_ids": [
+              "E08-09.forecast"
+            ]
+          },
+          {
+            "id": "e08-09.exercise.2",
+            "prompt": "A firm needs 2000 bolts packs per year. One order costs 40 €. Keeping a pack for a year costs 4 €. Find the best order size, the orders per year and both yearly costs. The delivery takes 5 of 250 working days. When do you order?",
+            "hints": [
+              "EOQ = √(2DS/H).",
+              "2 × 2000 × 40/4 = 40 000."
+            ],
+            "solution": "200 packs, 10 orders. Ordering 400 €, storing 100 × 4 = 400 €. Use per day: 8, so order at 40 packs. Mastery: size, number, equal costs and reorder point.",
+            "outcome_ids": [
+              "E08-09.stock"
+            ]
+          },
+          {
+            "id": "e08-09.exercise.3",
+            "prompt": "Jobs A, B and C take 6, 2 and 4 hours on one machine. Compare the order A-B-C with the shortest first: mean time until a job is ready. When would you still take A first?",
+            "hints": [
+              "Add up the times.",
+              "B, C, A."
+            ],
+            "solution": "A-B-C: 6, 8, 12, mean 8.67 h. B-C-A: 2, 6, 12, mean 6.67 h. The last job is ready after 12 h in both cases. Take A first if it is due first. Mastery: both means, the equal end, and the due date.",
+            "outcome_ids": [
+              "E08-09.plan"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-09.recall.1",
+            "prompt": "What does a small α do?",
+            "answer": "The forecast is calm, but it reacts late.",
+            "outcome_ids": [
+              "E08-09.forecast"
+            ]
+          },
+          {
+            "id": "e08-09.recall.2",
+            "prompt": "What do errors with the same sign mean?",
+            "answer": "A bias: the method does not fit.",
+            "outcome_ids": [
+              "E08-09.forecast"
+            ]
+          },
+          {
+            "id": "e08-09.recall.3",
+            "prompt": "Which costs are equal at the best order size?",
+            "answer": "Ordering and storing.",
+            "outcome_ids": [
+              "E08-09.stock"
+            ]
+          },
+          {
+            "id": "e08-09.recall.4",
+            "prompt": "When do you order?",
+            "answer": "When the stock covers the delivery time plus the safety stock.",
+            "outcome_ids": [
+              "E08-09.stock"
+            ]
+          },
+          {
+            "id": "e08-09.recall.5",
+            "prompt": "Which rule gives the shortest mean waiting?",
+            "answer": "The shortest job first.",
+            "outcome_ids": [
+              "E08-09.plan"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you would plan the stock of a spare part. Mastery: demand, error, order size, delivery time, safety stock and cost.",
+        "limitations": "Even use, constant prices, delivery all at once.",
+        "connection_ids": [
+          "edge.601",
+          "edge.602",
+          "edge.603",
+          "edge.604",
+          "edge.605",
+          "edge.606",
+          "edge.607",
+          "edge.608",
+          "edge.609",
+          "edge.617"
+        ]
+      }
+    },
+    {
+      "id": "E08-11",
+      "title": "Work study, productivity and engineering economics",
+      "prerequisites": [
+        "E08-09",
+        "M01-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 235,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "work.standard-time",
+        "work.sampling",
+        "line.cycle-time",
+        "line.balance",
+        "economy.time-value",
+        "economy.present-worth"
+      ],
+      "revisited_concepts": [
+        "process.break-even"
+      ],
+      "source_ids": [
+        "ksu-work",
+        "emu-time-study",
+        "ksu-line",
+        "vssut-economics",
+        "mit-process-performance",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-11.time",
+          "action": "Find a fair time for a job.",
+          "level": "apply",
+          "evidence_task": "Find the standard time of one job.",
+          "concept_ids": [
+            "work.standard-time",
+            "work.sampling"
+          ]
+        },
+        {
+          "id": "E08-11.line",
+          "action": "Balance a line and find its output.",
+          "level": "apply",
+          "evidence_task": "Balance one line with five tasks.",
+          "concept_ids": [
+            "line.cycle-time",
+            "line.balance"
+          ]
+        },
+        {
+          "id": "E08-11.money",
+          "action": "Compare payments at different times.",
+          "level": "apply",
+          "evidence_task": "Judge one machine over three years.",
+          "concept_ids": [
+            "economy.time-value",
+            "economy.present-worth"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "King Saud University, work measurement and line balancing; Eastern Mediterranean University, time study; VSSUT, engineering economics; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How fast must one person work, and is a robot worth its price?",
+        "explanation_ref": "src/lessons/e08-11.mdx",
+        "visual_model": "Interactive interest and the value of a machine.",
+        "equations_and_assumptions": "T_std = T·R·(1 + A). C = time/demand. PW = Σ F/(1 + i)ⁿ.",
+        "worked_example": "A job of 5 min at a pace of 110% with 10% rest gets 6.05 min.",
+        "exercises": [
+          {
+            "id": "e08-11.exercise.1",
+            "prompt": "A job is watched for 6.0 min on average. The pace is 90%. The allowance is 15%. Find the normal time, the standard time and the number of parts in 8 hours.",
+            "hints": [
+              "Normal = observed × pace.",
+              "Then × 1.15."
+            ],
+            "solution": "Normal: 5.4 min. Standard: 6.21 min. 480/6.21 = 77 parts. Mastery: both times, the order of the steps, and the whole number of parts.",
+            "outcome_ids": [
+              "E08-11.time"
+            ]
+          },
+          {
+            "id": "e08-11.exercise.2",
+            "prompt": "Tasks A 4, B 3, C 5, D 2, E 4 min must run in this order. The line must send out one product each 7 min. Find the smallest number of stations, share the tasks, and find the efficiency.",
+            "hints": [
+              "Sum = 18.",
+              "18/7 = 2.6."
+            ],
+            "solution": "At least 3 stations. A+B = 7, C+D = 7, E = 4. Efficiency 18/21 = 86%. Mastery: the minimum, a legal share, and the efficiency.",
+            "outcome_ids": [
+              "E08-11.line"
+            ]
+          },
+          {
+            "id": "e08-11.exercise.3",
+            "prompt": "A machine costs 10 000 € and saves 4000 € at the end of each of three years. Is it worth it at 0%, and at 10%? Notes: 1/1.1 = 0.909, 1/1.21 = 0.826, 1/1.331 = 0.751.",
+            "hints": [
+              "Move each payment to today.",
+              "4000 × 2.486."
+            ],
+            "solution": "At 0%: 12 000 − 10 000 = +2000 €. At 10%: 9947 − 10 000 = −53 €, so just not. Mastery: both sums, the factors, and the decision.",
+            "outcome_ids": [
+              "E08-11.money"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-11.recall.1",
+            "prompt": "What is normal time?",
+            "answer": "Observed time × pace.",
+            "outcome_ids": [
+              "E08-11.time"
+            ]
+          },
+          {
+            "id": "e08-11.recall.2",
+            "prompt": "What is standard time?",
+            "answer": "Normal time plus the allowance.",
+            "outcome_ids": [
+              "E08-11.time"
+            ]
+          },
+          {
+            "id": "e08-11.recall.3",
+            "prompt": "What sets the pace of a line?",
+            "answer": "The station with the most work.",
+            "outcome_ids": [
+              "E08-11.line"
+            ]
+          },
+          {
+            "id": "e08-11.recall.4",
+            "prompt": "How do you find the efficiency of a line?",
+            "answer": "Work per product/(stations × cycle time).",
+            "outcome_ids": [
+              "E08-11.line"
+            ]
+          },
+          {
+            "id": "e08-11.recall.5",
+            "prompt": "Why is money later worth less?",
+            "answer": "Money today can earn interest until then.",
+            "outcome_ids": [
+              "E08-11.money"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain whether a firm should buy a robot for one station of a line. Mastery: pace of the line, saved time, present worth, and people.",
+        "limitations": "Trained worker, fixed order of tasks, constant interest.",
+        "connection_ids": [
+          "edge.609",
+          "edge.610",
+          "edge.611",
+          "edge.612",
+          "edge.613",
+          "edge.614",
+          "edge.615",
+          "edge.616",
+          "edge.617"
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,63 @@
+---
+minutes: 55
+goals:
+  - Correct readings, and design simple gauges.
+  - Measure angles with a sine bar, and threads with wires.
+  - Calculate Ra, Rt and the marks of a turning tool.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What stands between you and the true size?
+
+**Temperature.** All sizes hold at **20 °C**. A warm part is longer by L·α·ΔT.
+
+**Example 1.** Steel, 80 mm, 30 °C: 80 × 11.5·10<sup>−6</sup> × 10 = **9.2 µm**. This is as much as a fine tolerance. If the instrument is made of steel and has the same temperature, the error nearly cancels.
+
+<Ask id="E08-07.q31" />
+
+**Chance.** Repeat a reading, and it scatters with s. The mean of n readings scatters only with **s/√n**. Four times the work halves the error. An error that is always the same does not get smaller this way.
+
+**Magnification** = way of the needle/way of the part. A dial with a needle of 25 mm and one round per 0.5 mm: 2π × 25/0.5 = 314.
+
+### A gauge says only yes or no
+
+- The **GO** gauge has the size with the **most metal**. For a hole, this is the smallest hole. It must go in.
+- The **NO-GO** gauge has the size with the **least metal**. It must not go in.
+
+For a hole 25 H8 (0 to +33 µm): GO 25.000, NO-GO 25.033 mm.
+
+Gauges have tolerances, too. They are taken from the work tolerance, so the shop gets less.
+
+### Angles from lengths
+
+A **sine bar** turns an angle into a height: h = L·sin θ.
+
+<Diagram draw="sine" args={{L:'200',h:'100'}} caption="A stack of 100 mm under a bar of 200 mm gives 30°." />
+
+<Ask id="E08-07.q32" />
+
+Is the part a little wrong? A dial over its upper face then rises. Rise/way is the error in radians. 1 rad = 206 265″.
+
+**Threads.** Three wires lie in the grooves. The best wire touches the flanks at the pitch diameter: w = p/(2·cos 30°) = 0.577·p.
+
+<Diagram draw="wires" args={{p:'2',w:'1.155'}} caption="Wires in a 60° thread. A micrometer measures over them." />
+
+**Light as a ruler.** An optical flat on a part makes dark stripes. From one stripe to the next, the gap grows by **λ/2**, about 0.3 µm.
+
+### Roughness
+
+First find the mean line. Then take the mean of all distances from it, without their signs.
+
+<Diagram draw="rough" args={{p:'4 8 3 6 1 5 2 3',on:'1'}} caption="Eight heights in µm. Their mean is 4." />
+
+**Example 2.** Heights 4, 8, 3, 6, 1, 5, 2, 3. Mean 4. Distances 0, 4, 1, 2, 3, 1, 2, 1: sum 14, so Ra = 14/8 = **1.75 µm**. Rt = 8 − 1 = 7 µm.
+
+<Ask id="E08-07.q33" />
+
+**Turning** leaves grooves of the height f²/(8R). Half the feed gives a quarter of the height.
+
+**Cutoff.** The instrument removes all waves that are longer than its cutoff, usually 0.8 mm. So Ra shows the roughness, not the form.
+
+**One number is not enough.** Flat tops with narrow valleys carry load and keep oil. Sharp peaks wear away. Both can have the same Ra.

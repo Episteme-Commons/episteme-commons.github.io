@@ -1,0 +1,58 @@
+---
+minutes: 60
+goals:
+  - Calculate the heat input, the size of the seam and the speed.
+  - Judge the zone beside the seam and its cracks.
+  - Calculate spot welds, fillet welds and brazed joints.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From volts to a seam
+
+The arc gives the power P = U·I. Two shares get lost on the way: only η of it reaches the plate, and only a part f of that heat melts metal. The rest flows into the cold plate.
+
+<Math tex={String.raw`H=\frac{\eta\,U\,I}{v}\qquad A=\frac{f\,H}{u}`} display={true}/>
+
+A is the cross-section of the seam. u is the heat that melts 1 mm³, about 10 J/mm³ for steel.
+
+<Diagram draw="seam" args={{V:'25',I:'240',v:'6'}} caption="The arc leaves a seam behind it. The strip beside it gets hot, but does not melt." />
+
+**Example 1.** 25 V, 240 A, 6 mm/s, η = 0.75, f = 0.6. H = 0.75 × 6000/6 = **750 J/mm**. A = 0.6 × 750/10 = **45 mm²**.
+
+**The other way round:** if you know A, the speed is v = f·η·P/(u·A).
+
+<Ask id="E08-05.q31" />
+
+**The wire must fit, too.** What runs in per minute is the wire's cross-section times its speed.
+
+**Duty cycle.** The parts of a source get hot with I²·time. A source for 300 A at 60% may give I = 300·√0.6 = **232 A** without a break.
+
+### Will the steel crack?
+
+After the weld, the cold plate cools the hot zone fast. Steel with enough carbon gets hard there. The other elements help carbon, so they are added to it as the **carbon equivalent**:
+
+<Math tex={String.raw`CE=C+\frac{Mn}6+\frac{Cr+Mo+V}5+\frac{Ni+Cu}{15}`} display={true}/>
+
+Below about 0.4%, welding is easy. Above about 0.5 to 0.6%, you must heat the plate first.
+
+<Ask id="E08-05.q32" />
+
+**Cold cracks** need three things at once: a hard zone, a pull stress and **hydrogen**. Hydrogen comes from water in the coating or on the plate. So dry the electrodes, heat the plate, and let it cool slowly.
+
+**Why does the plate bend?** A V-shaped seam is wider at its top. The wide side shrinks more and pulls the plate up. If the plate cannot move, the stress is E·α·ΔT. Already 100 degrees give 240 MPa.
+
+### How strong is the joint?
+
+**Spot weld.** The heat is I²·R·t. The current counts twice.
+
+<Diagram draw="pinch" args={{I:'8',R:'100',t:'200',on:'1'}} caption="The resistance is the largest between the two sheets. So the metal melts there." />
+
+<Ask id="E08-05.q33" />
+
+**Fillet weld.** Its smallest section is the **throat**: 0.707 × the leg. The force is throat × length × stress.
+
+**Example 2.** Leg 6 mm, length 120 mm, 100 MPa: F = 0.707 × 6 × 120 × 100 = **50.9 kN**.
+
+**Brazed overlap.** The filler is weaker than the sheet, but its area can be large. Equal strength: L·τ = t·σ. A sheet of 1.5 mm with 300 MPa and a filler of 100 MPa: L = 1.5 × 300/100 = **4.5 mm**.

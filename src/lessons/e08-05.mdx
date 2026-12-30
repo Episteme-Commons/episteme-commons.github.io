@@ -1,0 +1,74 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How do two pieces of steel become one?
+
+Bring two clean, flat pieces of metal close enough, and their atoms hold each other. In air, this fails: every metal has a skin of oxide, and no face is really flat. **Fusion welding** solves this with heat. The edges melt, flow together and freeze as one piece.
+
+The usual source of heat is an **electric arc**. It is a stream of hot gas at about 6000 °C. No metal stays solid there.
+
+<Ask id="E08-05.q01" />
+
+**Keep the air out.** Liquid steel takes up oxygen and nitrogen. This makes pores and brittle metal. So each process has its own cover:
+
+| Process | Electrode | Cover |
+| --- | --- | --- |
+| Stick welding | melts, with a coating | gas and slag from the coating |
+| MIG/MAG | wire that melts | gas from a bottle |
+| TIG | tungsten, does not melt | argon |
+| Submerged arc | wire that melts | a layer of powder |
+
+### How much heat does the seam get?
+
+The arc has the power P = U·I. A part of it, the efficiency η, reaches the plate. The arc moves with the speed v. So each millimetre gets
+
+<Math tex={String.raw`H=\frac{\eta\,U\,I}{v}`} display={true}/>
+
+This is the **heat input**. It decides nearly everything: the size of the seam, the speed of cooling, and how far the plate bends.
+
+<Ask id="E08-05.q02" />
+
+<Explore id="E08-05" />
+
+### What happens beside the seam?
+
+The metal beside the seam does not melt, but it gets hot. This strip is the **heat-affected zone**. Close to the seam, the grains grow. In steel with much carbon, the cold plate then cools it as fast as water does: hard, brittle **martensite** forms. In aluminium that was hardened by heat, the zone gets **soft**.
+
+So a weld often breaks beside the seam.
+
+<Ask id="E08-05.q03" />
+
+**The seam shrinks.** It freezes at 1500 °C and wants to get shorter while it cools. The cold plate holds it. The result is a pull stress in the seam and a bent plate.
+
+**Typical defects:**
+
+- **Pores:** gas that could not get out.
+- **Slag inside:** pieces of the cover that froze in the seam.
+- **No fusion:** the edge did not melt. Too little heat, or too fast.
+- **Cracks:** hot ones in the freezing seam, cold ones hours later in hard metal with hydrogen.
+
+Ultrasound and X-rays find them without cutting the part.
+
+### Can you join metal without an arc?
+
+- **Spot welding:** two electrodes press two sheets. A strong current flows for less than a second. The heat Q = I²·R·t appears where the resistance is the largest: between the sheets.
+- **Friction stir welding:** a turning pin softens the metal and mixes it. Nothing melts.
+- **Brazing and soldering:** only a **filler** melts. It creeps into the narrow gap. Above 450 °C it is called brazing, below it soldering.
+
+<Ask id="E08-05.q04" />
+
+<Ask id="E08-05.q05" />
+
+### Worked engineering example
+
+An arc has 25 V and 250 A. It moves with 5 mm/s. 80% of its heat reaches the plate, and 60% of this melts metal. Melting needs 10 J per mm³.
+
+1. **Power:** 25 × 250 = 6250 W.
+2. **Heat input:** 0.8 × 6250/5 = **1000 J/mm**.
+3. **Heat that melts:** 600 J/mm.
+4. **Area of the seam:** 600/10 = **60 mm²**.
+
+**And at 10 mm/s?** Half of each: 500 J/mm and 30 mm². The plate bends less, but it also cools faster. In thick steel with much carbon, this makes the zone hard.
+
+For more, see the notes on [metal welding processes](https://www.iitg.ac.in/engfac/ganu/public_html/metal_welding_processes.pdf) of IIT Guwahati.

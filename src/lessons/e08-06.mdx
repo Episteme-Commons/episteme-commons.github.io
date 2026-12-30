@@ -1,0 +1,77 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What if no tool is hard enough?
+
+A cutting tool must be harder than the part. For hardened steel, glass, ceramics or strong nickel alloys, this fails. But there are other ways to take material away. None of them needs a sharp edge.
+
+<Ask id="E08-06.q01" />
+
+| Process | What removes the material | Works for |
+| --- | --- | --- |
+| **EDM** (spark erosion) | sparks that melt tiny craters | all that conducts |
+| **ECM** (electrochemical) | a current in salt water that dissolves metal | all that conducts |
+| **Ultrasonic** | hard grains, hammered by a shaking tool | brittle material, also glass |
+| **Water jet** | sand in very fast water | nearly all, without heat |
+| **Laser** | light that melts and boils | most materials, thin parts |
+| **Electron beam** | fast electrons in a vacuum | tiny holes in any metal |
+
+### How does a spark cut steel?
+
+Tool and part sit in oil, very close to each other. The voltage rises until a **spark** jumps over the gap. For a millionth of a second, one spot is hotter than 8000 °C. It melts, and the oil washes the drop away. Thousands of sparks per second leave the shape of the tool in the part.
+
+Hardness does not matter. But the part must conduct, and it is slow: often a few hundred mm³ per minute. Milling removes a hundred times more.
+
+A thin **wire** can do the same. It cuts through a block like a cheese wire, with a gap on each side.
+
+<Ask id="E08-06.q02" />
+
+**In ECM**, the part is the plus pole. Its atoms go into the salt water. Faraday's law gives the rate: twice the current, twice the metal. The tool does not wear at all, and there is no heat and no stress.
+
+### When do you choose which?
+
+Ask in this order:
+
+1. **Can a normal process do it?** Then take it. It is nearly always faster and cheaper.
+2. **Does the part conduct?** If not, EDM and ECM are out.
+3. **May it get hot?** If not, take water, grains or ECM.
+4. **How many parts?** An ECM tool pays only for many.
+
+<Ask id="E08-06.q03" />
+
+### How do you build a part from nothing?
+
+In **additive manufacturing**, a computer cuts the shape into thin layers, and a machine makes one after the other.
+
+- **Fused deposition:** a nozzle lays down a thread of molten plastic.
+- **Stereolithography:** light hardens a liquid resin.
+- **Powder bed:** a laser melts a layer of plastic or metal powder.
+
+You need no mould. A hollow, twisted shape costs the same as a block. But each layer takes time:
+
+<Math tex={String.raw`N=\frac ht\qquad\text{time}=N\cdot t_\text{layer}`} display={true}/>
+
+<Ask id="E08-06.q04" />
+
+**Three weak points:**
+
+- **Steps.** Flat layers cannot follow a slope. Thin layers make the steps smaller.
+- **Direction.** The bond between two layers is weaker than the layer itself. Turn the part so that the load runs along the layers.
+- **Supports.** No layer can lie on air. Parts that hang out need a support that you break off later.
+
+<Explore id="E08-06" />
+
+<Ask id="E08-06.q05" />
+
+### Worked engineering example
+
+A plastic housing is 60 mm high. Each layer takes 40 s.
+
+1. **Layers of 0.2 mm:** 60/0.2 = **300 layers**.
+2. **Time:** 300 × 40 s = 12 000 s = **3.3 h**.
+3. **Layers of 0.1 mm:** 600 layers, 6.7 h.
+
+**How many parts pay for a mould?** The print costs 25 €. A mould costs 8000 €, then 1 € per part. 8000/(25 − 1) = 333. Below about **330 parts**, print. Above, buy the mould.
+
+For more, see the lecture notes on [non-traditional machining](https://vssut.ac.in/lecture_notes/lecture1511908626.pdf) of VSSUT.

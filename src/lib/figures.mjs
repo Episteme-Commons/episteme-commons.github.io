@@ -903,6 +903,41 @@ function cutSpeed(v){
  return {svg,label:'A curve of the cost per part against the cutting speed, with a lowest point between slow and fast.',rows:[['Cutting time per part',num(time(v),2)+' min'],['Life of the tool',num(life(v),1)+' min'],['Cost per part',num(cost(v),2)+' €']],text:v<110?'The tool lives long, but the machine is busy for long, too.':v<=160?'Close to the cheapest speed.':v<=200?'Faster, but the tools begin to cost.':'You change tools all the time. Each part gets dearer.'};
 }
 
+function weldSpeed(v){
+ const H=4000/v,A=200/v,k=9,r=Math.sqrt(2*A/Math.PI),z=Math.sqrt(2*3.2*A/Math.PI),thin=r>10,cx=230,top=84,T=10*k,clip=q=>{const R=q*k;if(q<=10)return `M${(cx-R).toFixed(1)} ${top}A${R.toFixed(1)} ${R.toFixed(1)} 0 0 0 ${(cx+R).toFixed(1)} ${top}Z`;const w=Math.sqrt(R*R-T*T);return `M${(cx-R).toFixed(1)} ${top}A${R.toFixed(1)} ${R.toFixed(1)} 0 0 0 ${(cx-w).toFixed(1)} ${top+T}H${(cx+w).toFixed(1)}A${R.toFixed(1)} ${R.toFixed(1)} 0 0 0 ${(cx+R).toFixed(1)} ${top}Z`};
+ let svg=`<rect x="40" y="${top}" width="380" height="${T}" fill="var(--accent)" fill-opacity=".2" stroke="var(--ink)" stroke-width="3"/><path d="${clip(z)}" fill="var(--warm)" fill-opacity=".25" stroke="var(--warm)" stroke-width="2" stroke-dasharray="6 5"/><path d="${clip(r)}" fill="var(--warm)" fill-opacity=".85" stroke="var(--ink)" stroke-width="2.5"/>`;
+ svg+=text(cx,top-14,'melted: dark red, changed by heat: light red')+text(54,top+T+28,'plate, 10 mm thick','start');
+ return {svg,label:'The cut through a welded plate with the melted seam and the heat-affected zone around it.',rows:[['Heat per mm',num(H,0)+' J'],['Melted area',num(A,1)+' mm²'],['Depth of the seam',num(Math.min(10,r),1)+' mm']],text:thin?'Too slow. The arc melts through the plate, and the seam falls out.':v<=3?'Deep, but the wide strip beside the seam gets very hot. The plate will bend.':v<=9?'A deep seam and a narrow strip of changed metal.':'Fast and cold. The seam is shallow, and the metal beside it cools so quickly that it can get hard.'};
+}
+
+function printLayers(t){
+ const h=60,N=h/t,H=150,base=205,cx=170,R=125,m=Math.max(5,Math.round(H/(t*100))),half=y=>R*Math.sqrt(Math.max(0,1-(y/H)**2)),hours=N*40/3600;
+ let svg=`<rect x="25" y="${base}" width="290" height="10" fill="var(--muted)" stroke="var(--ink)" stroke-width="2"/>`;
+ for(let i=0;i<m;i++){const w=half(i*H/m);svg+=`<rect x="${(cx-w).toFixed(1)}" y="${(base-(i+1)*H/m).toFixed(1)}" width="${(2*w).toFixed(1)}" height="${(H/m).toFixed(1)}" fill="var(--accent)" fill-opacity=".4" stroke="var(--ink)" stroke-width="1.5"/>`}
+ svg+=`<path d="M${cx-R} ${base}A${R} ${H} 0 0 1 ${cx+R} ${base}" fill="none" stroke="var(--warm)" stroke-width="3" stroke-dasharray="7 5"/>`+text(330,80,'red: wanted shape','start','style="font-size:13px"')+text(330,102,'steps drawn larger','start','style="font-size:13px"');
+ return {svg,label:'A dome is built from flat layers. The steps get smaller with thinner layers.',rows:[['Number of layers',num(N,0)],['Time with 40 s per layer',num(hours,1)+' h'],['Height of the steps',num(t,2)+' mm']],text:t<=.1?'Smooth, but it takes most of a day or more.':t<=.25?'A usual choice: visible lines, but only a few hours.':'Quick and rough. Good for a first look.'};
+}
+
+function sineAngle(h){
+ const L=200,g=Math.asin(h/L),deg=g*180/Math.PI,err=.005/(L*Math.cos(g))*180/Math.PI*3600,k=1.25,A=[70,205],B=[70+L*k*Math.cos(g),205-L*k*Math.sin(g)],q=(p,d,e)=>[(p[0]-Math.sin(g)*d+Math.cos(g)*e).toFixed(1),(p[1]-Math.cos(g)*d-Math.sin(g)*e).toFixed(1)].join(' ');
+ let svg=line(20,217,440,217,'var(--ink)',4)+`<rect x="${(B[0]-18).toFixed(1)}" y="${(B[1]+12).toFixed(1)}" width="36" height="${(205-B[1]).toFixed(1)}" fill="var(--warm)" fill-opacity=".45" stroke="var(--ink)" stroke-width="2.5"/><path d="M${q(A,8,-20)}L${q(B,8,20)}L${q(B,30,20)}L${q(A,30,-20)}Z" fill="var(--accent)" fill-opacity=".35" stroke="var(--ink)" stroke-width="3"/>`;
+ for(const p of [A,B])svg+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>`;
+ return {svg:svg+text(24,30,'L = 200 mm','start')+(h>=20?text((B[0]+26).toFixed(1),(217-h*k/2).toFixed(1),h+' mm','start'):''),label:'A bar with two rollers. One end stands on a stack of blocks.',rows:[['sin θ',num(h/L,3)],['Angle θ',num(deg,2)+'°'],['Error of θ if the stack is 5 µm wrong',num(err,1)+' arc seconds']],text:h===0?'The bar lies flat.':deg<=45?'A small error of the stack is a small error of the angle.':'At steep angles, the same error of the stack turns the bar further. So avoid angles above 45°.'};
+}
+
+function orderCost(Q){
+ const D=1200,S=50,H=3,o=D*S/Q,s=Q*H/2,all=o+s,X=q=>55+(q-40)*.68,Y=c=>215-Math.min(c,1500)*.118,a=[],b=[],c=[];
+ for(let q=40;q<=600;q+=8){a.push([X(q),Y(D*S/q)]);b.push([X(q),Y(q*H/2)]);c.push([X(q),Y(D*S/q+q*H/2)])}
+ const svg=line(55,215,445,215,'var(--ink)',2.5)+line(55,215,55,28,'var(--ink)',2.5)+`<path d="${path(a)}" fill="none" stroke="var(--warm)" stroke-width="3" stroke-dasharray="3 5"/><path d="${path(b)}" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="7 5"/><path d="${path(c)}" fill="none" stroke="var(--accent)" stroke-width="5"/><circle cx="${X(Q).toFixed(1)}" cy="${Y(all).toFixed(1)}" r="8" fill="var(--ink)"/>`+text(190,40,'blue: both together','start')+text(190,60,'red: ordering','start')+text(190,80,'grey: storing','start')+text(443,238,'parts per order, up to 600','end')+text(20,30,'€','start');
+ return {svg,label:'Curves of the yearly cost against the order size. The sum has a flat lowest point.',rows:[['Orders per year',num(D/Q,1)],['Ordering',num(o,0)+' € per year'],['Storing',num(s,0)+' € per year'],['Together',num(all,0)+' € per year']],text:Q<130?'You order all the time. The paper work costs more than the store.':Q<=300?Q===200?'The best size: both costs are equal.':'Near the best size. The curve is flat here, so an exact number does not matter.':'The store is full. Money and space cost more than the orders.'};
+}
+
+function futureMoney(i){
+ const F=[-10000,3500,3500,3500,3500],q=1+i/100,pv=F.map((v,n)=>v/q**n),sum=pv.reduce((s,v)=>s+v,0),X=n=>70+n*82,k=.0085,y=118;let svg=line(40,y,440,y,'var(--ink)',3);
+ F.forEach((v,n)=>{const a=v*k,b=pv[n]*k,r=(h,o)=>`<rect x="${X(n)-20}" y="${(h>0?y-h:y).toFixed(1)}" width="40" height="${Math.abs(h).toFixed(1)}" ${o}/>`;svg+=(n?r(a,'fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"'):'')+r(b,`fill="${v<0?'var(--warm)':'var(--accent)'}" fill-opacity=".6" stroke="var(--ink)" stroke-width="2.5"`)+text(X(n),n?y-a-10:y+85+20,num(pv[n],0))+text(X(n),n?y+22:y-12,n?'year '+n:'today')});
+ return {svg,label:'Bars show the price of a machine and its savings in four years, all in the value of today.',rows:[['Savings, value today',num(sum+10000,0)+' €'],['Minus the price',num(sum,0)+' €']],text:i===0?'Without interest, you just add: 14 000 € for 10 000 €.':sum>150?'The machine earns more than the bank would pay.':sum>-150?'Close to zero: the machine earns about as much as the bank. This interest is its internal rate of return.':'With this interest, the bank is better than the machine.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -993,6 +1028,11 @@ export const figures={
  'E08-01':{title:'Order more parts',control:'Number of parts',min:10,max:2000,step:10,start:10,unit:'parts',draw:partCost},
  'E08-02':{title:'Make the riser larger',control:'Diameter and height of the riser',min:40,max:160,step:5,start:60,unit:'mm',draw:feedCasting},
  'E08-03':{title:'Take more off a 20 mm plate',control:'Draft Δh',min:1,max:10,step:1,start:3,unit:'mm',draw:rollGap},
- 'E08-04':{title:'Turn faster',control:'Cutting speed',min:60,max:300,step:10,start:100,unit:'m/min',draw:cutSpeed}
+ 'E08-04':{title:'Turn faster',control:'Cutting speed',min:60,max:300,step:10,start:100,unit:'m/min',draw:cutSpeed},
+ 'E08-05':{title:'Weld faster',control:'Speed of the arc',min:1,max:20,step:1,start:5,unit:'mm/s',draw:weldSpeed},
+ 'E08-06':{title:'Change the thickness of the layers',control:'Thickness of a layer',min:.05,max:.5,step:.05,start:.2,unit:'mm',draw:printLayers},
+ 'E08-07':{title:'Set an angle with blocks',control:'Height of the stack',min:0,max:160,step:5,start:50,unit:'mm',draw:sineAngle},
+ 'E08-09':{title:'Find the best order size',control:'Parts per order',min:50,max:600,step:10,start:80,unit:'parts',draw:orderCost},
+ 'E08-11':{title:'Is the machine worth its price?',control:'Interest per year',min:0,max:30,step:1,start:5,unit:'%',draw:futureMoney}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

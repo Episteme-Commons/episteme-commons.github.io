@@ -10,8 +10,13 @@
 | E08-02 Casting and solidification | MIT, 2.008 casting; NJIT, ME 215; Mustansiriyah University; NPTEL, gating | A casting with a riser of changing size |
 | E08-03 Metal forming and plasticity | VSSUT; IIT Guwahati; MIT, 2.008 lecture 13; Mustansiriyah University, sheet metal | A rolling mill with a changing draft |
 | E08-04 Machining and cutting mechanics | King Saud University, metal cutting; MIT, 2.008 cutting; Michigan State University, ME 478 | The cost of a part against the cutting speed |
+| E08-05 Joining and welding | IIT Guwahati, metal welding processes; King Saud University, fusion welding | A seam with a changing welding speed |
+| E08-06 Nontraditional and additive manufacturing | VSSUT, non-traditional machining; Montana State University, rapid prototyping | A printed dome with changing layers |
+| E08-07 Metrology, inspection and surface quality | VSSUT, metrology; NIST, surface finish tutorial | A sine bar |
+| E08-09 Production planning and inventory | MIT, 15.760B and ESD.260J; University of Kentucky, forecasting and scheduling | The yearly cost against the order size |
+| E08-11 Work study, productivity and engineering economics | King Saud University, work measurement and line balancing; Eastern Mediterranean University, time study; VSSUT, engineering economics | A machine at changing interest |
 
-They add 21 concepts, 29 relationships and 14 sources to the atlas.
+They add 49 concepts, 71 relationships and 28 sources to the atlas.
 
 ## How it was checked
 
@@ -26,8 +31,10 @@ They add 21 concepts, 29 relationships and 14 sources to the atlas.
 - Choice answers and explanations were checked by reading only.
 - The lessons have not been tried with learners.
 
-## Levels 2 to 4 of E08-01 to E08-04
+## Levels 2 to 4
 
 - These articles were written from standard manufacturing theory and compared by their author with the topics of the GATE 2027 syllabus and past papers. They were not compared line by line with a book.
 - Ten moving figures (`src/lib/make.mjs`) take the numbers of each question. A test compares them with independent values: constant volume, sums of small steps, the circle of the roll, the sum of speeds and the balance of power in cutting.
+- Eleven more figures (`src/lib/shop.mjs`) show seams, spot welds, ECM and sparks, printed layers, the sine bar, roughness, thread wires, stock, jobs on machines, stations of a line and payments. Another test compares them with independent values: counted electrons, all 24 orders of four jobs, a stock followed in small steps and a bank account.
+- Typical values in welding, printing and work study (for example the energy to melt steel or the time to reach a part) come from general engineering knowledge and have no separate source. They are given in each question.
 - Values such as friction hills, strain-rate exponents, tool temperatures, specific energies, drawing ratios and springback of strong steels are typical values from memory, without a source on the page. They need a check by a specialist.

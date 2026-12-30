@@ -1,0 +1,77 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How much will we sell?
+
+A factory must buy material before the customers come. So it needs a **forecast**. No forecast is right. A good one is wrong by little, and by chance only.
+
+**The simple way** is the mean of the last few periods. It hides noise, but it reacts late.
+
+<Ask id="E08-09.q01" />
+
+<Ask id="E08-09.q02" />
+
+**The clever way** needs only one old number. Correct the last forecast by a part of its error:
+
+<Math tex={String.raw`F_\text{new}=F+\alpha\,(A-F)`} display={true}/>
+
+A is what was really sold. α lies between 0 and 1. A small α is calm, a large one is nervous. This is **exponential smoothing**.
+
+**Always look at the errors.** Their mean size without signs tells you how far off you usually are. Their signs tell you more: if they are all plus, the method is too low, and chance is not the reason.
+
+### How much do we order at once?
+
+A store is a sawtooth. Each delivery fills it, and the use empties it. On average, half of an order lies there.
+
+<Ask id="E08-09.q03" />
+
+Two costs fight each other:
+
+- **Ordering:** each order costs the amount S, however large it is. Per year: S·D/Q.
+- **Storing:** each part costs H per year. On average, Q/2 parts lie there: H·Q/2.
+
+Their sum is the smallest where both are equal:
+
+<Math tex={String.raw`Q^*=\sqrt{\frac{2DS}{H}}`} display={true}/>
+
+This is the **economic order quantity**.
+
+<Explore id="E08-09" />
+
+<Ask id="E08-09.q04" />
+
+### When do we order?
+
+Not when the store is empty. The delivery takes the time L, and each day needs d parts:
+
+<Math tex={String.raw`R=d\,L+\text{safety stock}`} display={true}/>
+
+The **safety stock** is for days with more sales and for late trucks.
+
+**Do not treat all parts alike.** A few parts, the A parts, hold most of the money. Count them often. For screws, a full box is enough.
+
+### What do we make, and in which order?
+
+If you know how many bicycles you will build, you need no forecast for the wheels. You multiply: two wheels each, 32 spokes per wheel. Then subtract what lies in the store, and go back in time by the delivery time. This is **material requirements planning** (MRP).
+
+On the machines, jobs wait in a row. The order costs nothing, but it changes much:
+
+- **Shortest first:** the mean waiting time is the smallest.
+- **Earliest due date first:** the largest delay is the smallest.
+
+<Ask id="E08-09.q05" />
+
+### Worked engineering example
+
+A firm needs 1200 filters per year. One order costs 50 €. Keeping a filter for a year costs 3 €. A delivery takes 10 of 240 working days.
+
+1. **Order size:** √(2 × 1200 × 50/3) = √40 000 = **200 filters**.
+2. **Orders per year:** 1200/200 = 6, so 300 € for ordering.
+3. **Storing:** 100 × 3 = 300 €. Both are equal, as they should be.
+4. **Use per day:** 1200/240 = 5 filters.
+5. **Reorder point:** 5 × 10 = 50 filters, plus 15 for safety: **65**.
+
+**How exact must this be?** With orders of 300, the cost is 200 + 450 = 650 € instead of 600 €. The curve is flat, so round numbers are fine.
+
+For more, see the MIT slides on [inventory](https://www.ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/a6608e17a8ec8957ab797240629d9d6a_lec6_invntry.pdf).

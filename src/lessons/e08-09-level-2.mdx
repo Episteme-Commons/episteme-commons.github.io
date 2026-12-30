@@ -1,0 +1,61 @@
+---
+minutes: 60
+goals:
+  - Forecast with weights and measure the error.
+  - Find the order size, its cost and the reorder point.
+  - Order jobs on one and two machines, and count parts for MRP.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A forecast that learns
+
+**Exponential smoothing** corrects the old forecast by a part of its error:
+
+<Math tex={String.raw`F_\text{new}=F+\alpha\,(A-F)=\alpha A+(1-\alpha)F`} display={true}/>
+
+A = what was really sold. α = 0: the forecast never learns. α = 1: it only repeats the last value. A large α reacts fast, but it also follows chance.
+
+**Example 1.** Forecast 200, sold 250, α = 0.3: 200 + 0.3 × 50 = **215**.
+
+<Ask id="E08-09.q31" />
+
+A **weighted mean** works in a similar way: new months get more weight, and all weights add up to 1.
+
+**How good is it?** Take the size of each error without its sign. The mean of them is the **MAD**. Compare two methods by their MAD with old data.
+
+### The best order size
+
+Few large orders fill the store. Many small orders cost money each time. The yearly cost of both together:
+
+<Math tex={String.raw`TC=\frac DQ\,S+\frac Q2\,H\qquad Q^*=\sqrt{\frac{2DS}{H}}`} display={true}/>
+
+D = demand per year, S = cost per order, H = storing one part for a year. The mean stock is Q/2, since it falls evenly from Q to 0.
+
+<Diagram draw="plot" args={{f:'45*1280/x+x / 45*1280/x / x',names:'sum / ordering / storing',xmin:50,xmax:800,ymax:1300,xl:'parts per order',yl:'cost in € per year',mark:'240 480'}} caption="D = 1280, S = 45 €, H = 2 €. At 240 parts, ordering and storing cost the same." />
+
+**At the best size, both parts of the cost are equal.** The sum is √(2DSH).
+
+<Ask id="E08-09.q32" />
+
+**The curve is flat.** With Q instead of Q*, the cost grows by the factor ½(Q/Q* + Q*/Q). Twice the best size costs only 25% more. So a handy pack size is fine.
+
+**When to order:** sales during the delivery plus the safety stock.
+
+<Diagram draw="stock" args={{Q:'240',d:'12',L:'7',s:'30',on:'1'}} caption="12 pieces per day, 7 days of delivery, 30 for safety: order at 114." />
+
+### Which job goes first?
+
+On **one machine**:
+
+- **Shortest job first** gives the smallest mean time until a job is ready. The short ones wait less, and many wait behind the long ones.
+- **Earliest due date first** makes the largest delay as small as possible.
+
+<Diagram draw="jobs" args={{jobs:'A 5 / B 2 / C 8',order:'B A C',one:'1',on:'1'}} caption="Shortest first: ready after 2, 7 and 15 h. Mean 8 h." />
+
+<Ask id="E08-09.q33" />
+
+On **two machines**, machine 2 can only start a job when machine 1 has finished it **and** machine 2 is free. Follow each job and take the later one of both times.
+
+**MRP: from product to parts.** Multiply down the parts list, and subtract the stock **at each step**. 100 bicycles need 200 wheels. 40 are there, so make 160. Each one needs 32 spokes: 5120. 500 are there, so buy **4620**.
