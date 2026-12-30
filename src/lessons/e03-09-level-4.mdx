@@ -1,0 +1,109 @@
+---
+minutes: 85
+goals:
+  - Test each assumption behind σ = My/I.
+  - Follow a beam into yielding and collapse, and find what stays.
+  - Use energy to find sags and to judge computer models.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Which assumptions can fail?
+
+| Assumption | Fails when | What happens |
+| --- | --- | --- |
+| long beam | height near the length | shear adds sag, sections warp |
+| straight beam | hooks, rings | higher stress on the inner side |
+| bending about a main axis | Z- and L-sections | it also sags sideways |
+| load through the shear centre | channels | it twists |
+| Hooke’s law | beyond yield | the stress gets even |
+| small slope | thin strips | the arm gets shorter, the strip gets stiffer |
+| thick walls | thin tubes and webs | they get oval or buckle |
+
+**Why do plane sections stay plane?** In pure bending, every piece is loaded in the same way. If one face bulged out, symmetry would make its neighbour bulge out as well, and the pieces would not fit. So this is geometry. It does not need Hooke’s law, and it still holds after yield.
+
+**How much does shear add?** For a rectangular cantilever, the ratio of shear sag to bending sag is about 0.78(h/L)² in steel. At L = 5h, it is 3%. At L = 2h, it is 20%. Sandwich panels have soft cores, so there it is never small. The theory with shear is named after **Timoshenko**.
+
+### Into yielding
+
+Increase M beyond first yield. The outer layers stay at σy, and the elastic core shrinks. At the end, two blocks of ±σy remain:
+
+<Math tex={String.raw`M_y=\sigma_y\frac{bh^2}6\qquad M_p=\sigma_y\frac{bh^2}4\qquad\frac{M_p}{M_y}=1.5`} display={true}/>
+
+<Ask id="E03-09.q56" />
+
+For an I-section, the ratio is only about 1.14: the flanges already work fully, so little is left. A solid circle has 1.7.
+
+**Unload it.** Subtract the elastic stress for Mp. At the edge: σy − 1.5σy = −0.5σy. The bar stays bent and stressed. Shops use this: they bend a bar a little too far, because it springs back.
+
+**Collapse.** At Mp, the section turns like a rusty hinge. A simple beam needs one hinge to fail. A clamped beam needs three: P = 8Mp/L, twice as much as a simple beam. At first yield, the clamped beam also carries 8My/L, because all three moments are PL/8. So here nothing moves around. With an **even** load, it does: first yield at 12My/L², collapse at 16Mp/L².
+
+### Energy and two strong theorems
+
+The energy of bending is
+
+<Math tex={String.raw`U=\int\frac{M^2}{2EI}\,dx\qquad\delta=\frac{\partial U}{\partial P}=\int\frac{M\,m}{EI}\,dx`} display={true}/>
+
+Here m is the moment line of a load of 1 at the place and in the direction of the sag you want. This one formula solves bent bars, rings and frames.
+
+**Example.** A quarter ring with the radius R is clamped at one end. A load P acts at the free end, along the radius there. Find the movement in the direction of P. At the angle θ from the load, M = PR·sin θ and m = R·sin θ. So δ = (PR³/EI)∫sin²θ dθ from 0 to π/2 = **πPR³/(4EI)**.
+
+<Ask id="E03-09.q57" />
+
+**Maxwell:** the effect of a load at A on B equals the effect of the same load at B on A.
+
+**Least energy:** the true shape has the least total energy. A guessed shape is stiffer than nature. For a simple beam with a middle load, guess v = a·sin(πx/L). The result is δ = 2PL³/(π⁴EI) = PL³/(48.7EI). The true value is PL³/(48EI). This is an error of only 1.4%, and on the low side, as the theorem says.
+
+### Six interview questions
+
+Answer each one aloud for two minutes. Then open the points and compare.
+
+<details>
+<summary>1. Derive the bending formula and name each assumption when you use it.</summary>
+
+Geometry gives ε = y/R. The material gives σ = Ey/R. Zero force puts the axis at the centroid. The moment gives M = EI/R. Name the assumptions: plane sections, linear elastic, same E in pull and push, a straight beam, bending about a main axis.
+
+</details>
+<details>
+<summary>2. Why does a steel ruler bend so much without damage?</summary>
+
+The strain at the surface is t/(2R). It depends only on the thickness and the radius, not on the load. For 0.5 mm and R = 250 mm, it is 0.1%, about 200 MPa. Thin parts can bend far. This is also why a cable is made of thin wires.
+
+</details>
+<details>
+<summary>3. A beam sags too much. Name five ways to help, and compare them.</summary>
+
+A shorter span or one more support helps most (third or fourth power). Then more height (third power). Then clamped ends. Then a material with a higher E. More width comes last (first power). A stronger steel does nothing. You can also bend the beam upwards before use.
+
+</details>
+<details>
+<summary>4. Why does an I-beam sometimes fail by moving sideways?</summary>
+
+The pressed flange acts like a long column. If nobody holds it, it buckles sideways, and the beam twists. This limits long, high, narrow beams far below yield. Remedies: hold the pressed flange, use a wider flange or a box.
+
+</details>
+<details>
+<summary>5. Your computer model shows a very high stress at the clamped corner. It grows with each finer mesh. What do you do?</summary>
+
+A sharp corner in the elastic model has no finite value. So the number means nothing. Read the stress a little away, compare with My/I, or model the real radius. For fatigue, use a method for notches or welds. Do not refine until you like the answer.
+
+</details>
+<details>
+<summary>6. How would you measure E with a simple beam test?</summary>
+
+Use a strip with a load in the middle and plot the sag against the load. The slope gives E = L³/(48I) × ΔP/Δδ. The thickness counts with the third power, so 1% error there gives 3% in E. Keep L/h large, and use differences to remove play at the supports.
+
+</details>
+
+### Derive it from scratch
+
+Take an empty page. Do these four in 30 minutes:
+
+1. From plane sections to M/I = σ/y = E/R.
+2. From a slice with dM to τ = VQ/(Ib), and to 1.5V/A.
+3. From two stress blocks to the ratio 1.5.
+4. From the sag of a cantilever to R = 3qL/8.
+
+For more, read Roylance’s notes on [mechanics of materials](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/).

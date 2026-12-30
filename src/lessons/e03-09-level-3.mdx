@@ -1,0 +1,98 @@
+---
+minutes: 95
+goals:
+  - Solve beams of two materials and built-up beams with nails.
+  - Find reactions of beams with too many supports from the sag.
+  - Use the moment-area rules and springs side by side.
+  - Find the best section for strength, stiffness or mass.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two materials in one beam
+
+Wood and steel are joined, so they have the **same strain** at the same height. The stress follows E. A trick makes it simple: replace the steel by wood that is **n = E(steel)/E(wood) times wider**. Keep all heights. Use the normal formula, and multiply the steel stress by n at the end.
+
+**Example 1.** Wood of 100 × 200 mm has a steel plate of 5 × 200 mm on each side. n = 20, M = 10 kN·m.
+
+<Diagram draw="section" args={{parts:'0 0 5 200 / 5 0 100 200 / 105 0 5 200',dims:'5 105 100 mm',sides:'0 200 200 mm',notes:'55 100 wood'}} />
+
+1. Width: 100 + 2 × 5 × 20 = 300 mm. I = 300 × 200³/12 = 200 × 10⁶ mm⁴.
+2. Wood: 10 × 10⁶ × 100/(200 × 10⁶) = **5 MPa**. Steel: 20 × 5 = **100 MPa**.
+3. The thin plates carry two thirds of the moment.
+
+If the plates lie on top or below, the axis may move. Then find the centroid of the changed section first.
+
+### Nails, glue and welds
+
+A joint along the beam carries the **shear flow**, the force per length:
+
+<Math tex={String.raw`f=\tau\,b=\frac{VQ}I`} display={true}/>
+
+One nail with the strength F serves the length F/f. For two equal planks on each other, f = 1.5V/h, where h is the full height. Put more nails where V is large: near the supports.
+
+### Too many supports: use the sag
+
+Take one support away. The beam sags there. The support must push it back to zero.
+
+**Example 2.** A beam of 4 m is clamped at the left and rests on a roller at the right. It carries 6 kN/m.
+
+<Diagram draw="beam" args={{L:4,sup:'wall:0,roller:4',q:'0-4:6 kN/m',dim:'0-4:4 m'}} />
+
+1. Without the roller: qL⁴/(8EI) down. The roller alone: RL³/(3EI) up.
+2. Equal: R = 3qL/8 = **9 kN**. The wall takes 15 kN.
+3. Moment at the wall: 9 × 4 − 24 × 2 = **−12 kN·m**, which is qL²/8.
+4. Largest moment in the span: where V = 0, at 9/6 = 1.5 m from the roller: 9 × 1.5/2 = 6.75 kN·m.
+
+EI has dropped out. It returns if the support is a spring or if it settles.
+
+<Ask id="E03-09.q44" />
+
+Useful results: both ends clamped with an even load give qL²/12 at the ends, qL²/24 in the middle, and one fifth of the sag of a simple beam. Clamped with a middle load gives PL/8 at all three places and one quarter of the sag.
+
+### Beams as springs
+
+A beam has a stiffness, k = P/δ: 3EI/L³ for a cantilever and 48EI/L³ for a simple beam. Parts that move **together** share the load by stiffness. Parts that carry **the same force** one after the other add their sags.
+
+### The moment-area rules
+
+If EI changes along the beam, integration gets long. Two rules help:
+
+1. The slope changes between A and B by the **area** of M/(EI) between them.
+2. The distance of B from the tangent at A is the **moment of this area about B**.
+
+**Example 3.** A cantilever has 2EI in its inner half and EI in its outer half. A load P acts at the tip.
+
+1. Moment: PL at the wall, PL/2 halfway, zero at the tip.
+2. Outer half: a triangle with the area PL²/(8EI), and its centroid is L/3 from the tip. It gives PL³/(24EI).
+3. Inner half with 2EI: ∫Px²dx/(2EI) from L/2 to L = 7PL³/(48EI).
+4. Sum: 9PL³/(48EI) = **0.1875 PL³/EI**, compared with 0.333 without the thicker part. With 2EI everywhere, it is 0.167. The metal near the wall does nearly all the work.
+
+### The best shape
+
+<Ask id="E03-09.q45" />
+
+From a round log with the diameter d, the **strongest** beam has b² = d²/3. The **stiffest** has b = d/2. They differ, because Z and I weigh the height differently.
+
+For equal length and equal stiffness, compare the mass:
+
+| Part | Best material has the highest |
+| --- | --- |
+| rod in pulling | E/ρ |
+| square or round beam | √E/ρ |
+| plate that gets thicker | ∛E/ρ |
+
+So aluminium saves nothing in a tie rod but half of the mass in a plate.
+
+**Brittle materials** bear less pulling than pressing. Use a section that is not symmetric, and put the axis **closer to the pulled side**. A T-beam of cast iron needs its flange on the pulled side.
+
+### Traps that cost marks
+
+- Subtract I for a hole, never Z.
+- 5/384 belongs to the total even load as qL⁴. If P is the total load, it is 5PL³/384EI.
+- Slope is in radians. 0.006 rad is 6 mm per metre.
+- M in N·mm, I in mm⁴, E in N/mm²: then everything is in mm.
+- Two loose planks have 2I of one plank, and glued planks have 8I.
+
+**About time.** Look for ratios first. Many two-mark questions ask only how the sag changes. The scope follows the official [GATE 2027 syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf). All problems are original.

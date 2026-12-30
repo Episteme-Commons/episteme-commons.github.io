@@ -1,0 +1,83 @@
+---
+minutes: 75
+goals:
+  - Draw both lines for mixed loads by using areas, without long equations.
+  - Find the peak from the point where the shear is zero.
+  - Handle triangular loads, couples, overhangs and inner hinges.
+  - Test every diagram with four quick checks.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two rules that draw the diagram
+
+A thin slice of a beam must stay in balance. This gives two rules:
+
+<Math tex={String.raw`\frac{dV}{dx}=-q\qquad\frac{dM}{dx}=V`} display={true}/>
+
+Read them as pictures. You need no long equations:
+
+| Load | Shear line | Moment line |
+| --- | --- | --- |
+| nothing | level | straight |
+| even load | straight slope | parabola |
+| load that grows evenly | parabola | cubic curve |
+| point load | jump | kink |
+| couple | nothing | jump |
+
+The second way to read them is with areas. **The moment changes by the area under the shear line. The shear changes by the area under the load.**
+
+**Example 1.** A beam of 6 m carries 6 kN/m on its left half and 8 kN at 4.5 m. Draw both lines.
+
+<Diagram draw="beam" args={{L:6,sup:'hinge:0,roller:6',q:'0-3:6 kN/m',P:'4.5:8 kN',dim:'0-3:3 m,3-4.5:1.5 m,4.5-6:1.5 m'}} />
+
+1. The even load is 18 kN and acts at 1.5 m. Moments about the right end: R₁ × 6 = 18 × 4.5 + 8 × 1.5, so R₁ = 15.5 kN. Then R₂ = 26 − 15.5 = 10.5 kN.
+2. Shear: start at +15.5. Fall by 18 to −2.5 at 3 m. Stay level. Jump by 8 to −10.5. The right support brings it back to zero.
+3. The shear is zero at 15.5/6 = 2.58 m.
+4. The area up to there is a triangle: 15.5 × 2.58/2 = **20.0 kN·m**. This is the peak.
+5. Check from the right: at 4.5 m, M = 10.5 × 1.5 = 15.75. From the left: 20.0 − 2.5 × 0.42/2 − 2.5 × 1.5 = 15.75. Good.
+
+<Diagram draw="vm" args={{L:6,V:'0:15.5,3:-2.5,4.5:-2.5,4.5:-10.5,6:-10.5',M:'0:0,0.25:3.69,0.5:7,0.75:9.94,1:12.5,1.25:14.7,1.5:16.5,1.75:17.9,2:19,2.25:19.7,2.5:20,2.75:19.9,3:19.5,3.25:18.9,3.5:18.2,3.75:17.6,4:17,4.25:16.4,4.5:15.8,4.75:13.1,5:10.5,5.25:7.88,5.5:5.25,5.75:2.62,6:0',notes:'V|0|15.5|15.5 / V|5.4|-10.5|−10.5 / M|2.6|20|20.0 / M|4.7|15.7|15.75'}} caption="Shear in kN and moment in kN·m. The peak lies where the shear crosses zero, not in the middle." />
+
+### Loads that grow evenly
+
+Replace a triangle by its area, qL/2. It acts at a **third** of the length from its high side. Use this for reactions and for the free part after a cut. But do not replace the load before you cut. Only the part on the free side counts.
+
+<Ask id="E03-08.q31" />
+
+For a simple beam with a load that grows from 0 to q, the left reaction is qL/6. The shear is zero where qL/6 = qx²/(2L). So x = L/√3 = 0.577L, and M = qL²/(9√3).
+
+### Beams that reach over a support
+
+**Example 2.** A beam of 8 m rests at 0 m and 6 m and carries 5 kN/m.
+
+<Diagram draw="beam" args={{L:8,sup:'hinge:0,roller:6',q:'0-8:5 kN/m',dim:'0-6:6 m,6-8:2 m'}} />
+
+1. Moments about the right support: R₁ × 6 = 40 × 2, so R₁ = 13.3 kN.
+2. Over the right support, look at the free end: M = −5 × 2 × 1 = **−10 kN·m**.
+3. In the span, the shear is zero at 13.3/5 = 2.67 m. M = 13.3 × 2.67/2 = **+17.8 kN·m**.
+4. Without the overhang, it would be 5 × 36/8 = 22.5. The free end relieves the span.
+
+<Diagram draw="vm" args={{L:8,V:'0:13.3,6:-16.7,6:10,8:0',M:'0:0,0.25:3.18,0.5:6.04,0.75:8.59,1:10.8,1.25:12.8,1.5:14.4,1.75:15.7,2:16.7,2.25:17.3,2.5:17.7,2.75:17.8,3:17.5,3.25:16.9,3.5:16,3.75:14.8,4:13.3,4.25:11.5,4.5:9.38,4.75:6.93,5:4.17,5.25:1.09,5.5:-2.29,5.75:-5.99,6:-10,6.25:-7.66,6.5:-5.62,6.75:-3.91,7:-2.5,7.25:-1.41,7.5:-0.625,7.75:-0.156,8:-0',notes:'V|0|13.3|13.3 / V|5.8|-16.7|−16.7 / M|2.67|17.8|+17.8 / M|6|-10|−10'}} caption="The moment changes its sign. A concrete beam needs steel at the bottom in the span and at the top over the support." />
+
+Two peaks exist, so check both. **Peaks lie where the shear is zero or jumps through zero.**
+
+<Ask id="E03-08.q32" />
+
+### Couples and inner hinges
+
+A **couple** does not change the shear line, but the moment line jumps by its size. The reactions form a pair: couple/length.
+
+An **inner hinge** passes on a force but no moment. So start with the part that hangs on the hinge. It works like a simple beam. Then put its force, turned around, on the other part.
+
+<Diagram draw="beam" args={{L:5,sup:'wall:0,inner:2,roller:5',P:'3.5:P',dim:'0-2:a,2-5:b'}} />
+
+### Four quick checks
+
+1. Both lines must end at zero after the last support or load.
+2. At a free or hinged end without a couple, M = 0.
+3. The slope of M must have the sign of V.
+4. The full area under the shear line is zero if no couple acts.
+
+For more, read Roylance’s notes on [mechanics of materials](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/).

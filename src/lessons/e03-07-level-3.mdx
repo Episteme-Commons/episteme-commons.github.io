@@ -1,0 +1,86 @@
+---
+minutes: 90
+goals:
+  - Find stresses from sudden and falling loads.
+  - Solve bolts in tubes and joints of two materials that warm up.
+  - Use the geometry of rigid beams and slanted rods as the missing equation.
+  - Pick the short way, and avoid the usual traps.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Loads that arrive with speed
+
+A slow load grows from zero. A falling load brings energy with it. Set the work of the weight equal to the energy in the rod. Let δ be the slow stretch and x the largest one:
+
+<Math tex={String.raw`W(h+x)=\tfrac12kx^2,\quad k=\frac W\delta\quad\Rightarrow\quad\frac x\delta=1+\sqrt{1+\frac{2h}\delta}`} display={true}/>
+
+- For h = 0, the factor is **2**. A load that is placed suddenly doubles the stress.
+- For a stiff rod, δ is tiny, and the factor gets huge.
+
+<Diagram draw="hang" args={{L:'L',w:' ',W:'W'}} />
+
+**Example 1.** 100 N fall 50 mm onto a flange at the end of a steel rod. L = 1.5 m, A = 100 mm².
+
+1. Slow stretch: 100 × 1500/(100 × 200 000) = 0.0075 mm. Slow stress: 1 MPa.
+2. Factor: 1 + √(1 + 100/0.0075) = 116.
+3. Stress: **116 MPa**, from a weight of ten kilograms.
+4. A softer or longer rod makes δ larger and the stress smaller. This is why climbing ropes stretch.
+
+<Ask id="E03-07.q43" />
+
+### Two materials, one bolt
+
+A steel bolt runs through a tube of another metal. If both get warmer, the tube wants to grow more. **They must end at the same length.** So one force F stretches the bolt and presses the tube:
+
+<Math tex={String.raw`F\left(\frac1{E_1A_1}+\frac1{E_2A_2}\right)=(\alpha_2-\alpha_1)\,\Delta T`} display={true}/>
+
+<Diagram draw="parallel" args={{bars:'tube / bolt / tube',down:0}} />
+
+The length has dropped out. The same equation works for a nut that is tightened. Then the right side is (moved distance)/L.
+
+**Example 2.** A steel bolt of 300 mm² sits in a brass tube of 600 mm². Both warm up by 80 °C. Steel: 200 GPa, 12 × 10⁻⁶. Brass: 100 GPa, 19 × 10⁻⁶.
+
+1. Mismatch: 7 × 80 = 560 µ.
+2. EA is 60 000 kN for both. So F × 2/60 000 = 560 × 10⁻⁶, and F = 16.8 kN.
+3. Bolt: 16 800/300 = **56 MPa** of pulling. Tube: 16 800/600 = **28 MPa** of pressing.
+4. Check: the hotter-growing part must be pressed.
+
+**In a row or side by side?** Side by side, the *difference* of the expansions counts. In a row between walls, the *sum* counts, and the stress is the same if the areas are equal.
+
+### The shape gives the missing equation
+
+**Rigid beam on rods.** The beam stays straight and turns about its hinge. So the stretch of each rod grows with its distance from the hinge.
+
+**Example 3.** The beam is hinged at A. A steel rod (EA/L = 40 kN/mm) holds it at 1 m, an aluminium rod (28 kN/mm) at 3 m. A load of 30 kN acts at 2 m.
+
+<Diagram draw="beam" args={{L:3,sup:'hinge:0',rods:'1,3',P:'2:30 kN',dim:'0-1:1 m,1-2:1 m,2-3:1 m'}} />
+
+1. Let the first rod stretch by u. Then the second stretches by 3u.
+2. Forces: 40u and 28 × 3u = 84u.
+3. Moments about A: 40u × 1 + 84u × 3 = 30 × 2, so u = 0.205 mm.
+4. Forces: **8.2 kN** and **17.3 kN**. Check: 8.2 + 3 × 17.3 = 60. Good.
+
+**Slanted rods.** If the joint sinks by δ, a rod at the angle θ to the vertical stretches by δ·cos θ. It is also longer by 1/cos θ. So it carries cos²θ times the force of the vertical rod, and its vertical part is cos³θ:
+
+<Diagram draw="fan" args={{angle:'60°',P:'P'}} />
+
+<Math tex={String.raw`F_\text{vertical}=\frac P{1+2\cos^3\theta}`} display={true}/>
+
+<Ask id="E03-07.q44" />
+
+### Why does preload help?
+
+A tight bolt already carries the preload. An outer force F then pulls the plates apart. The plates get relief, and the bolt feels only its share by stiffness: the stiffness of the bolt divided by the sum of both stiffnesses. With stiff plates, this is often 10% to 30%. So the stress in the bolt hardly swings, and fatigue is much slower. This holds only while the plates still touch.
+
+### Traps that cost marks
+
+- A mean area is wrong for a taper. Round bars use d₁d₂. Flat bars use a logarithm.
+- Own weight: half for the stretch, but the **full** weight for the largest stress at the top.
+- Thermal stress between rigid walls does not depend on length or area. With a gap, it depends on the length.
+- For equal strain, stresses follow E. Forces follow EA.
+- The parts with a larger α are pressed on warming and pulled on cooling.
+- Check the yield stress at the end. Above it, these formulas stop.
+
+**About time.** Work with stiffnesses k = EA/L and ratios. In most of these questions, E drops out. The scope follows the official [GATE 2027 syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf). All problems are original.

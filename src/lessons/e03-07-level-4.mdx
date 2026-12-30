@@ -1,0 +1,119 @@
+---
+minutes: 80
+goals:
+  - Compare the force method and the displacement method, and see why computers use one.
+  - Derive displacements from energy.
+  - Follow a system beyond yield, and explain the stresses that stay.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two ways to solve the same problem
+
+Every solid must meet three conditions: **balance**, **shape** and the **law of the material**. You can start with either unknown.
+
+| Method | Unknowns | Missing equations |
+| --- | --- | --- |
+| Force (flexibility) | extra forces | the shape fits |
+| Displacement (stiffness) | movements of the joints | the forces balance |
+
+By hand, choose the one with fewer unknowns. A computer uses the second. It needs no clever choice: each rod gives a small table, and the program adds all tables to K·u = F. This is the **finite element method** in its simplest form.
+
+For a rod with a constant force, one element gives the exact answer, because the true displacement is a straight line. With own weight or a taper, the displacement is a curve, and more elements are needed.
+
+<Ask id="E03-07.q55" />
+
+### Displacement from energy
+
+Load a structure slowly with P. The stored energy is U(P). Now add a little more, dP. **Castigliano** showed for linear bodies:
+
+<Math tex={String.raw`u=\frac{\partial U}{\partial P}\qquad U=\sum\frac{F_i^2L_i}{2E_iA_i}`} display={true}/>
+
+Two strong results follow:
+
+1. To find a movement where no load acts, add a small helper load Q, take the derivative, and then set Q = 0.
+2. For an extra support that does not move, the derivative with respect to its force is zero. So nature chooses the forces with the **least energy**. Try it on the rod between two walls: U = (R₁²a + (P − R₁)²b)/(2EA). Setting dU/dR₁ = 0 gives R₁ = Pb/L again.
+
+### What happens after yield?
+
+Take the three rods with θ = 60°. All yield at the force Y.
+
+<Diagram draw="fan" args={{angle:'60°',P:'P'}} />
+
+1. **Elastic:** the vertical rod carries P/1.25 = 0.8P. It yields first, at P = 1.25Y.
+2. **Between:** it keeps the force Y and stretches on. The two others take all the extra load.
+3. **Limit:** all carry Y. P = Y(1 + 2 cos 60°) = **2Y**. This is 60% more than at first yield.
+
+To find the limit, you need only balance, not the stiffnesses. This is why ductile structures forgive small errors: a misfit or an uneven warming changes the way to the limit, but not the limit itself.
+
+<Ask id="E03-07.q56" />
+
+**Now remove the load.** Unloading is elastic. So subtract the elastic forces for 2Y:
+
+- vertical rod: Y − 1.6Y = **−0.6Y**
+- slanted rods: Y − 0.4Y = **+0.6Y**
+
+Check the balance without a load: −0.6 + 2 × 0.6 × 0.5 = 0. These are **residual stresses**. Load it again, and it stays elastic up to 2Y. The system has adapted itself.
+
+### Blocked warmth beyond the simple rod
+
+- **Two directions:** a thin layer on a thick plate is blocked in both directions. So σ = EαΔT/(1 − ν), about 40% more than for a rod.
+- **Shock:** what counts for a brittle material is σ(1 − ν)k/(Eα), with the conduction k. Good conduction and low expansion help.
+- **Uneven warming:** if the temperature changes evenly over the height h, a free bar bends with the curvature αΔT/h and has **no** stress. Uneven in any other way, it has stress even without supports.
+- **Buckling:** a slender rod between walls buckles before it yields. Set EAαΔT = π²EI/L². The limit is ΔT = π²I/(AαL²), **without E**.
+
+**Example.** A steel rod of 20 mm in diameter and 1 m in length is pinned between walls. I/A = d²/16 = 25 mm². So ΔT = 9.87 × 25/(12 × 10⁻⁶ × 10⁶) = **21 °C**. A sunny day is enough. This is why long welded rails are stretched when they are laid on a cool day, and why their bed must hold them firmly.
+
+### Six interview questions
+
+Answer each one aloud for two minutes. Then open the points and compare.
+
+<details>
+<summary>1. Why does a hot pipe need a bend or a bellows?</summary>
+
+Between fixed points, steel gets about 2.4 MPa per degree, whatever its length. At 100 °C, this is the yield stress of a soft steel. A bend turns the growth into bending, which needs much less force. Mention supports that let the pipe slide.
+
+</details>
+<details>
+<summary>2. Is a structure with extra supports better?</summary>
+
+It is stiffer and has a second way for the load if one part fails. But settling supports, misfits and warmth now cause stress. Fewer supports give freedom but no reserve. Bridges use joints, and vessels use one fixed and one sliding support.
+
+</details>
+<details>
+<summary>3. Can a body have stress without any load?</summary>
+
+Yes. Welding, casting, rolling, uneven cooling and yielding leave stresses that balance inside the body. They show when you cut the part and it bends. They can hurt, as near welds, or help, as in toughened glass and shot-peened springs.
+
+</details>
+<details>
+<summary>4. Fuel pellets sit in a metal tube. Both get hot. What do you think about?</summary>
+
+The pellet is much hotter than the tube, so it grows more, and the gap closes. Then the pellet presses the tube outwards. Before this, the gap hinders the heat. Add gas pressure from inside, water pressure from outside, creep and the cracking of the pellets.
+
+</details>
+<details>
+<summary>5. Why do thermal stresses often count less for safety than pressure stresses?</summary>
+
+A pressure must be balanced at any strain. A blocked growth is satisfied after a small strain, even if the metal yields. So it limits itself. Codes call these secondary stresses. But if they repeat, they cause fatigue and can add a little strain in each cycle.
+
+</details>
+<details>
+<summary>6. How far from a clamp can you trust F/A?</summary>
+
+About one width away. This is Saint-Venant’s principle: two loads with the same total force and moment differ only nearby. It is weaker for thin-walled open shapes and for layered materials. This is also why test bars have wide heads and a long, even middle.
+
+</details>
+
+### Derive it from scratch
+
+Take an empty page. Do these four in 30 minutes:
+
+1. From a thin slice to ρgL²/(2E), and to the tower with equal stress A = A₀e^(ρgx/σ).
+2. From energy to the factor 1 + √(1 + 2h/δ).
+3. From the sinking joint to P/(1 + 2cos³θ).
+4. From first yield to the residual stresses of the three rods.
+
+For more, read Roylance’s notes on [mechanics of materials](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/).

@@ -7039,7 +7039,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 320,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "solid.normal-stress",
@@ -7057,7 +7057,8 @@
         "physics-equilibrium-summary",
         "physics-forces",
         "mechanics-map-fbd",
-        "physics-fluids"
+        "physics-fluids",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -7113,7 +7114,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Poisson’s ratio in numbers, stress in several directions, necking, fatigue and creep are not covered. The yield stress and the hardening of the model steel are assumed values.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -7227,7 +7228,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 305,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "solid.axial-stretch",
@@ -7242,7 +7243,8 @@
       "source_ids": [
         "strength-axial",
         "physics-stress",
-        "physics-equilibrium-summary"
+        "physics-equilibrium-summary",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -7297,7 +7299,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Buckling, uneven temperature and forces that change along a rod are not covered in numbers.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -7409,7 +7411,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 305,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "beam.shear-force",
@@ -7424,7 +7426,8 @@
         "strength-beams",
         "physics-equilibrium",
         "physics-equilibrium-summary",
-        "calculus-derivative"
+        "calculus-derivative",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -7479,7 +7482,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Frames, curved beams and beams on more than two supports are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -7593,7 +7596,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 75,
+      "estimated_minutes": 340,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "beam.bending-stress",
@@ -7610,7 +7613,8 @@
         "strength-deflection",
         "strength-beams",
         "strength-geometry",
-        "physics-stress"
+        "physics-stress",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -7665,7 +7669,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Shear stress in beams, sections without symmetry, large slopes and plastic bending are not covered. The table of largest sags was not found on the pages that were read. Its values were checked by numerical integration.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -7780,7 +7784,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 315,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "torsion.shear-stress",
@@ -7798,7 +7802,8 @@
         "strength-combined",
         "strength-geometry",
         "physics-stress",
-        "physics-equilibrium-summary"
+        "physics-equilibrium-summary",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -7853,7 +7858,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Sections that are not round, plastic torsion and the combination of normal with shear stress are not covered. The relation P = Tω was derived here from work per time, not compared with a source.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

@@ -1,0 +1,100 @@
+---
+minutes: 85
+goals:
+  - Derive σ = My/I, and find the axis and I of a T-section.
+  - Find shear stresses in a beam, and see why the web is needed.
+  - Find sags by integration and by adding known cases.
+  - Size a beam by strength and by sag.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where does σ = My/I come from?
+
+Three ideas are enough.
+
+1. **Shape.** Plane sections stay plane. A fibre at the distance y from the axis changes its length in line with y. With the radius of curvature R: ε = −y/R.
+2. **Material.** σ = Eε = −Ey/R.
+3. **Balance.** The stresses must give no total force and the moment M.
+
+No force means that the sum of y·dA is zero. So **the neutral axis goes through the centroid**. The moment gives
+
+<Math tex={String.raw`M=\int\frac{E\,y^2}R\,dA=\frac{EI}R\quad\Rightarrow\quad\frac MI=\frac ER=\frac{\sigma}{y}`} display={true}/>
+
+(σ and y without signs.) The last part also gives the curvature, 1/R = M/(EI). You need it for the sag.
+
+<Ask id="E03-09.q31" />
+
+### Sections made of parts
+
+**Example 1.** A T-section has a flange of 100 × 20 on a web of 20 × 100 (in mm). It carries 6 kN·m, and the web edge is pulled.
+
+<Diagram draw="section" args={{parts:'0 0 100 20 / 40 20 20 100',dims:'0 100 100 mm',sides:'0 20 20 / 20 120 100',axis:'40'}} />
+
+1. Areas: 2000 mm² each. Centroid from the lower edge: (2000 × 110 + 2000 × 50)/4000 = **80 mm**.
+2. Each part has its own bh³/12, plus **A·d²** for its distance from the common axis:
+   - flange: 100 × 20³/12 + 2000 × 30² = 0.067 + 1.8 = 1.867 × 10⁶
+   - web: 20 × 100³/12 + 2000 × 30² = 1.667 + 1.8 = 3.467 × 10⁶
+3. I = 5.33 × 10⁶ mm⁴.
+4. Lower edge: 6 × 10⁶ × 80/(5.33 × 10⁶) = **90 MPa** of pulling. Top: half of it, 45 MPa of pressing.
+
+The usual mistake is to forget A·d². Here it is two thirds of the answer.
+
+### Shear stress in beams
+
+If M changes along the beam, the pulls on both sides of a slice differ. Cut the slice along its length. The difference must pass through this cut as a shear stress:
+
+<Math tex={String.raw`\tau=\frac{V\,Q}{I\,b}\qquad Q=A'\,\bar y'`} display={true}/>
+
+A′ is the area **outside** the cut, ȳ′ is the distance of its centroid from the axis, and b is the width at the cut.
+
+| Section | Largest τ |
+| --- | --- |
+| rectangle | 1.5 V/A |
+| solid circle | 4/3 V/A |
+| thin tube | 2 V/A |
+| I-beam | about V/(web area) |
+
+At the outer edge, τ is zero. At the axis, σ is zero and τ is largest. For long beams, bending decides. For short beams, and for wood along its grain, check the shear.
+
+### From the moment to the sag
+
+For small slopes, the curvature is the second derivative of the sag. So EI·v″ = M (v upwards). Integrate twice. The supports give the two constants.
+
+**Example 2.** A cantilever with a load P at its tip. Measure x from the wall.
+
+1. M = −P(L − x). So EI·v″ = −P(L − x).
+2. EI·v′ = −P(Lx − x²/2) + C₁. At the wall, the slope is zero, so C₁ = 0.
+3. EI·v = −P(Lx²/2 − x³/6) + C₂. At the wall, v = 0, so C₂ = 0.
+4. At the tip: **slope PL²/(2EI)** and **sag PL³/(3EI)**.
+
+<Ask id="E03-09.q32" />
+
+Learn these few cases. All others can be built from them:
+
+| Case | Slope | Largest sag |
+| --- | --- | --- |
+| cantilever, tip load | PL²/2EI | PL³/3EI |
+| cantilever, even load | qL³/6EI | qL⁴/8EI |
+| cantilever, tip couple | ML/EI | ML²/2EI |
+| simple beam, middle load | PL²/16EI | PL³/48EI |
+| simple beam, even load | qL³/24EI | 5qL⁴/384EI |
+
+### Adding known cases
+
+Small sags add up. And a part without a moment stays **straight**, but it is tilted.
+
+**Example 3.** A cantilever of 3 m carries 6 kN at 2 m. EI = 2000 kN·m². Find the sag of the free tip.
+
+<Diagram draw="beam" args={{L:3,sup:'wall:0',P:'2:6 kN',dim:'0-2:2 m,2-3:1 m'}} />
+
+1. Under the load: 6 × 8/(3 × 2000) = 8 mm.
+2. Slope there: 6 × 4/(2 × 2000) = 0.006, so 6 mm per metre.
+3. The straight part adds 6 mm. Tip: **14 mm**.
+
+### Strength or sag?
+
+Strength needs Z = M/σ. The sag needs I. A long beam often meets the stress limit but sags too much. Then a stronger steel does not help, because E stays the same. Check both limits every time.
+
+For more, read Roylance’s notes on [mechanics of materials](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/).

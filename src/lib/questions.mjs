@@ -15,6 +15,9 @@ export const EXAM_LENGTHS=Object.freeze([10,20,30,50,100]);
 const HISTORY=20, DAY_MS=1e15;
 
 // ---- Arithmetic in question templates. A small parser, so no code is ever evaluated.
+const DEG=Math.PI/180;
+// Angles are in degrees.
+const FUNCTIONS=Object.freeze({sqrt:Math.sqrt,ln:Math.log,exp:Math.exp,sin:x=>Math.sin(x*DEG),cos:x=>Math.cos(x*DEG),tan:x=>Math.tan(x*DEG)});
 export function evaluate(source,vars={}){
  const tokens=source.match(/\d+(?:\.\d+)?|[a-z]+|[-+*/^()]/g)??[];
  if(tokens.join('')!==source.replace(/\s/g,''))throw new Error('Bad expression: '+source);
@@ -26,7 +29,7 @@ export function evaluate(source,vars={}){
  const atom=()=>{
   const t=tokens[i++];
   if(t==='('){const x=sum();if(tokens[i++]!==')')throw new Error('Unclosed bracket: '+source);return x}
-  if(t==='sqrt'){if(tokens[i]!=='(')throw new Error('Bad root: '+source);return Math.sqrt(atom())}
+  if(Object.hasOwn(FUNCTIONS,t??'')){if(tokens[i]!=='(')throw new Error('Bad function: '+source);return FUNCTIONS[t](atom())}
   if(t==='pi')return Math.PI;
   if(/^\d/.test(t??''))return Number(t);
   if(t!==undefined&&Object.hasOwn(vars,t))return vars[t];
@@ -97,7 +100,8 @@ export function pickFrom(pool,n,seen={},rng=Math.random,mixGoals=false){
  const goals=new Map();
  for(const q of shuffle(pool,rng))goals.set(q.outcome,[...(goals.get(q.outcome)??[]),q]);
  let groups=[...goals.values()].map(g=>g.sort((a,b)=>(seen[a.id]??0)-(seen[b.id]??0)));
- groups=mixGoals?shuffle(groups,rng):groups.sort((a,b)=>b.length-a.length);
+ const fresh=g=>g.filter(q=>!seen[q.id]).length;
+ groups=mixGoals?shuffle(groups,rng):groups.sort((a,b)=>fresh(b)-fresh(a)||b.length-a.length);
  const out=[];
  while(out.length<n&&groups.some(g=>g.length))for(const g of groups)if(g.length&&out.length<n)out.push(g.shift());
  return out;

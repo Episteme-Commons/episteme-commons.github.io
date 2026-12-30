@@ -1,0 +1,90 @@
+---
+minutes: 90
+goals:
+  - Solve shafts that are clamped at both ends or made of two materials.
+  - Compare solid shafts and tubes by ratios.
+  - Use the shear flow in closed thin tubes.
+  - Handle belts, gears, wrenches and pressure with torsion.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Too many clamps, two materials
+
+The pattern from rods between walls returns. **Shape gives the missing equation: the angles must fit.**
+
+<Diagram draw="shaft" args={{parts:'a|28|2 / b|28|3',torques:'1|T|1',left:1,right:1}} />
+
+- **Clamped at both ends:** T₁a = T₂b if GJ is the same. So T₁ = Tb/L. The closer clamp takes more.
+- **Core and sleeve:** both turn by the same angle. The torque splits as GJ.
+
+**Example 1.** A shaft is 1 m long and clamped at both ends. The left 0.4 m has 50 mm, and the rest has 40 mm. A torque of 1 kN·m acts at the step.
+
+1. Stiffness J/L: 50⁴/0.4 = 15.6 and 40⁴/0.6 = 4.27 (in 10⁶, the factor π/32 cancels).
+2. Shares: 15.6/19.9 = 78.5%, so **785 N·m** and **215 N·m**.
+3. Stresses: 16 × 785 000/(π × 50³) = 32.0 MPa and 16 × 215 000/(π × 40³) = 17.1 MPa.
+
+### Solid or hollow?
+
+Use ratios. Let k = d/D for the tube.
+
+| Compared with a solid shaft | Same outer diameter | Same mass |
+| --- | --- | --- |
+| mass | 1 − k² | 1 |
+| torque at the same stress | 1 − k⁴ | (1 + k²)/√(1 − k²) |
+| stiffness | 1 − k⁴ | (1 + k²)/(1 − k²) |
+
+<Ask id="E03-10.q43" />
+
+For k = 0.5 and the same outer diameter, you save 25% of the mass and lose only 6% of the strength. The metal near the axis does little.
+
+### Thin closed tubes of any shape
+
+In a thin wall, the shear stress is even over the thickness. The **shear flow** q = τt must be the same all around, like water in a closed channel. Add up its turning effect:
+
+<Math tex={String.raw`T=2A\,\tau\,t`} display={true}/>
+
+A is the area **inside the middle line** of the wall. This is the formula of **Bredt**. The largest stress is where the wall is **thinnest**.
+
+<Diagram draw="section" args={{parts:'0 0 103 3 / 0 50 103 3 / 0 3 3 47 / 100 3 3 47',dims:'0 103 100 mm',sides:'0 53 50 mm'}} />
+
+**Example 2.** The box has 3 mm walls and carries 1200 N·m. A = 100 × 50 = 5000 mm². τ = 1.2 × 10⁶/(2 × 5000 × 3) = **40 MPa**.
+
+### Belts and gears bend the shaft
+
+A belt pulls with F₁ on the tight side and F₂ on the slack side.
+
+- Torque: (F₁ − F₂)·r. Bending load on the shaft: F₁ + F₂.
+- A spur gear pushes with the tangential force F = T/r and a radial force F·tan α.
+
+**Example 3.** A pulley with r = 150 mm sits 100 mm beyond a bearing. F₁ = 5 kN and F₂ = 1 kN. The allowed shear stress is 50 MPa. Find d.
+
+<Diagram draw="beam" args={{L:5,sup:'hinge:0,roller:4',P:'5:6 kN',dim:'0-4: ,4-5:100 mm'}} />
+
+1. T = 4 × 150 = 600 N·m. M = 6 × 100 = 600 N·m.
+2. √(M² + T²) = 849 N·m.
+3. d³ = 16 × 849 000/(π × 50) = 86 400 mm³, so d = **44.2 mm**.
+4. With the torque alone, you would get 39.4 mm. The shaft would carry 41% too much stress.
+
+<Ask id="E03-10.q44" />
+
+### Two equal values for one shaft
+
+Books use two short cuts. They follow from Mohr’s circle:
+
+- equal **torque** (largest shear stress): √(M² + T²)
+- equal **moment** (largest pull): ½(M + √(M² + T²))
+
+Use the first for ductile steel, the second for brittle material.
+
+### Traps that cost marks
+
+- Degrees or radians? θ = TL/(GJ) is in radians. Multiply by 57.3.
+- 16 for torsion, 32 for bending. For tubes: subtract d⁴, never d³.
+- A gearbox changes T and n, not P. With losses, T falls and not n.
+- The torque in a section is not always the motor torque. Draw it.
+- In a tube under pressure and torque, σ acts in two directions. Use both.
+- τ = Tr/J is wrong for squares, strips and open sections.
+
+**About time.** Take ratios: τ ~ T/d³, θ ~ TL/d⁴, P ~ Tn. The scope follows the official [GATE 2027 syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf). All problems are original.

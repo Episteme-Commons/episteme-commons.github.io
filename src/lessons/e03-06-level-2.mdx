@@ -1,0 +1,108 @@
+---
+minutes: 80
+goals:
+  - Tell the shear, bearing and punching areas of a joint apart, and size a pin.
+  - Use Poisson’s ratio and Hooke’s law in three directions.
+  - Derive the links between E, G and K.
+  - Read yield, resilience and toughness from a curve.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Which area carries the force?
+
+F/A is simple. Choosing A is not. In each joint, ask: **which surface would have to break?** Then take the area of that surface.
+
+<Diagram draw="lap" args={{P:'F',d:'d',double:1}} caption="A rod between two plates. The pin would have to break at two planes, so this is double shear." />
+
+- **Shear in the pin:** one plane gives A = πd²/4. Two planes give twice this area.
+- **Bearing:** the pin presses on the wall of the hole. Use the projected area d·t, not the curved surface.
+- **Tension in the plate:** at the hole, only (b − d)·t is left of the width b.
+- **Punching:** a punch cuts along the edge of the disc. The area is the edge times the thickness, π·d·t.
+
+<Ask id="E03-06.q31" />
+
+**Why is d·t right for bearing?** The pressure acts at a right angle to the curved wall. Only its part along the pull counts. If you add these parts over the half circle, you get pressure × d·t. Water in a pipe follows the same rule.
+
+### Example 1: size a joint
+
+A tie carries 40 kN. A pin in double shear holds a 12 mm thick eye. Allowed: 80 MPa in shear, 150 MPa in bearing.
+
+<Diagram draw="lap" args={{P:'40 kN',d:'d = ?',double:1}} />
+
+1. Shear: 40 000/(2 × πd²/4) = 80, so d² = 318 mm² and d = 17.8 mm.
+2. Bearing: 40 000/(12·d) = 150, so d = 22.2 mm.
+3. **Bearing decides.** Take a pin of 24 mm. Its shear stress is then only 44 MPa.
+4. What would help? A thicker eye. A stronger pin would not.
+
+### Pull a bar, and it gets thinner
+
+The strain across a pull is a fixed share of the strain along it. This share is **Poisson’s ratio** ν, about 0.3 for metals:
+
+<Math tex={String.raw`\varepsilon_y=\varepsilon_z=-\nu\,\varepsilon_x`} display={true}/>
+
+With three normal stresses, add their effects. This works because the behaviour is linear:
+
+<Math tex={String.raw`\varepsilon_x=\frac1E\left[\sigma_x-\nu(\sigma_y+\sigma_z)\right]`} display={true}/>
+
+The other two follow if you swap the letters.
+
+<Ask id="E03-06.q32" />
+
+### What happens to the volume?
+
+A cube with the side 1 gets the volume (1 + εx)(1 + εy)(1 + εz). For small strains, the products are tiny. So the volume strain is the **sum** of the three strains:
+
+<Math tex={String.raw`\varepsilon_V=\varepsilon_x+\varepsilon_y+\varepsilon_z=\frac{1-2\nu}E(\sigma_x+\sigma_y+\sigma_z)`} display={true}/>
+
+Under equal pressure p from all sides, this gives the **bulk modulus**:
+
+<Math tex={String.raw`K=\frac{p}{|\varepsilon_V|}=\frac E{3(1-2\nu)}`} display={true}/>
+
+At ν = 0.5, K has no limit: the volume cannot change.
+
+### Shear strain, and where G comes from
+
+A shear stress makes a square into a slanted shape. The change of its right angle, in radians, is the **shear strain** γ. For small angles, τ = Gγ.
+
+Is G a new constant? No. Here is why:
+
+1. Load a square with pure shear τ. Turn your view by 45°. You see a pull τ and a push −τ, and no shear.
+2. Hooke’s law along the pulled diagonal: ε = (τ + ντ)/E = τ(1 + ν)/E.
+3. Geometry: if the right angle changes by γ, the diagonal gets longer by the strain γ/2.
+4. Set both equal, and use γ = τ/G:
+
+<Math tex={String.raw`G=\frac E{2(1+\nu)}`} display={true}/>
+
+For steel: 200/(2 × 1.3) = 77 GPa.
+
+### Example 2: a pressed block
+
+A steel block of 50 mm × 40 mm × 30 mm (x, y, z) is pressed in z with 120 kN on the face of 50 mm × 40 mm. It is free at the sides. E = 200 GPa and ν = 0.3.
+
+1. σz = −120 000/2000 = −60 MPa.
+2. εz = −60/200 000 = −300 µ. The height falls by 0.009 mm.
+3. εx = +0.3 × 300 = 90 µ. The length of 50 mm grows by 0.0045 mm.
+4. Volume strain: −300 + 90 + 90 = −120 µ. Check: (1 − 0.6) × (−60)/200 000 = −120 µ.
+
+### What can a stress–strain curve tell you?
+
+<Diagram draw="curve" args={{sy:'σy',su:'ultimate strength',back:'unloading'}} caption="A curve of a ductile metal. Unloading follows a line with the slope E." />
+
+- **Yield stress without a clear bend:** draw a line with the slope E from the strain 0.2%. Where it meets the curve, read the **0.2% offset** yield stress.
+- **Resilience:** the elastic energy per volume, σ²/(2E). Springs need much of it.
+- **Toughness:** the whole area under the curve. Crash parts need much of it.
+- **Ultimate strength:** the largest force divided by the area at the **start**.
+
+**Why does the curve fall at the end?** The force falls because the bar gets thin at one place, the **neck**. The true stress in the neck keeps rising.
+
+### Example 3: a spring steel against a soft steel
+
+Soft steel yields at 250 MPa, spring steel at 1000 MPa. Both have E = 200 GPa.
+
+1. Soft: 250²/400 000 = 0.156 mJ/mm³.
+2. Spring steel: 1000²/400 000 = 2.5 mJ/mm³. That is 16 times as much, although the strength is only 4 times higher.
+3. The slope is the same. So both bend equally under a small load. The spring steel only allows you to go further.
+
+For more, read [Stress, Strain, and Elastic Modulus](https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus) and Roylance on the [stress–strain curve](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/).
