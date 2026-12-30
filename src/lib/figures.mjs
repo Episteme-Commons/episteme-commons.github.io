@@ -467,6 +467,38 @@ function lids(Q){
  return {svg,label:'Two cylinders with 1 kg of air each get the same heat. One has a locked lid, the other one a free piston. Bars show where the heat goes.',rows:[['Rise with locked lid',num(a,0)+' K'],['Rise with free piston',num(b,0)+' K'],['Work of the piston',num(w,1)+' kJ']],text:Q===0?'Both start with 1 kg of air at 300 K.':'The free piston takes about 29% of the heat as work. So this air gets less hot.'};
 }
 
+function dryer(g){
+ const m=g/1000,A=.002,T1=293.15,T2=T1+1.5/(m*1.005),c=T=>m*.287*T/100/A,c1=c(T1),c2=c(T2),k=5;
+ let svg=`<path d="M150 88H300V172H150Z" fill="var(--accent)" fill-opacity=".12" stroke="var(--ink)" stroke-width="4"/><path d="M200 172l-10 70h36l6-70" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M186 130l10-22 14 44 14-44 14 44 14-44 10 22" fill="none" stroke="var(--warm)" stroke-width="4"/><rect x="136" y="76" width="178" height="108" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+ svg+=arrow(128-c1*k,130,128,130,'var(--accent)',5)+arrow(322,130,322+c2*k,130,'var(--warm)',5)+text(70,112,num(c1,1)+' m/s')+text(380,112,num(c2,1)+' m/s')+text(70,160,'20 °C')+text(380,160,num(T2-273.15,0)+' °C')+text(225,62,'control volume')+text(250,232,'1500 W','start');
+ return {svg,label:'A hair dryer with a dashed boundary. Cold air enters on the left, warm air leaves on the right, and electric power comes in from below.',rows:[['Rise of temperature',num(T2-T1,0)+' K'],['Speed in',num(c1,1)+' m/s'],['Speed out',num(c2,1)+' m/s']],text:g===10?'Little air takes up all the heat, so it gets very hot. A real dryer would switch off.':g===40?'Much air, but only warm.':'The same mass goes in and out. Warm air needs more room, so it leaves faster.'};
+}
+
+function engine(T){
+ const e=1-300/T,W=1000*e,L=1000-W,k=.1,x=170,q=1000*k,w=W*k,l=L*k;
+ let svg=`<rect x="70" y="14" width="200" height="36" rx="6" fill="var(--warm)"/><rect x="70" y="230" width="200" height="36" rx="6" fill="var(--accent)"/>`;
+ svg+=`<path d="M${x-q/2} 50H${x+q/2}V126H${x-q/2}Z" fill="var(--warm)" fill-opacity=".45"/><path d="M${x-q/2} 126H${(x-q/2+l).toFixed(1)}V230H${x-q/2}Z" fill="var(--accent)" fill-opacity=".45"/>`+(w>1?`<path d="M${(x-q/2+l).toFixed(1)} 126H${x+q/2}V${(150-w/2).toFixed(1)}H380V${(150+w/2).toFixed(1)}H${(x-q/2+l).toFixed(1)}Z" fill="var(--ink)" fill-opacity=".25"/>`:'');
+ svg+=`<circle cx="${x}" cy="140" r="30" fill="var(--panel,var(--bg))" stroke="var(--ink)" stroke-width="4"/>`+text(x,145,'engine')+text(286,37,num(T,0)+' K','start')+text(286,253,'300 K','start')+text(x+q/2+8,86,'1000 kJ','start')+text(388,155,num(W,0)+' kJ','start')+text(x-q/2-8,206,num(L,0)+' kJ','end');
+ return {svg,label:'A perfect heat engine between a hot and a cold reservoir. The widths of the bands show the heat in, the work and the heat out.',rows:[['Highest efficiency',num(e*100,0)+'%'],['Work',num(W,0)+' kJ'],['Heat to the cold side',num(L,0)+' kJ']],text:T===300?'No difference in temperature, no work. All the heat just passes through.':T===600?'Twice the cold temperature. Even a perfect engine gives only half.':'This is a perfect engine. A real one gives less work and more lost heat.'};
+}
+
+function heatFlow(T){
+ const a=1,b=600/T,gen=b-a,k=55,y=226;
+ let svg=`<rect x="24" y="60" width="86" height="70" rx="6" fill="var(--warm)"/><rect x="24" y="180" width="86" height="70" rx="6" fill="var(--accent)" fill-opacity=".6"/>`+text(67,50,'600 K')+text(67,270,T+' K')+arrow(67,130,67,176,'var(--ink)',5)+text(82,160,'600 kJ','start');
+ svg+=line(180,y,440,y,'var(--ink)',1.5)+`<rect x="196" y="${y-a*k}" width="60" height="${a*k}" fill="var(--warm)"/><rect x="286" y="${(y-b*k).toFixed(1)}" width="60" height="${(b*k).toFixed(1)}" fill="var(--accent)" fill-opacity=".6"/>`+(gen>.001?`<rect x="376" y="${(y-gen*k).toFixed(1)}" width="60" height="${(gen*k).toFixed(1)}" fill="var(--ink)"/>`:'')+line(196,y-a*k,436,y-a*k,'var(--muted)',1,'stroke-dasharray="4 4"');
+ svg+=text(226,246,'lost')+text(316,246,'gained')+text(406,246,'new')+text(316,28,'Entropy in kJ/K')+text(226,y-a*k-8,'1')+text(316,(y-b*k-8).toFixed(1),num(b))+(gen>.001?text(406,(y-gen*k-8).toFixed(1),num(gen)):'');
+ return {svg,label:'Heat flows from a hot body to a colder one. Bars show the entropy that the hot body loses, that the cold body gains, and the difference.',rows:[['Hot body','−1 kJ/K'],['Cold body','+'+num(b)+' kJ/K'],['Generated',num(gen)+' kJ/K']],text:T===600?'Equal temperatures. The flow is reversible and generates nothing, but it would take forever.':T===300?'The heat is the same, but at 300 K it counts twice as much entropy.':'The colder the second body, the more entropy is generated.'};
+}
+
+function hsTurbine(p){
+ const h1=3422.9,s1=6.8824,hs=2179.9,h=h1-(h1-hs)*p/100,S=v=>(v-191.8)/318.96+.6492,s=S(h),x=(h-191.8)/2392.1,X=v=>70+(v-6.4)*200,Y=v=>240-(v-1900)*.13;
+ let svg=line(70,240,430,240,'var(--ink)',1.5)+line(70,240,70,24,'var(--ink)',1.5)+text(78,30,'h in kJ/kg','start')+text(430,274,'s in kJ/(kg·K)','end');
+ for(const v of [2000,2500,3000,3500])svg+=text(62,Y(v)+5,v,'end');for(const v of [6.5,7,7.5,8])svg+=text(X(v),256,num(v));
+ svg+=line(X(6.4),Y(191.8+(6.4-.6492)*318.96),X(8.149),Y(2583.9),'var(--accent)',3)+text(X(8.0),Y(2583.9)+26,'10 kPa')+line(X(s1),Y(h1),X(s1),Y(hs),'var(--muted)',2,'stroke-dasharray="5 5"')+line(X(s1),Y(h1),X(s),Y(h),'var(--warm)',4);
+ svg+=`<circle cx="${X(s1).toFixed(1)}" cy="${Y(h1).toFixed(1)}" r="7" fill="var(--ink)"/><circle cx="${X(s1).toFixed(1)}" cy="${Y(hs).toFixed(1)}" r="6" fill="var(--muted)"/><circle cx="${X(s).toFixed(1)}" cy="${Y(h).toFixed(1)}" r="7" fill="var(--warm)"/>`+text(X(s1)+14,Y(h1)+2,'6 MPa, 500 °C','start')+text(X(s1)+10,Y(hs)+18,'perfect','start');
+ return {svg,label:'An enthalpy–entropy diagram. Steam expands from 6 MPa to 10 kPa. A dashed vertical line is the perfect expansion, a coloured line leads to the real end state.',rows:[['Work',num(h1-h,0)+' kJ/kg'],['Entropy generated',num(s-s1)+' kJ/(kg·K)'],['Quality at the end',num(x)]],text:p===100?'The perfect turbine. The line is vertical, but 17% of the outlet flow is water.':`The turbine loses ${num(h-hs,0)} kJ/kg of work. The steam takes this energy with it, so it leaves drier.`};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -507,6 +539,10 @@ export const figures={
  'E04-02':{title:'Look for absolute zero',control:'Temperature',min:-250,max:300,step:25,start:0,unit:'°C',draw:warmGas},
  'E04-03':{title:'Heat 1 kg of water at 100 kPa',control:'Heat added',min:0,max:3.4,step:.1,start:.2,unit:'MJ',draw:boil},
  'E04-04':{title:'Same volumes, different work',control:'Exponent n',min:0,max:2,step:.25,start:1,unit:'',draw:expand},
- 'E04-05':{title:'Locked lid or free piston?',control:'Heat added',min:0,max:100,step:10,start:50,unit:'kJ',draw:lids}
+ 'E04-05':{title:'Locked lid or free piston?',control:'Heat added',min:0,max:100,step:10,start:50,unit:'kJ',draw:lids},
+ 'E04-06':{title:'Turn up the fan of a hair dryer',control:'Air flow',min:10,max:40,step:5,start:20,unit:'g/s',draw:dryer},
+ 'E04-07':{title:'A perfect engine and its limit',control:'Hot side',min:300,max:1500,step:100,start:900,unit:'K',draw:engine},
+ 'E04-08':{title:'Let heat flow and count entropy',control:'Colder body',min:200,max:600,step:50,start:400,unit:'K',draw:heatFlow},
+ 'E04-09':{title:'A perfect and a real turbine',control:'Isentropic efficiency',min:70,max:100,step:5,start:85,unit:'%',draw:hsTurbine}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

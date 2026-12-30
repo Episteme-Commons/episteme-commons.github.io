@@ -1,0 +1,81 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Can you measure direction?
+
+Heat flows from hot to cold, cream mixes with coffee, a bouncing ball comes to rest. All these processes have a direction. It would be useful to have one number that tells it. This number is the **entropy** S.
+
+One picture of it: a hot, spread-out, mixed state has very many arrangements of molecules. An ordered state has few. Nature drifts towards the many.
+
+For calculations, we use heat. For a **reversible** process:
+
+<Math tex={String.raw`\mathrm dS=\frac{\delta Q_{\text{rev}}}{T}\qquad \Delta S=\int\frac{\delta Q_{\text{rev}}}{T}`} display={true}/>
+
+T is the temperature in **kelvin** at which the heat crosses. The unit is kJ/K.
+
+<Ask id="E04-08.q01" />
+
+**Why divide by T?** The same heat makes a larger difference to a cold body than to a hot one. A whisper changes a library more than a market place.
+
+<Ask id="E04-08.q02" />
+
+### How do you calculate it?
+
+Entropy is a **property**. So its change depends only on the two states. If the real process is messy, choose any reversible path between the same states and use that.
+
+| Case | Change of entropy |
+| --- | --- |
+| Constant temperature, also melting and boiling | ΔS = Q/T |
+| Solid or liquid that warms up | Δs = c ln(T₂/T₁) |
+| Ideal gas | Δs = c_p ln(T₂/T₁) − R ln(p₂/p₁) |
+| Steam | s from the table, s = s_f + x(s_g − s_f) |
+
+The logarithm comes from adding many small steps dT/T, because the temperature changes on the way.
+
+### What does the second law say now?
+
+Heat can carry entropy across the boundary. And every irreversible process **generates** new entropy:
+
+<Math tex={String.raw`\Delta S=\sum\frac{Q_k}{T_k}+S_{\text{gen}}\qquad S_{\text{gen}}\ge0`} display={true}/>
+
+S_gen is zero only for a reversible process. It is never negative. This is the second law in one line.
+
+Let 600 kJ flow from a body at 600 K to a colder one. Compare what one loses and the other gains.
+
+<Explore id="E04-08" />
+
+<Ask id="E04-08.q03" />
+
+**Be careful with “entropy always grows”.** This is true for a system together with its surroundings. One body alone can lose entropy, if it gives off heat.
+
+<Ask id="E04-08.q04" />
+
+In steady flow through a machine without heat flow, the balance is short: ṁ(s₂ − s₁) = Ṡ_gen. So s can only grow on the way.
+
+### What does a T–s diagram show?
+
+Put s on the horizontal axis and T on the vertical axis. For a reversible process, the area under the line is the **heat**, just as the area in a p–V diagram is the work.
+
+- constant temperature: a level line
+- adiabatic and reversible: a vertical line
+- boiling at constant pressure: a level line, because T is constant
+
+The Carnot cycle is a simple rectangle. Its area is the net work.
+
+<Ask id="E04-08.q05" />
+
+### Worked engineering example
+
+A steel part of 5 kg comes out of a furnace at 800 K. It is dropped into a lake at 290 K. Steel has c = 0.46 kJ/(kg·K). How much entropy is generated, and what did we lose?
+
+1. **Heat to the lake:** Q = 5 × 0.46 × (800 − 290) = 1173 kJ.
+2. **Steel:** ΔS = 5 × 0.46 × ln(290/800) = −2.33 kJ/K. It gives off heat, so its entropy falls.
+3. **Lake:** its temperature stays constant. ΔS = 1173/290 = +4.04 kJ/K.
+4. **Total:** S_gen = 4.04 − 2.33 = **1.71 kJ/K**.
+
+**What did we lose?** A perfect engine between the steel and the lake would have generated no entropy. It would have given the work T₀·S_gen = 290 × 1.71 ≈ **496 kJ**. The energy is still there, in the lake. But nobody can use it any more.
+
+**Check:** S_gen is positive, as it must be. And the lost work is less than the heat of 1173 kJ. ✓
+
+For more, read about [entropy and entropy generation](https://pressbooks.bccampus.ca/thermo1/chapter/6-5-entropy-and-entropy-generation/) and [the entropy balance](https://pressbooks.bccampus.ca/thermo1/chapter/6-6-the-second-law-entropy-balance-equation-for-closed-systems/) in Introduction to Engineering Thermodynamics.

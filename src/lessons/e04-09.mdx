@@ -1,0 +1,67 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What would a perfect machine do?
+
+To judge a turbine, you need something to compare it with. A good turbine loses hardly any heat, so the perfect one is **adiabatic**. It also has no friction and no whirls, so it is **reversible**. Together:
+
+<Math tex={String.raw`\text{adiabatic}+\text{reversible}\;\Rightarrow\; s_2=s_1`} display={true}/>
+
+We call this **isentropic**. In a T–s diagram it is a vertical line.
+
+<Ask id="E04-09.q01" />
+
+### How do you find the end state?
+
+You know the state at the inlet and the pressure at the outlet. The missing second property is s₂ = s₁.
+
+**Steam:** read s₁ from the table. At the outlet pressure, compare it with s_f and s_g. If it lies between them, find the quality x and then h₂.
+
+**Ideal gas:** with constant specific heats, the condition s₂ = s₁ turns into
+
+<Math tex={String.raw`pv^k=\text{constant}\qquad\frac{T_2}{T_1}=\left(\frac{p_2}{p_1}\right)^{(k-1)/k}=\left(\frac{v_1}{v_2}\right)^{k-1}`} display={true}/>
+
+Here k = c_p/c_v. For air k = 1.4, so the exponent (k − 1)/k is 0.286. Use kelvin. This is a polytropic process with n = k. Its curve in a p–v diagram is steeper than the one for constant temperature, because the gas gets colder as it expands.
+
+<Ask id="E04-09.q02" />
+
+### How do real machines differ?
+
+Friction and whirls generate entropy. The real process starts at the same state and ends at the **same pressure**, but with a larger s. So it leaves with a larger h. The **isentropic efficiency** compares the two. The index s marks the perfect end state.
+
+<Math tex={String.raw`\eta_{\text{turbine}}=\frac{h_1-h_2}{h_1-h_{2s}}\qquad\eta_{\text{compressor}}=\frac{h_{2s}-h_1}{h_2-h_1}`} display={true}/>
+
+<Ask id="E04-09.q03" />
+
+**Why is one fraction upside down?** A turbine gives work, and the real one gives **less**. A compressor needs work, and the real one needs **more**. In both cases the smaller number is on top, so the efficiency stays below 100%.
+
+<Ask id="E04-09.q04" />
+
+<Ask id="E04-09.q05" />
+
+Do not mix this up with the **thermal** efficiency of a whole power station, which compares work with heat. A turbine can reach 90%, while the whole station reaches 40%.
+
+Follow the steam in an h–s diagram. It enters at 6 MPa and 500 °C and leaves at 10 kPa.
+
+<Explore id="E04-09" />
+
+Losses make the outlet steam drier. This is no comfort for the lost work, but too many water drops would damage the blades. So engineers watch the quality at the outlet.
+
+**Other devices:** for a pump, the perfect work is v(p₂ − p₁). For a nozzle, compare the kinetic energies. A throttle valve has no perfect version: it works only by friction.
+
+### Worked engineering example
+
+A compressor takes in 8 kg/s of air at 300 K and raises its pressure to 10 times its value. Its isentropic efficiency is 84%. Find the outlet temperature and the power. Use c_p = 1.005 kJ/(kg·K) and k = 1.4.
+
+1. **Perfect outlet:** T₂ₛ = 300 × 10^0.286 = 579 K.
+2. **Perfect work:** 1.005 × (579 − 300) = 281 kJ/kg.
+3. **Real work:** 281/0.84 = 334 kJ/kg.
+4. **Real outlet:** ΔT = 334/1.005 = 332 K, so T₂ ≈ **632 K**.
+5. **Power:** 8 × 334 = **2670 kW**.
+
+**What do you see?** The real air is 53 K hotter than it had to be. In a second compressor stage, this hot air would need even more work. So engineers often cool the air between two stages.
+
+**Check with entropy:** Δs = 1.005 ln(632/300) − 0.287 ln 10 = 0.749 − 0.661 = +0.088 kJ/(kg·K). It is positive, as it must be for a real adiabatic machine. ✓
+
+For more, read about [isentropic processes](https://pressbooks.bccampus.ca/thermo1/chapter/6-7-determining-the-specific-entropy-of-a-state/) in Introduction to Engineering Thermodynamics and [adiabatic efficiency](https://people.ohio.edu/urieli/thermo/Intro/Chapt.1_6/Chapter6a.html) by Israel Urieli.
