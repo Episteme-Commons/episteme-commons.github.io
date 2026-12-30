@@ -1641,6 +1641,46 @@
       "locator": "§1.3.6.6.8 Weibull Distribution",
       "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3668.htm",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-statistics",
+      "author": "J. Orloff and J. Bloom",
+      "title": "18.05 Introduction to Probability and Statistics",
+      "locator": "All statistics readings",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_statistics.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "openstax-interval",
+      "author": "OpenStax",
+      "title": "Introductory Statistics 2e",
+      "locator": "§8.1 A Single Population Mean Using the Normal Distribution",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/8-1-a-single-population-mean-using-the-normal-distribution",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nist-limits",
+      "author": "NIST/SEMATECH",
+      "title": "e-Handbook of Statistical Methods",
+      "locator": "§1.3.5.2 Confidence Limits for the Mean",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "openstax-regression",
+      "author": "OpenStax",
+      "title": "Introductory Statistics 2e",
+      "locator": "§12.3 The Regression Equation",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/12-3-the-regression-equation",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nist-propagation",
+      "author": "NIST/SEMATECH",
+      "title": "e-Handbook of Statistical Methods",
+      "locator": "§2.5.5 Propagation of error considerations",
+      "url": "https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc55.htm",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -6080,6 +6120,96 @@
       "definition": "Means of many values follow a bell curve that gets narrower with their number.",
       "source_ids": [
         "openstax-clt"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.estimate",
+      "title": "Estimate",
+      "lesson_id": "M04-07",
+      "definition": "A value found from a sample that stands for an unknown value.",
+      "source_ids": [
+        "openstax-interval"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.confidence",
+      "title": "Confidence interval",
+      "lesson_id": "M04-07",
+      "definition": "A range from a method that hits the true value in a chosen share of samples.",
+      "source_ids": [
+        "nist-limits"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.null",
+      "title": "Null hypothesis",
+      "lesson_id": "M04-07",
+      "definition": "The claim that nothing changed. A test asks how badly the data fit to it.",
+      "source_ids": [
+        "mit-statistics"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.error-kinds",
+      "title": "Errors of the first and second kind",
+      "lesson_id": "M04-07",
+      "definition": "A false alarm and a miss.",
+      "source_ids": [
+        "mit-statistics"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.least-squares",
+      "title": "Least squares line",
+      "lesson_id": "M04-08",
+      "definition": "The line with the smallest sum of squared upright distances.",
+      "source_ids": [
+        "openstax-regression"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.residual",
+      "title": "Residual",
+      "lesson_id": "M04-08",
+      "definition": "Measured value minus value of the line.",
+      "source_ids": [
+        "openstax-regression"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.correlation",
+      "title": "Correlation",
+      "lesson_id": "M04-08",
+      "definition": "A number from −1 to 1 that says how well points follow a line.",
+      "source_ids": [
+        "openstax-regression"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.uncertainty",
+      "title": "Measurement uncertainty",
+      "lesson_id": "M04-08",
+      "definition": "How far the true value may lie from the result.",
+      "source_ids": [
+        "nist-propagation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.propagation",
+      "title": "Propagation of errors",
+      "lesson_id": "M04-08",
+      "definition": "How uncertainties of the inputs reach the result.",
+      "source_ids": [
+        "nist-propagation"
       ],
       "scientific_status": "draft"
     }
@@ -13564,6 +13694,182 @@
       "conditions": "Same chances in each step.",
       "source_ids": [
         "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.660",
+      "from": "chance.sample",
+      "to": "chance.estimate",
+      "type": "prerequisite_for",
+      "reason": "The estimate comes from the sample.",
+      "conditions": "Random sample.",
+      "source_ids": [
+        "openstax-interval"
+      ]
+    },
+    {
+      "id": "edge.661",
+      "from": "chance.central-limit",
+      "to": "chance.confidence",
+      "type": "prerequisite_for",
+      "reason": "The mean scatters like a bell curve, so its range is known.",
+      "conditions": "Many values, or normal values.",
+      "source_ids": [
+        "openstax-interval"
+      ]
+    },
+    {
+      "id": "edge.662",
+      "from": "chance.estimate",
+      "to": "chance.confidence",
+      "type": "prerequisite_for",
+      "reason": "The interval says how exact the estimate is.",
+      "conditions": "Random sample.",
+      "source_ids": [
+        "openstax-interval"
+      ]
+    },
+    {
+      "id": "edge.663",
+      "from": "chance.confidence",
+      "to": "chance.null",
+      "type": "relates_to",
+      "reason": "If the claimed value lies outside the 95% interval, a two-sided 5% test rejects it.",
+      "conditions": "Same data and method.",
+      "source_ids": [
+        "nist-limits"
+      ]
+    },
+    {
+      "id": "edge.664",
+      "from": "chance.central-limit",
+      "to": "chance.null",
+      "type": "prerequisite_for",
+      "reason": "It tells how far a mean moves by chance alone.",
+      "conditions": "Independent values.",
+      "source_ids": [
+        "mit-statistics"
+      ]
+    },
+    {
+      "id": "edge.665",
+      "from": "chance.null",
+      "to": "chance.error-kinds",
+      "type": "prerequisite_for",
+      "reason": "Each decision about it can be wrong in two ways.",
+      "conditions": "A fixed limit.",
+      "source_ids": [
+        "mit-statistics"
+      ]
+    },
+    {
+      "id": "edge.666",
+      "from": "chance.bayes",
+      "to": "chance.error-kinds",
+      "type": "relates_to",
+      "reason": "How often an alarm is true depends also on how rare the effect is.",
+      "conditions": "Known shares.",
+      "source_ids": [
+        "mit-statistics"
+      ]
+    },
+    {
+      "id": "edge.667",
+      "from": "function.graph",
+      "to": "chance.least-squares",
+      "type": "prerequisite_for",
+      "reason": "The result is a line with slope and start.",
+      "conditions": "Two measured values.",
+      "source_ids": [
+        "openstax-regression"
+      ]
+    },
+    {
+      "id": "edge.668",
+      "from": "matrix.elimination",
+      "to": "chance.least-squares",
+      "type": "relates_to",
+      "reason": "More equations than unknowns: no exact solution, only a best one.",
+      "conditions": "More points than numbers.",
+      "source_ids": [
+        "openstax-regression"
+      ]
+    },
+    {
+      "id": "edge.669",
+      "from": "chance.least-squares",
+      "to": "chance.residual",
+      "type": "prerequisite_for",
+      "reason": "The rests show how well the line fits.",
+      "conditions": "Same points.",
+      "source_ids": [
+        "openstax-regression"
+      ]
+    },
+    {
+      "id": "edge.670",
+      "from": "chance.variance",
+      "to": "chance.correlation",
+      "type": "prerequisite_for",
+      "reason": "It compares the common spread with the single spreads.",
+      "conditions": "Both values vary.",
+      "source_ids": [
+        "openstax-regression"
+      ]
+    },
+    {
+      "id": "edge.671",
+      "from": "chance.residual",
+      "to": "chance.correlation",
+      "type": "relates_to",
+      "reason": "Small rests mean r² near 1.",
+      "conditions": "Straight-line fit.",
+      "source_ids": [
+        "openstax-regression"
+      ]
+    },
+    {
+      "id": "edge.672",
+      "from": "chance.independence",
+      "to": "chance.correlation",
+      "type": "distinguishes_from",
+      "reason": "Correlation zero does not mean independent.",
+      "conditions": "A curved relation is possible.",
+      "source_ids": [
+        "openstax-regression"
+      ]
+    },
+    {
+      "id": "edge.673",
+      "from": "chance.variance",
+      "to": "chance.uncertainty",
+      "type": "prerequisite_for",
+      "reason": "The random part is a standard deviation.",
+      "conditions": "Repeated measurements.",
+      "source_ids": [
+        "nist-propagation"
+      ]
+    },
+    {
+      "id": "edge.674",
+      "from": "chance.uncertainty",
+      "to": "chance.propagation",
+      "type": "prerequisite_for",
+      "reason": "Each input brings its own part.",
+      "conditions": "Small, independent errors.",
+      "source_ids": [
+        "nist-propagation"
+      ]
+    },
+    {
+      "id": "edge.675",
+      "from": "derivative.linear-estimate",
+      "to": "chance.propagation",
+      "type": "prerequisite_for",
+      "reason": "The slope tells how strongly an input error reaches the result.",
+      "conditions": "Small errors.",
+      "source_ids": [
+        "nist-propagation"
       ]
     }
   ]

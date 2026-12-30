@@ -1,0 +1,66 @@
+---
+minutes: 65
+goals:
+  - Turn curves into lines and find the scatter around a line.
+  - Connect r with both slopes and with independence.
+  - Use partial derivatives for any formula.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Make a line out of a curve
+
+| Law | Draw | Slope | Start |
+| --- | --- | --- | --- |
+| y = A·e<sup>k·x</sup> | ln y over x | k | ln A |
+| y = C·x<sup>n</sup> | ln y over ln x | n | ln C |
+| y = a + b/x | y over 1/x | b | a |
+
+**Example 1.** y = C·x<sup>n</sup> goes through (2, 5) and (8, 40). n = ln(40/5)/ln(8/2) = ln 8/ln 4 = 1.5.
+
+The logarithm also changes the errors: an equal percentage error becomes an equal absolute error. This is good for data over several powers of ten.
+
+<Ask id="M04-08.q45" />
+
+### The scatter around the line
+
+Two numbers (a and b) came from the data. So divide by n − 2:
+
+<Math tex={String.raw`s=\sqrt{\frac{\sum e_i^2}{n-2}},\qquad \sigma_b=\frac{s}{\sqrt{S_{xx}}}`} display={true}/>
+
+**Example 2.** The four points of level 2 leave 1.8. s = √(1.8/2) = 0.95, and σ of the slope is 0.95/√5 = 0.42. So b = 2.2 ± 0.4: from four points, you do not know much!
+
+**If the scatter grows with y** (a funnel), give each point the weight 1/σ², or fit the logarithm.
+
+### r and the two slopes
+
+<Math tex={String.raw`b_{y|x}=r\,\frac{s_y}{s_x},\qquad b_{x|y}=r\,\frac{s_x}{s_y},\qquad b_{y|x}\,b_{x|y}=r^2`} display={true}/>
+
+y over x and x over y are two different lines. They agree only for r = ±1. The sign of r is the sign of both slopes.
+
+**Independent gives r = 0, but r = 0 does not give independent.** For x even from −1 to 1, y = x² has r = 0, although x fixes y.
+
+<Diagram draw="cloud" args={{pts:'-1 1 / -0.75 0.5625 / -0.5 0.25 / -0.25 0.0625 / 0 0 / 0.25 0.0625 / 0.5 0.25 / 0.75 0.5625 / 1 1',xl:'x',yl:'y',show:'line'}} caption="All points lie exactly on y = x². The best straight line is level: r = 0." />
+
+### Any formula: the slope decides
+
+For y = f(x₁, x₂, …) with small, independent errors:
+
+<Math tex={String.raw`\sigma_y^2=\left(\frac{\partial f}{\partial x_1}\right)^2\sigma_1^2+\left(\frac{\partial f}{\partial x_2}\right)^2\sigma_2^2+\dots`} display={true}/>
+
+- y = x₁<sup>p</sup>·x₂<sup>q</sup>: this becomes the rule with the percentages.
+- y = ln x: σ<sub>y</sub> = σ<sub>x</sub>/x.
+- y = sin θ: σ<sub>y</sub> = |cos θ|·σ<sub>θ</sub>, with σ<sub>θ</sub> in **radians**.
+
+**Example 3.** Q = m·c·ΔT with 60 °C and 50 °C, each ± 1 K. ΔT = 10 ± 1.41 K. This alone gives 14%. A flow meter with 0.5% does not help here.
+
+<Ask id="M04-08.q46" />
+
+### What costs the marks
+
+- The slope of y over x is not 1/(slope of x over y).
+- r² is the share, r is not.
+- In a power law, the slope is n **only** if both axes are logarithmic.
+- d³ in a formula: three times the percentage of d.
+- For a sum, use absolute errors. For a product, use percentages. Do not mix them.

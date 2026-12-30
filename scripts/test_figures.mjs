@@ -439,3 +439,9 @@ test('chance figures: areas, bars, tests and lines agree with direct counts',()=
  // No other line has smaller squares.
  {const p=cloudPlan({pts:'1 2 / 2 3 / 3 5 / 4 6 / 5 6'}),sse=(a,b)=>p.P.reduce((s,[x,y])=>s+(y-a-b*x)**2,0);near(sse(p.a,p.b),p.sse);for(const d of [-.1,.1]){assert.ok(sse(p.a+d,p.b)>p.sse);assert.ok(sse(p.a,p.b+d)>p.sse)}near(p.r**2,1-p.sse/p.syy)}
 });
+test('The range of a mean and the best line match independent counts',()=>{
+ const n=x=>Number(x.replace('−','-').replace('± ','').split(' ')[0]);
+ for(let k=4;k<=100;k++){const r=rows('M04-07',k);let v=0;for(let i=0;i<k;i++)v+=100/k/k;assert.ok(Math.abs(n(r['Half-width'])-1.96*Math.sqrt(v))<.0051);assert.ok(Math.abs(n(r.From)+n(r.To)-408)<.011)}
+ // The five points again, with the line written as height at 0 plus slope.
+ const P=[[1,2],[2,3],[3,5],[4,6],[5,6]],S=b=>P.reduce((t,[x,y])=>t+(y-(4.4-3*b)-b*x)**2,0);for(let b=0;b<=20;b++){assert.ok(Math.abs(n(rows('M04-08',b/10)['Sum of all squares'])-S(b/10))<.0051);assert.ok(S(b/10)>=S(1.1)-1e-12)}
+});

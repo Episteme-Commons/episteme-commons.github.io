@@ -5930,6 +5930,375 @@
       }
     },
     {
+      "id": "M04-07",
+      "title": "Estimation, confidence intervals and testing",
+      "prerequisites": [
+        "M04-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 235,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "chance.estimate",
+        "chance.confidence",
+        "chance.null",
+        "chance.error-kinds"
+      ],
+      "revisited_concepts": [
+        "chance.sample",
+        "chance.central-limit"
+      ],
+      "source_ids": [
+        "openstax-interval",
+        "nist-limits",
+        "mit-statistics",
+        "openstax-clt",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "M04-07.point",
+          "action": "Estimate a value and judge the sample behind it.",
+          "level": "explain",
+          "evidence_task": "Name an estimate, its error and one weakness of a sample.",
+          "concept_ids": [
+            "chance.estimate"
+          ]
+        },
+        {
+          "id": "M04-07.range",
+          "action": "Find and read a confidence interval.",
+          "level": "apply",
+          "evidence_task": "Find one interval and say what it means.",
+          "concept_ids": [
+            "chance.confidence"
+          ]
+        },
+        {
+          "id": "M04-07.test",
+          "action": "Decide with a test and name both possible errors.",
+          "level": "apply",
+          "evidence_task": "Test one claim and name the two errors.",
+          "concept_ids": [
+            "chance.null",
+            "chance.error-kinds"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "MIT 18.05, statistics readings; OpenStax Introductory Statistics 2e, §8.1; NIST handbook, confidence limits; original examples and exercises; see docs/M04_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "You tested 20 parts. What do you know about the other 100 000?",
+        "explanation_ref": "src/lessons/m04-07.mdx",
+        "visual_model": "Interactive interval that shrinks with more data.",
+        "equations_and_assumptions": "Interval: mean ± factor × s/√n. z = (mean − claim)/(s/√n). p small: data fit badly to \"no effect\".",
+        "worked_example": "25 springs, mean 204 N, s = 10 N: 204 ± 4 N. The claim of 200 N sits at the edge.",
+        "exercises": [
+          {
+            "id": "m04-07.exercise.1",
+            "prompt": "16 wires break at 82 N on average, with a standard deviation of 6 N. Find the standard error and the 95% interval with the factor 2.13. The supplier promises 85 N. What do you think?",
+            "hints": [
+              "6/√16.",
+              "1.5 N; half-width 3.2 N."
+            ],
+            "solution": "82 ± 3.2 N, so 78.8 to 85.2 N. The promise 85 N is just inside, so it is not disproved. Test more wires. Mastery: standard error, interval and a careful sentence.",
+            "outcome_ids": [
+              "M04-07.range"
+            ]
+          },
+          {
+            "id": "m04-07.exercise.2",
+            "prompt": "An old process makes parts with 50.0 mm and σ = 0.6 mm. After a repair, 36 parts have the mean 50.25 mm. Test with the limit |z| > 1.96. Which error can you make with your decision?",
+            "hints": [
+              "Standard error 0.1 mm.",
+              "z = 2.5."
+            ],
+            "solution": "z = 0.25/0.1 = 2.5, so reject \"no change\". You could be wrong with a false alarm (first kind). Mastery: claim, z, decision and the right error.",
+            "outcome_ids": [
+              "M04-07.test"
+            ]
+          },
+          {
+            "id": "m04-07.exercise.3",
+            "prompt": "A colleague tests 10 pumps from one delivery and says: \"Our 5000 pumps live 12 000 h.\" Name three things that are missing.",
+            "hints": [
+              "Which pumps? How many? How exact?",
+              "Think of sample, spread, end of the test."
+            ],
+            "solution": "For example: pumps from other deliveries, the scatter or an interval, and what happened with pumps that still worked at the end. Mastery: three different gaps, one about how the sample was chosen.",
+            "outcome_ids": [
+              "M04-07.point"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m04-07.recall.1",
+            "prompt": "What is an estimate?",
+            "answer": "A value from a sample that stands for the unknown true value.",
+            "outcome_ids": [
+              "M04-07.point"
+            ]
+          },
+          {
+            "id": "m04-07.recall.2",
+            "prompt": "How large is the standard error of a mean?",
+            "answer": "s/√n.",
+            "outcome_ids": [
+              "M04-07.point"
+            ]
+          },
+          {
+            "id": "m04-07.recall.3",
+            "prompt": "What does 95% mean for an interval?",
+            "answer": "The method hits the true value in about 95 of 100 samples.",
+            "outcome_ids": [
+              "M04-07.range"
+            ]
+          },
+          {
+            "id": "m04-07.recall.4",
+            "prompt": "What is a p-value?",
+            "answer": "How likely such strange data are, if nothing changed.",
+            "outcome_ids": [
+              "M04-07.test"
+            ]
+          },
+          {
+            "id": "m04-07.recall.5",
+            "prompt": "What are errors of the first and second kind?",
+            "answer": "A false alarm and a miss.",
+            "outcome_ids": [
+              "M04-07.test"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a customer what \"204 ± 4 N, 95%\" means and what it does not mean. Mastery: sample, method, range of the mean, not of single parts.",
+        "limitations": "Random sample; independent values; nearly normal mean.",
+        "connection_ids": [
+          "edge.660",
+          "edge.661",
+          "edge.662",
+          "edge.663",
+          "edge.664",
+          "edge.665",
+          "edge.666"
+        ]
+      }
+    },
+    {
+      "id": "M04-08",
+      "title": "Regression, correlation and uncertainty",
+      "prerequisites": [
+        "M04-07",
+        "M04-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 235,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "chance.least-squares",
+        "chance.residual",
+        "chance.correlation",
+        "chance.uncertainty",
+        "chance.propagation"
+      ],
+      "revisited_concepts": [
+        "function.graph",
+        "chance.variance"
+      ],
+      "source_ids": [
+        "openstax-regression",
+        "nist-propagation",
+        "algebra-functions",
+        "mit-probability",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "M04-08.line",
+          "action": "Fit a straight line and check it.",
+          "level": "apply",
+          "evidence_task": "Fit a line to four points and look at the rests.",
+          "concept_ids": [
+            "chance.least-squares",
+            "chance.residual"
+          ]
+        },
+        {
+          "id": "M04-08.link",
+          "action": "Read a correlation and do not mistake it for a cause.",
+          "level": "explain",
+          "evidence_task": "Judge one claim with a large correlation.",
+          "concept_ids": [
+            "chance.correlation"
+          ]
+        },
+        {
+          "id": "M04-08.error",
+          "action": "Carry uncertainties into a result.",
+          "level": "apply",
+          "evidence_task": "Find the uncertainty of one calculated value.",
+          "concept_ids": [
+            "chance.uncertainty",
+            "chance.propagation"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Introductory Statistics 2e, §12.3; NIST handbook, propagation of error; original examples and exercises; see docs/M04_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Your points do not lie on a line. Which line do you draw?",
+        "explanation_ref": "src/lessons/m04-08.mdx",
+        "visual_model": "Interactive line with squares at each point.",
+        "equations_and_assumptions": "b = Sxy/Sxx, a = ȳ − b·x̄. r² = explained share. Products: add squares of (power × %).",
+        "worked_example": "Spring: 4 points, slope 2.1 N/mm. Volume of a rod: diameter counts twice.",
+        "exercises": [
+          {
+            "id": "m04-08.exercise.1",
+            "prompt": "Points (1, 2), (2, 4), (3, 5), (4, 9). Find the means, Sxx, Sxy, the slope and the start of the best line. Find all four rests and their sum.",
+            "hints": [
+              "Means 2.5 and 5.",
+              "Sxx = 5, Sxy = 11."
+            ],
+            "solution": "b = 2.2, a = −0.5. Rests: 0.3, 0.1, −1.1, 0.7. Sum 0. Mastery: means, both sums, line and the check that the rests cancel.",
+            "outcome_ids": [
+              "M04-08.line"
+            ]
+          },
+          {
+            "id": "m04-08.exercise.2",
+            "prompt": "In 40 towns, the number of fire engines at a fire and the damage have r = 0.8. A politician wants to send fewer engines. What do you answer? How much of the spread of the damage does a line explain?",
+            "hints": [
+              "What causes both?",
+              "r² = 0.64."
+            ],
+            "solution": "Large fires cause both more engines and more damage. The line explains 64% of the spread, but it does not show a cause. Mastery: third cause, r², and how you could test it.",
+            "outcome_ids": [
+              "M04-08.link"
+            ]
+          },
+          {
+            "id": "m04-08.exercise.3",
+            "prompt": "A resistance is R = U/I with U = 12.0 ± 0.24 V and I = 2.00 ± 0.06 A. Find R, its relative and absolute uncertainty. Which device do you replace first?",
+            "hints": [
+              "2% and 3%.",
+              "√(4 + 9)."
+            ],
+            "solution": "R = 6.00 Ω, 3.6%, so ±0.22 Ω. The ammeter brings 9 of 13 parts: replace it first. Mastery: percentages, squares, result with unit and the largest part.",
+            "outcome_ids": [
+              "M04-08.error"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m04-08.recall.1",
+            "prompt": "What does \"least squares\" mean?",
+            "answer": "The sum of the squared upright distances is as small as possible.",
+            "outcome_ids": [
+              "M04-08.line"
+            ]
+          },
+          {
+            "id": "m04-08.recall.2",
+            "prompt": "Through which point does the best line go?",
+            "answer": "Through the two means.",
+            "outcome_ids": [
+              "M04-08.line"
+            ]
+          },
+          {
+            "id": "m04-08.recall.3",
+            "prompt": "What does r² tell you?",
+            "answer": "The share of the spread of y that the line explains.",
+            "outcome_ids": [
+              "M04-08.link"
+            ]
+          },
+          {
+            "id": "m04-08.recall.4",
+            "prompt": "Why is correlation not a cause?",
+            "answer": "A third thing can move both, or it is chance.",
+            "outcome_ids": [
+              "M04-08.link"
+            ]
+          },
+          {
+            "id": "m04-08.recall.5",
+            "prompt": "How do uncertainties add up for a product?",
+            "answer": "Add the squares of the percentages, each times its power. Take the root.",
+            "outcome_ids": [
+              "M04-08.error"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you find a spring constant from ten measurements, and how sure you are. Mastery: points, line, rests, uncertainty with a unit.",
+        "limitations": "Straight relation; errors mainly in y; small independent errors.",
+        "connection_ids": [
+          "edge.667",
+          "edge.668",
+          "edge.669",
+          "edge.670",
+          "edge.671",
+          "edge.672",
+          "edge.673",
+          "edge.674",
+          "edge.675"
+        ]
+      }
+    },
+    {
       "id": "P02-01",
       "title": "Motion, velocity and acceleration",
       "prerequisites": [

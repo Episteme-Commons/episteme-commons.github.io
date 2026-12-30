@@ -8,7 +8,7 @@ class F0003Tests(unittest.TestCase):
         self.lesson=next(l for l in self.manifest["lessons"] if l["id"]=="F00-03")
     def test_existing_lab_slot_only(self):
         totals=validate(self.registry,self.atlas,self.manifest)
-        self.assertEqual((totals["core_slots"],totals["concepts"],totals["relationships"],totals["outcomes"]),(135,436,659,318))
+        self.assertEqual((totals["core_slots"],totals["concepts"],totals["relationships"],totals["outcomes"]),(135,445,675,324))
         self.assertEqual([x["id"] for x in self.manifest["lessons"] if x["authoring_type"]=="C"],["F00-03"])
         self.assertEqual(self.lesson["stage"],"authored")
         self.assertEqual(self.lesson["review"]["scientific_status"],"source-checked")

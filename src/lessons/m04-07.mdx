@@ -1,0 +1,67 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### From a few to all
+
+You test 25 springs. You want to know about 100 000. The mean of your 25 is an **estimate** of the true mean. It is near, but almost never equal.
+
+<Ask id="M04-07.q01" />
+
+How near? This depends on two things: how much single springs scatter (s), and how many you test (n). The **standard error** says how much the mean itself scatters:
+
+<Math tex={String.raw`\text{standard error}=\frac{s}{\sqrt n}`} display={true}/>
+
+**But first ask how the sample was chosen.** If you take only the first parts of the morning, more of them do not help. Chance must choose.
+
+### Say how sure you are
+
+One number hides the uncertainty. A **confidence interval** shows it:
+
+<Math tex={String.raw`\bar x\pm z\cdot\frac{s}{\sqrt n}`} display={true}/>
+
+For 95%, z = 1.96, so about 2. With few values, use a somewhat larger factor from the t table.
+
+<Ask id="M04-07.q02" />
+
+<Explore id="M04-07" />
+
+<Ask id="M04-07.q03" />
+
+**What does 95% mean?** If 100 people each take a new sample, about 95 of their intervals hit the true mean. You do not know if yours is one of them. It does **not** mean that 95% of the springs lie in the interval.
+
+### Test a claim
+
+Somebody says: "The new oil helps." Start with the opposite: **nothing changed**. This is the **null hypothesis**. Then ask: how strange are my data, if this is true?
+
+<Ask id="M04-07.q04" />
+
+<Math tex={String.raw`z=\frac{\text{measured mean}-\text{claimed mean}}{s/\sqrt n}`} display={true}/>
+
+<Ask id="M04-07.q05" />
+
+The **p-value** is the probability of data at least as strange as yours, if nothing changed. If it is below a limit that you chose **before** (often 5%), you reject the null hypothesis.
+
+You can be wrong in two ways:
+
+| | Nothing changed | Something changed |
+| --- | --- | --- |
+| You say "changed" | false alarm (first kind) | right |
+| You say "not shown" | right | miss (second kind) |
+
+"Not shown" does not mean "there is no effect". Perhaps you had too few data.
+
+### Worked engineering example
+
+A supplier promises springs with 200 N. You test 25 springs. Mean 204 N, s = 10 N. Is the promise wrong?
+
+1. **Standard error:** 10/√25 = 2 N.
+2. **Interval:** 25 values, so the t factor is 2.06. Half-width 2.06 × 2 = 4.1 N. The interval goes from **199.9 to 208.1 N**.
+3. **Test value:** (204 − 200)/2 = **2.0**, just below 2.06.
+4. **Decision:** 200 N is just inside. You cannot reject the promise at the 5% limit.
+
+The figure above uses 1.96, as if you knew the spread exactly. There, 25 springs just reject the promise. A result this close to the limit is no clear answer.
+
+**Does it matter?** A value just inside is no proof that all is fine. The best guess is still 204 N. If 4 N too much would hurt your machine, test 50 more springs. If it would not, stop here.
+
+For more, read [section 8.1 of Introductory Statistics 2e](https://openstax.org/books/introductory-statistics-2e/pages/8-1-a-single-population-mean-using-the-normal-distribution).

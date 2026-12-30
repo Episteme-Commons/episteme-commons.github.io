@@ -1,0 +1,88 @@
+---
+minutes: 50
+goals:
+  - Judge estimates from dependent or incomplete data.
+  - Say what an interval contains and what it hides.
+  - Avoid the usual abuse of tests.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Significant is not important
+
+z = (effect/σ)·√n. So with enough data, every tiny effect becomes "significant".
+
+| Effect | n | z |
+| --- | --- | --- |
+| 0.01σ | 100 | 0.1 |
+| 0.01σ | 1 000 000 | 10 |
+| 0.5σ | 9 | 1.5 |
+
+The last line is the opposite trap: a large effect, but too few data to show it. So always report the **size with an interval**, not only p.
+
+### Many tests, many false alarms
+
+10 useless ideas, each tested at 5%. At least one "works" with 1 − 0.95<sup>10</sup> = 40%.
+
+What helps:
+
+- Fix one main question before the test.
+- For k tests, use the limit 5%/k. This is simple and strict (Bonferroni).
+- Repeat the winner with new data.
+
+Looking each day and stopping at the first p &lt; 5% is the same mistake in time.
+
+<Ask id="M04-07.q58" />
+
+### Nothing failed. How safe is it?
+
+n parts, no failure. The upper 95% limit p follows from (1 − p)<sup>n</sup> = 0.05. For large n this is
+
+<Math tex={String.raw`p\approx\frac{3}{n}`} display={true}/>
+
+This is the **rule of three**. A reactor part that may fail once in a million demands cannot be proved by tests alone: you would need 3 million good tests. So engineers add analysis, reserves and several independent barriers.
+
+<Ask id="M04-07.q59" />
+
+### What the interval does not contain
+
+σ/√n holds only for independent values with random errors. It does not know:
+
+- **a wrong calibration.** It shifts all values together.
+- **copies.** 1000 values per second from a slow sensor are not 1000 pieces of information.
+- **missing cases.** The parts that you never got back.
+- **a wrong model.** You fitted a line to a curve.
+
+So write two numbers: random and systematic. Example: 5.00 ± 0.02 (random) ± 0.10 (calibration).
+
+### Two ways to think
+
+| | Frequentist | Bayesian |
+| --- | --- | --- |
+| The true value is | fixed, unknown | described by a probability |
+| 95% belongs to | the method | the value itself |
+| Needs a starting belief | no | yes, the prior |
+| Good for | routine tests, quality control | few data, old knowledge |
+
+With many data, both give nearly the same interval.
+
+### Show that two things are equal
+
+"No significant difference" can simply mean too few data. To show that a new weld is as good as the old one:
+
+1. Say which difference does not matter, for example 5 MPa.
+2. Measure and make an interval for the difference.
+3. The **whole** interval must lie between −5 and +5 MPa.
+
+For safety, turn the burden of proof around: the part is unsafe until the data show that it is safe.
+
+### Interview questions
+
+Answer aloud first.
+
+1. What does a p-value of 0.03 say, and what does it not say?
+2. You have a very small standard error and are still wrong. How?
+3. No failure in 300 tests. What can you promise?
+4. Why is it wrong to look at the data and stop when p is small?
+5. Which error is worse for a brake, and how do you set the limit?

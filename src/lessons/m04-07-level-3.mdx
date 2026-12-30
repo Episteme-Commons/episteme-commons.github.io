@@ -1,0 +1,70 @@
+---
+minutes: 65
+goals:
+  - Estimate rates and plan a sample for both errors.
+  - Build intervals for differences and pairs.
+  - Test means, shares and counts and find the miss rate.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Compare two means
+
+The variances of both means add up:
+
+<Math tex={String.raw`z=\frac{\bar x_1-\bar x_2}{\sqrt{s_1^2/n_1+s_2^2/n_2}}`} display={true}/>
+
+**Example 1.** s₁ = 4, s₂ = 3, each n = 25. The error of the difference is √(16/25 + 9/25) = 1. Means of 52.5 and 50 give z = 2.5: a real difference.
+
+With few values, use the t table with about n₁ + n₂ − 2 degrees of freedom.
+
+<Ask id="M04-07.q45" />
+
+**Pairs are better.** Measure the **same** part before and after. Take the difference for each part. Then you have one list with n values. The spread between the parts is gone.
+
+### Both errors in one picture
+
+<Diagram draw="trial" args={{m0:100,m1:103,s:1,c:101.645,names:'good / bad',xl:'test value',show:1}} caption="Right of the limit: 5% of the good ones are rejected. Left of it: 8.8% of the bad ones pass." />
+
+- α: false alarm. Depends on the **good** curve and the limit.
+- β: miss. Depends on the **bad** curve and the limit.
+- **Power** = 1 − β. This is the chance to find a real change.
+
+For the picture: z = (101.645 − 103)/1 = −1.355, so β = 8.8% and the power is 91%.
+
+<Ask id="M04-07.q46" />
+
+### Plan the sample
+
+You want to find a shift δ with false alarms α and misses β:
+
+<Math tex={String.raw`n=\left(\frac{(z_\alpha+z_\beta)\,\sigma}{\delta}\right)^2`} display={true}/>
+
+**Example 2.** δ = 0.4σ, α = 5% on one side (1.645), β = 10% (1.282): n = (2.927/0.4)² = 53.5, so 54.
+
+### Shares and rates
+
+**A claimed share.** The supplier says 5%. You find 14 of 200, so 7%. Use the claim for the error: √(0.05 × 0.95/200) = 1.54%. z = 2/1.54 = 1.30. This is not enough to reject.
+
+**A failure rate.** For a constant rate, the best estimate is
+
+<Math tex={String.raw`\hat\lambda=\frac{\text{number of failures}}{\text{all hours of all parts}}`} display={true}/>
+
+Parts that still run bring hours, but no failure.
+
+### Do counts fit a claim? The χ² test
+
+Compare the observed counts O with the expected counts E:
+
+<Math tex={String.raw`\chi^2=\sum\frac{(O-E)^2}{E}`} display={true}/>
+
+**Example 3.** 60 throws of a die: 14, 8, 9, 7, 12, 10. Expected: 10 each. χ² = (16 + 4 + 1 + 9 + 4 + 0)/10 = 3.4. With 6 − 1 = 5 degrees of freedom, the 5% limit is 11.1. The die looks fair.
+
+### What costs the marks
+
+- n parts: the mean scatters with σ/√n, not with σ.
+- 5% on one side is 1.645, on two sides 1.96.
+- "Fail to reject" is not "prove".
+- For a claimed share, use the claimed p in the error. For an interval, use your own p.
+- Dividing by n gives a σ² that is too small on average. Divide by n − 1.

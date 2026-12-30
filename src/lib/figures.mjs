@@ -980,6 +980,20 @@ function narrowMean(n){
  return {svg,label:'A wide dashed curve for single values and a narrow curve for the mean.',rows:[['Scatter of one value','10'],['Scatter of the mean',num(s,2)],['95% of the means lie within','± '+num(1.96*s,2)]],text:n===1?'One value: both curves are the same.':n<10?'The mean scatters less than one value.':'The curve gets narrower only slowly now. Four times the work halves the scatter.'};
 }
 
+function meanRange(n){
+ const h=19.6/Math.sqrt(n),X=v=>230+(v-200)*10,a=204-h,b=204+h,hit=a<=200;
+ let svg=line(20,190,440,190,'var(--ink)',3);for(const v of [185,190,195,200,205,210,215])svg+=line(X(v),190,X(v),197,'var(--ink)',2)+text(X(v),216,String(v));
+ svg+=line(X(200),50,X(200),190,'var(--warm)',3,'stroke-dasharray="6 5"')+text(X(200)-6,42,'promise: 200 N','end')+line(X(a).toFixed(1),120,X(b).toFixed(1),120,'var(--accent)',7)+line(X(a).toFixed(1),104,X(a).toFixed(1),136,'var(--accent)',4)+line(X(b).toFixed(1),104,X(b).toFixed(1),136,'var(--accent)',4)+`<circle cx="${X(204)}" cy="120" r="8" fill="var(--ink)"/>`+text(X(204)+6,86,'measured mean','start')+text(440,240,'force in N','end');
+ return {svg,label:'A level bar around a measured mean and an upright line for the promised value.',rows:[['Half-width','± '+num(h,2)+' N'],['From',num(a,2)+' N'],['To',num(b,2)+' N']],text:hit?'The promise lies inside the interval. You cannot say that it is wrong.':'The promise lies outside. Chance alone is a poor explanation now.'};
+}
+
+function bestLine(s){
+ const P=[[1,2],[2,3],[3,5],[4,6],[5,6]],X=x=>60+x*62,Y=y=>210-y*20,f=x=>4.4+s*(x-3);let sum=0,svg='';
+ for(const [x,y] of P){const e=y-f(x),q=Math.abs(e)*20;sum+=e*e;svg+=`<rect x="${X(x).toFixed(1)}" y="${Math.min(Y(y),Y(f(x))).toFixed(1)}" width="${q.toFixed(1)}" height="${q.toFixed(1)}" fill="var(--warm)" fill-opacity=".25" stroke="var(--warm)" stroke-width="2"/>`}
+ svg+=line(60,210,430,210,'var(--ink)',3)+line(60,210,60,20,'var(--ink)',3)+line(X(.5),Y(f(.5)).toFixed(1),X(5.5),Y(f(5.5)).toFixed(1),'var(--accent)',5);for(const [x,y] of P)svg+=`<circle cx="${X(x)}" cy="${Y(y)}" r="7" fill="var(--ink)"/>`;for(let x=1;x<=5;x++)svg+=text(X(x),232,String(x));
+ return {svg,label:'Five points, a line, and a square at each point.',rows:[['Sum of all squares',num(sum,2)],['Line','y = '+num(4.4-3*s,2)+' + '+num(s,1)+'·x']],text:Math.abs(s-1.1)<.01?'This is the best line. No other slope has smaller squares.':s<1.1?'The line is too flat. Make it steeper.':'The line is too steep. Make it flatter.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1081,6 +1095,8 @@ export const figures={
  'M04-03':{title:'Find the special directions of A = (3, 1; 1, 3)',control:'Angle of x',min:0,max:180,step:5,start:10,unit:'°',draw:turnArrow},
  'M04-04':{title:'How many alarms are true?',control:'Bad parts',min:1,max:60,step:1,start:2,unit:' %',draw:alarms},
  'M04-05':{title:'Bad parts in a box of 10',control:'Chance of a bad part',min:2,max:50,step:2,start:10,unit:' %',draw:badParts},
- 'M04-06':{title:'The mean of many values',control:'Number of values',min:1,max:50,step:1,start:1,unit:'',draw:narrowMean}
+ 'M04-06':{title:'The mean of many values',control:'Number of values',min:1,max:50,step:1,start:1,unit:'',draw:narrowMean},
+ 'M04-07':{title:'What does a mean of 204 N tell you?',control:'Number of tested springs',min:4,max:100,step:1,start:9,unit:'',draw:meanRange},
+ 'M04-08':{title:'Find the best line',control:'Slope of the line',min:0,max:2,step:.1,start:.3,unit:'',draw:bestLine}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');
