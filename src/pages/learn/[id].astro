@@ -17,7 +17,7 @@ if(authored&&(!content||!ArticleBody))throw new Error('Authored lesson lacks a r
 const index=pilotLessons.findIndex(l=>l.id===lesson.id);
 const prev=pilotLessons[index-1],next=pilotLessons[index+1];
 const edges=relationships.filter(e=>lesson.introduced_concepts.includes(e.from)||lesson.introduced_concepts.includes(e.to));
-const reviewRecord=lesson.id==='F00-03'?'G5_F00-03_REVIEW.md':lesson.id==='F00-01'?'G4_F00-01_REVIEW.md':lesson.id>'M01-02'?'M01_LESSONS_REVIEW.md':'G6_PILOT_REVIEW.md';
+const reviewRecord=lesson.id==='F00-03'?'G5_F00-03_REVIEW.md':lesson.id==='F00-01'?'G4_F00-01_REVIEW.md':lesson.id>'M01-06'?'M01_M03_LESSONS_REVIEW.md':lesson.id>'M01-02'?'M01_LESSONS_REVIEW.md':'G6_PILOT_REVIEW.md';
 const videos={
  'F00-01':['Lt3FuRpQNmE','Observation vs Inference','Liz Meredith'],
  'F00-02':['DN2KGkJBq9c','Converting units','The Organic Chemistry Tutor'],
@@ -27,7 +27,12 @@ const videos={
  'M01-03':['92U67CUy9Gc','Direct and inverse variation','Khan Academy'],
  'M01-04':['eTSVTTg_QZ4','Rearrange formulas to isolate specific variables','Khan Academy'],
  'M01-05':['V7H1oUHXPkg','Solving linear systems by substitution','Khan Academy'],
- 'M01-06':['trdbaV4TaAo','Introduction to scientific notation','Khan Academy']
+ 'M01-06':['trdbaV4TaAo','Introduction to scientific notation','Khan Academy'],
+ 'M01-07':['cEvgcoyZvB4','Logarithm fundamentals','3Blue1Brown'],
+ 'M01-08':['i8THsl3AYFI','Formula for a finite geometric series','Khan Academy'],
+ 'M03-01':['kfF40MiS7zA','Limits, L’Hôpital’s rule and epsilon delta definitions','3Blue1Brown'],
+ 'M03-02':['9vKqVkMQHKk','The paradox of the derivative','3Blue1Brown'],
+ 'M03-03':['S0_qX4VJhMQ','Derivative formulas through geometry','3Blue1Brown']
 };
 const video=videos[lesson.id];
 const steps=[['lesson','Learn'],['exercises','Practice'],['recall','Recall'],['oral','Interview']];

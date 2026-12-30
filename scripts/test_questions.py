@@ -31,6 +31,36 @@ def tens(x):
     if x != 1: raise ValueError('not a power of ten')
     return F(n)
 
+def repeat(x, n, step):
+    if F(n).denominator != 1: raise ValueError('whole steps only')
+    for _ in range(int(n)): x = step(x)
+    return F(x)
+
+def count_halvings(x):
+    n = 0
+    while x > 1: n, x = n + 1, F(x) / 2
+    return n
+
+def long_sum(first, ratio):
+    """Adds 80 terms, then removes the tiny remainder."""
+    return sum(first * ratio**k for k in range(80)).limit_denominator(1000)
+
+def near(f, c):
+    """A limit from values very close to c on both sides."""
+    h = F(1, 10**9)
+    return ((f(c + h) + f(c - h)) / 2).limit_denominator(1000)
+
+def slope(f, x):
+    return near(lambda t: (f(t) - f(x)) / (t - x), x)
+
+def flat(f):
+    """Where the slope of a quadratic is zero."""
+    return line_root(lambda x: slope(f, x))
+
+def best(f, end):
+    """The largest value over quarter steps from 0 to the end."""
+    return max(f(F(k, 4)) for k in range(int(end * 4) + 1))
+
 SOLUTIONS = {
     'F00-02.q02': lambda a: a / CM,
     'F00-02.q03': lambda a: a / CM**2,
@@ -116,6 +146,56 @@ SOLUTIONS = {
     'M01-06.q20': lambda a: a * 10**9 / 10**6,
     'M01-06.q23': lambda a: a * a * a,
     'M01-06.q24': lambda a: F(math.isqrt(int(a * a))),
+    # M01-07, M01-08 and M03: repeated steps, term-by-term sums and numerical slopes.
+    'M01-07.q01': lambda a, b: repeat(a, b, lambda x: x + x),
+    'M01-07.q02': lambda a: tens(F(10)**int(a)),
+    'M01-07.q04': lambda a: a * count_halvings(8),
+    'M01-07.q06': lambda a: repeat(F(200), 2, lambda p: p - p * a / 100),
+    'M01-07.q07': lambda a, b: repeat(a, F(12) / b, lambda x: x + x),
+    'M01-07.q08': lambda a, b: repeat(a, 0, lambda x: x * b),
+    'M01-07.q14': lambda a: F(count_halvings(2**int(a))),
+    'M01-07.q15': lambda a: repeat(F(1), a, lambda x: x * 10),
+    'M01-07.q16': lambda a, b: tens(F(10)**int(a) * F(10)**int(b)),
+    'M01-07.q17': lambda a: tens((F(10)**int(a))**3),
+    'M01-07.q23': lambda a: repeat(F(1), a / 10, lambda x: x * 10),
+    'M01-07.q24': lambda a: a * 5 / count_halvings(2**int(a)),
+    'M01-08.q01': lambda a, b: repeat(a, 9, lambda x: x + b),
+    'M01-08.q04': lambda a: 1 + a / 100 + a / 100,
+    'M01-08.q06': lambda a: F(sum(range(1, int(a) + 1))),
+    'M01-08.q07': lambda a, b, c: sum(b + (c - b) * k / (a - 1) for k in range(int(a))),
+    'M01-08.q08': lambda a, b: repeat(a, 3, lambda x: x * b),
+    'M01-08.q09': lambda a: long_sum(a, F(1, 2)),
+    'M01-08.q10': lambda a: long_sum(a, F(1, 5)),
+    'M01-08.q11': lambda a: repeat(a, 3, lambda x: x / 2),
+    'M01-08.q15': lambda a: slope(lambda x: x * x, F(1)) * a,
+    'M01-08.q16': lambda a: slope(lambda x: x**3, F(1)) * a,
+    'M01-08.q17': lambda a: 1 + a / 100 / slope(lambda x: x * x, F(1)),
+    'M01-08.q18': lambda a: 1 + a / 100 * slope(lambda x: 1 / x, F(1)),
+    'M03-01.q02': lambda a: (2 * a - F('0.01') + 2 * a + F('0.01')) / 2,
+    'M03-01.q03': lambda a: near(lambda x: (x * x - a * a) / (x - a), a),
+    'M03-01.q06': lambda a, b, c: b,
+    'M03-01.q14': lambda a, b: near(lambda x: a * x + b, F(2)),
+    'M03-01.q15': lambda a: near(lambda x: (x * x + a * x) / x, F(0)),
+    'M03-01.q16': lambda a: near(lambda h: ((a + h)**2 - a * a) / h, F(0)),
+    'M03-01.q17': lambda a, b: ((a * 10**15 + 5) / (b * 10**15 + 1)).limit_denominator(1000),
+    'M03-02.q01': lambda a, b: b / 3 - a / 3,
+    'M03-02.q05': lambda a, b, c: b + c * ((a + F('0.1')) - a),
+    'M03-02.q06': lambda a: (a + 1)**2 - a**2,
+    'M03-02.q07': lambda a: slope(lambda t: t * t, a),
+    'M03-02.q08': lambda a: ((a + F('0.1'))**2 - a**2) / F('0.1'),
+    'M03-02.q09': lambda a, b: (b - a) * 5,
+    'M03-02.q15': lambda a: -a * F('0.5'),
+    'M03-02.q27': lambda a, b, c: line_root(lambda y: (b - y) - c * a),
+    'M03-03.q01': lambda a, b: slope(lambda x: x**int(a), b),
+    'M03-03.q04': lambda a: flat(lambda x: x * x - 2 * a * x + 30),
+    'M03-03.q06': lambda a: slope(lambda x: a * x**3, F(2)),
+    'M03-03.q07': lambda a, b: slope(lambda t: a * t * t + b * t, F(3)),
+    'M03-03.q08': lambda a: slope(lambda x: a / x, F(2)),
+    'M03-03.q15': lambda a: best(lambda x: x * (a / 2 - x), a / 2),
+    'M03-03.q16': lambda a: flat(lambda t: 20 * a * t - 5 * t * t),
+    'M03-03.q17': lambda a: best(lambda n: 2 * a * n - n * n, 2 * a),
+    'M03-03.q18': lambda a: best(lambda x: x * x - 2 * x, a),
+    'M03-03.q23': lambda a: min((F(k, 4) for k in range(1, 200)), key=lambda x: x + a * a / x),
 }
 # (M, L, T, Θ) exponents worked out from definitions.
 def mul(*xs): return tuple(sum(c) for c in zip(*xs))

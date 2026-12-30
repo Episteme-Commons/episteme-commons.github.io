@@ -2,7 +2,7 @@ import {test,expect,type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 import {view,show} from '../src/lib/questions.mjs';
-const lessons=['F00-01','F00-02','F00-03','M01-01','M01-02','M01-03','M01-04','M01-05','M01-06'];
+const lessons=['F00-01','F00-02','F00-03','M01-01','M01-02','M01-03','M01-04','M01-05','M01-06','M01-07','M01-08','M03-01','M03-02','M03-03'];
 const banks=lessons.map(id=>JSON.parse(fs.readFileSync('curriculum/questions/'+id.toLowerCase()+'.json','utf8')));
 const find=(id:string)=>banks.flatMap(b=>b.questions).find((q:any)=>q.id===id);
 const record=(page:Page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('episteme.questions.v1')??'null'));
@@ -59,7 +59,7 @@ test('a topic: fail, get new questions, pass, retry misses, sit the exam',async(
  await expect(page.locator('[data-summary]')).toContainText('Topic completed');expect((await study(page)).completed).toEqual(['F00-02']);
  await expect(page.getByRole('link',{name:/^Next: Dimensions/})).toBeVisible();
  // Missed questions wait until tomorrow, then clear after two right answers.
- await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('1 of 9 topics completed');
+ await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('1 of 14 topics completed');
  await expect(page.locator('[data-retry-count]')).toHaveText('0 due · 4 later');await expect(page.locator('.journal-entry')).toHaveCount(3);
  await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('episteme.questions.v1')!);s.missed=s.missed.slice(0,1).map((m:any)=>({...m,due:m.due-1,streak:1}));localStorage.setItem('episteme.questions.v1',JSON.stringify(s))});
  await page.reload();const box=page.locator('[data-retry-box]');
@@ -87,7 +87,7 @@ test('exam draws evenly from completed topics and submits itself',async({page})=
  await complete(page);await page.clock.install({time:new Date('2027-01-05T09:00:00')});
  await page.goto('/exam/');await page.getByText('100 questions').click();await page.getByRole('button',{name:'Start the clock'}).click();
  await expect(page.locator('[data-time]')).toContainText(/^(120:00|119:5\d) left$/);
- const items=(await record(page)).exam.items;expect(items).toHaveLength(100);for(const id of lessons)expect([11,12]).toContain(items.filter((i:any)=>i.id.startsWith(id)).length);
+ const items=(await record(page)).exam.items;expect(items).toHaveLength(100);for(const id of lessons)expect([7,8]).toContain(items.filter((i:any)=>i.id.startsWith(id)).length);
  await fill(page,items[0],'right',true);await page.getByRole('button',{name:'Mark to revisit'}).click();
  await page.clock.runFor(60000);await page.reload();
  await expect(page.getByRole('button',{name:'Question 1, answered, marked to revisit'})).toBeVisible();await expect(page.locator('[data-time]')).toContainText(/^11[89]:/);

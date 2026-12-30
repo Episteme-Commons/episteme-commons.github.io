@@ -37,7 +37,27 @@ const cards={
  'M01-06':['A steel sheet is 0.8 mm thick. Which value is the same thickness in metres?',[
  ['8 × 10⁻³ m','That is 8 mm, ten times too thick. Write 0.8 as 8 × 10⁻¹ first.'],
  ['8 × 10⁻⁴ m','Yes. 0.8 mm is 8 × 10⁻¹ mm, and one millimetre is 10⁻³ m. The exponents add to −4.'],
- ['0.8 × 10³ m','That is 800 m. A millimetre is smaller than a metre, so the exponent must be negative.']],1]
+ ['0.8 × 10³ m','That is 800 m. A millimetre is smaller than a metre, so the exponent must be negative.']],1],
+ 'M01-07':['A sheet 0.1 mm thick doubles its thickness with every fold. How thick is it after 10 folds?',[
+ ['About 1 mm','That adds 0.1 mm for each fold. Doubling multiplies instead: 0.2, 0.4, 0.8 …'],
+ ['About 2 mm','That doubles only once in total. Double again for every fold.'],
+ ['About 10 cm','Yes. Ten doublings multiply by 1024, so 0.1 mm becomes about 102 mm.']],2],
+ 'M01-08':['You walk 1 m, then ½ m, then ¼ m, and always half as far as before. Where do you end up?',[
+ ['As far as you like','Each step covers only half of the gap to one certain point. Which point is it?'],
+ ['Ever closer to 2 m','Yes. After every step, the gap to 2 m is as long as the last step. It shrinks but never closes.'],
+ ['At exactly 1.5 m','You are already there after two steps, and the next step takes you further.']],1],
+ 'M03-01':['A rule gives no value at x = 2. Close to 2, it gives 3.9, 3.99 and 4.01. What does the rule approach there?',[
+ ['0, since there is no value','A missing value is not zero. Look at the values close by.'],
+ ['4','Yes. The values on both sides head for 4, even though the point itself is missing.'],
+ ['Nothing at all','The point is missing, but the values around it follow a clear pattern.']],1],
+ 'M03-02':['A car is 0 m, 20 m and 80 m from the start after 0 s, 2 s and 4 s. What did its speedometer show at 2 s?',[
+ ['10 m/s','That is the average over the first two seconds. The car was speeding up.'],
+ ['30 m/s','That is the average over the next two seconds, when the car was already faster.'],
+ ['These readings cannot tell exactly','Yes. If the car speeds up steadily, the answer lies between 10 and 30 m/s. Readings closer to 2 s would narrow it down.']],2],
+ 'M03-03':['Cut equal squares from the corners of a 12 cm sheet and fold up the sides. Which cut gives the largest box?',[
+ ['1 cm','The base is 10 cm × 10 cm, but the box is low: 100 cm³. Try a little more.'],
+ ['2 cm','Yes. The base is 8 cm × 8 cm, which gives 128 cm³. Calculus shows that no other cut beats it.'],
+ ['3 cm','The box is higher, but its base shrinks to 6 cm × 6 cm: 108 cm³.']],1]
 };
 const [question,options,correct]=cards[id];
 ---

@@ -145,6 +145,110 @@
       "locator": "§1.1 The Scope and Scale of Physics",
       "url": "https://openstax.org/books/university-physics-volume-1/pages/1-1-the-scope-and-scale-of-physics",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-logarithms",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§6.3 Logarithmic Functions",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/6-3-logarithmic-functions",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-log-rules",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§6.5 Logarithmic Properties",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/6-5-logarithmic-properties",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-growth",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "Chapter 6 Key Concepts; exponential functions and models",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/6-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-series",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§9.4 Series and Their Notations",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/9-4-series-and-their-notations",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-sequences",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "Chapter 9 Key Concepts; sequences and the binomial theorem",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/9-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-limits",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "§2.2 The Limit of a Function",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-continuity",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "§2.4 Continuity",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/2-4-continuity",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-derivative",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "§3.1 Defining the Derivative",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-derivative-function",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "§3.2 The Derivative as a Function",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-rules",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "Chapter 3 Key Concepts; differentiation rules and rates of change",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-chain",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "§3.6 The Chain Rule",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-extrema",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "Chapter 4 Key Concepts; maxima, minima and derivative tests",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-optimisation",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "§4.7 Applied Optimization Problems",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -562,6 +666,196 @@
       "definition": "The nearest power of ten to a value, used to compare sizes and check results.",
       "source_ids": [
         "physics-scale"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "growth.exponential",
+      "title": "Exponential function",
+      "lesson_id": "M01-07",
+      "definition": "A function y = A·bˣ with a positive base b ≠ 1: equal steps in x multiply y by equal factors.",
+      "source_ids": [
+        "algebra-growth"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "growth.logarithm",
+      "title": "Logarithm",
+      "lesson_id": "M01-07",
+      "definition": "The exponent to which a base must be raised to give a positive number.",
+      "source_ids": [
+        "algebra-logarithms"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "growth.log-rules",
+      "title": "Logarithm rules",
+      "lesson_id": "M01-07",
+      "definition": "Logarithms turn products into sums, quotients into differences and powers into factors.",
+      "source_ids": [
+        "algebra-log-rules"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "growth.half-life",
+      "title": "Half-life",
+      "lesson_id": "M01-07",
+      "definition": "The time in which an exponentially decaying quantity falls to half, wherever you start.",
+      "source_ids": [
+        "algebra-growth"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "series.sequence",
+      "title": "Arithmetic and geometric sequences",
+      "lesson_id": "M01-08",
+      "definition": "Ordered lists in which each term adds a constant to the one before, or multiplies it by a constant ratio.",
+      "source_ids": [
+        "algebra-sequences"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "series.sum",
+      "title": "Series",
+      "lesson_id": "M01-08",
+      "definition": "The sum of the terms of a sequence.",
+      "source_ids": [
+        "algebra-series"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "series.convergence",
+      "title": "Convergent geometric series",
+      "lesson_id": "M01-08",
+      "definition": "A geometric series with ratio between −1 and 1, whose partial sums approach a/(1 − r).",
+      "source_ids": [
+        "algebra-series"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "series.small-change",
+      "title": "Small-change approximation",
+      "lesson_id": "M01-08",
+      "definition": "For small x and small nx, (1 + x)ⁿ is close to 1 + nx, because terms with higher powers of x are much smaller.",
+      "source_ids": [
+        "algebra-sequences"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "limit.limit",
+      "title": "Limit",
+      "lesson_id": "M03-01",
+      "definition": "The number that f(x) approaches as x approaches a point, regardless of the value at the point.",
+      "source_ids": [
+        "calculus-limits"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "limit.one-sided",
+      "title": "One-sided limit",
+      "lesson_id": "M03-01",
+      "definition": "The limit when x approaches a point from one side only. The two-sided limit exists when both exist and agree.",
+      "source_ids": [
+        "calculus-limits"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "limit.continuity",
+      "title": "Continuity",
+      "lesson_id": "M03-01",
+      "definition": "A function is continuous at a point when its value there exists and equals its limit there.",
+      "source_ids": [
+        "calculus-continuity"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "derivative.average-rate",
+      "title": "Average rate of change",
+      "lesson_id": "M03-02",
+      "definition": "The change in output divided by the change in input over an interval; the slope of a secant.",
+      "source_ids": [
+        "calculus-derivative"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "derivative.derivative",
+      "title": "Derivative",
+      "lesson_id": "M03-02",
+      "definition": "The limit of the average rate of change as the interval shrinks to zero; the slope of the tangent.",
+      "source_ids": [
+        "calculus-derivative"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "derivative.linear-estimate",
+      "title": "Tangent estimate",
+      "lesson_id": "M03-02",
+      "definition": "The estimate f(x + h) ≈ f(x) + f′(x)h for small h.",
+      "source_ids": [
+        "calculus-rules"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "derivative.differentiability",
+      "title": "Differentiability",
+      "lesson_id": "M03-02",
+      "definition": "A function is differentiable at a point when its derivative exists there. It is then also continuous there.",
+      "source_ids": [
+        "calculus-derivative-function"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "derivative.rules",
+      "title": "Differentiation rules",
+      "lesson_id": "M03-03",
+      "definition": "Rules for powers, sums, products and quotients that replace repeated use of the limit.",
+      "source_ids": [
+        "calculus-rules"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "derivative.chain-rule",
+      "title": "Chain rule",
+      "lesson_id": "M03-03",
+      "definition": "The derivative of a function inside a function is the product of the outer and the inner rate.",
+      "source_ids": [
+        "calculus-chain"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "derivative.critical-point",
+      "title": "Critical point",
+      "lesson_id": "M03-03",
+      "definition": "A point inside the range where the derivative is zero or does not exist; a candidate for an extreme value.",
+      "source_ids": [
+        "calculus-extrema"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "derivative.optimisation",
+      "title": "Optimisation",
+      "lesson_id": "M03-03",
+      "definition": "Finding the largest or smallest value of a quantity by comparing critical points and ends of the allowed range.",
+      "source_ids": [
+        "calculus-optimisation"
       ],
       "scientific_status": "draft"
     }
@@ -1153,6 +1447,289 @@
       "source_ids": [
         "si-9",
         "algebra-exponents"
+      ]
+    },
+    {
+      "id": "edge.052",
+      "from": "power.exponent",
+      "to": "growth.exponential",
+      "type": "prerequisite_for",
+      "reason": "Repeated multiplication by a factor is written as a power with a variable exponent.",
+      "conditions": "The base is positive and not 1.",
+      "source_ids": [
+        "algebra-exponents",
+        "algebra-growth"
+      ]
+    },
+    {
+      "id": "edge.053",
+      "from": "function.mapping",
+      "to": "growth.exponential",
+      "type": "prerequisite_for",
+      "reason": "An exponential assigns one output to each real exponent.",
+      "conditions": "Real inputs and a positive base.",
+      "source_ids": [
+        "algebra-functions",
+        "algebra-growth"
+      ]
+    },
+    {
+      "id": "edge.054",
+      "from": "growth.exponential",
+      "to": "growth.logarithm",
+      "type": "prerequisite_for",
+      "reason": "A logarithm reverses an exponential with the same base.",
+      "conditions": "Only positive numbers have real logarithms.",
+      "source_ids": [
+        "algebra-logarithms",
+        "algebra-growth"
+      ]
+    },
+    {
+      "id": "edge.055",
+      "from": "growth.logarithm",
+      "to": "growth.log-rules",
+      "type": "prerequisite_for",
+      "reason": "Logarithms are exponents, so they follow the rules of exponents.",
+      "conditions": "All inputs must be positive. There is no such rule for sums.",
+      "source_ids": [
+        "algebra-log-rules"
+      ]
+    },
+    {
+      "id": "edge.056",
+      "from": "growth.exponential",
+      "to": "growth.half-life",
+      "type": "prerequisite_for",
+      "reason": "Equal factors in equal times give one fixed time for each halving.",
+      "conditions": "The rate of loss must stay proportional to what is left.",
+      "source_ids": [
+        "algebra-growth"
+      ]
+    },
+    {
+      "id": "edge.057",
+      "from": "growth.logarithm",
+      "to": "power.magnitude",
+      "type": "relates_to",
+      "reason": "The base-10 logarithm of a value gives its place on a scale of powers of ten.",
+      "conditions": "For positive values.",
+      "source_ids": [
+        "algebra-logarithms",
+        "physics-scale"
+      ]
+    },
+    {
+      "id": "edge.058",
+      "from": "algebra.expression",
+      "to": "series.sequence",
+      "type": "prerequisite_for",
+      "reason": "A formula in n gives any term of a sequence directly.",
+      "conditions": "Count steps from the first term, so n − 1 of them.",
+      "source_ids": [
+        "algebra-sequences",
+        "algebra-real"
+      ]
+    },
+    {
+      "id": "edge.059",
+      "from": "series.sequence",
+      "to": "series.sum",
+      "type": "prerequisite_for",
+      "reason": "A series adds the terms of a sequence.",
+      "conditions": "State where the sum starts and ends.",
+      "source_ids": [
+        "algebra-sequences",
+        "algebra-series"
+      ]
+    },
+    {
+      "id": "edge.060",
+      "from": "series.sum",
+      "to": "series.convergence",
+      "type": "prerequisite_for",
+      "reason": "The sum of infinitely many terms is what the partial sums approach.",
+      "conditions": "For a geometric series, only if the ratio lies between −1 and 1.",
+      "source_ids": [
+        "algebra-series"
+      ]
+    },
+    {
+      "id": "edge.061",
+      "from": "power.exponent",
+      "to": "series.small-change",
+      "type": "prerequisite_for",
+      "reason": "Expanding a power of 1 + x shows which parts are small.",
+      "conditions": "Both x and nx must be small.",
+      "source_ids": [
+        "algebra-exponents",
+        "algebra-sequences"
+      ]
+    },
+    {
+      "id": "edge.062",
+      "from": "growth.exponential",
+      "to": "series.sequence",
+      "type": "relates_to",
+      "reason": "A geometric sequence is an exponential taken at whole steps.",
+      "conditions": "The common ratio must be positive to match an exponential function.",
+      "source_ids": [
+        "algebra-growth",
+        "algebra-sequences"
+      ]
+    },
+    {
+      "id": "edge.063",
+      "from": "function.mapping",
+      "to": "limit.limit",
+      "type": "prerequisite_for",
+      "reason": "A limit describes the outputs of a function near an input.",
+      "conditions": "The function must be defined close to the point, not necessarily at it.",
+      "source_ids": [
+        "algebra-functions",
+        "calculus-limits"
+      ]
+    },
+    {
+      "id": "edge.064",
+      "from": "limit.limit",
+      "to": "limit.one-sided",
+      "type": "relates_to",
+      "reason": "A two-sided limit exists when both one-sided limits exist and agree.",
+      "conditions": "At a point with allowed inputs on both sides.",
+      "source_ids": [
+        "calculus-limits"
+      ]
+    },
+    {
+      "id": "edge.065",
+      "from": "limit.limit",
+      "to": "limit.continuity",
+      "type": "prerequisite_for",
+      "reason": "Continuity compares the limit with the value at the point.",
+      "conditions": "The value, the limit and their equality are all needed.",
+      "source_ids": [
+        "calculus-limits",
+        "calculus-continuity"
+      ]
+    },
+    {
+      "id": "edge.066",
+      "from": "limit.limit",
+      "to": "series.convergence",
+      "type": "relates_to",
+      "reason": "The sum of an infinite series is the limit of its partial sums.",
+      "conditions": "Here for geometric series only.",
+      "source_ids": [
+        "calculus-limits",
+        "algebra-series"
+      ]
+    },
+    {
+      "id": "edge.067",
+      "from": "derivative.average-rate",
+      "to": "derivative.derivative",
+      "type": "prerequisite_for",
+      "reason": "The derivative is the limit of average rates over shrinking intervals.",
+      "conditions": "The limit must exist.",
+      "source_ids": [
+        "calculus-derivative"
+      ]
+    },
+    {
+      "id": "edge.068",
+      "from": "limit.limit",
+      "to": "derivative.derivative",
+      "type": "prerequisite_for",
+      "reason": "The derivative is defined by a limit of a quotient of the form 0/0.",
+      "conditions": "The interval h is never zero in the quotient.",
+      "source_ids": [
+        "calculus-limits",
+        "calculus-derivative"
+      ]
+    },
+    {
+      "id": "edge.069",
+      "from": "limit.continuity",
+      "to": "derivative.differentiability",
+      "type": "prerequisite_for",
+      "reason": "A function must be continuous at a point to have a derivative there.",
+      "conditions": "Continuity is needed but not enough: a corner has no derivative.",
+      "source_ids": [
+        "calculus-continuity",
+        "calculus-derivative-function"
+      ]
+    },
+    {
+      "id": "edge.070",
+      "from": "derivative.derivative",
+      "to": "derivative.linear-estimate",
+      "type": "prerequisite_for",
+      "reason": "The tangent stands in for the curve close to the point.",
+      "conditions": "Good for small steps only.",
+      "source_ids": [
+        "calculus-derivative",
+        "calculus-rules"
+      ]
+    },
+    {
+      "id": "edge.071",
+      "from": "derivative.linear-estimate",
+      "to": "series.small-change",
+      "type": "relates_to",
+      "reason": "1 + nx is the tangent estimate of (1 + x)ⁿ at x = 0.",
+      "conditions": "For small x.",
+      "source_ids": [
+        "calculus-rules",
+        "algebra-sequences"
+      ]
+    },
+    {
+      "id": "edge.072",
+      "from": "derivative.derivative",
+      "to": "derivative.rules",
+      "type": "prerequisite_for",
+      "reason": "Each rule is the result of taking the limit once for a general pattern.",
+      "conditions": "The functions must be differentiable at the point.",
+      "source_ids": [
+        "calculus-derivative",
+        "calculus-rules"
+      ]
+    },
+    {
+      "id": "edge.073",
+      "from": "derivative.rules",
+      "to": "derivative.chain-rule",
+      "type": "relates_to",
+      "reason": "The chain rule extends the basic rules to a function inside a function.",
+      "conditions": "Both functions must be differentiable at the points used.",
+      "source_ids": [
+        "calculus-rules",
+        "calculus-chain"
+      ]
+    },
+    {
+      "id": "edge.074",
+      "from": "derivative.derivative",
+      "to": "derivative.critical-point",
+      "type": "prerequisite_for",
+      "reason": "A maximum or minimum inside the range can only occur where the slope is zero or missing.",
+      "conditions": "A critical point is a candidate, not a proof.",
+      "source_ids": [
+        "calculus-derivative",
+        "calculus-extrema"
+      ]
+    },
+    {
+      "id": "edge.075",
+      "from": "derivative.critical-point",
+      "to": "derivative.optimisation",
+      "type": "prerequisite_for",
+      "reason": "Comparing critical points and ends gives the best value.",
+      "conditions": "For a continuous function on a closed interval.",
+      "source_ids": [
+        "calculus-extrema",
+        "calculus-optimisation"
       ]
     }
   ]

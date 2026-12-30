@@ -24,3 +24,13 @@ test('carts meet where both equations hold, and never at equal or lower speed',(
 test('powers of ten are written out correctly',()=>{
  for(let n=-10;n<=7;n++)assert.equal(Number(rows('M01-06',n)['Written out'].replace(/ m$/,'').replaceAll(' ','')),Number('1e'+n));
 });
+test('decay, series, limit, secant and box match independent values',()=>{
+ for(const n of [0,1,3,5])assert.equal(rows('M01-07',n).Left,+(100/2**n).toFixed(1)+'%');
+ let sum=0;for(let n=1;n<=8;n++){sum+=1/2**(n-1);assert.equal(rows('M01-08',n).Total,String(+sum.toFixed(4)))}
+ assert.deepEqual(Object.values(rows('M03-01',2)),['f(1.9) = 3.9','f(2.1) = 4.1','No value']);
+ [2,1.5,1,.5,.1,.01].forEach((h,i)=>assert.equal(Number(rows('M03-02',i).Slope),+(((1+h)**2-1)/h).toFixed(2)));
+ // The largest volume over a fine grid is at a 2 cm cut.
+ const V=x=>x*(12-2*x)**2;let best=0;for(let x=0;x<=6;x+=.01)if(V(x)>V(best))best=x;
+ assert.ok(Math.abs(best-2)<.011);assert.equal(rows('M03-03',2).Volume,'128 cm³');
+ for(const x of [1,2,3.5])assert.ok(Math.abs(Number(rows('M03-03',x).Slope.replace(' cm²','').replace('−','-'))-(V(x+1e-5)-V(x-1e-5))/2e-5)<.06);
+});

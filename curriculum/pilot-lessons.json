@@ -1659,6 +1659,924 @@
           "edge.051"
         ]
       }
+    },
+    {
+      "id": "M01-07",
+      "title": "Exponential and logarithmic functions",
+      "prerequisites": [
+        "M01-02",
+        "M01-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 55,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "growth.exponential",
+        "growth.logarithm",
+        "growth.log-rules",
+        "growth.half-life"
+      ],
+      "revisited_concepts": [
+        "power.exponent",
+        "function.mapping"
+      ],
+      "source_ids": [
+        "algebra-growth",
+        "algebra-logarithms",
+        "algebra-log-rules",
+        "algebra-exponents",
+        "algebra-functions"
+      ],
+      "outcomes": [
+        {
+          "id": "M01-07.model",
+          "action": "Describe growth or decay by a constant factor with an exponential function.",
+          "level": "apply",
+          "evidence_task": "Write the function for one growth and one decay process, and calculate one value of each.",
+          "concept_ids": [
+            "growth.exponential",
+            "growth.half-life"
+          ]
+        },
+        {
+          "id": "M01-07.convert",
+          "action": "Move between exponential and logarithmic form and use the rules of logarithms.",
+          "level": "apply",
+          "evidence_task": "Convert three statements and solve one equation with an unknown exponent.",
+          "concept_ids": [
+            "growth.logarithm",
+            "growth.log-rules"
+          ]
+        },
+        {
+          "id": "M01-07.interpret",
+          "action": "Interpret half-lives, logarithmic scales and claims about growth.",
+          "level": "explain",
+          "evidence_task": "Read one logarithmic scale and correct one false claim about decay.",
+          "concept_ids": [
+            "growth.half-life",
+            "growth.logarithm",
+            "growth.exponential"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax College Algebra 2e §6.3 and §6.5, and the key concepts of chapter 6; original examples and exercises; see docs/M01_M03_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Derivatives of exponentials, complex exponents and fitting models to data are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does hot coffee cool fast at first and slowly later?",
+        "explanation_ref": "src/lessons/m01-07.mdx",
+        "visual_model": "Interactive decay on an ordinary and a logarithmic scale side by side.",
+        "equations_and_assumptions": "y = A·bˣ with a positive base b ≠ 1. Logarithms of positive numbers only.",
+        "worked_example": "A part cools from 80 K to 5 K above the air: four half-lives, 40 minutes.",
+        "exercises": [
+          {
+            "id": "m01-07.exercise.1",
+            "prompt": "A battery loses 4% of its remaining charge per month in storage. It starts at 100%. Write a formula for the charge after n months. Find the charge after 6 months.",
+            "hints": [
+              "If 4% is lost, what share stays?",
+              "Use the share that stays as the base."
+            ],
+            "solution": "C = 100 × 0.96ⁿ. After 6 months: 100 × 0.96⁶ ≈ 78.3%. Subtracting 6 × 4% would give 76%, which is too low. Mastery: the formula, the value and the reason why the losses do not add up.",
+            "outcome_ids": [
+              "M01-07.model"
+            ]
+          },
+          {
+            "id": "m01-07.exercise.2",
+            "prompt": "Solve 5 × 2ˣ = 60 without trial and error. Check that your answer is reasonable.",
+            "hints": [
+              "Get 2ˣ alone first.",
+              "Take logarithms of both sides and bring x down."
+            ],
+            "solution": "2ˣ = 12, so x = log 12/log 2 ≈ 3.58. This is reasonable, because 2³ = 8 and 2⁴ = 16. Mastery: the division first, the correct quotient of logarithms and a check between whole powers.",
+            "outcome_ids": [
+              "M01-07.convert"
+            ]
+          },
+          {
+            "id": "m01-07.exercise.3",
+            "prompt": "A medicine has a half-life of 6 hours. A leaflet says: “After 12 hours the medicine is gone.” Correct the statement. After how many hours is less than 1% left?",
+            "hints": [
+              "What share is left after two half-lives?",
+              "Find the smallest n with (½)ⁿ below 0.01."
+            ],
+            "solution": "After 12 hours, a quarter is left. (½)⁶ ≈ 1.6% and (½)⁷ ≈ 0.8%. So it takes between 36 and 42 hours, more exactly 6 × log 100/log 2 ≈ 40 hours. Mastery: the corrected share, the time and the idea that decay never quite reaches zero in this model.",
+            "outcome_ids": [
+              "M01-07.interpret",
+              "M01-07.model"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m01-07.recall.1",
+            "prompt": "How does exponential growth differ from linear growth?",
+            "answer": "Equal steps multiply by an equal factor instead of adding an equal amount.",
+            "outcome_ids": [
+              "M01-07.model"
+            ]
+          },
+          {
+            "id": "m01-07.recall.2",
+            "prompt": "What question does log₁₀ x answer?",
+            "answer": "To which power must 10 be raised to give x?",
+            "outcome_ids": [
+              "M01-07.convert"
+            ]
+          },
+          {
+            "id": "m01-07.recall.3",
+            "prompt": "How do you free an unknown exponent?",
+            "answer": "Take logarithms of both sides. The exponent becomes a factor.",
+            "outcome_ids": [
+              "M01-07.convert"
+            ]
+          },
+          {
+            "id": "m01-07.recall.4",
+            "prompt": "What share is left after three half-lives?",
+            "answer": "One eighth, or 12.5%.",
+            "outcome_ids": [
+              "M01-07.model",
+              "M01-07.interpret"
+            ]
+          },
+          {
+            "id": "m01-07.recall.5",
+            "prompt": "What do equal distances mean on a logarithmic scale?",
+            "answer": "Equal factors.",
+            "outcome_ids": [
+              "M01-07.interpret"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a colleague why an exponential becomes a straight line on a logarithmic scale, and name one danger of reading such a plot. Mastery: log y = log A + x log b, the meaning of the slope, and the hidden size of differences.",
+        "limitations": "Real exponentials and logarithms with simple models. Calculus with exponentials follows later.",
+        "connection_ids": [
+          "edge.052",
+          "edge.053",
+          "edge.054",
+          "edge.055",
+          "edge.056",
+          "edge.057",
+          "edge.062"
+        ]
+      }
+    },
+    {
+      "id": "M01-08",
+      "title": "Sequences, series and approximation",
+      "prerequisites": [
+        "M01-05",
+        "M01-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 55,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "series.sequence",
+        "series.sum",
+        "series.convergence",
+        "series.small-change"
+      ],
+      "revisited_concepts": [
+        "algebra.expression",
+        "power.exponent"
+      ],
+      "source_ids": [
+        "algebra-sequences",
+        "algebra-series",
+        "algebra-real",
+        "algebra-exponents"
+      ],
+      "outcomes": [
+        {
+          "id": "M01-08.sum",
+          "action": "Find terms and sums of arithmetic and geometric sequences.",
+          "level": "apply",
+          "evidence_task": "Find one term, one finite sum and one infinite sum.",
+          "concept_ids": [
+            "series.sequence",
+            "series.sum"
+          ]
+        },
+        {
+          "id": "M01-08.approximate",
+          "action": "Estimate powers, roots and reciprocals close to 1, and relative errors.",
+          "level": "apply",
+          "evidence_task": "Estimate two values and one relative error, and compare them with exact values.",
+          "concept_ids": [
+            "series.small-change"
+          ]
+        },
+        {
+          "id": "M01-08.judge",
+          "action": "Judge when an infinite sum or an approximation can be trusted.",
+          "level": "critique",
+          "evidence_task": "Reject one false sum and state the limit of one approximation.",
+          "concept_ids": [
+            "series.convergence",
+            "series.small-change"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax College Algebra 2e §9.4 and the key concepts of chapter 9; original examples and exercises; see docs/M01_M03_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Convergence tests, Taylor series and error bounds are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can you add infinitely many numbers and get a finite answer?",
+        "explanation_ref": "src/lessons/m01-08.mdx",
+        "visual_model": "Interactive blocks of length 1, ½, ¼, … that fill the distance to 2.",
+        "equations_and_assumptions": "S = a(1 − rⁿ)/(1 − r) for r ≠ 1, and a/(1 − r) for −1 < r < 1. (1 + x)ⁿ ≈ 1 + nx for small x and small nx.",
+        "worked_example": "A heated steel plate: 0.12% longer sides give about 0.24% more area.",
+        "exercises": [
+          {
+            "id": "m01-08.exercise.1",
+            "prompt": "A machine makes 200 parts on day 1 and 15 more on each later day. How many does it make on day 12, and how many in all 12 days?",
+            "hints": [
+              "Day 12 lies 11 steps after day 1.",
+              "Use the average of the first and last day."
+            ],
+            "solution": "Day 12: 200 + 11 × 15 = 365. Total: 12 × (200 + 365)/2 = 3390. Mastery: 11 steps instead of 12, and the correct average.",
+            "outcome_ids": [
+              "M01-08.sum"
+            ]
+          },
+          {
+            "id": "m01-08.exercise.2",
+            "prompt": "The period of a pendulum goes with the square root of its length. The length grows by 0.6% on a warm day. Estimate the relative change of the period without a calculator. Does the clock run fast or slow?",
+            "hints": [
+              "A square root has the exponent ½.",
+              "A longer period means fewer swings per day."
+            ],
+            "solution": "About ½ × 0.6% = 0.3% longer, so the clock runs slow. Mastery: the factor ½, the direction and the consequence.",
+            "outcome_ids": [
+              "M01-08.approximate"
+            ]
+          },
+          {
+            "id": "m01-08.exercise.3",
+            "prompt": "Someone writes S = 1 − 1 + 1 − 1 + … and uses a/(1 − r) to get ½. Look at the partial sums and judge the result.",
+            "hints": [
+              "What is r here?",
+              "Do the partial sums approach one number?"
+            ],
+            "solution": "r = −1, so the formula does not apply. It needs r strictly between −1 and 1. The partial sums jump between 1 and 0 and approach nothing. Mastery: the condition, the partial sums and a clear verdict.",
+            "outcome_ids": [
+              "M01-08.judge"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m01-08.recall.1",
+            "prompt": "Give the term number n of an arithmetic sequence with first term a and step d.",
+            "answer": "a + (n − 1)d.",
+            "outcome_ids": [
+              "M01-08.sum"
+            ]
+          },
+          {
+            "id": "m01-08.recall.2",
+            "prompt": "How do you quickly add an arithmetic series?",
+            "answer": "Multiply the number of terms by the average of the first and last term.",
+            "outcome_ids": [
+              "M01-08.sum"
+            ]
+          },
+          {
+            "id": "m01-08.recall.3",
+            "prompt": "When does an infinite geometric series have a sum, and what is it?",
+            "answer": "When the ratio lies between −1 and 1. The sum is a/(1 − r).",
+            "outcome_ids": [
+              "M01-08.sum",
+              "M01-08.judge"
+            ]
+          },
+          {
+            "id": "m01-08.recall.4",
+            "prompt": "Estimate (1 + x)ⁿ for small x.",
+            "answer": "1 + nx, as long as nx is small too.",
+            "outcome_ids": [
+              "M01-08.approximate"
+            ]
+          },
+          {
+            "id": "m01-08.recall.5",
+            "prompt": "How do you judge an approximation without the exact value?",
+            "answer": "Work out the first part you dropped and compare it with what you kept.",
+            "outcome_ids": [
+              "M01-08.judge"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a 1% error in a radius gives about a 3% error in a volume. Say where this rule stops working. Mastery: the expansion, the dropped parts, and an example with a large error.",
+        "limitations": "Arithmetic and geometric series and first-order approximation. Taylor expansions follow after calculus.",
+        "connection_ids": [
+          "edge.058",
+          "edge.059",
+          "edge.060",
+          "edge.061",
+          "edge.062",
+          "edge.066",
+          "edge.071"
+        ]
+      }
+    },
+    {
+      "id": "M03-01",
+      "title": "Limits and continuity",
+      "prerequisites": [
+        "M01-02",
+        "M01-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "limit.limit",
+        "limit.one-sided",
+        "limit.continuity"
+      ],
+      "revisited_concepts": [
+        "function.mapping"
+      ],
+      "source_ids": [
+        "calculus-limits",
+        "calculus-continuity",
+        "algebra-functions"
+      ],
+      "outcomes": [
+        {
+          "id": "M03-01.estimate",
+          "action": "Estimate a limit from a table or graph and say what the evidence allows.",
+          "level": "explain",
+          "evidence_task": "Estimate two limits from tables and state what is not proved.",
+          "concept_ids": [
+            "limit.limit",
+            "limit.one-sided"
+          ]
+        },
+        {
+          "id": "M03-01.compute",
+          "action": "Calculate a limit by simplifying an expression.",
+          "level": "apply",
+          "evidence_task": "Calculate three limits, two of them with the form 0/0.",
+          "concept_ids": [
+            "limit.limit"
+          ]
+        },
+        {
+          "id": "M03-01.classify",
+          "action": "Decide whether a function is continuous and name the kind of break.",
+          "level": "explain",
+          "evidence_task": "Classify three breaks and explain one consequence.",
+          "concept_ids": [
+            "limit.continuity",
+            "limit.one-sided"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Calculus Volume 1 §2.2 and §2.4, and the key concepts of chapter 2; original examples and exercises; see docs/M01_M03_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The formal ε–δ definition, the squeeze theorem and proofs of the limit laws are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can you find a speed at one instant, when no time passes?",
+        "explanation_ref": "src/lessons/m03-01.mdx",
+        "visual_model": "Interactive approach to a hole in a graph from both sides.",
+        "equations_and_assumptions": "A limit uses only inputs different from the point. Limit laws need the separate limits to exist, and a quotient needs a bottom limit that is not zero.",
+        "worked_example": "Rotation speed at t = 2 s for θ = 3t²: 12 rad/s.",
+        "exercises": [
+          {
+            "id": "m03-01.exercise.1",
+            "prompt": "A table for g gives 2.9, 2.99, 2.999 at x = 0.9, 0.99, 0.999, and 5.1, 5.01, 5.001 at x = 1.1, 1.01, 1.001. What do you conclude about the limits at x = 1? What can you not conclude?",
+            "hints": [
+              "Read the two sides separately.",
+              "A table shows only the points that were tested."
+            ],
+            "solution": "The left limit seems to be 3 and the right limit 5. If so, there is no two-sided limit at 1. The table suggests this but does not prove it, and it says nothing about g(1). Mastery: both one-sided limits, no two-sided limit, and the limits of the evidence.",
+            "outcome_ids": [
+              "M03-01.estimate",
+              "M03-01.classify"
+            ]
+          },
+          {
+            "id": "m03-01.exercise.2",
+            "prompt": "Find the limit of (x² + x − 6)/(x − 2) as x approaches 2, and check it with one number close to 2.",
+            "hints": [
+              "Putting in x = 2 gives 0/0, so factor the top.",
+              "x² + x − 6 = (x − 2)(x + 3)."
+            ],
+            "solution": "For x ≠ 2 it equals x + 3, so the limit is 5. At x = 2.01 the value is 5.01. Mastery: the factoring, the reason why cancelling is allowed, and the check.",
+            "outcome_ids": [
+              "M03-01.compute"
+            ]
+          },
+          {
+            "id": "m03-01.exercise.3",
+            "prompt": "Let f(x) = 2x + 1 for x below 3, and f(x) = c·x for x at or above 3. For which c is f continuous at 3? What happens for c = 2?",
+            "hints": [
+              "Find the limit from each side.",
+              "Both must agree with f(3)."
+            ],
+            "solution": "From the left, f approaches 7. From the right, it approaches 3c. So c = 7/3. For c = 2 the graph jumps from 7 to 6. Mastery: both one-sided limits, the value of c and the type of break.",
+            "outcome_ids": [
+              "M03-01.classify"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m03-01.recall.1",
+            "prompt": "What does the limit of f at c say about f(c)?",
+            "answer": "Nothing. It describes the values near c only.",
+            "outcome_ids": [
+              "M03-01.estimate"
+            ]
+          },
+          {
+            "id": "m03-01.recall.2",
+            "prompt": "What does the form 0/0 tell you?",
+            "answer": "That more work is needed. The limit may be any number, or may not exist.",
+            "outcome_ids": [
+              "M03-01.compute"
+            ]
+          },
+          {
+            "id": "m03-01.recall.3",
+            "prompt": "Why may you cancel x − c in a limit at c?",
+            "answer": "Because x is never equal to c in a limit, so the factor is not zero.",
+            "outcome_ids": [
+              "M03-01.compute"
+            ]
+          },
+          {
+            "id": "m03-01.recall.4",
+            "prompt": "Which three things must agree for continuity at c?",
+            "answer": "The value f(c) exists, the limit exists, and they are equal.",
+            "outcome_ids": [
+              "M03-01.classify"
+            ]
+          },
+          {
+            "id": "m03-01.recall.5",
+            "prompt": "What does the intermediate value theorem need?",
+            "answer": "A function that is continuous on the whole closed interval.",
+            "outcome_ids": [
+              "M03-01.classify"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why 0/0 is not an answer but a question. Use one example with the limit 4 and one with no finite limit. Mastery: correct simplification, a clear contrast, and no claim that 0/0 equals a number.",
+        "limitations": "Limits by table, graph and algebra. The formal definition is left for further reading.",
+        "connection_ids": [
+          "edge.063",
+          "edge.064",
+          "edge.065",
+          "edge.066",
+          "edge.068",
+          "edge.069"
+        ]
+      }
+    },
+    {
+      "id": "M03-02",
+      "title": "Derivatives and rates of change",
+      "prerequisites": [
+        "M03-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "derivative.average-rate",
+        "derivative.derivative",
+        "derivative.linear-estimate",
+        "derivative.differentiability"
+      ],
+      "revisited_concepts": [
+        "limit.limit",
+        "limit.continuity"
+      ],
+      "source_ids": [
+        "calculus-derivative",
+        "calculus-rules",
+        "calculus-derivative-function",
+        "calculus-limits",
+        "calculus-continuity"
+      ],
+      "outcomes": [
+        {
+          "id": "M03-02.approximate",
+          "action": "Find a derivative as the limit of average rates.",
+          "level": "derive",
+          "evidence_task": "Derive one derivative from the definition and estimate one from data.",
+          "concept_ids": [
+            "derivative.average-rate",
+            "derivative.derivative"
+          ]
+        },
+        {
+          "id": "M03-02.interpret",
+          "action": "Interpret the value, sign and unit of a derivative.",
+          "level": "explain",
+          "evidence_task": "Interpret three derivatives from different fields, with their units.",
+          "concept_ids": [
+            "derivative.derivative"
+          ]
+        },
+        {
+          "id": "M03-02.relate",
+          "action": "Relate a derivative to the graph, the tangent and nearby values.",
+          "level": "apply",
+          "evidence_task": "Sketch the sign of f′ from a graph and make one tangent estimate.",
+          "concept_ids": [
+            "derivative.linear-estimate",
+            "derivative.differentiability",
+            "derivative.derivative"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Calculus Volume 1 §3.1 and §3.2, and the key concepts of chapter 3; original examples and exercises; see docs/M01_M03_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Differentiation rules, partial derivatives and error analysis of numerical derivatives are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "What does a speedometer measure, if speed needs a distance and a time?",
+        "explanation_ref": "src/lessons/m03-02.mdx",
+        "visual_model": "Interactive secant of x² that turns into the tangent as h shrinks.",
+        "equations_and_assumptions": "f′(x) is the limit of (f(x + h) − f(x))/h as h approaches 0, if it exists.",
+        "worked_example": "A tank with V = 100 − 20t + t² litres empties at 12 L/min at t = 4 min.",
+        "exercises": [
+          {
+            "id": "m03-02.exercise.1",
+            "prompt": "Use the definition to find the derivative of f(x) = x² + 3x at any x. What is the slope at x = 1?",
+            "hints": [
+              "Write out f(x + h) − f(x) and cancel.",
+              "Divide by h before you let h approach 0."
+            ],
+            "solution": "(2xh + h² + 3h)/h = 2x + h + 3, so f′(x) = 2x + 3. At x = 1 the slope is 5. Mastery: a correct expansion, the division by h ≠ 0 and the limit.",
+            "outcome_ids": [
+              "M03-02.approximate"
+            ]
+          },
+          {
+            "id": "m03-02.exercise.2",
+            "prompt": "T(x) is the temperature in a wall in °C, with x in metres from the inside. T′(0.05) = −300. What does this mean? By about how much does T change over the next 2 mm?",
+            "hints": [
+              "State the unit of T′ first.",
+              "Convert 2 mm to metres."
+            ],
+            "solution": "At 5 cm into the wall, the temperature falls at 300 °C per metre towards the outside. Over 2 mm it changes by about −300 × 0.002 = −0.6 °C. Mastery: the unit, the direction, the conversion and the word “about”.",
+            "outcome_ids": [
+              "M03-02.interpret"
+            ]
+          },
+          {
+            "id": "m03-02.exercise.3",
+            "prompt": "f(5) = 12 and f′(5) = −0.4. Estimate f(5.5) and f(15). Which estimate do you trust more, and why?",
+            "hints": [
+              "Use f(x) + f′(x)·h.",
+              "How far does each step take you from the known point?"
+            ],
+            "solution": "f(5.5) ≈ 12 − 0.2 = 11.8 and f(15) ≈ 12 − 4 = 8. The first is more reliable, because a curve usually leaves its tangent as the step grows. Without more information, neither error is known. Mastery: both values and a justified judgement.",
+            "outcome_ids": [
+              "M03-02.relate"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m03-02.recall.1",
+            "prompt": "What is an average rate of change?",
+            "answer": "The change in output divided by the change in input.",
+            "outcome_ids": [
+              "M03-02.approximate"
+            ]
+          },
+          {
+            "id": "m03-02.recall.2",
+            "prompt": "How does the derivative follow from it?",
+            "answer": "It is the limit of the average rate as the interval shrinks to zero.",
+            "outcome_ids": [
+              "M03-02.approximate"
+            ]
+          },
+          {
+            "id": "m03-02.recall.3",
+            "prompt": "What is the unit of dV/dt, for V in litres and t in minutes?",
+            "answer": "Litres per minute.",
+            "outcome_ids": [
+              "M03-02.interpret"
+            ]
+          },
+          {
+            "id": "m03-02.recall.4",
+            "prompt": "What does f′ = 0 look like on the graph?",
+            "answer": "A horizontal tangent.",
+            "outcome_ids": [
+              "M03-02.relate"
+            ]
+          },
+          {
+            "id": "m03-02.recall.5",
+            "prompt": "Give a function that is continuous but has no derivative at one point.",
+            "answer": "|x| at x = 0, because the slopes on the two sides differ.",
+            "outcome_ids": [
+              "M03-02.relate"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how a speedometer reading differs from an average speed. Use a graph in your explanation. Mastery: secant and tangent, a shrinking interval, and why the interval cannot simply be zero.",
+        "limitations": "Derivatives of functions of one real variable from the definition. Rules follow in the next lesson.",
+        "connection_ids": [
+          "edge.067",
+          "edge.068",
+          "edge.069",
+          "edge.070",
+          "edge.071",
+          "edge.072",
+          "edge.074"
+        ]
+      }
+    },
+    {
+      "id": "M03-03",
+      "title": "Differentiation rules and optimisation",
+      "prerequisites": [
+        "M03-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 75,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "derivative.rules",
+        "derivative.chain-rule",
+        "derivative.critical-point",
+        "derivative.optimisation"
+      ],
+      "revisited_concepts": [
+        "derivative.derivative"
+      ],
+      "source_ids": [
+        "calculus-rules",
+        "calculus-chain",
+        "calculus-extrema",
+        "calculus-optimisation",
+        "calculus-derivative"
+      ],
+      "outcomes": [
+        {
+          "id": "M03-03.differentiate",
+          "action": "Differentiate functions with the power, product, quotient and chain rules.",
+          "level": "apply",
+          "evidence_task": "Differentiate four functions and name the rule used in each step.",
+          "concept_ids": [
+            "derivative.rules",
+            "derivative.chain-rule"
+          ]
+        },
+        {
+          "id": "M03-03.optimise",
+          "action": "Find the best value of a quantity over an allowed range.",
+          "level": "apply",
+          "evidence_task": "Solve one design problem from the sketch to the final comparison.",
+          "concept_ids": [
+            "derivative.critical-point",
+            "derivative.optimisation"
+          ]
+        },
+        {
+          "id": "M03-03.verify",
+          "action": "Check a derivative or an optimum and judge whether it makes sense.",
+          "level": "critique",
+          "evidence_task": "Check one derivative with numbers and reject one false optimum.",
+          "concept_ids": [
+            "derivative.critical-point",
+            "derivative.rules"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Calculus Volume 1 §3.6 and §4.7, and the key concepts of chapters 3 and 4; original examples and exercises; see docs/M01_M03_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Implicit differentiation, optimisation with several variables and proofs of the rules are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How do you find the best design without testing every size?",
+        "explanation_ref": "src/lessons/m03-03.mdx",
+        "visual_model": "Interactive volume curve of an open box, with the tangent at the chosen cut.",
+        "equations_and_assumptions": "(xⁿ)′ = nxⁿ⁻¹, (fg)′ = f′g + fg′ and the chain rule, for differentiable functions. Extreme values lie at critical points or ends of the range.",
+        "worked_example": "An open box from a 12 cm sheet: a 2 cm cut gives the largest volume, 128 cm³.",
+        "exercises": [
+          {
+            "id": "m03-03.exercise.1",
+            "prompt": "Differentiate f(x) = 4x³ − 6/x and g(x) = (x² + 1)⁵. Name the rules you use.",
+            "hints": [
+              "Write 6/x as a power of x.",
+              "For g, start with the outer power."
+            ],
+            "solution": "f′(x) = 12x² + 6/x². g′(x) = 5(x² + 1)⁴ × 2x = 10x(x² + 1)⁴. Rules: power and sum rule for f, chain rule for g. Mastery: the sign of the second term of f′ and the inner derivative of g.",
+            "outcome_ids": [
+              "M03-03.differentiate"
+            ]
+          },
+          {
+            "id": "m03-03.exercise.2",
+            "prompt": "A closed box has a square base of side x and a volume of 1000 cm³. Which x needs the least material? State the constraint and check that it is a minimum.",
+            "hints": [
+              "The area is 2x² + 4xh. Use the volume to remove h.",
+              "A = 2x² + 4000/x."
+            ],
+            "solution": "h = 1000/x². A′ = 4x − 4000/x² = 0 gives x³ = 1000, so x = 10 cm and h = 10 cm: a cube, with 600 cm². A″ = 4 + 8000/x³ is positive for x above 0, so it is a minimum. Mastery: the constraint, the one-variable function, the solution and the check.",
+            "outcome_ids": [
+              "M03-03.optimise",
+              "M03-03.verify"
+            ]
+          },
+          {
+            "id": "m03-03.exercise.3",
+            "prompt": "Someone maximises f(x) = x³ − 3x on the range from 0 to 3. They find f′ = 0 at x = 1 and report x = 1 as the maximum. What is wrong?",
+            "hints": [
+              "Compute f at x = 1 and at both ends.",
+              "Look at the sign of f′ on both sides of 1."
+            ],
+            "solution": "f(1) = −2, f(0) = 0 and f(3) = 18. At x = 1 the slope changes from minus to plus, so it is the minimum. The maximum is 18, at the end x = 3. Mastery: the sign change, the check of both ends and the right answer.",
+            "outcome_ids": [
+              "M03-03.verify",
+              "M03-03.optimise"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m03-03.recall.1",
+            "prompt": "What is the derivative of xⁿ?",
+            "answer": "n·xⁿ⁻¹.",
+            "outcome_ids": [
+              "M03-03.differentiate"
+            ]
+          },
+          {
+            "id": "m03-03.recall.2",
+            "prompt": "State the product rule.",
+            "answer": "(fg)′ = f′g + fg′.",
+            "outcome_ids": [
+              "M03-03.differentiate"
+            ]
+          },
+          {
+            "id": "m03-03.recall.3",
+            "prompt": "When do you need the chain rule?",
+            "answer": "When one function sits inside another. Multiply the outer rate by the inner rate.",
+            "outcome_ids": [
+              "M03-03.differentiate"
+            ]
+          },
+          {
+            "id": "m03-03.recall.4",
+            "prompt": "Where can a continuous function on a closed interval have its largest value?",
+            "answer": "At a critical point or at an end of the interval.",
+            "outcome_ids": [
+              "M03-03.optimise"
+            ]
+          },
+          {
+            "id": "m03-03.recall.5",
+            "prompt": "What does f′(c) = 0 with a positive f″(c) tell you?",
+            "answer": "There is a local minimum at c.",
+            "outcome_ids": [
+              "M03-03.verify"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you would find the cheapest pipe diameter if a wide pipe costs more to buy and a narrow one costs more to pump through. Mastery: a cost function of one variable, the zero slope, the check of the range and one practical limit.",
+        "limitations": "Functions of one variable. Several variables and constraints in general form follow later.",
+        "connection_ids": [
+          "edge.072",
+          "edge.073",
+          "edge.074",
+          "edge.075"
+        ]
+      }
     }
   ]
 }
