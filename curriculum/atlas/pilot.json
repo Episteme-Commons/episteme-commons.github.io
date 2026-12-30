@@ -1041,6 +1041,54 @@
       "locator": "Transient conduction: spatial effects",
       "url": "https://web1.eng.famu.fsu.edu/~alvi/EML3016/Lecture-notes-new/spatial%20effects/spatial%20effects.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "waterloo-convection",
+      "author": "University of Waterloo, Microelectronics Heat Transfer Laboratory",
+      "title": "ECE 309 lecture notes",
+      "locator": "Convection Heat Transfer",
+      "url": "https://www.mhtlab.uwaterloo.ca/courses/ece309_mechatronics/lectures/pdffiles/chapter6.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "waterloo-radiation",
+      "author": "University of Waterloo, Microelectronics Heat Transfer Laboratory",
+      "title": "ECE 309 lecture notes",
+      "locator": "Radiation Heat Transfer",
+      "url": "https://www.mhtlab.uwaterloo.ca/courses/ece309_mechatronics/lectures/pdffiles/chapter7.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "bahrami-natural",
+      "author": "M. Bahrami",
+      "title": "ENSC 388 lecture notes, Simon Fraser University",
+      "locator": "Natural Convection",
+      "url": "https://www.sfu.ca/~mbahrami/ENSC%20388/Notes/Natural%20Convection.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nptel-exchangers",
+      "author": "NPTEL",
+      "title": "Heat transfer course slides, module 7",
+      "locator": "Heat Exchangers",
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/112108149/pdf/M7/M7TeacherSlides.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nptel-boiling",
+      "author": "NPTEL",
+      "title": "Heat transfer course slides, module 8",
+      "locator": "Boiling and Condensation",
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/112108149/pdf/M8/M8TeacherSlides.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nptel-mass",
+      "author": "NPTEL",
+      "title": "Heat transfer course slides, module 10",
+      "locator": "Mass Transfer",
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/112108149/pdf/M10/M10TeacherSlides.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -3872,6 +3920,197 @@
       "definition": "αt/L²: the time compared with the time that heat needs to cross a body.",
       "source_ids": [
         "famu-spatial"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "convection.thermal-layer",
+      "title": "Thermal boundary layer",
+      "lesson_id": "E06-05",
+      "definition": "The layer near a surface in which the temperature goes from that of the wall to that of the free stream.",
+      "source_ids": [
+        "waterloo-convection"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "convection.nusselt-number",
+      "title": "Nusselt number",
+      "lesson_id": "E06-05",
+      "definition": "hL/k of the fluid: how much better the flow carries heat than resting fluid.",
+      "source_ids": [
+        "waterloo-convection"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "convection.prandtl-number",
+      "title": "Prandtl number",
+      "lesson_id": "E06-05",
+      "definition": "ν/α: how fast momentum spreads compared with heat.",
+      "source_ids": [
+        "waterloo-convection"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "convection.correlation",
+      "title": "Heat transfer correlation",
+      "lesson_id": "E06-05",
+      "definition": "A formula from tests that gives Nu for one shape and one range of Re and Pr.",
+      "source_ids": [
+        "waterloo-convection",
+        "rodgers-heat"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "convection.natural",
+      "title": "Natural convection",
+      "lesson_id": "E06-06",
+      "definition": "Flow that is driven by differences in density and gravity.",
+      "source_ids": [
+        "bahrami-natural"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "convection.rayleigh-number",
+      "title": "Grashof and Rayleigh numbers",
+      "lesson_id": "E06-06",
+      "definition": "Gr compares buoyancy with viscous forces; Ra = Gr·Pr.",
+      "source_ids": [
+        "bahrami-natural"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "radiation.black-body",
+      "title": "Black body",
+      "lesson_id": "E06-07",
+      "definition": "A body that takes in all radiation and sends out the most possible, σT⁴.",
+      "source_ids": [
+        "waterloo-radiation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "radiation.emissivity",
+      "title": "Emissivity",
+      "lesson_id": "E06-07",
+      "definition": "The radiation of a surface divided by that of a black body of the same temperature.",
+      "source_ids": [
+        "waterloo-radiation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "radiation.view-factor",
+      "title": "View factor",
+      "lesson_id": "E06-07",
+      "definition": "The share of the radiation from one surface that hits another one directly.",
+      "source_ids": [
+        "waterloo-radiation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "radiation.exchange",
+      "title": "Radiation exchange",
+      "lesson_id": "E06-07",
+      "definition": "The net heat flow by radiation between surfaces.",
+      "source_ids": [
+        "waterloo-radiation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "exchanger.counterflow",
+      "title": "Counterflow and parallel flow",
+      "lesson_id": "E06-08",
+      "definition": "Two ways to lead the fluids: against each other or side by side in the same direction.",
+      "source_ids": [
+        "nptel-exchangers"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "exchanger.lmtd",
+      "title": "Logarithmic mean temperature difference",
+      "lesson_id": "E06-08",
+      "definition": "The right average difference for a heat exchanger, from the differences at both ends.",
+      "source_ids": [
+        "nptel-exchangers"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "exchanger.effectiveness",
+      "title": "Effectiveness and NTU",
+      "lesson_id": "E06-08",
+      "definition": "The real heat divided by the largest possible one, as a function of UA/C_min.",
+      "source_ids": [
+        "nptel-exchangers"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "boiling.curve",
+      "title": "Boiling curve",
+      "lesson_id": "E06-09",
+      "definition": "The heat flux against the excess temperature of the wall.",
+      "source_ids": [
+        "nptel-boiling"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "boiling.critical-heat-flux",
+      "title": "Critical heat flux",
+      "lesson_id": "E06-09",
+      "definition": "The peak between nucleate and transition boiling.",
+      "source_ids": [
+        "nptel-boiling"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "condensation.film",
+      "title": "Film condensation",
+      "lesson_id": "E06-09",
+      "definition": "Condensed liquid covers the cold wall; the heat must pass this film.",
+      "source_ids": [
+        "nptel-boiling"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mass.diffusion",
+      "title": "Fick’s law",
+      "lesson_id": "E06-10",
+      "definition": "The mass flux by diffusion is −D times the gradient of the concentration.",
+      "source_ids": [
+        "nptel-mass"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mass.transfer-coefficient",
+      "title": "Mass transfer coefficient",
+      "lesson_id": "E06-10",
+      "definition": "The mass flux from a surface divided by the difference in concentration.",
+      "source_ids": [
+        "nptel-mass"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mass.analogy",
+      "title": "Analogy of heat and mass transfer",
+      "lesson_id": "E06-10",
+      "definition": "The same correlations hold with Sh and Sc in place of Nu and Pr.",
+      "source_ids": [
+        "nptel-mass"
       ],
       "scientific_status": "draft"
     }
@@ -8852,6 +9091,327 @@
       "conditions": "Thin fin.",
       "source_ids": [
         "mit-fin"
+      ]
+    },
+    {
+      "id": "edge.434",
+      "from": "external.boundary-layer",
+      "to": "convection.thermal-layer",
+      "type": "relates_to",
+      "reason": "The thermal layer grows in the same flow near the wall.",
+      "conditions": "Large Reynolds number.",
+      "source_ids": [
+        "waterloo-convection"
+      ]
+    },
+    {
+      "id": "edge.435",
+      "from": "heat.convection",
+      "to": "convection.nusselt-number",
+      "type": "prerequisite_for",
+      "reason": "It gives h a form without a unit.",
+      "conditions": "One characteristic length.",
+      "source_ids": [
+        "waterloo-convection"
+      ]
+    },
+    {
+      "id": "edge.436",
+      "from": "similarity.pi-theorem",
+      "to": "convection.correlation",
+      "type": "prerequisite_for",
+      "reason": "It reduces the problem to Nu, Re and Pr.",
+      "conditions": "Forced convection.",
+      "source_ids": [
+        "waterloo-convection"
+      ]
+    },
+    {
+      "id": "edge.437",
+      "from": "similarity.reynolds-number",
+      "to": "convection.correlation",
+      "type": "prerequisite_for",
+      "reason": "It decides between laminar and turbulent formulas.",
+      "conditions": "Given shape.",
+      "source_ids": [
+        "waterloo-convection"
+      ]
+    },
+    {
+      "id": "edge.438",
+      "from": "convection.prandtl-number",
+      "to": "convection.correlation",
+      "type": "prerequisite_for",
+      "reason": "It brings in the kind of fluid.",
+      "conditions": "Given range.",
+      "source_ids": [
+        "waterloo-convection"
+      ]
+    },
+    {
+      "id": "edge.439",
+      "from": "convection.nusselt-number",
+      "to": "convection.correlation",
+      "type": "prerequisite_for",
+      "reason": "It is the result of the formula.",
+      "conditions": "Given shape and range.",
+      "source_ids": [
+        "waterloo-convection",
+        "rodgers-heat"
+      ]
+    },
+    {
+      "id": "edge.440",
+      "from": "convection.nusselt-number",
+      "to": "transient.biot-number",
+      "type": "distinguishes_from",
+      "reason": "Nu uses the conductivity of the fluid, Bi that of the solid.",
+      "conditions": "Both have the form hL/k.",
+      "source_ids": [
+        "waterloo-convection",
+        "lienhard-heat"
+      ]
+    },
+    {
+      "id": "edge.441",
+      "from": "fluid.buoyancy",
+      "to": "convection.natural",
+      "type": "prerequisite_for",
+      "reason": "Lighter warm fluid is pushed up.",
+      "conditions": "Gravity.",
+      "source_ids": [
+        "bahrami-natural"
+      ]
+    },
+    {
+      "id": "edge.442",
+      "from": "convection.natural",
+      "to": "convection.rayleigh-number",
+      "type": "prerequisite_for",
+      "reason": "The number measures how strongly buoyancy drives the flow.",
+      "conditions": "Given shape.",
+      "source_ids": [
+        "bahrami-natural"
+      ]
+    },
+    {
+      "id": "edge.443",
+      "from": "convection.rayleigh-number",
+      "to": "convection.correlation",
+      "type": "relates_to",
+      "reason": "In natural convection it takes the place of Re.",
+      "conditions": "No forced flow.",
+      "source_ids": [
+        "bahrami-natural"
+      ]
+    },
+    {
+      "id": "edge.444",
+      "from": "heat.radiation",
+      "to": "radiation.black-body",
+      "type": "prerequisite_for",
+      "reason": "It is the ideal sender.",
+      "conditions": "Absolute temperature.",
+      "source_ids": [
+        "waterloo-radiation"
+      ]
+    },
+    {
+      "id": "edge.445",
+      "from": "radiation.black-body",
+      "to": "radiation.emissivity",
+      "type": "prerequisite_for",
+      "reason": "Real surfaces are compared with it.",
+      "conditions": "Same temperature.",
+      "source_ids": [
+        "waterloo-radiation"
+      ]
+    },
+    {
+      "id": "edge.446",
+      "from": "radiation.emissivity",
+      "to": "radiation.exchange",
+      "type": "prerequisite_for",
+      "reason": "It sets the resistance of each surface.",
+      "conditions": "Gray surfaces.",
+      "source_ids": [
+        "waterloo-radiation"
+      ]
+    },
+    {
+      "id": "edge.447",
+      "from": "radiation.view-factor",
+      "to": "radiation.exchange",
+      "type": "prerequisite_for",
+      "reason": "It tells how much of the radiation arrives.",
+      "conditions": "Even radiation from each surface.",
+      "source_ids": [
+        "waterloo-radiation"
+      ]
+    },
+    {
+      "id": "edge.448",
+      "from": "heat.thermal-resistance",
+      "to": "radiation.exchange",
+      "type": "relates_to",
+      "reason": "Radiation between gray surfaces can be drawn as a circuit.",
+      "conditions": "Potentials are σT⁴, not T.",
+      "source_ids": [
+        "waterloo-radiation"
+      ]
+    },
+    {
+      "id": "edge.449",
+      "from": "flow.energy-balance",
+      "to": "exchanger.lmtd",
+      "type": "prerequisite_for",
+      "reason": "The balance gives the outlet temperatures.",
+      "conditions": "No loss to the room.",
+      "source_ids": [
+        "nptel-exchangers"
+      ]
+    },
+    {
+      "id": "edge.450",
+      "from": "exchanger.counterflow",
+      "to": "exchanger.lmtd",
+      "type": "prerequisite_for",
+      "reason": "The type decides which differences stand at the ends.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "nptel-exchangers"
+      ]
+    },
+    {
+      "id": "edge.451",
+      "from": "integral.average",
+      "to": "exchanger.lmtd",
+      "type": "relates_to",
+      "reason": "It is an average along the device.",
+      "conditions": "Constant U.",
+      "source_ids": [
+        "nptel-exchangers"
+      ]
+    },
+    {
+      "id": "edge.452",
+      "from": "exchanger.lmtd",
+      "to": "exchanger.effectiveness",
+      "type": "distinguishes_from",
+      "reason": "LMTD needs the outlets, the effectiveness only the inlets.",
+      "conditions": "Same device.",
+      "source_ids": [
+        "nptel-exchangers"
+      ]
+    },
+    {
+      "id": "edge.453",
+      "from": "phase.saturation",
+      "to": "boiling.curve",
+      "type": "prerequisite_for",
+      "reason": "The excess temperature starts at the boiling temperature.",
+      "conditions": "Given pressure.",
+      "source_ids": [
+        "nptel-boiling"
+      ]
+    },
+    {
+      "id": "edge.454",
+      "from": "boiling.curve",
+      "to": "boiling.critical-heat-flux",
+      "type": "prerequisite_for",
+      "reason": "It is the peak of the curve.",
+      "conditions": "Pool boiling.",
+      "source_ids": [
+        "nptel-boiling"
+      ]
+    },
+    {
+      "id": "edge.455",
+      "from": "phase.saturation",
+      "to": "condensation.film",
+      "type": "prerequisite_for",
+      "reason": "Steam condenses at a wall that is colder than this temperature.",
+      "conditions": "Pure steam.",
+      "source_ids": [
+        "nptel-boiling"
+      ]
+    },
+    {
+      "id": "edge.456",
+      "from": "heat.conduction",
+      "to": "condensation.film",
+      "type": "prerequisite_for",
+      "reason": "The heat passes the calm film by conduction.",
+      "conditions": "Laminar film.",
+      "source_ids": [
+        "nptel-boiling"
+      ]
+    },
+    {
+      "id": "edge.457",
+      "from": "heat.conduction",
+      "to": "mass.diffusion",
+      "type": "relates_to",
+      "reason": "Both laws have the same form.",
+      "conditions": "Medium at rest.",
+      "source_ids": [
+        "nptel-mass"
+      ]
+    },
+    {
+      "id": "edge.458",
+      "from": "derivative.derivative",
+      "to": "mass.diffusion",
+      "type": "prerequisite_for",
+      "reason": "The flux follows the slope of the concentration.",
+      "conditions": "Medium at rest.",
+      "source_ids": [
+        "nptel-mass"
+      ]
+    },
+    {
+      "id": "edge.459",
+      "from": "mass.diffusion",
+      "to": "mass.transfer-coefficient",
+      "type": "prerequisite_for",
+      "reason": "At the wall, matter moves by diffusion.",
+      "conditions": "Low mass flux.",
+      "source_ids": [
+        "nptel-mass"
+      ]
+    },
+    {
+      "id": "edge.460",
+      "from": "convection.correlation",
+      "to": "mass.analogy",
+      "type": "prerequisite_for",
+      "reason": "The same formula is used with other names.",
+      "conditions": "Same shape and flow.",
+      "source_ids": [
+        "nptel-mass"
+      ]
+    },
+    {
+      "id": "edge.461",
+      "from": "mass.transfer-coefficient",
+      "to": "mass.analogy",
+      "type": "prerequisite_for",
+      "reason": "It is what the analogy gives.",
+      "conditions": "Lewis number known.",
+      "source_ids": [
+        "nptel-mass"
+      ]
+    },
+    {
+      "id": "edge.462",
+      "from": "moistair.relative-humidity",
+      "to": "mass.transfer-coefficient",
+      "type": "relates_to",
+      "reason": "The humidity sets the concentration far from the surface.",
+      "conditions": "Water and air.",
+      "source_ids": [
+        "nptel-mass"
       ]
     }
   ]

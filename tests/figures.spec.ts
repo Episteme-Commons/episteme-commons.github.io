@@ -66,7 +66,13 @@ const figures=[
  ['e06-01','40','0','the inner surface is cold'],
  ['e06-02','2','8','here the wire loses most heat'],
  ['e06-03','30','80','almost the temperature of the air'],
- ['e06-04','50','75','37% of the difference is left']
+ ['e06-04','50','75','37% of the difference is left'],
+ ['e06-05','10','30','the pressure loss grows much faster'],
+ ['e06-06','60','90','because of the fourth power'],
+ ['e06-07','0','1','holds back 96% of the heat'],
+ ['e06-08','6','20','Only counterflow can do this'],
+ ['e06-09','10','150','A closed film of steam'],
+ ['e06-10','50','100','no evaporation and no cooling']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

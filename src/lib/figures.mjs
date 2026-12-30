@@ -714,6 +714,57 @@ function coolBall(t){
  return {svg,label:'A glowing steel ball and its falling temperature curve. The curve is steep at first and then gets flat.',rows:[['Temperature of the ball',num(T,0)+' °C'],['Left of the difference',num(100*f(t),0)+'%'],['It cools now by',num(775*f(t)/tau,1)+' K per second']],text:t===0?'At the start the difference is largest, so the ball cools fastest.':t===75?'One time constant: 37% of the difference is left.':t===150?'Two time constants: about one seventh is left.':t===225?'Three time constants: 5% is left.':t>225?'Almost as cold as the air. The last degrees take very long.':'The smaller the difference, the slower the ball cools.'};
 }
 
+function tubeFlow(x){
+ const V=x/10,f=v=>{const re=v*.02/.66e-6;return {re,h:.023*re**.8*4.3**.4*.63/.02,dp:.316/re**.25*500*.5*992*v*v/1000}},q=f(V),X=v=>210+v*76,Yh=h=>225-h/12100*150,Yp=p=>225-p/f(3).dp*150,a=[],b=[];
+ for(let v=.4;v<=3.001;v+=.1){const s=f(v);a.push([X(v),Yh(s.h)]);b.push([X(v),Yp(s.dp)])}
+ const d=Math.min(26,.63/q.h*1000*70);let svg=`<rect x="20" y="70" width="150" height="90" fill="var(--accent)" fill-opacity=".18"/><rect x="20" y="${(160-d).toFixed(1)}" width="150" height="${d.toFixed(1)}" fill="var(--warm)" fill-opacity=".6"/><rect x="20" y="70" width="150" height="${d.toFixed(1)}" fill="var(--warm)" fill-opacity=".6"/>`+line(20,70,170,70,'var(--ink)',5)+line(20,160,170,160,'var(--ink)',5)+arrow(40,115,40+22+V*30,115,'var(--accent)',5)+text(95,54,'hot wall')+text(95,184,'warm layer, enlarged');
+ svg+=line(210,225,445,225,'var(--ink)',2.5)+line(210,225,210,60,'var(--ink)',2.5)+`<path d="${path(a)}" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="${path(b)}" fill="none" stroke="var(--warm)" stroke-width="4" stroke-dasharray="8 5"/><circle cx="${X(V).toFixed(1)}" cy="${Yh(q.h).toFixed(1)}" r="7" fill="var(--accent)"/><circle cx="${X(V).toFixed(1)}" cy="${Yp(q.dp).toFixed(1)}" r="7" fill="var(--warm)"/>`+text(216,48,'line: h','start')+text(445,48,'dashed: pressure loss','end')+text(330,262,'speed of the water')+text(210,245,'0')+text(430,245,'3 m/s');
+ return {svg,label:'Water in a hot tube with a thin warm layer at the wall. Two curves show that h rises more slowly with the speed than the pressure loss.',rows:[['Reynolds number',num(q.re/1000,0)+' thousand'],['h',num(q.h/1000,1)+' kW/(m²·K)'],['Pressure loss in 10 m',num(q.dp,1)+' kPa']],text:V<1?'Slow water: a thick warm layer, but hardly any pressure loss.':V<2?'A common choice: a good h for a fair price.':'h still grows, but the pressure loss grows much faster.'};
+}
+
+function radiator(T){
+ const F=273+(T+20)/2,Ra=9.81/F*(T-20)*.125/17e-6**2*.71,h=.59*Ra**.25*.027/.5,qc=h*(T-20),qr=.9*5.67e-8*((T+273)**4-293**4),k=(T-20)/70;
+ let svg=`<rect x="60" y="70" width="22" height="150" fill="var(--warm)" fill-opacity="${(.25+.7*k).toFixed(2)}" stroke="var(--ink)" stroke-width="3.5"/>`+text(71,242,T+' °C')+text(150,242,'room, 20 °C','start');
+ for(let i=0;i<3;i++)svg+=arrow(96+i*12,210-i*4,96+i*14,210-i*4-(40+90*Math.sqrt(k)),'var(--accent)',4);for(let i=0;i<3;i++)svg+=`<path d="M50 ${100+i*40}q-6 -8 -12 0t-12 0" fill="none" stroke="var(--warm)" stroke-width="3.5"/>`;
+ const bar=(x,v,c,t)=>`<rect x="${x}" y="${(220-v*.31).toFixed(1)}" width="60" height="${(v*.31).toFixed(1)}" fill="${c}" fill-opacity=".75" stroke="var(--ink)" stroke-width="2"/>`+text(x+30,(210-v*.31).toFixed(1),num(v,0)+' W')+text(x+30,262,t);
+ svg+=line(250,220,440,220,'var(--ink)',2.5)+bar(265,qc,'var(--accent)','convection')+bar(365,qr,'var(--warm)','radiation');
+ return {svg,label:'A flat radiator in a calm room with warm air that rises. Two bars compare the heat by convection and by radiation.',rows:[['h by natural convection',num(h,1)+' W/(m²·K)'],['Convection from 1 m²',num(qc,0)+' W'],['Radiation from 1 m²',num(qr,0)+' W']],text:T<=40?'A small difference: both heat flows are small, and radiation is larger.':T<70?'The warm air rises faster, but h grows only slowly.':'Radiation grows fastest, because of the fourth power.'};
+}
+
+function shields(n){
+ const E=t=>5.67e-8*t**4,tot=E(800)-E(400),R=n?40.5+39*(n-1):1.5,q=tot/R,x0=70,x1=390,step=(x1-x0)/(n+1),T=[];for(let i=0;i<n;i++)T.push(((E(800)-q*(20.25+39*i))/5.67e-8)**.25);
+ let svg=`<rect x="${x0-24}" y="50" width="24" height="150" fill="var(--warm)" stroke="var(--ink)" stroke-width="3"/><rect x="${x1}" y="50" width="24" height="150" fill="var(--accent)" fill-opacity=".45" stroke="var(--ink)" stroke-width="3"/>`+text(x0-12,224,'800 K')+text(x1+12,224,'400 K');
+ for(let i=0;i<n;i++)svg+=line(x0+step*(i+1),50,x0+step*(i+1),200,'var(--muted)',5)+text(x0+step*(i+1),i%2?244:224,num(T[i],0)+' K');
+ const w=Math.max(2,18*Math.sqrt(q/14513));svg+=arrow(x0+8,125,x0+step-10,125,'var(--warm)',w>6?6:w)+text(230,34,'heat through 1 m²: '+(q>=1000?num(q/1000,1)+' kW':num(q,0)+' W'));
+ return {svg,label:'A hot and a cold plate with thin shiny sheets between them. Each sheet has its own temperature.',rows:[['Heat through 1 m²',num(q,0)+' W'],['Compared with no sheet',num(100*q*1.5/tot,1)+'%'],['Hottest sheet',n?num(T[0],0)+' K':'none']],text:n===0?'Without a sheet, the hot plate sends its full radiation to the cold one.':n===1?'One thin sheet holds back 96% of the heat.':'Each new sheet helps, but the first one did most of the work.'};
+}
+
+function cooler(A){
+ const Ch=4000,Cc=4180,U=400,r=Ch/Cc,ntu=U*A/Ch,e=Math.exp(-ntu*(1-r)),ec=(1-e)/(1-r*e),ep=(1-Math.exp(-ntu*(1+r)))/(1+r),Q=ec*Ch*80,Qp=ep*Ch*80,ho=100-Q/Ch,co=20+Q/Cc,X=s=>70+s*330,Y=t=>220-(t-10)*1.8,H=[],C=[];
+ for(let i=0;i<=20;i++){const s=i/20,g=Math.exp(-U*A*s*(1/Ch-1/Cc)),d0=100-co,dt=d0*g,qh=Math.abs(1/Ch-1/Cc)<1e-9?U*A*s*d0:(d0-dt)/(1/Ch-1/Cc);H.push([X(s),Y(100-qh/Ch)]);C.push([X(s),Y(co-qh/Cc)])}
+ let svg=line(70,220,400,220,'var(--ink)',2.5)+line(70,220,70,40,'var(--ink)',2.5)+`<path d="${path(H)}" fill="none" stroke="var(--warm)" stroke-width="5"/><path d="${path(C)}" fill="none" stroke="var(--accent)" stroke-width="5"/>`;
+ svg+=arrow(200,Y(100-Q/Ch/2)-16,250,Y(100-Q/Ch/2)-16+8*Q/320000,'var(--warm)',3)+arrow(250,Y(20+Q/Cc/2)+18,200,Y(20+Q/Cc/2)+18-6*Q/320000,'var(--accent)',3)+text(64,Y(100)+4,'100','end')+text(64,Y(co)+(Y(co)-Y(100)<16?16:4),num(co,0),'end')+text(406,Y(ho)+(Y(20)-Y(ho)<16?-4:4),num(ho,0)+' °C','start')+text(406,Y(20)+4,'20 °C','start')+text(80,34,'hot oil','start')+text(235,250,'way through the device');
+ return {svg,label:'Two temperature lines in a counterflow device. The oil cools from left to right. The water runs from right to left and gets warm.',rows:[['Oil leaves with',num(ho,0)+' °C'],['Water leaves with',num(co,0)+' °C'],['Effectiveness',num(100*ec,0)+'%, parallel flow '+num(100*ep,0)+'%']],text:co>ho?'The water leaves hotter than the oil. Only counterflow can do this.':A<=6?'A small device: both fluids change only a little.':'More area brings the two lines closer together.'};
+}
+
+function boilCurve(d){
+ const f=t=>t<=30?1000*(t/30)**3:t<=120?1000*(t/30)**-(Math.log(40)/Math.log(4)):25*t/120,q=f(d),X=t=>190+Math.log10(t/5)*140,Y=v=>220-Math.log10(v/3)*62,p=[];for(let t=5;t<=300;t*=1.03)p.push([X(t),Y(f(t))]);
+ let svg=line(190,220,444,220,'var(--ink)',2.5)+line(190,220,190,40,'var(--ink)',2.5)+`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="4"/>`+line(X(30),220,X(30),Y(1000),'var(--muted)',1.5,'stroke-dasharray="5 4"')+line(X(120),220,X(120),Y(25),'var(--muted)',1.5,'stroke-dasharray="5 4"')+`<circle cx="${X(d).toFixed(1)}" cy="${Y(q).toFixed(1)}" r="8" fill="var(--warm)"/>`+text(200,38,'heat flux','start')+text(X(30),240,'30')+text(X(120),240,'120')+text(190,240,'5 K')+text(316,264,'wall hotter than 100 °C by');
+ svg+=`<rect x="20" y="70" width="140" height="120" fill="var(--accent)" fill-opacity=".2"/><rect x="20" y="190" width="140" height="18" fill="var(--warm)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ const bub=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ if(d<=30){const n=Math.max(1,Math.round(d/2.5));for(let i=0;i<n;i++)svg+=bub(32+(i*47)%118,178-(i*29)%92,4+(i%3)*2)}else{const w=Math.min(1,(d-30)/90);svg+=`<rect x="20" y="180" width="${(140*w).toFixed(0)}" height="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`;for(let i=0;i<4;i++)svg+=bub(40+i*32,150-(i*31)%60,9);if(w<1)for(let i=0;i<3;i++)svg+=bub(152-i*14*(1-w),180-i*6,5)}
+ return {svg,label:'Water over a hot wall and a curve of the heat flux. The curve rises to a peak at 30 kelvin, falls until 120 kelvin and then rises slowly.',rows:[['Kind of boiling',d<30?'bubbles (nucleate)':d===30?'the peak':d<120?'transition':'film boiling'],['Heat flux',num(q,0)+' kW/m²'],['Wall temperature',100+d+' °C']],text:d<30?'Each step of the wall temperature brings much more heat.':d===30?'The critical heat flux. An electric heater would now jump to a very high temperature.':d<120?'Hotter wall, less heat: steam keeps the water away.':'A closed film of steam. The heat flux is far below the peak.'};
+}
+
+function wetCloth(rh){
+ const c=t=>611.2*Math.exp(17.62*t/(243.12+t))/(461.5*(t+273.15))*1000,ci=rh/100*c(30),g=t=>1172*(30-t)-2430*(c(t)-ci);let lo=0,hi=30;for(let i=0;i<50;i++){const m=(lo+hi)/2;g(m)>0?lo=m:hi=m}
+ const T=(lo+hi)/2,ev=20*(30-T)/2430*3600,k=(30-T)/20;
+ let svg=`<path d="M60 70H190V200Q170 212 150 200T110 200T60 200Z" fill="var(--accent)" fill-opacity="${(.2+.45*k).toFixed(2)}" stroke="var(--ink)" stroke-width="3.5"/>`+line(40,70,210,70,'var(--ink)',5)+text(125,140,num(T,1)+' °C')+text(125,240,'wet cloth');
+ svg+=text(330,40,'air, 30 °C');for(let i=0;i<3;i++){if(rh<100)svg+=arrow(330,100+i*14,330-20-90*k,100+i*14,'var(--warm)',4)+arrow(214,166+i*14,214+20+90*k,166+i*14,'var(--accent)',4)}
+ if(rh<100)svg+=text(340,118,'heat','start')+text(340,184,'vapour','start');else svg+=text(330,140,'balance: nothing passes');
+ return {svg,label:'A wet cloth in warm air. Arrows show heat that comes in and vapour that leaves. Both shrink when the air gets more humid.',rows:[['Temperature of the cloth',num(T,1)+' °C'],['Colder than the air by',num(30-T,1)+' K'],['Water lost, 1 m² in one hour',num(ev,0)+' g']],text:rh===100?'The air is full of vapour: no evaporation and no cooling.':rh<=30?'Dry air: strong evaporation makes the cloth very cold.':'More humidity: less evaporation, and the cloth gets warmer.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -781,6 +832,12 @@ export const figures={
  'E06-01':{title:'Insulate a wall',control:'Thickness of the glass wool',min:0,max:200,step:20,start:40,unit:'mm',draw:wallLayers},
  'E06-02':{title:'Coat a hot wire',control:'Thickness of the coat',min:0,max:20,step:1,start:2,unit:'mm',draw:wireCoat},
  'E06-03':{title:'Make a fin longer',control:'Length of the fin',min:10,max:100,step:10,start:30,unit:'mm',draw:finLength},
- 'E06-04':{title:'Watch a ball cool',control:'Time',min:0,max:300,step:25,start:50,unit:'s',draw:coolBall}
+ 'E06-04':{title:'Watch a ball cool',control:'Time',min:0,max:300,step:25,start:50,unit:'s',draw:coolBall},
+ 'E06-05':{title:'Pump faster',control:'Speed of the water (tenths of m/s)',min:4,max:30,step:2,start:10,unit:'',draw:tubeFlow},
+ 'E06-06':{title:'Heat a flat radiator',control:'Surface temperature',min:30,max:90,step:10,start:60,unit:'°C',draw:radiator},
+ 'E06-07':{title:'Put shiny sheets between two plates',control:'Number of sheets',min:0,max:4,step:1,start:0,unit:'',draw:shields},
+ 'E06-08':{title:'Make a cooler larger',control:'Area',min:2,max:40,step:2,start:6,unit:'m²',draw:cooler},
+ 'E06-09':{title:'Follow the boiling curve',control:'Wall hotter than the boiling point by',min:5,max:300,step:5,start:10,unit:'K',draw:boilCurve},
+ 'E06-10':{title:'Dry a wet cloth',control:'Humidity of the air',min:0,max:100,step:10,start:50,unit:'%',draw:wetCloth}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

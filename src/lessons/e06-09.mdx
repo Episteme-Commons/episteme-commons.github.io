@@ -1,0 +1,70 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why does a drop of water dance on a very hot pan?
+
+On a pan of 120 °C a drop boils away in seconds. On a pan of 250 °C it glides around for a minute! It floats on its own steam, and steam conducts heat badly. A hotter pan gives **less** heat. To understand this, follow the **boiling curve**.
+
+<Ask id="E06-09.q01" />
+
+### What happens when you turn up the heat?
+
+What counts is the **excess temperature** ΔT_e = T_wall − T_sat. T_sat is the boiling temperature at this pressure. For water at 1 bar:
+
+1. **Free convection** (up to about 5 K): warm water rises, hardly any bubbles.
+2. **Nucleate boiling** (about 5 to 30 K): bubbles grow at small scratches, break off and stir the water. The heat flux rises steeply. This is the best range.
+3. **Transition** (about 30 to 120 K): there are so many bubbles that they keep the water away from the wall. The heat flux **falls**.
+4. **Film boiling** (above about 120 K): a closed film of steam covers the wall. Radiation helps more and more.
+
+<Ask id="E06-09.q02" />
+
+The top of the curve, between 2 and 3, is the **critical heat flux**. For water at 1 bar it is about 1 MW/m².
+
+**Why is it dangerous?** An electric heater or a nuclear fuel rod gives a fixed heat flux. If this flux gets above the peak, the wall cannot give it off by bubbles any more. It jumps to film boiling, and its temperature shoots up by many hundreds of degrees. It can melt. This is called **burnout**.
+
+<Explore id="E06-09" />
+
+<Ask id="E06-09.q03" />
+
+### What about the way back, from steam to water?
+
+**Condensation** starts when steam touches a wall colder than T_sat. There are two kinds:
+
+- **Film condensation:** the water covers the wall and runs down. The heat must pass this film.
+- **Dropwise condensation:** the water forms drops that roll off. The wall stays partly free. It is up to 10 times better, but hard to keep going.
+
+For a film on a vertical wall of the height L, **Nusselt** found in 1916:
+
+<Math tex={String.raw`h=0.943\left[\frac{g\,\rho_l(\rho_l-\rho_v)\,h_{fg}\,k_l^3}{\mu_l\,L\,(T_{sat}-T_w)}\right]^{1/4}`} display={true}/>
+
+The film gets thicker on its way down. So short walls are better: h goes with 1/L^(1/4). This is why the tubes in a condenser lie **level**. The film then only has to run around the tube.
+
+<Ask id="E06-09.q04" />
+
+### How much is evaporated or condensed?
+
+The heat does not change the temperature. It changes the phase:
+
+<Math tex={String.raw`\dot Q=\dot m\,h_{fg}`} display={true}/>
+
+For water at 1 bar, h_fg = 2257 kJ/kg. This large value is why a little steam carries so much heat, and why it burns the skin so badly.
+
+**A small amount of air** in the steam is a big problem. It collects at the cold wall, and the steam must first find its way through it. Condensers therefore have a pump that removes air.
+
+<Ask id="E06-09.q05" />
+
+### Worked engineering example
+
+Steam of 100 °C condenses on a vertical wall of 0.5 m height and 90 °C. The water film has ρ = 960 kg/m³, k = 0.68 W/(m·K) and μ = 0.29·10⁻³ Pa·s. How much steam condenses per metre of width?
+
+1. **Inside the bracket:** 9.81 × 960² × 2 257 000 × 0.68³/(0.00029 × 0.5 × 10) = 4.42·10¹⁵.
+2. **Fourth root:** 8156. So h = 0.943 × 8156 = **7700 W/(m²·K)**.
+3. **Heat:** 7700 × 0.5 m² × 10 K = 38.5 kW.
+4. **Steam:** 38.5/2257 = 0.017 kg/s, about **61 kg per hour**.
+
+**Compare:** calm air would give h = 5. Condensing steam is about 1500 times better!
+
+**Is the film really calm?** For a thick, fast film it gets wavy and turbulent. Then h is even larger. So Nusselt's formula is on the safe side.
+
+For more, see [boiling and condensation](https://archive.nptel.ac.in/content/storage2/courses/112108149/pdf/M8/M8TeacherSlides.pdf) in the NPTEL course.
