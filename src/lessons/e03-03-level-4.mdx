@@ -1,0 +1,81 @@
+---
+minutes: 75
+goals:
+  - Explain where the friction law comes from.
+  - Tell when the simple law fails.
+  - Find the friction torque of a disc and its limits.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why does area not matter?
+
+Put a brick on its large side or on its small side: the friction is the same. This looks wrong. A larger face should hold better.
+
+Look closer. Real faces are rough. They touch only at the **tops of small peaks**. The peaks are pressed flat until they carry the load. In a simple model, each peak yields at the hardness H of the softer metal:
+
+<Math tex={String.raw`A_\text{true}=\frac NH\qquad F=\tau_s A_\text{true}=\frac{\tau_s}{H}N`} display={true}/>
+
+- The true area grows with the **load**, not with the visible face. So F is proportional to N.
+- The coefficient is a ratio of two strengths of the same metal: shear strength over hardness. So it is similar for very different metals.
+
+**How large is it?** A steel block of 1 kN on steel with H = 2000 MPa touches on only 0.5 mm².
+
+<Ask id="E03-03.q58" />
+
+Even if the peaks do not yield but only bend elastically, many peaks of different heights together give nearly the same law.
+
+### Where the law ends
+
+- **Soft rubber:** the true area grows more slowly than the load. So μ falls with pressure. This is one reason for wide racing tyres.
+- **Clean metal in a vacuum:** without oxide, the peaks bond. The faces weld together cold.
+- **Oil:** the faces do not touch. Friction comes from shearing the oil and grows with speed.
+- **High speed:** the peaks get hot and soft, so μ falls. Brakes fade in the same way.
+
+**The Stribeck curve** shows an oiled bearing. At low speed, metal touches metal. Then an oil film grows, and friction falls to a minimum. After that, it rises again with the speed. Most bearings are designed to run a little to the right of the minimum.
+
+### Jumps
+
+A door squeals and a violin sings for the same reason. Pull a block slowly with a spring k.
+
+1. The spring grows to μₛN. The block starts.
+2. Now friction is only μₖN. The rest speeds the block up.
+3. It passes the point of balance and stops after x = 2(μₛ − μₖ)N/k.
+4. The spring is loaded again, and the next jump begins.
+
+This is **stick-slip**. A stiffer drive or a smaller difference between the coefficients makes the jumps shorter. In machine tools, oil with additives and roller guides avoid it.
+
+### Friction on a disc
+
+A clutch, a brake or the end of a shaft rubs at all radii. A ring at r with the pressure p gives dT = μ·p·2πr·dr·r. What is p?
+
+- **New, stiff disc:** even pressure. For a solid disc, T = ⅔μWR.
+- **Worn-in disc:** wear goes with p·v, and v with r. After some time the wear is even, so p·r is constant. For a ring, T = μW(R + r)/2. For a solid disc, T = ½μWR.
+
+Worn-in discs carry a little less, so designers use this smaller value.
+
+<Ask id="E03-03.q59" />
+
+**Wear** follows a similar simple law. Archard’s law says: worn volume = k × load × distance/hardness. The factor k is the share of contacts that lose a particle. It runs from about 10⁻² for clean metals to 10⁻⁸ for good lubrication. Friction differs by a factor of ten, wear by a million.
+
+### Friction has a direction
+
+Friction points against the **total** sliding. If a face already slides to one side, nothing is left for the other side.
+
+- A locked wheel cannot steer.
+- A cork comes out easily if you turn it while you pull.
+- Shaking loosens a bolt that would hold for ever at rest.
+
+This also explains a limit of statics. With friction at two or more contacts, balance alone often cannot give each force. The history decides: how was the body laid down?
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Does friction always do negative work?** On both bodies together, sliding friction always turns work into heat. On one body, it can do positive work: a box on a cart is sped up by friction. Static friction does no net work on the pair, because nothing slides.
+2. **Why do rolling bearings need oil, if they roll?** The parts bend, so they slip a little in the contact. The cage slides too. Oil also carries heat away and keeps rust out.
+3. **How would you measure μ in a reactor or in space?** Pull a loaded pin over a disc in the same gas, temperature and speed. Measure both forces. A number from a table is only a first guess, because oxide, gas and dirt change it.
+4. **Is self-locking safe?** Not under shaking. The limit uses the static coefficient. Shaking uses the friction up in other directions. Important jacks have an extra lock.
+5. **Friction causes loss. Why not remove it everywhere?** Wheels, belts, screws, brakes and shoes need it. Good design puts it where force must pass and removes it where things must move.

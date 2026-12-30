@@ -21,6 +21,7 @@ export const pen={line,arrow,both,curl,twist,box,text,pathOf,n,INK,BLUE,WARM,MUT
 // Places of the truss joints on the figure, in one scale for both directions.
 export const trussPlan=nodes=>{const N=nodes.split(' / ').map(p=>p.split(' ').map(Number)),X=N.map(p=>p[0]),Y=N.map(p=>p[1]),x0=Math.min(...X),y1=Math.max(...Y),k=Math.min(280/(Math.max(...X)-x0),170/(y1-Math.min(...Y))),pad=60+(280-k*(Math.max(...X)-x0))/2;
  return {N,at:i=>[pad+(N[i][0]-x0)*k,58+(y1-N[i][1])*k],hi:58,list:t=>String(t).split(',').map(x=>x.trim()).filter(Boolean)}};
+const muText=m=>/\d/.test(m)?'μ = '+m:m;
 const draws={
  // A round shaft. parts: "label|height|length / …"; torques: "position|label|1 or -1 / …"; wall marks at the ends.
  shaft({parts,torques='',left='',right=''}){
@@ -104,6 +105,37 @@ const draws={
   for(const t of list(dim)){const i=t.indexOf(':'),[a,c]=t.slice(0,i).split('-').map(k=>at(+k)[0]);s+=both(a,base,c,base)+text((a+c)/2,base+18,t.slice(i+1))}
   for(const t of list(tall)){const i=t.indexOf(':'),[a,c]=t.slice(0,i).split('-').map(k=>at(+k)[1]);s+=both(362,a,362,c)+text(368,(a+c)/2+5,t.slice(i+1),'start')}
   return {svg:s,size:[420,Math.ceil(base+28)],label:'A truss of straight bars with '+N.length+' joints and the bars '+b.map(([i,j])=>String.fromCharCode(65+i,65+j)).join(', ')}},
+ // A block on a slope. P acts along the slope (a minus sign: downwards), H acts level towards the slope. wide and high give the shape of the block.
+ slope({angle='0°',W,P,H,wide='56',high='40',mu}){
+  const th=parseFloat(angle)*Math.PI/180,c=Math.cos(th),d=Math.sin(th),O=[70,212],at=(u,v)=>[O[0]+u*c-v*d,O[1]-u*d-v*c],u=128,w=+wide/2,h=+high,q=at(u,h/2);
+  let s=line(O[0]-20,O[1],330,O[1],INK,2)+line(...O,...at(250,0),INK,4);if(th>.02)s+=`<path d="M${n(O[0]+44)} ${O[1]}A44 44 0 0 0 ${n(O[0]+44*c)} ${n(O[1]-44*d)}" stroke="${INK}" stroke-width="1.5" fill="none"/>`+text(O[0]+52,O[1]-(th>.5?14:7),angle,'start');
+  s+=`<path d="M${[at(u-w,1),at(u+w,1),at(u+w,h),at(u-w,h)].map(p=>p.map(n).join(' ')).join('L')}Z" fill="${BLUE}" fill-opacity=".2" stroke="${INK}" stroke-width="2"/>`;
+  if(W!==undefined)s+=arrow(...q,q[0],q[1]+62,WARM)+text(q[0]+9,q[1]+58,W,'start',WARM);
+  if(P!==undefined){const g=minus(P)?-1:1,a=at(u+g*w,h/2),b=at(u+g*(w+50),h/2);s+=g>0?arrow(...a,...b):arrow(...a,...b);s+=text(b[0]+8*g,b[1]-6,bare(P),g>0?'start':'end')}
+  if(H!==undefined){const a=at(u-w,h/2);s+=arrow(a[0]-52,a[1],a[0]-3,a[1])+text(a[0]-40,a[1]-10,H)}
+  if(mu!==undefined)s+=text(326,236,muText(mu),'end');
+  return {svg:s,size:[380,250],label:'A block on a slope'}},
+ // A box on a level floor. P pushes at the height h, or pulls at an angle (a minus sign: a push downwards).
+ push({W,P,h,b,angle,mu}){
+  const L=130,R=218,T=90,B=196;let s=line(40,B,340,B,INK,4)+box(L,T,R-L,B-T)+(W===undefined?'':arrow(174,143,174,192,WARM)+text(182,176,W,'start',WARM));
+  if(angle===undefined&&P!==undefined)s+=arrow(L-56,104,L-3,104)+text(L-36,94,P);
+  if(h!==undefined)s+=both(96,104,96,B)+text(90,155,h,'end');
+  if(angle!==undefined){const g=minus(angle)?1:-1,a=(parseFloat(bare(angle))||30)*Math.PI/180,x=62*Math.cos(a),y=62*Math.sin(a);s+=g<0?arrow(R,143,R+x,143-y):arrow(R+x,143-y,R+3,143-2);s+=line(R,143,R+70,143,MUTED,1.2,dash)+text(R+x+6,143-y-4,P,'start')+text(R+76,140,bare(angle),'start',MUTED)}
+  if(b!==undefined)s+=both(L,212,R,212)+text(174,232,b);if(mu!==undefined)s+=text(336,218,muText(mu),'end');
+  return {svg:s,size:[360,242],label:'A box on a level floor'}},
+ // A rope or belt round a fixed drum. wrap in degrees, from the right side over the top.
+ belt({wrap='180',big,small,mu,r}){
+  const x=180,y=110,R=58,a=Number(wrap)*Math.PI/180,p=t=>[x+R*Math.cos(t),y-R*Math.sin(t)],e=p(a),dir=[-Math.sin(a),-Math.cos(a)],f=[e[0]+dir[0]*84,e[1]+dir[1]*84];
+  let s=`<circle cx="${x}" cy="${y}" r="${R-3}" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2"/>`+pathOf(Array.from({length:41},(_,i)=>p(a*i/40)),INK,5)+arrow(x+R,y,x+R,y+84,WARM)+text(x+R+9,y+80,big,'start',WARM)+arrow(...e,...f)+text(f[0]-9,f[1]-4,small,'end');
+  if(mu!==undefined)s+=text(x,y+20,muText(mu));if(r!==undefined)s+=arrow(x,y,x+(R-4)*.77,y-(R-4)*.64,MUTED,1.3)+text(x+2,y-24,r,'end',MUTED);
+  return {svg:s,size:[360,216],label:`A rope that touches a round drum over ${wrap} degrees`}},
+ // A wedge that is driven under a guided block.
+ drive({W,P,angle}){
+  return {svg:line(40,190,340,190,INK,4)+`<path d="M110 190H300V150Z" fill="${WARM}" fill-opacity=".25" stroke="${INK}" stroke-width="2"/>`+`<path d="M150 181.6L230 164.7V70H150Z" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2"/>`+line(146,40,146,176,INK,4)+line(234,40,234,150,INK,4)+arrow(190,20,190,66,WARM)+text(199,34,W,'start',WARM)+arrow(352,172,304,172)+text(344,162,P)+text(92,184,angle,'end'),size:[380,205],label:'A wedge under a block that can only move up and down'}},
+ // A ladder on a rough floor and a smooth wall.
+ ladder({foot,tall,W,place='.5',mu}){
+  const A=[110,200],B=[230,40],g=[A[0]+120*place,A[1]-160*place];
+  return {svg:line(60,200,300,200,INK,4)+line(232,20,232,200,INK,4)+line(...A,...B,BLUE,6)+arrow(g[0],g[1],g[0],g[1]+56,WARM)+text(g[0]-8,g[1]+48,W,'end',WARM)+both(110,216,230,216)+text(170,234,foot)+both(252,40,252,200)+text(260,125,tall,'start')+(mu===undefined?'':text(64,192,muText(mu),'start')),size:[360,244],label:'A ladder that leans against a wall'}},
  // A bar with a slanted joint.
  scarf({a,P}){
   return {svg:box(70,60,220,50)+line(140,110,226,60,WARM,4)+arrow(294,85,340,85)+arrow(66,85,20,85)+text(318,72,P)+text(176,104,a,'start')+text(180,138,'joint','middle',WARM),size:[360,150],label:'A bar with a slanted joint, pulled at both ends'}},
@@ -210,7 +242,7 @@ export function drawing({draw,args={}}){
  const read=new Set(),d=draws[draw](new Proxy(plain,{get:(o,k)=>{read.add(k);return o[k]}})),lost=Object.keys(args).find(k=>!read.has(k));
  if(lost)throw new Error(`Drawing ${draw} has no option ${lost}`);
  // Drawings that are described by lists of positions name the texts that they show.
- const labels=['steps','beam','vm','section','shaft','parallel','truss'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
+ const labels=['steps','beam','vm','section','shaft','parallel','truss','slope'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
  const label=d.label+(labels.length?'. Labels: '+labels.join(', ')+'.':'.');
  return `<svg viewBox="0 0 ${d.size[0]} ${d.size[1]}" role="img" aria-label="${esc(label)}" class="drawing" style="max-width:${d.size[0]*1.15}px">${d.svg}</svg>`;
 }

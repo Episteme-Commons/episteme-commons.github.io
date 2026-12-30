@@ -6300,7 +6300,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 315,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "equilibrium.conditions",
@@ -6317,7 +6317,8 @@
         "physics-equilibrium-summary",
         "physics-forces",
         "mechanics-map-fbd",
-        "physics-torque"
+        "physics-torque",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -6371,7 +6372,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Equilibrium in space, trusses and frames are not covered. Friction has its own lesson.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -6483,7 +6484,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 55,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "friction.static",
@@ -6497,7 +6498,8 @@
       "source_ids": [
         "mechanics-map-friction",
         "physics-equilibrium",
-        "physics-equilibrium-summary"
+        "physics-equilibrium-summary",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -6554,7 +6556,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Belts, screws, wedges, rolling resistance and lubrication are not covered in numbers.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

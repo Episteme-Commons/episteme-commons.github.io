@@ -1,0 +1,87 @@
+---
+minutes: 80
+goals:
+  - Use the friction angle and the friction cone.
+  - Solve blocks on slopes that you pull or push.
+  - Decide between sliding and tipping.
+  - Find the friction that a ladder or a stack needs.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The friction angle
+
+Tilt a board with a block on it. At first, nothing happens. At one angle, the block starts to slide. **This angle measures the friction.**
+
+<Diagram draw="slope" args={{angle:'20°',W:'W'}} />
+
+Along the slope, the weight pulls with W sin θ. Friction can give μ W cos θ. At the limit, both are equal, so
+
+<Math tex={String.raw`\tan\varphi=\mu`} display={true}/>
+
+φ is the **friction angle**. For μ = 0.3 it is 17°, for μ = 0.6 it is 31°.
+
+<Ask id="E03-03.q31" />
+
+**Another picture.** Add the normal force and friction to one force. It leans from the normal line. It can lean by φ at most, in every direction. So all possible forces fill a cone, the **friction cone**. A body rests as long as the needed force stays inside the cone. This saves many equations.
+
+### Pull at a slant
+
+<Diagram draw="push" args={{P:'P',angle:'α',W:'W',mu:'μ'}} />
+
+1. Upright: N = W − P sin α. **The normal force is not the weight.**
+2. Level: P cos α = μN.
+3. Together: P = μW/(cos α + μ sin α).
+
+If you push down at a slant, both signs change. Then N grows, and the push must be larger.
+
+<Ask id="E03-03.q32" />
+
+<Ask id="E03-03.q33" />
+
+**Which angle is best?** P is smallest where cos α + μ sin α is largest. Its slope is zero at tan α = μ. So pull at the friction angle. On snow, pull almost level. On a rough floor, pull more upwards.
+
+### Up, down or at rest
+
+On a slope with a pull P upwards along it, there are three cases:
+
+- **Moving up:** friction points down. P = W(sin θ + μ cos θ).
+- **Just held from sliding down:** friction points up. P = W(sin θ − μ cos θ).
+- **Between the two:** the block rests, and friction takes the size that balance needs.
+
+**Example 1.** W = 500 N, θ = 20°, μ = 0.25.
+
+1. W sin θ = 171 N and W cos θ = 470 N. Friction gives at most 117 N.
+2. To move up: 171 + 117 = **288 N**.
+3. To hold: 171 − 117 = **54 N**.
+4. With a pull of 200 N, the block rests. Friction is 200 − 171 = 29 N, and it points **down** the slope.
+
+If tan θ is smaller than μ, the second value gets negative. Then the block stays without your help. It **locks itself**.
+
+### Slide or tip?
+
+The floor pushes back at the place where balance needs it. If you push higher or harder, this place moves to the edge. At the edge, the body tips.
+
+<Diagram draw="push" args={{P:'P',h:'h',b:'b',W:'W'}} />
+
+1. Sliding: P = μW.
+2. Tipping about the far edge: P·h = W·b/2, so P = Wb/(2h).
+3. The smaller one happens first.
+
+On a slope, the body tips when its centre stands above the lower edge: tan θ = b/H for a box of height H.
+
+### Ladders and stacks
+
+**Example 2.** A uniform ladder of 200 N leans on a smooth wall. Its foot is 1.5 m from the wall, its top 4 m high.
+
+<Diagram draw="ladder" args={{foot:'1.5 m',tall:'4 m',W:'200 N'}} />
+
+1. A smooth wall pushes only level, with H.
+2. Moments about the foot: H × 4 = 200 × 0.75, so H = 37.5 N.
+3. The floor gives N = 200 N and a friction of 37.5 N.
+4. Needed: μ = 37.5/200 = **0.19**.
+
+For **stacks**, ask what speeds up each body. A box on a cart is moved by friction alone. Its largest acceleration is μg. If the cart gets faster than this, the box slips.
+
+For more, read the [Mechanics Map page on dry friction](https://mechanicsmap.psu.edu/websites/7_friction/7-1_dry_friction/dryfriction.html).
