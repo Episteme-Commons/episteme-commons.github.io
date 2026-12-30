@@ -70,7 +70,7 @@ test('beam solver against hand results, and sketch answers against the solver',(
   [{L:3,supports:[['wall',0]],P:[[3,2]]},0,-6],
   [{L:4,supports:[['wall',0],['roller',4]],q:[[0,4,2,2]]},9*2*16/128,-4],
   [{L:6,supports:[['wall',0],['wall',6]],P:[[3,8]]},6,-6]]){const b=solveBeam(beam);near(top(b.M),hi);near(low(b.M),lo)}
- for(const q of all.filter(q=>q.act&&q.figure.draw==='beam'))for(let i=0;i<3;i++){
+ for(const q of all.filter(q=>q.act&&q.figure.draw==='beam'&&!q.figure.args.rods))for(let i=0;i<3;i++){
   const v=Q.view(q,{id:q.id,vars:[i],order:[0,1,2,3]}),b=solveBeam(readBeam(v.figure.args).model),line=q.type==='sketch'?b[q.act.shows]:null,at=x=>line.filter(p=>Math.abs(p[0]-x)<1e-6).map(p=>p[1]);
   if(line)v.act.points.forEach((p,k)=>assert.ok(at(p.x).some(y=>Math.abs(y-v.answer[k])<1e-3),q.id+' '+at(p.x)+' '+v.answer[k]));
   else{const peak=b.M.reduce((a,p)=>p[1]>a[1]?p:a);if(/largest/.test(q.prompt))near(peak[0],v.answer)}

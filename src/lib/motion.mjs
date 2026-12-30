@@ -1,8 +1,9 @@
 // Moving figures for the questions. Each scene is made of pure functions of time, so it can be tested without a browser.
 //  load(u)  the figure under a share u of its load (0 to 1). It shows how things move, never a value that is asked for.
 //  steps    the solution in pictures, shown only after the answer: [{say, draw(u)}].
-import {pen,plainDraw} from './diagrams.mjs';
+import {pen,plainDraw,trussPlan} from './diagrams.mjs';
 import {solveBeam} from './beam.mjs';
+import {solveTruss} from './truss.mjs';
 const {line,arrow,both,curl,box,text,pathOf,n,INK,BLUE,WARM,MUTED,dash}=pen;
 const rad=Math.PI/180,lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
 export const say=x=>{const v=Math.abs(x)<1e-9?0:Number(x.toPrecision(Math.abs(x)>=1000?5:3));return String(v).replace('-','−')};
@@ -179,7 +180,80 @@ function bar(args){
   const twist=args.T===undefined?'':[-60,-20,20,60].map(a=>{const q=[];for(let i=0;i<=18;i++){const b=(a+75*u*i/18)*rad;if(Math.abs(b)<Math.PI/2)q.push(pt(90+10*i,105-25*Math.sin(b)))}return q.length>1?pathOf(q,WARM,1.8):''}).join('');
   return still.svg+pathOf([...edge(80),...edge(130).reverse(),pt(90,80)],WARM,2.5)+twist}};
 }
-const scenes={bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
+// Reads a truss drawing as a model. Loads without a number count as 1.
+export function readTruss({nodes,bars,sup,P=''}){
+ const {N,at,list}=trussPlan(nodes),b=list(bars).map(t=>t.split('-').map(Number)),L=list(P).map(t=>{const [i,d,l]=t.split(':');return {i:+i,d:{down:[0,-1],up:[0,1],right:[1,0],left:[-1,0]}[d],q:amount(l),l}});
+ const exact=L.every(p=>p.q),model={nodes:N,bars:b,sup:list(sup).map(t=>{const [i,k]=t.split(':');return [+i,k]}),loads:L.map(p=>[p.i,...p.d.map(v=>v*(exact?p.q.x:(/^\d/.test(p.l)?parseFloat(p.l):1)))])};
+ return {model,at,exact,unit:exact?L[0]?.q.unit??'':L[0]?.l.replace(/^\d+/,'')??''};
+}
+function truss(args){
+ const still=plainDraw('truss',{...args,mark:''}),{model,at,unit}=readTruss(args);let r;try{r=solveTruss(model)}catch{return null}
+ const show=v=>say(v)+(unit?' '+unit:''),big=Math.max(...r.force.map(Math.abs)),name=i=>String.fromCharCode(65+i),bar=k=>model.bars[k].map(name).join(''),zero=r.force.map((f,k)=>Math.abs(f)<1e-9*big?k:-1).filter(k=>k>=0);
+ const push=u=>r.reactions.filter(q=>Math.abs(q.force)>1e-9*big&&!model.sup.some(([i,k])=>i===q.at&&k==='top')).map(q=>{const [x,y]=at(q.at),s=Math.sign(q.force),dx=q.d[0]*s,dy=-q.d[1]*s,l=40*u;if(l<9)return '';const a=q.d[1]?[x,y+(dy<0?28+l:28)]:[x-dx*(30+l),y],b=q.d[1]?[x,y+(dy<0?28:28+l)]:[x-dx*30,y];return arrow(...a,...b)+text(q.d[1]?x+9:(a[0]+b[0])/2,q.d[1]?y+52:y+20,show(Math.abs(q.force)),q.d[1]?'start':'middle',BLUE)}).join('');
+ const colour=(u,label)=>model.bars.map(([i,j],k)=>{const f=r.force[k],p=at(i),q=at(j),t=Math.max(0,Math.min(1,u*model.bars.length-k)),l=Math.hypot(q[0]-p[0],q[1]-p[1]),off=q[0]-p[0]>=0?1:-1,steep=Math.abs(q[0]-p[0])<l*.2,rise=(q[1]-p[1])*off/l,mx=(p[0]+q[0])/2+(steep?8:13*rise),my=(p[1]+q[1])/2+(steep?4:-9*Math.abs(q[0]-p[0])/l+3);if(!t)return '';
+  return line(p[0],p[1],lerp(p[0],q[0],t),lerp(p[1],q[1],t),'var(--paper)',6)+line(p[0],p[1],lerp(p[0],q[0],t),lerp(p[1],q[1],t),Math.abs(f)<1e-9*big?MUTED:f>0?BLUE:WARM,Math.abs(f)<1e-9*big?1.5:2+4*Math.abs(f)/big,Math.abs(f)<1e-9*big?dash:'')+(label&&t===1?text(mx,my,say(Math.abs(f)),steep?'start':rise>.2?'start':rise<-.2?'end':'middle',Math.abs(f)<1e-9*big?MUTED:f>0?BLUE:WARM):'')}).join('')+model.nodes.map((_,i)=>`<circle cx="${n(at(i)[0])}" cy="${n(at(i)[1])}" r="5" fill="var(--paper)" stroke="${INK}" stroke-width="2"/>`).join('');
+ const max=r.force.reduce((a,f,k)=>Math.abs(f)>Math.abs(r.force[a])+1e-9?k:a,0),hung=model.sup.some(([,k])=>k==='top'),steps=hung?[]:[{say:'Free the whole truss first. Balance gives the support forces: '+r.reactions.filter(q=>Math.abs(q.force)>1e-9*big).map(q=>show(Math.abs(q.force))+' at '+name(q.at)).join(', ')+'.',draw:u=>still.svg+push(u)}];
+ if(zero.length)steps.push({say:`The balance of a single joint shows which bars carry nothing here: ${zero.map(bar).join(', ')}.`,draw:u=>still.svg+push(1)+zero.map(k=>line(...at(model.bars[k][0]),...at(model.bars[k][1]),WARM,3+4*Math.sin(Math.PI*u))).join('')});
+ steps.push({say:(hung?'Free the lowest joint and balance it. Blue':'Then go from joint to joint. Blue')+' bars are pulled, brown bars are pressed. A thick bar carries more.',draw:u=>still.svg+push(1)+colour(u,false)});
+ steps.push({say:`The bar forces${unit?' in '+unit:''}. ${bar(max)} carries the most: ${show(Math.abs(r.force[max]))}, as a ${r.force[max]>0?'pull':'push'}.`,draw:u=>still.svg+push(1)+colour(1,true).replace(/^/,`<g opacity="${n(.3+.7*u)}">`)+'</g>'});
+ return {size:still.size,label:still.label,steps};
+}
+const outline=(p,w=2.5)=>pathOf(p,WARM,w,dash),frameOf=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]];
+function lap(args){
+ const still=plainDraw('lap',args),two=args.double!==undefined;
+ return {size:still.size,label:still.label,load:u=>{const g=8*u,pin=two?[[146,42],[146,79],[146+g,79],[146+g,101],[146,101],[146,138],[170,138],[170,101],[170+g,101],[170+g,79],[170,79],[170,42],[146,42]]:[[146,52],[146,88],[146+g,89],[146+g,126],[170+g,126],[170+g,89],[170,88],[170,52],[146,52]];return still.svg+outline(frameOf(120+g,two?79:89,190,22))+pathOf(pin,WARM,2.5)}};
+}
+function punch(args){
+ const still=plainDraw('punch',args);
+ return {size:still.size,label:still.label,load:u=>still.svg+outline(frameOf(150,40+20*u,60,78))+pathOf(frameOf(150,120+20*u,60,26),WARM,2.5)};
+}
+function scarf(args){
+ const still=plainDraw('scarf',args);
+ return {size:still.size,label:still.label,load:u=>{const [dx,dy]=[14*u,-8*u];return still.svg+outline([[140+dx,110+dy],[226+dx,60+dy],[290+dx,60+dy],[290+dx,110+dy],[140+dx,110+dy]])}};
+}
+function taper(args){
+ const still=plainDraw('taper',args);
+ return {size:still.size,label:still.label,load:u=>still.svg+outline([[70,50],[290+16*u,78+3*u],[290+16*u,122-3*u],[70,150],[70,50]])};
+}
+function fan(args){
+ const still=plainDraw('fan',args);if(args.P==='P = 0')return null;const t=Math.tan(parseFloat(args.angle)*rad),d=Math.min(134,100*t),y=130-d/t;
+ return {size:still.size,label:still.label,load:u=>still.svg+[180-d,180,180+d].map(x=>line(x,y,180,130+18*u,WARM,2.5,dash)).join('')+dot(180,130+18*u,WARM,5)};
+}
+// The point of the test runs along the curve. With "back", the load is taken off again after yield.
+function curve(args){
+ const still=plainDraw('curve',args),bez=(p,a)=>((1-a)**2*p[0]+2*a*(1-a)*p[1]+a*a*p[2]),at=v=>v<=1?[50+40*v,200-110*v]:v<=2?[bez([90,150,220],v-1),bez([90,50,48],v-1)]:[bez([220,280,310],v-2),bez([48,50,78],v-2)],end=args.back===undefined?3:args.area!==undefined?1:1.72;
+ return {size:still.size,label:still.label,follow:'Follow the test',load:u=>{const last=args.back===undefined?1:.7,p=[];for(let i=0;i<=40;i++)p.push(at(Math.min(u/last,1)*end*i/40));if(u>last){const w=(u-last)/(1-last),[x,y]=at(end);p.push([lerp(x,x-(200-y)*54/149,w),lerp(y,200,w)])}return still.svg+pathOf(p,WARM,3)+dot(...p.at(-1),WARM,7)}};
+}
+// Shear stress over the height of a section: V in kN, parts as rectangles.
+function shearing({V,parts}){
+ const v=amount(V)?.x,P=parts.split(' / ').map(p=>p.split(' ').map(Number)),still=plainDraw('section',{parts}),W=Math.max(...P.map(p=>p[0]+p[2])),H=Math.max(...P.map(p=>p[1]+p[3])),k=Math.min(150/W,130/H),Y=y=>16+y*k;
+ const A=P.reduce((s,p)=>s+p[2]*p[3],0),c=P.reduce((s,p)=>s+p[2]*p[3]*(p[1]+p[3]/2),0)/A,I=P.reduce((s,[,y,w,h])=>s+w*h**3/12+w*h*(y+h/2-c)**2,0);
+ const tau=y=>{const Q=P.reduce((s,[,t,w,h])=>{const b=Math.min(y,t+h);return b<=t?s:s+w*(b-t)*(c-(b+t)/2)},0),b=P.reduce((s,[,t,w,h])=>s+(y>=t&&y<t+h?w:0),0);return b?v*1000*Q/(I*b):0};
+ const ys=[0,...P.flatMap(p=>[p[1]-1e-6*H,p[1],p[1]+p[3]-1e-6*H]),c,...Array.from({length:41},(_,i)=>H*i/40.0001)].filter(y=>y>=0&&y<=H).sort((a,b)=>a-b),top=Math.max(...ys.map(tau)),shape=u=>pathOf([[300,Y(0)],...ys.map(y=>[300+48*u*tau(y)/top,Y(y)]),[300,Y(H)]],WARM,2.5)+line(300,Y(0),300,Y(H),INK,1.5),axis=line(60,Y(c),350,Y(c),MUTED,1.5,dash);
+ return {size:[380,Math.ceil(Y(H)+14)],label:'A cross-section and its shear stress',steps:[
+  {say:'At the top and bottom edge, the shear stress is zero, because nothing holds the free surface.',draw:u=>still.svg+axis+line(300,Y(0),300,Y(H),INK,1.5)+dot(300,Y(0),WARM,2+4*u)+dot(300,Y(H),WARM,2+4*u)},
+  {say:`Between them it grows with the area that lies outside the cut. It is largest at the neutral axis: ${say(tau(c))} MPa.`,draw:u=>still.svg+axis+shape(u)},
+  {say:`The mean V/A is only ${say(v*1000/A)} MPa. The peak is ${say(tau(c)*A/(v*1000))} times as large.`,draw:u=>still.svg+axis+shape(1)+line(300+48*v*1000/A/top,Y(0),300+48*v*1000/A/top,lerp(Y(0),Y(H),u),BLUE,2,dash)}]};
+}
+// Torsion of a round section: T in N·m, D and d in mm.
+function twist({T,D,d='0'}){
+ const t=amount(T).x,o=Number(D),i=Number(d),J=Math.PI*(o**4-i**4)/32,top=t*1000*o/2/J,R=72,r=R*i/o,cx=110,cy=96,ring=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2"/>`+(i?`<circle cx="${cx}" cy="${cy}" r="${n(r)}" fill="var(--paper)" stroke="${INK}" stroke-width="2"/>`:dot(cx,cy,INK,3));
+ const arrows=u=>[0,90,180,270].map(a=>[1,.6,.3].filter(f=>f*R>=r).map(f=>{const x=cx+f*R*Math.cos(a*rad),y=cy-f*R*Math.sin(a*rad),l=30*f*u;return l>8?arrow(x,y,x-l*Math.sin(a*rad),y-l*Math.cos(a*rad),WARM,2):''}).join('')).join('');
+ const X=v=>225+v/o*2*115,graph=u=>line(225,150,345,150,MUTED,1.5)+line(225,150,225,40,MUTED,1.5)+text(345,170,'radius','end',MUTED)+text(231,36,'τ','start',MUTED)+pathOf([[X(i/2),150],[X(i/2),150-100*u*i/o],[X(o/2),150-100*u],[X(o/2),150]],WARM,2.5);
+ return {size:[380,190],label:'A round section under torsion',steps:[
+  {say:`The section turns as one piece, so the shear grows with the radius. ${i?'The hole carries nothing.':'The axis carries nothing.'}`,draw:u=>ring+arrows(u)},
+  {say:`J = π(D⁴${i?' − d⁴':''})/32 = ${say(J/1e6)} × 10⁶ mm⁴.`,draw:u=>ring+arrows(1)+`<circle cx="${cx}" cy="${cy}" r="${n((R+r)/2)}" fill="none" stroke="${BLUE}" stroke-opacity="${n(.35*u)}" stroke-width="${n(R-r)}"/>`},
+  {say:`At the surface: τ = T·r/J = ${say(top)} MPa.`+(i?` At the hole: ${say(top*i/o)} MPa.`:''),draw:u=>ring+arrows(1)+graph(u)}]};
+}
+// A rectangular section from first yield to full yield.
+function plastic({M}){
+ const m=amount(M),x0=250,block=(e,w=1)=>{const p=[];for(let i=0;i<=40;i++){const z=i/20-1;p.push([x0+70*w*Math.max(-1,Math.min(1,z/e)),96+z*72])}return pathOf([[x0,24],...p,[x0,168]],WARM,2.5)},base=`<rect x="60" y="24" width="72" height="144" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2"/>`+line(40,96,340,96,MUTED,1.5,dash)+line(x0,24,x0,168,INK,1.5),zone=e=>[24,96+72*e].map(y=>`<rect x="60" y="${n(y)}" width="72" height="${n(72*(1-e))}" fill="${WARM}" fill-opacity=".35"/>`).join('');
+ return {size:[380,190],label:'A rectangular section and its bending stress up to full yield',steps:[
+  {say:`At ${say(m.x)} ${m.unit}, only the edges have reached the yield stress.`,draw:u=>base+block(1,u)},
+  {say:'With more moment, the outer layers yield. They cannot take more stress, so the inner layers must help.',draw:u=>base+zone(1-.5*u)+block(1-.5*u)},
+  {say:`In the end, the whole section yields: 1.5 times the first moment, ${say(1.5*m.x)} ${m.unit}.`,draw:u=>base+zone(.5-.49*u)+block(.5-.49*u)}]};
+}
+const scenes={truss,lap,punch,scarf,taper,fan,curve,shearing,twist,plastic,bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
 export const sceneNames=Object.keys(scenes);
 export function scene(figure){return figure&&Object.hasOwn(scenes,figure.draw)?scenes[figure.draw](figure.args??{}):null}
 // ---- Answers that are given on the figure
