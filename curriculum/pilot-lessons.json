@@ -14097,7 +14097,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 50,
+      "estimated_minutes": 245,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "convection.natural",
@@ -14111,7 +14111,8 @@
         "bahrami-natural",
         "physics-fluids",
         "waterloo-convection",
-        "rodgers-heat"
+        "rodgers-heat",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -14165,7 +14166,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The solution for the layer, closed gaps and mixed convection in numbers are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -14273,7 +14274,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "radiation.black-body",
@@ -14288,7 +14289,8 @@
       "source_ids": [
         "waterloo-radiation",
         "lienhard-heat",
-        "rodgers-heat"
+        "rodgers-heat",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -14342,7 +14344,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The integral for view factors, rooms with more than two gray surfaces and gases that radiate are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -14452,7 +14454,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "exchanger.counterflow",
@@ -14467,7 +14469,8 @@
         "nptel-exchangers",
         "thermo-steady-flow",
         "lienhard-heat",
-        "rodgers-heat"
+        "rodgers-heat",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -14520,7 +14523,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Charts for the correction factor, the design of tube bundles and pressure loss in numbers are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -14630,7 +14633,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 50,
+      "estimated_minutes": 245,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "boiling.curve",
@@ -14645,7 +14648,8 @@
         "nptel-boiling",
         "thermo-phase",
         "lienhard-heat",
-        "rodgers-heat"
+        "rodgers-heat",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -14699,7 +14703,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Formulas for nucleate boiling and the critical heat flux, boiling in tubes and turbulent films are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -14808,7 +14812,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 55,
+      "estimated_minutes": 250,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "mass.diffusion",
@@ -14824,7 +14828,8 @@
         "waterloo-convection",
         "rodgers-heat",
         "urieli-moist-air",
-        "urieli-chart"
+        "urieli-chart",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -14878,7 +14883,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Diffusion with a large mass flux, mixtures of more than two parts and chemical reactions are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

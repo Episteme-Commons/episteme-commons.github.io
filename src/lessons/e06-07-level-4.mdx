@@ -1,0 +1,53 @@
+---
+minutes: 60
+goals:
+  - Explain cold roofs, collectors and the warm Earth.
+  - Use view factors in detectors, bundles and furnaces.
+  - Judge radiation in gases, vacuum flasks and casks.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two windows in the air
+
+Sunlight arrives at 0.3 to 2.5 µm. A roof sends at 5 to 30 µm. Air lets heat pass into space mainly between 8 and 13 µm.
+
+A surface that is white for the sun and black in this window can get colder than the air at noon.
+
+<Ask id="E06-07.q57" />
+
+**The Earth:** it takes up 0.7 × 1361/4 = 238 W/m². As a black ball it would have 255 K. Gases with bands in the infrared hold heat back: the ground has 288 K.
+
+### Gases radiate, too
+
+CO₂ and H₂O have bands, N₂ and O₂ do not. In a boiler, 2 m of hot gas can have ε = 0.3. The value grows with pressure × path. Soot radiates at all wavelengths.
+
+### Far away and in the shade
+
+<Diagram draw="disc" args={{R:'40',h:'100',max:'200'}} />
+
+Far from a source, F falls with 1/h². A tube in front of a detector cuts off the walls.
+
+<Ask id="E06-07.q56" />
+
+**In a bundle of rods**, the inner ones see only hot neighbours. So heat goes from row to row. In dry storage of used fuel, helium and radiation share the work.
+
+**In a furnace**, parts in the shade of others heat up late. Leave gaps or move the air.
+
+### Vacuum and shiny walls
+
+Two silvered walls (ε = 0.02) have a sum of 99. The radiation falls to 1% of the black value. Then the neck and the stopper decide.
+
+### Why hot walls control themselves
+
+A small rise at 1500 K brings much more radiation: dq/dT = 4·ε·σ·T³. So in hot furnaces, a large change of flux moves the temperature only a little.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why is a hole in a hot box black?** A ray that enters hits the wall many times before it can leave.
+2. **Does a mirror get hot in the sun?** It takes up 5 to 10%. But it also radiates badly, so it can get warm.
+3. **Why do astronauts wear gold on the visor?** Gold throws back infrared but lets some visible light pass.
+4. **What does an infrared camera show for shiny metal?** Mostly the reflection of the surroundings. Put matt tape on it.
