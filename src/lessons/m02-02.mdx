@@ -1,0 +1,65 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How do you measure an angle?
+
+An angle says how far something has turned. A full turn is 360°. The number 360 is a habit, not a law of nature. The **radian** has a reason behind it. It compares the arc with the radius:
+
+<Math tex={String.raw`\theta=\frac{\text{arc}}{\text{radius}}`} display={true}/>
+
+A full circle has the arc 2πr, so a full turn is 2π rad and a half turn is π rad. One radian is about 57.3°.
+
+<Ask id="M02-02.q01" />
+
+Why bother? In radians, the distance along a rim is simply s = rθ. A wheel of radius 0.3 m that turns by 10 rad rolls 3 m, if it does not slip.
+
+### Why do right triangles need only the angle?
+
+Take two right triangles with the same acute angle. One is an enlarged copy of the other. All sides grow by the same factor, so the **ratios** of the sides stay equal. Each ratio depends on the angle alone. The three ratios have names:
+
+<Math tex={String.raw`\sin\theta=\frac{\text{opposite}}{\text{hypotenuse}}\qquad\cos\theta=\frac{\text{adjacent}}{\text{hypotenuse}}\qquad\tan\theta=\frac{\text{opposite}}{\text{adjacent}}`} display={true}/>
+
+The **hypotenuse** faces the right angle. It is always the longest side. “Opposite” and “adjacent” depend on the angle you look from.
+
+<Ask id="M02-02.q02" />
+
+<Ask id="M02-02.q03" />
+
+<Ask id="M02-02.q04" />
+
+Change the angle and watch the two sides. The long side always has length 1 here, so the other sides are the sine and the cosine themselves.
+
+<Explore id="M02-02" />
+
+A few values are worth remembering, because they let you check a calculator.
+
+| Angle | sin | cos | tan |
+| --- | --- | --- | --- |
+| 0° | 0 | 1 | 0 |
+| 30° | 0.5 | 0.866 | 0.577 |
+| 45° | 0.707 | 0.707 | 1 |
+| 60° | 0.866 | 0.5 | 1.732 |
+| 90° | 1 | 0 | no value |
+
+### How do you find a side or an angle?
+
+Mark what you know and what you want. Then choose the ratio that contains both. If you want the angle, read the ratio backwards with sin⁻¹, cos⁻¹ or tan⁻¹. Here ⁻¹ means “the angle that has this value”. It does not mean one divided by.
+
+### What happens at small angles?
+
+For a small angle, the arc and the opposite side are nearly the same. So sin θ ≈ θ and tan θ ≈ θ, **with θ in radians**. At 0.1 rad, about 6°, the error of sin θ ≈ θ is below 0.2%. Engineers use this for bent beams, pendulums and small misalignments.
+
+<Ask id="M02-02.q05" />
+
+### Worked engineering example
+
+A conveyor belt must lift boxes by 3 m. The boxes start to slide if the belt is steeper than 20°. How long must the belt be?
+
+1. The height is opposite the angle, and the belt is the hypotenuse. So use the sine: sin 20° = 3/L.
+2. Rearrange: L = 3/sin 20° = 3/0.342 ≈ 8.8 m.
+3. The floor length follows from the tangent: 3/tan 20° ≈ 8.2 m.
+
+Check: 8.2² + 3² ≈ 76 and √76 ≈ 8.7 m. This fits, apart from rounding. A shallower belt would be longer, so 8.8 m is the shortest one allowed.
+
+For more, read OpenStax Algebra and Trigonometry 2e, [§7.2 on right triangle trigonometry](https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-2-right-triangle-trigonometry).

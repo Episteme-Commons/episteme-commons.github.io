@@ -61,6 +61,24 @@ def best(f, end):
     """The largest value over quarter steps from 0 to the end."""
     return max(f(F(k, 4)) for k in range(int(end * 4) + 1))
 
+def area(f, a, b):
+    """Simpson's rule: exact for polynomials up to degree three."""
+    a, b = F(a), F(b)
+    return (b - a) * (f(a) + 4 * f((a + b) / 2) + f(b)) / 6
+
+def area_power(n):
+    """The integral of x^n from 0 to 1, from the exact limits of long sums."""
+    strips = 3000
+    middle = sum((F(2 * k + 1, 2 * strips))**int(n) for k in range(strips)) / strips
+    return middle.limit_denominator(50)
+
+def root(x):
+    """Square root by search; fails if it is not a whole number of tenths."""
+    return next(F(k, 10) for k in range(100000) if F(k, 10)**2 == x)
+
+def trig(f, degrees):
+    return F(str(round(f(math.radians(degrees)), 9)))
+
 SOLUTIONS = {
     'F00-02.q02': lambda a: a / CM,
     'F00-02.q03': lambda a: a / CM**2,
@@ -196,6 +214,74 @@ SOLUTIONS = {
     'M03-03.q17': lambda a: best(lambda n: 2 * a * n - n * n, 2 * a),
     'M03-03.q18': lambda a: best(lambda x: x * x - 2 * x, a),
     'M03-03.q23': lambda a: min((F(k, 4) for k in range(1, 200)), key=lambda x: x + a * a / x),
+    # M02 and M03-04, M03-05: other splits, a library sine, roots by search and Simpson's rule.
+    'M02-01.q01': lambda a: 4 * F(a) / 4 * a / 4,
+    'M02-01.q03': lambda a, b: area(lambda h: a * a, 0, b),
+    'M02-01.q04': lambda a, b: a * (a - b) + b * (a - b),
+    'M02-01.q06': lambda a, b: area(lambda h: a * h / b, 0, b),
+    'M02-01.q07': lambda a, b: sum(x * y for x, y in itertools.permutations((a, b, F(2)), 2)),
+    'M02-01.q08': lambda a: slope(lambda r: F(4, 3) * r**3, a),
+    'M02-01.q09': lambda a, b: area(lambda h: (a * h / b)**2, 0, b),
+    'M02-01.q10': lambda a: root((3 * a)**2 + (4 * a)**2),
+    'M02-01.q14': lambda a: (10 * a) * 20 * 5,
+    'M02-01.q15': lambda a, b: a * (b + 2) - (a - 2) * b,
+    'M02-01.q16': lambda a: (2 * a)**2 / 4,
+    'M02-01.q17': lambda a: area(lambda h: F(9), 0, a) + 2 * area(lambda h: 9 - h * h, 0, 3),
+    'M02-01.q18': lambda a, b: area(lambda r: 2 * r, b, a),
+    'M02-01.q23': lambda a: (a * 7) * (a * 5) / 35,
+    'M02-01.q24': lambda a: 6 * a * a / a**3,
+    'M02-01.q25': lambda a: a * area(lambda r: 2 * r, 0, 2) / area(lambda r: 2 * r, 0, 1),
+    'M02-02.q01': lambda a: 2 * a / 360,
+    'M02-02.q03': lambda a: a * trig(math.sin, 30),
+    'M02-02.q06': lambda a: a * F(1, 2),
+    'M02-02.q07': lambda a: F(360) / (2 * a),
+    'M02-02.q08': lambda a: repeat(F(0), a, lambda x: x + 2),
+    'M02-02.q09': lambda a, b: line_root(lambda x: x * b - a),
+    'M02-02.q15': lambda a: 3 * a / root((3 * a)**2 + (4 * a)**2),
+    'M02-02.q16': lambda a: a * trig(math.cos, 60),
+    'M02-02.q17': lambda a: F('1.5') + a * trig(math.tan, 45),
+    'M02-02.q18': lambda a, b: line_root(lambda x: x * b - a),
+    'M02-02.q19': lambda a: root((5 * a)**2 - (3 * a)**2),
+    'M02-02.q27': lambda a, b: line_root(lambda h: 100 * h - a * b),
+    'M02-02.q28': lambda a: 500 * a / 1000,
+    'M02-04.q02': lambda a: a * trig(math.sin, 30),
+    'M02-04.q03': lambda a, b: sum((a, F(3))),
+    'M02-04.q06': lambda a: root((3 * a)**2 + (4 * a)**2),
+    'M02-04.q07': lambda a: a * trig(math.cos, 60),
+    'M02-04.q08': lambda a, b: line_root(lambda d: 1 + d - 7),
+    'M02-04.q14': lambda a, b: sum((a, -b)),
+    'M02-04.q15': lambda a, b: line_root(lambda y: y + b - 4),
+    'M02-04.q16': lambda a: repeat(F(0), a, lambda y: y - 3),
+    'M02-04.q17': lambda a: line_root(lambda y: 0 + a + y),
+    'M02-04.q18': lambda a: root((4 * a)**2 + (3 * a)**2),
+    'M02-04.q26': lambda a: sum((a, -a)),
+    'M02-04.q27': lambda a: a * trig(math.sin, 30),
+    'M03-04.q01': lambda a, b: sum([4] * int(a)) + sum([6] * int(b)) + F(0),
+    'M03-04.q03': lambda a: area(lambda x: 2 * x, 0, a),
+    'M03-04.q06': lambda a, b: 2 * a + 2 * b + 20,
+    'M03-04.q07': lambda a, b: line_root(lambda w: 2 + b * w - a),
+    'M03-04.q08': lambda a: sum((k * a)**2 * a for k in range(2)),
+    'M03-04.q09': lambda a, b: area(lambda t: a + (b - a) * t / 10, 0, 10),
+    'M03-04.q14': lambda a, b: area(lambda x: a, 3, b),
+    'M03-04.q15': lambda a, b: line_root(lambda x: b + x - a),
+    'M03-04.q16': lambda a: area(lambda x: 3 * a / 3, 1, 4),
+    'M03-04.q17': lambda a, b: area(lambda x: a, 0, 1) + area(lambda x: -b, 1, 2),
+    'M03-04.q18': lambda a, b: line_root(lambda h: area(lambda x: h, 0, b) - a),
+    'M03-04.q23': lambda a: area(lambda x: a / 5, 0, 5),
+    'M03-04.q24': lambda a, b: a + area(lambda t: -b / 60, 0, 60),
+    'M03-04.q25': lambda a, b: area(lambda t: a / 10, 0, 10) + area(lambda t: -b / 10, 10, 20),
+    'M03-05.q02': lambda a: 1 / area_power(a),
+    'M03-05.q03': lambda a, b: area(lambda x: (b - a) / 3, 1, 4),
+    'M03-05.q06': lambda a: area(lambda x: 3 * a * x * x, 0, 1),
+    'M03-05.q07': lambda a, b: b + area(lambda x: 2 * a * x, 0, 1),
+    'M03-05.q14': lambda a: 1 / area_power(a),
+    'M03-05.q15': lambda a: area(lambda x: 3 * x * x, 0, a),
+    'M03-05.q16': lambda a, b: area(lambda x: 2 * x, a, b),
+    'M03-05.q17': lambda a: sum(6 * w / (x * (x + w)) for w in [(a - 1) / 50] for x in [1 + k * w for k in range(50)]),
+    'M03-05.q18': lambda a: area(lambda x: 3 * x * x, 0, a) / a,
+    'M03-05.q19': lambda a: area(lambda t: 2 * a * t, 0, 3),
+    'M03-05.q20': lambda a: 1 + area(lambda x: 2 * x, 0, a),
+    'M03-05.q24': lambda a: area(lambda t: 2 * a, 0, 4),
 }
 # (M, L, T, Θ) exponents worked out from definitions.
 def mul(*xs): return tuple(sum(c) for c in zip(*xs))

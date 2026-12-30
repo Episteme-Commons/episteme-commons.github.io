@@ -34,3 +34,10 @@ test('decay, series, limit, secant and box match independent values',()=>{
  assert.ok(Math.abs(best-2)<.011);assert.equal(rows('M03-03',2).Volume,'128 cm³');
  for(const x of [1,2,3.5])assert.ok(Math.abs(Number(rows('M03-03',x).Slope.replace(' cm²','').replace('−','-'))-(V(x+1e-5)-V(x-1e-5))/2e-5)<.06);
 });
+test('cubes, ratios, ropes, strips and collected area match independent values',()=>{
+ for(const n of [1,2,5])assert.deepEqual(Object.values(rows('M02-01',n)),[String(n**3),'216 cm³',`${n**3*6*(6/n)**2} cm²`,`${n} per cm`]);
+ assert.deepEqual(Object.values(rows('M02-02',30)),['0.524 rad','0.5','0.866','0.577']);assert.equal(rows('M02-02',90)['tan θ'],'No value');
+ for(const a of [0,60,90,120,180]){const r=a*Math.PI/180;assert.equal(rows('M02-04',a)['Vector sum'],+Math.hypot(10+10*Math.cos(r),10*Math.sin(r)).toFixed(1)+' N')}
+ [1,2,4,8,16,32,64].forEach((n,i)=>assert.equal(Number(rows('M03-04',i)['Sum of areas']),+(27*(n-1)*n*(2*n-1)/6/n**3).toFixed(3)));
+ for(const t of [0,1.5,3,4,6]){let s=0;for(let k=0;k<1000;k++)s+=(6-2*(k+.5)*t/1000)*t/1000;assert.equal(rows('M03-05',t)['Area so far'],String(+Math.abs(s).toFixed(2))+' m')}
+});

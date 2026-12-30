@@ -8,7 +8,12 @@ const figures=[
  ['m01-08','3','4','The gap to 2 is 0.125'],
  ['m03-01','0','3','0.01 away from 4'],
  ['m03-02','0','4','the slope approaches 2'],
- ['m03-03','1','2','128 cm³']
+ ['m03-03','1','2','128 cm³'],
+ ['m02-01','2','3','27 small cubes'],
+ ['m02-02','30','45','the tangent is 1'],
+ ['m02-04','60','120','as large as one of the forces'],
+ ['m03-04','2','6','64 strips add up to 8.79'],
+ ['m03-05','2','3','its highest value, 9 m']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');
