@@ -1,0 +1,56 @@
+---
+minutes: 50
+goals:
+  - Judge evidence with rates, errors and sigma.
+  - Plan tests: size, random order, all combinations.
+  - Read p-values and correlations correctly.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Look at all the data
+
+<Ask id="F00-01.q44" />
+
+The flights **without** damage carried the message. Ask of each data set: what is missing here, and why?
+
+### Is the test large enough?
+
+<Ask id="F00-01.q45" />
+
+A small test often misses a true effect. So "no effect found" needs the question: could the test have found it?
+
+**Rule of three.** n parts without a failure: with 95% confidence, the failure chance is below 3/n.
+
+### Two means
+
+Gap/uncertainty of the gap = number of sigma.
+
+**Example 1.** 50 ± 1.5 and 56 ± 1.5 MPa. √(1.5² + 1.5²) = 2.12. 6/2.12 = **2.8 sigma**. Chance is a poor explanation.
+
+### Rare faults
+
+A detector finds 95% of the cracks and gives 5% false alarms. Only 1% of the parts have a crack. Of 10 000 parts: 95 true and 495 false alarms.
+
+<Diagram draw="bars" args={{v:'95 / 495',names:'true / false',max:'600'}} />
+
+So only **16%** of the alarms are real. The rate of the fault counts as much as the detector.
+
+### p-values
+
+p = 0.03 means: without any effect, such a gap would come up in 3% of all tests. It is **not** the chance that the claim is false.
+
+### Cause or company?
+
+Two things rise together. Then either A drives B, B drives A, a third thing drives both, or it is chance. A random choice of who gets the change breaks the tie.
+
+### Plans
+
+k factors with two levels: 2ᵏ tests. They also show if two factors help each other. Changing one thing at a time misses this.
+
+### Exam habits
+
+- Mean, median, scatter: look at the plot before you calculate.
+- R² is a share of the scatter, not a proof.
+- Tuned data cannot test the model.

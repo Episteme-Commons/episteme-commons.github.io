@@ -7,7 +7,6 @@ test('home, pilot reader, and return to last lesson',async({page})=>{
  await page.getByRole('link',{name:/Start the first lesson/}).click();
  await expect(page.getByRole('heading',{level:1})).toHaveText('Observation and inference');
  await expect(page.getByText('Lesson preview',{exact:true})).toBeVisible();
- await page.getByRole('link',{name:'Interview',exact:true}).click();
  await page.locator('a[rel="next"]').click();
  await expect(page.getByRole('heading',{level:1})).toContainText('Measurement');
  await page.getByRole('link',{name:'Episteme Commons home'}).click();

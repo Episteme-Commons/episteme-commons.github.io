@@ -163,7 +163,7 @@ const {kind,topics,next,level=1,levels=1}=Astro.props as {kind:'close'|'exam';to
   }else{
    const passed=s.right>=pass;
    $('marks').textContent=String(s.right);$('of').textContent='out of '+done.items.length;
-   $('summary').textContent=many?(passed?'Level '+level+' passed. Your final exam now draws on it.':'You need '+pass+' to pass this level. A new set draws different questions.'):passed?'Topic completed. It now counts towards your final exam.':completed().includes(lesson)?'You needed '+pass+'. The topic stays completed.':'You need '+pass+' to complete the topic. A new set draws different questions.';
+   $('summary').textContent=many?(passed?'Level '+level+' passed. Your final exam now draws on it.':level===1&&completed().includes(lesson)?'You needed '+pass+'. The topic stays completed.':'You need '+pass+' to pass this level. A new set draws different questions.'):passed?'Topic completed. It now counts towards your final exam.':completed().includes(lesson)?'You needed '+pass+'. The topic stays completed.':'You need '+pass+' to complete the topic. A new set draws different questions.';
    $('extra').textContent=s.blank?plural(s.blank,'blank answer')+' counted as missed.':'';
    $('onward').hidden=!passed;$('reread').hidden=passed;$('again').classList.toggle('primary',!passed);
    const goals=topics[0].goals.filter((g:any)=>marks.some((m,i)=>m.result!=='right'&&Q.findQuestion(banks,done.items[i].id).outcome===g.id));

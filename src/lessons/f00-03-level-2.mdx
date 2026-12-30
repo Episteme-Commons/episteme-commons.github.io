@@ -1,0 +1,48 @@
+---
+minutes: 45
+goals:
+  - Find the form of a law from units.
+  - Check equations fast.
+  - Know what units cannot tell.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A law from units alone
+
+<Ask id="F00-03.q31" />
+
+The recipe:
+
+1. List what matters: T depends on ℓ, g (and maybe m).
+2. Set T = C·ℓˣ·gʸ·mᶻ.
+3. Compare s, m and kg on both sides.
+
+kg: z = 0. s: 1 = −2y. m: 0 = x + y. So **T = C·√(ℓ/g)**. The mass does not matter. You have not solved any equation.
+
+<Diagram draw="plot" args={{f:'2*sqrt(x)',names:'T',xmin:'0',xmax:'4',ymin:'0',ymax:'4.2',xl:'length in m',yl:'period in s'}} />
+
+### Fast checks
+
+<Ask id="F00-03.q32" />
+
+- Things that are added have the same unit.
+- The arguments of sin, exp and ln have no unit.
+- Pa = N/m² = kg/(m·s²). J = N·m. W = J/s.
+
+**Example 1.** Δp = λ·(L/d)·ρ·v/2. ρ·v is kg/(m²·s): one m/s is missing. So it must be **v²**.
+
+**Example 2.** Speed from p and ρ: p/ρ = m²/s². So v ~ **√(p/ρ)**.
+
+### What units cannot see
+
+<Ask id="F00-03.q33" />
+
+Numbers such as ½ and π, signs, and ratios such as L/d. For them, you need a theory or **one** good test.
+
+### Common mistakes
+
+- "The units fit, so it is right."
+- Forgetting that a formula in special units hides a number, such as 1714 for hp, psi and gal/min.
+- Mixing torque and energy: both are N·m.

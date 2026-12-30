@@ -39,7 +39,7 @@ test('all authored lessons can be completed in sequence and remain after reload'
  await expect(page.locator('[data-study-count]')).toHaveText('87 of 87 topics completed');
  await page.reload();
  await expect(page.locator('[data-study-count]')).toHaveText('87 of 87 topics completed');
- await page.goto(lessonPaths[0]+'#oral');await page.getByRole('button',{name:'Reopen topic'}).click();
+ await page.goto(lessonPaths[0]);await page.getByRole('button',{name:'Reopen topic'}).click();
  await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('86 of 87 topics completed');
 });
 test('recall from lesson persists on desk, early success leaves date, again resets',async({page})=>{
