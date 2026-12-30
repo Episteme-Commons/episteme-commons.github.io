@@ -1,0 +1,60 @@
+---
+minutes: 60
+goals:
+  - Explain grains, pores and their effect on strength.
+  - Judge special casting processes.
+  - Improve a casting by its shape.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From the front to the grain
+
+At the cold wall, many small grains start: the **chill zone**. Then some of them grow inwards against the flow of heat: long **columns**. In the middle, grains float freely and grow in all directions.
+
+Alloys do not freeze at one temperature. Between liquid and solid lies a **mushy zone** of tree-like crystals, the dendrites. The last liquid must flow between their arms. If it cannot, thousands of tiny pores remain.
+
+- **Short freezing range** (pure metals, eutectics): a smooth front, one large hole, easy to feed.
+- **Long freezing range:** spongy, many small pores, hard to feed.
+
+<Diagram draw="plot" args={{f:'50/x^0.333',names:'spacing',xmin:1,xmax:100,ymax:50,xl:'cooling rate in K/s',yl:'distance of the arms in µm'}} caption="Faster cooling gives finer crystals. Finer crystals mean smaller pores and more strength." />
+
+<Ask id="E08-02.q55" />
+
+### Better than bigger risers
+
+- **Insulated or heated sleeves:** a small riser stays liquid for longer.
+- **Chills:** they cut a long wall into parts and pull the freezing towards the riser.
+- **Filters and slow filling from below:** they keep oxide skins out. Folded skins are the most frequent hidden cracks in aluminium.
+- **A new shape:** even walls, round corners, no thick knots.
+
+Today, you test all this on the computer first. The model solves the flow, the heat and the feeding. Then X-rays check the real part.
+
+<Ask id="E08-02.q56" />
+
+### Special processes
+
+| Process | Idea | Example |
+| --- | --- | --- |
+| Investment casting | wax model, ceramic shell | turbine blade |
+| Single crystal | slow pull, a spiral picks one grain | hot turbine blade |
+| High-pressure die casting | steel die, 30 to 60 m/s at the gate | gearbox housing |
+| Low pressure | gas pushes metal up slowly | car wheel |
+| Centrifugal | the mould spins | pipes |
+| Continuous casting | an endless slab | nearly all steel |
+
+**Why can most die castings not be hardened?** The spray locks air in. In the furnace, the bubbles grow and make blisters. A vacuum in the die helps.
+
+### Pores and strength
+
+A steady load hardly notices 1% of pores. A **pulsing** load does. A crack starts at the largest pore near the surface. So the largest defect counts, not the mean. **Hot isostatic pressing** closes inner pores with about 1000 bar of gas at high temperature. Pores that are open to the surface stay.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why does Chvorinov's rule have a square?** The heat soaks into the sand by conduction. The heated depth grows with √t.
+2. **Why does the rule become nearly linear in a metal mould?** There, the gap between casting and mould limits the heat flow, not the mould itself.
+3. **Your casting has a hole under a boss. Three ways out?** Riser on the boss, chill at the boss, or hollow it out with a core. The last one is the best.
+4. **Why does grey iron need small risers?** Graphite grows and pushes back.

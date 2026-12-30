@@ -1,0 +1,70 @@
+---
+minutes: 65
+goals:
+  - Design a fit from a wanted range of clearance.
+  - Compare three processes and count bad parts.
+  - Add tolerances by worst case and by squares.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From the job to the fit
+
+Often the job gives the clearance, and you look for the zones.
+
+**The width comes first.** The clearance varies between c<sub>min</sub> and c<sub>max</sub>. Both parts share this room:
+
+<Math tex={String.raw`T_\text{hole}+T_\text{shaft}=c_\text{max}-c_\text{min}`} display={true}/>
+
+Give the hole a little more, because holes are harder to make. **Then the position:** on the hole basis, the top of the shaft lies at −c<sub>min</sub>.
+
+<Diagram draw="zones" args={{hole:'0 25',shaft:'-45 -20',on:2}} caption="A clearance of 20 to 70 µm: 50 µm of room, shared equally." />
+
+**Example 1.** c = 20 to 70 µm. Room: 50 µm. Hole 0 to +25, shaft −20 to −45. Check: 25 + 45 = 70, and 0 + 20 = 20.
+
+<Ask id="E08-01.q44" />
+
+### Fits and heat
+
+A size changes by D·α·ΔT. A hole in a warm ring grows like a disc of the same metal.
+
+To slide a ring over a thicker shaft, you need
+
+<Math tex={String.raw`\Delta T=\frac{\delta+s}{\alpha D}`} display={true}/>
+
+with the interference δ and some room s for handling. An aluminium hub on a steel shaft loses its grip when it gets hot, because aluminium grows twice as much.
+
+### Random errors
+
+In the worst case, all errors point the same way. With many parts, this hardly happens. If the errors are **independent and centred**, their squares add:
+
+<Math tex={String.raw`T_\text{total}=\sqrt{T_1^2+T_2^2+\dots}`} display={true}/>
+
+For n equal parts, this is T·√n instead of T·n.
+
+<Diagram draw="plot" args={{f:'0.1*x / 0.1*sqrt(x)',names:'worst case / squares',xmax:16,ymax:1.6,xl:'number of parts',yl:'error in mm'}} caption="Parts with ±0.1 mm. With 16 parts, the likely error is only a quarter of the worst case." />
+
+**Example 2.** A gap may vary by ±0.3 mm. Nine parts form it. Worst case: ±0.033 mm each. By squares: 0.3/3 = **±0.1 mm** each. Three times as much, so much cheaper parts. About 3 of 1000 assemblies will fail, if ±T means three standard deviations.
+
+<Ask id="E08-01.q45" />
+
+### Three processes
+
+Each process is a line. The cheapest one is the lowest line at your N. Find **all** crossings, and drop a process that is never the lowest.
+
+**Bad parts.** If a share p is rejected at the end, one good part costs c/(1 − p). If a step rejects parts, you also lose all the money spent before it. So check **before** a dear step.
+
+### The order of the steps
+
+1. Make reference faces first. All other sizes start there.
+2. Rough cuts: take away much metal while the part is stiff and soft.
+3. Heat treatment. It bends the part a little.
+4. Fine cuts and grinding last.
+
+### Exam traps
+
+- In 30 H7/p6, the interference can be tiny: compare the **largest hole** with the smallest shaft.
+- Shifts of the mean add directly. Only random errors add by squares.
+- A sloped size counts only with its component along the chain.
+- Break-even: use the same unit of money and of parts for both lines.

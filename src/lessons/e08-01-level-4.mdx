@@ -1,0 +1,72 @@
+---
+minutes: 60
+goals:
+  - Explain form and position tolerances and their gain.
+  - Calculate a press fit.
+  - Judge a process for a special part.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A right size is not enough
+
+A bent shaft can have the right diameter at every place, and still not fit. So drawings limit more than the size:
+
+- **Form:** straight, flat, round, cylindrical.
+- **Direction:** parallel, at right angles.
+- **Position:** the place of a hole relative to reference faces, the **datums**.
+- **Run-out:** how much a turning face wobbles.
+
+A datum should be the face that also locates the part in the machine. Otherwise you check something that does not matter.
+
+**Round zones.** A position of ±0.1 mm in x and y is a square. Its corner is 0.14 mm away. A round zone with a diameter of 0.28 mm treats all directions alike and has 57% more area.
+
+**Bonus.** A bolt hole with more clearance may sit less exactly. The maximum material condition gives this bonus to each part.
+
+<Ask id="E08-01.q56" />
+
+### Press fits
+
+A hub with an interference δ presses on a solid shaft of the same material with
+
+<Math tex={String.raw`p=\frac{E\,\delta}{2d}\left(1-\frac{d^2}{D^2}\right)`} display={true}/>
+
+d is the joint, D the outer diameter of the hub. The hub has its largest pull at the inside:
+
+<Math tex={String.raw`\sigma_\theta=p\,\frac{D^2+d^2}{D^2-d^2}`} display={true}/>
+
+The joint passes on the torque T = μ·p·π·d·L·d/2.
+
+**Example.** d = 50, D = 100 mm, δ = 40 µm: p = 60 MPa and σ<sub>θ</sub> = 100 MPa. With L = 60 mm and μ = 0.12: T = **1.7 kN·m**, without a key.
+
+The weak place is the end of the hub. The pressure jumps there, and tiny sliding wears the shaft: **fretting**. A small groove or a thicker shaft seat helps.
+
+### What does a tolerance cost?
+
+<Diagram draw="plot" args={{f:'2*(0.1/x)^0.68',names:'cost',xmin:0.01,xmax:0.2,ymax:10,fine:1,xl:'tolerance in mm',yl:'cost of the face in €'}} caption="An example: each halving costs 1.6 times as much." />
+
+Good designers search for the **few** sizes that matter. All others get the general tolerance of the drawing. A clever shape can remove a tolerance completely: a spring, a slot or a shim takes up the error.
+
+<Ask id="E08-01.q57" />
+
+### Choosing a process like an engineer
+
+Ask in this order:
+
+1. **Material:** can it be melted, pressed, cut or welded?
+2. **Shape and size:** hollow, thin, long?
+3. **Number and time:** how many, and how soon?
+4. **Quality:** which faces need which grade? Which load, which risk?
+5. **Cost over the whole life**, with energy and scrap.
+
+3D printing wins when the shape is worth more than the time: light, cooled inside, one of a kind. It still needs machining at the mating faces.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why hole basis?** Holes are made with tools of fixed size. Shafts can be turned to any size.
+2. **You get a drawing with ±0.01 everywhere. What do you say?** Ask what each size does. Keep the few that matter and open the others.
+3. **When may you add tolerances by squares?** Independent, centred, stable processes, and a few misfits are allowed.
+4. **Why is the inner ring of a bearing usually tight and the outer one loose?** The load runs around the turning ring. The other ring must slide when the shaft gets longer.

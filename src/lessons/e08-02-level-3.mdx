@@ -1,0 +1,58 @@
+---
+minutes: 70
+goals:
+  - Calculate risers and moduli with insulated faces.
+  - Calculate bottom filling and the pressure in a sprue.
+  - Calculate the forces on cores and moulds.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Moduli in exam problems
+
+**Leave out the faces that lose no heat.** A cylinder with h = d on top of a casting: V/A = (π·d³/4)/(π·d² + π·d²/4) = **d/5**.
+
+What is the best shape for a top riser? Minimize the area for a given volume. The result is h = d/2. For a side riser with both ends free, it is h = d.
+
+<Ask id="E08-02.q44" />
+
+**Equal volumes.** Ball, cube, cylinder: the ball has the least surface and freezes last. For a cylinder with h = d and a cube of the same volume, d = 1.084·s, so the time is 1.175 times as long.
+
+**A layer that grows.** One side of a wall freezes with s = k·√t. This is the same law: twice the thickness, four times the time. A slab cooled from both sides is solid when both layers meet in the middle.
+
+<Diagram draw="plot" args={{f:'25*sqrt(x)',names:'solid layer',xmax:16,ymax:110,xl:'time in min',yl:'thickness in mm',mark:'4 50'}} caption="Fast at first, then slower and slower: the heat must pass the solid layer." />
+
+### Filling from below
+
+With a gate at the bottom, the metal in the mould pushes back. The speed is √(2g(H − y)) when the metal stands at y. Add up all layers:
+
+<Math tex={String.raw`t=\frac{A_m}{A_g}\,\frac{2}{\sqrt{2g}}\left(\sqrt H-\sqrt{H-h_m}\right)`} display={true}/>
+
+A<sub>m</sub> is the area of the mould, h<sub>m</sub> its height, H the height of the sprue. If h<sub>m</sub> = H, it takes exactly **twice** as long as from the top.
+
+**Example 1.** A<sub>m</sub> = 0.1 m², A<sub>g</sub> = 500 mm², H = 200, h<sub>m</sub> = 100 mm. t = 200 × 0.4515 × (0.4472 − 0.3162) = **11.8 s**. From the top: 0.01 m³/(0.0005 × 1.98) = 10.1 s.
+
+<Ask id="E08-02.q45" />
+
+### Why a straight sprue sucks in air
+
+The lower end is open, so the pressure there is the one of the air. In a straight sprue, the speed is the same everywhere. Bernoulli between the top and the bottom gives, at the top:
+
+<Math tex={String.raw`p_\text{top}=p_\text{air}-\rho g\,h_\text{sprue}`} display={true}/>
+
+For iron and 150 mm, this is 10 kPa below the air. Sand lets air through, so bubbles enter. The taper makes the metal slower at the top, and the pressure rises to p<sub>air</sub>.
+
+### Forces of the liquid metal
+
+- **On the upper half:** F = ρ·g·h × area seen from above. Clamp it, or put weights on it.
+- **On a core:** it floats. F = (ρ<sub>metal</sub> − ρ<sub>core</sub>)·g·V.
+
+**Example 2.** A core of 2 litres (1600 kg/m³) in iron (7000): 5400 × 9.81 × 0.002 = **106 N** upwards.
+
+### Exam traps
+
+- h in √(2gh) is measured from the **surface in the cup**.
+- "Neglect the ends" changes the modulus from d/6 to d/4.
+- In bottom filling, use the formula only while the mould is lower than the sprue.
+- Percentages of volume losses multiply: 0.99 × 0.97 × 0.93.

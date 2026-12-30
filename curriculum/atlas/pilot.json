@@ -1321,6 +1321,118 @@
       "locator": "Lecture 3.4; energy of brakes",
       "url": "https://archive.nptel.ac.in/content/storage2/courses/112106137/pdf/3_4.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "ksu-fits",
+      "author": "King Saud University",
+      "title": "Metrology lecture notes",
+      "locator": "Lecture 1, part 1; tolerances and fits",
+      "url": "https://faculty.ksu.edu.sa/sites/default/files/Lecture-01-Part-1%20Tolerances%20and%20Fits%20-%20Dr%20Saqib.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "ufl-fits",
+      "author": "University of Florida",
+      "title": "ABE 4171 presentation",
+      "locator": "Tolerance and fits",
+      "url": "https://abe.ufl.edu/faculty/tburks/Presentations/ABE4171/Tolerance%20and%20Fits.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-process-performance",
+      "author": "MIT",
+      "title": "2.810 lecture",
+      "locator": "Lecture 4; process performance",
+      "url": "https://web.mit.edu/course/2/2.810/www/files/lectures/lec4-process-performance-2019.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-casting",
+      "author": "MIT",
+      "title": "2.008 lecture",
+      "locator": "Casting",
+      "url": "https://web.mit.edu/2.008/www/lectures/2.008_13Casting_05S_print.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "njit-casting",
+      "author": "New Jersey Institute of Technology",
+      "title": "ME 215 lecture",
+      "locator": "Chapter 11; fundamentals of casting",
+      "url": "https://mie.njit.edu/sites/mie/files/me215-11-fall2017.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mustansiriyah-casting",
+      "author": "Mustansiriyah University",
+      "title": "Manufacturing lecture",
+      "locator": "Pouring and solidification",
+      "url": "https://uomustansiriyah.edu.iq/media/lectures/5/5_2020_03_03!11_53_14_AM.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nptel-gating",
+      "author": "NPTEL",
+      "title": "Metal casting",
+      "locator": "Lectures 13 and 14; gating system",
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/112107144/metalcasting/lecture13&14.htm",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "vssut-forming",
+      "author": "Veer Surendra Sai University of Technology",
+      "title": "Lecture notes",
+      "locator": "Metal forming",
+      "url": "https://www.vssut.ac.in/lecture_notes/lecture1429093331.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "iitg-forming",
+      "author": "IIT Guwahati",
+      "title": "Course notes",
+      "locator": "Metal forming processes",
+      "url": "https://www.iitg.ac.in/engfac/ganu/public_html/Metal%20forming%20processes_full.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-deforming",
+      "author": "MIT OpenCourseWare",
+      "title": "2.008 Design and Manufacturing II",
+      "locator": "Lecture 13; deforming",
+      "url": "https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2004/541eea4bdbc677b08886ca2341c6676a_13deforming.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mustansiriyah-sheet",
+      "author": "Mustansiriyah University",
+      "title": "Manufacturing lecture",
+      "locator": "Sheet metal",
+      "url": "https://www.uomustansiriyah.edu.iq/media/lectures/5/5_2020_06_16!12_20_47_PM.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "ksu-cutting",
+      "author": "King Saud University",
+      "title": "Metal cutting lecture notes",
+      "locator": "Lecture 3; mechanics of metal cutting",
+      "url": "https://faculty.ksu.edu.sa/sites/default/files/lecture-03-mechanics_of_metal_cutting_-_dr_saqib.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-cutting",
+      "author": "MIT OpenCourseWare",
+      "title": "2.008 Design and Manufacturing II",
+      "locator": "Lecture 8; cutting",
+      "url": "https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2004/0251504d88dc4cdf3cab815aececaf3e_08cutting_2_6_f.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "msu-machining",
+      "author": "Michigan State University",
+      "title": "ME 478 notes",
+      "locator": "Machining",
+      "url": "https://www.egr.msu.edu/~pkwon/me478/machining.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -4965,6 +5077,236 @@
       "definition": "The energy of motion that a brake turns into heat.",
       "source_ids": [
         "nptel-brakes"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "process.family",
+      "title": "Process family",
+      "lesson_id": "E08-01",
+      "definition": "Ways to make a shape: pour it, press it, cut it away, join it, or build it up.",
+      "source_ids": [
+        "njit-casting"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "process.break-even",
+      "title": "Break-even number",
+      "lesson_id": "E08-01",
+      "definition": "The number of parts at which two processes cost the same.",
+      "source_ids": [
+        "mit-process-performance"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "tolerance.tolerance",
+      "title": "Tolerance",
+      "lesson_id": "E08-01",
+      "definition": "The difference between the largest and the smallest allowed size.",
+      "source_ids": [
+        "ksu-fits",
+        "ufl-fits"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "tolerance.fit",
+      "title": "Fit",
+      "lesson_id": "E08-01",
+      "definition": "How a shaft sits in a hole: with clearance, with interference, or with either.",
+      "source_ids": [
+        "ksu-fits",
+        "ufl-fits"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "tolerance.stack-up",
+      "title": "Tolerance stack-up",
+      "lesson_id": "E08-01",
+      "definition": "The growth of the possible error when sizes are added in a chain.",
+      "source_ids": [
+        "ufl-fits",
+        "mit-process-performance"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "casting.chvorinov",
+      "title": "Chvorinov’s rule",
+      "lesson_id": "E08-02",
+      "definition": "The time to freeze grows with the square of volume divided by surface.",
+      "source_ids": [
+        "mit-casting",
+        "njit-casting",
+        "mustansiriyah-casting"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "casting.riser",
+      "title": "Riser",
+      "lesson_id": "E08-02",
+      "definition": "A store of liquid metal that freezes last and feeds the casting.",
+      "source_ids": [
+        "mit-casting",
+        "njit-casting",
+        "mustansiriyah-casting"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "casting.gating",
+      "title": "Gating system",
+      "lesson_id": "E08-02",
+      "definition": "The channels that lead the metal into the mould: cup, sprue, runner and gate.",
+      "source_ids": [
+        "mit-casting",
+        "nptel-gating",
+        "mustansiriyah-casting"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "casting.shrinkage",
+      "title": "Shrinkage in casting",
+      "lesson_id": "E08-02",
+      "definition": "The loss of volume as liquid, during freezing, and as solid.",
+      "source_ids": [
+        "mit-casting",
+        "njit-casting",
+        "mustansiriyah-casting"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "casting.directional",
+      "title": "Directional solidification",
+      "lesson_id": "E08-02",
+      "definition": "Freezing that starts far from the riser and ends in it.",
+      "source_ids": [
+        "mit-casting",
+        "njit-casting"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "forming.true-strain",
+      "title": "True strain",
+      "lesson_id": "E08-03",
+      "definition": "The logarithm of the ratio of the lengths, which can be added step by step.",
+      "source_ids": [
+        "vssut-forming",
+        "iitg-forming"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "forming.flow-stress",
+      "title": "Flow stress",
+      "lesson_id": "E08-03",
+      "definition": "The stress that keeps a metal flowing at a given strain.",
+      "source_ids": [
+        "vssut-forming",
+        "iitg-forming"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "forming.rolling-draft",
+      "title": "Largest draft",
+      "lesson_id": "E08-03",
+      "definition": "The largest cut in thickness that rolls can pull in by friction.",
+      "source_ids": [
+        "iitg-forming"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "forming.wire-drawing",
+      "title": "Limit of wire drawing",
+      "lesson_id": "E08-03",
+      "definition": "The largest reduction before the pulled wire itself flows.",
+      "source_ids": [
+        "iitg-forming"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "forming.springback",
+      "title": "Springback",
+      "lesson_id": "E08-03",
+      "definition": "The elastic part of a bend that comes back after unloading.",
+      "source_ids": [
+        "mit-deforming",
+        "iitg-forming"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "forming.drawing-ratio",
+      "title": "Drawing ratio",
+      "lesson_id": "E08-03",
+      "definition": "The diameter of the blank divided by the diameter of the punch.",
+      "source_ids": [
+        "iitg-forming",
+        "mustansiriyah-sheet"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "cutting.chip-ratio",
+      "title": "Chip ratio",
+      "lesson_id": "E08-04",
+      "definition": "The thickness of the cut divided by the thickness of the chip.",
+      "source_ids": [
+        "ksu-cutting",
+        "mit-cutting"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "cutting.shear-angle",
+      "title": "Shear angle",
+      "lesson_id": "E08-04",
+      "definition": "The angle of the thin zone in which the metal turns into a chip.",
+      "source_ids": [
+        "ksu-cutting",
+        "mit-cutting"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "cutting.specific-energy",
+      "title": "Specific cutting energy",
+      "lesson_id": "E08-04",
+      "definition": "The energy needed to cut away one unit of volume.",
+      "source_ids": [
+        "ksu-cutting",
+        "mit-cutting",
+        "msu-machining"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "cutting.tool-wear",
+      "title": "Tool wear",
+      "lesson_id": "E08-04",
+      "definition": "The loss of material at the flank and at the face of a tool.",
+      "source_ids": [
+        "mit-cutting"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "cutting.tool-life",
+      "title": "Taylor’s tool life",
+      "lesson_id": "E08-04",
+      "definition": "The time until a tool is worn, which falls steeply with the cutting speed.",
+      "source_ids": [
+        "mit-cutting"
       ],
       "scientific_status": "draft"
     }
@@ -11193,6 +11535,334 @@
       "conditions": "Full stop.",
       "source_ids": [
         "nptel-brakes"
+      ]
+    },
+    {
+      "id": "edge.547",
+      "from": "material.strengthening",
+      "to": "process.family",
+      "type": "relates_to",
+      "reason": "Pressing makes a metal stronger, pouring does not.",
+      "conditions": "Metals.",
+      "source_ids": [
+        "njit-casting"
+      ]
+    },
+    {
+      "id": "edge.548",
+      "from": "process.family",
+      "to": "process.break-even",
+      "type": "prerequisite_for",
+      "reason": "Two ways to make the part are compared by cost.",
+      "conditions": "Same quality.",
+      "source_ids": [
+        "mit-process-performance"
+      ]
+    },
+    {
+      "id": "edge.549",
+      "from": "measurement.uncertainty",
+      "to": "tolerance.tolerance",
+      "type": "relates_to",
+      "reason": "You must measure finer than the tolerance.",
+      "conditions": "Inspection.",
+      "source_ids": [
+        "ksu-fits"
+      ]
+    },
+    {
+      "id": "edge.550",
+      "from": "tolerance.tolerance",
+      "to": "tolerance.fit",
+      "type": "prerequisite_for",
+      "reason": "The limits of hole and shaft decide about the fit.",
+      "conditions": "Same basic size.",
+      "source_ids": [
+        "ksu-fits"
+      ]
+    },
+    {
+      "id": "edge.551",
+      "from": "tolerance.tolerance",
+      "to": "tolerance.stack-up",
+      "type": "prerequisite_for",
+      "reason": "The tolerances of the parts add up.",
+      "conditions": "Chain of sizes.",
+      "source_ids": [
+        "ufl-fits"
+      ]
+    },
+    {
+      "id": "edge.552",
+      "from": "tolerance.fit",
+      "to": "joint.shear-joint",
+      "type": "relates_to",
+      "reason": "Fitted bolts carry shear without sliding first.",
+      "conditions": "Tight holes.",
+      "source_ids": [
+        "ufl-fits"
+      ]
+    },
+    {
+      "id": "edge.553",
+      "from": "solid.thermal-strain",
+      "to": "casting.shrinkage",
+      "type": "relates_to",
+      "reason": "The solid casting gets shorter as it cools.",
+      "conditions": "Free to shrink.",
+      "source_ids": [
+        "mit-casting"
+      ]
+    },
+    {
+      "id": "edge.554",
+      "from": "transient.lumped-capacitance",
+      "to": "casting.chvorinov",
+      "type": "relates_to",
+      "reason": "Both compare a volume with its surface.",
+      "conditions": "Heat leaves through the surface.",
+      "source_ids": [
+        "mit-casting"
+      ]
+    },
+    {
+      "id": "edge.555",
+      "from": "transient.diffusivity",
+      "to": "casting.chvorinov",
+      "type": "relates_to",
+      "reason": "Heat soaks into the sand, so time goes with the square.",
+      "conditions": "Thick sand mould.",
+      "source_ids": [
+        "mit-casting"
+      ]
+    },
+    {
+      "id": "edge.556",
+      "from": "casting.chvorinov",
+      "to": "casting.riser",
+      "type": "prerequisite_for",
+      "reason": "The riser must freeze later than the casting.",
+      "conditions": "Same mould material.",
+      "source_ids": [
+        "mit-casting",
+        "mustansiriyah-casting"
+      ]
+    },
+    {
+      "id": "edge.557",
+      "from": "casting.shrinkage",
+      "to": "casting.riser",
+      "type": "prerequisite_for",
+      "reason": "The riser fills the loss of volume.",
+      "conditions": "Open path of liquid metal.",
+      "source_ids": [
+        "mit-casting",
+        "mustansiriyah-casting"
+      ]
+    },
+    {
+      "id": "edge.558",
+      "from": "casting.riser",
+      "to": "casting.directional",
+      "type": "prerequisite_for",
+      "reason": "Freezing must end in the riser.",
+      "conditions": "Well-placed riser.",
+      "source_ids": [
+        "mit-casting"
+      ]
+    },
+    {
+      "id": "edge.559",
+      "from": "fluidlaw.bernoulli",
+      "to": "casting.gating",
+      "type": "prerequisite_for",
+      "reason": "The height of the metal gives its speed.",
+      "conditions": "No losses.",
+      "source_ids": [
+        "mit-casting",
+        "mustansiriyah-casting"
+      ]
+    },
+    {
+      "id": "edge.560",
+      "from": "fluidlaw.continuity",
+      "to": "casting.gating",
+      "type": "prerequisite_for",
+      "reason": "The falling stream gets thinner, so the sprue is tapered.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "mustansiriyah-casting",
+        "nptel-gating"
+      ]
+    },
+    {
+      "id": "edge.561",
+      "from": "material.grain",
+      "to": "casting.chvorinov",
+      "type": "relates_to",
+      "reason": "Faster freezing gives finer grains.",
+      "conditions": "Same alloy.",
+      "source_ids": [
+        "njit-casting"
+      ]
+    },
+    {
+      "id": "edge.562",
+      "from": "growth.logarithm",
+      "to": "forming.true-strain",
+      "type": "relates_to",
+      "reason": "It turns products of stretches into sums.",
+      "conditions": "Any stretch.",
+      "source_ids": [
+        "vssut-forming"
+      ]
+    },
+    {
+      "id": "edge.563",
+      "from": "solid.strain",
+      "to": "forming.true-strain",
+      "type": "distinguishes_from",
+      "reason": "Engineering strain uses the first length, true strain the present one.",
+      "conditions": "Large stretch.",
+      "source_ids": [
+        "vssut-forming"
+      ]
+    },
+    {
+      "id": "edge.564",
+      "from": "forming.true-strain",
+      "to": "forming.flow-stress",
+      "type": "prerequisite_for",
+      "reason": "The flow stress is a power of the true strain.",
+      "conditions": "Cold metal.",
+      "source_ids": [
+        "vssut-forming",
+        "iitg-forming"
+      ]
+    },
+    {
+      "id": "edge.565",
+      "from": "material.dislocation",
+      "to": "forming.flow-stress",
+      "type": "relates_to",
+      "reason": "Tangled dislocations raise the flow stress.",
+      "conditions": "Cold metal.",
+      "source_ids": [
+        "mit-deforming"
+      ]
+    },
+    {
+      "id": "edge.566",
+      "from": "friction.coefficient",
+      "to": "forming.rolling-draft",
+      "type": "relates_to",
+      "reason": "Friction pulls the plate into the gap.",
+      "conditions": "Equal rolls.",
+      "source_ids": [
+        "iitg-forming"
+      ]
+    },
+    {
+      "id": "edge.567",
+      "from": "forming.flow-stress",
+      "to": "forming.wire-drawing",
+      "type": "prerequisite_for",
+      "reason": "The pull must stay below the flow stress of the wire.",
+      "conditions": "No hardening.",
+      "source_ids": [
+        "iitg-forming"
+      ]
+    },
+    {
+      "id": "edge.568",
+      "from": "solid.youngs-modulus",
+      "to": "forming.springback",
+      "type": "prerequisite_for",
+      "reason": "A stiffer metal springs back less.",
+      "conditions": "Same strength.",
+      "source_ids": [
+        "mit-deforming"
+      ]
+    },
+    {
+      "id": "edge.569",
+      "from": "forming.drawing-ratio",
+      "to": "forming.springback",
+      "type": "relates_to",
+      "reason": "Both limit what you can do with a sheet.",
+      "conditions": "Sheet metal.",
+      "source_ids": [
+        "iitg-forming"
+      ]
+    },
+    {
+      "id": "edge.570",
+      "from": "friction.coefficient",
+      "to": "cutting.shear-angle",
+      "type": "prerequisite_for",
+      "reason": "More friction on the tool makes the shear angle smaller.",
+      "conditions": "Merchant’s model.",
+      "source_ids": [
+        "ksu-cutting",
+        "mit-cutting"
+      ]
+    },
+    {
+      "id": "edge.571",
+      "from": "cutting.chip-ratio",
+      "to": "cutting.shear-angle",
+      "type": "prerequisite_for",
+      "reason": "The shear angle follows from the chip ratio and the rake angle.",
+      "conditions": "Orthogonal cut.",
+      "source_ids": [
+        "ksu-cutting",
+        "mit-cutting"
+      ]
+    },
+    {
+      "id": "edge.572",
+      "from": "cutting.shear-angle",
+      "to": "cutting.specific-energy",
+      "type": "prerequisite_for",
+      "reason": "A small shear angle needs more energy.",
+      "conditions": "Same metal.",
+      "source_ids": [
+        "ksu-cutting"
+      ]
+    },
+    {
+      "id": "edge.573",
+      "from": "energy.power",
+      "to": "cutting.specific-energy",
+      "type": "relates_to",
+      "reason": "Power divided by the rate of volume gives the energy per volume.",
+      "conditions": "Steady cut.",
+      "source_ids": [
+        "ksu-cutting",
+        "msu-machining"
+      ]
+    },
+    {
+      "id": "edge.574",
+      "from": "cutting.tool-wear",
+      "to": "cutting.tool-life",
+      "type": "prerequisite_for",
+      "reason": "The life ends when the wear reaches a limit.",
+      "conditions": "Normal wear.",
+      "source_ids": [
+        "mit-cutting"
+      ]
+    },
+    {
+      "id": "edge.575",
+      "from": "process.break-even",
+      "to": "cutting.tool-life",
+      "type": "relates_to",
+      "reason": "The cheapest speed balances cutting time and tools.",
+      "conditions": "Many parts.",
+      "source_ids": [
+        "mit-cutting",
+        "mit-process-performance"
       ]
     }
   ]

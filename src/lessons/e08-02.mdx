@@ -1,0 +1,92 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why is there a hole in the middle of a thick casting?
+
+Pour liquid metal into a mould and wait. The skin freezes first, because the mould takes the heat away there. The middle stays liquid longest.
+
+Most metals **shrink when they freeze**. The skin is already hard and cannot move in. So the last bit of liquid in the middle has too little volume. A hole is left.
+
+You cannot stop the shrinking. But you can **move the hole to a place where it does no harm**. This place is the **riser**: an extra lump of metal beside the casting. You cut it off later.
+
+<Ask id="E08-02.q01" />
+
+### How long does a casting take to freeze?
+
+The heat sits in the volume V. It leaves through the surface A. So a chunky part freezes slowly, and a thin one freezes fast. **Chvorinov's rule:**
+
+<Math tex={String.raw`t=C\left(\frac VA\right)^2`} display={true}/>
+
+V/A is the **modulus** of the casting. C depends on the metal and the mould.
+
+**Why the square?** The heat must soak into the sand. A layer of warm sand grows with the square root of the time. So twice as much heat per surface needs four times as long.
+
+**The riser must freeze last.** So its V/A must be larger than the one of the casting. A common choice is 1.2 times as large.
+
+<Explore id="E08-02" />
+
+<Ask id="E08-02.q02" />
+
+**The path must stay open, too.** The parts far from the riser must freeze first, and the riser at the very end. This is **directional solidification**. A thin neck between them would close too early. A **chill**, a piece of cold metal in the sand, helps a thick place to freeze faster.
+
+<Ask id="E08-02.q03" />
+
+### How do you fill the mould?
+
+The metal runs through the **gating system**: from the pouring cup down the **sprue**, along the **runner** and through the **gate** into the cavity.
+
+It falls through the height h of the sprue. Without losses, its speed at the lower end is
+
+<Math tex={String.raw`v=\sqrt{2gh}`} display={true}/>
+
+With the area A of the smallest section, the mould with the volume V fills in
+
+<Math tex={String.raw`t_\text{fill}=\frac V{A\,v}`} display={true}/>
+
+- **Too slow:** the metal freezes before the mould is full.
+- **Too fast:** it swirls, takes in air, and washes sand away.
+
+**Why is a sprue narrow at its lower end?** Falling metal gets faster. The flow A·v stays the same, so the stream gets thinner. You see this at a water tap. In a straight sprue, the stream would leave the wall and suck in air. A tapered sprue follows the stream.
+
+<Ask id="E08-02.q04" />
+
+### What goes wrong, and why?
+
+Metal shrinks in **three steps**:
+
+1. **As a liquid**, while it cools down to the melting point. The riser makes up for it.
+2. **During freezing.** The riser makes up for it, too.
+3. **As a solid**, while it cools to room temperature. The **pattern** makes up for it: it is made a little larger, about 1 to 2%.
+
+Typical defects:
+
+| Defect | Looks like | Cause |
+| --- | --- | --- |
+| Shrinkage hole | rough, at a thick place | no liquid could follow |
+| Gas hole | round and smooth | gas in the melt, wet sand |
+| Cold shut | a line where two streams met | metal too cold or too slow |
+| Hot tear | an open crack | the mould held the shrinking casting back |
+
+<Ask id="E08-02.q05" />
+
+### Which casting process?
+
+- **Sand casting:** cheap mould, used once. Any size, rough surface.
+- **Investment casting:** a wax model, covered with ceramic and melted out. Very fine detail, as for turbine blades.
+- **Die casting:** pressed into a steel die. Fast and smooth, for many parts of aluminium or zinc.
+
+### Worked engineering example
+
+A steel plate of 200 × 200 × 40 mm is cast in sand with C = 2.35 min/cm². Which riser fits?
+
+1. **Volume:** 20 × 20 × 4 = 1600 cm³.
+2. **Surface:** 2 × 400 + 4 × 80 = 1120 cm².
+3. **Modulus:** 1600/1120 = 1.43 cm.
+4. **Time:** 2.35 × 1.43² = **4.8 min**.
+5. **Riser:** we want 1.25 times the modulus, so 1.79 cm. A cylinder with a height equal to its diameter has V/A = d/6. So d = 6 × 1.79 = **107 mm**.
+6. **Its time:** 2.35 × 1.79² = **7.5 min**. This is longer than 4.8 min, so it can feed the plate to the end.
+
+**Is there enough metal?** The riser holds about 960 cm³. The steel needs about 3% of 1600, so 48 cm³. Yes. Here, the time decides, not the volume.
+
+For more, see the slides on [casting](https://web.mit.edu/2.008/www/lectures/2.008_13Casting_05S_print.pdf) of MIT.

@@ -1,0 +1,76 @@
+---
+minutes: 65
+goals:
+  - Read a fit and find its limits from the standard grades.
+  - Compare processes with fixed and variable costs.
+  - Calculate a chain of sizes in the worst case.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Position and width
+
+A tolerance zone has two properties. The **letter** gives its position, the **number** gives its width. Draw the zones, and most questions answer themselves.
+
+<Diagram draw="zones" args={{hole:'0 25',shaft:'-25 -9'}} caption="40 H7/g6, in micrometres. H starts at zero. g lies a little below." />
+
+| Letters of the shaft (with an H hole) | Fit |
+| --- | --- |
+| a to g | clearance |
+| h | starts at zero: slides just so |
+| j to n | transition |
+| p to z | interference |
+
+<Ask id="E08-01.q31" />
+
+### Where do the numbers come from?
+
+Larger parts are harder to make exactly. The standard uses a **tolerance unit**, with D in mm and i in µm:
+
+<Math tex={String.raw`i=0.45\sqrt[3]{D}+0.001\,D`} display={true}/>
+
+| Grade | IT6 | IT7 | IT8 | IT9 | IT10 | IT11 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Width | 10i | 16i | 25i | 40i | 64i | 100i |
+
+Each step is about 1.6 times as wide. Five steps make a factor of 10.
+
+**Example 1.** D = 40 mm. The tables use the range 30 to 50 mm, with the mean √(30 × 50) = 38.7 mm. i = 0.45 × 3.38 + 0.039 = 1.56 µm. IT7 = 16 × 1.56 = **25 µm**.
+
+### Hole basis or shaft basis
+
+- **Hole basis:** the hole is always H. The shaft gets the letter. Normal case, since reamers have fixed sizes.
+- **Shaft basis:** the shaft is always h. Useful if one bright drawn bar carries many parts with different fits.
+
+**Selective assembly.** Sometimes you need a finer fit than your machines can make. Measure all parts, sort both kinds into groups, and join equal groups. Ball bearings are made like this.
+
+### Cost of a batch
+
+Total cost: C = F + V·N. Draw the lines and look for the lowest one.
+
+<Diagram draw="plot" args={{f:'1+16*x / 21+6*x',names:'machining / forging',xmax:5,ymax:80,xl:'thousand parts',yl:'total cost in 1000 €',mark:'2 33'}} caption="Below 2000 parts, machining is cheaper. Above, the die pays." />
+
+<Ask id="E08-01.q32" />
+
+For a machine, the fixed part is the **setup time**. With t<sub>s</sub> for the setup and t for each part, one part takes t + t<sub>s</sub>/N. So a small batch needs a fast setup.
+
+### Chains of sizes
+
+1. Draw a loop: start at one side of the gap and go round to the other side.
+2. Sizes to the right are positive, sizes to the left negative.
+3. Largest gap: largest positive sizes, smallest negative ones.
+4. The tolerance of the gap is the **sum of all tolerances**.
+
+**Example 2.** Slot 30 +0.1/0, ring 10 ± 0.05, washer 19.7 ± 0.05. Largest gap: 30.1 − 9.95 − 19.65 = **0.5 mm**. Smallest: 30 − 10.05 − 19.75 = **0.2 mm**. Difference: 0.3 = 0.1 + 0.1 + 0.1.
+
+**Never close the chain.** If all parts and the total have tolerances, they contradict each other. Leave the least important size free.
+
+<Ask id="E08-01.q33" />
+
+### Exam traps
+
+- Largest clearance: largest hole and **smallest** shaft.
+- "Allowance" is the smallest clearance, or the largest interference with a minus.
+- ±0.05 is a tolerance of 0.1, not 0.05.
+- Watch the units: the zones are in µm, the sizes in mm.

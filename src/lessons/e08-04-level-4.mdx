@@ -1,0 +1,65 @@
+---
+minutes: 60
+goals:
+  - Explain heat, saw-tooth chips and the smallest chip.
+  - Judge bending, chatter and grinding burn.
+  - Choose tools, coatings and strategies.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Heat decides
+
+Nearly all of the cutting power becomes heat, in three places: the shear zone, the tool face, and the flank. The faster you cut, the less time the heat has to flow into the part. So the **chip** carries it away, up to 90%.
+
+The hottest place lies on the tool face, a little behind the edge. There, atoms of the tool move into the chip: a **crater**.
+
+**Titanium** conducts heat badly. The heat stays at the edge, and the tool dies early, though the forces are moderate.
+
+<Ask id="E08-04.q56" />
+
+**Saw-tooth chips.** If the metal gets soft faster than it hardens, the shear gathers in thin bands. The force shakes, and so does the tool. Typical for titanium and hardened steel.
+
+### How thin can you cut?
+
+No edge is perfectly sharp. If the cut is thinner than about 0.3 × the edge radius, the metal is only pressed aside. It rubs, hardens and springs back. So a **too fine feed** gives a worse surface.
+
+<Diagram draw="plot" args={{f:'3*(0.2/x)^0.3',names:'energy',xmin:0.005,xmax:0.3,ymax:10,fine:1,xl:'thickness of the cut in mm',yl:'energy in J/mm³'}} caption="Thin cuts need far more energy per volume. Grinding lies at the far left." />
+
+### Stiffness and chatter
+
+A long bar bends away from the tool, so it gets too thick there: the error of the diameter is **twice** the sag. The sag goes with L³/d⁴.
+
+**Chatter** feeds itself. The tool cuts into the wave of its last pass, and the changing thickness shakes it again. Cures: a stiffer set-up, a smaller width of cut, another speed, or a cutter with uneven teeth.
+
+### What stays in the surface
+
+- **Grinding** needs 20 to 60 J/mm³. Too much heat burns the skin: soft spots, or new brittle martensite, and a pull stress. This starts cracks.
+- **Turning with a worn tool** leaves a pull stress, too.
+- **Rolling or shot peening** leaves pressure. This is good against fatigue.
+
+So for a loaded part, the drawing must limit more than the roughness.
+
+### Tools
+
+| Material | Hard when hot | Tough | Use |
+| --- | --- | --- | --- |
+| High-speed steel | to 600 °C | very | drills, taps |
+| Coated carbide | to 1000 °C | medium | most turning and milling |
+| Ceramic | to 1400 °C | little | cast iron, fast and steady |
+| Cubic boron nitride | to 1400 °C | little | hardened steel |
+| Diamond | to 700 °C | little | aluminium, not steel |
+
+**Why not diamond for steel?** Hot iron dissolves the carbon of the diamond.
+
+<Ask id="E08-04.q57" />
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why does Taylor's equation use a power of the speed?** Wear by diffusion and softening grows very fast with temperature, and temperature grows with speed.
+2. **You double the feed and halve the speed. What changes?** Same time, less wear, more force, rougher surface.
+3. **Coolant or dry?** Slow cuts and taps need oil. Fast milling with coated carbide often runs dry, because cold shocks crack the edge.
+4. **How do you see a dull tool from outside?** More power, more noise, blue chips, burrs, a drift of the size.
