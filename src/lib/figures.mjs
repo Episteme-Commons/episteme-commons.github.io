@@ -381,6 +381,46 @@ function grains(d){
  return {svg,label:'A small field of a metal under the microscope with its grains, and a curve of the yield stress against the grain size.',rows:[['Grain size',num(d)+' µm'],['Grains across the field','about '+num(100/d,0)],['Yield stress',num(y,0)+' MPa']],text:d<=10?'Very many boundaries. A dislocation meets one after a very short way.':d>=80?'Large grains. A dislocation can move far before it meets a boundary.':`Of the ${num(y,0)} MPa, ${num(y-70,0)} MPa come from the grain boundaries.`};
 }
 
+function track(x){
+ const H=v=>v<=5?2.5*(1+Math.cos(Math.PI*v/5)):1.5*(1+Math.cos(Math.PI*v/5)),h=H(x),pe=10*h,ke=50-pe,X=v=>20+v*27,Y=v=>228-v*30;let d='';
+ for(let v=0;v<=10;v+=.25)d+=`${v?'L':'M'}${X(v).toFixed(1)} ${Y(H(v)).toFixed(1)}`;
+ let svg=`<path d="${d}V${Y(0)}H${X(0)}Z" fill="var(--muted)" fill-opacity=".18"/><path d="${d}" fill="none" stroke="var(--muted)" stroke-width="4"/>`+line(X(0),Y(5)-1,X(10),Y(5)-1,'var(--muted)',1.5,'stroke-dasharray="5 5"')+text(X(10),Y(5)-10,'starting height','end','style="font-size:12px"');
+ // The ball sits on the track, moved along its normal.
+ const s=(H(Math.min(10,x+.01))-H(Math.max(0,x-.01)))/(Math.min(10,x+.01)-Math.max(0,x-.01))*30/27,n=Math.hypot(1,s);
+ svg+=`<circle cx="${(X(x)-12*s/n).toFixed(1)}" cy="${(Y(h)-12/n).toFixed(1)}" r="10" fill="var(--ink)"/>`;
+ const bar=(px,v,c,t)=>`<rect x="${px}" y="${(228-v*3).toFixed(1)}" width="38" height="${(v*3).toFixed(1)}" fill="${c}"/>`+text(px+19,248,t);
+ svg+=line(326,228,440,228,'var(--ink)',1.5)+line(326,78,440,78,'var(--muted)',1.5,'stroke-dasharray="5 5"')+text(383,66,'total')+bar(336,pe,'var(--accent)','height')+bar(392,ke,'var(--warm)','motion');
+ return {svg,label:'A ball on a track with a valley and a second hill. Two bars show its potential and kinetic energy.',rows:[['Potential energy',num(pe,1)+' J'],['Kinetic energy',num(ke,1)+' J'],['Speed',num(Math.sqrt(Math.max(0,2*ke)),1)+' m/s']],text:x===0?'The ball of 1 kg is at rest at 5 m. All its energy comes from the height.':x===5?'The lowest point. All 50 J are now energy of motion.':x===10?'On the second hill, at 3 m, the ball still moves. It could climb back to 5 m, but not higher.':'The two parts always add up to 50 J. The shape of the track does not matter.'};
+}
+
+function crash(e){
+ const u=2-e,w=2+2*e,ke=u*u+w*w/2,k=24,cart=(x,y,wd,c,t)=>`<rect x="${x.toFixed(1)}" y="${y}" width="${wd}" height="34" rx="5" fill="${c}" fill-opacity=".4" stroke="${c}" stroke-width="2"/><circle cx="${(x+14).toFixed(1)}" cy="${y+40}" r="7" fill="var(--ink)"/><circle cx="${(x+wd-14).toFixed(1)}" cy="${y+40}" r="7" fill="var(--ink)"/>`+text((x+wd/2).toFixed(1),y+22,t);
+ let svg=text(16,30,'before','start')+text(16,166,'after','start')+line(16,117,436,117,'var(--muted)',2)+line(16,257,436,257,'var(--muted)',2);
+ svg+=cart(76,70,90,'var(--accent)','2 kg')+cart(256,70,56,'var(--warm)','1 kg')+arrow(121,52,121+3*k,52,'var(--ink)',4)+text(121+3*k+10,57,'3 m/s','start')+text(284,57,'at rest');
+ const a=130,b=a+90+e*70;
+ svg+=cart(a,210,90,'var(--accent)','2 kg')+cart(b,210,56,'var(--warm)','1 kg')+arrow(a+20,192,a+20+u*k,192,'var(--ink)',4)+arrow(b+18,176,b+18+w*k,176,'var(--ink)',4)+text(a+12,197,num(u,1),'end')+text(b+10,181,num(w,1),'end');
+ return {svg,label:'Two carts before and after a collision, with arrows for their velocities.',rows:[['Velocity of 2 kg',num(u,1)+' m/s'],['Velocity of 1 kg',num(w,1)+' m/s'],['Total momentum',num(2*u+w,1)+' kg·m/s'],['Kinetic energy',num(ke,2)+' of 9 J']],text:e===0?'The carts stick together. A third of the kinetic energy is lost, but no momentum.':e===1?'An elastic collision. Momentum and kinetic energy are both the same as before.':`The momentum is still 6 kg·m/s. ${num(9-ke,2)} J have turned into heat and dents.`};
+}
+
+function table(r){
+ const I=1+4*r*r,w=10/I,E=50/I,cx=225,cy=140,R=104,a=-.5;let svg=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="2"/>`;
+ for(const g of [0,Math.PI]){
+  const x=cx+r*92*Math.cos(a+g),y=cy+r*92*Math.sin(a+g),q=a+g-w*.26,ro=R+16,P=v=>[cx+ro*Math.cos(v),cy+ro*Math.sin(v)],[x0,y0]=P(a+g),[x1,y1]=P(q),[tx,ty]=[Math.sin(q),-Math.cos(q)];
+  svg+=line(cx,cy,x,y,'var(--ink)',3)+`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="var(--warm)"/>`;
+  svg+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${ro} ${ro} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M${(x1+tx*13).toFixed(1)} ${(y1+ty*13).toFixed(1)}L${(x1+ty*7).toFixed(1)} ${(y1-tx*7).toFixed(1)}L${(x1-ty*7).toFixed(1)} ${(y1+tx*7).toFixed(1)}Z" fill="var(--ink)"/>`;
+ }
+ svg+=`<circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/>`;
+ return {svg,label:'A turntable from above with two weights. Curved arrows show how far it turns in the same short time.',rows:[['Moment of inertia',num(I)+' kg·m²'],['Angular velocity',num(w)+' rad/s'],['Angular momentum',num(I*w,1)+' kg·m²/s'],['Kinetic energy',num(E,1)+' J']],text:r===1?'The weights of 2 kg are far out. The table turns slowly.':r===.2?`The table now turns ${num(w/2,1)} times as fast as with the weights at 1 m.`:'Iω stays at 10. Pulling the weights in does work, so the energy grows.'};
+}
+
+function roll(a){
+ const r=.5,q=a*Math.PI/180,k=92,gy=206,X=v=>58+v*k,Y=v=>gy-v*k,p=t=>[X(r*t-r*Math.sin(t)),Y(r-r*Math.cos(t))],[px,py]=p(q),c=X(r*q),vx=2*(1-Math.cos(q)),vy=2*Math.sin(q),sp=4*Math.abs(Math.sin(q/2));let d='';
+ for(let t=0;t<=a;t+=5)d+=`${t?'L':'M'}${p(t*Math.PI/180).map(v=>v.toFixed(1)).join(' ')}`;
+ let svg=line(6,gy,444,gy,'var(--ink)',3)+`<circle cx="${c.toFixed(1)}" cy="${Y(r)}" r="${r*k}" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="4"/>`+line(c,Y(r),px,py,'var(--accent)',2)+`<path d="${d}" fill="none" stroke="var(--warm)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+ svg+=arrow(c,Y(r),c+44,Y(r),'var(--muted)',3)+text(225,gy+50,'The centre moves at 2 m/s.')+arrow(px,py,px+vx*22,py-vy*22,'var(--ink)',4)+`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="var(--warm)"/><circle cx="${c.toFixed(1)}" cy="${gy}" r="4" fill="var(--ink)"/>`+text(c,gy+24,'contact');
+ return {svg,label:'A wheel that rolls to the right. A dashed curve shows the path of one point on its rim, and an arrow shows the velocity of this point.',rows:[['Distance rolled',num(r*q)+' m'],['Height of the point',num(r-r*Math.cos(q))+' m'],['Speed of the point',num(sp)+' m/s']],text:a===0||a===360?'The point touches the road. At this moment, it is at rest.':a===180?'At the top, the point is twice as fast as the centre.':'The arrow is at a right angle to the line from the contact point. The wheel turns about it at this moment.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -412,6 +452,10 @@ export const figures={
  'M03-08':{title:'Watch a cup of coffee cool',control:'Time',min:0,max:40,step:2,start:4,unit:'min',draw:cup},
  'E03-09':{title:'Make a beam longer',control:'Length',min:1,max:6,step:.5,start:3,unit:'m',draw:boxBeam},
  'E03-11':{title:'Turn the cut',control:'Angle of the cut',min:0,max:180,step:2.5,start:0,unit:'°',draw:turn},
- 'E03-12':{title:'Make the grains smaller',control:'Grain size',min:5,max:100,step:5,start:50,unit:'µm',draw:grains}
+ 'E03-12':{title:'Make the grains smaller',control:'Grain size',min:5,max:100,step:5,start:50,unit:'µm',draw:grains},
+ 'P02-03':{title:'Follow a ball along its track',control:'Position',min:0,max:10,step:.5,start:2,unit:'m',draw:track},
+ 'P02-04':{title:'From sticking to bouncing',control:'Coefficient of restitution',min:0,max:1,step:.1,start:.5,unit:'',draw:crash},
+ 'P02-05':{title:'Pull the weights inwards',control:'Distance from the axis',min:.2,max:1,step:.1,start:1,unit:'m',draw:table},
+ 'E03-05':{title:'Follow one point of a rolling wheel',control:'Angle turned',min:0,max:360,step:15,start:105,unit:'°',draw:roll}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

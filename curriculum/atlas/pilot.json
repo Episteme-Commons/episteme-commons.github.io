@@ -545,6 +545,54 @@
       "locator": "§7.4 Iron and Steel",
       "url": "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Book:_Introduction_to_Inorganic_Chemistry/07:_Metals_and_Alloys_-_Mechanical_Properties/7.04:_Iron_and_Steel",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-work",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 7 Summary; work, kinetic energy and power",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-energy",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 8 Summary; potential energy and conservation",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/8-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-momentum",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 9 Summary; momentum, impulse and collisions",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-angular-momentum",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 11 Summary; rolling and angular momentum",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/11-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mechanics-map-relative-motion",
+      "author": "J. Moore and contributors",
+      "title": "Mechanics Map",
+      "locator": "§11.4 Relative Motion Analysis",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_(Moore_et_al.)/11%3A_Rigid_Body_Kinematics/11.4%3A_Relative_Motion_Analysis",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mechanics-map-plane-motion",
+      "author": "J. Moore and contributors",
+      "title": "Mechanics Map",
+      "locator": "§12.3 Rigid Body General Planar Motion",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_(Moore_et_al.)/12%3A_Newton's_Second_Law_for_Rigid_Bodies/12.3%3A_Rigid-Body_General_Planar_Motion",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -2000,6 +2048,167 @@
         "materials-steels",
         "materials-iron",
         "materials-dislocations"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "energy.kinetic",
+      "title": "Kinetic energy",
+      "lesson_id": "P02-03",
+      "definition": "The energy ½mv² of a moving body; the work that brought it from rest to this speed.",
+      "source_ids": [
+        "physics-work"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "energy.potential",
+      "title": "Potential energy",
+      "lesson_id": "P02-03",
+      "definition": "Stored energy that depends only on position, such as mgh or ½kx².",
+      "source_ids": [
+        "physics-energy"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "energy.conservation",
+      "title": "Conservation of mechanical energy",
+      "lesson_id": "P02-03",
+      "definition": "Kinetic plus potential energy stays constant if only conservative forces do work.",
+      "source_ids": [
+        "physics-energy"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "energy.power",
+      "title": "Power",
+      "lesson_id": "P02-03",
+      "definition": "The rate of doing work; Fv for a force along the movement.",
+      "source_ids": [
+        "physics-work"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "momentum.momentum",
+      "title": "Momentum",
+      "lesson_id": "P02-04",
+      "definition": "Mass times velocity, a vector.",
+      "source_ids": [
+        "physics-momentum"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "momentum.impulse",
+      "title": "Impulse",
+      "lesson_id": "P02-04",
+      "definition": "The integral of a force over time. For the net force it is the change of momentum.",
+      "source_ids": [
+        "physics-momentum"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "momentum.conservation",
+      "title": "Conservation of momentum",
+      "lesson_id": "P02-04",
+      "definition": "Total momentum stays constant if the net force from outside is zero.",
+      "source_ids": [
+        "physics-momentum"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "momentum.collision",
+      "title": "Collision",
+      "lesson_id": "P02-04",
+      "definition": "A short, strong contact between bodies. It is elastic if kinetic energy stays the same.",
+      "source_ids": [
+        "physics-momentum"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "rotation.angular-velocity",
+      "title": "Angular velocity",
+      "lesson_id": "P02-05",
+      "definition": "The rate of change of the angle, equal for all points of a rigid body.",
+      "source_ids": [
+        "physics-torque"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "rotation.moment-of-inertia",
+      "title": "Moment of inertia",
+      "lesson_id": "P02-05",
+      "definition": "The sum of mr² for all parts of a body about an axis; its resistance to spinning up.",
+      "source_ids": [
+        "physics-torque"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "rotation.second-law",
+      "title": "Second law for rotation",
+      "lesson_id": "P02-05",
+      "definition": "The net torque about a fixed axis equals Iα.",
+      "source_ids": [
+        "physics-torque"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "rotation.angular-momentum",
+      "title": "Angular momentum",
+      "lesson_id": "P02-05",
+      "definition": "Iω for a rigid body about a fixed axis. It stays constant without a net torque from outside.",
+      "source_ids": [
+        "physics-angular-momentum"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "body.plane-motion",
+      "title": "Plane motion of a rigid body",
+      "lesson_id": "E03-05",
+      "definition": "A movement of one point plus a rotation around it, all in one plane.",
+      "source_ids": [
+        "mechanics-map-relative-motion",
+        "mechanics-map-plane-motion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "body.rolling",
+      "title": "Rolling without slipping",
+      "lesson_id": "E03-05",
+      "definition": "Rolling with the point of contact at rest, so v = rω for the centre.",
+      "source_ids": [
+        "physics-angular-momentum"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "body.instantaneous-centre",
+      "title": "Instantaneous centre",
+      "lesson_id": "E03-05",
+      "definition": "The point of a turning body, or of its extension, with zero velocity at this moment.",
+      "source_ids": [
+        "mechanics-map-relative-motion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "body.equations",
+      "title": "Equations of plane motion",
+      "lesson_id": "E03-05",
+      "definition": "Two force equations with the acceleration of the centre of mass, and moments about it equal to Iα.",
+      "source_ids": [
+        "mechanics-map-plane-motion"
       ],
       "scientific_status": "draft"
     }
@@ -4333,6 +4542,346 @@
       "source_ids": [
         "materials-dislocations",
         "materials-steels"
+      ]
+    },
+    {
+      "id": "edge.202",
+      "from": "force.work",
+      "to": "energy.kinetic",
+      "type": "relates_to",
+      "reason": "The work of all forces equals the change of kinetic energy.",
+      "conditions": "Speeds far below the speed of light.",
+      "source_ids": [
+        "physics-vectors",
+        "physics-work"
+      ]
+    },
+    {
+      "id": "edge.203",
+      "from": "force.second-law",
+      "to": "energy.kinetic",
+      "type": "prerequisite_for",
+      "reason": "The work-energy theorem follows from the second law.",
+      "conditions": "Constant mass.",
+      "source_ids": [
+        "physics-second-law",
+        "physics-work"
+      ]
+    },
+    {
+      "id": "edge.204",
+      "from": "integral.definite",
+      "to": "energy.potential",
+      "type": "prerequisite_for",
+      "reason": "The energy stored in a spring is an area under its force.",
+      "conditions": "The force depends only on position.",
+      "source_ids": [
+        "calculus-integral",
+        "physics-energy"
+      ]
+    },
+    {
+      "id": "edge.205",
+      "from": "energy.kinetic",
+      "to": "energy.conservation",
+      "type": "prerequisite_for",
+      "reason": "It is one part of the sum that stays constant.",
+      "conditions": "Only conservative forces do work.",
+      "source_ids": [
+        "physics-work",
+        "physics-energy"
+      ]
+    },
+    {
+      "id": "edge.206",
+      "from": "energy.potential",
+      "to": "energy.conservation",
+      "type": "prerequisite_for",
+      "reason": "It is the other part of the sum.",
+      "conditions": "Only conservative forces do work.",
+      "source_ids": [
+        "physics-energy"
+      ]
+    },
+    {
+      "id": "edge.207",
+      "from": "energy.kinetic",
+      "to": "energy.power",
+      "type": "prerequisite_for",
+      "reason": "Power tells how fast energy is transferred.",
+      "conditions": "None beyond the definition.",
+      "source_ids": [
+        "physics-work"
+      ]
+    },
+    {
+      "id": "edge.208",
+      "from": "force.second-law",
+      "to": "momentum.momentum",
+      "type": "prerequisite_for",
+      "reason": "The net force is the rate of change of momentum.",
+      "conditions": "Constant mass of the body.",
+      "source_ids": [
+        "physics-second-law",
+        "physics-momentum"
+      ]
+    },
+    {
+      "id": "edge.209",
+      "from": "momentum.momentum",
+      "to": "momentum.impulse",
+      "type": "prerequisite_for",
+      "reason": "The impulse of the net force is the change of momentum.",
+      "conditions": "Net force on the body.",
+      "source_ids": [
+        "physics-momentum"
+      ]
+    },
+    {
+      "id": "edge.210",
+      "from": "integral.definite",
+      "to": "momentum.impulse",
+      "type": "prerequisite_for",
+      "reason": "Impulse is the area under the force–time curve.",
+      "conditions": "The force is known over time.",
+      "source_ids": [
+        "calculus-integral",
+        "physics-momentum"
+      ]
+    },
+    {
+      "id": "edge.211",
+      "from": "force.third-law",
+      "to": "momentum.conservation",
+      "type": "prerequisite_for",
+      "reason": "Inner forces come in pairs, so their impulses cancel.",
+      "conditions": "No net force from outside.",
+      "source_ids": [
+        "physics-third-law",
+        "physics-momentum"
+      ]
+    },
+    {
+      "id": "edge.212",
+      "from": "momentum.momentum",
+      "to": "momentum.conservation",
+      "type": "prerequisite_for",
+      "reason": "The law is about the sum of all momenta.",
+      "conditions": "No net force from outside.",
+      "source_ids": [
+        "physics-momentum"
+      ]
+    },
+    {
+      "id": "edge.213",
+      "from": "momentum.conservation",
+      "to": "momentum.collision",
+      "type": "prerequisite_for",
+      "reason": "It links the velocities before and after.",
+      "conditions": "Outside forces are small during the impact.",
+      "source_ids": [
+        "physics-momentum"
+      ]
+    },
+    {
+      "id": "edge.214",
+      "from": "energy.conservation",
+      "to": "momentum.collision",
+      "type": "relates_to",
+      "reason": "Only elastic collisions keep the kinetic energy.",
+      "conditions": "Check the kind of collision.",
+      "source_ids": [
+        "physics-energy",
+        "physics-momentum"
+      ]
+    },
+    {
+      "id": "edge.215",
+      "from": "motion.velocity",
+      "to": "rotation.angular-velocity",
+      "type": "prerequisite_for",
+      "reason": "Angular velocity does for angles what velocity does for positions.",
+      "conditions": "Angles in radians.",
+      "source_ids": [
+        "physics-motion",
+        "physics-torque"
+      ]
+    },
+    {
+      "id": "edge.216",
+      "from": "integral.definite",
+      "to": "rotation.moment-of-inertia",
+      "type": "prerequisite_for",
+      "reason": "It adds up r² over the mass of the body.",
+      "conditions": "Fixed axis.",
+      "source_ids": [
+        "calculus-integral",
+        "physics-torque"
+      ]
+    },
+    {
+      "id": "edge.217",
+      "from": "section.second-moment",
+      "to": "rotation.moment-of-inertia",
+      "type": "distinguishes_from",
+      "reason": "One adds up area for bending, the other mass for rotation.",
+      "conditions": "Look at the unit: m⁴ or kg·m².",
+      "source_ids": [
+        "strength-geometry",
+        "physics-torque"
+      ]
+    },
+    {
+      "id": "edge.218",
+      "from": "force.moment",
+      "to": "rotation.second-law",
+      "type": "prerequisite_for",
+      "reason": "The torque is the moment of a force about the axis.",
+      "conditions": "Fixed axis.",
+      "source_ids": [
+        "physics-torque"
+      ]
+    },
+    {
+      "id": "edge.219",
+      "from": "force.second-law",
+      "to": "rotation.second-law",
+      "type": "prerequisite_for",
+      "reason": "It is the second law for each part of the body, multiplied by its lever arm.",
+      "conditions": "Rigid body, fixed axis.",
+      "source_ids": [
+        "physics-second-law",
+        "physics-torque"
+      ]
+    },
+    {
+      "id": "edge.220",
+      "from": "rotation.moment-of-inertia",
+      "to": "rotation.second-law",
+      "type": "prerequisite_for",
+      "reason": "It takes the place of the mass.",
+      "conditions": "Same axis for torque and I.",
+      "source_ids": [
+        "physics-torque"
+      ]
+    },
+    {
+      "id": "edge.221",
+      "from": "rotation.angular-velocity",
+      "to": "rotation.angular-momentum",
+      "type": "prerequisite_for",
+      "reason": "Angular momentum is Iω.",
+      "conditions": "Rigid body about a fixed axis.",
+      "source_ids": [
+        "physics-torque",
+        "physics-angular-momentum"
+      ]
+    },
+    {
+      "id": "edge.222",
+      "from": "momentum.conservation",
+      "to": "rotation.angular-momentum",
+      "type": "prerequisite_for",
+      "reason": "Both stay constant without influence from outside.",
+      "conditions": "Zero net force for one, zero net torque for the other.",
+      "source_ids": [
+        "physics-momentum",
+        "physics-angular-momentum"
+      ]
+    },
+    {
+      "id": "edge.223",
+      "from": "energy.kinetic",
+      "to": "rotation.moment-of-inertia",
+      "type": "relates_to",
+      "reason": "A spinning body has the kinetic energy ½Iω².",
+      "conditions": "Fixed axis.",
+      "source_ids": [
+        "physics-work",
+        "physics-torque"
+      ]
+    },
+    {
+      "id": "edge.224",
+      "from": "rotation.angular-velocity",
+      "to": "body.plane-motion",
+      "type": "prerequisite_for",
+      "reason": "The rotation part is the same for every point of reference.",
+      "conditions": "Rigid body.",
+      "source_ids": [
+        "physics-torque",
+        "mechanics-map-relative-motion"
+      ]
+    },
+    {
+      "id": "edge.225",
+      "from": "vector.cross-product",
+      "to": "body.plane-motion",
+      "type": "prerequisite_for",
+      "reason": "The velocity from rotation is ω × r.",
+      "conditions": "Rigid body.",
+      "source_ids": [
+        "physics-vectors",
+        "mechanics-map-relative-motion"
+      ]
+    },
+    {
+      "id": "edge.226",
+      "from": "body.plane-motion",
+      "to": "body.rolling",
+      "type": "prerequisite_for",
+      "reason": "Rolling adds the movement of the centre and the rotation.",
+      "conditions": "No slipping.",
+      "source_ids": [
+        "mechanics-map-relative-motion",
+        "physics-angular-momentum"
+      ]
+    },
+    {
+      "id": "edge.227",
+      "from": "body.plane-motion",
+      "to": "body.instantaneous-centre",
+      "type": "prerequisite_for",
+      "reason": "It is the point where both parts cancel.",
+      "conditions": "The angular velocity is not zero.",
+      "source_ids": [
+        "mechanics-map-relative-motion"
+      ]
+    },
+    {
+      "id": "edge.228",
+      "from": "force.free-body",
+      "to": "body.equations",
+      "type": "prerequisite_for",
+      "reason": "All forces must be known before the equations are written.",
+      "conditions": "One body at a time.",
+      "source_ids": [
+        "mechanics-map-fbd",
+        "mechanics-map-plane-motion"
+      ]
+    },
+    {
+      "id": "edge.229",
+      "from": "rotation.second-law",
+      "to": "body.equations",
+      "type": "prerequisite_for",
+      "reason": "The moment equation is the second law for rotation about the centre of mass.",
+      "conditions": "Plane motion.",
+      "source_ids": [
+        "physics-torque",
+        "mechanics-map-plane-motion"
+      ]
+    },
+    {
+      "id": "edge.230",
+      "from": "energy.conservation",
+      "to": "body.rolling",
+      "type": "relates_to",
+      "reason": "Static friction does no work in rolling without slipping.",
+      "conditions": "No slipping and no rolling resistance.",
+      "source_ids": [
+        "physics-energy",
+        "physics-angular-momentum"
       ]
     }
   ]

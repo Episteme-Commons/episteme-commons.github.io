@@ -4425,6 +4425,567 @@
       }
     },
     {
+      "id": "P02-03",
+      "title": "Work, energy and power",
+      "prerequisites": [
+        "P02-02",
+        "M03-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "energy.kinetic",
+        "energy.potential",
+        "energy.conservation",
+        "energy.power"
+      ],
+      "revisited_concepts": [
+        "force.second-law",
+        "integral.definite"
+      ],
+      "source_ids": [
+        "physics-work",
+        "physics-energy",
+        "physics-second-law",
+        "calculus-integral"
+      ],
+      "outcomes": [
+        {
+          "id": "P02-03.work",
+          "action": "Calculate the work of constant and changing forces.",
+          "level": "apply",
+          "evidence_task": "Find the work of three forces on one body, with their signs.",
+          "concept_ids": [
+            "energy.kinetic",
+            "energy.potential"
+          ]
+        },
+        {
+          "id": "P02-03.energy",
+          "action": "Use the work-energy theorem and conservation of energy.",
+          "level": "apply",
+          "evidence_task": "Find one speed with energy and state why the method is allowed.",
+          "concept_ids": [
+            "energy.kinetic",
+            "energy.potential",
+            "energy.conservation"
+          ]
+        },
+        {
+          "id": "P02-03.power",
+          "action": "Connect power, force, speed and efficiency.",
+          "level": "apply",
+          "evidence_task": "Choose a motor for one task and check its energy use.",
+          "concept_ids": [
+            "energy.power"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, summaries of chapters 7 and 8; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Potential energy as a function in space, heat and thermal energy in detail are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How fast is a ball at the end of a winding slide, whatever its shape?",
+        "explanation_ref": "src/lessons/p02-03.mdx",
+        "visual_model": "Interactive ball on a track, with bars for its two kinds of energy.",
+        "equations_and_assumptions": "The net work equals the change of ½mv². With only gravity and ideal springs, ½mv² + mgh + ½kx² is constant.",
+        "worked_example": "A hoist for 800 kg at 0.5 m/s needs a motor of 4.9 kW.",
+        "exercises": [
+          {
+            "id": "p02-03.exercise.1",
+            "prompt": "You push a crate of 20 kg over 6 m of level floor with a level force of 90 N. The friction coefficient is 0.3. The crate starts from rest. How fast is it at the end?",
+            "hints": [
+              "Find the friction force first.",
+              "Net work = change of ½mv²."
+            ],
+            "solution": "Friction: 0.3 × 20 × 9.81 = 58.9 N. Net work: (90 − 58.9) × 6 ≈ 187 J. v = √(2 × 187/20) ≈ 4.3 m/s. Weight and normal force do no work. Mastery: the friction, the signs, the net work and the speed.",
+            "outcome_ids": [
+              "P02-03.work",
+              "P02-03.energy"
+            ]
+          },
+          {
+            "id": "p02-03.exercise.2",
+            "prompt": "A skier starts from rest at a height of 20 m. On the way down, 25% of the energy turns into heat. How fast is the skier at the bottom? Does the mass matter?",
+            "hints": [
+              "How much of mgh is left?",
+              "½v² = 0.75·gh."
+            ],
+            "solution": "v = √(2 × 0.75 × 9.81 × 20) ≈ 17 m/s, or 62 km/h. The mass cancels. Mastery: the loss in the balance, the speed with its unit and the reason for the mass.",
+            "outcome_ids": [
+              "P02-03.energy"
+            ]
+          },
+          {
+            "id": "p02-03.exercise.3",
+            "prompt": "A car of 1200 kg goes from 0 to 100 km/h in 10 s. Find its kinetic energy at the end and the average power. Why does the car need a stronger engine than this?",
+            "hints": [
+              "100 km/h = 27.8 m/s.",
+              "Average power = energy divided by time."
+            ],
+            "solution": "½ × 1200 × 27.8² ≈ 463 kJ. The average power is 46 kW. The engine also works against drag, loses some power in the gears and does not run at its best speed all the time. Mastery: the unit change, both values and two reasons.",
+            "outcome_ids": [
+              "P02-03.power",
+              "P02-03.energy"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "p02-03.recall.1",
+            "prompt": "When does a force do no work, although it acts on a moving body?",
+            "answer": "When it is at a right angle to the movement.",
+            "outcome_ids": [
+              "P02-03.work"
+            ]
+          },
+          {
+            "id": "p02-03.recall.2",
+            "prompt": "What does the work-energy theorem say?",
+            "answer": "The work of all forces together equals the change of ½mv².",
+            "outcome_ids": [
+              "P02-03.energy"
+            ]
+          },
+          {
+            "id": "p02-03.recall.3",
+            "prompt": "When is ½mv² + mgh constant?",
+            "answer": "When only gravity does work.",
+            "outcome_ids": [
+              "P02-03.energy"
+            ]
+          },
+          {
+            "id": "p02-03.recall.4",
+            "prompt": "How do you get power from force and speed?",
+            "answer": "P = Fv, for a force along the movement.",
+            "outcome_ids": [
+              "P02-03.power"
+            ]
+          },
+          {
+            "id": "p02-03.recall.5",
+            "prompt": "What is efficiency?",
+            "answer": "Useful power divided by the power put in.",
+            "outcome_ids": [
+              "P02-03.power"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a car at double speed needs four times the braking distance. Mastery: kinetic energy, the work of a constant braking force, and what changes in real life, such as reaction time.",
+        "limitations": "Bodies that can be treated as points, and speeds far below the speed of light.",
+        "connection_ids": [
+          "edge.202",
+          "edge.203",
+          "edge.204",
+          "edge.205",
+          "edge.206",
+          "edge.207",
+          "edge.214",
+          "edge.223",
+          "edge.230"
+        ]
+      }
+    },
+    {
+      "id": "P02-04",
+      "title": "Momentum, impulse and conservation",
+      "prerequisites": [
+        "P02-02",
+        "M03-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "momentum.momentum",
+        "momentum.impulse",
+        "momentum.conservation",
+        "momentum.collision"
+      ],
+      "revisited_concepts": [
+        "force.second-law",
+        "force.third-law",
+        "integral.definite"
+      ],
+      "source_ids": [
+        "physics-momentum",
+        "physics-second-law",
+        "physics-third-law",
+        "calculus-integral"
+      ],
+      "outcomes": [
+        {
+          "id": "P02-04.impulse",
+          "action": "Connect force, time and change of momentum.",
+          "level": "apply",
+          "evidence_task": "Estimate the average force in one impact.",
+          "concept_ids": [
+            "momentum.momentum",
+            "momentum.impulse"
+          ]
+        },
+        {
+          "id": "P02-04.conserve",
+          "action": "Decide when momentum is conserved and use it.",
+          "level": "apply",
+          "evidence_task": "Solve one problem in two directions and justify the choice of the system.",
+          "concept_ids": [
+            "momentum.conservation"
+          ]
+        },
+        {
+          "id": "P02-04.collide",
+          "action": "Analyse collisions with momentum and energy.",
+          "level": "critique",
+          "evidence_task": "Compare the energy before and after one collision and explain the difference.",
+          "concept_ids": [
+            "momentum.collision",
+            "momentum.conservation"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, chapter 9 summary; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The rocket equation and collisions of turning bodies are not covered. The coefficient of restitution was not found on the page that was read.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does it hurt less to land on a mattress than on concrete?",
+        "explanation_ref": "src/lessons/p02-04.mdx",
+        "visual_model": "Interactive collision of two carts, from sticking to elastic.",
+        "equations_and_assumptions": "J = ∫F dt = Δp. Total momentum is constant if the net force from outside is zero.",
+        "worked_example": "A car of 1200 kg at 15 m/s and a van of 1800 kg move on together at 6 m/s.",
+        "exercises": [
+          {
+            "id": "p02-04.exercise.1",
+            "prompt": "A tennis ball of 60 g arrives at 30 m/s and leaves the racket at 40 m/s in the opposite direction. The contact takes 5 ms. Find the impulse and the average force.",
+            "hints": [
+              "The velocity changes its sign.",
+              "Divide the impulse by the time."
+            ],
+            "solution": "Change of velocity: 40 − (−30) = 70 m/s. Impulse: 0.06 × 70 = 4.2 N·s. Force: 4.2/0.005 = 840 N, about the weight of a person. Mastery: the sign, the impulse, the force and a comparison.",
+            "outcome_ids": [
+              "P02-04.impulse"
+            ]
+          },
+          {
+            "id": "p02-04.exercise.2",
+            "prompt": "On ice, a skater of 70 kg moves east at 4 m/s, and a skater of 50 kg moves north at 3 m/s. They meet and hold on to each other. Find their speed and direction.",
+            "hints": [
+              "Momentum is conserved in each direction.",
+              "280 east and 150 north, in kg·m/s."
+            ],
+            "solution": "Together 120 kg. Total momentum: √(280² + 150²) ≈ 318 kg·m/s, so the speed is 2.6 m/s. Direction: tan θ = 150/280, 28° north of east. Mastery: both components, the size, the angle and the reason why friction may be ignored.",
+            "outcome_ids": [
+              "P02-04.conserve"
+            ]
+          },
+          {
+            "id": "p02-04.exercise.3",
+            "prompt": "A cart of 2 kg at 3 m/s hits a cart of 1 kg at rest. The collision is elastic. Someone says that they move at 1 m/s and 4 m/s afterwards. Check this. Would 2 m/s for both also be possible?",
+            "hints": [
+              "Check momentum first, then kinetic energy.",
+              "Before: 6 kg·m/s and 9 J."
+            ],
+            "solution": "2 × 1 + 1 × 4 = 6 and ½ × 2 × 1² + ½ × 1 × 4² = 9 J. Both agree, so the claim is right. With 2 m/s for both, the momentum is 6, but the energy is only 6 J. This happens if they stick together, so it is not elastic. Mastery: both checks for both cases and the name of the second case.",
+            "outcome_ids": [
+              "P02-04.collide"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "p02-04.recall.1",
+            "prompt": "What is momentum?",
+            "answer": "Mass times velocity, a vector.",
+            "outcome_ids": [
+              "P02-04.impulse"
+            ]
+          },
+          {
+            "id": "p02-04.recall.2",
+            "prompt": "What is the impulse of the net force equal to?",
+            "answer": "The change of momentum.",
+            "outcome_ids": [
+              "P02-04.impulse"
+            ]
+          },
+          {
+            "id": "p02-04.recall.3",
+            "prompt": "When is total momentum conserved?",
+            "answer": "When the net force from outside is zero.",
+            "outcome_ids": [
+              "P02-04.conserve"
+            ]
+          },
+          {
+            "id": "p02-04.recall.4",
+            "prompt": "Which quantity is always conserved in a collision without outside forces, and which one only sometimes?",
+            "answer": "Momentum always; kinetic energy only if the collision is elastic.",
+            "outcome_ids": [
+              "P02-04.collide"
+            ]
+          },
+          {
+            "id": "p02-04.recall.5",
+            "prompt": "Why do you use momentum and not energy for the impact itself?",
+            "answer": "Because an unknown part of the kinetic energy turns into heat and dents.",
+            "outcome_ids": [
+              "P02-04.collide"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why modern cars are built to crumple at the front. Mastery: fixed change of momentum, longer time, smaller force, and where the kinetic energy goes.",
+        "limitations": "Bodies treated as points, or movements of a centre of mass.",
+        "connection_ids": [
+          "edge.208",
+          "edge.209",
+          "edge.210",
+          "edge.211",
+          "edge.212",
+          "edge.213",
+          "edge.214",
+          "edge.222"
+        ]
+      }
+    },
+    {
+      "id": "P02-05",
+      "title": "Rotation, torque and angular momentum",
+      "prerequisites": [
+        "P02-04",
+        "M02-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 75,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "rotation.angular-velocity",
+        "rotation.moment-of-inertia",
+        "rotation.second-law",
+        "rotation.angular-momentum"
+      ],
+      "revisited_concepts": [
+        "force.moment",
+        "force.second-law",
+        "momentum.conservation"
+      ],
+      "source_ids": [
+        "physics-torque",
+        "physics-angular-momentum",
+        "physics-second-law",
+        "physics-momentum"
+      ],
+      "outcomes": [
+        {
+          "id": "P02-05.spin",
+          "action": "Describe rotation with angle, angular velocity and angular acceleration.",
+          "level": "apply",
+          "evidence_task": "Convert one speed of rotation and find a rim speed and an acceleration.",
+          "concept_ids": [
+            "rotation.angular-velocity"
+          ]
+        },
+        {
+          "id": "P02-05.torque",
+          "action": "Use moment of inertia and the second law for rotation.",
+          "level": "apply",
+          "evidence_task": "Find the time and the energy to spin up one body.",
+          "concept_ids": [
+            "rotation.moment-of-inertia",
+            "rotation.second-law"
+          ]
+        },
+        {
+          "id": "P02-05.momentum",
+          "action": "Use conservation of angular momentum.",
+          "level": "explain",
+          "evidence_task": "Explain one change of spin and account for the energy.",
+          "concept_ids": [
+            "rotation.angular-momentum"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, summaries of chapters 10 and 11; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Rotation about axes that change direction, and the gyroscope, are not covered. The table of moments of inertia was not on the pages that were read. Its values were checked by numerical integration.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a skater spin faster with the arms pulled in?",
+        "explanation_ref": "src/lessons/p02-05.mdx",
+        "visual_model": "Interactive turntable with two weights that move towards the axis.",
+        "equations_and_assumptions": "τ = Iα about a fixed axis, L = Iω, and L is constant without a net torque from outside.",
+        "worked_example": "A flywheel of 50 kg reaches 3000 rev/min in 47 s and stores 111 kJ.",
+        "exercises": [
+          {
+            "id": "p02-05.exercise.1",
+            "prompt": "A thin rod has the mass M and the length L. Find its moment of inertia about its middle by integration. Then use the parallel-axis rule to find it about one end.",
+            "hints": [
+              "dm = (M/L) dx.",
+              "The distance between the axes is L/2."
+            ],
+            "solution": "About the middle: (M/L)∫x² dx from −L/2 to L/2 = ML²/12. About the end: ML²/12 + M(L/2)² = ML²/3. This is four times as large. Mastery: dm, the limits, the added term and the comparison.",
+            "outcome_ids": [
+              "P02-05.torque"
+            ]
+          },
+          {
+            "id": "p02-05.exercise.2",
+            "prompt": "A bicycle wheel with I = 0.8 kg·m² spins at 120 rev/min. It stops after 20 s. Find the friction torque and the number of turns until it stops.",
+            "hints": [
+              "Change rev/min into rad/s.",
+              "The average speed is half of the first one."
+            ],
+            "solution": "ω = 120 × 2π/60 = 12.6 rad/s. α = −12.6/20 = −0.63 rad/s². Torque: 0.8 × 0.63 ≈ 0.50 N·m. Angle: 6.28 × 20 = 126 rad = 20 turns. Mastery: the units, the torque and the turns.",
+            "outcome_ids": [
+              "P02-05.spin",
+              "P02-05.torque"
+            ]
+          },
+          {
+            "id": "p02-05.exercise.3",
+            "prompt": "A playground disc with I = 200 kg·m² turns freely at 1.5 rad/s. A child of 30 kg, at rest at first, steps on at 2 m from the axis. Find the new angular velocity. Compare the energy before and after.",
+            "hints": [
+              "Add mr² for the child.",
+              "Iω stays constant."
+            ],
+            "solution": "I = 200 + 30 × 2² = 320 kg·m². ω = 300/320 ≈ 0.94 rad/s. Energy: 225 J before and 141 J after. Friction between the shoes and the disc turned the rest into heat, as in a collision where bodies stick. Mastery: new I, new ω, both energies and the reason.",
+            "outcome_ids": [
+              "P02-05.momentum"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "p02-05.recall.1",
+            "prompt": "How do you get the speed of a point from ω?",
+            "answer": "v = rω, with ω in rad/s.",
+            "outcome_ids": [
+              "P02-05.spin"
+            ]
+          },
+          {
+            "id": "p02-05.recall.2",
+            "prompt": "What does the moment of inertia depend on?",
+            "answer": "On the mass and on its distance from the axis, squared.",
+            "outcome_ids": [
+              "P02-05.torque"
+            ]
+          },
+          {
+            "id": "p02-05.recall.3",
+            "prompt": "What is the second law for a fixed axis?",
+            "answer": "Net torque = Iα.",
+            "outcome_ids": [
+              "P02-05.torque"
+            ]
+          },
+          {
+            "id": "p02-05.recall.4",
+            "prompt": "When is angular momentum conserved?",
+            "answer": "When the net torque from outside is zero.",
+            "outcome_ids": [
+              "P02-05.momentum"
+            ]
+          },
+          {
+            "id": "p02-05.recall.5",
+            "prompt": "What is the power of a turning shaft?",
+            "answer": "P = τω.",
+            "outcome_ids": [
+              "P02-05.torque"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a tightrope walker carries a long pole. Mastery: mass far from the axis, large moment of inertia, small angular acceleration for the same torque, and more time to correct.",
+        "limitations": "Rigid bodies that turn about an axis with a fixed direction.",
+        "connection_ids": [
+          "edge.215",
+          "edge.216",
+          "edge.217",
+          "edge.218",
+          "edge.219",
+          "edge.220",
+          "edge.221",
+          "edge.222",
+          "edge.223",
+          "edge.224",
+          "edge.229"
+        ]
+      }
+    },
+    {
       "id": "P02-08",
       "title": "Pressure, density and physical properties",
       "prerequisites": [
@@ -5350,6 +5911,194 @@
           "edge.147",
           "edge.148",
           "edge.149"
+        ]
+      }
+    },
+    {
+      "id": "E03-05",
+      "title": "Kinematics and kinetics of rigid bodies",
+      "prerequisites": [
+        "P02-05",
+        "E03-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 80,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "body.plane-motion",
+        "body.rolling",
+        "body.instantaneous-centre",
+        "body.equations"
+      ],
+      "revisited_concepts": [
+        "force.free-body",
+        "rotation.second-law",
+        "rotation.moment-of-inertia"
+      ],
+      "source_ids": [
+        "mechanics-map-relative-motion",
+        "mechanics-map-plane-motion",
+        "physics-angular-momentum",
+        "physics-forces",
+        "mechanics-map-fbd",
+        "physics-torque"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-05.motion",
+          "action": "Find the velocity of any point of a body in plane motion.",
+          "level": "apply",
+          "evidence_task": "Find two velocities in one mechanism by the instantaneous centre.",
+          "concept_ids": [
+            "body.plane-motion",
+            "body.instantaneous-centre",
+            "body.rolling"
+          ]
+        },
+        {
+          "id": "E03-05.kinetics",
+          "action": "Write and solve the equations of plane motion.",
+          "level": "apply",
+          "evidence_task": "Solve one body with forces, moments and a link between a and α.",
+          "concept_ids": [
+            "body.equations",
+            "body.rolling"
+          ]
+        },
+        {
+          "id": "E03-05.energy",
+          "action": "Use energy for bodies that move and turn.",
+          "level": "critique",
+          "evidence_task": "Solve one problem by energy and compare it with the equations of motion.",
+          "concept_ids": [
+            "body.rolling",
+            "body.plane-motion"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Mechanics Map, §11.4 and §12.3; OpenStax University Physics Volume 1, chapter 11 summary; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Motion in space, rotating frames, balancing of machines and impacts of turning bodies are not covered. The instantaneous centre was not found on the pages that were read.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why is one point of a rolling wheel always at rest?",
+        "explanation_ref": "src/lessons/e03-05.mdx",
+        "visual_model": "Interactive rolling wheel with the path of one point on its rim.",
+        "equations_and_assumptions": "v_B = v_A + ω × r. ΣF = ma for the centre of mass and ΣM = Iα about it.",
+        "worked_example": "A full cylinder rolls down a ramp of 10° and 5 m and reaches 3.4 m/s.",
+        "exercises": [
+          {
+            "id": "e03-05.exercise.1",
+            "prompt": "A ladder of 5 m leans on a wall. Its foot is 3 m from the wall and slides away at 0.5 m/s. Find the angular velocity, the speed of the top and the speed of the middle.",
+            "hints": [
+              "Draw lines at a right angle to the two known directions.",
+              "The instantaneous centre is 4 m above the foot."
+            ],
+            "solution": "The top is at 4 m. The centre lies 4 m above the foot and 3 m from the top. ω = 0.5/4 = 0.125 rad/s. Top: 0.125 × 3 = 0.375 m/s downwards. The middle is 2.5 m from the centre: 0.31 m/s. Mastery: the place of the centre, ω, both speeds.",
+            "outcome_ids": [
+              "E03-05.motion"
+            ]
+          },
+          {
+            "id": "e03-05.exercise.2",
+            "prompt": "A cupboard is 1.8 m high and 0.6 m wide, with its centre of mass in the middle. It stands on a truck. The friction coefficient is 0.5. The truck speeds up more and more. Does the cupboard slide or tip first?",
+            "hints": [
+              "Slide: friction reaches μmg.",
+              "Tip: the normal force acts at the edge. Take moments about the centre of mass."
+            ],
+            "solution": "Slide: a = 0.5 × 9.81 = 4.9 m/s². Tip: ma × 0.9 = mg × 0.3, so a = 3.3 m/s². It tips first. A strap high up helps. Mastery: both limits, moments about the centre of mass and the conclusion.",
+            "outcome_ids": [
+              "E03-05.kinetics"
+            ]
+          },
+          {
+            "id": "e03-05.exercise.3",
+            "prompt": "A thin rod of 1.2 m stands upright on a hinge and falls over. How fast is its free end when the rod is level? Compare it with a stone that falls 1.2 m.",
+            "hints": [
+              "The centre of mass falls by 0.6 m.",
+              "I = ML²/3 about the hinge."
+            ],
+            "solution": "Mg × 0.6 = ½ × (M × 1.2²/3)ω², so ω = √(3g/L) ≈ 4.95 rad/s. The end moves at 5.9 m/s. The stone reaches √(2 × 9.81 × 1.2) ≈ 4.9 m/s. The end is faster, because the inner part of the rod gives it some of its energy. Mastery: energy balance, ω, both speeds and the explanation.",
+            "outcome_ids": [
+              "E03-05.energy"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-05.recall.1",
+            "prompt": "What are the two parts of every plane motion?",
+            "answer": "The movement of one point and a rotation around it.",
+            "outcome_ids": [
+              "E03-05.motion"
+            ]
+          },
+          {
+            "id": "e03-05.recall.2",
+            "prompt": "What does rolling without slipping mean?",
+            "answer": "The point of contact is at rest, so v = rω.",
+            "outcome_ids": [
+              "E03-05.motion"
+            ]
+          },
+          {
+            "id": "e03-05.recall.3",
+            "prompt": "How do you find the instantaneous centre?",
+            "answer": "Draw lines at right angles to two velocities. They cross there.",
+            "outcome_ids": [
+              "E03-05.motion"
+            ]
+          },
+          {
+            "id": "e03-05.recall.4",
+            "prompt": "Write the three equations of plane motion in words.",
+            "answer": "Two force equations for the centre of mass, and moments about it equal Iα.",
+            "outcome_ids": [
+              "E03-05.kinetics"
+            ]
+          },
+          {
+            "id": "e03-05.recall.5",
+            "prompt": "What is the kinetic energy of a rolling body?",
+            "answer": "½mv² of the centre plus ½Iω² about the centre.",
+            "outcome_ids": [
+              "E03-05.energy"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a full can and an empty can of the same size do not roll down a ramp in the same time. Mastery: energy of moving and turning, position of the mass, and the special role of a liquid that hardly turns.",
+        "limitations": "One rigid body at a time, moving in one plane.",
+        "connection_ids": [
+          "edge.224",
+          "edge.225",
+          "edge.226",
+          "edge.227",
+          "edge.228",
+          "edge.229",
+          "edge.230"
         ]
       }
     },

@@ -23,8 +23,12 @@
 | E03-09 Beam bending, slope and deflection | Strength of Materials, chapters 9 and 11 | A box beam that gets longer |
 | E03-11 Principal stresses, failure and fatigue | Strength of Materials, chapter 12; Roylance, Mechanics of Materials, §6.1 and §6.5 | A cut that turns, with Mohr's circle |
 | E03-12 Materials, microstructure and mechanical properties | Roylance, §6.2; DoITPoMS library on steels; Introduction to Inorganic Chemistry, §7.4 | Grains of changing size |
+| P02-03 Work, energy and power | University Physics Volume 1, summaries of chapters 7 and 8 | A ball on a track with two energy bars |
+| P02-04 Momentum, impulse and conservation | Chapter 9 summary | A collision of two carts, from sticking to elastic |
+| P02-05 Rotation, torque and angular momentum | Summaries of chapters 10 and 11 | A turntable with two weights |
+| E03-05 Kinematics and kinetics of rigid bodies | Mechanics Map, §11.4 and §12.3; chapter 11 summary | A rolling wheel with the path of one point |
 
-University Physics is published by OpenStax. Each lesson has three exercises, five recall cards, an oral challenge and a bank of 30 questions. The first five lessons add 18 concepts, 28 relationships and 7 sources to the atlas. P02-08, E03-02, E03-04 and E03-06 add 17 concepts, 26 relationships and 6 sources. E03-03, E03-07, E03-08 and E03-10 add 14 concepts, 22 relationships and 5 sources. M03-08, E03-09, E03-11 and E03-12 add 15 concepts, 24 relationships and 9 sources.
+University Physics is published by OpenStax. Each lesson has three exercises, five recall cards, an oral challenge and a bank of 30 questions. The first five lessons add 18 concepts, 28 relationships and 7 sources to the atlas. P02-08, E03-02, E03-04 and E03-06 add 17 concepts, 26 relationships and 6 sources. E03-03, E03-07, E03-08 and E03-10 add 14 concepts, 22 relationships and 5 sources. M03-08, E03-09, E03-11 and E03-12 add 15 concepts, 24 relationships and 9 sources. P02-03, P02-04, P02-05 and E03-05 add 16 concepts, 29 relationships and 6 sources.
 
 ## What was checked
 
@@ -42,6 +46,7 @@ University Physics is published by OpenStax. Each lesson has three exercises, fi
 - The table of largest sags in E03-09, the equivalent stresses with 3τ² and 4τ² for shafts, and the comparison of a light panel in E03-12 were not on the pages that were read. The sags were checked by numerical integration, the others by hand. Chapters 9, 11 and 12 of Strength of Materials were read except for their last parts.
 - The numbers 70 MPa and 740 MPa·√µm for the grain size in E03-12 are assumed example values for a soft steel. The grains in its figure are drawn, not photographed.
 - The source on iron and steel uses the word tempering for slow cooling. E03-12 uses it in the usual sense: gentle heating after quenching.
+- The coefficient of restitution in P02-04, the table of moments of inertia in P02-05 and the instantaneous centre in E03-05 are standard, but they were not on the pages that were read. The disc and the ball in the table were checked by numerical integration, the rod by hand.
 - The steel in the figure of E03-06 is a simplified model. Its yield stress of 250 MPa and its slope after yielding are assumed values, not measurements.
 - Worked examples, exercise solutions and the answers of choice questions were checked by the AI author only.
 - Study times are estimates. Nobody has measured them.

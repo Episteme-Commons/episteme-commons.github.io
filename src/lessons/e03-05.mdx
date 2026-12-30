@@ -1,0 +1,73 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What is new with a rigid body?
+
+A thrown hammer looks wild. But follow its centre of mass, and you see a simple curve. Around it, the hammer just turns. Every motion of a rigid body in a plane is made of these two parts: **a movement of one point and a rotation around it**.
+
+### How do the points move?
+
+Take two points A and B of the body. Their distance cannot change. So, seen from A, the point B can only move on a circle:
+
+<Math tex={String.raw`\mathbf v_B=\mathbf v_A+\boldsymbol\omega\times\mathbf r_{B/A}`} display={true}/>
+
+The second part has the size ω·AB, at a right angle to the line AB. The angular velocity ω is the same for every choice of A and B.
+
+**Rolling.** The centre of a wheel moves at v, and the wheel turns at ω. At the lowest point, the two parts point in opposite directions. If the wheel does not slip, they cancel there:
+
+<Math tex={String.raw`v=r\,\omega`} display={true}/>
+
+<Ask id="E03-05.q01" />
+
+Roll the wheel and follow one point on its rim.
+
+<Explore id="E03-05" />
+
+<Ask id="E03-05.q02" />
+
+**The instantaneous centre.** If a body turns at all, there is one point with zero velocity at this moment. It can lie outside the body. All other points move as if they circled around it, so v = ω × distance. You find it like this: draw a line through two points, each at a right angle to its velocity. The lines cross at the centre.
+
+Be careful: this works for velocities. The point can still have an acceleration.
+
+### Which equations do you need?
+
+Draw the free-body diagram first. Then write:
+
+<Math tex={String.raw`\sum F_x=m\,a_x\qquad\sum F_y=m\,a_y\qquad\sum M_G=I_G\,\alpha`} display={true}/>
+
+Here G is the **centre of mass**. The accelerations are those of G, and moments and I are taken about G.
+
+<Ask id="E03-05.q03" />
+
+Three equations give three unknowns. If you have more, look for a link between a and α. For rolling without slipping it is a = rα. For a body that turns about a fixed axis O, you may also use ΣM = I·α about O.
+
+**Friction in rolling.** Do not write μN at once. Without slipping, friction is static: it is as large as needed. Solve for it, and then check that it stays below μN.
+
+### What does energy tell you?
+
+The kinetic energy has the same two parts:
+
+<Math tex={String.raw`E=\tfrac12 m v_G^2+\tfrac12 I_G\,\omega^2`} display={true}/>
+
+In rolling without slipping, static friction does no work, because it acts on a point at rest. So on a ramp, energy is conserved.
+
+<Ask id="E03-05.q04" />
+
+<Ask id="E03-05.q05" />
+
+### Worked engineering example
+
+A full steel cylinder rolls from rest down a ramp of 10°, 5 m long. How fast is it at the end, and how much friction does it need to roll without slipping?
+
+1. Along the ramp: mg sin 10° − f = ma.
+2. About the centre: f·r = ½mr²·α. With a = rα this gives f = ½ma.
+3. Together: a = ⅔ g sin 10° = 1.14 m/s².
+4. Speed after 5 m: v = √(2 × 1.136 × 5) ≈ **3.4 m/s**.
+5. Friction: f = ⅓mg sin 10°, and N = mg cos 10°. So μ must be at least tan 10°/3 ≈ **0.06**.
+
+**Check with energy:** the height is 5 × sin 10° = 0.868 m. From mgh = ¾mv² we get v = √(4 × 9.81 × 0.868/3) ≈ 3.4 m/s. ✓
+
+**What do you see?** Mass and radius have cancelled. A thick cylinder and a thin one arrive together. Only the **shape** counts.
+
+For more, read about [relative motion](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_(Moore_et_al.)/11%3A_Rigid_Body_Kinematics/11.4%3A_Relative_Motion_Analysis) and [the equations of plane motion](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_(Moore_et_al.)/12%3A_Newton's_Second_Law_for_Rigid_Bodies/12.3%3A_Rigid-Body_General_Planar_Motion) in the Mechanics Map.

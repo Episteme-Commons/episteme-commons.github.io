@@ -1,0 +1,83 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How do you describe turning?
+
+Every point of a spinning disc moves differently. Points at the rim are fast, and points near the axis are slow. But they all turn through the same angle in the same time. So we use the angle θ, in radians, instead of the distance.
+
+| Straight motion | Rotation | Link at radius r |
+| --- | --- | --- |
+| Position x | Angle θ | Arc = rθ |
+| Velocity v | Angular velocity ω | v = rω |
+| Acceleration a | Angular acceleration α | a = rα, along the path |
+
+The formulas for constant acceleration carry over too: ω = ω₀ + αt and θ = ω₀t + ½αt².
+
+<Ask id="P02-05.q01" />
+
+A point on a circle also accelerates **towards the centre**, by ω²r = v²/r, even at a constant speed. Its direction changes all the time.
+
+### What makes a body turn?
+
+A force with a lever arm. Its turning effect is the moment, in rotation also called **torque** τ. You know it already: force times lever arm.
+
+<Ask id="P02-05.q02" />
+
+### What resists turning?
+
+Think of a small mass m at a distance r from the axis. A force F pushes it along its circle:
+
+1. Second law: F = ma = m·rα.
+2. Multiply by r: Fr = mr²·α.
+3. Add this up for all parts of the body. The inner forces cancel in pairs.
+
+<Math tex={String.raw`\tau_{\text{net}}=I\,\alpha\qquad I=\sum m\,r^2=\int r^2\,dm`} display={true}/>
+
+I is the **moment of inertia**. It plays the role of the mass. But it also depends on where the mass sits, and r counts with its square.
+
+<Ask id="P02-05.q03" />
+
+| Body and axis | I |
+| --- | --- |
+| Thin ring, through its centre | MR² |
+| Full disc, through its centre | ½MR² |
+| Solid ball, through its centre | ⅖MR² |
+| Thin rod, through its middle | ML²/12 |
+| Thin rod, at one end | ML²/3 |
+
+For a parallel axis at a distance d from the centre of mass, add Md².
+
+**Do not mix it up** with the second moment of area of a beam. That one adds up area, in m⁴, and resists bending. This one adds up mass, in kg·m², and resists spinning up.
+
+<Ask id="P02-05.q04" />
+
+Work and power carry over as well: W = τθ, P = τω, and a spinning body has the kinetic energy ½Iω².
+
+### Why does a skater spin faster?
+
+The product L = Iω is the **angular momentum**. The net torque from outside is its rate of change. Without such a torque, it stays constant. If I gets smaller, ω must grow.
+
+Pull the two weights towards the axis.
+
+<Explore id="P02-05" />
+
+<Ask id="P02-05.q05" />
+
+Look at the energy: it grows. The weights want to fly on in a straight line, so you must pull them inwards. This pull does work.
+
+### Worked engineering example
+
+A steel flywheel is a full disc of 50 kg with a radius of 0.3 m. A motor turns it with 15 N·m. How long does it take to reach 3000 revolutions per minute, and how much energy does it store then?
+
+1. Moment of inertia: ½ × 50 × 0.3² = 2.25 kg·m².
+2. Angular acceleration: 15/2.25 = 6.67 rad/s².
+3. Final angular velocity: 3000 × 2π/60 = 314 rad/s.
+4. Time: 314/6.67 ≈ **47 s**.
+5. Energy: ½ × 2.25 × 314² ≈ **111 kJ**.
+
+**Check:** the average power is 111 kJ/47 s ≈ 2.36 kW. From the torque: 15 N·m × 157 rad/s ≈ 2.36 kW. ✓
+
+**What limits it?** The rim accelerates towards the centre with ω²r ≈ 29 600 m/s², about 3000 times g. The steel must supply this force. If it cannot, the wheel bursts. This is why fast flywheels run inside strong housings.
+
+For more, read the summaries of [rotation](https://openstax.org/books/university-physics-volume-1/pages/10-summary) and [angular momentum](https://openstax.org/books/university-physics-volume-1/pages/11-summary) in University Physics Volume 1.
