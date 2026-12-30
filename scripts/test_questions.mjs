@@ -183,3 +183,7 @@ test('rolling wheel, crank and steel figures: known values',()=>{
  assert.match(scene({draw:'iron',args:{c:'0.32'}}).steps[2].say,/pearlite is 40%/);assert.match(scene({draw:'iron',args:{c:'1.2'}}).steps[2].say,/92\.7%/);
  assert.match(scene({draw:'race',args:{kinds:'ball,ring',steps:'1'}}).steps[1].say,/Ball: 71% forwards, Ring: 50% forwards/);
 });
+test('powers and indices become raised and lowered text',()=>{
+ assert.equal(Q.markup(Q.fill('r^0.4 = 2^{a}, T_hot^(k−1) and 10^3. x < y',{a:2})),'r<sup>0.4</sup> = 2², T<sub>hot</sub><sup>k−1</sup> and 10³. x &lt; y');
+ for(const q of all)for(const t of [q.prompt,q.working]){const plain=Q.parts(Q.fill(t.replace(/\{[^}]*\}/g,'1'),{})).filter(p=>!p.as).map(p=>p.text).join('');assert.doesNotMatch(plain,/[_^]/,q.id)}
+});

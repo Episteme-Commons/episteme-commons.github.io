@@ -1,0 +1,69 @@
+---
+minutes: 75
+goals:
+  - Use the first law for each step of a process.
+  - Get heat and work from a p–V diagram.
+  - Choose between c_v and c_p, also when they change with temperature.
+  - Choose the system so that the solution gets short.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Heat and work depend on the way
+
+<Diagram draw="path" args={{from:'400 0.1',go:'p 0.3'}} />
+
+The area under the line is the work. Two ways between the same states have different areas, so different work. But ΔU is the same. So the heat must also differ.
+
+**Example 1.** On way A, Q = 90 kJ and W = 35 kJ. Then ΔU = 55 kJ. On way B, W = 20 kJ. So Q = 55 + 20 = **75 kJ**.
+
+**A cycle** ends where it started: the sum of all ΔU is zero. So the sum of Q equals the sum of W. Fill in a table with Q, W and ΔU for each step. One missing number per line can be found.
+
+### Four steps for a gas
+
+An ideal gas with constant specific heats has U = p·V/(k − 1) plus a constant. For air, this is **2.5·p·V**. So you often need neither the mass nor the temperature.
+
+| Step | Work W | Heat Q |
+| --- | --- | --- |
+| Constant volume | 0 | ΔU |
+| Constant pressure | p·ΔV | ΔU·k = 3.5·p·ΔV for air |
+| Constant temperature | p₁V₁·ln(V₂/V₁) | the same as W |
+| No heat | (p₁V₁ − p₂V₂)/(k − 1) | 0 |
+
+<Ask id="E04-05.q31" />
+
+**Constant p·V<sup>n</sup>** joins them all: W = (p₁V₁ − p₂V₂)/(n − 1), and
+
+<Math tex={String.raw`Q=W\cdot\frac{k-n}{k-1}`} display={true}/>
+
+**Example 2.** Air with n = 1.2 does 50 kJ of work: Q = 50 × 0.2/0.4 = 25 kJ. Heat goes in, but ΔU = −25 kJ. The gas takes in heat **and** gets colder.
+
+### Specific heats
+
+- c<sub>p</sub> − c<sub>v</sub> = R
+- c<sub>v</sub> = R/(k − 1) and c<sub>p</sub> = k·R/(k − 1)
+
+<Ask id="E04-05.q33" />
+
+If c<sub>p</sub> grows with temperature, integrate:
+
+<Math tex={String.raw`q=\int_{T_1}^{T_2}c_p(T)\,\mathrm dT`} display={true}/>
+
+If it grows evenly, just take the value at the mean temperature.
+
+### Choose a clever system
+
+Two tanks are connected, and gas flows between them. If you take only one tank, energy crosses its boundary with the gas. If you take **both**, nothing crosses. Then U is constant, and you are done in one line.
+
+<Ask id="E04-05.q32" />
+
+**Example 3.** 1 kg of air with 300 K and 3 kg with 500 K mix in insulated tanks: T = (300 + 1500)/4 = **450 K**.
+
+### Common slips
+
+- Free piston: constant pressure, so c<sub>p</sub>. Rigid tank: c<sub>v</sub>.
+- A fan or a wire inside the system is work, not heat.
+- W is positive when the gas pushes out.
+
+For more, read about [the first law for closed systems](https://pressbooks.bccampus.ca/thermo1/chapter/4-5-the-first-law-for-closed-system/) in Introduction to Engineering Thermodynamics.

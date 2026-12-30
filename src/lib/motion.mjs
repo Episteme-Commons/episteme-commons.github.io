@@ -1,7 +1,7 @@
 // Moving figures for the questions. Each scene is made of pure functions of time, so it can be tested without a browser.
 //  load(u)  the figure under a share u of its load (0 to 1). It shows how things move, never a value that is asked for.
 //  steps    the solution in pictures, shown only after the answer: [{say, draw(u)}].
-import {pen,plainDraw,trussPlan,rigPlan,crankPlan,slidePlan,roller,ironPlan,grains} from './diagrams.mjs';
+import {pen,plainDraw,trussPlan,rigPlan,crankPlan,slidePlan,roller,ironPlan,grains,gasPlan,steamPlan,plant,pathPlan,cylinder,enginePlan} from './diagrams.mjs';
 import {solveBeam} from './beam.mjs';
 import {solveTruss} from './truss.mjs';
 const {line,arrow,both,curl,box,text,pathOf,n,INK,BLUE,WARM,MUTED,dash}=pen;
@@ -355,7 +355,51 @@ function iron({c}){
   {say:`At 727 °C, the rest turns into pearlite. The share of pearlite is ${say(100*(1-last))}%, by the lever rule: `+(low?`(${c} − 0.02)/(0.77 − 0.02).`:`(6.67 − ${c})/(6.67 − 0.77).`),draw:u=>u<.4?at(728):at(700)}]};
 }
 function cell(args){const still=plainDraw('cell',args);return {size:still.size,label:still.label,follow:'Turn the cell',load:u=>plainDraw('cell',{...args,turn:String(25+180*u)}).svg}}
-const scenes={centre,rig,iron,cell,roll,crank,slide,swing,race,slope,push,belt,drive,ladder,truss,lap,punch,scarf,taper,fan,curve,shearing,twist,plastic,bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
+// A gas cycle: one point runs round both diagrams, and the piston follows the volume.
+function gas(args){
+ const still=plainDraw('gas',args),{pv,ts,steps,P,piston}=gasPlan(args),N=steps.length,spot=(i,u)=>{const p=steps[i].pts,j=Math.min(23,Math.floor(u*24)),w=u*24-j;return [0,1].map(c=>lerp(p[j][c],p[j+1][c],w))};
+ const hot=Math.max(...steps.flatMap(x=>x.pts).map(q=>q[0]*q[1])),here=q=>dot(...pv(q),WARM,6)+dot(...ts(q),WARM,6)+(piston?`<rect x="24" y="192" width="${n(pv(q)[0]-24)}" height="24" fill="${WARM}" fill-opacity="${n(10*(.1+.6*q[0]*q[1]/hot))/10}"/>`+line(24,190,24,218,INK,3)+line(24,190,170,190,INK,2)+line(24,218,170,218,INK,2)+line(pv(q)[0]+3,191,pv(q)[0]+3,217,INK,6)+line(pv(q)[0]+3,204,pv(q)[0]+28,204,INK,3):'');
+ const part=(i,u)=>{const p=steps[i].pts.slice(0,Math.max(2,Math.round(u*24)+1));return pathOf(p.map(pv),WARM,4)+pathOf(p.map(ts),WARM,4)},words=i=>{const {how,pts}=steps[i],a=pts[0],b=pts.at(-1),T=q=>q[0]*q[1];
+  return {s:b[0]>a[0]?'Compress without heat. Pressure and temperature rise, the entropy stays.':'Expand without heat. The gas gives work, and its temperature falls.',v:T(b)>T(a)?'Add heat at constant volume. The pressure jumps, and no work is done.':'Reject heat at constant volume, back to the start.',p:T(b)>T(a)?'Add heat at constant pressure. The gas expands and gets hotter.':'Reject heat at constant pressure, back to the start.',T:b[1]>a[1]?'Expand at constant temperature. Heat flows in and leaves as work.':'Compress at constant temperature. Heat flows out.'}[how]};
+ const heat=(f,g,c)=>{const loop=steps.flatMap(x=>x.pts).map(f);return `<path d="M${loop.map(q=>q.map(n).join(' ')).join('L')}Z" fill="${c}" fill-opacity="${n(g*3)/10}"/>`};
+ return {size:still.size,label:still.label,follow:'Run the cycle',load:u=>{const x=Math.min(N-1e-6,u*N),i=Math.floor(x);return still.svg+here(spot(i,x-i))},steps:[...steps.map((_,i)=>({say:`${i+1} to ${(i+1)%N+1}: ${words(i)}`,draw:u=>still.svg+part(i,u)+here(spot(i,u))})),{say:'The area inside the loop is the work of one cycle on the left, and the same net heat on the right.',draw:u=>heat(pv,u,WARM)+heat(ts,u,WARM)+still.svg}]};
+}
+// A steam plant or a refrigerator: the point in the diagram and the machine it belongs to move together.
+const STEAM={pump:'The pump raises the pressure of the water. This needs very little work.',boiler:'Heat turns the water into steam at constant pressure.',turbine:'The steam expands and gives work.',reheat:'The steam goes back to the boiler and gets hot again.',condenser:'The rest of the heat goes out, and the steam becomes water.',compress:'A mixture of water and steam is compressed. Real pumps cannot do this well.',compressor:'The compressor raises the pressure and the temperature of the vapour. This needs work.',valve:'The liquid passes the valve. The pressure falls, a part evaporates, and it gets cold. The enthalpy stays.',evaporator:'The cold mixture evaporates. It takes heat from the cold room.'};
+function steam(args){
+ const still=plainDraw('steam',args),{steps,S,cold,ends,x,plant:side}=steamPlan(args);
+ if(ends){const [a,b]=ends.map(S),X=x??1,mid=a[0]+(b[0]-a[0])*X,go=u=>dot(lerp(a[0],mid,u),a[1],WARM,6);
+  return {size:still.size,label:still.label,follow:cold?'Heat the liquid':'Heat the water',load:u=>{const z=lerp(a[0],b[0],u);return still.svg+line(a[0],a[1],z,a[1],WARM,4)+dot(z,a[1],WARM,6)},steps:[{say:`Start with ${cold?'liquid':'water'} that is just about to boil.`,draw:()=>still.svg+dot(...a,WARM,6)},{say:'The share of vapour is the way from the liquid line, divided by the full width.',draw:u=>still.svg+line(a[0],a[1],lerp(a[0],mid,u),a[1],WARM,4)+go(u)}]}}
+ const N=steps.length,lens=steps.map(q=>q.pts.slice(1).map((p,i)=>Math.hypot(...S(p).map((v,c)=>v-S(q.pts[i])[c])))),spot=(i,u)=>{const p=steps[i].pts,all=lens[i].reduce((a,b)=>a+b,0);let l=u*all,j=0;while(j<lens[i].length-1&&l>lens[i][j])l-=lens[i][j++];const w=Math.min(1,l/(lens[i][j]||1)),A=S(p[j]),B=S(p[j+1]);return {at:[lerp(A[0],B[0],w),lerp(A[1],B[1],w)],done:[...p.slice(0,j+1).map(S),[lerp(A[0],B[0],w),lerp(A[1],B[1],w)]]}};
+ const ring=(i,u)=>side?plant(cold,args.re,steps[i].how):'';
+ return {size:still.size,label:still.label,follow:'Run the plant',load:u=>{const y=Math.min(N-1e-6,u*N),i=Math.floor(y);return still.svg+ring(i)+dot(...spot(i,y-i).at,WARM,6)},steps:steps.map((q,i)=>({say:`${i+1} to ${(i+1)%N+1}: ${q.how==='condenser'&&cold?'The hot vapour gives its heat to the outside air and becomes liquid.':STEAM[q.how]}`,draw:u=>{const z=spot(i,u);return still.svg+ring(i)+pathOf(z.done,WARM,4)+dot(...z.at,WARM,6)}}))};
+}
+// A gas on its way: the piston follows, and the work grows as the area under the line.
+const WAY={p:'The pressure stays constant. The work is p times the change of volume.',v:'The volume stays constant. The piston does not move, so there is no work.',T:'The temperature stays constant. p·V keeps its value.',s:'No heat passes. The gas pays its work with its own energy.',n:'A real gas in a cylinder, between constant temperature and no heat: p·Vⁿ keeps its value.',line:'The pressure changes evenly with the volume. The area is a trapezium.'};
+function path(args){
+ const drawn=plainDraw('path',args),{steps,S,closed,P}=pathPlan(args),still={...drawn,svg:drawn.svg.replace(cylinder(S(P[0])[0]),'')},spot=(i,u)=>{const p=steps[i].pts,j=Math.min(23,Math.floor(u*24)),w=u*24-j;return [0,1].map(c=>lerp(p[j][c],p[j+1][c],w))},N=steps.length;
+ const hot=Math.max(...steps.flatMap(x=>x.pts).map(q=>q[0]*q[1])),at=q=>dot(...S(q),WARM,7)+cylinder(S(q)[0],.1+.6*q[0]*q[1]/hot);
+ const area=(i,u)=>{const a=steps[i].pts.slice(0,Math.floor(u*24)+1).concat([spot(i,u)]).map(S);return `<path d="M${n(a[0][0])} 168L${a.map(q=>q.map(n).join(' ')).join('L')}L${n(a.at(-1)[0])} 168Z" fill="${WARM}" fill-opacity=".22"/>`};
+ const list=steps.map((q,i)=>({say:`${i+1} to ${closed&&i===N-1?1:i+2}: ${WAY[q.how]}${q.how==='v'?'':q.pts.at(-1)[1]>q.pts[0][1]?' The gas does work.':' Work goes into the gas.'}`,draw:u=>area(i,u)+still.svg+at(spot(i,u))}));
+ if(closed)list.push({say:'After one round, the net work is the area inside the loop.',draw:u=>`<path d="M${steps.flatMap(q=>q.pts).map(q=>S(q).map(n).join(' ')).join('L')}Z" fill="${WARM}" fill-opacity="${n(u*3)/10}"/>`+drawn.svg});
+ return {size:still.size,label:still.label,follow:'Move the piston',load:u=>{const x=Math.min(N-1e-6,u*N),i=Math.floor(x);return still.svg+at(spot(i,x-i))},steps:list};
+}
+// Flow through a machine: small parts of the fluid pass, faster where they should be.
+function flow(args){
+ const still=plainDraw('flow',args),two=t=>String(t??'').includes(' | '),fast=args.kind==='nozzle'?[1,2.2]:args.kind==='diffuser'?[2.2,1]:[1,1];
+ const bits=(u,from,to)=>{let o='';const lane=(x0,x1,ys,speed)=>{for(const y of ys)for(let k=0;k<5;k++){const z=(k/5+u*2*speed)%1;o+=dot(lerp(x0,x1,z),y,WARM,4)}};if(from&&args.in)lane(8,88,two(args.in)?[82,118]:[100],fast[0]);if(to&&args.out)lane(208,284,two(args.out)?[82,118]:[100],fast[1]);return o};
+ const steps=[{say:'Mass balance: in steady flow, as much goes out as comes in.',draw:u=>still.svg+bits(u,true,true)}];
+ if(args.W||args.Q)steps.push({say:'Energy balance: what comes in with the flow, as heat and as work, also goes out.',draw:u=>still.svg+bits(u,true,true)+(args.W?`<circle cx="150" cy="165" r="${n(16+8*Math.sin(u*Math.PI*4))}" fill="none" stroke="${WARM}" stroke-width="2"/>`:'')+(args.Q?`<circle cx="150" cy="38" r="${n(16+8*Math.sin(u*Math.PI*4))}" fill="none" stroke="${WARM}" stroke-width="2"/>`:'')});
+ else steps.push({say:{nozzle:'No work and no heat: the enthalpy that is lost appears as speed.',diffuser:'No work and no heat: the speed that is lost appears as enthalpy.',valve:'No work, no heat and little speed: the enthalpy stays the same.',mixer:'The flows share their energy. Weigh each enthalpy with its mass.'}[args.kind]??'Energy balance: the energy that comes in with the flow also goes out.',draw:u=>still.svg+bits(u,true,true)});
+ return {size:still.size,label:still.label,follow:'Let it flow',load:u=>still.svg+bits(u,true,true),steps};
+}
+// Energy on its way between two reservoirs.
+function engine(args){
+ const still=plainDraw('engine',args),{pump,H,L,W}=enginePlan(args),bits=(u,which)=>{let o='';const go=(x1,y1,x2,y2,q)=>{const m=Math.max(0,Math.round(q/Math.max(H,1e-9)*8));for(let k=0;k<m;k++){const z=(k/m+u*2)%1;o+=dot(lerp(x1,x2,z)+(k%2?4:-4)*(x1===x2?1:0),lerp(y1,y2,z)+(k%2?4:-4)*(y1===y2?1:0),INK,2.6)}};
+  if(which!=='W')(pump?go(110,94,110,46,H):go(110,46,110,94,H));if(which!=='W')(pump?go(110,196,110,146,L):go(110,146,110,196,L));if(pump)go(232,120,138,120,W);else go(136,120,228,120,W);return o};
+ return {size:still.size,label:still.label,follow:'Run the machine',load:u=>still.svg+bits(u),steps:[{say:pump?'First law: the heat given to the hot side is the heat from the cold side plus the work.':'First law: the heat from the hot side leaves as work and as heat to the cold side.',draw:u=>still.svg+bits(u)},{say:pump?'Second law: heat goes from cold to hot only if you pay with work.':'Second law: some heat must always go to the cold side.',draw:u=>still.svg+bits(u)}]};
+}
+const scenes={centre,rig,gas,steam,path,flow,engine,iron,cell,roll,crank,slide,swing,race,slope,push,belt,drive,ladder,truss,lap,punch,scarf,taper,fan,curve,shearing,twist,plastic,bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
 export const sceneNames=Object.keys(scenes);
 export function scene(figure){return figure&&Object.hasOwn(scenes,figure.draw)?scenes[figure.draw](figure.args??{}):null}
 // ---- Answers that are given on the figure
@@ -367,6 +411,9 @@ export function acting(figure,act,value){
  }
  if(act.kind==='axis'){const still=plainDraw('section',figure.args),P=figure.args.parts.split(' / ').map(p=>p.split(' ').map(Number)),W=Math.max(...P.map(p=>p[0]+p[2])),H=Math.max(...P.map(p=>p[1]+p[3])),k=Math.min(150/W,130/H),v=value??0,x=150+W*k/2,y=16+(H-v)*k;return {size:still.size,label:still.label,svg:still.svg+line(150-W*k/2-14,y,x+14,y,INK,3)+dot(x+14,y,INK,9)+(v?text(150-W*k/2-20,y+5,say(v),'end'):''),at:(_,y)=>H-(y-16)/k}}
  if(act.kind==='aim'){const still=plainDraw('rig',figure.args),{at,joint}=rigPlan(figure.args),[p,q]=at(...joint),v=value??0,c=Math.cos(v*rad),d=Math.sin(v*rad);return {size:still.size,label:still.label,svg:still.svg+arrow(p,q,p+c*62,q-d*62,INK,4)+dot(p+c*62,q-d*62,INK,9)+text(p+c*62+(c<-.3?-14:14),q-d*62-10,say(v)+'°',c<-.3?'end':'start'),at:(x,y)=>(Math.atan2(q-y,x-p)/rad+360)%360}}
+ if(act.kind==='squeeze'){const v=value??0,args={...figure.args,r:String(Math.max(act.min,v))},still=plainDraw('gas',args),{P,pv}=gasPlan(args),[x,y]=pv([P[1][0],P[1][1]]);return {size:still.size,label:still.label,svg:still.svg+line(x,164,x,y,INK,1.5,dash)+dot(x,164,INK,9),at:x=>130/Math.max(6.5,x-30)}}
+ if(act.kind==='mix'){const v=value??0,still=plainDraw('steam',figure.args),{ends,S}=steamPlan(figure.args),[a,b]=ends.map(S),x=lerp(a[0],b[0],v/act.max);return {size:still.size,label:still.label,svg:still.svg+dot(x,a[1],INK,9),at:x=>(x-a[0])/(b[0]-a[0])*act.max}}
+ if(act.kind==='stop'){const v=value??Number(String(figure.args.from).split(' ')[1]),still=plainDraw('path',{...figure.args,go:figure.args.go}),{S,P}=pathPlan(figure.args),x=S([0,v])[0],w=S([0,1])[0]-52;return {size:still.size,label:still.label,svg:still.svg.replace(cylinder(S(P[0])[0]),'')+cylinder(x)+dot(x+3,209,INK,9),at:x=>(x-55)/w}}
  if(act.kind==='alloy'){const {X,Y}=ironPlan,v=value??0,still=plainDraw('iron',figure.args),x=X(v);return {size:still.size,label:still.label,svg:still.svg+line(x,Y(950),x,Y(600),INK,3)+dot(x,Y(640),INK,9)+(v?text(x+12,Y(640)+5,say(v)+'%','start'):''),at:x=>(x-56)/160}}
  if(act.kind==='tilt'){const v=value??0,still=plainDraw('slope',{...figure.args,angle:say(v)+'°'}),a=v*rad;return {size:still.size,label:still.label,svg:still.svg+dot(70+250*Math.cos(a),212-250*Math.sin(a),INK,9),at:(x,y)=>Math.atan2(212-y,x-70)/rad}}
  const still=plainDraw('beam',figure.args),L=Number(figure.args.L),X=v=>50+v*280/L;

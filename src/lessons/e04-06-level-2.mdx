@@ -1,0 +1,67 @@
+---
+minutes: 75
+goals:
+  - Use mass and energy balances for any machine with flow.
+  - Handle speed and height with the right units.
+  - Analyse nozzles, mixers and heat exchangers.
+  - Tell steady flow from filling and emptying.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Draw the machine first
+
+<Diagram draw="flow" args={{kind:'turbine',in:'h₁ / c₁',out:'h₂ / c₂',W:'< w',Q:'< q'}} />
+
+Draw the boundary. Write at each inlet and outlet what you know. Then two balances solve nearly everything:
+
+<Math tex={String.raw`\sum\dot m_{in}=\sum\dot m_{out},\qquad \dot Q-\dot W=\sum_{out}\dot m\left(h+\tfrac{c^2}{2}+gz\right)-\sum_{in}\dot m\left(h+\tfrac{c^2}{2}+gz\right)`} display={true}/>
+
+**Units:** c²/2 is in J/kg. Divide by 1000. Keep in mind: 45 m/s and 100 m of height are each 1 kJ/kg.
+
+<Ask id="E04-06.q31" />
+
+### Mass flow
+
+ṁ = ρ·c·A = V̇/v. Three cases:
+
+- **Liquids:** ρ is constant. So c·A is constant.
+- **Gases:** ρ = p/(R·T). If the gas gets hot at the same pressure, it gets faster.
+- **Not steady:** in − out = what stays inside.
+
+<Ask id="E04-06.q32" />
+
+### Machines with work
+
+| | Work per kg |
+| --- | --- |
+| Turbine | w = h₁ − h₂ |
+| Compressor | w = h₂ − h₁ |
+| Pump for water | w = v·(p₂ − p₁)/η |
+
+**Example 1.** A pump moves 20 kg/s of water from 100 to 1600 kPa with η = 80%: 0.001 × 1500/0.8 = 1.9 kJ/kg, so **37.5 kW**.
+
+### Machines without work
+
+**Nozzle and diffuser:** only h and c change.
+
+<Math tex={String.raw`c_2=\sqrt{c_1^2+2\,(h_1-h_2)}`} display={true}/>
+
+Put h into J/kg here. **Example 2.** Δh = 80 kJ/kg: √(160 000) = **400 m/s**.
+
+**Valve:** h₂ = h₁. An ideal gas keeps its temperature. A liquid near boiling evaporates in part and gets cold.
+
+<Ask id="E04-06.q33" />
+
+**Mixer:** each flow brings its own enthalpy:
+
+<Diagram draw="flow" args={{kind:'mixer',in:'ṁ₁, h₁ | ṁ₂, h₂',out:'ṁ₃, h₃'}} />
+
+ṁ₁h₁ + ṁ₂h₂ = (ṁ₁ + ṁ₂)·h₃
+
+**Heat exchanger:** take the full device as the system. The heat passes inside, so it does not appear. What one flow loses, the other gains.
+
+**Example 3.** 3 kg/s of hot water cool from 80 to 50 °C. 2 kg/s of cold water start at 15 °C: rise = 3 × 30/2 = 45 K, so **60 °C**. This is hotter than the outlet of the hot flow. With opposite directions, this is possible.
+
+For more, read about [steady-flow devices](https://pressbooks.bccampus.ca/thermo1/chapter/5-5-application-of-the-mass-and-energy-conservation-equations-in-steady-flow-devices/) in Introduction to Engineering Thermodynamics.

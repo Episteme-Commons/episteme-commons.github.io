@@ -1,0 +1,95 @@
+---
+minutes: 90
+goals:
+  - Find the compression or pressure ratio that gives the most work.
+  - Calculate gas turbines with losses, regeneration, intercooling and reheat.
+  - Analyse dual, Stirling and combined cycles.
+  - Find the power of an engine from its mean effective pressure.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Most efficient is not most powerful
+
+Hold T₁ and T₃ fixed. T₁ is the outside air, and T₃ is what the metal can take. Now raise the compression. The efficiency grows without end, but the work does not:
+
+- Very low ratio: the loop is flat.
+- Very high ratio: compression alone heats the gas to T₃. No heat fits in.
+
+The work of an ideal cycle is w = c(T₃ − T₄ − T₂ + T₁) with T₂·T₄ = T₁·T₃. Set the derivative to zero:
+
+<Math tex={String.raw`T_2=T_4=\sqrt{T_1T_3}`} display={true}/>
+
+This holds for Otto **and** Brayton. Only the way from temperature to ratio differs:
+
+- Otto: r = (T₂/T₁)<sup>1/(k−1)</sup>, power 2.5 for air
+- Brayton: r<sub>p</sub> = (T₂/T₁)<sup>k/(k−1)</sup>, power 3.5 for air
+
+<Ask id="E04-12.q46" />
+
+**The largest work** is w = c(√T₃ − √T₁)². Remember it for exams.
+
+<Ask id="E04-12.q47" />
+
+### A gas turbine with losses
+
+**Example 1.** T₁ = 300 K, T₃ = 1400 K, r<sub>p</sub> = 9, η<sub>C</sub> = 84%, η<sub>T</sub> = 88%. c<sub>p</sub> = 1.005 kJ/(kg·K).
+
+1. x = 9<sup>0.286</sup> = 1.873.
+2. Compressor: ΔT = 300 × 0.873/0.84 = 312 K, so T₂ = 612 K.
+3. Turbine: ΔT = 0.88 × 1400 × (1 − 1/1.873) = 574 K, so T₄ = 826 K.
+4. Net work: 1.005 × (574 − 312) = **264 kJ/kg**.
+5. Heat: 1.005 × (1400 − 612) = 792 kJ/kg. η = **33%**. The ideal cycle has 47%.
+
+With losses, the efficiency also has a maximum. Beyond it, a higher ratio makes things worse.
+
+### Three ways to improve it
+
+**Regeneration.** The exhaust (826 K) is hotter than the compressed air (612 K). A heat exchanger with the effectiveness ε gives
+
+T<sub>x</sub> = T₂ + ε(T₄ − T₂)
+
+In Example 1 with ε = 80%: T<sub>x</sub> = 783 K. The heat falls to 1.005 × 617 = 620 kJ/kg, and η rises to **43%**. The work does not change.
+
+<Ask id="E04-12.q48" />
+
+For the ideal cycle with a perfect regenerator, η = 1 − (T₁/T₃)·r<sub>p</sub><sup>(k−1)/k</sup>. Now a **low** ratio is good.
+
+**Intercooling.** Compress in two stages and cool the air between them. The best middle pressure is √(p₁p₂), so both stages have the same ratio.
+
+**Reheat.** Expand in two stages and heat the gas between them.
+
+Intercooling and reheat alone raise the work but lower the efficiency: both make the regenerator more useful. With all three and many stages, the cycle comes close to the Carnot limit. This limit case is called the **Ericsson cycle**.
+
+### Dual and Stirling cycles
+
+<Diagram draw="gas" args={{kind:'dual',r:'14',ra:'1.5',rc:'1.5'}} />
+
+Modern engines burn partly at constant volume, partly at constant pressure. This is the **dual cycle**. Calculate the two parts of the heat one after the other.
+
+<Diagram draw="gas" args={{kind:'stirling',r:'4',t:'3'}} />
+
+The **Stirling cycle** has two isotherms and two lines of constant volume. A regenerator stores the heat of the cooling step and gives it back. If it is perfect, all heat from outside goes in at T<sub>max</sub>, and the cycle reaches the Carnot efficiency.
+
+### Combined cycle
+
+The exhaust of a gas turbine still has about 550 °C. Let it make steam:
+
+η = η<sub>gas</sub> + η<sub>steam</sub> − η<sub>gas</sub>·η<sub>steam</sub>
+
+**Example 2.** 38% and 32%: 0.38 + 0.32 − 0.12 = **58%**.
+
+### From one cycle to the power
+
+P = p<sub>m</sub> × swept volume × working strokes per second
+
+A four-stroke engine has one working stroke in **two** turns, a two-stroke engine one in each turn. This factor 2 is a common trap.
+
+### Exam traps
+
+- r counts volumes, r<sub>p</sub> counts pressures. The powers differ.
+- c<sub>v</sub> for heat in Otto, c<sub>p</sub> for heat in Diesel and for all flow machines.
+- Multiply the turbine work by η, but **divide** the compressor work.
+- r = (V<sub>s</sub> + V<sub>c</sub>)/V<sub>c</sub>, not V<sub>s</sub>/V<sub>c</sub>.
+- Take temperatures in kelvin.

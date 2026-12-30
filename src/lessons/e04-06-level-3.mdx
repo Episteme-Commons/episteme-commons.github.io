@@ -1,0 +1,81 @@
+---
+minutes: 85
+goals:
+  - Calculate filling and emptying of tanks.
+  - Analyse turbines with several outlets and cooled compressors.
+  - Find the quality of wet steam with a valve.
+  - Use nozzle efficiency and spray cooling.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### When the flow is not steady
+
+A tank fills or empties. Now something is stored:
+
+<Math tex={String.raw`(m_2u_2-m_1u_1)=Q-W+\sum m_{in}h_{in}-\sum m_{out}h_{out}`} display={true}/>
+
+**u for what stays, h for what crosses.** This is the full secret.
+
+### Filling an empty tank
+
+<Diagram draw="flow" args={{kind:'tank',in:'Air 300 K'}} />
+
+m₁ = 0, no heat, no work: m₂u₂ = m₂h<sub>pipe</sub>. For an ideal gas,
+
+<Math tex={String.raw`T_2=k\,T_{pipe}`} display={true}/>
+
+Air of 300 K gives 420 K, at any pressure. Where does the energy come from? The air behind pushes each kilogram into the tank with the work p·v.
+
+<Ask id="E04-06.q44" />
+
+**If the tank already holds gas,** write U = p·V/(k − 1):
+
+V·(p₂ − p₁)/(k − 1) = Δm·c<sub>p</sub>·T<sub>pipe</sub>
+
+This gives Δm at once.
+
+**Example 1.** V = 1 m³, from 100 to 600 kPa, pipe with 300 K. Δm = 2.5 × 500/(1.005 × 300) = 4.15 kg. At the start (300 K): 1.16 kg. So T₂ = 600/(0.287 × 5.31) = **394 K**.
+
+### Emptying a tank
+
+Follow the gas that **stays**. It expands slowly and pushes the rest out. Without heat, it follows p·v<sup>k</sup> = constant:
+
+T₂ = T₁·(p₂/p₁)<sup>(k−1)/k</sup>
+
+### Emptying at constant temperature
+
+A pump takes the volume V̇ per second out of the volume V. Then the mass falls like e<sup>−V̇t/V</sup>. To reach 1/10 takes 2.3·V/V̇. To reach 1/100 takes twice as long.
+
+### Several outlets
+
+**Example 2.** 20 kg/s of steam: 3300 → 2900 → 2400 kJ/kg. At 2900, 25% leave.
+
+- First part: 20 × 400 = 8000 kW
+- Second part: 15 × 500 = 7500 kW
+- Sum: **15.5 MW**
+
+Always ask: how much passes **here**?
+
+### How do you measure the quality of wet steam?
+
+In wet steam, p and T are tied to each other, so they do not tell x. Let the steam pass a valve. h stays, and at low pressure the steam becomes dry. Then p₂ and T₂ give h, and
+
+x = (h − h<sub>f</sub>)/(h<sub>g</sub> − h<sub>f</sub>) at the first pressure.
+
+<Ask id="E04-06.q45" />
+
+This works for x above about 0.95. Below, the steam stays wet behind the valve.
+
+### Real nozzles
+
+η<sub>N</sub> compares **energies**: c₂²/2 = η·Δh<sub>ideal</sub> + c₁²/2. So the speed falls only with √η.
+
+### Exam traps
+
+- Filling: T₂ = k·T<sub>pipe</sub> only for an empty tank without heat loss.
+- Do not add p·v to the gas that stays inside.
+- Spray cooling: the water also becomes part of the outlet flow.
+- The power of a turbine with bleeding is not ṁ·(h₁ − h₃).
+- The heat of a cooled compressor: Q = W − ṁ·c<sub>p</sub>·ΔT, not W alone.

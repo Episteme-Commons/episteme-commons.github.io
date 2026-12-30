@@ -1,0 +1,61 @@
+---
+minutes: 65
+goals:
+  - Judge when the model of an ideal gas and of “no heat” holds.
+  - Explain specific heats by the motion of molecules.
+  - Estimate energies of daily life and of nuclear power.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What is stored where?
+
+A molecule can store energy in several ways: it flies, it rotates, its atoms vibrate. Each simple way takes on average ½·k<sub>B</sub>·T. In one mole, this makes ½·R·T.
+
+| Substance | Ways | c<sub>v</sub> per mole |
+| --- | --- | --- |
+| Helium, argon | 3 directions | 1.5·R |
+| Nitrogen, oxygen at 300 K | 3 directions + 2 turns | 2.5·R |
+| Solid | 3 motions + 3 springs | 3·R |
+
+<Ask id="E04-05.q58" />
+
+**Quanta:** a way of motion joins only if the impacts are strong enough. So c falls to zero near absolute zero, and hot gases store more than cold ones. The classical theory could not explain this. It was one of the doors to quantum physics.
+
+### Real gases
+
+For an ideal gas, U depends only on T. In a real gas, molecules attract each other. If they move apart, they lose speed. So U also depends on the volume. This matters at high pressure and close to boiling. For air in a room, you can forget it.
+
+### What does “adiabatic” mean?
+
+It means that no heat crosses the boundary **during the process**. Good insulation helps, but speed helps more. Sound in air is so fast that its compressions keep their heat. Newton took constant temperature and got a speed 15% too low. With k, the value fits.
+
+### The energy of a warm room
+
+<Ask id="E04-05.q57" />
+
+This surprises many experts. The air of the room holds U = p·V/(k − 1), at any temperature. You heat to replace what leaves through the walls, and to change the state of the air, not its energy.
+
+### Large and small energies
+
+| | Energy |
+| --- | --- |
+| Lifting 1 kg by 1 m | 10 J |
+| Warming 1 kg of water by 1 K | 4.2 kJ |
+| 1 kg of a good battery | about 0.9 MJ |
+| 1 kg of petrol, without the oxygen | 43 MJ |
+| 1 kg of uranium-235, split | 82 000 000 MJ |
+
+Compare the first two lines: heat hides huge amounts of energy.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Can you warm a kitchen with an open fridge? Can you cool it?** You can warm it, by the electric power. You cannot cool it, because the condenser is in the same room.
+2. **Heat a gas without changing its temperature. How?** Let it expand and do exactly as much work. For an ideal gas, U stays then.
+3. **Which quantity is stored in a body: heat or internal energy?** Internal energy. Heat is energy on its way over a boundary. A body does not “contain” heat.
+4. **How would you measure c<sub>v</sub> of a gas?** Rather measure c<sub>p</sub> in a flow, since the wall of a strong vessel stores much more heat than the gas. Then subtract R. Or measure the speed of sound and get k.
+5. **A tyre feels warm after a drive. Where does the energy come from?** From the engine. The rubber is bent in each turn and gives back less than it took. The pressure of the air rises with the temperature at nearly constant volume.

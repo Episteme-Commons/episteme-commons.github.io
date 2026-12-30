@@ -1,0 +1,49 @@
+---
+minutes: 65
+goals:
+  - Explain flow work and total enthalpy without formulas.
+  - Read level, flow and temperature signals of a plant correctly.
+  - Judge strange devices with both laws.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Who does the flow work?
+
+Imagine people pushing into a full bus. Each new person needs a push from those behind. A fluid is the same: to cross the boundary, a kilogram of volume v must be pushed against p. This work p·v travels with the flow. So we add it to u and call the sum h.
+
+<Ask id="E04-06.q56" />
+
+### The first law does not see friction
+
+In an insulated pipe, h + c²/2 stays constant, with or without friction. The pressure falls, and the energy is still all there. But it can do less work now. To see this loss, you need entropy.
+
+### Reading a power plant
+
+Three instruments can lie, if you forget the balance behind them:
+
+- **Level** shows volume, not mass. When the pressure falls, bubbles lift the level, though water is missing. When the pressure rises, the level sinks for a moment.
+- **Volume flow** changes with temperature. Only the mass flow is constant along the pipe.
+- **Temperature rise** of a core is Q/(ṁ·c<sub>p</sub>). If it grows, either the heat grew or the flow fell.
+
+So a plant measures the heat of the reactor twice: with neutrons, and with a heat balance of the water and steam. The heat balance is slow but exact. It corrects the fast neutron signal every day.
+
+**Example.** ṁ = 17 t/s, c<sub>p</sub> = 5.6 kJ/(kg·K), from 292 to 325 °C: 17 000 × 5.6 × 33 = **3140 MW**.
+
+### Rockets
+
+A rocket turns the enthalpy of hot gas into speed: c = √(2·c<sub>p</sub>·(T₀ − T)). c<sub>p</sub> per kilogram is large for light molecules. So hydrogen gives fast exhaust gas. In a nuclear rocket, a reactor heats pure hydrogen. It would reach about 9 km/s, twice as much as chemical rockets.
+
+<Ask id="E04-06.q57" />
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **You open the valve of a gas bottle. Why does the bottle get cold, but the filled tank gets hot?** The gas that stays in the bottle pushes the rest out and pays with its own energy. The filled tank receives this work.
+2. **Why do we neglect the speed in a steam pipe, but not in a nozzle?** 45 m/s is 1 kJ/kg. In the pipe, h changes by hundreds. In a nozzle, all of Δh becomes speed.
+3. **A fan blows air through an insulated pipe. Is the air behind the fan warmer?** Yes. Its work ends in the air, by about 1 K for each kJ/kg.
+4. **How would you find the power of a turbine without any electric meter?** Measure the steam flow, and pressure and temperature on both sides. If the outlet is wet, use the heat of the condenser.
+5. **What is wrong with “the enthalpy is lost in a valve”?** Nothing is lost by the first law. What is lost is the chance to do work.

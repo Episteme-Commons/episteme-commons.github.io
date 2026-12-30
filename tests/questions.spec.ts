@@ -209,3 +209,11 @@ test('choose the carbon content of a steel on its diagram',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/learn/e03-12/#level-2');const ask=live(page,'E03-12.q31'),a=Number((await ask.locator('.q-prompt').innerText()).match(/end, (\d+)%/)![1]);
  await ask.getByRole('slider',{name:'Carbon'}).fill((.02+.0075*a).toFixed(2));await ask.getByRole('button',{name:'Check'}).click();await expect(ask.getByText('Right.')).toBeVisible();await expect(ask.locator('.q-solution')).toBeVisible();await clean(page);
 });
+test('push the piston and find a state under the dome',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const [topic,find,value] of [['e04-12',/of (\d+)%/,(a:number)=>(100/(100-a))**2.5],['e04-11',/s = ([\d.]+) kJ/,(a:number)=>(a-.649)/7.5]] as const){
+  await page.goto(`/learn/${topic}/#level-2`);const ask=live(page,topic.toUpperCase()+'.q31'),a=Number((await ask.locator('.q-prompt').innerText()).match(find)![1]),step=topic==='e04-12'?1:2;
+  await ask.locator('.q-sliders input').fill(value(a).toFixed(step));await ask.getByRole('button',{name:'Check'}).click();await expect(ask).toContainText('Right.');await expect(ask).toContainText('See the solution in pictures');
+ }
+ await expect(page.locator('body')).not.toContainText('r^0');
+});

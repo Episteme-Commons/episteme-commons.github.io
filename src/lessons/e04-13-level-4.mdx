@@ -1,0 +1,64 @@
+---
+minutes: 75
+goals:
+  - Explain how very low temperatures are made.
+  - Choose refrigerants by pressure, safety and climate.
+  - See the price of temperature differences in heat exchangers.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Heat needs a difference
+
+The refrigerant must be colder than the room and hotter than the outside air. With 8 K on each side, a freezer at 255 K and air of 295 K give
+
+COP = 247/(40 + 16) = 4.4 in place of 6.4.
+
+No compressor can bring this back. Larger surfaces and faster air reduce the difference, but they cost money and fan power. The best size is where one more euro of surface saves just one euro of power.
+
+<Ask id="E04-13.q59" />
+
+### Very cold
+
+The work for one joule of cooling grows fast:
+
+| Cold side | Least work per joule |
+| --- | --- |
+| 255 K, freezer | 0.18 J |
+| 77 K, liquid nitrogen | 2.9 J |
+| 20 K, liquid hydrogen | 14 J |
+| 4.2 K, liquid helium | 70 J |
+
+**A cascade** uses several refrigerants. Each one gives its heat to the evaporator of the next. So each works in a range of good pressures.
+
+**The Linde process** uses throttling itself. Gas is compressed, cooled by the gas that comes back, and expands through a valve. It gets a bit colder each time, until a part becomes liquid.
+
+This works only below the **inversion temperature**. Then the molecules pull on each other. When the gas expands, they must do work against this pull, so they slow down.
+
+<Ask id="E04-13.q60" />
+
+A turbine always cools the gas, also above the inversion temperature, because the gas gives work. So large plants use both: turbines first, a valve at the end.
+
+### Choosing a refrigerant
+
+There is no perfect one. Ask in this order:
+
+1. **Pressure:** above 100 kPa in the evaporator, so no air leaks in. Moderate in the condenser.
+2. **Critical temperature:** well above the outside temperature.
+3. **Safety:** poisonous? Does it burn?
+4. **Climate and ozone:** CFCs destroyed the ozone layer and are banned. Many later gases have a strong greenhouse effect: 1 kg of R134a counts like about 1400 kg of CO₂.
+5. **Heat of evaporation, density, oil, price.**
+
+Today, old natural fluids return: propane, isobutane, ammonia, CO₂.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **A COP of 4 means 400%. Does this break the first law?** No. The machine moves heat and does not make it. Three units come from outside, one from the grid.
+2. **Why is there a long thin tube in cheap refrigerators?** It replaces the valve. Friction lets the pressure fall. It has no moving parts, but it fits only one working state.
+3. **Why is the suction pipe thick and the liquid pipe thin?** The vapour has a volume many times larger. A pressure loss before the compressor costs much work.
+4. **How would you defrost an evaporator?** Reverse the cycle for a few minutes, or use an electric heater. Hot vapour from the compressor is better, because it uses heat that is already there.
+5. **Would you heat your home with a heat pump or with gas?** Compare the fuel: COP × efficiency of the power station against the boiler. Then ask about the temperature of the radiators, the climate, the price of both energies, and how clean the electricity is.

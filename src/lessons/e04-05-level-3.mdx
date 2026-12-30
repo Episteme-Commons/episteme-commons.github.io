@@ -1,0 +1,75 @@
+---
+minutes: 80
+goals:
+  - Split a problem where a piston starts to move.
+  - Calculate gas cycles with the first law.
+  - Treat fast expansion against a constant pressure.
+  - Find k of gas mixtures and n from measurements.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Pistons with stops and springs
+
+Ask first: **when does the piston move?** Until then, V is constant. Afterwards, p is constant, or it follows a spring.
+
+<Diagram draw="path" args={{from:'100 0.1',go:'v 200 / p 0.2'}} />
+
+**Example 1.** Air, 0.1 m³ at 100 kPa. The piston lifts at 200 kPa. You heat until V = 0.2 m³.
+
+1. ΔU = 2.5 × (200 × 0.2 − 100 × 0.1) = 75 kJ.
+2. Work only in the second step: 200 × 0.1 = 20 kJ.
+3. Q = **95 kJ**.
+
+With a spring, p grows evenly with V. The work is the area of a trapezium: mean pressure times ΔV.
+
+<Ask id="E04-05.q45" />
+
+### Fast is not slow
+
+p·V<sup>k</sup> = constant needs **two** conditions: no heat **and** no losses. If you release a piston at once, the gas pushes only against the outside pressure p₂. Then the first law gives
+
+c<sub>v</sub>·(T₁ − T₂) = p₂·(v₂ − v₁)
+
+**Example 2.** Air of 400 K and 500 kPa jumps to 100 kPa. 2.5·(400 − T₂) = T₂ − 400/5. So T₂ = 1080/3.5 = **309 K**. A slow expansion would reach 253 K, because it gives more work.
+
+This is a favourite trap. The word “suddenly” means: do not use p·V<sup>k</sup>.
+
+### Cycles
+
+<Diagram draw="path" args={{from:'100 0.1',go:'v 300 / T 0.3 / p 0.1'}} />
+
+For the efficiency, sort the steps:
+
+1. For each step, find Q with its sign.
+2. Q<sub>in</sub> is the sum of the **positive** ones only.
+3. The net work is the sum of all Q.
+
+**Example 3.** For the picture: Q₁₂ = 2.5 × 20 = 50 kJ. Q₂₃ = 30·ln 3 = 33 kJ. Q₃₁ = −3.5 × 20 = −70 kJ. Net: 13 kJ. η = 13/83 = **16%**.
+
+### k of a gas and of a mixture
+
+<Ask id="E04-05.q46" />
+
+For a mixture, average the **energies**, not k:
+
+1. Mean c<sub>v</sub> per mole = Σxᵢ·c<sub>v,i</sub>
+2. Mean c<sub>p</sub> = c<sub>v</sub> + R
+3. k = c<sub>p</sub>/c<sub>v</sub>
+
+One atom: c<sub>v</sub> = 1.5·R. Two atoms: 2.5·R.
+
+### n from a measurement
+
+<Math tex={String.raw`n=\frac{\ln(p_2/p_1)}{\ln(V_1/V_2)}`} display={true}/>
+
+- n < k during compression: the gas gives heat to the wall.
+- n > k: heat comes in, or friction makes it.
+
+### Exam traps
+
+- “Heat needed” counts heating **and** boiling. Check which part of the water boils.
+- Work against the outside air: only p₀·ΔV is lost to it. The rest is useful.
+- If the outer volume is fixed, take everything inside as one system.
+- ΔU of an ideal gas is m·c<sub>v</sub>·ΔT, even if V changes.
