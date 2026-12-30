@@ -1206,24 +1206,6 @@ SOLUTIONS = {
     'E03-11.q54': lambda a: 1/sum([float(a)*1e-5, 3000*5e-7]),
     'E03-11.q55': lambda a: 1/(500e3*25/tube_i(50,0)/160 + mises([[0,float(a)*1e3*25/(2*tube_i(50,0)),0],[float(a)*1e3*25/(2*tube_i(50,0)),0,0],[0,0,0]])/640),
     'E03-11.q57': lambda a: search(lambda x: (x-float(a)*x)/2/200 + (x+float(a)*x)/2/800, 1),
-    'E03-11.q58': lambda a: cut([[a,30,0],[30,20,0],[0,0,0]],30)[0],
-    'E03-11.q59': lambda a: 300/spread([[a,0,0],[0,-40,0],[0,0,0]]),
-    'E03-11.q60': lambda a: search(lambda k: k*(float(a)-20)/2/200 + k*(float(a)+20)/2/350, 1),
-    'E03-11.q61': lambda a: search(lambda k: (k-1)/(float(a)-1), .8, 1, 10),
-    'E03-11.q62': lambda a: 2*rosette(a,150,100,45)-2*rosette(a,150,100,0)/2-rosette(a,150,100,90),
-    'E03-11.q63': lambda a: search(lambda t: shaft_shear(50, 0, t), shaft_shear(50, 3*float(a), 4*float(a))),
-    'E03-11.q65': lambda a: search(lambda e: hooke_solve(e, 0, 200000, .3)[0], a),
-    'E03-11.q66': lambda a: 300/search(lambda x: hooke_solve(x/200000*1e6, (-60-.3*float(a))/200000*1e6, 200000, .3)[0], a, -1e3, 1e3),
-    'E03-11.q67': lambda a: 300/math.sqrt(sum(p*q for p, q in ((float(a), float(a)+18), (-60, -60-.3*float(a))))),
-    'E03-11.q68': lambda a: search(lambda p: (lambda m: m/2/180+m/2/540)(mises([[float(a)*p/2,0,0],[0,float(a)*p/4,0],[0,0,0]])), .5),
-    'E03-11.q69': lambda a: search(lambda x: sum(principal([[80,0,0],[0,-20,0],[0,0,x]])), a),
-    'E03-11.q70': lambda a: search(lambda x: x*math.sqrt(4), a),
-    'E03-11.q71': lambda a: spread([[80,40,0],[40,20,0],[0,0,a]])/2,
-    'E03-11.q72': lambda a: search(lambda x: 3*x+3*(float(a)+90)/3, 3*float(a)),
-    'E03-11.q75': lambda a: search(lambda x: 200*math.sqrt(math.pi*x/1000), a),
-    'E03-11.q76': lambda a: search(lambda x: mises([[x,0,0],[0,0,0],[0,0,x/2]]), a),
-    'E03-11.q79': lambda a: sum(1/(float(a)/100*math.sqrt(x))**3 for x in range(1,50))/sum(1/math.sqrt(x)**3 for x in range(1,50)),
-    'E03-11.q80': lambda a: search(lambda x: 100*math.sqrt(math.pi*x/1000), a, 0, 100),
     'E03-06.q31': lambda a: sum([F(a)*1000/2])/100,
     'E03-06.q32': lambda a: 1e6*(0-.3*(200000*float(a)*1e-6))/200000,
     'E03-06.q33': lambda a: 300/1000*sum(math.hypot(float(a)/2*(math.cos(2*math.pi*k/20000)-math.cos(2*math.pi*(k+1)/20000)), float(a)/2*(math.sin(2*math.pi*k/20000)-math.sin(2*math.pi*(k+1)/20000))) for k in range(20000))*6,
@@ -1277,33 +1259,6 @@ SOLUTIONS = {
     'E03-07.q63': lambda a: F(a)*(1+2*F(1,2)),
     'E03-07.q65': lambda a: search(lambda t: 200000*12e-6*t*math.pi*float(a)**2/4, math.pi**2*200000*math.pi*float(a)**4/64/1e6),
     'E03-07.q66': lambda a: F(8,5)*a-a,
-    'E03-08.q31': lambda a: area(lambda x: a*(3-x)/3*x, 0, 3),
-    'E03-08.q32': lambda a: F(a)/2*4,
-    'E03-08.q33': lambda a: line_root(lambda r: r*6-3*a*F(9,2)-15),
-    'E03-08.q34': lambda a: peak(lambda x: 1.5*float(a)*x-float(a)*x*x/2 if x<2 else .5*float(a)*(4-x), 0, 4),
-    'E03-08.q35': lambda a: line_root(lambda r: 4*r-a)*2,
-    'E03-08.q36': lambda a: 10+area(lambda x: a*(1-x/4), 0, 4),
-    'E03-08.q38': lambda a: area(lambda x: a*x/6*(6-x)/6, 0, 6),
-    'E03-08.q39': lambda a: peak(lambda x: float(a)*x-float(a)*x**3/36, 0, 6),
-    'E03-08.q40': lambda a: line_root(lambda h: h*2-a*1)*2,
-    'E03-08.q42': lambda a: peak(lambda x: 1.875*float(a)*x-float(a)*x*x/2, 0, 4),
-    'E03-08.q43': lambda a: search(lambda x: x*x-((float(a)/2-x)**2-x*x), 0, 0, float(a)/2),
-    'E03-08.q45': lambda a: line_root(lambda r: r*4-a*F(5,2))*2,
-    'E03-08.q46': lambda a: peak(lambda x: (float(a)*(10-x)+float(a)*(8-x))/10*x, 0, 8),
-    'E03-08.q47': lambda a: line_root(lambda r: r*4-a*4*2)*2+area(lambda x: a*x, 0, 2),
-    'E03-08.q48': lambda a: 2*(12-a)-(24-4*a),
-    'E03-08.q49': lambda a: peak(lambda x: float(a)*x-x**3, 0, math.sqrt(float(a))),
-    'E03-08.q50': lambda a: abs(2*F(-a)-3*F(5)),
-    'E03-08.q51': lambda a: line_root(lambda p: p*4/4+F(2)*16/8-a),
-    'E03-08.q52': lambda a: line_root(lambda r: -5*r+area(lambda x: 4*(5-x), 0, 5)+a),
-    'E03-08.q53': lambda a: abs(F(a)-30),
-    'E03-08.q54': lambda a: 2*area(lambda x: a*x/3*x/2, 0, 3),
-    'E03-08.q55': lambda a: (lambda x: x*x)(search(lambda x: 2*x*x-(float(a)/2-x)**2, 0, 0, float(a)/2)),
-    'E03-08.q57': lambda a: max(min(F(x),a-F(x))/2 for x in range(0,int(a)+1)),
-    'E03-08.q60': lambda a: line_root(lambda h: 10*a*10-area(lambda x: a*x, 0, 10)-4*h),
-    'E03-08.q61': lambda a: peak(lambda t: float(a)*1000*.1*math.sin(t), 0, math.pi),
-    'E03-08.q63': lambda a: line_root(lambda h: 20*a*20-area(lambda x: a*x, 0, 20)-4*h),
-    'E03-08.q67': lambda a: max(sum(F(a)/4*(F(2*k+1,8))/16 for k in range(n)) for n in range(1,33)),
     'E03-09.q31': lambda a: F(a)*2*F(1,6)/(F(4,6)),
     'E03-09.q32': lambda a: F(a)*area(lambda x: x*x, 0, 2)/area(lambda x: x*x, 0, 1),
     'E03-09.q33': lambda a: F(a)*10**6*80/(area(lambda y: 20*(y-80)**2, 0, 100)+area(lambda y: 100*(y-80)**2, 100, 120)),
@@ -1358,6 +1313,57 @@ SOLUTIONS = {
     'E03-10.q59': lambda a: F(a)*F(4,3)-a,
     'E03-10.q61': lambda a: 2*a*2*area(lambda x: x, 0, 1),
     'E03-10.q64': lambda a: 100*20*math.pi*40*10/(80000*math.tau*float(area(lambda r: r**3, 0, float(a)/2)))*20,
+    'E03-11.q58': lambda a: cut([[a,30,0],[30,20,0],[0,0,0]],30)[0],
+    'E03-11.q59': lambda a: 300/spread([[a,0,0],[0,-40,0],[0,0,0]]),
+    'E03-11.q60': lambda a: search(lambda k: k*(float(a)-20)/2/200 + k*(float(a)+20)/2/350, 1),
+    'E03-11.q61': lambda a: search(lambda k: (k-1)/(float(a)-1), .8, 1, 10),
+    'E03-11.q62': lambda a: 2*rosette(a,150,100,45)-2*rosette(a,150,100,0)/2-rosette(a,150,100,90),
+    'E03-11.q63': lambda a: search(lambda t: shaft_shear(50, 0, t), shaft_shear(50, 3*float(a), 4*float(a))),
+    'E03-11.q65': lambda a: search(lambda e: hooke_solve(e, 0, 200000, .3)[0], a),
+    'E03-11.q66': lambda a: 300/search(lambda x: hooke_solve(x/200000*1e6, (-60-.3*float(a))/200000*1e6, 200000, .3)[0], a, -1e3, 1e3),
+    'E03-11.q67': lambda a: 300/math.sqrt(sum(p*q for p, q in ((float(a), float(a)+18), (-60, -60-.3*float(a))))),
+    'E03-11.q68': lambda a: search(lambda p: (lambda m: m/2/180+m/2/540)(mises([[float(a)*p/2,0,0],[0,float(a)*p/4,0],[0,0,0]])), .5),
+    'E03-11.q69': lambda a: search(lambda x: sum(principal([[80,0,0],[0,-20,0],[0,0,x]])), a),
+    'E03-11.q70': lambda a: search(lambda x: x*math.sqrt(4), a),
+    'E03-11.q71': lambda a: spread([[80,40,0],[40,20,0],[0,0,a]])/2,
+    'E03-11.q72': lambda a: search(lambda x: 3*x+3*(float(a)+90)/3, 3*float(a)),
+    'E03-11.q75': lambda a: search(lambda x: 200*math.sqrt(math.pi*x/1000), a),
+    'E03-11.q76': lambda a: search(lambda x: mises([[x,0,0],[0,0,0],[0,0,x/2]]), a),
+    'E03-11.q79': lambda a: sum(1/(float(a)/100*math.sqrt(x))**3 for x in range(1,50))/sum(1/math.sqrt(x)**3 for x in range(1,50)),
+    'E03-11.q80': lambda a: search(lambda x: 100*math.sqrt(math.pi*x/1000), a, 0, 100),
+    'E03-11.q83': lambda a: search(lambda x: -cut([[60+40*trig(math.cos,2*a),40*trig(math.sin,2*a),0],[40*trig(math.sin,2*a),60-40*trig(math.cos,2*a),0],[0,0,0]],x)[0]+cut([[60+40*trig(math.cos,2*a),40*trig(math.sin,2*a),0],[40*trig(math.sin,2*a),60-40*trig(math.cos,2*a),0],[0,0,0]],x-1e-4)[0], 0, float(a)-20, float(a)+20)-5e-5,
+    'E03-11.q84': lambda a: search(lambda x: cut([[40-50*trig(math.sin,2*a),50*trig(math.cos,2*a),0],[50*trig(math.cos,2*a),40+50*trig(math.sin,2*a),0],[0,0,0]],x)[0], 40, float(a)-20, float(a)+20),
+    'E03-08.q31': lambda a: area(lambda x: a*(3-x)/3*x, 0, 3),
+    'E03-08.q32': lambda a: F(a)/2*4,
+    'E03-08.q33': lambda a: line_root(lambda r: r*6-3*a*F(9,2)-15),
+    'E03-08.q34': lambda a: peak(lambda x: 1.5*float(a)*x-float(a)*x*x/2 if x<2 else .5*float(a)*(4-x), 0, 4),
+    'E03-08.q35': lambda a: line_root(lambda r: 4*r-a)*2,
+    'E03-08.q36': lambda a: 10+area(lambda x: a*(1-x/4), 0, 4),
+    'E03-08.q38': lambda a: area(lambda x: a*x/6*(6-x)/6, 0, 6),
+    'E03-08.q39': lambda a: peak(lambda x: float(a)*x-float(a)*x**3/36, 0, 6),
+    'E03-08.q40': lambda a: line_root(lambda h: h*2-a*1)*2,
+    'E03-08.q42': lambda a: peak(lambda x: 1.875*float(a)*x-float(a)*x*x/2, 0, 4),
+    'E03-08.q43': lambda a: search(lambda x: x*x-((float(a)/2-x)**2-x*x), 0, 0, float(a)/2),
+    'E03-08.q45': lambda a: line_root(lambda r: r*4-a*F(5,2))*2,
+    'E03-08.q46': lambda a: peak(lambda x: (float(a)*(10-x)+float(a)*(8-x))/10*x, 0, 8),
+    'E03-08.q47': lambda a: line_root(lambda r: r*4-a*4*2)*2+area(lambda x: a*x, 0, 2),
+    'E03-08.q48': lambda a: 2*(12-a)-(24-4*a),
+    'E03-08.q49': lambda a: peak(lambda x: float(a)*x-x**3, 0, math.sqrt(float(a))),
+    'E03-08.q50': lambda a: abs(2*F(-a)-3*F(5)),
+    'E03-08.q51': lambda a: line_root(lambda p: p*4/4+F(2)*16/8-a),
+    'E03-08.q52': lambda a: line_root(lambda r: -5*r+area(lambda x: 4*(5-x), 0, 5)+a),
+    'E03-08.q53': lambda a: abs(F(a)-30),
+    'E03-08.q54': lambda a: 2*area(lambda x: a*x/3*x/2, 0, 3),
+    'E03-08.q55': lambda a: (lambda x: x*x)(search(lambda x: 2*x*x-(float(a)/2-x)**2, 0, 0, float(a)/2)),
+    'E03-08.q57': lambda a: max(min(F(x),a-F(x))/2 for x in range(0,int(a)+1)),
+    'E03-08.q60': lambda a: line_root(lambda h: 10*a*10-area(lambda x: a*x, 0, 10)-4*h),
+    'E03-08.q61': lambda a: peak(lambda t: float(a)*1000*.1*math.sin(t), 0, math.pi),
+    'E03-08.q63': lambda a: line_root(lambda h: 20*a*20-area(lambda x: a*x, 0, 20)-4*h),
+    'E03-08.q67': lambda a: max(sum(F(a)/4*(F(2*k+1,8))/16 for k in range(n)) for n in range(1,33)),
+    'E03-08.q68': lambda a: line_root(lambda r: r*8-a*(8-a/2)),
+    'E03-08.q69': lambda a: 2*line_root(lambda r: r*6-(6+a)*(6-(6+a)/2)),
+    'E03-08.q70': lambda a: (lambda r: [0, r*2, r*4-a*2, 0])(line_root(lambda r: r*6-a*4-(a+3)*2)),
+    'E03-08.q71': lambda a: (lambda r: [0, r*2, r*4-a*2, 0])(line_root(lambda r: r*4-a*2+4*2)),
 }
 # ---- Harder tier. General methods instead of the short formulas: eigenvalues of the
 # full stress tensor, a numeric search, and rotation of a cut.
@@ -1500,13 +1506,20 @@ class QuestionBanks(unittest.TestCase):
             for n in sorted({q.get('level', 1) for q in bank['questions']}):
                 name = bank['lesson'].lower() + ('' if n == 1 else f'-level-{n}')
                 text = (ROOT / f'src/lessons/{name}.mdx').read_text(encoding='utf-8')
-                self.assertEqual(re.findall(r'<Ask id="([^"]+)" />', text), [q['id'] for q in bank['questions'] if q['quick'] and q.get('level', 1) == n])
+                found, quick = re.findall(r'<Ask id="([^"]+)" />', text), [q['id'] for q in bank['questions'] if q['quick'] and q.get('level', 1) == n]
+                self.assertEqual(found if n == 1 else sorted(found), quick if n == 1 else sorted(quick), name)
 
     def test_every_number_question_is_solved_again(self):
-        numeric = {q['id']: q for q in QUESTIONS if q['type'] == 'number'}
+        numeric = {q['id']: q for q in QUESTIONS if q['type'] != 'choice'}
         self.assertEqual(set(numeric), set(SOLUTIONS))
         for qid, q in numeric.items():
             for values in combinations(q):
+                if q['type'] == 'sketch':
+                    found, again = [compute(p['value'], values) for p in q['act']['points']], SOLUTIONS[qid](**values)
+                    self.assertEqual(len(found), len(again), qid)
+                    for x, y in zip(found, again):
+                        self.assertTrue(math.isclose(x, y, rel_tol=1e-6, abs_tol=1e-9), (qid, values, found, again))
+                    continue
                 found, again = compute(q['answer'], values), SOLUTIONS[qid](**values)
                 if q.get('level', 1) > 1:
                     self.assertTrue(math.isclose(found, again, rel_tol=1e-6), (qid, values, found, again))
@@ -1520,12 +1533,32 @@ class QuestionBanks(unittest.TestCase):
                 self.assertEqual(len(set(texts)), 4, q['id'])
                 self.assertNotIn('why', q['options'][0], q['id'])
                 continue
+            if q['type'] == 'sketch':
+                continue
             for values in combinations(q):
                 answer = compute(q['answer'], values)
                 wrong = {compute(m['value'], values) for m in q['mistakes']} - {answer}
                 self.assertGreaterEqual(len(wrong), 3, (q['id'], values))
                 for x in wrong:
                     self.assertFalse(math.isclose(x, answer, rel_tol=.006), (q['id'], values, x))
+
+    def test_answers_on_a_figure_can_be_reached(self):
+        for q in QUESTIONS:
+            act = q.get('act')
+            if not act:
+                self.assertNotEqual(q['type'], 'sketch', q['id'])
+                continue
+            for values in combinations(q):
+                goals = [p['value'] for p in act['points']] if q['type'] == 'sketch' else [q['answer']]
+                for goal in goals:
+                    x = float(compute(goal, values))
+                    self.assertTrue(act['min'] <= x <= act['max'], (q['id'], values, x))
+                    nearest = act['min'] + round((x - act['min']) / act['step']) * act['step']
+                    self.assertLessEqual(abs(nearest - x), act['tolerance'], (q['id'], values, x))
+                    # A figure that nobody touched is never right.
+                    start = 0 if act['kind'] != 'place' else (act['min'] + act['max']) / 2
+                    if q['type'] == 'number':
+                        self.assertGreater(abs(start - x), act['tolerance'], (q['id'], values))
 
     def test_dimensions_recomputed(self):
         by_id = {q['id']: q for q in QUESTIONS}

@@ -1,0 +1,198 @@
+// Moving figures for the questions. Each scene is made of pure functions of time, so it can be tested without a browser.
+//  load(u)  the figure under a share u of its load (0 to 1). It shows how things move, never a value that is asked for.
+//  steps    the solution in pictures, shown only after the answer: [{say, draw(u)}].
+import {pen,plainDraw} from './diagrams.mjs';
+import {solveBeam} from './beam.mjs';
+const {line,arrow,both,curl,box,text,pathOf,n,INK,BLUE,WARM,MUTED,dash}=pen;
+const rad=Math.PI/180,lerp=(a,b,u)=>a+(b-a)*u,ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+export const say=x=>{const v=Math.abs(x)<1e-9?0:Number(x.toPrecision(Math.abs(x)>=1000?5:3));return String(v).replace('-','−')};
+// Reads '12 kN' or '−4 MPa'. A symbol such as P or 2L gives null.
+export function amount(t){
+ const m=/^\s*([−-]?)\s*(\d[\d ]*(?:\.\d+)?)(?:\s+(\D.*)|°|)$/.exec(String(t??''));
+ return m?{x:Number(m[2].replaceAll(' ',''))*(m[1]?-1:1),unit:(m[3]??'').trim()}:null;
+}
+const within=(t,unit)=>{const m=new RegExp('(\\d+(?:\\.\\d+)?) '+unit+'\\b').exec(String(t??''));return m?Number(m[1]):null};
+const dot=(x,y,c=INK,r=5)=>`<circle cx="${n(x)}" cy="${n(y)}" r="${r}" fill="${c}"/>`;
+const fade=(u,s)=>`<g opacity="${n(Math.max(0,Math.min(1,u)))}">${s}</g>`;
+// The part of a line [[x,y],…] up to x = end.
+const upTo=(pts,end)=>{const out=[];for(let i=0;i<pts.length;i++){if(pts[i][0]<=end)out.push(pts[i]);else{const a=pts[i-1];if(a&&pts[i][0]>a[0])out.push([end,lerp(a[1],pts[i][1],(end-a[0])/(pts[i][0]-a[0]))]);break}}return out};
+const area=(pts,X,Y,c)=>pts.length<2?'':`<path d="M${n(X(pts[0][0]))} ${n(Y(0))}${pts.map(p=>`L${n(X(p[0]))} ${n(Y(p[1]))}`).join('')}L${n(X(pts.at(-1)[0]))} ${n(Y(0))}Z" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2"/>`;
+
+// ---- A stress element that turns, with arrows in scale
+function turned(cx,cy,h,deg,{sx,sy,t},big,note=''){
+ const len=v=>v===0?0:10+22*Math.abs(v)/big,side=(a,s,q)=>{
+  const c=Math.cos(a),d=Math.sin(a),px=cx+c*(h+4),py=cy-d*(h+4),l=len(s);
+  let o=Math.abs(s)<big*.004?'':s>0?arrow(px,py,px+c*l,py-d*l):arrow(px+c*l,py-d*l,px,py);
+  if(Math.abs(q)>=big*.004){const k=Math.sign(q)*Math.min(h*.75,6+h*.7*Math.abs(q)/big),m=h-7,ax=cx+c*m,ay=cy-d*m;o+=arrow(ax+d*k,ay+c*k,ax-d*k,ay-c*k,WARM,2.5)}
+  return o};
+ const a=deg*rad;
+ return `<g transform="rotate(${n(-deg)} ${cx} ${cy})">${box(cx-h,cy-h,2*h,2*h)}</g>`+side(a,sx,t)+side(a+Math.PI,sx,t)+side(a+Math.PI/2,sy,-t)+side(a-Math.PI/2,sy,-t)+note;
+}
+export function atAngle({sx,sy,t},deg){const c=(sx+sy)/2,d=(sx-sy)/2,a=2*deg*rad;return {sx:c+d*Math.cos(a)+t*Math.sin(a),sy:c-d*Math.cos(a)-t*Math.sin(a),t:-d*Math.sin(a)+t*Math.cos(a)}}
+export const principalAngle=({sx,sy,t})=>Math.atan2(2*t,sx-sy)/2/rad;
+// Numbers come as plain text: sx, sy, t; cut turns to a given angle; z is the third principal stress if it matters.
+function mohr({sx='0',sy='0',t='0',cut,z,unit='MPa'}){
+ const s={sx:amount(sx)?.x,sy:amount(sy)?.x,t:amount(t)?.x};if(Object.values(s).some(v=>v===undefined))return null;
+ const c=(s.sx+s.sy)/2,R=Math.hypot((s.sx-s.sy)/2,s.t),hi=c+R,lo=c-R,out=z===undefined?null:amount(z).x,U=unit?' '+unit:'';
+ const ends=[0,hi,lo,...(out===null?[]:[out])],top=Math.max(...ends),low=Math.min(...ends),k=Math.min(190/(top-low||1),190/(2*Math.max(R,(top-low)/3)||1));
+ const X=v=>238+(v-(top+low)/2)*k,Y=v=>132+v*k,big=Math.max(Math.abs(s.sx),Math.abs(s.sy),Math.abs(s.t),Math.abs(hi),Math.abs(lo),1e-9);
+ const el=(deg,v)=>turned(64,132,24,deg,v,big),axes=arrow(126,132,352,132,MUTED,1.5)+arrow(X(0),22,X(0),252,MUTED,1.5)+text(350,122,'σ','end',MUTED)+text(X(0)+(X(0)>300?-8:8),250,'τ',X(0)>300?'end':'start',MUTED);
+ const a0=Math.atan2(s.t,s.sx-c),A=[s.sx,s.t],B=[s.sy,-s.t],ptA=[X(A[0]),Y(A[1])],ptB=[X(B[0]),Y(B[1])];
+ const labelled=(p,l,c0=INK)=>dot(...p,c0)+text(p[0]+(p[0]>300?-9:9),p[1]+(p[1]>132?16:-9),l,p[0]>300?'end':'start',c0);
+ const spoke=line(...ptA,...ptB,MUTED,1.5,dash),ring=(from,to)=>{const p=[];for(let i=0;i<=60;i++){const a=lerp(from,to,i/60);p.push([X(c+R*Math.cos(a)),Y(R*Math.sin(a))])}return pathOf(p,BLUE)};
+ const full=ring(0,2*Math.PI),faces=dot(...ptA)+dot(...ptB),size=[360,265],base=axes+el(0,s);
+ const steps=[{say:`Each face of the element is one point. The x-face lies at (${say(s.sx)}, ${say(s.t)}), the y-face at (${say(s.sy)}, ${say(-s.t)}).`,draw:u=>base+labelled([lerp(X(0),ptA[0],u),lerp(132,ptA[1],u)],'x-face')+labelled([lerp(X(0),ptB[0],u),lerp(132,ptB[1],u)],'y-face')},
+  {say:`The centre is the mean of both normal stresses: (${say(s.sx)} + ${say(s.sy)})/2 = ${say(c)}${U}.`,draw:u=>base+faces+line(...ptA,lerp(ptA[0],ptB[0],u),lerp(ptA[1],ptB[1],u),MUTED,1.5,dash)+fade(u*2-1,labelled([X(c),132],say(c)))}];
+ if(R>1e-9)steps.push({say:s.t===0?`The radius is half of the difference: ${say(R)}${U}. This is the largest shear stress in this plane.`:`The radius is √(${say(Math.abs(s.sx-s.sy)/2)}² + ${say(Math.abs(s.t))}²) = ${say(R)}${U}. This is the largest shear stress in this plane.`,draw:u=>base+spoke+faces+ring(a0,a0+2*Math.PI*u)+dot(X(c),132)});
+ if(cut===undefined&&s.t!==0){const p=principalAngle(s);steps.push({say:`Turn the element by ${say(Math.abs(p))}° ${p>0?'against the clock':'with the clock'}. On the circle, this is twice the angle. The shear stress is gone.`,draw:u=>{const g=a0*(1-u),v=atAngle(s,p*u);return axes+el(p*u,v)+full+line(X(c),132,X(c+R*Math.cos(g)),Y(R*Math.sin(g)),WARM,2)+dot(X(c+R*Math.cos(g)),Y(R*Math.sin(g)),WARM)}})}
+ if(cut!==undefined){const g0=amount(cut).x,v1=atAngle(s,g0);steps.push({say:`Turn the element by ${say(Math.abs(g0))}°, and the radius by ${say(2*Math.abs(g0))}°. Now the face carries ${say(v1.sx)}${U} straight to it and ${say(Math.abs(v1.t))}${U} along it.`,draw:u=>{const g=a0-2*g0*rad*u;return axes+el(g0*u,atAngle(s,g0*u))+full+line(X(c),132,X(c+R*Math.cos(g)),Y(R*Math.sin(g)),WARM,2)+dot(X(c+R*Math.cos(g)),Y(R*Math.sin(g)),WARM)+fade(u*2-1,text(X(c+R*Math.cos(g)),Y(R*Math.sin(g))+(Math.sin(g)>0?20:-10),say(v1.sx),'middle',WARM))}})}
+ else{const turnEl=el(principalAngle(s),{sx:hi,sy:lo,t:0});steps.push({say:`The circle meets the axis at the principal stresses: ${say(c)} ± ${say(R)}, so ${say(hi)} and ${say(lo)}${U}.`,draw:u=>axes+turnEl+full+fade(u,labelled([X(hi),132],say(hi),WARM)+dot(X(lo),132,WARM)+text(X(lo)-(X(lo)>150?9:-9),X(lo)>150?123:150,say(lo),X(lo)>150?'end':'start',WARM))});
+  if(out!==null){const all=[hi,lo,out].sort((a,b)=>b-a),w=(all[0]-all[2])/2,m=(all[0]+all[2])/2;steps.push({say:`The third principal stress is ${say(out)}${U}. The largest circle goes from ${say(all[2])} to ${say(all[0])}. Its radius ${say(w)}${U} is the largest shear stress of all.`,draw:u=>axes+turnEl+full+dot(X(hi),132,WARM)+dot(X(lo),132,WARM)+dot(X(out),132,WARM)+`<circle cx="${n(X(m))}" cy="132" r="${n(w*k*u)}" fill="none" stroke="${WARM}" stroke-width="2.5"/>`})}}
+ return {size,label:'An element and its Mohr circle',steps};
+}
+function element(args){
+ const parts=['sx','sy','t'].map(k=>args[k]===undefined?0:amount(args[k])?.x??(/^[−-]/.test(args[k])?-60:60)),still=plainDraw('element',args);
+ const big=Math.max(...parts.map(Math.abs),1),[ex,ey]=[(parts[0]-.3*parts[1])/big,(parts[1]-.3*parts[0])/big],g=parts[2]/big;
+ const h=46,at=(x,y,u)=>[180+x*h*(1+.22*ex*u)+y*h*.2*g*u,125-(y*h*(1+.22*ey*u)+x*h*.2*g*u)];
+ return {size:still.size,label:still.label,load:u=>still.svg+pathOf([[1,1],[-1,1],[-1,-1],[1,-1],[1,1]].map(p=>at(...p,u)),WARM,2.5),
+  steps:(args.sx===undefined||amount(args.sx))&&(args.sy===undefined||amount(args.sy))&&(args.t===undefined||amount(args.t))?mohr({sx:args.sx,sy:args.sy,t:args.t,unit:amount(args.sx??args.t)?.unit})?.steps:undefined,stepSize:[360,265]};
+}
+
+// ---- Beams
+const listOf=t=>String(t??'').split(',').map(x=>x.trim()).filter(Boolean),pairOf=t=>{const i=t.indexOf(':');return [t.slice(0,i),t.slice(i+1)]};
+export function readBeam({L,sup,P,M,q,tri}){
+ let exact=true,force='kN';const val=(l,c=1)=>{const up=/^↑/.test(l),a=amount(l.replace('↑',''));if(!a){exact=false;return (up?-1:1)*(/^[−-]/.test(l)?-1:1)*c}if(a.unit)force=a.unit.split(/[/·]/)[0];return up?-a.x:a.x};
+ const span=Number(L),model={L:span,supports:listOf(sup).map(t=>{const [k,v]=pairOf(t);return [k,Number(v)]}),
+  P:listOf(P).map(pairOf).map(([v,l])=>[Number(v),val(l,span)]),M:listOf(M).map(pairOf).map(([v,l])=>[Number(v),val(l,span)]),
+  q:[...listOf(q).map(pairOf).map(([r,l])=>{const [a,b]=r.split('-').map(Number),w=val(l);return [a,b,w,w]}),...listOf(tri).map(pairOf).map(([r,l])=>{const [a,b]=r.split('-').map(Number),w=val(l);return a<b?[a,b,0,w]:[b,a,w,0]})]};
+ return {model,exact,force};
+}
+function beam(args){
+ if(args.rods||String(Object.values(args)).includes('?'))return null;
+ const still=plainDraw('beam',{...args,section:undefined}),{model,exact,force}=readBeam(args);let r;try{r=solveBeam(model)}catch{return null}
+ const L=model.L,metres=listOf(args.dim).every(t=>/^\d/.test(pairOf(t)[1])&&/ m$/.test(pairOf(t)[1])),told=exact&&metres,X=v=>50+v*280/L;
+ const deep=Math.max(...r.sag.map(p=>Math.abs(p[1])))||1,bent=u=>pathOf(r.sag.map(([v,y])=>[X(v),100-y/deep*24*u]),WARM,4);
+ const scale=(l,y0)=>{const m=Math.max(...l.map(p=>Math.abs(p[1])))||1;return v=>y0-v/m*40},Yv=scale(r.V,240),Ym=scale(r.M,345),frame=(y0,k)=>line(50,y0,330,y0,INK,1.5)+text(36,y0+5,k,'end');
+ const v0=frame(240,'V'),m0=frame(345,'M'),unit=force+'·m',peak=r.M.reduce((a,b)=>Math.abs(b[1])>Math.abs(a[1])+1e-9?b:a),pos=r.M.reduce((a,b)=>b[1]>a[1]?b:a),neg=r.M.reduce((a,b)=>b[1]<a[1]?b:a);
+ const push=u=>r.reactions.map(({x,force:f,moment:m})=>{const y=f>=0?1:-1,big=Math.abs(f)>1e-9;return (big?arrow(X(x),y>0?108+44*u+8:92-44*u-8,X(x),y>0?108:92,BLUE):'')+(told&&big?fade(u,text(X(x)+(X(x)>250?-10:10),y>0?148:58,say(Math.abs(f)),X(x)>250?'end':'start',BLUE)):'')+(Math.abs(m)>1e-9?fade(u,curl(X(x),100,24,m>0?30:150,m>0?-210:390,BLUE)):'')}).join('');
+ const mark=(p,Y)=>dot(X(p[0]),Y(p[1]),WARM)+(told?text(X(p[0])+(X(p[0])>280?-6:X(p[0])<80?6:0),Y(p[1])+(p[1]<0?18:-9),say(p[1]),X(p[0])>280?'end':X(p[0])<80?'start':'middle',WARM):'');
+ const ends=[...new Set([pos,neg])].filter(p=>Math.abs(p[1])>.02*Math.abs(peak[1])),names=r.reactions.map(s=>say(Math.abs(s.force))+' '+force+(s.force<0?' downwards':''));
+ const wall=r.reactions.find(s=>Math.abs(s.moment)>1e-9),end=(p)=>p[0]<1e-6?'at the left end':p[0]>L-1e-6?'at the right end':'at '+say(p[0])+' m';
+ return {size:[380,190],label:still.label,load:u=>still.svg+bent(u),stepSize:[380,412],steps:[
+  {say:told?`The supports push back with ${names.join(' and ')}${wall?`, and the clamp holds with ${say(Math.abs(wall.moment))} ${unit}`:''}.`:'The supports push back, so that all forces and moments balance.',draw:u=>still.svg+push(u)},
+  {say:'Walk along the beam. A point load makes the shear jump, and a spread load makes it slope.',draw:u=>still.svg+push(1)+v0+area(upTo(r.V,L*u),X,Yv,BLUE)+line(X(L*u),110,X(L*u),285,MUTED,1,dash)},
+  {say:'The moment changes by the area under the shear line.',draw:u=>still.svg+push(1)+v0+area(r.V,X,Yv,BLUE)+m0+area(upTo(r.M,L*u),X,Ym,WARM)+line(X(L*u),200,X(L*u),390,MUTED,1,dash)},
+  {say:told?`The largest moment is ${say(Math.abs(peak[1]))} ${unit}, ${end(peak)}.${ends.length>1?` With the other sign, it reaches ${say(Math.abs(ends.find(p=>p!==peak)[1]))} ${unit}, ${end(ends.find(p=>p!==peak))}.`:''}`:'The moment has its peak where the shear changes its sign, or at a clamp.',draw:u=>still.svg+push(1)+v0+area(r.V,X,Yv,BLUE)+m0+area(r.M,X,Ym,WARM)+fade(u,ends.map(p=>mark(p,Ym)).join(''))+bent(u)}]};
+}
+
+// ---- Shafts and bars in a row
+const sizeOf=(parts,unit,power)=>{const l=parts.map(p=>within(p[0],unit));return l.every(x=>x)?{real:l,s:l.map(x=>x**power)}:{real:null,s:parts.map(()=>1)}};
+// The inner torque or force in each part of a row. loads: [position, value]. Two walls share by stiffness.
+export function inRow(lengths,stiff,loads,left,right){
+ const m=lengths.length,tail=i=>loads.filter(l=>l[0]>i).reduce((s,l)=>s+l[1],0);
+ if(!left&&!right)return lengths.map((_,i)=>tail(i));
+ if(!left)return lengths.map((_,i)=>-loads.filter(l=>l[0]<=i).reduce((s,l)=>s+l[1],0));
+ const free=lengths.map((_,i)=>tail(i));if(!right)return free;
+ const soft=lengths.map((l,i)=>l/stiff[i]),R=free.reduce((s,f,i)=>s+f*soft[i],0)/soft.reduce((a,b)=>a+b,0);return Array.from({length:m},(_,i)=>free[i]-R);
+}
+const loadsOf=(t,free)=>{const l=(t?String(t).split(' / '):[]).map(x=>x.split('|')).map(([i,s,g])=>({i:+i,a:amount(s.replace(/^.*: /,'')),g:+g}));const lost=l.filter(x=>!x.a);
+ if(lost.length===1&&free&&l.length>1){const s=l.reduce((q,x)=>q+(x.a?x.a.x*x.g:0),0);lost[0].a={x:Math.abs(s),unit:l.find(x=>x.a)?.unit};lost[0].g=-Math.sign(s)}
+ return {exact:l.every(x=>x.a),unit:l.find(x=>x.a?.unit)?.a.unit??'',list:l.map(x=>[x.i,(x.a?.x??1)*x.g])}};
+function shaft(args){
+ const parts=args.parts.split(' / ').map(p=>p.split('|')),lens=parts.map(p=>+p[2]),still=plainDraw('shaft',args),{real,s}=sizeOf(parts,'mm',4),{exact,unit,list}=loadsOf(args.torques,!args.left&&!args.right);
+ if(!list.length)return null;
+ const T=inRow(lens,s,list,args.left,args.right),k=230/lens.reduce((a,b)=>a+b,0),xs=[65];lens.forEach((l,i)=>xs.push(xs[i]+l*k));
+ const turn=[0];T.forEach((t,i)=>turn.push(turn[i]+t*lens[i]/s[i]));const most=Math.max(...turn.map(Math.abs))||1;
+ const lines=u=>parts.map((p,i)=>[-60,-20,20,60].map(a=>{const q=[];for(let j=0;j<=14;j++){const w=j/14,b=(a+75*u*lerp(turn[i],turn[i+1],w)/most)*rad;if(Math.abs(b)<Math.PI/2)q.push([lerp(xs[i],xs[i+1],w),105-p[1]/2*Math.sin(b)])}return q.length>1?pathOf(q,WARM,1.8):''}).join('')).join('');
+ const big=Math.max(...T.map(Math.abs))||1,Y=v=>235-v/big*36,row=T.flatMap((t,i)=>[[xs[i],t],[xs[i+1],t]]),I=x=>x,peak=T.reduce((a,t,i)=>Math.abs(t)>Math.abs(T[a])+1e-9?i:a,0);
+ const stress=real&&exact&&/^N·m$/.test(unit)?T.map((t,i)=>16*Math.abs(t)*1000/(Math.PI*real[i]**3)):null;
+ const steps=[{say:exact?`Cut each part and add the torques on one side: ${T.map(t=>say(Math.abs(t))).join(' and ')} ${unit}.`:'Cut each part. The inner torque balances all outer torques on one side.',draw:u=>still.svg+line(65,235,295,235,INK,1.5)+text(52,240,'T','end')+area(upTo(row,lerp(65,295,u)),I,Y,BLUE)+(exact?fade(u*2-1,T.map((t,i)=>text((xs[i]+xs[i+1])/2,Y(t)+(t<0?18:-7),say(Math.abs(t)),'middle',BLUE)).join('')):'')},
+  {say:stress?`The stress goes with T/d³: ${stress.map(v=>say(v)).join(' and ')} MPa. It grows evenly from the axis to the surface.`:`The stress grows evenly from the axis to the surface.${T.length>1&&!stress?' Part '+(peak+1)+' carries the largest torque.':''}`,draw:u=>still.svg+lines(u)+line(65,235,295,235,INK,1.5)+text(52,240,'T','end')+area(row,I,Y,BLUE)+`<circle cx="335" cy="235" r="26" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2"/>`+[8,16,24].map(r=>arrow(335+r,235,335+r,235-r*u-.5,WARM,2)).join('')}];
+ return {size:still.size,label:still.label,load:u=>still.svg+lines(u),steps,stepSize:[370,285]};
+}
+function steps(args){
+ if(args.gap!==undefined||!args.forces)return null;
+ const parts=args.parts.split(' / ').map(p=>p.split('|')),lens=parts.map(p=>+p[2]),still=plainDraw('steps',args),{real,s}=sizeOf(parts,'mm²',1),{exact,unit,list}=loadsOf(args.forces,false);
+ const F=inRow(lens,s,list,args.left,args.right),k=230/lens.reduce((a,b)=>a+b,0),xs=[65];lens.forEach((l,i)=>xs.push(xs[i]+l*k));
+ const big=Math.max(...F.map(Math.abs))||1,Y=v=>220-v/big*34,row=F.flatMap((t,i)=>[[xs[i],t],[xs[i+1],t]]),I=x=>x;
+ const long=F.map((f,i)=>f*lens[i]*k/s[i]),most=Math.max(...long.map(Math.abs))||1,moved=u=>{let x=65;return parts.map((p,i)=>{const w=lens[i]*k+long[i]/most*20*u,o=`<rect x="${n(x)}" y="${n(100-p[1]/2)}" width="${n(w)}" height="${p[1]}" fill="none" stroke="${WARM}" stroke-width="2.5" stroke-dasharray="6 4"/>`;x+=w;return o}).join('')};
+ const st=real&&exact&&unit==='kN'?F.map((f,i)=>f*1000/real[i]):null;
+ return {size:still.size,label:still.label,load:u=>still.svg+moved(u),stepSize:[360,270],steps:[
+  {say:exact?`Cut each part and add the forces on one side: ${F.map(f=>(f<0?'a push of ':'a pull of ')+say(Math.abs(f))+' '+unit).join(', then ')}.`:'Cut each part. Its inner force balances all outer forces on one side.',draw:u=>still.svg+line(65,220,295,220,INK,1.5)+text(52,225,'F','end')+area(upTo(row,lerp(65,295,u)),I,Y,BLUE)},
+  {say:(st?`Divide by the area: ${st.map(v=>say(v)).join(' and ')} MPa. `:'')+(args.left&&args.right?'What one part gains in length, the other one loses.':'Then add the changes of length of all parts.'),draw:u=>still.svg+moved(u)+line(65,220,295,220,INK,1.5)+text(52,225,'F','end')+area(row,I,Y,BLUE)}]};
+}
+// ---- Pressure vessel
+function vessel(args){
+ const still=plainDraw('vessel',args),mm=t=>within(t,'mm')??(within(t,'m')===null?null:within(t,'m')*1000),d=mm(args.d),t=mm(args.t),p=within(args.p,'MPa'),known=d&&t&&p,h=known?p*d/2/t:0;
+ const shell=(u,on)=>`<path d="M70 ${n(60-9*u)}H290C${n(330+9*u)} ${n(60-9*u)} ${n(330+9*u)} ${n(170+9*u)} 290 ${n(170+9*u)}H70C${n(30-9*u)} ${n(170+9*u)} ${n(30-9*u)} ${n(60-9*u)} 70 ${n(60-9*u)}Z" fill="none" stroke="${WARM}" stroke-width="2.5" stroke-dasharray="6 4"/>`+on;
+ const inside=u=>[90,135,225,270].map(x=>arrow(x,112,x,112-34*u-1,WARM,2)+arrow(x,118,x,118+34*u+1,WARM,2)).join('');
+ const ring=u=>{let s=`<path d="M100 150A80 80 0 0 1 260 150H250A70 70 0 0 0 110 150Z" fill="${BLUE}" fill-opacity=".3" stroke="${INK}" stroke-width="2"/>`;for(const x of [125,150,180,210,235])s+=arrow(x,146,x,146-34*u-1,WARM,2);return s+arrow(105,152,105,156+36*u,BLUE)+arrow(255,152,255,156+36*u,BLUE)+text(180,166,'p on d × L','middle',WARM)+text(268,186,'σ on t × L','start',BLUE)};
+ const cap=u=>{let s=`<path d="M190 60H120C70 60 70 160 120 160H190" fill="none" stroke="${INK}" stroke-width="5"/>`;for(const y of [80,95,110,125,140])s+=arrow(140,y,140-34*u-1,y,WARM,2);return s+arrow(192,60,196+40*u,60,BLUE)+arrow(192,160,196+40*u,160,BLUE)+text(150,190,'p on πd²/4','middle',WARM)+text(246,65,'σ on πd × t','start',BLUE)};
+ return {size:still.size,label:still.label,load:u=>still.svg+shell(u,inside(u)),stepSize:[360,205],steps:[
+  {say:`Cut the vessel along its length. The pressure pushes on d × L, and two walls hold it: hoop stress = pd/(2t)${known?` = ${say(h)} MPa`:''}.`,draw:ring},
+  {say:`Cut it across. The pressure pushes on πd²/4, and the ring πd·t holds it: longitudinal stress = pd/(4t)${known?` = ${say(h/2)} MPa`:''}, half as much.`,draw:cap}]};
+}
+// ---- Fatigue: a point that moves away from zero until it meets the limit line
+function fatigue({mean,amp,se,limit,name='Goodman',unit='MPa'}){
+ const [m,a,e,s]=[mean,amp,se,limit].map(v=>amount(v)?.x);if([m,a,e,s].some(v=>v===undefined))return null;
+ const X=v=>60+v/s*250,Y=v=>200-v/Math.max(e,a)*150,f=1/(a/e+m/s),axes=arrow(60,200,345,200,MUTED,1.5)+arrow(60,200,60,22,MUTED,1.5)+text(345,222,'mean stress','end',MUTED)+text(68,24,'amplitude','start',MUTED),lim=line(X(0),Y(e),X(s),Y(0),BLUE,3)+text(54,Y(e)+5,say(e),'end',BLUE)+text(X(s),192,say(s),'start',BLUE);
+ return {size:[380,232],label:'Mean stress against amplitude with a limit line',steps:[
+  {say:`Split the stress into its mean and its amplitude: ${say(m)} and ${say(a)} ${unit}.`,draw:u=>axes+line(X(m*u),200,X(m*u),Y(a*u),MUTED,1.3,dash)+line(60,Y(a*u),X(m*u),Y(a*u),MUTED,1.3,dash)+dot(X(m*u),Y(a*u))},
+  {say:`Draw the ${name} line from the endurance limit ${say(e)} to ${say(s)} ${unit}.`,draw:u=>axes+dot(X(m),Y(a))+line(X(0),Y(e),lerp(X(0),X(s),u)+.01,lerp(Y(e),Y(0),u),BLUE,3)+fade(u,text(54,Y(e)+5,say(e),'end',BLUE)+text(X(s),192,say(s),'start',BLUE))},
+  {say:f>1?`Let the load grow. The point reaches the line at ${say(f)} times the load. This is the safety factor.`:`The point lies ${f>.999?'on':'beyond'} the line: the factor is ${say(f)}.`,draw:u=>axes+lim+line(60,200,X(m*lerp(1,f,u)),Y(a*lerp(1,f,u)),WARM,2)+dot(X(m),Y(a))+dot(X(m*lerp(1,f,u)),Y(a*lerp(1,f,u)),WARM)}]};
+}
+function cycle(args){
+ const still=plainDraw('cycle',args),H=+(args.hi??1),L=+(args.lo??0),up=Math.max(H,0),dn=Math.min(L,0),Y=v=>30+150*(up-v)/(up-dn);
+ const unit=amount(args.top)?.unit??'',names=amount(args.top)&&(args.low===undefined||amount(args.low)),mean=(H+L)/2,half=(H-L)/2,middle=u=>line(50,Y(mean),lerp(50,284,u)+.01,Y(mean),WARM,1.8,dash);
+ return {size:still.size,label:still.label,steps:names?[{say:`The mean lies halfway: (${say(H)} + ${say(L)})/2 = ${say(mean)} ${unit}.`,draw:u=>still.svg+middle(u)},{say:`The amplitude is the distance from the mean to the peak: ${say(half)} ${unit}.`,draw:u=>still.svg+middle(1)+arrow(69,Y(mean),69,lerp(Y(mean),Y(H),u)-.5,WARM)}]:undefined,load:u=>{const i=120*u,v=(H+L)/2+(H-L)/2*Math.sin(i*Math.PI/20),s=v/Math.max(Math.abs(H),Math.abs(L)),w=20+7*s;return still.svg+dot(50+i*1.9,Y(v),WARM,6)+box(332-w/2,95-w,w,2*w)+(Math.abs(s)>.03?(s>0?arrow(332,92-w,332,92-w-22*s,WARM)+arrow(332,98+w,332,98+w+22*s,WARM):arrow(332,92-w+22*s,332,92-w,WARM)+arrow(332,98+w-22*s,332,98+w,WARM)):'')}};
+}
+// ---- Yield limits: the stress state grows until it meets the hexagon and the ellipse
+function yielding({s1,s2,yield:limit,unit='MPa'}){
+ const [a,b,y]=[s1,s2,limit].map(v=>amount(v)?.x);if([a,b,y].some(v=>v===undefined))return null;
+ const still=plainDraw('envelope',{}),X=v=>170+v/y*92,Y=v=>140-v/y*92,tr=y/Math.max(Math.abs(a),Math.abs(b),Math.abs(a-b)),vm=y/Math.sqrt(a*a-a*b+b*b),ray=f=>line(170,140,X(a*f),Y(b*f),WARM,2);
+ return {size:still.size,label:still.label,steps:[
+  {say:`Mark the state (${say(a)}, ${say(b)}) ${unit}. The limits meet the axes at the yield stress, ${say(y)} ${unit}.`,draw:u=>still.svg+ray(u)+dot(X(a*u),Y(b*u))},
+  {say:`Let all stresses grow together. Tresca’s hexagon is reached at ${say(tr)} times the load.`,draw:u=>still.svg+ray(lerp(1,tr,u))+dot(X(a),Y(b))+dot(X(a*lerp(1,tr,u)),Y(b*lerp(1,tr,u)),WARM)},
+  {say:Math.abs(vm-tr)<1e-6?'The ellipse of von Mises touches the hexagon at this point, so both rules agree.':`The ellipse of von Mises is reached at ${say(vm)} times the load. Tresca is on the safe side.`,draw:u=>still.svg+ray(lerp(tr,vm,u))+dot(X(a),Y(b))+dot(X(a*tr),Y(b*tr),WARM)+dot(X(a*lerp(tr,vm,u)),Y(b*lerp(tr,vm,u)),BLUE)}]};
+}
+// ---- Bending stress over a section. M in kN·m, sizes in mm; a positive M pulls the lower side.
+function stress({M,parts,round}){
+ const m=amount(M)?.x,[D,d]=round?String(round).split(' ').map(Number):[0,0],P=parts?parts.split(' / ').map(p=>p.split(' ').map(Number)):[],still=plainDraw('section',{parts,round});
+ const W=round?D:Math.max(...P.map(p=>p[0]+p[2])),H=round?D:Math.max(...P.map(p=>p[1]+p[3])),k=Math.min(150/W,130/H),A=P.reduce((s,p)=>s+p[2]*p[3],0),c=round?D/2:P.reduce((s,p)=>s+p[2]*p[3]*(p[1]+p[3]/2),0)/A,I=round?Math.PI*(D**4-(d||0)**4)/64:P.reduce((s,[,y,w,h])=>s+w*h**3/12+w*h*(y+h/2-c)**2,0);
+ const Y=v=>16+v*k,far=Math.max(c,H-c),x0=300,g=u=>{const w=v=>(v-c)/far*48*u*(m<0?-1:1);let s=line(x0,Y(0),x0,Y(H),INK,1.5)+line(x0+w(0),Y(0),x0+w(H),Y(H),WARM,2.5);for(let i=0;i<=6;i++){const v=H*i/6;if(Math.abs(w(v))>9)s+=arrow(x0,Y(v),x0+w(v),Y(v),WARM,2)}return s},axis=line(60,Y(c),350,Y(c),WARM,1.5,dash);
+ const st=v=>Math.abs(m)*1e6*Math.abs(v-c)/I,pulled=m<0?0:H,pressed=m<0?H:0;
+ return {size:[380,Math.ceil(Y(H)+14)],label:'A cross-section and its bending stress',steps:[
+  {say:`The neutral axis goes through the centroid, ${say(H-c)} mm above the lower edge. I = ${say(I/1e6)} × 10⁶ mm⁴.`,draw:u=>still.svg+line(60,Y(c),lerp(60,350,u),Y(c),WARM,1.5,dash)},
+  {say:`The stress grows evenly with the distance from the axis: ${say(st(pulled))} MPa of pulling and ${say(st(pressed))} MPa of pressing at the edges.`,draw:u=>still.svg+axis+g(u)}]};
+}
+function hang(args){
+ const still=plainDraw('hang',args),own=/weight/.test(args.w??''),heavy=args.W!==undefined;if(!own&&!heavy)return null;
+ return {size:still.size,label:still.label,load:u=>{let s=still.svg;const k=own&&!heavy?v=>2*v-v*v:v=>v;for(let i=1;i<=6;i++){const y=32+140*i/6,z=y+22*u*k(i/6);s+=line(168,z,192,z,WARM,2)}return s+`<rect x="168" y="32" width="24" height="${n(140+22*u)}" fill="none" stroke="${WARM}" stroke-width="2.5" stroke-dasharray="6 4"/>`}};
+}
+function parallel(args){
+ if(args.down==='0')return null;const still=plainDraw('parallel',args),B=args.bars.split(' / ').length,w=200/B;
+ return {size:still.size,label:still.label,load:u=>still.svg+line(70,68+16*u,290,68+16*u,WARM,6)+Array.from({length:B},(_,i)=>{const x=80+w*(i+.5),b=5*u;return `<path d="M${n(x-14)} ${n(76+16*u)}Q${n(x-14-2*b)} ${n(123+8*u)} ${n(x-14)} 170M${n(x+14)} ${n(76+16*u)}Q${n(x+14+2*b)} ${n(123+8*u)} ${n(x+14)} 170" stroke="${WARM}" stroke-width="2.5" fill="none"/>`}).join('')};
+}
+function bar(args){
+ const still=plainDraw('bar',args),top=x=>args.M===undefined?0:-14*(1-((x-180)/90)**2);
+ return {size:still.size,label:still.label,load:u=>{const wide=args.P===undefined?0:10*u,pt=(x,y)=>[180+(x-180)*(1+wide/90),y-top(x)*u-(args.P===undefined?0:(y-105)*.12*u)],edge=y=>Array.from({length:19},(_,i)=>pt(90+10*i,y));
+  const twist=args.T===undefined?'':[-60,-20,20,60].map(a=>{const q=[];for(let i=0;i<=18;i++){const b=(a+75*u*i/18)*rad;if(Math.abs(b)<Math.PI/2)q.push(pt(90+10*i,105-25*Math.sin(b)))}return q.length>1?pathOf(q,WARM,1.8):''}).join('');
+  return still.svg+pathOf([...edge(80),...edge(130).reverse(),pt(90,80)],WARM,2.5)+twist}};
+}
+const scenes={bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
+export const sceneNames=Object.keys(scenes);
+export function scene(figure){return figure&&Object.hasOwn(scenes,figure.draw)?scenes[figure.draw](figure.args??{}):null}
+// ---- Answers that are given on the figure
+// value: the number or the list so far, or null. at(x, y) turns a place on the figure into a value.
+export function acting(figure,act,value){
+ if(act.kind==='turn'){
+  const still=plainDraw('element',figure.args),v=value??0,p=(a,r)=>[180+r*Math.cos(a*rad),125-r*Math.sin(a*rad)],c=[45,135,225,315,45].map(a=>p(a+v,46*Math.SQRT2)),[nx,ny]=p(v,84);
+  return {size:still.size,label:still.label,svg:`<g opacity=".45">${still.svg}</g>`+pathOf(c,INK,3)+line(180,125,nx,ny,INK,2)+dot(nx,ny,INK,9)+(v?text(...p(v/2,108),say(v)+'°'):''),at:(x,y)=>Math.atan2(125-y,x-180)/rad};
+ }
+ const still=plainDraw('beam',figure.args),L=Number(figure.args.L),X=v=>50+v*280/L;
+ if(act.kind==='place'){const v=value??L/2;return {size:still.size,label:still.label,svg:still.svg+line(X(v),40,X(v),150,INK,3)+dot(X(v),40,INK,9)+text(X(v)+(v>L*.8?-12:12),36,say(v)+' m',v>L*.8?'end':'start'),at:x=>(x-50)*L/280}}
+ const y0=195+110*act.max/(act.max-act.min),k=110/(act.max-act.min),Y=v=>y0-v*k,pts=act.points.map((q,i)=>[q.x,value?.[i]??0]);
+ return {size:[380,325],label:still.label,svg:still.svg+line(50,y0,330,y0,INK,1.5)+text(36,y0+5,act.shows,'end')+pathOf(pts.map(([x,v])=>[X(x),Y(v)]),WARM,2.5,dash)+pts.map(([x,v])=>line(X(x),195,X(x),305,MUTED,1)+dot(X(x),Y(v),INK,9)+text(X(x)+(x>L*.9?-13:13),Y(v)-10,say(v),x>L*.9?'end':'start')).join(''),
+  at:(x,y)=>(y0-y)/k,which:x=>pts.reduce((b,q,i)=>Math.abs(X(q[0])-x)<Math.abs(X(pts[b][0])-x)?i:b,0)};
+}
+export const frame=(svg,size,label)=>`<svg viewBox="0 0 ${size[0]} ${size[1]}" role="img" aria-label="${label}" class="drawing" style="max-width:${Math.round(size[0]*1.15)}px">${svg}</svg>`;

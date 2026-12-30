@@ -14,7 +14,7 @@ const first:any=view(q,{id,vars:Object.keys(q.vars??{}).map(()=>0),order:[2,0,3,
 </aside>
 <script>
  import {drawItem,view,mark,parseNumber} from '../lib/questions.mjs';
- import {drawQuestion,showMarked} from '../lib/question-view';
+ import {drawQuestion,showMarked,answerField,unanswered} from '../lib/question-view';
  for(const root of document.querySelectorAll<HTMLElement>('[data-ask]')){
   const q=JSON.parse(root.dataset.ask!);
   const body=document.createElement('div'),actions=document.createElement('div'),note=document.createElement('p');
@@ -25,25 +25,25 @@ const first:any=view(q,{id,vars:Object.keys(q.vars??{}).map(()=>0),order:[2,0,3,
    const v:any=view(q,drawItem(q));let answer:any=null;
    const box=drawQuestion(v,'ask-'+q.id,null,a=>{answer=a;note.textContent=''});
    const check=button('Check',()=>{
-    if(answer===null){note.textContent=v.kind==='number'?'Type a number first.':'Choose an answer first.';return}
+    if(answer===null){note.textContent=unanswered(v);return}
     if(v.kind==='number'&&parseNumber(answer)===null){note.textContent='Enter a number only. The unit is already given.';return}
     const m=mark(v,answer);
     if(m.result==='right'){
-     showMarked(box,v,answer,m);note.textContent=v.kind==='number'?'':'Right.';
-     actions.replaceChildren(...(q.type==='number'?[button('Try other numbers',()=>ask(true))]:[]));
+     showMarked(box,v,answer,m,true);note.textContent=v.kind==='choice'?'Right.':'';
+     actions.replaceChildren(...(q.vars?[button('Try other numbers',()=>ask(true))]:[]));
      if(!actions.children.length)body.tabIndex=-1;(actions.querySelector('button')??body).focus({preventScroll:true});
      return;
     }
     // Wrong: name the likely slip, keep the question open, and leave the answer to the reader.
     note.textContent=(m.why||'Not quite. Check it against the explanation above.')+' Try again, or see the answer.';
     if(!actions.querySelector('[data-reveal]')){
-     const reveal=button('Show the answer',()=>{showMarked(box,v,answer,mark(v,answer));note.textContent='';const again=button(q.type==='number'?'Try other numbers':'Try again',()=>ask(true));actions.replaceChildren(again);again.focus({preventScroll:true})});
+     const reveal=button('Show the answer',()=>{showMarked(box,v,answer,mark(v,answer),true);note.textContent='';const again=button(q.vars?'Try other numbers':'Try again',()=>ask(true));actions.replaceChildren(again);again.focus({preventScroll:true})});
      reveal.dataset.reveal='';actions.append(reveal);
     }
    },true);
    box.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target as HTMLElement).matches('input')){e.preventDefault();check.click()}});
    note.textContent='';body.replaceChildren(box);actions.replaceChildren(check);
-   if(focus)box.querySelector('input')!.focus({preventScroll:true});
+   if(focus)answerField(box).focus({preventScroll:true});
   };
   ask();
  }

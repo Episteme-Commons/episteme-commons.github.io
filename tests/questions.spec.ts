@@ -11,7 +11,8 @@ const complete=(page:Page,ids=lessons)=>page.addInitScript(ids=>{if(!localStorag
 async function fill(page:Page,item:any,how:'right'|'wrong',asChoice:boolean){
  const v:any=view(find(item.id),item,asChoice),box=page.locator('[data-question]');
  await expect(box.locator('.q-prompt')).toHaveText(v.prompt);
- if(v.kind==='number')await box.getByRole('textbox').fill(how==='right'?show(v.answer):'98765');
+ if(v.act){const values=v.kind==='sketch'?v.answer:[v.answer],sliders=box.locator('.q-sliders input');for(const [i,x] of values.entries())await sliders.nth(i).fill(String(how==='right'?v.act.min+Math.round((x-v.act.min)/v.act.step)*v.act.step:v.act.max))}
+ else if(v.kind==='number')await box.getByRole('textbox').fill(how==='right'?show(v.answer):'98765');
  else await box.locator('.q-option').nth(v.options.findIndex((o:any)=>o.right===(how==='right'))).click();
 }
 // Answers the drawn set: r = right, w = wrong, anything else = blank.
@@ -154,4 +155,41 @@ for(const width of [1001,1010,1060])test('header fits at '+width,async({page})=>
  await page.setViewportSize({width,height:800});await page.goto('/exam/');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  expect(await page.locator('.header-row').evaluate(r=>{const b=[...r.children].map(c=>c.getBoundingClientRect()).filter(x=>x.width).sort((a,b)=>a.left-b.left);return b.every((x,i)=>!i||x.left>=b[i-1].right-1)})).toBeTruthy();
+});
+
+const live=(page:Page,id:string)=>page.locator(`xpath=//*[contains(@data-ask,'"id":"${id}"')]`);
+test('turn the element: keys, a slip, then the solution in pictures',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/learn/e03-11/#level-2');
+ const ask=live(page,'E03-11.q83'),slider=ask.getByRole('slider',{name:'Angle'});
+ await ask.getByRole('button',{name:'Check'}).click();await expect(ask.getByRole('status')).toHaveText('Set your answer on the figure first.');
+ const [sx,sy,t]=(await ask.locator('.q-prompt').innerText()).match(/\d+(\.\d)?/g)!.map(Number),right=Math.round(Math.atan2(2*t,sx-sy)*90/Math.PI);
+ await slider.focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');await expect(slider).toHaveAttribute('aria-valuetext','2°');
+ await ask.getByRole('button',{name:'Check'}).click();await expect(ask.getByRole('button',{name:'Show the answer'})).toBeVisible();await expect(ask.locator('.q-solution')).toHaveCount(0);
+ await slider.fill(String(right));await ask.getByRole('button',{name:'Check'}).click();await expect(ask.locator('.q-answer')).toContainText('Answer: '+right+'°');
+ const solution=ask.getByRole('group',{name:'Solution in pictures'}),next=solution.getByRole('button',{name:'Next step'});
+ await expect(solution).toContainText('Step 1 of 5');const first=await solution.locator('.q-say').innerText();
+ await next.click();await expect(solution).toContainText('Step 2 of 5');await expect(solution.locator('.q-say')).not.toHaveText(first);
+ for(let i=0;i<3;i++)await next.click();await expect(next).toBeDisabled();await expect(solution.getByRole('button',{name:'Play all'})).toBeFocused();
+ await clean(page);
+});
+test('sketch the moment line by dragging',async({page})=>{
+ await page.goto('/learn/e03-08/#level-2');const ask=live(page,'E03-08.q70');await ask.scrollIntoViewIfNeeded();
+ const figure=await ask.locator('.q-act').boundingBox(),x=figure!.x+figure!.width*(50+280/3)/380,y=(v:number)=>figure!.y+figure!.height*(305-v*5.5)/325;
+ await page.mouse.move(x,y(0));await page.mouse.down();await page.mouse.move(x,y(12),{steps:4});await page.mouse.up();
+ await expect(ask.getByRole('slider',{name:'Moment at 2 m'})).toHaveValue('12');await expect(ask.getByRole('slider',{name:'Moment at 4 m'})).toHaveValue('0');
+ await ask.getByRole('button',{name:'Check'}).click();await expect(ask.getByRole('status')).toContainText('Look again at the value');
+});
+test('a figure takes its load once, then rests; less motion keeps it still',async({page})=>{
+ for(const motion of ['reduce','no-preference'] as const){
+  await page.emulateMedia({reducedMotion:motion});await page.goto('/study/');await page.goto('/learn/e03-08/#level-2');
+  const ask=live(page,'E03-08.q31'),load=ask.getByRole('slider',{name:'Put the load on'});await ask.scrollIntoViewIfNeeded();
+  if(motion==='reduce'){await page.waitForTimeout(500);await expect(load).toHaveValue('0')}
+  else{await expect.poll(()=>load.inputValue()).not.toBe('0');await expect(load).toHaveValue('0',{timeout:6000})}
+  const still=await ask.locator('svg').innerHTML();await load.fill('60');expect(await ask.locator('svg').innerHTML()).not.toBe(still);
+  await ask.getByRole('textbox').fill('1');await expect(ask.getByRole('status')).toHaveText('');
+ }
+});
+for(const theme of ['light','dark'])for(const width of [375,1280])test('answers on a figure are accessible '+theme+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:theme as any,reducedMotion:'reduce'});await page.goto('/learn/e03-08/#level-3');
+ const ask=live(page,'E03-08.q71');await ask.getByRole('slider').first().fill('5');await ask.getByRole('button',{name:'Check'}).click();await ask.getByRole('button',{name:'Show the answer'}).click();await expect(ask.locator('.q-solution')).toBeVisible();await clean(page);
 });

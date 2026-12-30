@@ -1,6 +1,7 @@
 // Draws one question and, once marked, its answer and working. Only the site's own drawings are parsed as markup.
 import {rightText} from './questions.mjs';
 import {drawing} from './diagrams.mjs';
+import {addLoad,addAct,addSolution} from './live';
 type View=any;type Answer=number|string|null;
 const el=(tag:string,cls='',text='')=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 export const letters=['A','B','C','D'];
@@ -9,8 +10,10 @@ export function drawQuestion(v:View,name:string,answer:Answer,change:(a:Answer)=
  const field=el('fieldset') as HTMLFieldSetElement,legend=el('legend');
  if(head)legend.append(el('span','q-head',head));
  legend.append(el('span','q-prompt',v.prompt));field.append(legend);
- if(v.figure){const f=el('div','q-figure');f.innerHTML=drawing(v.figure);field.append(f)}
- if(v.kind==='number'){
+ // An exam keeps its figures still: there are only 72 seconds for a question.
+ if(v.figure){const f=el('div','q-figure');field.append(f);if(v.act)addAct(f,v,answer,change);else{f.innerHTML=drawing(v.figure);if(!v.plain)addLoad(f,v)}}
+ if(v.act);
+ else if(v.kind==='number'){
   const row=el('div','q-number'),label=el('label','',v.unit?'Your answer in '+v.unit:'Your answer') as HTMLLabelElement;
   const input=el('input','field') as HTMLInputElement,id=name+'-n';
   input.type='text';input.inputMode='text';input.autocomplete='off';input.maxLength=40;input.id=id;input.value=answer===null?'':String(answer);label.htmlFor=id;
@@ -27,20 +30,23 @@ export function drawQuestion(v:View,name:string,answer:Answer,change:(a:Answer)=
  });
  box.append(field);return box;
 }
-export function showMarked(box:HTMLElement,v:View,answer:Answer,m:{result:string;why:string}){
+export function showMarked(box:HTMLElement,v:View,answer:Answer,m:{result:string;why:string},play=false){
  box.classList.add('marked');box.dataset.result=m.result;
- box.querySelectorAll('input').forEach(i=>i.disabled=true);
+ box.querySelectorAll<HTMLInputElement>('input:not([data-load])').forEach(i=>i.disabled=true);
  box.querySelectorAll<HTMLElement>('.q-option').forEach((o,i)=>{
   const tag=o.querySelector('.q-tag')!;
   if(v.options[i].right){o.classList.add('is-right');tag.textContent=answer===i?'Your answer, right':'Right answer'}
   else if(answer===i){o.classList.add('is-wrong');tag.textContent='Your answer, wrong'}
  });
  const out=el('div','q-answer');
- if(v.kind==='number')out.append(el('p','q-verdict',m.result==='right'?'Right.':m.result==='blank'?'You left this blank.':'Not quite.'));
+ if(v.kind!=='choice')out.append(el('p','q-verdict',m.result==='right'?'Right.':m.result==='blank'?'You left this blank.':'Not quite.'));
  if(m.why)out.append(el('p','',m.why));
- const p=el('p');p.append(el('strong','','Answer: '+rightText(v)+(rightText(v).endsWith('.')?' ':'. ')),v.working);out.append(p);
+ const p=el('p');p.append(el('strong','','Answer: '+rightText(v)+(rightText(v).endsWith('.')?' ':'. ')),v.working);out.append(p);addSolution(out,v,play);
  box.append(out);return out;
 }
+// The field that takes the answer, not the slider that only moves the figure.
+export const answerField=(box:HTMLElement)=>box.querySelector<HTMLInputElement>('input:checked')??box.querySelector<HTMLInputElement>('input:not([data-load])')!;
+export const unanswered=(v:View)=>v.act?'Set your answer on the figure first.':v.kind==='number'?'Type a number first.':'Choose an answer first.';
 export async function loadBanks(ids:string[]){
  return Promise.all(ids.map(async id=>{const r=await fetch('/questions/'+id.toLowerCase()+'.json');if(!r.ok)throw Error('Questions did not load');return r.json()}));
 }

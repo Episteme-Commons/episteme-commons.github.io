@@ -37,7 +37,7 @@ const {kind,topics,next,level=1,levels=1}=Astro.props as {kind:'close'|'exam';to
 <script>
  import * as Q from '../lib/questions.mjs';
  import {readStudy,writeStudy,markComplete,today} from '../lib/study.mjs';
- import {drawQuestion,showMarked,loadBanks,getStorage} from '../lib/question-view';
+ import {drawQuestion,showMarked,answerField,loadBanks,getStorage} from '../lib/question-view';
  const root=document.querySelector<HTMLElement>('[data-runner]')!;
  const {kind,topics,level,levels}=JSON.parse(root.dataset.runner!) as {kind:'close'|'exam';topics:any[];level:number;levels:number};
  const exam=kind==='exam',lesson=topics[0].id,key=Q.checkKey(lesson,level),many=levels>1,{size,pass}=Q.checkOf(level);
@@ -79,7 +79,7 @@ const {kind,topics,next,level=1,levels=1}=Astro.props as {kind:'close'|'exam';to
   await need([...mine.map(t=>t.id),...state.exams.flatMap((e:any)=>e.items.map((i:any)=>Q.lessonOf(i.id)))]);
   $('builder').hidden=!mine.length;$('no-topics').hidden=Boolean(mine.length);
   $('topics').replaceChildren(...mine.map(t=>{const li=document.createElement('li'),a=document.createElement('a');a.href=t.href;a.textContent=t.title;li.append(a);if(t.levels.length>1)li.append(' (up to level '+reach[t.id]+')');return li}));
-  const room=mine.reduce((n,t)=>n+Q.poolOf(banks.find(b=>b.lesson===t.id),reach[t.id]).length,0);
+  const room=mine.reduce((n,t)=>n+Q.poolOf(banks.find(b=>b.lesson===t.id),reach[t.id]).filter((q:any)=>q.type!=='sketch').length,0);
   const lengths=Q.EXAM_LENGTHS.filter(n=>n<=room),keep=Number(root.querySelector<HTMLInputElement>('[name=length]:checked')?.value??20);
   const chosen=lengths.includes(keep)?keep:lengths[0];
   $('lengths').replaceChildren(...lengths.map(n=>{
@@ -118,7 +118,7 @@ const {kind,topics,next,level=1,levels=1}=Astro.props as {kind:'close'|'exam';to
    if(!active())return;$('hint').textContent='';patch(a=>({answers:a.answers.map((y:any,k:number)=>k===i?x:y)}));drawStatus();
   },'Question '+(i+1)+' of '+a.items.length);
   $('question').replaceChildren(box);$('hint').textContent='';$('confirm').hidden=true;drawStatus();
-  if(focus){(box.querySelector('input:checked')??box.querySelector('input') as any).focus({preventScroll:true});if(root.querySelector('[data-run]')!.getBoundingClientRect().top<0)window.scrollTo(0,0)}
+  if(focus){answerField(box).focus({preventScroll:true});if(root.querySelector('[data-run]')!.getBoundingClientRect().top<0)window.scrollTo(0,0)}
  }
  function showRun(){
   mode('run');const a=active();views=viewsOf(a.items);
@@ -180,7 +180,7 @@ const {kind,topics,next,level=1,levels=1}=Astro.props as {kind:'close'|'exam';to
    const mine=completed(),n=Number(root.querySelector<HTMLInputElement>('[name=length]:checked')!.value);
    const items=Q.drawExam(banks.filter(b=>mine.includes(b.lesson)),n,state.seen,Math.random,reaches());update(s=>Q.startExam(s,items,now));
   }else{const items=Q.drawClosing(banks[0],state.seen,Math.random,level);update(s=>Q.startClosing(s,key,items,now))}
-  showRun();window.scrollTo(0,0);root.querySelector<HTMLElement>('[data-question] input')!.focus({preventScroll:true});
+  showRun();window.scrollTo(0,0);answerField($('question')).focus({preventScroll:true});
  }
  async function init(){
   try{

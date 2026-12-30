@@ -17,6 +17,7 @@ const minus=t=>/^[-−]/.test(String(t));
 const bare=t=>String(t).replace(/^[-−]/,'');
 const pathOf=(pts,c,w=2.5,extra='')=>`<path d="M${pts.map(([x,y])=>n(x)+' '+n(y)).join('L')}" stroke="${c}" stroke-width="${w}" fill="none" ${extra}/>`;
 
+export const pen={line,arrow,both,curl,twist,box,text,pathOf,n,INK,BLUE,WARM,MUTED,dash};
 const draws={
  // A round shaft. parts: "label|height|length / …"; torques: "position|label|1 or -1 / …"; wall marks at the ends.
  shaft({parts,torques='',left='',right=''}){
@@ -184,6 +185,7 @@ const draws={
   const f=Math.min(1,100/((Math.max(...v)-Math.min(...v))*k/2));
   return {svg:`<g transform="translate(${n(180*(1-f))} ${n(120*(1-f))}) scale(${n(f*100)/100})">`+R(v[0],v[2],WARM,3)+R(v[0],v[1],BLUE,2.5)+R(v[1],v[2],BLUE,2.5)+'</g>'+line(20,y,340,y,MUTED,1.5)+text(345,y-8,'σ','end',MUTED)+[[a,la],[b,lb],[c,lc]].map(([q,l])=>{const x=180+(X(+q)-180)*f,i=+q===Math.max(...v)?1:+q===Math.min(...v)?-1:0;return `<circle cx="${n(x)}" cy="${y}" r="4" fill="${INK}"/>`+text(x+(i||1)*7,y+(i?20:-9),l,i<0?'end':'start')}).join(''),size:[360,245],label:'Three Mohr circles'}}
 };
+export const plainDraw=(draw,args)=>draws[draw](args);
 export const drawingNames=Object.keys(draws);
 export function drawing({draw,args={}}){
  if(!Object.hasOwn(draws,draw))throw new Error('Unknown drawing: '+draw);

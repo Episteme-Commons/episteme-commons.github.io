@@ -66,11 +66,18 @@ export function drawItem(q,rng=Math.random){
  return {id:q.id,vars:Object.values(q.vars??{}).map(v=>Math.floor(rng()*v.length)),order:shuffle([0,1,2,3],rng)};
 }
 export function valuesOf(q,item){return Object.fromEntries(Object.entries(q.vars??{}).map(([k,v],i)=>[k,v[item.vars[i]]]))}
-const figureOf=(q,vars)=>q.figure?{draw:q.figure.draw,args:Object.fromEntries(Object.entries(q.figure.args??{}).map(([k,v])=>[k,fill(String(v),vars)]))}:null;
+const filled=(f,vars)=>f?{draw:f.draw,args:Object.fromEntries(Object.entries(f.args??{}).map(([k,v])=>[k,fill(String(v),vars)]))}:null;
+// figure stands beside the question. after holds the numbers for the solution in pictures, and is never shown before the answer.
+// act lets the reader answer on the figure itself: turn an element, place a mark, or sketch a line.
+const shown=(q,vars,plain)=>({figure:filled(q.figure,vars),after:filled(q.after??q.figure,vars),plain,...(q.act&&!plain?{act:q.act}:{})});
 // Returns everything needed to show and mark one drawn question.
 // asChoice turns a typed-number question into four choices, because the BARC exam has only those.
 export function view(q,item,asChoice=false){
  const vars=valuesOf(q,item);
+ if(q.type==='sketch'){
+  const answer=q.act.points.map(p=>tidy(evaluate(p.value,vars)));
+  return {id:q.id,...shown(q,vars,false),kind:'sketch',prompt:fill(q.prompt,vars),working:fill(q.working,vars),unit:q.unit,answer};
+ }
  if(q.type==='number'){
   const answer=tidy(rounded(evaluate(q.answer,vars),q.decimals));vars.ans=answer;
   const mistakes=[];
@@ -78,21 +85,27 @@ export function view(q,item,asChoice=false){
    const value=tidy(rounded(evaluate(m.value,vars),q.decimals));
    if(!close(value,answer)&&!mistakes.some(x=>show(x.value)===show(value)))mistakes.push({value,why:m.why?fill(m.why,vars):''});
   }
-  const base={id:q.id,figure:figureOf(q,vars),prompt:fill(q.prompt,vars),working:fill(q.working,vars),unit:q.unit??'',answer};
+  const base={id:q.id,...shown(q,vars,asChoice),prompt:fill(q.prompt,vars),working:fill(q.working,vars),unit:q.unit??'',answer};
   if(!asChoice)return {...base,kind:'number',mistakes};
   const unit=base.unit?' '+base.unit:'';
   const all=[{text:show(answer)+unit,right:true,why:''},...mistakes.slice(0,3).map(m=>({text:show(m.value)+unit,right:false,why:m.why}))];
   return {...base,kind:'choice',options:item.order.map(i=>all[i])};
  }
- return {id:q.id,kind:'choice',figure:figureOf(q,vars),prompt:q.prompt,working:q.working,unit:'',options:item.order.map(i=>({text:q.options[i].text,right:i===0,why:q.options[i].why??''}))};
+ return {id:q.id,kind:'choice',...shown(q,vars,asChoice),prompt:q.prompt,working:q.working,unit:'',options:item.order.map(i=>({text:q.options[i].text,right:i===0,why:q.options[i].why??''}))};
 }
-export const rightText=v=>v.kind==='number'?show(v.answer)+(v.unit?' '+v.unit:''):v.options.find(o=>o.right).text;
+const sketched=(v,list)=>list.map((y,i)=>show(y)+' at '+show(v.act.points[i].x)+' m').join(', ')+' ('+v.unit+')';
+const withUnit=(x,u)=>x+(u==='°'?u:u?' '+u:'');
+export const rightText=v=>v.kind==='sketch'?sketched(v,v.answer):v.kind==='number'?withUnit(show(v.answer),v.unit):v.options.find(o=>o.right).text;
 // mark → 'right' | 'wrong' | 'blank', plus the reason for a recognised mistake.
 export function mark(v,answer){
  if(answer===null||answer===undefined||answer==='')return {result:'blank',why:''};
  if(v.kind==='choice'){const o=v.options[answer];return {result:o?.right?'right':'wrong',why:o?.why??''}}
+ if(v.kind==='sketch'){
+  const y=String(answer).split(';').map(Number),off=v.answer.findIndex((a,i)=>!(Math.abs(y[i]-a)<=v.act.tolerance+1e-9));
+  return off<0?{result:'right',why:''}:{result:'wrong',why:'Look again at the value '+show(v.act.points[off].x)+' m from the left end.'};
+ }
  const x=parseNumber(answer);
- if(x!==null&&close(x,v.answer))return {result:'right',why:''};
+ if(x!==null&&(close(x,v.answer)||v.act&&Math.abs(x-v.answer)<=v.act.tolerance+1e-9))return {result:'right',why:''};
  return {result:'wrong',why:x===null?'':v.mistakes.find(m=>close(x,m.value))?.why??''};
 }
 // Takes questions evenly across learning goals, the least recently seen first.
@@ -124,7 +137,7 @@ export function drawClosing(bank,seen={},rng=Math.random,level=1){
 }
 // reach: the highest passed level per topic. Topics without levels count as level 1.
 export function drawExam(banks,n,seen={},rng=Math.random,reach={}){
- const topics=shuffle(banks,rng),top=b=>reach[b.lesson]??1,room=topics.map(b=>poolOf(b,top(b)).length),share=topics.map(()=>0);
+ const topics=shuffle(banks.map(b=>({...b,questions:b.questions.filter(q=>q.type!=='sketch')})),rng),top=b=>reach[b.lesson]??1,room=topics.map(b=>poolOf(b,top(b)).length),share=topics.map(()=>0);
  let left=Math.min(n,room.reduce((s,x)=>s+x,0));
  while(left)for(let i=0;i<topics.length&&left;i++)if(share[i]<room[i]){share[i]++;left--}
  return shuffle(topics.flatMap((b,i)=>pickByLevel(poolOf(b,top(b)),share[i],top(b),seen,rng)),rng).map(q=>drawItem(q,rng));
@@ -202,6 +215,6 @@ export function journalMisses(study,entries){
  return {...study,journal:[...entries,...study.journal.filter(n=>!ids.has(n.id))].slice(0,1000)};
 }
 export function journalEntry(v,answer,day){
- const given=v.kind==='number'?answer+(v.unit?' '+v.unit:''):v.options[answer].text;
+ const given=v.kind==='sketch'?sketched(v,String(answer).split(';').map(Number)):v.kind==='number'?withUnit(answer,v.unit):v.options[answer].text;
  return {id:v.id,lesson:lessonOf(v.id),date:day,error:(v.prompt+' I answered: '+given).slice(0,1000),correction:('Answer: '+rightText(v)+'. '+v.working).slice(0,1000)};
 }
