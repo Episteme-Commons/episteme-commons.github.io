@@ -1,0 +1,14 @@
+---
+import {closeHref} from '../lib/topics';
+import {checkOf,levelName} from '../lib/questions.mjs';
+// Ends a level: its check and the way on.
+const {topic,level}=Astro.props as {topic:any;level:number};
+const {size,pass}=checkOf(level),up=topic.levels.includes(level+1)?level+1:0;
+---
+<div class="level-card panel">
+ <h2>Check level {level}: {levelName(level)}</h2>
+ <p>{size} random questions. Get {pass} right to pass this level{level>1?' and all levels below it':''}. {level===1&&'This also completes the topic for your final exam.'}</p>
+ <p class="small" data-level-status data-topic={topic.id} data-level={level} hidden></p>
+ <div class="actions"><a class="button primary" href={closeHref(topic.id,level)}>Take the check</a>{up>0&&<a class="button" href={'#level-'+up}>Go on to level {up}: {levelName(up)}</a>}{level===1&&<button type="button" class="button" data-reopen={topic.id} hidden>Reopen topic</button>}</div>
+</div>
+<style>.level-card{max-width:690px;margin:2.6rem auto 0}.level-card h2{font-size:1.4rem;margin:0 0 .5rem}.level-card p{line-height:1.55}.level-card .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.9rem}</style>

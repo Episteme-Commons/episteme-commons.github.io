@@ -1,0 +1,103 @@
+// Still drawings for lessons and questions. A question names a drawing and its labels:
+// {"draw":"element","args":{"sx":"{12*a} MPa"}}. The page itself builds the SVG, so banks hold no markup.
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const INK='var(--ink)',BLUE='var(--accent)',WARM='var(--warm)',MUTED='var(--muted)';
+const n=x=>Number(x.toFixed(1));
+const line=(x1,y1,x2,y2,c=INK,w=2,extra='')=>`<path d="M${n(x1)} ${n(y1)}L${n(x2)} ${n(y2)}" stroke="${c}" stroke-width="${w}" fill="none" ${extra}/>`;
+const dash='stroke-dasharray="5 5"';
+const text=(x,y,t,anchor='middle',c=INK)=>t===undefined?'':`<text x="${n(x)}" y="${n(y)}" text-anchor="${anchor}" style="fill:${c}">${esc(t)}</text>`;
+const head=(x,y,a,c)=>`<path d="M${n(x)} ${n(y)}l${n(-10*Math.cos(a)+4.5*Math.sin(a))} ${n(-10*Math.sin(a)-4.5*Math.cos(a))}l${n(-9*Math.sin(a))} ${n(9*Math.cos(a))}Z" fill="${c}"/>`;
+const arrow=(x1,y1,x2,y2,c=BLUE,w=3)=>{const a=Math.atan2(y2-y1,x2-x1);return line(x1,y1,x2-7*Math.cos(a),y2-7*Math.sin(a),c,w)+head(x2,y2,a,c)};
+const both=(x1,y1,x2,y2,c=MUTED)=>{const a=Math.atan2(y2-y1,x2-x1);return line(x1,y1,x2,y2,c,1.3)+head(x1,y1,a+Math.PI,c)+head(x2,y2,a,c)};
+const curl=(x,y,r,from,to,c=WARM)=>{const P=d=>[x+r*Math.cos(d*Math.PI/180),y+r*Math.sin(d*Math.PI/180)],[a,b]=P(from),[p,q]=P(to),s=to>from?1:-1;
+ return `<path d="M${n(a)} ${n(b)}A${r} ${r} 0 ${Math.abs(to-from)>180?1:0} ${s>0?1:0} ${n(p)} ${n(q)}" stroke="${c}" stroke-width="3" fill="none"/>`+head(p+4*Math.cos((to+90*s)*Math.PI/180),q+4*Math.sin((to+90*s)*Math.PI/180),(to+90*s)*Math.PI/180,c)};
+const twist=(x,flip)=>flip?`<g transform="translate(0 210) scale(1 -1)">${twist(x)}</g>`:`<path d="M${x-3} 139A10 36 0 1 0 ${x-3} 71" transform="rotate(180 ${x} 105)" stroke="${WARM}" stroke-width="3" fill="none"/>`+head(x-7,75,2.5,WARM);
+const box=(x,y,w,h,extra='')=>`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2" ${extra}/>`;
+const minus=t=>/^[-−]/.test(String(t));
+const bare=t=>String(t).replace(/^[-−]/,'');
+const pathOf=(pts,c,w=2.5,extra='')=>`<path d="M${pts.map(([x,y])=>n(x)+' '+n(y)).join('L')}" stroke="${c}" stroke-width="${w}" fill="none" ${extra}/>`;
+
+const draws={
+ // A small square of material. A minus sign turns an arrow inwards. The arrow shows the direction, so its label has no sign.
+ element({sx,sy,t,cut}){
+  const x=180,y=125,h=46;let s=box(x-h,y-h,2*h,2*h);
+  if(sx!==undefined)for(const g of [1,-1])s+=minus(sx)?arrow(x+g*(h+48),y,x+g*(h+6),y):arrow(x+g*(h+6),y,x+g*(h+48),y);
+  if(sy!==undefined)for(const g of [1,-1])s+=minus(sy)?arrow(x,y+g*(h+42),x,y+g*(h+6)):arrow(x,y+g*(h+6),x,y+g*(h+42));
+  if(sx!==undefined)s+=text(x+h+54,y+5,bare(sx),'start');
+  if(sy!==undefined)s+=text(x+8,y-h-32,bare(sy),'start');
+  if(t!==undefined){const g=minus(t)?-1:1;
+   s+=arrow(x+h-9,y+g*26,x+h-9,y-g*26,WARM)+arrow(x-h+9,y-g*26,x-h+9,y+g*26,WARM)+arrow(x-g*26,y-h+9,x+g*26,y-h+9,WARM)+arrow(x+g*26,y+h-9,x-g*26,y+h-9,WARM)+text(x+h+8,y+h+16,bare(t),'start',WARM)}
+  if(cut!==undefined)s+=line(x-24,y+h+14,x+24,y-h-14,INK,2,dash)+text(x-34,y+h+30,cut,'end');
+  return {svg:s,size:[360,250],label:'A square element with its stresses'}},
+ // The slanted face A of a wedge; its normal is turned by θ from the x-axis.
+ wedge(){
+  const [ax,ay,bx,by,cx,cy]=[130,60,130,200,222,200];
+  return {svg:`<path d="M${ax} ${ay}L${bx} ${by}L${cx} ${cy}Z" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2"/>`
+   +arrow(124,130,76,130)+text(72,122,'σx','middle')+arrow(138,84,138,132,WARM)+arrow(176,206,176,248)+text(188,244,'σy','start')+arrow(200,193,156,193,WARM)+text(145,120,'τxy','start',WARM)+text(178,186,'τxy','middle',WARM)
+   +arrow(181,127,234,92)+text(240,92,'σ','start')+arrow(199,146,169,100,WARM)+text(174,92,'τ','start',WARM)+line(181,127,250,127,MUTED,1.5,dash)+text(238,118,'θ','start',MUTED)
+   +text(120,176,'A cos θ','end',MUTED)+text(166,222,'A sin θ','end',MUTED)+text(258,60,'slanted face: A','middle',MUTED),size:[360,260],label:'A wedge with its three faces and the stresses on them'}},
+ // Pulley at the free end: side view and end view.
+ pulley({arm,size='',tight,slack,shaft=''}){
+  return {svg:line(24,110,212,110,INK,9)+box(38,82,34,56)+line(30,140,80,140,INK,3)+text(55,158,'bearing')+box(196,48,22,124)+both(55,190,207,190)+line(55,164,55,198,MUTED,1)+line(207,176,207,198,MUTED,1)+text(131,208,arm)+text(130,98,shaft)
+   +`<circle cx="300" cy="100" r="46" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2"/><circle cx="300" cy="100" r="8" fill="${INK}"/>`+both(256,40,344,40)+line(254,34,254,100,MUTED,1)+line(346,34,346,100,MUTED,1)+text(300,30,size)
+   +arrow(254,100,254,176,WARM)+arrow(346,100,346,176,WARM)+text(254,196,tight)+text(346,196,slack),size:[400,220],label:'A shaft with a bearing and a pulley at its free end, seen from the side and from the end'}},
+ vessel({d,t,p,angle}){
+  let s=`<path d="M70 60H290C330 60 330 170 290 170H70C30 170 30 60 70 60Z" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="3"/>`+line(40,115,322,115,MUTED,1.5,'stroke-dasharray="10 4 2 4"')+both(92,64,92,166)+text(100,96,d,'start')+text(150,150,p,'middle')+text(180,48,t);
+  if(angle!==undefined)s+=line(165,170,262,60,WARM,4)+`<path d="M242 115A29 29 0 0 0 232 94" stroke="${INK}" stroke-width="2" fill="none"/>`+text(247,104,angle,'start')+text(256,194,'weld','middle',WARM);
+  return {svg:s,size:[360,205],label:'A closed cylinder under inner pressure'+(angle===undefined?'':' with a weld at an angle to its axis')}},
+ rosette({a,b,c}){
+  const g=(d)=>{const r=d*Math.PI/180,x=110+72*Math.cos(r),y=180-72*Math.sin(r);return `<g transform="translate(${n(x)} ${n(y)}) rotate(${-d})"><rect x="-32" y="-10" width="64" height="20" fill="${BLUE}" fill-opacity=".2" stroke="${INK}" stroke-width="2"/><path d="M-26 -5H24M-26 0H24M-26 5H24" stroke="${INK}" stroke-width="1"/></g>`};
+  return {svg:g(0)+g(45)+g(90)+text(222,186,'0°: '+a,'start')+text(192,112,'45°: '+b,'start')+text(128,74,'90°: '+c,'start'),size:[360,205],label:'Three strain gauges at 0°, 45° and 90°'}},
+ // Stress against time. hi and lo place the wave; top and low are its labels.
+ cycle({top,low,mean,hi=1,lo=0}){
+  const [H,L]=[Number(hi),Number(lo)],up=Math.max(H,0),dn=Math.min(L,0),Y=v=>30+150*(up-v)/(up-dn),p=[];
+  for(let i=0;i<=120;i++)p.push([50+i*1.9,Y((H+L)/2+(H-L)/2*Math.sin(i*Math.PI/20))]);
+  return {svg:arrow(50,205,50,12,MUTED,1.5)+arrow(50,Y(0),300,Y(0),MUTED,1.5)+text(306,Y(0)+(L>0?18:5),'time','start',MUTED)+text(56,16,'stress','start',MUTED)+line(50,Y(H),284,Y(H),MUTED,1.2,dash)+(L===0?'':line(50,Y(L),284,Y(L),MUTED,1.2,dash))+pathOf(p,BLUE)
+   +text(290,Y(H)+5,top,'start')+(L===0?text(44,Y(0)+5,'0','end'):text(290,Y(L)+5,low,'start')+text(44,Y(0)+5,'0','end'))+(mean===undefined?'':line(50,Y((H+L)/2),284,Y((H+L)/2),WARM,1.5,dash)+text(290,Y((H+L)/2)+(Math.abs(H+L)<.01?-6:5),mean,'start',WARM)),size:[390,215],label:'Stress that goes up and down with time'}},
+ // Straight S-N line on log-log paper.
+ sn({s1,s2,n1='10³',n2='10⁶',ask}){
+  const x=v=>90+v*62;let s=arrow(60,190,60,18,MUTED,1.5)+arrow(60,190,340,190,MUTED,1.5)+text(66,22,'amplitude (log)','start',MUTED)+text(338,232,'cycles (log)','end',MUTED)
+   +line(x(0),50,x(3),140,BLUE,3)+line(x(3),140,320,140,BLUE,3)+line(x(0),50,x(0),190,MUTED,1.2,dash)+line(x(3),140,x(3),190,MUTED,1.2,dash)+text(x(0),208,n1)+text(x(3),208,n2)+text(x(0)+8,46,s1,'start')+text(x(3)+6,130,s2,'start');
+  if(ask!==undefined){const k=Math.log10(1)+Number(ask)-3;s+=line(x(k),50+30*k,x(k),190,WARM,1.5,dash)+`<circle cx="${n(x(k))}" cy="${n(50+30*k)}" r="5" fill="${WARM}"/>`+text(x(k)+10,46+30*k,'?','start',WARM)}
+  return {svg:s,size:[360,240],label:'A straight S-N line that becomes level'}},
+ // A round bar: pull P, bending M, torque T; d is its diameter, d2 the inner one.
+ bar({P,M,T,d,d2,p}){
+  let s=box(90,80,180,50)+`<ellipse cx="270" cy="105" rx="11" ry="25" fill="${BLUE}" fill-opacity=".3" stroke="${INK}" stroke-width="2"/>`;
+  if(d2!==undefined)s+=`<ellipse cx="270" cy="105" rx="5" ry="12" fill="var(--paper)" stroke="${INK}" stroke-width="1.5"/>`+text(180,170,'inside '+d2);
+  if(P!==undefined)s+=arrow(284,105,334,105)+arrow(86,105,34,105)+text(338,110,P,'start');
+  if(T!==undefined)s+=twist(300)+twist(64,true)+text(P===undefined?(M===undefined?318:332):300,P===undefined?110:164,T,P===undefined?'start':'middle',WARM);
+  if(M!==undefined)s+=curl(100,105,62,215,145,BLUE)+curl(260,105,62,-35,35,BLUE)+text(290,34,M,'start',BLUE);
+  if(d!==undefined)s+=both(120,82,120,128)+text(128,110,d,'start');
+  if(p!==undefined)s+=text(180,60,p);
+  return {svg:s,size:[400,190],label:'A round bar with its loads'}},
+ // Yield limits in the σ₁-σ₂ plane. Points are given as fractions of the yield stress.
+ envelope({x,y,name}){
+  const X=v=>170+v*92,Y=v=>140-v*92,e=[];for(let i=0;i<=72;i++){const a=i*Math.PI/36,u=Math.SQRT2*Math.cos(a),v=Math.sqrt(2/3)*Math.sin(a);e.push([X((u-v)/Math.SQRT2),Y((u+v)/Math.SQRT2)])}
+  let s=arrow(40,140,312,140,MUTED,1.5)+arrow(170,264,170,14,MUTED,1.5)+text(316,132,'σ₁','start',MUTED)+text(178,20,'σ₂','start',MUTED)+pathOf(e,BLUE,3)+pathOf([[1,0],[1,1],[0,1],[-1,0],[-1,-1],[0,-1],[1,0]].map(([u,v])=>[X(u),Y(v)]),WARM,2.5)
+   +line(X(-.75),Y(.75),X(.75),Y(-.75),MUTED,1.2,dash)+text(X(.78),Y(-.86),'pure shear','start',MUTED)+text(X(1)+6,Y(1)+4,'Mises','start',BLUE)+text(X(-.5)-14,Y(.5)-4,'Tresca','end',WARM)+text(X(1)+8,Y(0)+18,'yield','start',MUTED);
+  if(x!==undefined)s+=`<circle cx="${n(X(+x))}" cy="${n(Y(+y))}" r="6" fill="${INK}"/>`+text(X(+x)+10,Y(+y)-8,name,'start');
+  return {svg:s,size:[360,275],label:'The ellipse of von Mises around the hexagon of Tresca'}},
+ // Mean stress against amplitude with three limit lines.
+ goodman({x,y,name}={}){
+  const X=v=>60+v*240,Y=v=>190-v*150,g=[];for(let i=0;i<=40;i++)g.push([X(i/40),Y(1-(i/40)**2)]);
+  let s=arrow(60,190,335,190,MUTED,1.5)+arrow(60,190,60,18,MUTED,1.5)+text(336,230,'mean σₘ','end',MUTED)+text(68,24,'amplitude σₐ','start',MUTED)+text(54,Y(1)+5,'Sₑ','end')+text(X(1),212-4,'Sᵤ')+text(X(.62),208,'Sᵧ')+pathOf(g,MUTED,2.5,dash)+line(X(0),Y(1),X(1),Y(0),BLUE,3)+line(X(0),Y(1),X(.62),Y(0),WARM,3)+text(336,30,'Gerber','end',MUTED)+text(336,48,'Goodman','end',BLUE)+text(336,66,'Soderberg','end',WARM);
+  if(x!==undefined)s+=line(X(0),Y(0),X(+x),Y(+y),INK,1.5)+`<circle cx="${n(X(+x))}" cy="${n(Y(+y))}" r="6" fill="${INK}"/>`+text(X(+x)+10,Y(+y)+4,name,'start');
+  return {svg:s,size:[360,240],label:'Three limit lines for amplitude and mean stress'}},
+ crack({s,a,edge}){
+  let g=box(110,50,140,130);for(const x of [130,180,230])g+=arrow(x,46,x,14)+arrow(x,184,x,216);
+  g+=edge===undefined?`<path d="M150 115Q180 107 210 115Q180 123 150 115Z" fill="${WARM}"/>`+both(150,136,210,136)+text(180,154,a):`<path d="M110 109L160 115L110 121Z" fill="${WARM}"/>`+both(110,136,160,136)+text(135,154,a);
+  return {svg:g+text(262,34,s,'start'),size:[360,230],label:'A plate with a '+(edge===undefined?'crack in its middle':'crack at its edge')+', pulled at both ends'}},
+ // Three circles for the principal stresses, given as numbers for the scale and labels.
+ circles({a,b,c,la,lb,lc}){
+  const v=[+a,+b,+c],lo=Math.min(...v,0),hi=Math.max(...v,0),k=270/(hi-lo),X=t=>45+(t-lo)*k,y=120,R=(p,q,col,w)=>`<circle cx="${n((X(p)+X(q))/2)}" cy="${y}" r="${n(Math.abs(X(p)-X(q))/2)}" fill="${col}" fill-opacity=".08" stroke="${col}" stroke-width="${w}"/>`;
+  const f=Math.min(1,100/((Math.max(...v)-Math.min(...v))*k/2));
+  return {svg:`<g transform="translate(${n(180*(1-f))} ${n(120*(1-f))}) scale(${n(f*100)/100})">`+R(v[0],v[2],WARM,3)+R(v[0],v[1],BLUE,2.5)+R(v[1],v[2],BLUE,2.5)+'</g>'+line(20,y,340,y,MUTED,1.5)+text(345,y-8,'σ','end',MUTED)+[[a,la],[b,lb],[c,lc]].map(([q,l])=>{const x=180+(X(+q)-180)*f,i=+q===Math.max(...v)?1:+q===Math.min(...v)?-1:0;return `<circle cx="${n(x)}" cy="${y}" r="4" fill="${INK}"/>`+text(x+(i||1)*7,y+(i?20:-9),l,i<0?'end':'start')}).join(''),size:[360,245],label:'Three Mohr circles'}}
+};
+export const drawingNames=Object.keys(draws);
+export function drawing({draw,args={}}){
+ if(!Object.hasOwn(draws,draw))throw new Error('Unknown drawing: '+draw);
+ const plain=Object.fromEntries(Object.entries(args).map(([k,v])=>[k,/^−[\d.]+$/.test(String(v))&&['hi','lo','x','y'].includes(k)?String(v).replace('−','-'):v]));
+ const d=draws[draw](plain),labels=Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
+ const label=d.label+(labels.length?'. Labels: '+labels.join(', ')+'.':'.');
+ return `<svg viewBox="0 0 ${d.size[0]} ${d.size[1]}" role="img" aria-label="${esc(label)}" class="drawing" style="max-width:${d.size[0]*1.15}px">${d.svg}</svg>`;
+}

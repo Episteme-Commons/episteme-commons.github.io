@@ -1,5 +1,6 @@
-// Draws one question and, once marked, its answer and working. Text only, so nothing is parsed as HTML.
+// Draws one question and, once marked, its answer and working. Only the site's own drawings are parsed as markup.
 import {rightText} from './questions.mjs';
+import {drawing} from './diagrams.mjs';
 type View=any;type Answer=number|string|null;
 const el=(tag:string,cls='',text='')=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 export const letters=['A','B','C','D'];
@@ -8,6 +9,7 @@ export function drawQuestion(v:View,name:string,answer:Answer,change:(a:Answer)=
  const field=el('fieldset') as HTMLFieldSetElement,legend=el('legend');
  if(head)legend.append(el('span','q-head',head));
  legend.append(el('span','q-prompt',v.prompt));field.append(legend);
+ if(v.figure){const f=el('div','q-figure');f.innerHTML=drawing(v.figure);field.append(f)}
  if(v.kind==='number'){
   const row=el('div','q-number'),label=el('label','',v.unit?'Your answer in '+v.unit:'Your answer') as HTMLLabelElement;
   const input=el('input','field') as HTMLInputElement,id=name+'-n';

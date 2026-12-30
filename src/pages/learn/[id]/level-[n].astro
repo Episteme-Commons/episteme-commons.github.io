@@ -1,0 +1,6 @@
+---
+import LevelCheck from '../../../components/LevelCheck.astro';
+import {topics} from '../../../lib/topics';
+export function getStaticPaths(){return topics.flatMap((topic,i)=>topic.levels.filter((n:number)=>n>1).map((n:number)=>({params:{id:topic.id.toLowerCase(),n:String(n)},props:{topic,next:topics[i+1]??null,level:n}})))}
+---
+<LevelCheck {...Astro.props}/>

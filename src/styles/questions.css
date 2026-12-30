@@ -17,3 +17,4 @@
 .q-answer{margin-top:1rem;font:1rem/1.6 var(--sans);overflow-wrap:anywhere}.q-answer p{margin:0 0 .55rem;line-height:1.6}.q-verdict{font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
 .actions button:disabled{color:var(--muted);background:var(--paper);border-color:var(--line)}
+.drawing{display:block;width:100%;height:auto;margin:.2rem 0 .8rem}.drawing text{font:14px var(--sans)}

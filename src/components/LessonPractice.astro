@@ -3,10 +3,11 @@ import RecallCard from './RecallCard.astro';
 type OutcomeItem={id:string;action:string;level:string};
 type Exercise={id:string;prompt:string;hints:string[];solution:string;outcome_ids:string[]};
 type Recall={id:string;prompt:string;answer:string;outcome_ids:string[]};
-const {exercises,recall,oral,outcomes}=Astro.props as {exercises:Exercise[];recall:Recall[];oral:string;outcomes:OutcomeItem[]};
+// part: 'base' and 'oral' sit inside a level; otherwise each section is its own step.
+const {exercises,recall,oral,outcomes,part}=Astro.props as {part?:'base'|'oral';exercises:Exercise[];recall:Recall[];oral:string;outcomes:OutcomeItem[]};
 const levels = (ids:string[])=>outcomes.filter(o=>ids.includes(o.id)).map(o=>o.level).join(', ');
 ---
-<section data-step class="practice" id="exercises">
+{part!=='oral'&&<><section data-step={part?undefined:''} class="practice" id="exercises">
  <h2>Independent exercises</h2>
  <p class="muted">Try your answer here or on paper. Use a hint if you get stuck. Compare your reasoning with the solution.</p>
  {exercises.map((e,i)=><div class="exercise" data-exercise={e.id}>
@@ -16,17 +17,17 @@ const levels = (ids:string[])=>outcomes.filter(o=>ids.includes(o.id)).map(o=>o.l
   {e.hints.map((h,n)=><details class="reveal"><summary>Hint {n+1}</summary><p>{h}</p></details>)}
   <details class="reveal solution" data-solution><summary>Reveal model solution and mastery check</summary><p>{e.solution}</p></details>
  </div>)}
-<a class="button primary" href="#recall">Recall from memory →</a>
+{!part&&<a class="button primary" href="#recall">Recall from memory →</a>}
 </section>
-<section data-step class="practice" id="recall">
+<section data-step={part?undefined:''} class="practice" id="recall">
  <h2>Retrieval practice</h2><p class="muted">Answer aloud or write from memory before revealing the answer. Use Again or Remembered after revealing; the next review appears on your study desk.</p>
  <ol class="recall-list">{recall.map(q=><li data-recall={q.id}><RecallCard q={q}/></li>)}</ol>
-<a class="button primary" href="#oral">Try the interview →</a>
-</section>
-<section data-step class="practice" id="oral">
+{!part&&<a class="button primary" href="#oral">Try the interview →</a>}
+</section></>}
+{part!=='base'&&<section data-step={part?undefined:''} class="practice" id="oral">
  <h2>Oral interview challenge</h2><p>{oral}</p>
  <p class="small muted">If your explanation is incomplete, record the missing reasoning in your own notes and retry tomorrow. A self-check is not an expert assessment.</p>
-</section>
+</section>}
 <script>
  for(const box of document.querySelectorAll<HTMLTextAreaElement>('[data-answer-draft]')){
    const key='episteme.draft.'+box.id;

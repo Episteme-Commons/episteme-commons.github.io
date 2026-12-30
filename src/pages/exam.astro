@@ -9,6 +9,7 @@ import {EXAM} from '../lib/questions.mjs';
  <Runner kind="exam" topics={topics}>
   <h1>Final exam</h1>
   <p class="lead">Take it whenever you want. Questions are drawn at random and evenly from the topics you have completed.</p>
+  <p>Where a topic has levels, you get questions from the levels you have passed. Most are at level 3, GATE and BARC, once you have passed it.</p>
   <dl class="rules"><div><dt>Right</dt><dd>+{EXAM.correct}</dd></div><div><dt>Wrong</dt><dd>−{Math.abs(EXAM.wrong)}</dd></div><div><dt>Blank</dt><dd>{EXAM.blank}</dd></div></dl>
   <p class="small muted">The marking and the pace of {EXAM.seconds} seconds a question follow the <a href="https://www.barc.gov.in/careers/barc_ts_OCES_DGFS_brochure.pdf">BARC OCES/DGFS brochure</a>. Every question has four choices. These are original questions, not past exam questions.</p>
   <div data-no-topics hidden>

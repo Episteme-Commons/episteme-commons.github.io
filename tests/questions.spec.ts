@@ -83,6 +83,23 @@ test('a topic: fail, get new questions, pass, retry misses, sit the exam',async(
  await expect(page.locator('[data-extra]')).toContainText('3 marks');await expect(page.locator('[data-weak] tbody tr')).toHaveCount(1);
  await page.goto('/exam/');await page.getByRole('button',{name:/15 out of 30/}).click();await expect(page.locator('[data-result] h1')).toHaveText('15 out of 30');
 });
+test('levels: skip ahead by a check, then the exam reaches that level',async({page})=>{
+ await page.goto('/learn/e03-11/#level-3');await expect(page.locator('#level-3')).toBeVisible();await expect(page.locator('#lesson')).toBeHidden();
+ await expect(page.locator('.step-nav [aria-current]')).toContainText('GATE and BARC');await expect(page.locator('#level-3 .drawing').first()).toBeVisible();
+ await page.locator('#level-3 .level-card').getByRole('link',{name:'Take the check'}).click();await expect(page).toHaveURL(/level-3\/$/);
+ await page.getByRole('button',{name:'Start'}).click();const items=(await record(page)).closings['E03-11.L3'].active.items;expect(items).toHaveLength(5);
+ for(const i of items)expect(find(i.id).level).toBe(3);
+ await answer(page,'rrrrw');await expect(page.locator('[data-summary]')).toContainText('Level 3 passed');expect((await study(page)).completed).toEqual(['E03-11']);
+ await page.getByRole('link',{name:/^Next: Level 4/}).click();await expect(page.locator('.level-number.passed')).toHaveCount(3);await expect(page.locator('#level-4')).toBeVisible();
+ await page.goto('/study/');await expect(page.locator('[data-progress-id="E03-11"] [data-progress-status]')).toHaveText('Level 3 of 4');
+ await page.goto('/exam/');await expect(page.locator('[data-topics] li')).toContainText('up to level 3');await page.getByText('20 questions').click();await page.getByRole('button',{name:'Start the clock'}).click();
+ const levels=(await record(page)).exam.items.map((i:any)=>find(i.id).level??1);expect(Math.max(...levels)).toBe(3);
+});
+for(const theme of ['light','dark'])for(const width of [375,1280])test('levels are accessible '+theme+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:812});await page.addInitScript(t=>localStorage.setItem('episteme.theme',t),theme);
+ for(const n of [2,3,4]){await page.goto('/study/');await page.goto('/learn/e03-11/#level-'+n);await page.evaluate(()=>document.fonts.ready);await clean(page)}
+ await page.goto('/learn/e03-11/level-3/');await clean(page);
+});
 test('exam draws evenly from completed topics and submits itself',async({page})=>{
  await complete(page);await page.clock.install({time:new Date('2027-01-05T09:00:00')});
  await page.goto('/exam/');await page.getByText('100 questions').click();await page.getByRole('button',{name:'Start the clock'}).click();

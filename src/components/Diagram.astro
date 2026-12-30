@@ -1,0 +1,7 @@
+---
+import '../styles/questions.css';
+import {drawing} from '../lib/diagrams.mjs';
+const {draw,args={},caption}=Astro.props as {draw:string;args?:Record<string,string|number>;caption?:string};
+---
+<figure class="diagram"><Fragment set:html={drawing({draw,args})}/>{caption&&<figcaption>{caption}</figcaption>}</figure>
+<style>.diagram{margin:1.4rem 0}.diagram figcaption{font:.92rem/1.5 var(--sans);color:var(--muted);margin-top:.4rem}</style>

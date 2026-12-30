@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as Q from '../src/lib/questions.mjs';
+import {drawing,drawingNames} from '../src/lib/diagrams.mjs';
 import {emptyStudy,addNote,validateStudy} from '../src/lib/study.mjs';
 const dir=new URL('../curriculum/questions/',import.meta.url);
 const banks=fs.readdirSync(dir).map(f=>JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')));
@@ -24,6 +25,7 @@ test('every question renders for every combination of its numbers, both ways',()
   for(const vars of rows)for(const asChoice of [false,true]){
    const v=Q.view(q,{id:q.id,vars,order:[3,1,0,2]},asChoice);n++;
    assert.doesNotMatch([v.prompt,v.working,...(v.options??v.mistakes).map(o=>(o.text??'')+o.why)].join(),/[{}]|NaN/,q.id);
+   if(q.figure){const svg=drawing(v.figure);assert.ok(drawingNames.includes(v.figure.draw));assert.doesNotMatch(svg,/NaN|undefined|[{}]/,q.id);assert.match(svg,/aria-label="[^"]{15,}"/)}
    if(v.kind==='choice'){
     assert.equal(v.options.length,4);assert.equal(new Set(v.options.map(o=>o.text)).size,4,q.id+vars);assert.equal(v.options.filter(o=>o.right).length,1);
     v.options.forEach((o,i)=>assert.equal(Q.mark(v,i).result,o.right?'right':'wrong'));
@@ -54,10 +56,30 @@ test('exam: even split, no repeats, least recently seen first, capped by the ban
  const first=Q.drawExam(banks,50,{},seeded(3)),seen=Object.fromEntries(first.map(i=>[i.id,9]));
  const again=Q.drawExam(banks,50,seen,seeded(4));assert.ok(again.filter(i=>seen[i.id]).length<=6);
 });
-test('harder tier: seven of ten in a closing set, about 70% in an exam, roots and rounding',()=>{
- const bank=banks.find(b=>b.questions.some(q=>q.level==='gate')),hard=items=>items.filter(i=>Q.findQuestion(banks,i.id).level==='gate').length;
- for(let s=1;s<40;s++)assert.equal(hard(Q.drawClosing(bank,{},seeded(s))),7);
- let n=0;for(let s=1;s<=200;s++)n+=hard(Q.drawExam([bank,...banks.filter(b=>b!==bank).slice(0,9)],10,{},seeded(s*977)));assert.ok(n>110&&n<170,String(n));
+const levelled=banks.filter(b=>Q.levelsIn(b).length>1),levelAt=i=>Q.levelOf(Q.findQuestion(banks,i.id));
+test('levels: each check draws only from its level, all goals, and a retake shares none',()=>{
+ assert.ok(levelled.length);
+ for(const bank of levelled)for(const n of Q.levelsIn(bank))for(let s=1;s<20;s++){
+  const {size}=Q.checkOf(n),a=Q.drawClosing(bank,{},seeded(s),n);
+  assert.equal(new Set(a.map(i=>i.id)).size,size);assert.ok(a.every(i=>levelAt(i)===n));assert.equal(new Set(goalsOf(bank,a)).size,3);
+  const b=Q.drawClosing(bank,Object.fromEntries(a.map(i=>[i.id,5])),seeded(s+50),n);assert.equal(b.filter(i=>a.some(x=>x.id===i.id)).length,0,bank.lesson+n);
+ }
+});
+test('exam draws only from passed levels, mostly level 3 once it is passed',()=>{
+ const bank=levelled[0],others=banks.filter(b=>b!==bank).slice(0,3);
+ for(const top of [1,2,3,4]){
+  const n=[0,0,0,0,0];for(let s=1;s<=100;s++)for(const i of Q.drawExam([bank,...others],20,{},seeded(s*977),{[bank.lesson]:top}))if(Q.lessonOf(i.id)===bank.lesson)n[levelAt(i)]++;
+  assert.equal(n.reduce((a,b)=>a+b),500);assert.ok(n.slice(top+1).every(x=>x===0),String(n));if(top>2)assert.ok(n[3]/500>.42&&n[3]>=Math.max(...n),String(n));
+ }
+ assert.equal(Q.drawExam([bank],200,{},seeded(3),{[bank.lesson]:4}).length,Q.poolOf(bank).length);
+});
+test('levels: a higher check covers the lower ones; a completed topic keeps level 1',()=>{
+ const id=levelled[0].lesson,items=Q.drawClosing(levelled[0],{},seeded(1),3),key=Q.checkKey(id,3),r=n=>items.map((_,i)=>i<n?'right':'wrong');
+ let s=Q.emptyRecord();assert.equal(Q.reachOf(s,[],id),0);assert.equal(Q.reachOf(s,[id],id),1);
+ s=Q.finishClosing(Q.startClosing(s,key,items,1),key,r(3),2,21000);assert.equal(Q.reachOf(s,[id],id),1);
+ s=Q.finishClosing(Q.startClosing(s,key,items,3),key,r(4),4,21000);assert.equal(Q.reachOf(s,[id],id),3);assert.equal(Q.reachOf(s,[],id),0);assert.ok(Q.validateRecord(s));
+});
+test('roots and rounding',()=>{
  assert.ok(Math.abs(Q.evaluate('2*sqrt(a^2+9)*pi',{a:4})-10*Math.PI)<1e-9);assert.throws(()=>Q.evaluate('sqrt 4'));assert.throws(()=>Q.evaluate('sqrt(0-1)'));
  assert.equal(Q.fill('{a/3|1} and {a}',{a:10}),'3.3 and 10');
 });
