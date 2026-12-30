@@ -1,0 +1,57 @@
+---
+minutes: 75
+goals:
+  - Calculate draught and loops that run by themselves.
+  - Scale h with ΔT, height and angle.
+  - Treat gaps, cavities and mixed flow.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Gaps between two walls
+
+Still air insulates well: h = k/L. A wider gap is better, until the air starts to turn in circles.
+
+<Diagram draw="plot" args={{f:'25/x / 1.4',names:'still air / moving air',xmin:'5',xmax:'30',ymax:'5',xl:'gap in mm',yl:'h in W/(m²·K)'}} />
+
+<Ask id="E06-06.q44" />
+
+**Heated from below:** the air moves from Ra = 1708 on. **Heated from above:** it stays calm.
+
+### How h changes
+
+| | laminar | turbulent |
+| --- | --- | --- |
+| with ΔT | ΔT^(1/4) | ΔT^(1/3) |
+| with height | L^(−1/4) | not at all |
+| q | ΔT^(5/4) | ΔT^(4/3) |
+
+Short pieces with a sideways step have new thin layers.
+
+<Ask id="E06-06.q45" />
+
+**Inclined plates:** use g·cos θ, with θ from the vertical.
+
+### Draught and loops
+
+A column of height H with lighter fluid gives
+
+<Math tex={String.raw`\Delta p=(\rho_{cold}-\rho_{hot})\,g\,H`} display={true}/>
+
+In a steady state, it equals the friction K·V².
+
+**Example 1.** Chimney 30 m, gas 200 °C, air 10 °C with 1.25 kg/m³. ρ_gas = 1.25 × 283/473 = 0.748. Δp = 0.502 × 9.81 × 30 = **148 Pa**.
+
+**With a given power P:** ΔT ~ P/V, so V³ ~ P. Eight times the power gives twice the flow.
+
+### Both kinds of flow
+
+If both flows go in the same direction: Nu³ = Nu_F³ + Nu_N³. If they act against each other, take the difference.
+
+### Exam traps
+
+- Properties at the film temperature, β = 1/T_film for gases.
+- L for a level plate is A/P: for a square a/4.
+- Turbulent: h does not depend on L. Questions like to ask this.
+- The formula gives Nu < 1 for a gap: then Nu = 1.

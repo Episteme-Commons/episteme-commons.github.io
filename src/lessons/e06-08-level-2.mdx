@@ -1,0 +1,66 @@
+---
+minutes: 60
+goals:
+  - Close the energy balance and find outlet temperatures.
+  - Use the LMTD for area and heat.
+  - Use NTU and effectiveness when outlets are unknown.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two streams, one heat
+
+<Math tex={String.raw`Q=C_h(T_{h,in}-T_{h,out})=C_c(T_{c,out}-T_{c,in}),\qquad C=\dot m\,c`} display={true}/>
+
+The stream with the smaller C changes its temperature more.
+
+<Ask id="E06-08.q31" />
+
+### Counterflow or parallel flow
+
+<Diagram draw="swap" args={{h:'95 45',c:'15 55',names:'oil / water',max:'95'}} />
+
+In counterflow, the cold outlet meets the hot inlet. So the cold stream can leave warmer than the hot one.
+
+<Diagram draw="swap" args={{h:'95 60',c:'15 50',flow:'parallel',names:'oil / water',max:'95'}} />
+
+In parallel flow, both get close to one common temperature.
+
+<Ask id="E06-08.q33" />
+
+### The mean difference
+
+The difference changes along the wall. Its true mean is
+
+<Math tex={String.raw`\Delta T_{lm}=\frac{\Delta T_1-\Delta T_2}{\ln(\Delta T_1/\Delta T_2)},\qquad Q=U\,A\,F\,\Delta T_{lm}`} display={true}/>
+
+ΔT₁ and ΔT₂ are the differences **at the two ends**. F = 1 for pure counterflow and when one fluid boils or condenses.
+
+**Example 1.** Counterflow, hot 95 → 45, cold 15 → 55 °C. Ends: 40 and 30 K. LMTD = 10/ln(4/3) = **34.8 K**. With U = 500 and Q = 100 kW: A = 5.75 m².
+
+### When the outlets are unknown
+
+1. C_min and C_r = C_min/C_max.
+2. NTU = UA/C_min.
+3. ε from the formula or chart.
+4. Q = ε·C_min·(T_h,in − T_c,in).
+
+| Case | ε |
+| --- | --- |
+| C_r = 0 | 1 − e^(−NTU) |
+| counterflow, C_r = 1 | NTU/(1 + NTU) |
+| parallel, C_r = 1 | (1 − e^(−2·NTU))/2 |
+
+<Ask id="E06-08.q32" />
+
+### Dirt
+
+Each layer of dirt adds a resistance: 1/U = 1/U_clean + R_f.
+
+### Common mistakes
+
+- Inlet minus outlet of one stream taken as ΔT₁.
+- The ends of parallel flow used for counterflow.
+- C_max in Q_max. The smaller stream sets the limit.
+- F > 1. It is never above 1.

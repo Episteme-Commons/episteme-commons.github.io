@@ -1,0 +1,59 @@
+---
+minutes: 60
+goals:
+  - Explain boiling safety in reactors.
+  - Judge ways to raise the critical flux.
+  - Explain condensers with air, heat pipes and floods.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Boiling and the chain reaction
+
+Water slows neutrons down. Bubbles take water away, so the power falls. This brakes a boiling water reactor by itself. But a sudden rise of pressure makes bubbles collapse, and the power jumps.
+
+<Ask id="E06-09.q56" />
+
+### The distance to burnout
+
+Two different ends of good cooling:
+
+- **PWR:** a film of steam covers the wall although much water is there. One watches the ratio critical flux/real flux.
+- **BWR:** the film of water dries out. One watches the critical power of the bundle.
+
+The hottest place decides, not the mean.
+
+<Diagram draw="boil" args={{mark:'10 normal work / 30 limit'}} />
+
+<Ask id="E06-09.q57" />
+
+### More critical flux
+
+| Way | Why it works |
+| --- | --- |
+| colder water | bubbles collapse, more water arrives |
+| fast or twisted flow | throws water to the wall |
+| porous layer | pulls water to dry spots |
+| fins and pins | more surface |
+
+The targets of fusion devices need 10 MW/m². They use all four.
+
+### Flooding a hot core
+
+Water comes from below. In front of the water, steam with drops cools a little. At the front, the tube gets wet again, once it falls below about 400 °C. At 30 mm/s, 3.7 m take two minutes.
+
+### Condensers with air
+
+Air lowers the partial pressure of steam, so it condenses at a lower temperature. It also forms a layer at the tubes. A pump takes it out at the coldest place.
+
+**Heat pipe:** boil, flow, condense, return through a wick. Limits: the wick, the speed of sound, boiling in the wick.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why is burnout less dangerous with a steam heated wall?** The wall temperature is given. Past the peak, the flux falls.
+2. **Why must melt never meet closed-in water?** The melt breaks into drops and gives its heat within milliseconds.
+3. **Why does a kettle sing before it boils?** Bubbles rise into colder water and collapse.
+4. **What is the best h you can think of?** Drop condensation of clean steam, with some 100 000 W/(m²·K).

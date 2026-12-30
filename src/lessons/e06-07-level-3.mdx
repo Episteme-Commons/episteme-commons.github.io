@@ -1,0 +1,55 @@
+---
+minutes: 75
+goals:
+  - Balance sun, heat radiation and air.
+  - Use crossed strings and rules for closed spaces.
+  - Draw the network of resistances for gray surfaces and shields.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Balance with the sun
+
+What a plate takes up from the sun, it must give away: α·I = ε·σ·T⁴ + h·(T − T_air).
+
+<Diagram draw="plot" args={{f:'5.67*(x/100)*(x/100)*(x/100)*(x/100) / 800',names:'sent out / taken up',xmin:'200',xmax:'450',ymax:'2000',xl:'temperature in K',yl:'heat flux in W/m²'}} />
+
+<Ask id="E06-07.q44" />
+
+**Selective surfaces:** α/ε decides. Collector: α = 0.95, ε = 0.1. White roof: α = 0.2, ε = 0.9.
+
+### More view factors
+
+**Long shapes, crossed strings:** F₁₂ = (crossed − straight)/(2·L₁).
+
+**Three flat sides of a long duct:** F₁₂ = (L₁ + L₂ − L₃)/(2·L₁).
+
+**A cavity seen from outside:** its opening counts like a flat surface. A small opening is nearly black.
+
+**Example 1.** Half pipe with a flat cover: F(cover → pipe) = 1. F(pipe → cover) = 2r/(πr) = 0.637. F(pipe → itself) = **0.363**.
+
+### The network
+
+Each gray surface has a resistance (1 − ε)/(εA). Between two surfaces lies 1/(A₁F₁₂).
+
+<Math tex={String.raw`Q=\frac{\sigma(T_1^4-T_2^4)}{\frac{1-\varepsilon_1}{\varepsilon_1A_1}+\frac1{A_1F_{12}}+\frac{1-\varepsilon_2}{\varepsilon_2A_2}}`} display={true}/>
+
+- Long pipes or balls, one in the other: 1/ε₁ + (A₁/A₂)(1/ε₂ − 1) for A₁.
+- A shield adds two surface resistances and one gap.
+- An insulated surface passes no net heat: its ε does not matter.
+
+<Ask id="E06-07.q45" />
+
+**Example 2.** Plates with ε = 0.8: sum 1.5. With a shield of ε = 0.05: 2 × (1.25 + 20 − 1) = 40.5. The heat falls to 1/27.
+
+### A sensor among hot or cold walls
+
+h·(T_gas − T) = ε·σ·(T⁴ − T_wall⁴). The reading lies between gas and wall. In a furnace, this error can be 100 K.
+
+### Exam traps
+
+- Read which area the answer belongs to.
+- Shields of other ε: do not use 1/(N + 1).
+- "Large parallel plates" means F = 1.
+- Reradiating surface: J = E_b, but its temperature is not given.

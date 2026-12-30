@@ -1,0 +1,65 @@
+---
+minutes: 60
+goals:
+  - Use σT⁴, emissivity and the law of the peak.
+  - Find view factors with three simple rules.
+  - Calculate the exchange between plates and in a room.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What a surface sends out
+
+<Math tex={String.raw`E=\varepsilon\,\sigma\,T^4,\qquad \sigma=5.67\times10^{-8},\qquad \lambda_{max}T=2898\ \mu m\,K`} display={true}/>
+
+A handy form: E_b = 5.67·(T/100)⁴ W/m².
+
+| T | E_b in kW/m² | Peak |
+| --- | --- | --- |
+| 300 K | 0.46 | 9.7 µm |
+| 1000 K | 56.7 | 2.9 µm |
+| 5800 K | 64 000 | 0.5 µm |
+
+<Ask id="E06-07.q32" />
+
+**Good receivers are good senders** at the same wavelength (Kirchhoff). For sunlight and for heat radiation, the same paint can behave differently.
+
+### Who sees whom?
+
+F₁₂ is the share of the radiation from 1 that arrives at 2.
+
+1. **Sum:** in a closed space, ΣF = 1.
+2. **Exchange:** A₁·F₁₂ = A₂·F₂₁.
+3. **Itself:** F₁₁ = 0 for flat and outward bent surfaces.
+
+<Diagram draw="disc" args={{R:'0.5',h:'0.6',max:'1.2'}} />
+
+For a small plate below a disc, F = R²/(R² + h²).
+
+<Ask id="E06-07.q31" />
+
+**Example 1.** Ball in a ball, r₁ = 1, r₂ = 3. F₁₂ = 1. F₂₁ = 1/9. F₂₂ = 8/9.
+
+### The exchange
+
+Both surfaces send, and both throw a part back.
+
+| Case | q for each m² of surface 1 |
+| --- | --- |
+| black surfaces | F₁₂·σ(T₁⁴ − T₂⁴) |
+| two large plates | σ(T₁⁴ − T₂⁴)/(1/ε₁ + 1/ε₂ − 1) |
+| small body in a large room | ε₁·σ(T₁⁴ − T₂⁴) |
+
+<Ask id="E06-07.q33" />
+
+**Shields:** N thin sheets with the same ε as the plates cut the heat to 1/(N + 1).
+
+**Example 2.** Plates with 600 and 300 K, ε = 0.5. The sum is 3. q = 5.67 × (1296 − 81)/3 = **2.3 kW/m²**. One shield with ε = 0.5 halves it.
+
+### Common mistakes
+
+- °C in T⁴.
+- (T₁ − T₂)⁴ in place of T₁⁴ − T₂⁴.
+- F₁₂ = F₂₁ for different areas.
+- The ε of the room used for a small body. Only its own ε counts.

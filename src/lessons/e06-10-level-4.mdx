@@ -1,0 +1,51 @@
+---
+minutes: 60
+goals:
+  - Explain hydrogen, tritium and corrosion in plants.
+  - Calculate water losses of cooling towers.
+  - Use evaporation in shields, dryers and houses.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Hydrogen in a closed building
+
+Hot zirconium and steam make hydrogen. It is light, gathers under the roof and burns from 4% in air. From about 13 to 18%, the flame can turn into a detonation.
+
+Answers of the engineers: inert gas in small containments, plates with platinum that burn it without a flame, fans, filtered release.
+
+<Ask id="E06-10.q56" />
+
+**Tritium** moves through hot steel. A thin oxide layer can cut this 100 times, until it cracks.
+
+### Cooling towers
+
+The limit is the wet-bulb temperature, not the air temperature. About 80% of the heat leaves as vapour.
+
+<Ask id="E06-10.q57" />
+
+**Rule:** 1 GW of waste heat evaporates about 330 kg of water each second. The salt stays behind, so some water must be drained.
+
+<Diagram draw="plot" args={{f:'x*0.8/2.43',names:'water lost',xmin:'0',xmax:'2000',ymax:'700',xl:'waste heat in MW',yl:'water lost in kg/s'}} />
+
+### Walls that dissolve
+
+In fast, whirling water, the protecting oxide of steel is carried off. The wall gets thin behind plates, bends and valves. Counter-measures: some chromium, a higher pH, regular measuring of the wall.
+
+### Sweating on purpose
+
+Gas that leaves the wall pushes the hot layer away. h falls by the factor ln(1 + B)/B. Heat shields of capsules char and give off gas. Turbine blades blow air through holes.
+
+### Vapour in walls and pipes
+
+Vapour goes from the side with the higher vapour pressure to the lower. So the tight layer belongs on the **warm** side: inside in a cold winter, outside on a cold pipe.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why does freeze-dried coffee dissolve so well?** The ice left pores, and nothing pulled them together.
+2. **A cooler for deserts fails in Mumbai in July. Why?** The wet-bulb temperature is only 2 to 4 K below the air temperature.
+3. **Why is uranium enriched in centrifuges and not by diffusion any more?** One diffusion step gains at most 0.43%. It needs over 1000 steps and much more power.
+4. **What limits a fast reaction on a catalyst?** The way of the matter to the surface.

@@ -1,0 +1,59 @@
+---
+minutes: 60
+goals:
+  - Find the pinch in steam generators.
+  - Weigh area, dirt, pressure loss and safety.
+  - Read faults from measured temperatures.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Boiling in the middle: the pinch
+
+<Diagram draw="swap" args={{h:'600 270',c:'200 520',names:'gas / steam',max:'600'}} />
+
+A real steam generator does not have these smooth lines. Water first warms, then boils at one temperature, then the steam gets hotter. The two curves come closest where boiling starts. This is the **pinch**.
+
+- Large pinch: small, cheap device, less steam.
+- Small pinch: more steam, but the area grows without limit.
+
+Usual values: 5 to 15 K behind gas turbines.
+
+<Ask id="E06-08.q57" />
+
+### In a nuclear plant
+
+The tubes of a steam generator hold back radioactive water. So tight and tough tubes count more than the largest U. Nickel alloys, 1 mm of wall, regular tests, spare tubes.
+
+<Ask id="E06-08.q58" />
+
+### Dirt in time
+
+Often R_f grows fast and then ends at a limit: R = R_∞·(1 − e^(−t/τ)). Fast flow keeps the wall clean. Too much spare area makes the flow slow, and this brings more dirt.
+
+### Which type?
+
+| Type | Strong point | Weak point |
+| --- | --- | --- |
+| shell and tube | high pressure, can be cleaned | large |
+| plates | small, high U | seals, pressure |
+| finned block | gas on both sides | cannot be cleaned well |
+| wheel or stones | very hot or cheap | a little mixing |
+| loop with water | no contact of the streams | lower ε |
+
+### Finding a fault
+
+1. Does the energy balance close?
+2. Calculate UA from the data and compare it with the clean value.
+3. UA slowly falls: dirt. Suddenly falls: gas in the shell, a blocked pass, a bypass that is open.
+4. Pressure loss grows, too: dirt or blocking. Pressure loss falls: bypass.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why not build with ε = 99%?** With C_r = 1, NTU = 99 is needed. The last percent costs most.
+2. **Why does counterflow have less stress than parallel flow?** The largest difference between both fluids is smaller, so the wall has a more even temperature.
+3. **Where do you put the control valve for a cooler?** Often into a bypass of the hot stream. The cold water then keeps its speed and stays clean.
+4. **Why does a condenser of a power plant work at 40 °C?** The cooling water has 20 °C, warms by 10 K, and some 5 to 10 K are needed at the end.

@@ -1,0 +1,58 @@
+---
+minutes: 60
+goals:
+  - Use Fick's law for layers.
+  - Turn a heat formula into one for matter.
+  - Link evaporation with its heat.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Matter moves like heat
+
+<Math tex={String.raw`J=-D\,\frac{dc}{dx}\qquad\longleftrightarrow\qquad q=-k\,\frac{dT}{dx}`} display={true}/>
+
+| | Heat | Matter |
+| --- | --- | --- |
+| drive | temperature | concentration |
+| property | α | D |
+| at a wall | h, Nu | h_m, Sh |
+| fluid | Pr = ν/α | Sc = ν/D |
+
+D in air: about 25 mm²/s. In water: 0.002. In solids: far less.
+
+**Through a layer:** J = D·Δc/L. **In time:** the depth grows with √(D·t).
+
+<Diagram draw="plot" args={{f:'1.5*sqrt(x)',names:'depth',xmin:'0',xmax:'36',ymax:'11',xl:'time in h',yl:'depth in mm'}} />
+
+<Ask id="E06-10.q31" />
+
+### From heat to matter
+
+The same flow, the same formula, other letters:
+
+<Math tex={String.raw`Nu=C\,Re^mPr^n\;\Rightarrow\;Sh=C\,Re^mSc^n,\qquad h_m=\frac{h}{\rho c\,Le^{2/3}},\quad Le=\frac{\alpha}{D}`} display={true}/>
+
+For vapour in air, Le is about 0.85. So h_m = h/(ρc) is a good first guess.
+
+<Ask id="E06-10.q32" />
+
+**Example 1.** h = 12 W/(m²·K) in air: h_m = 12/1200 = **0.01 m/s**.
+
+### Evaporation cools
+
+The flow of vapour is J = h_m·(ρ_w − ρ_air). ρ_w is the vapour density for saturated air at the water surface. It carries the heat J·h_fg away.
+
+<Ask id="E06-10.q33" />
+
+**Example 2.** h_m = 0.01 m/s, 17 g/m³ at the water, 9 in the air. J = 0.08 g/(m²·s). Heat: 0.08 × 2450 = **196 W/m²**.
+
+**Wet-bulb temperature:** a wet body cools until the air brings as much heat as the vapour takes away.
+
+### Common mistakes
+
+- Relative humidity used as concentration. First find g/m³.
+- Different temperatures: the vapour at the water depends on the **water** temperature.
+- D in mm²/s and L in m.
+- "Cooling stops at air temperature": the limit is the wet-bulb temperature.

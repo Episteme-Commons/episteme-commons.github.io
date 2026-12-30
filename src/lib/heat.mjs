@@ -53,6 +53,7 @@ const slabScene=a=>{const s=slab(a),F=num(a.Fo);return {size:s.size,label:s.labe
 // ---- A small plate below a disc. R: radius of the disc, h: height, max: largest height in the figure.
 const discPlan=({R,h,max})=>{const k=Math.min(130/num(max??h),120/num(R));return {k,r:num(R)*k,y:196-num(h)*k,share:num(R)**2/(num(R)**2+num(h)**2)}};
 function disc(a,u=1){
+ void a.ask;
  const {r,y}=discPlan(a);let o=`<path d="M180 194L${n(180-r)} ${n(y)}L${n(180+r)} ${n(y)}Z" fill="${WARM}" fill-opacity="${n(.2*u*10)/10}"/>`;
  for(let i=1;i<12;i++){const b=(i*15-90)*Math.PI/180,q=Math.min(1,u*1.2),hit=Math.abs(Math.tan(b))*(194-y)<=r,l=(hit?(194-y)/Math.cos(b):Math.min(150,Math.abs(160/(Math.sin(b)||.01))))*q;o+=line(180,194,180+l*Math.sin(b),194-l*Math.cos(b),hit?WARM:MUTED,hit?2.5:1.3,hit?'':dash)}
  o+=line(180-r,y,180+r,y,INK,6)+line(166,197,194,197,INK,6)+both(180+r+14,y,180+r+14,194)+text(180+r+22,(y+194)/2+5,a.name??'h','start')+text(180,Math.max(14,y-12),a.disc??'R');
@@ -72,7 +73,7 @@ function swap(a,u){
  if(a.ask!=='h2')o+=pathOf(H,WARM,4)+arrow(...mid(s.hot),WARM,4);if(a.ask!=='c2'){const [x1,y1,x2,y2]=mid(s.cold);o+=pathOf(C,BLUE,4)+(back?arrow(x2-X(.08)+X(0),y2,x1-X(.08)+X(0),y1,BLUE,4):arrow(x1,y1,x2,y2,BLUE,4))}
  const tag=(x,t,y,c,side)=>text(x,Y(y)+5,t,side,c),L=back?[c2,c1]:[c1,c2],lt=back?ask('c2'):say(c1),rt=back?say(c1):ask('c2');
  const near=(p,q)=>Math.abs(Y(p)-Y(q))<15?8:0,l=near(h1,L[0]),r=near(h2,L[1]);
- o+=text(52,Y(h1)+5-l,say(h1),'end',WARM)+text(52,Y(L[0])+5+l,lt,'end',BLUE)+text(308,Y(h2)+5-r,ask('h2'),'start',WARM)+text(308,Y(L[1])+5+r,rt,'start',BLUE)+text(180,206,'along the wall')+text(58,20,'temperature in °C','start');
+ o+=text(46,Y(h1)+5-l,say(h1),'end',WARM)+text(46,Y(L[0])+5+l,lt,'end',BLUE)+text(314,Y(h2)+5-r,ask('h2'),'start',WARM)+text(314,Y(L[1])+5+r,rt,'start',BLUE)+text(180,206,'along the wall')+text(58,20,'temperature in °C','start');
  if(N.length)o+=text(332,Y(h2)+(r?-22:-14),N[0],'middle',WARM)+text(332,Y(L[1])+(r?30:24),N[1],'middle',BLUE);
  if(u!==undefined)for(let i=0;i<4;i++){const v=(i/4+u)%1,w=back?1-v:v;if(a.ask!=='h2')o+=dot(X(v),Y(s.hot(v)),WARM,6);if(a.ask!=='c2')o+=dot(X(w),Y(s.cold(w)),BLUE,6)}
  return {svg:o,size:[366,216],label:`Temperatures of two streams along a heat exchanger in ${back?'counterflow':'parallel flow'}`};
@@ -84,6 +85,7 @@ const POOL=[[1,2.9],[5,3.9],[10,5.1],[20,5.88],[30,6.08],[60,5.3],[120,4.45],[30
 export const boilAt=T=>{const x=Math.log10(Math.max(1,T));let i=0;while(i<POOL.length-2&&x>POOL[i+1][0])i++;const k=j=>j<=0||j>=POOL.length-1?0:(()=>{const a=(POOL[j][1]-POOL[j-1][1])/(POOL[j][0]-POOL[j-1][0]),b=(POOL[j+1][1]-POOL[j][1])/(POOL[j+1][0]-POOL[j][0]);return a*b<=0?0:2*a*b/(a+b)})(),slope=j=>j===0?2:j===POOL.length-1?1.8:k(j),[x0,y0]=POOL[i],[x1,y1]=POOL[i+1],h=x1-x0,s=(x-x0)/h;return 10**((1+2*s)*(1-s)**2*y0+s*(1-s)**2*h*slope(i)+s*s*(3-2*s)*y1+s*s*(s-1)*h*slope(i+1))};
 const BX=T=>60+Math.log10(Math.max(1,T))/3.48*270,BY=q=>190-(Math.log10(q)-2.7)/4*150;
 function boil(a){
+ void a.mark;
  let o=line(60,190,334,190)+line(60,190,60,34)+text(334,226,'wall above boiling point, in K','end')+text(60,22,'heat flux in kW/m²','start');
  for(const T of [1,10,100,1000])o+=line(BX(T),190,BX(T),195,INK,1.5)+text(BX(T),209,T);for(const q of [1,10,100,1000])o+=line(55,BY(q*1000),60,BY(q*1000),INK,1.5)+text(52,BY(q*1000)+5,q,'end');
  o+=pathOf(span(120,u=>{const T=10**(u*3.45);return [BX(T),BY(boilAt(T))]}),BLUE,3);for(const m of list(a.mark)){const [T,...t]=m.split(' ');o+=dot(BX(num(T)),BY(boilAt(num(T))))+text(BX(num(T))+(num(T)<20?-9:9),BY(boilAt(num(T)))-9,t.join(' '),num(T)<20?'end':'start')}

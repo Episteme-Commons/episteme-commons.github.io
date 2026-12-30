@@ -1,0 +1,58 @@
+---
+minutes: 60
+goals:
+  - Read the boiling curve and name its regimes.
+  - Calculate evaporation and h in nucleate boiling.
+  - Explain film condensation and its resistance.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The boiling curve
+
+The wall is ΔT_e hotter than the boiling point. Both axes are logarithmic.
+
+<Diagram draw="boil" args={{mark:'5 first bubbles / 30 largest flux / 120 lowest flux'}} />
+
+1. **Up to 5 K:** free convection.
+2. **5 to 30 K:** nucleate boiling. Bubbles stir the water. This is where one works.
+3. **30 to 120 K:** the wall is partly dry. More ΔT gives less heat.
+4. **Above 120 K:** a closed film of steam. Radiation helps at high temperature.
+
+The values are typical for water at 1 bar.
+
+<Ask id="E06-09.q31" />
+
+**Burnout.** With a given heat flux, the wall jumps at the top of the curve from 30 K to about 1000 K of excess.
+
+### Why bubbles carry so much
+
+A bubble takes the latent heat with it and pulls colder water to the wall. Each one starts at a small scratch that holds a rest of gas.
+
+<Ask id="E06-09.q32" />
+
+**In nucleate boiling**, q grows about with ΔT_e³.
+
+**Example 1.** 100 kW/m² at 9 K. At 12 K: 100 × (12/9)³ = **237 kW/m²**.
+
+**How much evaporates?** m = Q/h_fg, if the water is already at its boiling point.
+
+### Condensation
+
+Steam condenses on a wall that is colder than its boiling point. The water forms a film. All the heat must pass it by conduction: h = k/δ.
+
+- Short vertical walls and level tubes have thin films: large h.
+- Drops leave the wall free: 5 to 10 times better, but hard to keep.
+- A little air in the steam blocks the way.
+
+<Ask id="E06-09.q33" />
+
+**Example 2.** δ = 0.1 mm, k = 0.68: h = 0.68/0.0001 = **6800 W/(m²·K)**.
+
+### Common mistakes
+
+- ΔT counted from the water temperature. Count from the boiling point.
+- "Hotter wall, more heat": wrong between 30 and 120 K.
+- h_fg in kJ and Q in W.
+- 100 °C used at other pressures.
