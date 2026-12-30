@@ -1,0 +1,63 @@
+---
+minutes: 60
+goals:
+  - Find how fast a chart sees a shift.
+  - Combine tolerance, scatter and position in exam problems.
+  - Design a sampling plan for a given risk.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### How fast does the chart see a shift?
+
+After a shift, the points scatter around the new mean. The limits stay where they were. So the chance of an alarm per sample is the area outside the limits.
+
+**Example 1.** σ = 6 µm, n = 9: standard error 2 µm, limits ±6 µm. The mean moves by 4 µm.
+
+1. Distance to the limit: 6 − 4 = 2 µm = 1 standard error.
+2. Area outside: 15.9%.
+3. Mean number of samples until the alarm: 1/0.159 = **6.3**. This is the average run length (ARL).
+
+Without a shift, the area is 0.27%, and the ARL is 370: one false alarm in 370 samples.
+
+<Ask id="E08-08.q45" />
+
+<Diagram draw="bell" args={{m:'4',s:'2',lo:'-6',hi:'6',side:'out',show:'1',xl:'distance from the old centre, in µm'}} caption="The new bell curve between the old limits. Only the shaded part gives an alarm." />
+
+**A larger sample** makes the limits narrower. With n = 16, the standard error is 1.5 µm and the limits are ±4.5 µm. Now the same shift is seen with 37% per sample.
+
+### Parts outside when the mean is off
+
+Use both limits separately, each with its own z.
+
+**Example 2.** 50 ± 0.4 mm, mean 50.1 mm, σ = 0.2 mm.
+
+- Upper: z = 0.3/0.2 = 1.5, area 6.68%.
+- Lower: z = 0.5/0.2 = 2.5, area 0.62%.
+- Total: 7.3%. In the middle, it would be 4.55%.
+
+<Ask id="E08-08.q46" />
+
+**Exam trap:** the control limits belong to **means**, the tolerance to **single parts**. For the share of bad parts, always use σ, never σ/√n.
+
+### Capability of a fit
+
+Clearance = hole − shaft. Means subtract, variances add.
+
+**Example 3.** Hole 30.05 mm (σ = 0.012), shaft 30.00 mm (σ = 0.009). Clearance: mean 0.05, σ = √(0.012² + 0.009²) = 0.015 mm. The clearance must be above 0.005: Cpk = 0.045/0.045 = 1.0.
+
+### Design a plan
+
+Two people want protection:
+
+| Risk | Whose? | Lot | Wrong result |
+| --- | --- | --- | --- |
+| α, often 5% | producer | good | sent back |
+| β, often 10% | consumer | bad | accepted |
+
+**Example 4.** No bad part is allowed (c = 0). Lots with 4% bad parts should pass in only 10% of the cases. e<sup>−0.04n</sup> = 0.1, so n = 2.303/0.04 = 58 parts.
+
+But then a good lot with 0.5% bad parts passes only with e<sup>−0.29</sup> = 75%. The producer will complain. To please both, you need a larger n and c above 0.
+
+**Rejected lots are fully tested?** Then the share that goes out is about p·P(accept). It is small for good lots and for very bad lots. The largest value between is the AOQL.

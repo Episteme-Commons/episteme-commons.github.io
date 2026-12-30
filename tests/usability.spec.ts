@@ -27,10 +27,10 @@ for(const width of [375,1280]){
 test('mobile menu, available lesson filter and full curriculum',async({page})=>{
  await page.setViewportSize({width:375,height:812});await page.goto('/');
  await page.getByRole('button',{name:'Menu'}).click();await page.getByRole('link',{name:'Curriculum',exact:true}).click();
- await expect(page.locator('[data-lesson]:visible')).toHaveCount(108);
+ await expect(page.locator('[data-lesson]:visible')).toHaveCount(111);
  await expect(page.locator('[data-lesson] a').first()).toBeInViewport();
  await page.locator('#planned').click();await expect(page.locator('[data-lesson]:visible')).toHaveCount(135);
- await page.locator('#available').click();await expect(page.locator('[data-lesson]:visible')).toHaveCount(108);
+ await page.locator('#available').click();await expect(page.locator('[data-lesson]:visible')).toHaveCount(111);
 });
 test('review one card at a time by lesson, use journal jump and progress',async({page})=>{
  await page.goto('/study/');

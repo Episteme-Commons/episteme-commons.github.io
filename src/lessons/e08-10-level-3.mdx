@@ -1,0 +1,65 @@
+---
+minutes: 70
+goals:
+  - Read a simplex step, shadow prices and the dual problem.
+  - Use PERT, crashing and free float in exam problems.
+  - Improve a transport plan and use the queue formulas.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### One simplex step
+
+The simplex method walks from corner to corner, always uphill. Each limit gets a slack: x + 2y + s₁ = 80.
+
+1. **Who enters?** The unknown with the best gain per piece.
+2. **Who leaves?** Divide each right side by the **positive** number in the column of the new unknown. The smallest ratio wins.
+3. Change the rows (as in Gauss) and repeat until nothing brings a gain.
+
+**Example 1.** Column of x: 2, 1, −3. Right sides: 60, 45, 10. Ratios: 30 and 45. The row with −3 gives no limit. So x = 30.
+
+| You see | Meaning |
+| --- | --- |
+| no positive number in the entering column | unbounded |
+| two equal smallest ratios | degenerate corner |
+| gain 0 for an unknown outside the plan | another best plan exists |
+
+### What is one more hour worth?
+
+The **shadow price** is the change of the best profit for one more unit of a resource.
+
+**Example 2.** The bakery: x + 2y ≤ 80, 3x + 2y ≤ 120, profit 20x + 30y. Make the oven 81 h. Then 2x = 39, x = 19.5, y = 30.75. Profit: 390 + 922.5 = 1312.5. So the shadow price of the oven is **12.5 € per hour**.
+
+<Ask id="E08-10.q45" />
+
+**The dual problem** asks for these prices directly: minimum of 80u + 120v with u + 3v ≥ 20 and 2u + 2v ≥ 30. The solution is u = 12.5, v = 2.5. Value: 1000 + 300 = 1300. **Both problems have the same best value.**
+
+### PERT with a probability
+
+For each activity: σ = (p − o)/6. Add the **variances** along the critical path.
+
+**Example 3.** Critical path: means 10, 8, 12 days, σ = 1, 2, 2. Mean 30, σ = √(1 + 4 + 4) = 3 days. Ready within 33 days: z = 1, so 84%.
+
+<Ask id="E08-10.q46" />
+
+<Diagram draw="bell" args={{m:'30',s:'3',hi:'33',show:'1',xl:'days'}} caption="The end of the project as a bell curve. 84% of the area lies before day 33." />
+
+**Crashing:** pay for shorter times. Always take the cheapest activity **on the critical path**. Check after each day if a second path has become critical.
+
+**Total and free float:** total float may be shared with the next activities. Free float hurts nobody: free float = earliest start of the next activity − own earliest finish.
+
+### Improve a transport plan
+
+1. Start: north-west corner rule (fast, blind) or cheapest cell.
+2. For each empty cell, draw a loop through filled cells. Go +1, −1, +1, −1.
+3. Add the costs with these signs. **Negative?** Then use this cell.
+4. A plan for m works and n towns has m + n − 1 filled cells.
+
+<Diagram draw="table" args={{m:'4 7 / 3 9',rn:'work 1 / work 2',cn:'town 1 / town 2',have:'50 30',need:'40 40',ship:'1 1 40 / 1 2 10 / 2 2 30',show:'1'}} caption="First plan: 500 €. Empty cell (2, 1): 3 − 9 + 7 − 4 = −3. So move 30 t there, and the cost falls by 90 €." />
+
+### More from the queue
+
+- P(empty) = 1 − ρ and P(n or more) = ρⁿ.
+- If the service always takes the same time, the queue is only **half** as long: L<sub>q</sub> = ρ²/(2(1 − ρ)).
+- Best number of servers: compare the wage with the cost of waiting.

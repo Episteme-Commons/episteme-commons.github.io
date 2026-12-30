@@ -19673,6 +19673,192 @@
       }
     },
     {
+      "id": "E08-08",
+      "title": "Quality control and process capability",
+      "prerequisites": [
+        "E08-07",
+        "M04-07"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 235,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "quality.control-chart",
+        "quality.special-cause",
+        "quality.capability",
+        "quality.sampling-plan"
+      ],
+      "revisited_concepts": [
+        "chance.normal",
+        "chance.central-limit",
+        "tolerance.tolerance"
+      ],
+      "source_ids": [
+        "nist-xbar",
+        "nist-capability",
+        "openstax-clt",
+        "ksu-fits",
+        "ufl-fits",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-08.chart",
+          "action": "Read a control chart and find its limits.",
+          "level": "apply",
+          "evidence_task": "Find the limits and judge ten samples.",
+          "concept_ids": [
+            "quality.control-chart",
+            "quality.special-cause"
+          ]
+        },
+        {
+          "id": "E08-08.capable",
+          "action": "Compare a process with its tolerance.",
+          "level": "apply",
+          "evidence_task": "Find Cp and Cpk of one process and improve it.",
+          "concept_ids": [
+            "quality.capability"
+          ]
+        },
+        {
+          "id": "E08-08.sample",
+          "action": "Judge a delivery from a sample and find causes.",
+          "level": "explain",
+          "evidence_task": "Judge one sampling plan and one list of faults.",
+          "concept_ids": [
+            "quality.sampling-plan"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "NIST handbook, control charts and process capability; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Every part is a little different. When must you act?",
+        "explanation_ref": "src/lessons/e08-08.mdx",
+        "visual_model": "Interactive bell curve between two tolerance limits.",
+        "equations_and_assumptions": "Limits: mean ± 3σ/√n. Cp = tolerance/6σ. Cpk = distance to the nearest limit/3σ.",
+        "worked_example": "Tolerance ±0.3 mm, σ = 0.08 mm: Cp = 1.25.",
+        "exercises": [
+          {
+            "id": "e08-08.exercise.1",
+            "prompt": "A process has the mean 25.00 mm and σ = 0.04 mm. Samples of 4 parts are taken. Find both control limits. The next means are 25.03, 24.98, 25.05, 25.07 and 25.01. What do you do?",
+            "hints": [
+              "σ/√4.",
+              "0.02 mm."
+            ],
+            "solution": "Limits 24.94 and 25.06. The fourth sample lies outside: stop and look for a special cause. Mastery: standard error, limits, the right sample and a sensible action.",
+            "outcome_ids": [
+              "E08-08.chart"
+            ]
+          },
+          {
+            "id": "e08-08.exercise.2",
+            "prompt": "A hole may be 12.0 to 12.3 mm. The process has the mean 12.2 mm and σ = 0.04 mm. Find Cp and Cpk. What do you change first, and what is Cpk then?",
+            "hints": [
+              "0.3/0.24.",
+              "Nearest limit: 0.1 mm."
+            ],
+            "solution": "Cp = 1.25. Cpk = 0.1/0.12 = 0.83. Move the mean to 12.15: Cpk = 1.25. Mastery: both numbers, the right side, and centring before a costly change.",
+            "outcome_ids": [
+              "E08-08.capable"
+            ]
+          },
+          {
+            "id": "e08-08.exercise.3",
+            "prompt": "In one month, a line had 60 dents, 25 wrong labels, 10 loose screws and 5 cracks. Sort them with the running share. Where do you start? Name one reason to start with the cracks after all.",
+            "hints": [
+              "100 faults in total.",
+              "60, 85, 95, 100%."
+            ],
+            "solution": "Dents come first: 60%. But a crack can hurt somebody, so the number alone does not decide. Mastery: sorted list, running share, and the difference between often and dangerous.",
+            "outcome_ids": [
+              "E08-08.sample"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-08.recall.1",
+            "prompt": "Where do control limits come from?",
+            "answer": "From the scatter of the process, not from the drawing.",
+            "outcome_ids": [
+              "E08-08.chart"
+            ]
+          },
+          {
+            "id": "e08-08.recall.2",
+            "prompt": "What do eight points on one side tell you?",
+            "answer": "The mean has probably moved.",
+            "outcome_ids": [
+              "E08-08.chart"
+            ]
+          },
+          {
+            "id": "e08-08.recall.3",
+            "prompt": "What is the difference between Cp and Cpk?",
+            "answer": "Cp compares widths. Cpk also looks at the place of the mean.",
+            "outcome_ids": [
+              "E08-08.capable"
+            ]
+          },
+          {
+            "id": "e08-08.recall.4",
+            "prompt": "What is the producer’s risk?",
+            "answer": "A good lot is sent back.",
+            "outcome_ids": [
+              "E08-08.sample"
+            ]
+          },
+          {
+            "id": "e08-08.recall.5",
+            "prompt": "What does a Pareto diagram show?",
+            "answer": "The causes, sorted from the largest to the smallest.",
+            "outcome_ids": [
+              "E08-08.sample"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a worker why he should not turn the screw after each part. Mastery: usual scatter, special cause, limits, and what to do at an alarm.",
+        "limitations": "Steady process, nearly normal values, random samples.",
+        "connection_ids": [
+          "edge.675",
+          "edge.676",
+          "edge.677",
+          "edge.678",
+          "edge.679",
+          "edge.680",
+          "edge.681",
+          "edge.682"
+        ]
+      }
+    },
+    {
       "id": "E08-09",
       "title": "Production planning and inventory",
       "prerequisites": [
@@ -19863,6 +20049,194 @@
       }
     },
     {
+      "id": "E08-10",
+      "title": "Operations research and linear programming",
+      "prerequisites": [
+        "M04-01",
+        "M03-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 260,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "planning.linear-program",
+        "planning.corner-plan",
+        "planning.critical-path",
+        "planning.float",
+        "planning.assignment",
+        "planning.queue"
+      ],
+      "revisited_concepts": [
+        "equation.inequality",
+        "equation.system"
+      ],
+      "source_ids": [
+        "libretexts-lp",
+        "libretexts-critical",
+        "mit-queue",
+        "algebra-inequalities",
+        "algebra-systems",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-10.best",
+          "action": "Write a plan with limits and find the best corner.",
+          "level": "apply",
+          "evidence_task": "Set up and solve one plan with two products.",
+          "concept_ids": [
+            "planning.linear-program",
+            "planning.corner-plan"
+          ]
+        },
+        {
+          "id": "E08-10.path",
+          "action": "Find the length of a project and its critical path.",
+          "level": "apply",
+          "evidence_task": "Find the critical path of six activities.",
+          "concept_ids": [
+            "planning.critical-path",
+            "planning.float"
+          ]
+        },
+        {
+          "id": "E08-10.share",
+          "action": "Share out goods, jobs and waiting lines.",
+          "level": "apply",
+          "evidence_task": "Solve one assignment and judge one queue.",
+          "concept_ids": [
+            "planning.assignment",
+            "planning.queue"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Applied Finite Mathematics, §3.1; Project Management from Simple to Complex, §8.3; MIT 2.854, M/M/1 queue; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "You cannot have everything. What is the best plan?",
+        "explanation_ref": "src/lessons/e08-10.mdx",
+        "visual_model": "Interactive line of equal profit over the allowed plans.",
+        "equations_and_assumptions": "Best plan at a corner. Critical path = longest path. ρ = λ/μ, L = ρ/(1 − ρ).",
+        "worked_example": "20 chairs and 60 tables bring 180 €.",
+        "exercises": [
+          {
+            "id": "e08-10.exercise.1",
+            "prompt": "Product P needs 1 h on the saw and 2 h on the press, Q needs 1 h on each. There are 50 h of saw time and 80 h of press time. P brings 40 €, Q 30 €. Write the limits, find all corners and the best plan.",
+            "hints": [
+              "x + y ≤ 50 and 2x + y ≤ 80.",
+              "The lines meet at x = 30."
+            ],
+            "solution": "Corners (0, 0), (40, 0), (30, 20), (0, 50) with 0, 1600, 1800 and 1500 €. Best: 30 P and 20 Q. Mastery: limits, all four corners, comparison.",
+            "outcome_ids": [
+              "E08-10.best"
+            ]
+          },
+          {
+            "id": "e08-10.exercise.2",
+            "prompt": "A takes 4 days. B (3) and C (6) follow A. D (5) follows B. E (3) follows B and C. F (2) follows D and E. How long is the project? Which path is critical? How much float has D?",
+            "hints": [
+              "Go forward first.",
+              "E starts on day 10."
+            ],
+            "solution": "A 0–4, B 4–7, C 4–10, D 7–12, E 10–13, F 13–15. 15 days. Critical: A, C, E, F. D may end on day 13, so it has 1 day. Mastery: forward, backward, path and float.",
+            "outcome_ids": [
+              "E08-10.path"
+            ]
+          },
+          {
+            "id": "e08-10.exercise.3",
+            "prompt": "Three workers need for jobs 1, 2, 3: Ana 4, 7, 3 h; Ben 2, 6, 5 h; Cem 6, 5, 4 h. Find the best assignment. Then: 9 jobs per hour come to a desk that can do 10. How many are there on average?",
+            "hints": [
+              "Try all six ways, or take away the smallest number per row.",
+              "Ben takes job 1."
+            ],
+            "solution": "Ben 1, Cem 2, Ana 3: 2 + 5 + 3 = 10 h. Desk: ρ = 0.9, L = 0.9/0.1 = 9. Mastery: a valid assignment, proof that it is the smallest, and the long queue near full load.",
+            "outcome_ids": [
+              "E08-10.share"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-10.recall.1",
+            "prompt": "What are the three parts of a linear program?",
+            "answer": "Unknowns, limits and a goal.",
+            "outcome_ids": [
+              "E08-10.best"
+            ]
+          },
+          {
+            "id": "e08-10.recall.2",
+            "prompt": "Where do you find the best plan?",
+            "answer": "At a corner of the allowed region.",
+            "outcome_ids": [
+              "E08-10.best"
+            ]
+          },
+          {
+            "id": "e08-10.recall.3",
+            "prompt": "What is the critical path?",
+            "answer": "The longest path. A delay on it delays the project.",
+            "outcome_ids": [
+              "E08-10.path"
+            ]
+          },
+          {
+            "id": "e08-10.recall.4",
+            "prompt": "What is float?",
+            "answer": "The time that an activity can wait without moving the end.",
+            "outcome_ids": [
+              "E08-10.path"
+            ]
+          },
+          {
+            "id": "e08-10.recall.5",
+            "prompt": "Why is there a queue although the server is fast enough?",
+            "answer": "Customers and service times scatter.",
+            "outcome_ids": [
+              "E08-10.share"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a manager how you find the best mix of two products. Mastery: unknowns, limits, goal, corner, and what one more hour is worth.",
+        "limitations": "Linear relations, known times, steady queue.",
+        "connection_ids": [
+          "edge.683",
+          "edge.684",
+          "edge.685",
+          "edge.686",
+          "edge.687",
+          "edge.688",
+          "edge.689"
+        ]
+      }
+    },
+    {
       "id": "E08-11",
       "title": "Work study, productivity and engineering economics",
       "prerequisites": [
@@ -20048,6 +20422,189 @@
           "edge.615",
           "edge.616",
           "edge.617"
+        ]
+      }
+    },
+    {
+      "id": "E08-12",
+      "title": "Reliability, maintenance and process improvement",
+      "prerequisites": [
+        "E08-08",
+        "M04-05"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 245,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "reliability.series",
+        "reliability.redundancy",
+        "reliability.failure-rate",
+        "reliability.availability",
+        "reliability.maintenance"
+      ],
+      "revisited_concepts": [
+        "chance.independence",
+        "chance.lifetime"
+      ],
+      "source_ids": [
+        "nist-reliability",
+        "mit-conditional",
+        "nist-weibull",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E08-12.system",
+          "action": "Find how reliable a system of parts is.",
+          "level": "apply",
+          "evidence_task": "Find the reliability of a system with a reserve.",
+          "concept_ids": [
+            "reliability.series",
+            "reliability.redundancy"
+          ]
+        },
+        {
+          "id": "E08-12.life",
+          "action": "Use failure rate, mean life and availability.",
+          "level": "apply",
+          "evidence_task": "Find MTBF, MTTR and availability of one machine.",
+          "concept_ids": [
+            "reliability.failure-rate",
+            "reliability.availability"
+          ]
+        },
+        {
+          "id": "E08-12.care",
+          "action": "Choose a way to maintain and improve.",
+          "level": "critique",
+          "evidence_task": "Choose the maintenance for four parts.",
+          "concept_ids": [
+            "reliability.maintenance"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "NIST handbook, chapter 8; original examples and exercises; see docs/MANUFACTURING_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "A machine has 1000 parts. How long will it run?",
+        "explanation_ref": "src/lessons/e08-12.mdx",
+        "visual_model": "Interactive comparison of a row and a reserve.",
+        "equations_and_assumptions": "Row: multiply. Side by side: 1 − product of failures. A = MTBF/(MTBF + MTTR).",
+        "worked_example": "Two pumps with 0.9 side by side: 0.99.",
+        "exercises": [
+          {
+            "id": "e08-12.exercise.1",
+            "prompt": "A plant needs a power supply (0.98), one of two pumps (0.9 each) and a controller (0.95). How likely does it work? Which single change helps the most: a second power supply, a third pump or a second controller?",
+            "hints": [
+              "First join the two pumps.",
+              "0.99 for the pumps."
+            ],
+            "solution": "0.98 × 0.99 × 0.95 = 0.922. Second supply: 0.940. Third pump: 0.930. Second controller: 0.968. So double the controller. Mastery: stages, product and all three comparisons.",
+            "outcome_ids": [
+              "E08-12.system"
+            ]
+          },
+          {
+            "id": "e08-12.exercise.2",
+            "prompt": "A machine ran 300, 500, 250 and 550 h between its failures. The repairs took 6, 10, 4 and 12 h. Find MTBF, MTTR, the failure rate and the availability. How much does the availability change if repairs take half as long?",
+            "hints": [
+              "1600 h and 32 h.",
+              "400 h and 8 h."
+            ],
+            "solution": "MTBF 400 h, MTTR 8 h, rate 0.0025 per hour, availability 98.0%. With 4 h: 99.0%. Mastery: both means, rate, availability before and after.",
+            "outcome_ids": [
+              "E08-12.life"
+            ]
+          },
+          {
+            "id": "e08-12.exercise.3",
+            "prompt": "Choose the maintenance: (a) a drive belt that wears evenly, (b) an electronic card that fails by chance, (c) a large turbine bearing, (d) an office lamp. Give a reason for each.",
+            "hints": [
+              "Does the failure rate grow? How bad is a failure?",
+              "Can you see it coming?"
+            ],
+            "solution": "(a) Replace at a fixed age. (b) Keep a spare or a reserve; early replacement does not help. (c) Watch vibration and temperature. (d) Wait until it fails. Mastery: a strategy with the right reason for all four.",
+            "outcome_ids": [
+              "E08-12.care"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e08-12.recall.1",
+            "prompt": "How do you find the reliability of parts in a row?",
+            "answer": "Multiply the reliabilities.",
+            "outcome_ids": [
+              "E08-12.system"
+            ]
+          },
+          {
+            "id": "e08-12.recall.2",
+            "prompt": "When does a reserve not help?",
+            "answer": "If both parts fail from the same cause.",
+            "outcome_ids": [
+              "E08-12.system"
+            ]
+          },
+          {
+            "id": "e08-12.recall.3",
+            "prompt": "What is the bathtub curve?",
+            "answer": "A failure rate that is high at first, then flat, then high again.",
+            "outcome_ids": [
+              "E08-12.life"
+            ]
+          },
+          {
+            "id": "e08-12.recall.4",
+            "prompt": "What is availability?",
+            "answer": "MTBF/(MTBF + MTTR).",
+            "outcome_ids": [
+              "E08-12.life"
+            ]
+          },
+          {
+            "id": "e08-12.recall.5",
+            "prompt": "When does early replacement not help?",
+            "answer": "If the failure rate is constant.",
+            "outcome_ids": [
+              "E08-12.care"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you keep a cooling system running for a year. Mastery: reserve, common causes, spare parts, condition checks, and what you measure.",
+        "limitations": "Independent failures, unless said otherwise.",
+        "connection_ids": [
+          "edge.690",
+          "edge.691",
+          "edge.692",
+          "edge.693",
+          "edge.694",
+          "edge.695"
         ]
       }
     }

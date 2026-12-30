@@ -1,0 +1,68 @@
+---
+minutes: 60
+goals:
+  - Reduce a block diagram to one number.
+  - Use the exponential law, MTBF, MTTR and availability.
+  - Choose the maintenance and measure the losses.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Reduce a block diagram
+
+Draw the task, not the pipes: "The system works if there is a way from left to right."
+
+1. Join blocks that stand side by side: multiply the **failures**.
+2. Join blocks in a row: multiply the **reliabilities**.
+3. Repeat until one block is left.
+
+**Example 1.** Power supply 0.99, then two controllers with 0.9 side by side, then a motor with 0.96.
+
+- Controllers: 1 − 0.1² = 0.99.
+- Row: 0.99 × 0.99 × 0.96 = **0.941**.
+
+<Diagram draw="blocks" args={{b:'supply 0.99 / c1 0.9 + c2 0.9 / motor 0.96'}} caption="One of the two controllers is enough. The motor is now the weakest stage." />
+
+<Ask id="E08-12.q31" />
+
+**Where do you start?** Improve the weakest stage of a row. The product gains the factor R<sub>new</sub>/R<sub>old</sub>.
+
+### Reliability over time
+
+With a **constant failure rate** λ, the life follows the exponential law:
+
+<Math tex={String.raw`R(t)=e^{-\lambda t},\qquad \text{mean life}=\frac1\lambda`} display={true}/>
+
+**Example 2.** λ = 0.0002 per hour. The mean life is 5000 h. After 1000 h, R = e<sup>−0.2</sup> = 82%. After 5000 h, only 37%.
+
+<Ask id="E08-12.q32" />
+
+**From data:** λ = number of failures / all running hours. 3 failures in 20 × 300 h: λ = 3/6000 = 0.0005 per hour.
+
+**In a row, the rates add up:** λ = λ₁ + λ₂ + λ₃. The mean life of the system is 1/λ. Do not add the lives!
+
+### Running and repair
+
+<Math tex={String.raw`A=\frac{\text{MTBF}}{\text{MTBF}+\text{MTTR}}`} display={true}/>
+
+<Diagram draw="updown" args={{t:'400 20 300 40 500 30',on:'1'}} caption="1200 h of running and 90 h of repair. MTBF 400 h, MTTR 30 h, availability 93%." />
+
+<Ask id="E08-12.q33" />
+
+Here, MTBF counts the running time only. Some books use MTTF for parts that nobody repairs.
+
+### Which maintenance?
+
+| Failure rate | Warning? | Plan |
+| --- | --- | --- |
+| constant | no | keep a spare or add a reserve |
+| grows | no | replace at a fixed age |
+| grows | yes | measure the condition, act on the signal |
+| falls | – | run it in before delivery, do not replace early |
+
+### How much of the time makes good parts?
+
+<Math tex={String.raw`\text{OEE}=\text{availability}\times\text{speed}\times\text{quality}`} display={true}/>
+
+**Example 3.** 420 of 480 minutes running, 80% of the planned speed, 98% good parts: 0.875 × 0.8 × 0.98 = 69%. Each share sounds fine, but one third of the time is lost.

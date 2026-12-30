@@ -15,8 +15,11 @@
 | E08-07 Metrology, inspection and surface quality | VSSUT, metrology; NIST, surface finish tutorial | A sine bar |
 | E08-09 Production planning and inventory | MIT, 15.760B and ESD.260J; University of Kentucky, forecasting and scheduling | The yearly cost against the order size |
 | E08-11 Work study, productivity and engineering economics | King Saud University, work measurement and line balancing; Eastern Mediterranean University, time study; VSSUT, engineering economics | A machine at changing interest |
+| E08-08 Quality control and process capability | NIST handbook, control charts and process capability | A process that moves away from the middle of its tolerance |
+| E08-10 Operations research and linear programming | Applied Finite Mathematics, 3.1; Project Management from Simple to Complex, 8.3; MIT 2.854, M/M/1 queue | A line of equal profit over the allowed plans |
+| E08-12 Reliability, maintenance and process improvement | NIST handbook, chapter 8 (series, parallel and r out of n models) | The same pumps in a row and side by side |
 
-They add 49 concepts, 71 relationships and 28 sources to the atlas.
+They add 64 concepts, 91 relationships and 34 sources to the atlas.
 
 ## How it was checked
 
@@ -38,3 +41,6 @@ They add 49 concepts, 71 relationships and 28 sources to the atlas.
 - Eleven more figures (`src/lib/shop.mjs`) show seams, spot welds, ECM and sparks, printed layers, the sine bar, roughness, thread wires, stock, jobs on machines, stations of a line and payments. Another test compares them with independent values: counted electrons, all 24 orders of four jobs, a stock followed in small steps and a bank account.
 - Typical values in welding, printing and work study (for example the energy to melt steel or the time to reach a part) come from general engineering knowledge and have no separate source. They are given in each question.
 - Values such as friction hills, strain-rate exponents, tool temperatures, specific energies, drawing ratios and springback of strong steels are typical values from memory, without a source on the page. They need a check by a specialist.
+- E08-08: sampling plans, the loss function, the funnel experiment and the rule "test all or none" are given in their standard form. They were not found in the text that was read.
+- E08-10: the simplex steps, shadow prices, PERT, transport tables, assignment, the time in a queue with two servers and the formula for general scatter are given in their standard form.
+- E08-12: the Weibull law, common causes, hidden failures, OEE, FMEA and the best interval of checks are given in their standard form. This topic has no video, since none could be confirmed.

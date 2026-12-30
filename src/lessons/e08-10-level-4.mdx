@@ -1,0 +1,79 @@
+---
+minutes: 55
+goals:
+  - See where a linear plan is wrong or valid only nearby.
+  - Say why projects end late although the plan was right.
+  - Explain waiting by load and scatter.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Whole numbers are different
+
+You can make 3.6 tons, but not 3.6 trucks. Rounding is dangerous:
+
+**Example.** Maximum of 5x + 4y with 6x + 4y ≤ 24 and x + 2y ≤ 6. The best plan is (3, 1.5) with 21. Rounded up, (3, 2) breaks both limits. Rounded down, (3, 1) gives 19. But (4, 0) gives **20**.
+
+**Branch and bound:** solve without whole numbers. Then split: y ≤ 1 or y ≥ 2. Solve both. Drop each branch whose best value is below a whole plan that you already have.
+
+<Ask id="E08-10.q59" />
+
+### Prices that hold only nearby
+
+A shadow price is a slope at the current corner. Buy more hours, and another limit takes over. Then the slope falls, in the end to zero.
+
+And **slack × price = 0** for each limit:
+
+- Something is left over: one more unit is worth nothing.
+- It has a price above zero: it is used up.
+
+This is also how an engineer finds the bottleneck: ask for each resource what one more unit would bring.
+
+### Why projects end late
+
+The plan says day 100. In real life, it is day 120. Three reasons:
+
+1. **Paths meet.** Four paths, each on time with 80%: all four with 0.8⁴ = 41%.
+2. **Early is lost, late is kept.** Nobody reports "ready three days early".
+3. **Work fills the time.** Hidden reserves are used up.
+
+So the mean of the longest path is **not** the mean of the end. It is too early. Put one visible reserve at the end, and simulate the network with random times.
+
+### Why do jobs wait?
+
+For one server, the wait is about
+
+<Math tex={String.raw`W_q\approx\underbrace{\frac{\rho}{1-\rho}}_{\text{load}}\cdot\underbrace{\frac{c_a^2+c_s^2}{2}}_{\text{scatter}}\cdot\underbrace{t_s}_{\text{service}}`} display={true}/>
+
+c is the standard deviation divided by the mean, for arrivals (a) and service (s). So you have three ways to shorten a queue:
+
+- lower the load (more servers),
+- reduce the scatter (equal lots, planned arrivals, fewer breakdowns),
+- make the service faster.
+
+<Diagram draw="plot" args={{f:'x/(1-x) / 0.5*x/(1-x)',names:'random service / constant service',xmin:'0',xmax:'0.94',ymin:'0',ymax:'16',xl:'load of the server',yl:'wait in service times'}} caption="Both curves explode near full load. Less scatter makes the wait only half as long." />
+
+**One queue for all** is better than one queue per clerk, since no clerk rests while somebody waits next door.
+
+<Ask id="E08-10.q60" />
+
+### The bottleneck
+
+A line makes as many parts as its slowest station. An hour lost there is lost for the whole factory. An hour saved elsewhere saves nothing.
+
+1. Find the bottleneck.
+2. Never let it wait or make bad parts.
+3. Let all others follow its beat.
+4. Only then buy more capacity for it.
+5. Now another station is the bottleneck. Start again.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does the best plan of a linear program lie at a corner?
+2. What does a shadow price of zero tell you?
+3. A project has a critical path. Why can another path still delay it?
+4. A machine runs 95% of the time. The boss is proud. Are you?
+5. When is it wrong to use the formula L = ρ/(1 − ρ)?

@@ -1681,6 +1681,54 @@
       "locator": "§2.5.5 Propagation of error considerations",
       "url": "https://www.itl.nist.gov/div898/handbook/mpc/section5/mpc55.htm",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nist-xbar",
+      "author": "NIST/SEMATECH",
+      "title": "e-Handbook of Statistical Methods",
+      "locator": "§6.3.2.1 Shewhart X-bar and R and S Control Charts",
+      "url": "https://itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nist-capability",
+      "author": "NIST/SEMATECH",
+      "title": "e-Handbook of Statistical Methods",
+      "locator": "§6.1.6 What is Process Capability?",
+      "url": "https://itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "libretexts-lp",
+      "author": "R. Sekhon and R. Bloom",
+      "title": "Applied Finite Mathematics",
+      "locator": "§3.1 Maximization Applications",
+      "url": "https://math.libretexts.org/Bookshelves/Applied_Mathematics/Applied_Finite_Mathematics_(Sekhon_and_Bloom)/03:_Linear_Programming_-_A_Geometric_Approach/3.01:_Maximization_Applications",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "libretexts-critical",
+      "author": "LibreTexts Business",
+      "title": "Project Management from Simple to Complex",
+      "locator": "§8.3 Critical Path and Float",
+      "url": "https://biz.libretexts.org/Bookshelves/Management/Project_Management_from_Simple_to_Complex/08%3A_Project_Time_Management/8.03%3A_Critical_Path_and_Float",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-queue",
+      "author": "MIT OpenCourseWare",
+      "title": "2.854 Introduction to Manufacturing Systems",
+      "locator": "M/M/1 queue",
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nist-reliability",
+      "author": "NIST/SEMATECH",
+      "title": "e-Handbook of Statistical Methods, chapter 8",
+      "locator": "§8.1.2.4 Bathtub curve; §8.1.8.2 to §8.1.8.4 series, parallel and r-out-of-n models",
+      "url": "https://itl.nist.gov/div898/handbook/toolaids/pff/apr.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -6210,6 +6258,156 @@
       "definition": "How uncertainties of the inputs reach the result.",
       "source_ids": [
         "nist-propagation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "quality.control-chart",
+      "title": "Control chart",
+      "lesson_id": "E08-08",
+      "definition": "A diagram over time with limits that come from the process itself.",
+      "source_ids": [
+        "nist-xbar"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "quality.special-cause",
+      "title": "Special cause",
+      "lesson_id": "E08-08",
+      "definition": "A cause that does not belong to the usual scatter of a process.",
+      "source_ids": [
+        "nist-xbar"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "quality.capability",
+      "title": "Process capability",
+      "lesson_id": "E08-08",
+      "definition": "Width of the tolerance compared with the width of the process.",
+      "source_ids": [
+        "nist-capability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "quality.sampling-plan",
+      "title": "Acceptance sampling",
+      "lesson_id": "E08-08",
+      "definition": "A rule for accepting a lot from the number of bad parts in a sample.",
+      "source_ids": [
+        "nist-xbar"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.linear-program",
+      "title": "Linear program",
+      "lesson_id": "E08-10",
+      "definition": "A goal and limits that are all sums of numbers times unknowns.",
+      "source_ids": [
+        "libretexts-lp"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.corner-plan",
+      "title": "Corner of the allowed region",
+      "lesson_id": "E08-10",
+      "definition": "The place where the best plan of a linear program is found.",
+      "source_ids": [
+        "libretexts-lp"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.critical-path",
+      "title": "Critical path",
+      "lesson_id": "E08-10",
+      "definition": "The longest path through a project.",
+      "source_ids": [
+        "libretexts-critical"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.float",
+      "title": "Float",
+      "lesson_id": "E08-10",
+      "definition": "The time that an activity can wait without moving the end.",
+      "source_ids": [
+        "libretexts-critical"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.assignment",
+      "title": "Transport and assignment",
+      "lesson_id": "E08-10",
+      "definition": "The cheapest way to share out goods or jobs.",
+      "source_ids": [
+        "libretexts-lp"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.queue",
+      "title": "Queue",
+      "lesson_id": "E08-10",
+      "definition": "Customers or jobs that wait since arrival and service scatter.",
+      "source_ids": [
+        "mit-queue"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "reliability.series",
+      "title": "Series system",
+      "lesson_id": "E08-12",
+      "definition": "All parts must work.",
+      "source_ids": [
+        "nist-reliability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "reliability.redundancy",
+      "title": "Redundancy",
+      "lesson_id": "E08-12",
+      "definition": "More parts than needed, so that one may fail.",
+      "source_ids": [
+        "nist-reliability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "reliability.failure-rate",
+      "title": "Failure rate",
+      "lesson_id": "E08-12",
+      "definition": "The chance to fail soon, for a part that still works.",
+      "source_ids": [
+        "nist-reliability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "reliability.availability",
+      "title": "Availability",
+      "lesson_id": "E08-12",
+      "definition": "The share of time in which a machine is ready.",
+      "source_ids": [
+        "nist-reliability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "reliability.maintenance",
+      "title": "Maintenance strategy",
+      "lesson_id": "E08-12",
+      "definition": "The rule that says when a part is checked or replaced.",
+      "source_ids": [
+        "nist-reliability"
       ],
       "scientific_status": "draft"
     }
@@ -13863,13 +14061,233 @@
     },
     {
       "id": "edge.675",
-      "from": "derivative.linear-estimate",
-      "to": "chance.propagation",
+      "from": "chance.central-limit",
+      "to": "quality.control-chart",
       "type": "prerequisite_for",
-      "reason": "The slope tells how strongly an input error reaches the result.",
-      "conditions": "Small errors.",
+      "reason": "The limits use the scatter of sample means.",
+      "conditions": "Independent samples.",
       "source_ids": [
-        "nist-propagation"
+        "nist-xbar"
+      ]
+    },
+    {
+      "id": "edge.676",
+      "from": "quality.control-chart",
+      "to": "quality.special-cause",
+      "type": "prerequisite_for",
+      "reason": "A point outside or a pattern points to a special cause.",
+      "conditions": "Limits from a steady process.",
+      "source_ids": [
+        "nist-xbar"
+      ]
+    },
+    {
+      "id": "edge.677",
+      "from": "chance.null",
+      "to": "quality.control-chart",
+      "type": "relates_to",
+      "reason": "Each point is a small test of \"nothing changed\".",
+      "conditions": "Three-sigma limits.",
+      "source_ids": [
+        "nist-xbar"
+      ]
+    },
+    {
+      "id": "edge.678",
+      "from": "tolerance.tolerance",
+      "to": "quality.capability",
+      "type": "prerequisite_for",
+      "reason": "The tolerance is the width that the customer allows.",
+      "conditions": "Both limits given.",
+      "source_ids": [
+        "nist-capability"
+      ]
+    },
+    {
+      "id": "edge.679",
+      "from": "chance.normal",
+      "to": "quality.capability",
+      "type": "prerequisite_for",
+      "reason": "The bell curve turns σ into a share of bad parts.",
+      "conditions": "Nearly normal values.",
+      "source_ids": [
+        "nist-capability"
+      ]
+    },
+    {
+      "id": "edge.680",
+      "from": "quality.control-chart",
+      "to": "quality.capability",
+      "type": "distinguishes_from",
+      "reason": "Steady is not the same as good enough.",
+      "conditions": "Same process.",
+      "source_ids": [
+        "nist-capability"
+      ]
+    },
+    {
+      "id": "edge.681",
+      "from": "chance.binomial",
+      "to": "quality.sampling-plan",
+      "type": "prerequisite_for",
+      "reason": "It gives the chance of few bad parts in a sample.",
+      "conditions": "Large lot, random sample.",
+      "source_ids": [
+        "nist-xbar"
+      ]
+    },
+    {
+      "id": "edge.682",
+      "from": "chance.error-kinds",
+      "to": "quality.sampling-plan",
+      "type": "prerequisite_for",
+      "reason": "The risks of producer and consumer are the two kinds of error.",
+      "conditions": "A fixed plan.",
+      "source_ids": [
+        "nist-xbar"
+      ]
+    },
+    {
+      "id": "edge.683",
+      "from": "equation.inequality",
+      "to": "planning.linear-program",
+      "type": "prerequisite_for",
+      "reason": "Each limit is an inequality.",
+      "conditions": "Linear limits.",
+      "source_ids": [
+        "libretexts-lp"
+      ]
+    },
+    {
+      "id": "edge.684",
+      "from": "planning.linear-program",
+      "to": "planning.corner-plan",
+      "type": "prerequisite_for",
+      "reason": "The best value is found at a corner.",
+      "conditions": "A best plan exists.",
+      "source_ids": [
+        "libretexts-lp"
+      ]
+    },
+    {
+      "id": "edge.685",
+      "from": "equation.system",
+      "to": "planning.corner-plan",
+      "type": "prerequisite_for",
+      "reason": "A corner solves two limits as equations.",
+      "conditions": "Two unknowns.",
+      "source_ids": [
+        "libretexts-lp"
+      ]
+    },
+    {
+      "id": "edge.686",
+      "from": "planning.critical-path",
+      "to": "planning.float",
+      "type": "prerequisite_for",
+      "reason": "Activities beside the critical path have float.",
+      "conditions": "Fixed activity times.",
+      "source_ids": [
+        "libretexts-critical"
+      ]
+    },
+    {
+      "id": "edge.687",
+      "from": "planning.sequence",
+      "to": "planning.critical-path",
+      "type": "relates_to",
+      "reason": "Both decide what comes first.",
+      "conditions": "Known times.",
+      "source_ids": [
+        "libretexts-critical"
+      ]
+    },
+    {
+      "id": "edge.688",
+      "from": "planning.linear-program",
+      "to": "planning.assignment",
+      "type": "prerequisite_for",
+      "reason": "Transport and assignment are special linear programs.",
+      "conditions": "Costs per piece or job.",
+      "source_ids": [
+        "libretexts-lp"
+      ]
+    },
+    {
+      "id": "edge.689",
+      "from": "chance.poisson",
+      "to": "planning.queue",
+      "type": "relates_to",
+      "reason": "Customers often come like Poisson events.",
+      "conditions": "Independent customers.",
+      "source_ids": [
+        "mit-queue"
+      ]
+    },
+    {
+      "id": "edge.690",
+      "from": "chance.independence",
+      "to": "reliability.series",
+      "type": "prerequisite_for",
+      "reason": "Multiply only for independent failures.",
+      "conditions": "No common cause.",
+      "source_ids": [
+        "nist-reliability"
+      ]
+    },
+    {
+      "id": "edge.691",
+      "from": "reliability.series",
+      "to": "reliability.redundancy",
+      "type": "prerequisite_for",
+      "reason": "A reserve repairs the weakness of a row.",
+      "conditions": "One part is enough.",
+      "source_ids": [
+        "nist-reliability"
+      ]
+    },
+    {
+      "id": "edge.692",
+      "from": "chance.lifetime",
+      "to": "reliability.failure-rate",
+      "type": "prerequisite_for",
+      "reason": "The failure rate belongs to a lifetime distribution.",
+      "conditions": "Times above zero.",
+      "source_ids": [
+        "nist-reliability"
+      ]
+    },
+    {
+      "id": "edge.693",
+      "from": "reliability.failure-rate",
+      "to": "reliability.maintenance",
+      "type": "prerequisite_for",
+      "reason": "Early replacement helps only if the rate grows.",
+      "conditions": "Known type of failure.",
+      "source_ids": [
+        "nist-reliability"
+      ]
+    },
+    {
+      "id": "edge.694",
+      "from": "reliability.failure-rate",
+      "to": "reliability.availability",
+      "type": "relates_to",
+      "reason": "Fewer failures make a machine ready for longer.",
+      "conditions": "Repairable machine.",
+      "source_ids": [
+        "nist-reliability"
+      ]
+    },
+    {
+      "id": "edge.695",
+      "from": "reliability.maintenance",
+      "to": "reliability.availability",
+      "type": "relates_to",
+      "reason": "Planned work replaces long, unplanned stops.",
+      "conditions": "Repairable machine.",
+      "source_ids": [
+        "nist-reliability"
       ]
     }
   ]
