@@ -1,0 +1,68 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What is a random variable?
+
+It is a number that depends on chance: the bad parts in a box, the time until a lamp fails, the length of a bolt.
+
+- **Discrete:** you can count the values: 0, 1, 2, …
+- **Continuous:** you measure. Any value in a range is possible.
+
+<Ask id="M04-05.q01" />
+
+A **distribution** tells you how likely each value is. It is the full picture of chance.
+
+### How do you count chance with bars?
+
+For a discrete variable, draw one bar for each value. Its height is the probability. All bars together make 1.
+
+<Ask id="M04-05.q02" />
+
+**The binomial distribution.** You try n times. Each try works with the probability p, independently. How often does it work? Move the slider and watch the bars.
+
+<Explore id="M04-05" />
+
+<Math tex={String.raw`P(k)=\binom nk\,p^k\,(1-p)^{n-k}`} display={true}/>
+
+Read it in three parts: the number of orders, k times success, and n − k times failure.
+
+<Ask id="M04-05.q03" />
+
+**Other friends:** calls or defects that come at random follow the **Poisson** distribution. It needs only the mean number.
+
+### How do you find chance under a curve?
+
+A length has endless many values. So one exact value has the probability 0. Only a **range** makes sense:
+
+- the curve shows the **density**,
+- the **area** below it is the probability,
+- the whole area is 1.
+
+<Ask id="M04-05.q04" />
+
+**The normal distribution** is the bell curve. Many small errors add up to it. It needs two numbers: the mean μ and the standard deviation σ, which tells how wide it is.
+
+<Ask id="M04-05.q05" />
+
+| Range | Share |
+| --- | --- |
+| μ ± 1σ | 68% |
+| μ ± 2σ | 95% |
+| μ ± 3σ | 99.7% |
+
+To use one table for all bell curves, count in standard deviations:
+
+<Math tex={String.raw`z=\frac{x-\mu}{\sigma}`} display={true}/>
+
+### Worked engineering example
+
+A machine cuts bolts with the mean 50 mm and the standard deviation 0.1 mm. Good bolts lie between 49.8 and 50.2 mm. Each box has 5 bolts. How likely is a box with only good ones?
+
+1. **Limits in σ:** (50.2 − 50)/0.1 = 2, and −2 on the other side.
+2. **Share of good bolts:** about 95%, so p = **0.95**.
+3. **Five good ones:** 0.95 × 0.95 × 0.95 × 0.95 × 0.95 = **0.77**.
+
+**What does it mean?** 95% sounds good. But nearly each fourth box has a bad bolt. This is why factories want limits at 4 to 6 standard deviations.
+
+For more, read the [probability notes of MIT 18.05](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_probability.pdf), classes 4 and 5.

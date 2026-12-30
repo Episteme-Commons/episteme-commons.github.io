@@ -961,6 +961,25 @@ function turnArrow(deg){
  return {svg,label:'A short arrow x and its longer image A·x.',rows:[['Angle of x',num(deg,0)+'°'],['Length of A·x',num(size,2)],['Angle between both',num(Math.abs(between),1)+'°']],text:on?`Both arrows lie on one line. This is an eigenvector, and its eigenvalue is ${num(size,0)}.`:'A·x points in another direction than x. Turn on.'};
 }
 
+function alarms(bad){
+ const s=170,x=60,y=40,w=s*bad/100,T=.95*bad*10,F=.05*(100-bad)*10,share=T/(T+F);
+ let svg=`<rect x="${x}" y="${(y+s*.05).toFixed(1)}" width="${w.toFixed(1)}" height="${(s*.95).toFixed(1)}" fill="var(--accent)" fill-opacity=".6"/><rect x="${(x+w).toFixed(1)}" y="${(y+s*.95).toFixed(1)}" width="${(s-w).toFixed(1)}" height="${(s*.05).toFixed(1)}" fill="var(--warm)" fill-opacity=".8"/><rect x="${x}" y="${y}" width="${s}" height="${s}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+line((x+w).toFixed(1),y,(x+w).toFixed(1),y+s,'var(--ink)',2);
+ svg+=text(x,30,'bad','start')+text(x+s,30,'good','end')+`<rect x="262" y="92" width="16" height="16" fill="var(--accent)" fill-opacity=".6"/>`+text(286,105,'true alarm','start')+`<rect x="262" y="122" width="16" height="16" fill="var(--warm)" fill-opacity=".8"/>`+text(286,135,'false alarm','start');
+ return {svg,label:'A square that stands for 1000 parts. Coloured areas are alarms.',rows:[['True alarms of 1000 parts',num(T,1)],['False alarms',num(F,1)],['Share of true alarms',num(share*100,1)+' %']],text:share<.5?'Bad parts are rare. More than half of all alarms are false.':share<.9?'More alarms are true than false, but you still need a second test.':'Bad parts are common here. An alarm is nearly always true.'};
+}
+
+function badParts(p){
+ const q=p/100,P=[];let c=(1-q)**10;for(let k=0;k<=10;k++){P.push(c);c*=(10-k)/(k+1)*q/(1-q)}const top=Math.max(...P),best=P.indexOf(top);let svg=line(40,200,425,200,'var(--ink)',3);
+ P.forEach((v,k)=>{const h=v/top*150;svg+=`<rect x="${48+k*34}" y="${(200-h).toFixed(1)}" width="24" height="${h.toFixed(1)}" fill="var(${k===0?'--accent':'--warm'})" fill-opacity=".65"/>`+text(60+k*34,220,String(k))});svg+=text(425,240,'number of bad parts','end');
+ return {svg,label:'Bars for 0 to 10 bad parts in a box.',rows:[['No bad part',num(P[0]*100,1)+' %'],['Exactly one',num(P[1]*100,1)+' %'],['Two or more',num((1-P[0]-P[1])*100,1)+' %'],['Mean number',num(10*q,1)]],text:best===0?'A box without a bad part is the most likely one.':`The highest bar stands at ${best}. It moves to the right with each percent.`};
+}
+
+function narrowMean(n){
+ const s=10/Math.sqrt(n),X=v=>230+v*6.5,top=Math.min(170,46*Math.sqrt(n)),curve=(sd,h,c,w,d='')=>{const p=[];for(let i=-100;i<=100;i++){const v=i*.32;p.push([X(v),200-h*Math.exp(-v*v/2/sd/sd)])}return `<path d="${path(p)}" fill="none" stroke="${c}" stroke-width="${w}" ${d}/>`};
+ let svg=line(20,200,440,200,'var(--ink)',3)+curve(10,46,'var(--muted)',3,'stroke-dasharray="6 5"')+curve(s,top,'var(--accent)',5);for(const v of [-20,-10,0,10,20])svg+=text(X(v),222,String(100+v));
+ return {svg,label:'A wide dashed curve for single values and a narrow curve for the mean.',rows:[['Scatter of one value','10'],['Scatter of the mean',num(s,2)],['95% of the means lie within','± '+num(1.96*s,2)]],text:n===1?'One value: both curves are the same.':n<10?'The mean scatters less than one value.':'The curve gets narrower only slowly now. Four times the work halves the scatter.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1059,6 +1078,9 @@ export const figures={
  'E08-11':{title:'Is the machine worth its price?',control:'Interest per year',min:0,max:30,step:1,start:5,unit:'%',draw:futureMoney},
  'M04-01':{title:'Turn the second line',control:'Slope of the red line',min:-3,max:3,step:.25,start:1,unit:'',draw:crossLines},
  'M04-02':{title:'Push the grid',control:'Second column, first number',min:-1.5,max:1.5,step:.25,start:0,unit:'',draw:pushGrid},
- 'M04-03':{title:'Find the special directions of A = (3, 1; 1, 3)',control:'Angle of x',min:0,max:180,step:5,start:10,unit:'°',draw:turnArrow}
+ 'M04-03':{title:'Find the special directions of A = (3, 1; 1, 3)',control:'Angle of x',min:0,max:180,step:5,start:10,unit:'°',draw:turnArrow},
+ 'M04-04':{title:'How many alarms are true?',control:'Bad parts',min:1,max:60,step:1,start:2,unit:' %',draw:alarms},
+ 'M04-05':{title:'Bad parts in a box of 10',control:'Chance of a bad part',min:2,max:50,step:2,start:10,unit:' %',draw:badParts},
+ 'M04-06':{title:'The mean of many values',control:'Number of values',min:1,max:50,step:1,start:1,unit:'',draw:narrowMean}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

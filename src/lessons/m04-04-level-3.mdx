@@ -1,0 +1,82 @@
+---
+minutes: 65
+goals:
+  - Solve drawing, area and matching problems.
+  - Handle endless rounds, bridges and chains of conditions.
+  - Use Bayes for several causes and several tests.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Drawing without putting back
+
+A lot has 15 parts, 2 are bad. An inspector takes 3 and accepts the lot if all are good:
+
+<Math tex={String.raw`\frac{C(13,3)}{C(15,3)}=\frac{286}{455}=0.629`} display={true}/>
+
+For "at most one bad", add a second case: C(2, 1)·C(13, 2)/C(15, 3). Choose the bad part **and** the good ones.
+
+<Ask id="M04-04.q45" />
+
+### Chance as an area
+
+If all points of a field are equally likely, probability is a ratio of areas.
+
+**Example 1.** Two people come at any time within one hour. Each waits 15 minutes. How likely do they meet? Draw the arrival times x and y (in hours) as a square. They miss each other if x and y differ by more than 0.25. These are two triangles with sides of 0.75.
+
+<Math tex={String.raw`P=1-0.75^2=0.4375`} display={true}/>
+
+<Diagram draw="plot" args={{f:'x+0.25 / x-0.25',names:'y = x + 0.25 / y = x − 0.25',xmin:0,xmax:1,ymin:0,ymax:1,xl:'arrival of person 1 in h',yl:'arrival of person 2 in h'}} caption="They meet for all points between the two lines. The two corners are lost." />
+
+### Rounds that never end
+
+A and B shoot in turn, A first. A hits with p, B with q. Let W be the chance of A. Either A hits now, or both miss and the game starts again:
+
+<Math tex={String.raw`W=p+(1-p)(1-q)\,W\;\Rightarrow\;W=\frac{p}{1-(1-p)(1-q)}`} display={true}/>
+
+With p = 1/3 and q = 1/2, W = (1/3)/(2/3) = 0.5. The first shot makes up for the weaker aim.
+
+This trick saves you the endless sum: **write the same unknown on both sides.**
+
+### Condition on the annoying part
+
+Five links form a bridge. Two paths (1–2 and 3–4), and link 5 joins their middles. Each link works with 0.9. Ask about link 5 first:
+
+- It works (0.9): two pairs in a row. (1 − 0.1²)² = 0.9801.
+- It is broken (0.1): two plain paths. 1 − (1 − 0.81)² = 0.9639.
+
+Total: 0.9 × 0.9801 + 0.1 × 0.9639 = 0.9785.
+
+### Limits without independence
+
+You know only P(A) and P(B). Then
+
+<Math tex={String.raw`P(A)+P(B)-1\;\le\;P(A\text{ and }B)\;\le\;\min(P(A),P(B))`} display={true}/>
+
+The left side counts only if it is above 0.
+
+### Bayes with several tests
+
+Work with **odds**: (chance for)/(chance against). Each independent test multiplies the odds by
+
+<Math tex={String.raw`\frac{P(\text{sign}\mid\text{cause})}{P(\text{sign}\mid\text{no cause})}`} display={true}/>
+
+**Example 2.** 1% have a crack. The test finds 90% and rings at 5% of the good ones. The factor is 18.
+
+| | Odds | Chance |
+| --- | --- | --- |
+| before | 1/99 = 0.0101 | 1% |
+| one alarm | 0.182 | 15% |
+| two alarms | 3.27 | 77% |
+
+To get the chance back: odds/(1 + odds).
+
+<Ask id="M04-04.q46" />
+
+### What costs the marks
+
+- "Given that" changes the bottom of the fraction, not only the top.
+- "At least one": use 1 − P(none).
+- Taking "at once" is the same as taking one after another **without** putting back.
+- Independent pairs do not make three events independent.

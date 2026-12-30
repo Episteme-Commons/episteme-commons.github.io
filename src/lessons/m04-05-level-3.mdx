@@ -1,0 +1,78 @@
+---
+minutes: 65
+goals:
+  - Scale rates and combine distributions.
+  - Use joint tables and find missing constants.
+  - Solve for limits, conditional lifetimes and changed variables.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Scale the rate first
+
+A Poisson mean belongs to its time or length. 6 calls per hour are 2 calls in 20 minutes. "More than 2" is easier from the other side:
+
+<Math tex={String.raw`P(X>2)=1-e^{-2}\left(1+2+\tfrac{2^2}{2}\right)=1-0.677=0.323`} display={true}/>
+
+Independent Poisson counts add up to a Poisson count. The means add. So 4 tyres with a mean of 0.5 nails each have a mean of 2 together.
+
+<Ask id="M04-05.q44" />
+
+### Binomial, but turned around
+
+"At most 98 of 100" is a long sum. "99 or 100" is short. Always look at the shorter side.
+
+For large n, use the normal curve with μ = n·p and σ = √(n·p·(1 − p)). Bars have a width of 1, so go half a step further: P(X ≤ 45) becomes the area below 45.5.
+
+**Example 1.** n = 100, p = 0.5: μ = 50, σ = 5. z = (45.5 − 50)/5 = −0.9. The area is 0.184. This agrees with the exact sum.
+
+### Joint tables
+
+| | Y = 0 | Y = 1 | sum |
+| --- | --- | --- | --- |
+| X = 0 | 0.1 | 0.3 | 0.4 |
+| X = 1 | 0.2 | 0.4 | 0.6 |
+| sum | 0.3 | 0.7 | 1 |
+
+The sums on the edge are the single distributions. P(X = 1 | Y = 0) = 0.2/0.3 = 0.667. Independent would need each field = row sum × column sum. 0.4 × 0.3 = 0.12 is not 0.1, so X and Y depend on each other.
+
+### The missing constant
+
+**Example 2.** f(x) = k·x² from 0 to 3. The area must be 1: k·27/3 = 1, so k = 1/9.
+
+<Diagram draw="dens" args={{f:'x*x/9',lo:0,hi:2,from:0,to:3,xmax:4,ymax:1.1,xl:'x',yl:'density',show:1}} caption="The whole area is 1. The part below 2 is 8/27 = 0.296." />
+
+<Ask id="M04-05.q45" />
+
+### Which limit do I need?
+
+Now the area is given, and z is wanted.
+
+| Area in one tail | z |
+| --- | --- |
+| 10% | 1.28 |
+| 5% | 1.645 |
+| 2.28% | 2 |
+| 1% | 2.33 |
+| 0.13% | 3 |
+
+**Example 3.** At most 1% of the bags may lie below the label. σ = 4 g. Fill 2.33 × 4 = 9.3 g more than the label. A smaller σ saves material each day.
+
+### Lifetimes with memory and without
+
+<Math tex={String.raw`P(T>s+t\mid T>s)=\frac{P(T>s+t)}{P(T>s)}`} display={true}/>
+
+- **Exponential:** the result is P(T > t). An old part is as good as a new one.
+- **Weibull:** P(T > t) = exp(−(t/η)<sup>β</sup>). β &lt; 1: early failures. β = 1: exponential. β > 1: wear.
+
+### A new variable
+
+Y = g(X). Do not put anything into the density. Go back to X: for X even between 0 and 1 and Y = X², P(Y &lt; 0.25) = P(X &lt; 0.5) = 0.5.
+
+### What costs the marks
+
+- σ and σ² mixed up: "N(10, 4)" often means the **variance** 4.
+- Mean life and failure rate mixed up: λ = 1/mean.
+- "Fewer than 3" means 0, 1, 2.
+- One tail or two tails? Draw the bell first.

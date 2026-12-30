@@ -1609,6 +1609,38 @@
       "locator": "Session 3.1 summary; symmetric matrices",
       "url": "https://www.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/804ab1e53134741d2044d241b50a285e_MIT18_06SCF11_Ses3.1sum.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-conditional",
+      "author": "J. Orloff and J. Bloom",
+      "title": "18.05 Introduction to Probability and Statistics",
+      "locator": "Reading 3: Conditional probability, independence and Bayes theorem",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class03-prep.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-probability",
+      "author": "J. Orloff and J. Bloom",
+      "title": "18.05 Introduction to Probability and Statistics",
+      "locator": "All probability readings; classes 1 to 5",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_probability.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "openstax-clt",
+      "author": "OpenStax",
+      "title": "Introductory Statistics 2e",
+      "locator": "§7.3 Using the Central Limit Theorem",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/7-3-using-the-central-limit-theorem",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nist-weibull",
+      "author": "NIST/SEMATECH",
+      "title": "e-Handbook of Statistical Methods",
+      "locator": "§1.3.6.6.8 Weibull Distribution",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3668.htm",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -5908,6 +5940,146 @@
       "definition": "A vector that one more step does not change: eigenvalue 1.",
       "source_ids": [
         "mit-eigen"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.probability",
+      "title": "Probability",
+      "lesson_id": "M04-04",
+      "definition": "The share of an event in the long run, between 0 and 1.",
+      "source_ids": [
+        "mit-probability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.conditional",
+      "title": "Conditional probability",
+      "lesson_id": "M04-04",
+      "definition": "The probability of A if B has happened.",
+      "source_ids": [
+        "mit-conditional"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.independence",
+      "title": "Independence",
+      "lesson_id": "M04-04",
+      "definition": "One event tells you nothing about the other one.",
+      "source_ids": [
+        "mit-conditional"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.bayes",
+      "title": "Bayes theorem",
+      "lesson_id": "M04-04",
+      "definition": "How a probability changes when you learn something new.",
+      "source_ids": [
+        "mit-conditional"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.random-variable",
+      "title": "Random variable",
+      "lesson_id": "M04-05",
+      "definition": "A number that depends on chance.",
+      "source_ids": [
+        "mit-probability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.binomial",
+      "title": "Binomial distribution",
+      "lesson_id": "M04-05",
+      "definition": "The number of successes in a fixed number of independent tries.",
+      "source_ids": [
+        "mit-probability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.poisson",
+      "title": "Poisson distribution",
+      "lesson_id": "M04-05",
+      "definition": "The number of random events if only their mean number is known.",
+      "source_ids": [
+        "mit-probability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.density",
+      "title": "Probability density",
+      "lesson_id": "M04-05",
+      "definition": "A curve whose area over a range is a probability.",
+      "source_ids": [
+        "mit-probability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.normal",
+      "title": "Normal distribution",
+      "lesson_id": "M04-05",
+      "definition": "The bell curve with a mean and a standard deviation.",
+      "source_ids": [
+        "openstax-clt"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.lifetime",
+      "title": "Lifetime distribution",
+      "lesson_id": "M04-05",
+      "definition": "Exponential for sudden failures, Weibull also for wear.",
+      "source_ids": [
+        "nist-weibull"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.expectation",
+      "title": "Expected value",
+      "lesson_id": "M04-06",
+      "definition": "The mean of all values, weighted with their probabilities.",
+      "source_ids": [
+        "mit-probability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.variance",
+      "title": "Variance and standard deviation",
+      "lesson_id": "M04-06",
+      "definition": "The mean squared distance from the mean, and its root.",
+      "source_ids": [
+        "mit-probability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.sample",
+      "title": "Sample",
+      "lesson_id": "M04-06",
+      "definition": "The part of all things that you really measure.",
+      "source_ids": [
+        "openstax-clt"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "chance.central-limit",
+      "title": "Central limit theorem",
+      "lesson_id": "M04-06",
+      "definition": "Means of many values follow a bell curve that gets narrower with their number.",
+      "source_ids": [
+        "openstax-clt"
       ],
       "scientific_status": "draft"
     }
@@ -13161,6 +13333,237 @@
       "conditions": "Same matrix in each step.",
       "source_ids": [
         "mit-eigen"
+      ]
+    },
+    {
+      "id": "edge.639",
+      "from": "ratio.ratio",
+      "to": "chance.probability",
+      "type": "prerequisite_for",
+      "reason": "A probability is a share of all cases.",
+      "conditions": "Long run.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.640",
+      "from": "function.mapping",
+      "to": "chance.random-variable",
+      "type": "prerequisite_for",
+      "reason": "Each result of chance gets a number.",
+      "conditions": "Same experiment.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.641",
+      "from": "integral.definite",
+      "to": "chance.density",
+      "type": "relates_to",
+      "reason": "The probability of a range is an integral.",
+      "conditions": "Continuous values.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.642",
+      "from": "chance.probability",
+      "to": "chance.conditional",
+      "type": "prerequisite_for",
+      "reason": "New information leaves fewer cases to count.",
+      "conditions": "Same experiment.",
+      "source_ids": [
+        "mit-conditional"
+      ]
+    },
+    {
+      "id": "edge.643",
+      "from": "chance.conditional",
+      "to": "chance.independence",
+      "type": "prerequisite_for",
+      "reason": "Independent: the condition changes nothing.",
+      "conditions": "Same experiment.",
+      "source_ids": [
+        "mit-conditional"
+      ]
+    },
+    {
+      "id": "edge.644",
+      "from": "chance.conditional",
+      "to": "chance.bayes",
+      "type": "prerequisite_for",
+      "reason": "The rule turns the condition around.",
+      "conditions": "Known shares.",
+      "source_ids": [
+        "mit-conditional"
+      ]
+    },
+    {
+      "id": "edge.645",
+      "from": "chance.independence",
+      "to": "chance.binomial",
+      "type": "prerequisite_for",
+      "reason": "The tries must not influence each other.",
+      "conditions": "Same chance each time.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.646",
+      "from": "chance.probability",
+      "to": "chance.random-variable",
+      "type": "prerequisite_for",
+      "reason": "Each value gets a probability.",
+      "conditions": "Numbers as results.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.647",
+      "from": "chance.random-variable",
+      "to": "chance.binomial",
+      "type": "prerequisite_for",
+      "reason": "It counts successes.",
+      "conditions": "Fixed number of tries.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.648",
+      "from": "chance.random-variable",
+      "to": "chance.density",
+      "type": "prerequisite_for",
+      "reason": "Continuous values need areas instead of bars.",
+      "conditions": "Continuous values.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.649",
+      "from": "chance.binomial",
+      "to": "chance.poisson",
+      "type": "relates_to",
+      "reason": "Many tries with a small chance lead to Poisson.",
+      "conditions": "n large, p small.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.650",
+      "from": "chance.density",
+      "to": "chance.normal",
+      "type": "prerequisite_for",
+      "reason": "The bell curve is one density.",
+      "conditions": "Continuous values.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.651",
+      "from": "chance.density",
+      "to": "chance.lifetime",
+      "type": "prerequisite_for",
+      "reason": "Lives are described by densities, too.",
+      "conditions": "Times above zero.",
+      "source_ids": [
+        "nist-weibull"
+      ]
+    },
+    {
+      "id": "edge.652",
+      "from": "chance.lifetime",
+      "to": "chance.normal",
+      "type": "distinguishes_from",
+      "reason": "Lives are often skewed, the bell curve is symmetric.",
+      "conditions": "Measured values.",
+      "source_ids": [
+        "nist-weibull"
+      ]
+    },
+    {
+      "id": "edge.653",
+      "from": "chance.poisson",
+      "to": "chance.lifetime",
+      "type": "relates_to",
+      "reason": "Between Poisson events, the waiting times are exponential.",
+      "conditions": "Constant rate.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.654",
+      "from": "chance.random-variable",
+      "to": "chance.expectation",
+      "type": "prerequisite_for",
+      "reason": "Weight each value with its probability.",
+      "conditions": "Mean exists.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.655",
+      "from": "chance.expectation",
+      "to": "chance.variance",
+      "type": "prerequisite_for",
+      "reason": "It is the mean of the squared distances from the mean.",
+      "conditions": "Mean exists.",
+      "source_ids": [
+        "mit-probability"
+      ]
+    },
+    {
+      "id": "edge.656",
+      "from": "chance.variance",
+      "to": "chance.sample",
+      "type": "relates_to",
+      "reason": "The sample shows the spread of all values.",
+      "conditions": "Random sample.",
+      "source_ids": [
+        "openstax-clt"
+      ]
+    },
+    {
+      "id": "edge.657",
+      "from": "chance.variance",
+      "to": "chance.central-limit",
+      "type": "prerequisite_for",
+      "reason": "The spread of the mean falls with the root of the number.",
+      "conditions": "Independent values.",
+      "source_ids": [
+        "openstax-clt"
+      ]
+    },
+    {
+      "id": "edge.658",
+      "from": "chance.normal",
+      "to": "chance.central-limit",
+      "type": "prerequisite_for",
+      "reason": "Sums and means of many values tend to the bell curve.",
+      "conditions": "Many independent values.",
+      "source_ids": [
+        "openstax-clt"
+      ]
+    },
+    {
+      "id": "edge.659",
+      "from": "matrix.steady-state",
+      "to": "chance.probability",
+      "type": "relates_to",
+      "reason": "The steady state of a process with chance is a list of probabilities.",
+      "conditions": "Same chances in each step.",
+      "source_ids": [
+        "mit-probability"
       ]
     }
   ]

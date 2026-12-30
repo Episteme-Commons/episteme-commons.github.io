@@ -3,6 +3,7 @@ import {throwPlan,crashPlan,pullPlan,spinPlan,loopPlan,waveAt} from '../src/lib/
 import {barPlan,pistonPlan,planetPlan,camAt,rotorPlan,shakeAt} from '../src/lib/mech.mjs';
 import {fitPlan,mouldPlan,rollPlan,diePlan,pressPlan,cupPlan,chipPlan,forcePlan,lathePlan} from '../src/lib/make.mjs';
 import {rowsPlan,timesPlan,spinPlan as eigenPlan} from '../src/lib/matrix.mjs';
+import {below,twoPlan,barsPlan,bellPlan,areaPlan,testPlan,manyPlan,cloudPlan} from '../src/lib/chance.mjs';
 import {seamPlan,spotPlan,erodePlan,printPlan,sinePlan,roughPlan,wiresPlan,stockPlan,jobsPlan,linePlan,cashPlan} from '../src/lib/shop.mjs';
 import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/lib/parts.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
@@ -417,4 +418,24 @@ test('matrix figures: row operations, products and eigen-directions agree with d
  // The largest stretch, found by turning in small steps, and A·x = λ·x for each stated direction.
  for(const m of ['2 1 1 2','3 1 0 -2','80 40 40 20','1 2 3 4']){const p=eigenPlan({m});let top=0;for(let g=0;g<180;g+=.05)top=Math.max(top,Math.hypot(...p.to(g)));near(p.big,top,1e-5);assert.equal(p.eig.length,2);for(const e of p.eig){const [x,y]=p.to(e.angle);near(x,e.l*Math.cos(e.angle*Math.PI/180),1e-6);near(y,e.l*Math.sin(e.angle*Math.PI/180),1e-6)}}
  assert.equal(eigenPlan({m:'0 -1 1 0'}).eig.length,0);assert.equal(eigenPlan({m:'1 1 0 1'}).eig.length,1);
+});
+test('Alarms, bad parts and the mean of many values match independent counts',()=>{
+ const n=x=>Number(x.replace('−','-').replace('± ','').split(' ')[0]);
+ // Count in a crowd of 100 000 parts.
+ for(let b=1;b<=60;b++){const r=rows('M04-04',b),bad=b*1000,good=100000-bad,T=bad*95/100,F=good/20;assert.ok(Math.abs(n(r['Share of true alarms'])-100*T/(T+F))<.051);assert.ok(Math.abs(n(r['False alarms'])-F/100)<.051)}
+ // Go through all 1024 orders of good and bad.
+ for(let p=2;p<=50;p+=2){const c=Array(11).fill(0);for(let m=0;m<1024;m++){let k=0,q=1;for(let i=0;i<10;i++){const bad=m>>i&1;k+=bad;q*=bad?p/100:1-p/100}c[k]+=q}const r=rows('M04-05',p);assert.ok(Math.abs(n(r['No bad part'])-100*c[0])<.051);assert.ok(Math.abs(n(r['Exactly one'])-100*c[1])<.051);assert.ok(Math.abs(n(r['Two or more'])-100*(1-c[0]-c[1]))<.051)}
+ // Add the variances of n values, then divide the sum by n.
+ for(let k=1;k<=50;k++){let v=0;for(let i=0;i<k;i++)v+=100;assert.ok(Math.abs(n(rows('M04-06',k)['Scatter of the mean'])-Math.sqrt(v)/k)<.0051)}
+});
+test('chance figures: areas, bars, tests and lines agree with direct counts',()=>{
+ const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`),area=(f,a,b,N=4000)=>{let s=0;for(let i=0;i<N;i++)s+=f(a+(i+.5)*(b-a)/N);return s*(b-a)/N},phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+ for(const z of [-3,-1.2,0,.5,1.96,4])near(below(z),area(phi,-9,z),1e-6);
+ const t=twoPlan({a:.02,b:.9,c:.05});near(t.back,18/67);near(t.hit,.067);
+ // Binomial by all orders; Poisson as the limit of very many tries.
+ {const p=barsPlan({of:'binom 5 0.3'}),c=Array(6).fill(0);for(let m=0;m<32;m++){let k=0,q=1;for(let i=0;i<5;i++){k+=m>>i&1;q*=m>>i&1?.3:.7}c[k]+=q}p.V.forEach(([x,q])=>near(q,c[x]));near(p.m,1.5);near(p.v,1.05);const P=barsPlan({of:'pois 2'}),B=barsPlan({of:'binom 200000 0.00001'});for(let k=0;k<6;k++)near(P.V[k][1],B.V[k][1],1e-4);near(P.v,2,1e-6)}
+ {const p=bellPlan({m:50,s:6,n:9,lo:47,hi:53});near(p.se,2);near(p.share,area(phi,-1.5,1.5),1e-6);near(areaPlan({f:'0.5*exp(0-0.5*x)',lo:1,hi:3}).area,Math.exp(-.5)-Math.exp(-1.5),1e-6)}
+ {const p=testPlan({m0:50,m1:56,s:2,c:53.3});near(p.alarm,area(phi,1.65,9),1e-6);near(p.miss,area(phi,-9,-1.35),1e-6);assert.equal(manyPlan({z:1.96}).miss,1)}
+ // No other line has smaller squares.
+ {const p=cloudPlan({pts:'1 2 / 2 3 / 3 5 / 4 6 / 5 6'}),sse=(a,b)=>p.P.reduce((s,[x,y])=>s+(y-a-b*x)**2,0);near(sse(p.a,p.b),p.sse);for(const d of [-.1,.1]){assert.ok(sse(p.a+d,p.b)>p.sse);assert.ok(sse(p.a,p.b+d)>p.sse)}near(p.r**2,1-p.sse/p.syy)}
 });
