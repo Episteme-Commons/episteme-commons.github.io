@@ -1,7 +1,7 @@
 // Moving figures for the questions. Each scene is made of pure functions of time, so it can be tested without a browser.
 //  load(u)  the figure under a share u of its load (0 to 1). It shows how things move, never a value that is asked for.
 //  steps    the solution in pictures, shown only after the answer: [{say, draw(u)}].
-import {pen,plainDraw,trussPlan} from './diagrams.mjs';
+import {pen,plainDraw,trussPlan,rigPlan} from './diagrams.mjs';
 import {solveBeam} from './beam.mjs';
 import {solveTruss} from './truss.mjs';
 const {line,arrow,both,curl,box,text,pathOf,n,INK,BLUE,WARM,MUTED,dash}=pen;
@@ -286,7 +286,26 @@ function ladder(args){
  const still=plainDraw('ladder',args);
  return {size:still.size,label:still.label,follow:'Let it slip',load:u=>{const x=110-34*u,y=200-Math.sqrt(40000-(230-x)**2);return still.svg+line(x,200,230,y,WARM,3,dash)}};
 }
-const scenes={slope,push,belt,drive,ladder,truss,lap,punch,scarf,taper,fan,curve,shearing,twist,plastic,bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
+// Centroid and second moment of a section made of rectangles, part by part. Heights count from the base.
+function centre({parts,unit='mm',only=''}){
+ const P=parts.split(' / ').map(p=>p.split(' ').map(Number)).map(([x,y,w,h,hole])=>({x,y,w,h,s:hole===undefined?1:-1})),W=Math.max(...P.map(p=>p.x+p.w)),H=Math.max(...P.map(p=>p.y+p.h)),k=Math.min(150/W,130/H),X=v=>150+(v-W/2)*k,Y=v=>16+v*k,still=plainDraw('section',{parts});
+ const A=P.reduce((t,p)=>t+p.s*p.w*p.h,0),c=P.reduce((t,p)=>t+p.s*p.w*p.h*(p.y+p.h/2),0)/A,up=p=>H-p.y-p.h/2,own=P.reduce((t,p)=>t+p.s*p.w*p.h**3/12,0),far=P.reduce((t,p)=>t+p.s*p.w*p.h*(p.y+p.h/2-c)**2,0),sum=f=>P.map((p,i)=>(p.s<0?'− ':i?'+ ':'')+f(p)).join(' '),name=i=>String(i+1),low=(p,i)=>Y(p.y+p.h/2)+5+(P.slice(0,i).some(o=>Math.abs(Y(o.y+o.h/2)-Y(p.y+p.h/2))<16)?20:0);
+ const marks=u=>P.map((p,i)=>dot(X(p.x+p.w/2),Y(p.y+p.h/2),p.s<0?WARM:INK,2+4*u)+(u>.5?text(X(W)+22,low(p,i),`${name(i)}: ${p.s<0?'−':''}${say(p.w*p.h)} ${unit}²`,'start',p.s<0?WARM:INK):'')).join(''),axis=u=>line(X(0)-14,Y(c),lerp(X(0)-14,X(W)+14,u)+.01,Y(c),WARM,2.5);
+ const steps=[{say:`Split the section into simple parts. Each one has an area and a centroid${P.some(p=>p.s<0)?'. A hole counts as a negative area':''}.`,draw:u=>still.svg+marks(u)},
+  {say:`Balance the parts: ȳ = (${sum(p=>`${say(p.w*p.h)} × ${say(up(p))}`)})/${say(A)} = ${say(H-c)} ${unit} above the base.`,draw:u=>still.svg+marks(1)+axis(u)}];
+ if(only==='')steps.push({say:`Each part has its own I about its own centroid. Together: ${say(own/1e6)} × 10⁶ ${unit}⁴.`,draw:u=>still.svg+axis(1)+P.map(p=>line(X(p.x)-5,Y(p.y+p.h/2),lerp(X(p.x)-5,X(p.x+p.w)+5,u),Y(p.y+p.h/2),BLUE,2,dash)).join('')},
+  {say:`${far<1e-6*own?'All parts have their centroid on the common axis, so no A·d² is needed.':`Then add A·d² for the distance of each part from the common axis: ${say(far/1e6)} × 10⁶ ${unit}⁴.`} Together, I = ${say((own+far)/1e6)} × 10⁶ ${unit}⁴.`,draw:u=>still.svg+axis(1)+P.map(p=>{const x=X(p.x+p.w/2),a=Y(c),b=Y(p.y+p.h/2);return Math.abs(b-a)>9?both(x,a,x,lerp(a,b,Math.max(.3,u)),BLUE):''}).join('')});
+ return {size:[390,Math.ceil(Y(H)+14)],label:'A cross-section made of simple parts',steps};
+}
+// A free-body diagram, step by step. R: "x y angle label: words / …" are the forces from outside, with > before the label for a push that ends at the place; rays: "x1 y1 x2 y2 / …" are lines of action.
+function rig(args){
+ const {R,rays='',first='Choose the body. Cut it free from everything that touches it.',...rest}=args;if(!R)return null;
+ const still=plainDraw('rig',rest),{at,rows}=rigPlan(rest),body=/<g data-body="">.*?<\/g>/.exec(still.svg)[0],F=rows(R,3).map(([x,y,a,t])=>{const i=t.indexOf(': ');return {x,y,a,l:t.slice(0,i),say:t.slice(i+2)}}),L=rows(rays,4);
+ const force=(f,u)=>{const [p,q]=at(f.x,f.y),c=Math.cos(f.a*rad),d=Math.sin(f.a*rad),l=14+42*u,push=f.l[0]==='>',g=push?-1:1,flat=Math.abs(c)>.5,X=p+g*c*l,Y=q-g*d*l;return (push?arrow(X,Y,p,q,BLUE):arrow(p,q,X,Y,BLUE))+(u>.6?text(X+(flat?0:9),Y+(flat?-9:g*d<0?2:4),f.l.replace('>',''),flat?'middle':'start',BLUE):'')};
+ const ray=u=>L.map(([a,b,c,d])=>line(...at(a,b),...at(lerp(a,c,u)+1e-9,lerp(b,d,u)),MUTED,1.5,dash)).join(''),done=i=>F.slice(0,i).map(f=>force(f,1)).join('');
+ return {size:still.size,label:still.label,steps:[{say:first,draw:u=>fade(1-.88*u,still.svg)+body},...F.map((f,i)=>({say:f.say,draw:u=>(i===F.length-1?ray(1):'')+body+done(i)+force(f,u)}))]};
+}
+const scenes={centre,rig,slope,push,belt,drive,ladder,truss,lap,punch,scarf,taper,fan,curve,shearing,twist,plastic,bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
 export const sceneNames=Object.keys(scenes);
 export function scene(figure){return figure&&Object.hasOwn(scenes,figure.draw)?scenes[figure.draw](figure.args??{}):null}
 // ---- Answers that are given on the figure
@@ -296,6 +315,8 @@ export function acting(figure,act,value){
   const still=plainDraw('element',figure.args),v=value??0,p=(a,r)=>[180+r*Math.cos(a*rad),125-r*Math.sin(a*rad)],c=[45,135,225,315,45].map(a=>p(a+v,46*Math.SQRT2)),[nx,ny]=p(v,84);
   return {size:still.size,label:still.label,svg:`<g opacity=".45">${still.svg}</g>`+pathOf(c,INK,3)+line(180,125,nx,ny,INK,2)+dot(nx,ny,INK,9)+(v?text(...p(v/2,108),say(v)+'°'):''),at:(x,y)=>Math.atan2(125-y,x-180)/rad};
  }
+ if(act.kind==='axis'){const still=plainDraw('section',figure.args),P=figure.args.parts.split(' / ').map(p=>p.split(' ').map(Number)),W=Math.max(...P.map(p=>p[0]+p[2])),H=Math.max(...P.map(p=>p[1]+p[3])),k=Math.min(150/W,130/H),v=value??0,x=150+W*k/2,y=16+(H-v)*k;return {size:still.size,label:still.label,svg:still.svg+line(150-W*k/2-14,y,x+14,y,INK,3)+dot(x+14,y,INK,9)+(v?text(150-W*k/2-20,y+5,say(v),'end'):''),at:(_,y)=>H-(y-16)/k}}
+ if(act.kind==='aim'){const still=plainDraw('rig',figure.args),{at,joint}=rigPlan(figure.args),[p,q]=at(...joint),v=value??0,c=Math.cos(v*rad),d=Math.sin(v*rad);return {size:still.size,label:still.label,svg:still.svg+arrow(p,q,p+c*62,q-d*62,INK,4)+dot(p+c*62,q-d*62,INK,9)+text(p+c*62+(c<-.3?-14:14),q-d*62-10,say(v)+'°',c<-.3?'end':'start'),at:(x,y)=>(Math.atan2(q-y,x-p)/rad+360)%360}}
  if(act.kind==='tilt'){const v=value??0,still=plainDraw('slope',{...figure.args,angle:say(v)+'°'}),a=v*rad;return {size:still.size,label:still.label,svg:still.svg+dot(70+250*Math.cos(a),212-250*Math.sin(a),INK,9),at:(x,y)=>Math.atan2(212-y,x-70)/rad}}
  const still=plainDraw('beam',figure.args),L=Number(figure.args.L),X=v=>50+v*280/L;
  if(act.kind==='place'){const v=value??L/2;return {size:still.size,label:still.label,svg:still.svg+line(X(v),40,X(v),150,INK,3)+dot(X(v),40,INK,9)+text(X(v)+(v>L*.8?-12:12),36,say(v)+' m',v>L*.8?'end':'start'),at:x=>(x-50)*L/280}}

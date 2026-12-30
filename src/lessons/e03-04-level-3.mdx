@@ -1,0 +1,83 @@
+---
+minutes: 85
+goals:
+  - Find centroids of curved areas and of solids by integration.
+  - Use the rules of Pappus.
+  - Find the product of area and the principal axes of a section.
+  - See the traps in exam questions on sections.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Integrate with strips
+
+For a curved edge, cut the area into thin strips. Choose strips for which the integral is short. For the area under y = f(x):
+
+<Math tex={String.raw`A=\int y\,dx\qquad \bar x=\frac{\int x\,y\,dx}{A}\qquad \bar y=\frac{\int \tfrac y2\,y\,dx}{A}`} display={true}/>
+
+The factor ½ in the last one is often forgotten. The centroid of an upright strip lies at **half its height**.
+
+**Example 1.** Area under y = x² from 0 to 1: A = 1/3, x̄ = (1/4)/(1/3) = **0.75**, ȳ = (1/10)/(1/3) = **0.3**.
+
+### The rules of Pappus
+
+Turn an area about an axis. You get a ring-shaped body. Each piece of area moves along its own circle. The mean circle is that of the centroid. So
+
+<Math tex={String.raw`V=2\pi\bar r\,A\qquad S=2\pi\bar r\,L`} display={true}/>
+
+S is the surface that a line of the length L makes. The area must not cross the axis.
+
+<Ask id="E03-04.q46" />
+
+**Use it backwards.** A half disc turns into a ball. Both volumes are known, so ȳ = (4πr³/3)/(2π × πr²/2) = 4r/(3π). No integral was needed.
+
+### Solids and stability
+
+For solids, weigh with volumes. Half ball: 3r/8 from the flat face. Cone: h/4 from the base.
+
+A body with a round bottom rolls back if its centre of mass lies **below the centre of the ball**. Then the weight turns it back. If the centre of mass lies above, the weight turns it over.
+
+### The product of area
+
+Bending needs one more number:
+
+<Math tex={String.raw`I_{xy}=\int xy\,dA\qquad I_{xy}=\sum\left(I_{xy,\text{own}}+A\,\bar x\,\bar y\right)`} display={true}/>
+
+- It can be positive, negative or zero.
+- It is zero if one of the axes is a mirror line.
+- For a rectangle with its sides along the axes, the own part is zero.
+
+### Principal axes
+
+Turn the axes. Then I<sub>x</sub>, I<sub>y</sub> and I<sub>xy</sub> change just like σₓ, σ_y and τ. So the **same circle** works:
+
+<Math tex={String.raw`I_{1,2}=\frac{I_x+I_y}2\pm\sqrt{\left(\frac{I_x-I_y}2\right)^2+I_{xy}^2}\qquad \tan2\theta=\frac{-2I_{xy}}{I_x-I_y}`} display={true}/>
+
+About the principal axes, I<sub>xy</sub> is zero. One gives the largest I, the other the smallest.
+
+<Ask id="E03-04.q45" />
+
+**Example 2.** An L-profile has two legs of 100 mm and a thickness of 10 mm.
+
+<Diagram draw="section" args={{parts:'0 0 10 90 / 0 90 100 10',dims:'0 100 100 mm',sides:'0 100 100 mm'}} />
+
+1. Upright leg 10 × 100: A = 1000, centroid at (5; 50). Rest of the lower leg 90 × 10: A = 900, centroid at (55; 5).
+2. x̄ = (1000 × 5 + 900 × 55)/1900 = 28.7 mm. By symmetry, ȳ is the same.
+3. I<sub>x</sub> = I<sub>y</sub> = 1.80 × 10⁶ mm⁴.
+4. I<sub>xy</sub> = 1000 × (−23.7) × 21.3 + 900 × 26.3 × (−23.7) = −1.07 × 10⁶ mm⁴.
+5. I₁ = 1.80 + 1.07 = **2.87**, I₂ = 1.80 − 1.07 = **0.73** × 10⁶ mm⁴. The axes lie at 45°.
+
+About its weak axis, this profile has only a quarter of the stiffness. In a truss, an L-profile under pressure buckles about this axis.
+
+<Ask id="E03-04.q47" />
+
+**Why sideways?** Split a load F along the principal axes: F/√2 each. The sag about axis 2 is 2.87/0.73 = 3.9 times as large. Add both movements. The tip goes 59 mm to the side for every 100 mm down.
+
+### Traps that cost marks
+
+- A·d² works only **from** or **to** the centroid axis. Going to the centroid, subtract.
+- bh³/3 belongs to the base, bh³/12 to the centroid.
+- A hole takes away its own I **and** its A·d².
+- J = I<sub>x</sub> + I<sub>y</sub> is right for every shape. But only round sections twist with this J.
+- An equal I about x and y does not make all directions equal. I<sub>xy</sub> must be zero as well.

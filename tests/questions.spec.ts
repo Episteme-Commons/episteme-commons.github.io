@@ -197,3 +197,11 @@ test('tilt the board to the friction angle',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/learn/e03-03/#level-2');const ask=live(page,'E03-03.q31'),mu=Number((await ask.locator('.q-prompt').innerText()).match(/0\.\d+/)![0]),angle=Math.round(Math.atan(mu)*180/Math.PI);
  await ask.getByRole('slider',{name:'Angle'}).fill(String(angle));await ask.getByRole('button',{name:'Check'}).click();await expect(ask.locator('.q-answer')).toContainText('Answer: '+angle+'°');await clean(page);
 });
+test('move a level line to the centroid of a section',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/learn/e03-04/#level-2');const ask=live(page,'E03-04.q31'),a=Number((await ask.locator('.q-prompt').innerText()).match(/on top is (\d+)/)![1]),y=Math.round((100000+2200*a)/(2000+20*a));
+ await ask.getByRole('slider',{name:'Height'}).fill(String(y));await ask.getByRole('button',{name:'Check'}).click();await expect(ask.locator('.q-solution')).toBeVisible();await expect(ask.locator('.q-answer')).toContainText('mm');await clean(page);
+});
+test('turn an arrow to the direction of a support force',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/learn/e03-01/#level-2');const ask=live(page,'E03-01.q31'),a=Number((await ask.locator('.q-prompt').innerText()).match(/acts (\d) m/)![1]),angle=Math.round(Math.atan((3-.75*a)/a)*180/Math.PI);
+ await ask.getByRole('slider',{name:'Direction'}).fill(String(angle));await ask.getByRole('button',{name:'Check'}).click();await expect(ask.locator('.q-solution')).toBeVisible();await expect(ask.getByText('Right.')).toBeVisible();await clean(page);
+});

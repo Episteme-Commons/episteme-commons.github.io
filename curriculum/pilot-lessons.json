@@ -6114,7 +6114,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 270,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "force.free-body",
@@ -6130,7 +6130,8 @@
         "physics-forces",
         "mechanics-map-fbd",
         "physics-torque",
-        "physics-third-law"
+        "physics-third-law",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -6186,7 +6187,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Supports in three dimensions, distributed loads and full solutions are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -6670,7 +6671,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "section.centroid",
@@ -6685,7 +6686,8 @@
         "mechanics-map-centroid",
         "strength-geometry",
         "calculus-integral",
-        "geometry-key"
+        "geometry-key",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -6740,7 +6742,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Products of inertia, turned axes of sections and mass moments of inertia are not covered. The table values for circle and triangle were not found on the pages that were read.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

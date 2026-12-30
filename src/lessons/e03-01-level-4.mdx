@@ -1,0 +1,78 @@
+---
+minutes: 65
+goals:
+  - Explain what a cut means, for any part of the world.
+  - Tell when statics alone cannot give the forces.
+  - Design supports that hold without forcing.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### You may cut anywhere
+
+The cut is a decision in your head. You can draw it around a train, one wagon, a piece of a rail or a drop of oil. Newton’s laws hold for **each** choice. The later subjects use the same idea:
+
+- **Stress:** a cut through a tiny cube of material.
+- **Fluids:** a control volume, through which matter flows.
+- **Heat:** a closed line around a machine, crossed by heat and work.
+
+<Ask id="E03-01.q59" />
+
+A good choice makes a hard question short. A person in a lift, a bird in a box, a horse with its cart: in each case, first ask **what is inside**.
+
+### More unknowns than equations
+
+A beam on three supports is safe, but statics cannot give its reactions. The missing equation comes from the **shape after bending**. So stiffness, gaps and heat now decide the forces.
+
+<Ask id="E03-01.q58" />
+
+**Good side:** if one support fails, the others take over. **Bad side:** if one support sinks by a millimetre, or the beam gets warm, forces appear without any load.
+
+A determinate structure does not care about small errors. But if one support fails, it falls. Bridges, aircraft and reactors need a clear decision between the two.
+
+### Hold it, but do not force it
+
+A body in space has six ways to move. Exact constraint design uses six contacts, no more:
+
+1. Three points below give a plane. They stop one shift and two turns.
+2. Two points at the side stop one shift and one turn.
+3. One point at the end stops the last shift.
+
+Then the part always returns to the same place, even when it gets warm. The same idea gives a shaft one fixed and one free bearing, and a long pipe one fixed point and sliding feet.
+
+### Real supports are between the ideal ones
+
+A “hinge” has friction. A “built-in” end turns a little. The ideal pictures are the two ends of a range. What do engineers do?
+
+- They calculate **both** limits. The truth lies between them.
+- They choose the limit that is on the safe side for each question. For the sag, take hinges. For the moment in the wall, take a stiff end.
+
+### When the shape matters
+
+Normally you draw the forces on the **unloaded** shape, because parts move little. This fails in three cases:
+
+1. **Ropes and very flat trusses:** in the straight shape, balance is not possible at all.
+2. **Slender columns:** the sag gives the load an arm, and this makes the sag larger. That is buckling.
+3. **Soft bodies:** rubber, membranes, tissue.
+
+**Example.** A light rope over 20 m carries 200 N in the middle and sags by 0.2 m. sin θ ≈ 0.2/10 = 0.02, so T = 100/0.02 = **5000 N**. If it sags half as much, the pull doubles.
+
+### Inertia forces
+
+d’Alembert writes ΣF − ma = 0 and treats −ma like a force. Then every trick of statics works, also moments about any point. This is useful for cars, cranes and connecting rods.
+
+<Ask id="E03-01.q60" />
+
+In a turning frame, two such terms appear: the centrifugal and the Coriolis force. No body exerts them. They come from your choice of the frame.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Draw the free-body diagram of a car that speeds up.** Weight at the centre of mass, normal forces at both axles, friction forwards at the driven wheels, and air drag backwards. The engine does not appear, because its forces are inside.
+2. **Can a body be in balance under a single force?** No. With two, they must be equal, opposite and on one line.
+3. **Where does the reaction to your weight act?** At the Earth. You pull the Earth up with the same force. The push of the chair is another pair.
+4. **Why does a rope never hang exactly straight?** Its own weight needs an upright part of the pull. With no slope, this part is zero.
+5. **You measure the forces at a machine foot, and they do not match your diagram. What do you suspect?** An indeterminate support, a gap, heat, preload from the bolts, or a force that you forgot, such as a pipe or a cable.

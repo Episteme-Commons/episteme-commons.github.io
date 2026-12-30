@@ -17,7 +17,7 @@ const HISTORY=20, DAY_MS=1e15;
 // ---- Arithmetic in question templates. A small parser, so no code is ever evaluated.
 const DEG=Math.PI/180;
 // Angles are in degrees.
-const FUNCTIONS=Object.freeze({sqrt:Math.sqrt,ln:Math.log,exp:Math.exp,sin:x=>Math.sin(x*DEG),cos:x=>Math.cos(x*DEG),tan:x=>Math.tan(x*DEG)});
+const FUNCTIONS=Object.freeze({sqrt:Math.sqrt,ln:Math.log,exp:Math.exp,sin:x=>Math.sin(x*DEG),cos:x=>Math.cos(x*DEG),tan:x=>Math.tan(x*DEG),atan:x=>Math.atan(x)/DEG});
 export function evaluate(source,vars={}){
  const tokens=source.match(/\d+(?:\.\d+)?|[a-z]+|[-+*/^()]/g)??[];
  if(tokens.join('')!==source.replace(/\s/g,''))throw new Error('Bad expression: '+source);
@@ -87,14 +87,14 @@ export function view(q,item,asChoice=false){
   }
   const base={id:q.id,...shown(q,vars,asChoice),prompt:fill(q.prompt,vars),working:fill(q.working,vars),unit:q.unit??'',answer};
   if(!asChoice)return {...base,kind:'number',mistakes};
-  const unit=base.unit?' '+base.unit:'';
+  const unit=base.unit?withUnit('',base.unit):'';
   const all=[{text:show(answer)+unit,right:true,why:''},...mistakes.slice(0,3).map(m=>({text:show(m.value)+unit,right:false,why:m.why}))];
   return {...base,kind:'choice',options:item.order.map(i=>all[i])};
  }
  return {id:q.id,kind:'choice',...shown(q,vars,asChoice),prompt:q.prompt,working:q.working,unit:'',options:item.order.map(i=>({text:q.options[i].text,right:i===0,why:q.options[i].why??''}))};
 }
 const sketched=(v,list)=>list.map((y,i)=>show(y)+' at '+show(v.act.points[i].x)+' m').join(', ')+' ('+v.unit+')';
-const withUnit=(x,u)=>x+(u==='°'?u:u?' '+u:'');
+const withUnit=(x,u)=>x+(u==='°'?u:u?(/^10/.test(u)?' × ':' ')+u:'');
 export const rightText=v=>v.kind==='sketch'?sketched(v,v.answer):v.kind==='number'?withUnit(show(v.answer),v.unit):v.options.find(o=>o.right).text;
 // mark → 'right' | 'wrong' | 'blank', plus the reason for a recognised mistake.
 export function mark(v,answer){

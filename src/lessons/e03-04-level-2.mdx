@@ -1,0 +1,87 @@
+---
+minutes: 75
+goals:
+  - Find the centroid of any area made of parts, also with holes.
+  - Find the second moment of T, I and box sections.
+  - Use the polar moment and the radius of gyration.
+  - Choose the better section for a beam or a post.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### One method for every section
+
+Most real sections are made of rectangles, circles and triangles. One table solves them all.
+
+1. Cut the section into simple parts. **A hole is a part with a negative area.**
+2. Choose a base line. Write the area A and the height y of the centroid of each part.
+3. Centroid: ȳ = ΣAy/ΣA.
+4. For each part, find its own I and the distance d from the common axis.
+5. Add: I = Σ(I<sub>own</sub> + A·d²).
+
+<Ask id="E03-04.q31" />
+
+**Check with your eyes.** The centroid must lie between the centroids of the parts, nearer to the larger one.
+
+### Some centroids to know
+
+| Shape | Distance of the centroid |
+| --- | --- |
+| Triangle, height h | h/3 from the base |
+| Half disc, radius r | 4r/(3π) = 0.424r from the straight edge |
+| Thin half ring, radius r | 2r/π = 0.637r from the centre |
+| Trapezoid, base b, top a | h(b + 2a)/(3(b + a)) from the base |
+
+You do not need to learn the last one. Split the trapezoid into two triangles. Their centroids lie at h/3 and 2h/3.
+
+### Take away or add up?
+
+A box and an I-section have two mirror lines. All rectangles share one centroid line. Then you can subtract directly, without d.
+
+<Ask id="E03-04.q32" />
+
+**Example 1.** An I-section has flanges of 100 mm × 10 mm and a web of 10 mm × 180 mm.
+
+<Diagram draw="section" args={{parts:'0 0 100 10 / 45 10 10 180 / 0 190 100 10',dims:'0 100 100 mm',sides:'10 190 180 mm'}} />
+
+1. Outside: 100 × 200³/12 = 66.67 × 10⁶ mm⁴.
+2. Two empty pockets, together 90 mm wide: 90 × 180³/12 = 43.74 × 10⁶ mm⁴.
+3. I = **22.9 × 10⁶ mm⁴**.
+4. Check by adding: flanges 2 × 1000 × 95² = 18.05 × 10⁶, web 4.86 × 10⁶, own part of the flanges 0.02 × 10⁶. The sum is the same.
+
+The flanges have 53% of the area and give 79% of I.
+
+<Ask id="E03-04.q33" />
+
+### Polar moment
+
+Torsion needs the squares of the distances from a **point**. Since r² = x² + y²,
+
+<Math tex={String.raw`J=\int r^2\,dA=I_x+I_y`} display={true}/>
+
+For a circle, both I are equal. So J = 2 × πd⁴/64 = πd⁴/32. This is also a quick way to I of a circle: J is easy with thin rings.
+
+### Radius of gyration
+
+Imagine all the area at one distance i from the axis, with the same I. This distance is
+
+<Math tex={String.raw`i=\sqrt{\frac IA}`} display={true}/>
+
+A rectangle has i = h/√12 = 0.289h. It tells you how well the area is spread. In buckling, a post with a small i is slender. It always buckles about the axis with the **smaller** i.
+
+### Which section is better?
+
+For a rectangle with a fixed area, I = A·h²/12. So the height counts with its square. The same holds for an I-beam: I ≈ 2A·d² for two flanges.
+
+- **Beam with one load direction:** an I-section or a high box.
+- **Post, pushed from any side:** a round or square tube.
+- **Shaft in torsion:** a round tube.
+
+**Example 2.** A solid round bar of 40 mm has an area of 1257 mm². A tube with the same area has 60 mm outside and 44.7 mm inside.
+
+1. Bar: π × 40⁴/64 = 126 × 10³ mm⁴.
+2. Tube: π × (60⁴ − 44.7⁴)/64 = 440 × 10³ mm⁴.
+3. The tube is **3.5 times** as stiff, with the same mass.
+
+For more, read [Geometric Properties in Strength of Materials](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/08%3A_Geometric_Properties).

@@ -1,0 +1,89 @@
+---
+minutes: 75
+goals:
+  - Draw diagrams at a limit, when a contact is just lost.
+  - Choose one body for a whole group and find inner forces later.
+  - Use supports in space and judge whether they hold.
+  - Combine diagrams with accelerations.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The moment when a contact is lost
+
+Many exam questions ask for a limit: “just lifts”, “just tips”, “is about to leave the wall”. At this moment, one force becomes **zero**. The body is still at rest. So balance holds with one unknown less.
+
+**Example 1: a roller before a step.** Radius 30 cm, weight 500 N, step 12 cm. A level force F pulls at the centre.
+
+<Diagram draw="rig" args={{round:'0 30 30',solid:'-50 0 24 0 / 24 0 24 12 / 24 12 60 12',P:'0 30 0 F / 0 30 270 500 N'}} />
+
+1. When it lifts, the floor force is zero. Left are F, the weight and the force of the edge.
+2. The edge lies 30 − 12 = 18 cm below the centre and √(30² − 18²) = 24 cm to the side.
+3. Moments about the edge: F × 18 = 500 × 24, so F = **667 N**.
+
+The force of the edge is not needed, because its arm is zero. **Take moments about the point that you do not care about.**
+
+<Ask id="E03-01.q45" />
+
+The smallest possible force acts at a right angle to the line from the edge to the centre: 500 × 24/30 = 400 N.
+
+### One body for the whole group
+
+Two balls in a channel touch at four places. If you take both as one body, only three are left. The two wall forces are equal, and one moment equation gives them.
+
+<Ask id="E03-01.q46" />
+
+If the question asks for the force **between** the balls, draw the upper ball alone. Its three forces meet at its centre.
+
+### Add the acceleration
+
+A free-body diagram looks the same for a body that speeds up. Only the equation changes: ΣF = ma instead of ΣF = 0.
+
+**Example 2: two masses over a pulley.** 5 kg and 3 kg, g = 10 m/s².
+
+1. Along the rope: 50 − 30 = 8a, so a = 2.5 m/s².
+2. Light mass alone: T − 30 = 3 × 2.5, so T = **37.5 N**.
+3. Check with the heavy one: 50 − 37.5 = 12.5 = 5 × 2.5.
+4. The ceiling holds 2T = 75 N, **less** than 80 N, because the centre of mass speeds up downwards.
+
+If the pulley has a moment of inertia, the pulls differ: (T₁ − T₂)·r = I·α.
+
+### Pulleys on beams
+
+A light pulley sits at the end of a beam. You may cut the rope and draw both pulls at the rim. Or you move both to the axle. **The result is the same**, because the two extra moments T·r cancel.
+
+But ask where the other end of the rope is fixed. If it is tied to the beam itself, that force is inside, and it does not appear.
+
+### Supports in space
+
+In space there are six equations: three forces and three moments.
+
+| Support | Reactions |
+| --- | --- |
+| Ball on a face | 1 |
+| Rope | 1 |
+| Ball joint | 3 |
+| One hinge or one bearing | up to 5 |
+| Built-in end | 6 |
+
+For a door with two hinges, designers assume that each hinge gives only forces. The level forces follow from moments: H = W·(b/2)/a. The share of the weight stays unknown.
+
+### Count and look
+
+Count the unknown reactions r. In a plane, one body has three equations, and each inner hinge adds one.
+
+- r smaller than the number of equations: it moves.
+- r equal: statically determinate, **if** the supports are placed well.
+- r larger: indeterminate by the difference.
+
+<Ask id="E03-01.q47" />
+
+Placed badly means: all reactions are parallel, or all lines meet at one point. Then the body can still shift or turn.
+
+### Traps that cost marks
+
+- mg cos θ is the normal force only if nothing speeds up across the face.
+- The pull of a rope is not the hanging weight when things speed up.
+- A couple has the same moment about every point.
+- Units: kN with m, or N with mm. Do not mix them.
