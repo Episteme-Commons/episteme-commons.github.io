@@ -92,6 +92,17 @@ export function pathPlan({from,go,k='1.4',vmax,pmax}){
  const all=steps.flatMap(q=>q.pts),pm=Number(pmax??Math.max(...all.map(q=>q[0]))*1.12),vm=Number(vmax??Math.max(...all.map(q=>q[1]))*1.12);
  return {P,steps,closed,S:([p,v])=>[52+v/vm*230,168-p/pm*140]};
 }
+// A way through the T-s diagram. from="T s"; go: "T s2" at constant temperature, "s T2" straight up or down, "c1.005 T2" along a curve with this specific heat, "line T s", "real T s" with losses. iso: "c T s label / …" for lines of constant pressure through a point.
+export function heatPlan({from,go='',iso='',ideal,tmin=0,tmax,smin,smax}){
+ let [T,s]=String(from).split(' ').map(Number);const P=[[T,s]],steps=[],list=t=>t?String(t).split(' / '):[];
+ for(const part of list(go)){const [how,a,b]=part.trim().split(' '),x=Number(a),c=Number(how.slice(1)),q=how==='T'?[T,x]:how==='s'?[x,s]:how==='line'||how==='real'?[x,Number(b)]:[x,s+c*Math.log(x/T)];
+  if(![...q].every(Number.isFinite))throw new Error('Unknown step in the T-s diagram: '+part);
+  const [t0,s0]=[T,s];steps.push({how:/^c/.test(how)?'c':how,pts:Array.from({length:25},(_,i)=>{const u=i/24,t=t0+(q[0]-t0)*u;return /^c/.test(how)?[t,s0+c*Math.log(t/t0)]:[t,s0+(q[1]-s0)*u]})});[T,s]=q;P.push(q)}
+ const closed=P.length>2&&P.at(-1).every((x,i)=>Math.abs(x-P[0][i])<.004*Math.abs(P[0][i])+.002);if(closed)P.pop();
+ const all=steps.flatMap(q=>q.pts).concat(P,ideal===undefined?[]:[[Number(ideal),P[0][1]]]),ss=all.map(q=>q[1]),t0=Number(tmin),t1=Number(tmax??Math.max(...all.map(q=>q[0]))*1.12),w=Math.max(...ss)-Math.min(...ss)||1,s0=Number(smin??Math.min(...ss)-.25*w),s1=Number(smax??Math.max(...ss)+.25*w);
+ const lines=list(iso).map(t=>{const [c,T,s,...l]=t.split(' ');return {c:+c,T:+T,s:+s,label:l.join(' '),at:x=>+s+Number(c)*Math.log(x/T)}});
+ return {P,steps,closed,lines,S:([t,s])=>[52+(s-s0)/(s1-s0)*245,168-(t-t0)/(t1-t0)*140],back:x=>s0+(x-52)/245*(s1-s0),t0,t1,s0,s1};
+}
 export const cylinder=(x,c=.3)=>`<rect x="52" y="196" width="${n(x-52)}" height="26" fill="${WARM}" fill-opacity="${n(c*100)/100}"/>`+line(52,194,52,224,INK,3)+line(52,194,300,194,INK,2)+line(52,224,300,224,INK,2)+line(x+3,195,x+3,223,INK,6)+line(x+3,209,x+34,209,INK,3);
 export const enginePlan=({kind='engine',H='10',L='6'})=>{const h=Number(H),l=Number(L);return {pump:kind==='pump',H:h,L:l,W:h-l,w:x=>Math.max(0,x)/Math.max(h,1e-9)*30}};
 const FLOWS={turbine:'M100 78L200 48V152L100 122Z',compressor:'M100 48L200 78V122L100 152Z',pump:'M150 60A40 40 0 1 0 150.1 60Z',nozzle:'M90 56L210 84V116L90 144Z',diffuser:'M90 84L210 56V144L90 116Z',valve:'M100 76L200 124V76L100 124Z',heater:'M90 70H210V130H90Z',mixer:'M100 60H200V140H100Z',tank:'M100 50H200V150H100Z',device:'M90 62H210V138H90Z'};
@@ -319,6 +330,19 @@ const draws={
   o+=steps.map(q=>pathOf(q.pts.map(S),BLUE,3)).join('');
   P.forEach((q,i)=>{const [x,y]=S(q),spots=[[9,-7],[9,16],[-9,-7],[-9,16]],[dx,dy]=spots.find(([u,w])=>used.every(([c,d])=>Math.hypot(c-x-u,d-y-w)>13))??spots[0];used.push([x+dx,y+dy]);o+=dot(x,y,INK,4)+text(x+dx,y+dy,i+1,dx<0?'end':'start')});
   return {svg:o+cylinder(S(P[0])[0]),size:[340,230],label:'The way of a gas through a pressure-volume diagram, above a cylinder with a piston'}},
+ // Entropy to the right, temperature upwards. The way of a gas or a body, with lines of constant pressure if iso is given.
+ ts(a){
+  const {P,steps,S,lines,t0,t1,s0,s1}=heatPlan(a),used=[],show=a.ticks!=='none',px=[],vx=[],near=(l,x,d)=>l.some(y=>Math.abs(x-y)<d);let o=line(52,18,52,170,INK,2)+line(52,170,304,170,INK,2)+text(56,14,'T in K','start')+text(318,204,a.v??'s in kJ/(kg·K)','end');
+  for(const l of lines){const Q=Array.from({length:41},(_,i)=>{const t=Math.max(t0,1)+(t1-Math.max(t0,1))*i/40;return [t,l.at(t)]}).filter(q=>q[1]>=s0&&q[1]<=s1);if(Q.length>1){const e=S(Q.at(-1));o+=pathOf(Q.map(S),MUTED,1.6)+text(Math.min(e[0]+4,318),Math.max(e[1]+16,28),l.label,e[0]>262?'end':'start',MUTED)}}
+  if(show)for(const q of P){const [x,y]=S(q);o+=line(52,y,x,y,MUTED,1,dash)+line(x,y,x,168,MUTED,1,dash);if(!near(px,y,15)){px.push(y);o+=text(47,y+4,Number(q[0].toPrecision(3)),'end')}if(!near(vx,x,34)){vx.push(x);o+=text(x,185,Number(q[1].toPrecision(3)))}}
+  o+=steps.map(q=>`<path d="M${q.pts.map(S).map(p=>p.map(n).join(' ')).join('L')}" fill="none" stroke="${BLUE}" stroke-width="3"${q.how==='real'?' stroke-dasharray="6 4"':''}/>`).join('');
+  if(a.ideal!==undefined){const [x,y]=S(P[0]),e=S([Number(a.ideal),P[0][1]]);o+=line(x,y,...e,INK,1.8,dash)+dot(...e,INK,4)+text(e[0]-9,e[1]+(e[1]<y?-4:14),'2s','end');used.push([e[0]-9,e[1]])}
+  P.forEach((q,i)=>{const [x,y]=S(q),spots=[[9,-7],[9,16],[-9,-7],[-9,16]],[dx,dy]=spots.find(([u,w])=>used.every(([c,d])=>Math.hypot(c-x-u,d-y-w)>13))??spots[0];used.push([x+dx,y+dy]);o+=dot(x,y,INK,4)+text(x+dx,y+dy,i+1,dx<0?'end':'start')});
+  return {svg:o,size:[340,212],label:'A temperature-entropy diagram'+(P.length>1?' with the way from state to state':'')}},
+ // Heat goes from a hot body to a cold one. Ca and Cb are heat capacities in kJ/K; without them, the body keeps its temperature.
+ pair({hot,cold,Ca,Cb,Q,names='Hot body / Cold body'}){
+  const [a,b]=names.split(' / '),body=(x,name,T,C)=>`<rect x="${x}" y="50" width="104" height="80" rx="6" fill="${x<100?WARM:BLUE}" fill-opacity=".2" stroke="${INK}" stroke-width="2"/>`+text(x+52,38,name)+text(x+52,86,T+(/[a-zK]/.test(T)?'':' K'))+(C===undefined?'':text(x+52,110,C+' kJ/K','middle',MUTED));
+  return {svg:body(24,a,hot,Ca)+body(232,b,cold,Cb)+arrow(134,90,226,90,WARM)+text(180,78,Q??'Q','middle',WARM),size:[360,146],label:`Heat goes from one body to the other: ${a}, ${b}`}},
  // A machine with flow through it. in and out are "label / label"; W and Q name what crosses the wall, with < for out of the machine.
  flow(a){
   const shape=FLOWS[a.kind];if(!shape)throw new Error('Unknown machine: '+a.kind);
@@ -407,7 +431,7 @@ export function drawing({draw,args={}}){
  const read=new Set(),d=draws[draw](new Proxy(plain,{get:(o,k)=>{read.add(k);return o[k]}})),lost=Object.keys(args).find(k=>!read.has(k));
  if(lost)throw new Error(`Drawing ${draw} has no option ${lost}`);
  // Drawings that are described by lists of positions name the texts that they show.
- const labels=['steps','beam','vm','section','shaft','parallel','truss','slope','rig','slide'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge','kind','turn','r','rc','ra','rp','t','k','lo','hi','re','eta','x','on','show','from','go','vmax','pmax','ticks','p','v','in','out','name','W','Q','hot','cold','H','L','QH','QL'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
+ const labels=['steps','beam','vm','section','shaft','parallel','truss','slope','rig','slide'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge','kind','turn','r','rc','ra','rp','t','k','lo','hi','re','eta','x','on','show','from','go','iso','ideal','tmin','tmax','smin','smax','cold','hot','Ca','Cb','vmax','pmax','ticks','p','v','in','out','name','W','Q','hot','cold','H','L','QH','QL'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
  const label=d.label+(labels.length?'. Labels: '+labels.join(', ')+'.':'.');
  return `<svg viewBox="0 0 ${d.size[0]} ${d.size[1]}" role="img" aria-label="${esc(label)}" class="drawing" style="max-width:${d.size[0]*1.15}px">${d.svg}</svg>`;
 }

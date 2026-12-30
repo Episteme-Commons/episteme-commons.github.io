@@ -9664,7 +9664,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 75,
+      "estimated_minutes": 305,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "entropy.entropy",
@@ -9679,7 +9679,8 @@
       "source_ids": [
         "thermo-entropy",
         "thermo-carnot",
-        "calculus-integral"
+        "calculus-integral",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -9732,7 +9733,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The statistical definition of entropy and the third law are mentioned only in passing or not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -9846,7 +9847,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 305,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "isentropic.process",
@@ -9864,7 +9865,8 @@
         "thermo-devices",
         "thermo-entropy",
         "thermo-first-law",
-        "physics-first-law"
+        "physics-first-law",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -9919,7 +9921,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Specific heats that change with temperature and polytropic efficiency are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

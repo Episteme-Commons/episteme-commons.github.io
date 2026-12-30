@@ -1,0 +1,82 @@
+---
+minutes: 80
+goals:
+  - Combine energy balance and entropy balance in one problem.
+  - Find the best possible work between two bodies.
+  - Handle a changing specific heat and the way p·vⁿ.
+  - Calculate cycles from their shape in the T–s diagram.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Bath or block?
+
+Exam problems hide one question: does the other body keep its temperature?
+
+- **Bath, air, lake:** T stays constant. ΔS = Q/T.
+- **Block, tank of water:** T changes. ΔS = C·ln(T₂/T₁).
+
+Mixing up both is the most common mistake here.
+
+<Diagram draw="pair" args={{hot:'400',cold:'300',Cb:'4.18',names:'Bath / Water'}} />
+
+**Example 1.** 1 kg of water goes from 300 to 400 K under pressure, in a bath of 400 K. Water: 4.18·ln(4/3) = 1.203. Bath: −418/400 = −1.045. New: **0.158 kJ/K**.
+
+With a first bath of 350 K, the sum is 0.083 kJ/K, about half. More baths, smaller gaps, less loss. This is why good heat exchangers have small gaps.
+
+<Ask id="E04-08.q44" />
+
+### The best work between two bodies
+
+Two equal blocks have T<sub>a</sub> and T<sub>b</sub>. For an ideal engine, S<sub>gen</sub> = 0:
+
+<Math tex={String.raw`\ln\frac{T}{T_a}+\ln\frac{T}{T_b}=0\;\Rightarrow\;T=\sqrt{T_aT_b}`} display={true}/>
+
+The first law then gives the work: W = C·(T<sub>a</sub> + T<sub>b</sub> − 2T).
+
+**Example 2.** C = 10 kJ/K, 900 K and 400 K. T = √360 000 = 600 K. W = 10 × (1300 − 1200) = **1000 kJ**. In direct contact, both end at 650 K, and the work is zero.
+
+<Ask id="E04-08.q45" />
+
+**Three blocks?** Use the same two balances: the sum of C·ln T stays constant, and the energy gives the work.
+
+### Cycles from their shape
+
+Heat at constant pressure goes in along a curve:
+
+<Diagram draw="ts" args={{from:'300 0',go:'c1.005 900 / s 300 / T 0'}} />
+
+1. Heat in: c<sub>p</sub>·(900 − 300) = 603 kJ/kg.
+2. Δs = 1.005·ln 3 = 1.104 kJ/(kg·K).
+3. Heat out: 300 × 1.104 = 331 kJ/kg.
+4. η = 1 − 331/603 = **45%**. Carnot would reach 67%.
+
+If a side is straight, use the trapezium: mean temperature times Δs.
+
+### Two tools that save time
+
+**A specific heat that changes:** integrate c/T. For c = A + B·T, this gives A·ln(T₂/T₁) + B·(T₂ − T₁).
+
+**A way with p·vⁿ:** it acts like a specific heat
+
+<Math tex={String.raw`c_n=c_v\,\frac{n-k}{n-1}`} display={true}/>
+
+Then q = c<sub>n</sub>·ΔT and Δs = c<sub>n</sub>·ln(T₂/T₁). For 1 < n < k, c<sub>n</sub> is negative: the gas gets hotter and still gives off heat. The work is larger than the heat.
+
+### Is the device possible?
+
+Two tests, always both:
+
+1. Is the energy balanced?
+2. Is S<sub>gen</sub> ≥ 0?
+
+**Example 3.** A box takes 1 kg/s of air at 300 K and 200 kPa. It gives off half at 400 K and half at 200 K, both at 100 kPa. Energy: the mean is 300 K, fine. Entropy: 0.5 × 1.005·ln(400 × 200/300²) + 0.287·ln 2 = −0.059 + 0.199 > 0. It is possible.
+
+### Exam traps
+
+- ln needs kelvin. A ratio of °C is wrong.
+- “Rigid” means c<sub>v</sub>, “constant pressure” means c<sub>p</sub>.
+- In a throttle valve, T of an ideal gas stays constant, but s grows.
+- Entropy of a system in steady state does not change. The new entropy leaves with heat and flow.
+- “Entropy change of the universe” means system plus surroundings.

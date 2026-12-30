@@ -1,0 +1,73 @@
+---
+minutes: 80
+goals:
+  - Calculate the change of entropy for gases, liquids and melting.
+  - Find the entropy that a process generates.
+  - Test whether a process is possible.
+  - Read heat and work as areas in the T–s diagram.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Choose the right formula
+
+Entropy is a property. So first write down the two states. Then pick the formula, whatever the real process does.
+
+| Substance | Change per kilogram |
+| --- | --- |
+| Ideal gas, p known | c<sub>p</sub>·ln(T₂/T₁) − R·ln(p₂/p₁) |
+| Ideal gas, v known | c<sub>v</sub>·ln(T₂/T₁) + R·ln(v₂/v₁) |
+| Liquid or solid | c·ln(T₂/T₁) |
+| Melting, boiling | latent heat / T |
+| Large bath | Q/T |
+
+**Why two formulas for a gas?** Both give the same number. Use the one that fits the data. If p is constant, the second term of the first formula is gone.
+
+**Example 1.** Air goes from 300 K and 100 kPa to 450 K and 400 kPa. Δs = 1.005·ln 1.5 − 0.287·ln 4 = 0.407 − 0.398 = **0.010 kJ/(kg·K)**. This is almost zero: the compression was nearly ideal.
+
+<Ask id="E04-08.q31" />
+
+### What did the process generate?
+
+<Math tex={String.raw`S_{gen}=\Delta S_{system}-\sum\frac{Q_k}{T_k}`} display={true}/>
+
+Work in four steps:
+
+1. Draw a boundary round everything that takes part.
+2. Find the final temperature from the energy balance.
+3. Add up all changes of entropy.
+4. Check the sign. A negative sum means: impossible, or a mistake.
+
+<Diagram draw="pair" args={{hot:'500',cold:'300',Ca:'2',Cb:'2'}} />
+
+**Example 2.** Two blocks, each with C = 2 kJ/K, start at 500 K and 300 K. They end at 400 K. The hot one loses 2·ln(500/400) = 0.446 kJ/K. The cold one gains 2·ln(400/300) = 0.575 kJ/K. New: **0.129 kJ/K**.
+
+There is no heat across the outer boundary here. Still, entropy grows, because heat falls from hot to cold **inside**.
+
+<Ask id="E04-08.q32" />
+
+### Read the T–s diagram
+
+<Diagram draw="ts" args={{from:'300 0',go:'s 600 / T 0.5 / s 300 / T 0'}} />
+
+- The area under a line, **down to 0 K**, is the heat of an ideal process.
+- To the right: heat goes in. To the left: heat goes out.
+- The area inside a loop is the net work.
+- Straight up or down: no heat and no losses.
+
+Watch the axis. Many drawings do not start at 0 K. Then the area under the line looks too small.
+
+<Ask id="E04-08.q33" />
+
+**Slopes.** For a gas, dT/ds = T/c. So lines of constant volume are steeper than lines of constant pressure. Both get steeper with T.
+
+### The three sources of new entropy
+
+1. Heat over a gap of temperature.
+2. Friction and stirring.
+3. Free expansion and mixing.
+
+If you see none of them, the process is ideal. Real machines have all three, and engineers fight the largest one first.
+
+For more, read about [entropy and entropy generation](https://pressbooks.bccampus.ca/thermo1/chapter/6-5-entropy-and-entropy-generation/) in Introduction to Engineering Thermodynamics.

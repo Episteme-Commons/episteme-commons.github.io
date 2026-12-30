@@ -1,0 +1,74 @@
+---
+minutes: 80
+goals:
+  - Use the three exponents of an ideal process without mixing them up.
+  - Go from the ideal outlet to the real one, and back.
+  - Read a machine with losses in the T–s diagram.
+  - Calculate turbines, compressors, pumps, nozzles and diffusers.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three exponents
+
+For an ideal gas without heat and losses, one factor gives all others. Take a pressure ratio r:
+
+| Quantity | Factor | For air |
+| --- | --- | --- |
+| Temperature | r<sup>(k−1)/k</sup> | r<sup>0.286</sup> |
+| Density | r<sup>1/k</sup> | r<sup>0.714</sup> |
+| Pressure | r | r |
+
+The exponents 0.286 and 0.714 add up to 1. This must be so, since p = ρRT.
+
+If you know a **volume** ratio, use T₂/T₁ = (V₁/V₂)<sup>k−1</sup>, with 0.4 for air.
+
+**Example 1.** Air of 300 K is compressed to 1/8 of its volume. T₂ = 300 × 8<sup>0.4</sup> = 689 K. The pressure grows by 8<sup>1.4</sup> = 18.4. Check: 8 × 689/300 = 18.4. ✓
+
+<Ask id="E04-09.q32" />
+
+### The real machine in the T–s diagram
+
+<Diagram draw="ts" args={{from:'300 1',ideal:'500',go:'real 550 1.0958',iso:'1.005 300 1 p₁ / 1.005 500 1 p₂',tmin:'200',tmax:'620',smin:'0.9',smax:'1.25',ticks:'none'}} />
+
+- The grey curves are lines of constant pressure.
+- The ideal machine goes straight up to 2s.
+- The real one ends on the **same pressure line**, but further right and higher.
+
+For a turbine, turn the picture round: straight down to 2s, and the real outlet lies further right on the lower line. It is also hotter than 2s.
+
+So friction always makes the outlet hotter. This is the first check for each result.
+
+<Ask id="E04-09.q31" />
+
+### The recipe
+
+1. Find the ideal outlet: T₂ₛ or h₂ₛ.
+2. Find the ideal work.
+3. Turbine: real work = η × ideal work. Compressor, pump: real work = ideal work/η.
+4. From the real work, find the real outlet.
+
+**Example 2.** Gas at 1300 K expands to 1/12 of its pressure. η = 90%, c<sub>p</sub> = 1.15 kJ/(kg·K), k = 1.33, so the exponent is 0.248.
+
+1. T₂ₛ = 1300/12<sup>0.248</sup> = 702 K.
+2. Ideal drop: 598 K. Real drop: 538 K.
+3. Work: 1.15 × 538 = **619 kJ/kg**. Outlet: 762 K.
+
+**In reverse:** from measured values, η = real drop/ideal drop. c<sub>p</sub> cancels.
+
+### The work grows with the inlet temperature
+
+<Ask id="E04-09.q33" />
+
+w = c<sub>p</sub>·T₁·(r<sup>0.286</sup> − 1). So the same ratio costs four times more at 1200 K than at 300 K. A gas turbine lives from this: it compresses cold air and expands hot gas.
+
+### Pump, nozzle, diffuser
+
+- **Pump:** ideal work v·Δp. The volume hardly changes, so no exponents are needed.
+- **Nozzle:** the ideal drop of h turns into ½c². η compares the energies. So the speed falls only by √η.
+- **Diffuser:** speed turns into pressure. T rises by c²/(2c<sub>p</sub>). Then use the exponent 3.5 to find the pressure.
+
+**Example 3.** Air of 300 K flows with 200 m/s and stops without losses. ΔT = 40 000/2010 = 19.9 K. p₂/p₁ = (319.9/300)<sup>3.5</sup> = **1.25**.
+
+For more, read about [isentropic processes](https://pressbooks.bccampus.ca/thermo1/chapter/6-7-determining-the-specific-entropy-of-a-state/) in Introduction to Engineering Thermodynamics and [adiabatic efficiency](https://people.ohio.edu/urieli/thermo/Intro/Chapt.1_6/Chapter6a.html) by Israel Urieli.

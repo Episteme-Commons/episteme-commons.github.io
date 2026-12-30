@@ -1,0 +1,63 @@
+---
+minutes: 70
+goals:
+  - Explain why machines with blades look as they do.
+  - Compare machines fairly with the small-stage efficiency.
+  - Use ideal processes for sound, air and measurement.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Ideal processes in nature
+
+Fast processes leave no time for heat. Large ones have too little surface for it. So both are close to ideal.
+
+<Ask id="E04-09.q56" />
+
+**Air that rises** expands and cools by g/c<sub>p</sub> = 9.8 K per kilometre. If the real air above is colder than this, a warm bubble goes on rising: the air is unstable, and clouds and storms grow. If it is warmer, smoke stays near the ground. This matters for the chimney of every power station.
+
+### A fair comparison
+
+Compare two compressors with 85%. One has r = 4, the other r = 20. The second one is the better machine, because hot air punishes a large ratio.
+
+The **small-stage efficiency** η<sub>p</sub> removes this effect:
+
+<Math tex={String.raw`\frac{T_2}{T_1}=r^{\frac{k-1}{k\,\eta_p}}\ \text{(compressor)}\qquad\frac{T_1}{T_2}=r^{\eta_p\frac{k-1}{k}}\ \text{(turbine)}`} display={true}/>
+
+**Example 1.** r = 20, η<sub>p</sub> = 90%. T₂/T₁ = 20<sup>0.317</sup> = 2.588. Ideal: 2.354. The isentropic efficiency is 1.354/1.588 = **85%**.
+
+### Why blades look as they do
+
+<Ask id="E04-09.q57" />
+
+- **Speed:** the work of a stage is about ψ·U². U is limited to some 350 to 500 m/s by the pull at the blade root.
+- **Height:** the gas gets thinner on its way through a turbine. So the blades grow. In the last stage for steam, they are more than 1 m long and strongly twisted.
+- **Gap:** a gap of 1% of the height costs about 1 to 2 points of efficiency. Small machines suffer most, since the gap cannot shrink with them.
+
+### Which machine for which job?
+
+| Job | Machine |
+| --- | --- |
+| Very small flow, high pressure | piston |
+| Medium flow, oil allowed | screw |
+| Medium flow, r up to 4 to 8 per stage | radial |
+| Large flow, best efficiency | axial |
+
+The values are typical.
+
+### Limits on the map
+
+Each turbo compressor has a map of pressure against flow. At the left, it ends at **surge**: the flow breaks away and swings back. At the right, it ends at **choking**: the gas reaches the speed of sound in the blades. Engineers keep a distance of 10 to 20% to the surge line. When the plant starts, valves blow off air to stay away from it.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Isentropic and adiabatic: what is the difference?** Adiabatic means no heat. Isentropic means constant entropy. Without heat **and** without losses, both are true.
+2. **Can a compressor need less work than the isentropic one?** Yes, with cooling during the compression. The limit is constant temperature.
+3. **Why does a gas turbine give less power in summer?** Hot air is thinner, so less mass flows. And each kilogram needs more work in the compressor.
+4. **Why is a pump so cheap to run and a compressor so expensive?** The work is the integral of v·dp. Water has a volume about 800 times smaller than air.
+5. **How would you find the efficiency of a pump without a flow meter?** Measure the rise of pressure and the tiny rise of temperature. The losses warm the water.
+6. **Turbine or throttle valve in a refrigerator?** A turbine would win some work and give more cold. But the fluid is liquid with some vapour, the work is small, and the machine costs much. Large plants for liquid gases do use turbines.
