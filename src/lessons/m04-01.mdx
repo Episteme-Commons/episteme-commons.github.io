@@ -1,0 +1,74 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How do you keep many numbers in order?
+
+A frame with 100 bars gives 100 equations with 100 unknown forces. Nobody writes them out with x, y and z. You put the numbers into a table: a **matrix**.
+
+A matrix has rows (level) and columns (upright). Its size is **rows × columns**.
+
+<Ask id="M04-01.q01" />
+
+**Row times column.** This is the one rule you need. Multiply in pairs, then add:
+
+<Math tex={String.raw`\begin{pmatrix}2&3\end{pmatrix}\begin{pmatrix}4\\5\end{pmatrix}=2\cdot4+3\cdot5=23`} display={true}/>
+
+<Ask id="M04-01.q02" />
+
+For A·B, take each row of A times each column of B. So A needs as many columns as B has rows: (2 × **3**)·(**3** × 4) gives 2 × 4.
+
+**Careful:** A·B and B·A are usually different. First socks, then shoes is not the same as first shoes, then socks.
+
+### How do you find the unknowns?
+
+<Math tex={String.raw`\begin{aligned}x+2y&=5\\3x+4y&=11\end{aligned}\qquad\left(\begin{array}{cc|c}1&2&5\\3&4&11\end{array}\right)`} display={true}/>
+
+Both say the same. The table on the right is shorter. You may do three things with its rows, and the solution stays the same:
+
+1. swap two rows,
+2. multiply a row by a number that is not zero,
+3. add a multiple of one row to another row.
+
+<Ask id="M04-01.q03" />
+
+**Elimination.** Use them to make zeros below the diagonal. Row 2 − 3 × row 1 gives (0, −2 | −4). So −2y = −4 and y = 2. Go up: x + 2 × 2 = 5, so x = 1.
+
+<Ask id="M04-01.q04" />
+
+### Is there always one solution?
+
+Each equation with x and y is a line. The solution is the point where the lines meet. Turn the second line below and watch.
+
+<Explore id="M04-01" />
+
+| Lines | Last row | Solutions |
+| --- | --- | --- |
+| They cross | (0, 2, 4) | one |
+| Parallel | (0, 0, 5) | none |
+| The same line | (0, 0, 0) | infinitely many |
+
+<Ask id="M04-01.q05" />
+
+One number tells you which case you have, the **determinant**:
+
+<Math tex={String.raw`\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc`} display={true}/>
+
+Not zero: exactly one solution. Zero: none or infinitely many.
+
+If the determinant is not zero, there is also an **inverse** A<sup>−1</sup>. It undoes A: from A·x = b follows x = A<sup>−1</sup>·b.
+
+### Worked engineering example
+
+A weight of 700 N hangs on two ropes. The level parts must cancel, the upright parts must carry the weight: 0.6·F₁ − 0.8·F₂ = 0 and 0.8·F₁ + 0.6·F₂ = 700.
+
+1. **Table:** (0.6, −0.8 | 0) and (0.8, 0.6 | 700).
+2. **Determinant:** 0.6 × 0.6 + 0.8 × 0.8 = 1. Not zero, so there is one solution.
+3. **Zero below:** row 2 − (0.8/0.6) × row 1 gives (0, 1.667 | 700). So F₂ = **420 N**.
+4. **Go up:** F₁ = 0.8 × 420/0.6 = **560 N**.
+
+**Check:** 0.8 × 560 + 0.6 × 420 = 448 + 252 = 700. Right.
+
+**And if both ropes lie on one line?** Then the determinant is zero. Two such ropes cannot carry the weight.
+
+For more, read [section 7.6 of College Algebra 2e](https://openstax.org/books/college-algebra-2e/pages/7-6-solving-systems-with-gaussian-elimination).

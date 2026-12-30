@@ -1545,6 +1545,70 @@
       "locator": "Engineering economics and costing",
       "url": "https://www.vssut.ac.in/lecture_notes/lecture1424714805.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-elimination",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§7.6 Solving Systems with Gaussian Elimination",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/7-6-solving-systems-with-gaussian-elimination",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-inverses",
+      "author": "OpenStax",
+      "title": "College Algebra with Corequisite Support",
+      "locator": "§7.7 Solving Systems with Inverses",
+      "url": "https://openstax.org/books/college-algebra-corequisite-support/pages/7-7-solving-systems-with-inverses",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "ila-transformations",
+      "author": "D. Margalit and J. Rabinoff",
+      "title": "Interactive Linear Algebra",
+      "locator": "§3.1 Matrix Transformations",
+      "url": "https://textbooks.math.gatech.edu/ila/matrix-transformations.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "ila-independence",
+      "author": "D. Margalit and J. Rabinoff",
+      "title": "Interactive Linear Algebra",
+      "locator": "§2.5 Linear Independence",
+      "url": "https://textbooks.math.gatech.edu/ila/linear-independence.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "ila-rank",
+      "author": "D. Margalit and J. Rabinoff",
+      "title": "Interactive Linear Algebra",
+      "locator": "§2.9 The Rank Theorem",
+      "url": "https://textbooks.math.gatech.edu/ila/rank-thm.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "ila-volumes",
+      "author": "D. Margalit and J. Rabinoff",
+      "title": "Interactive Linear Algebra",
+      "locator": "§4.3 Determinants and Volumes",
+      "url": "https://textbooks.math.gatech.edu/ila/determinants-volumes.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-eigen",
+      "author": "G. Strang",
+      "title": "18.06SC Linear Algebra",
+      "locator": "Session on eigenvalues and eigenvectors",
+      "url": "https://www.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/eigenvalues-and-eigenvectors",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-symmetric",
+      "author": "G. Strang",
+      "title": "18.06SC Linear Algebra",
+      "locator": "Session 3.1 summary; symmetric matrices",
+      "url": "https://www.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/804ab1e53134741d2044d241b50a285e_MIT18_06SCF11_Ses3.1sum.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -5703,6 +5767,147 @@
       "definition": "All payments moved to today with the interest and added.",
       "source_ids": [
         "vssut-economics"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.matrix",
+      "title": "Matrix",
+      "lesson_id": "M04-01",
+      "definition": "A table of numbers with rows and columns.",
+      "source_ids": [
+        "algebra-elimination"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.product",
+      "title": "Matrix product",
+      "lesson_id": "M04-01",
+      "definition": "Each row of the first matrix times each column of the second one.",
+      "source_ids": [
+        "algebra-inverses"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.elimination",
+      "title": "Elimination",
+      "lesson_id": "M04-01",
+      "definition": "Making zeros below the diagonal with row steps that keep the solution.",
+      "source_ids": [
+        "algebra-elimination"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.determinant",
+      "title": "Determinant",
+      "lesson_id": "M04-01",
+      "definition": "The number ad − bc of a 2 × 2 matrix, and its larger relatives. Zero means: no single solution.",
+      "source_ids": [
+        "algebra-inverses",
+        "ila-volumes"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.inverse",
+      "title": "Inverse matrix",
+      "lesson_id": "M04-01",
+      "definition": "The matrix that undoes another one.",
+      "source_ids": [
+        "algebra-inverses"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.transformation",
+      "title": "Linear transformation",
+      "lesson_id": "M04-02",
+      "definition": "A map that keeps sums and multiples. The columns are the images of the unit arrows.",
+      "source_ids": [
+        "ila-transformations"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.independence",
+      "title": "Linear independence",
+      "lesson_id": "M04-02",
+      "definition": "No arrow of the set can be made from the others.",
+      "source_ids": [
+        "ila-independence"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.basis",
+      "title": "Basis and dimension",
+      "lesson_id": "M04-02",
+      "definition": "Independent arrows that reach the whole space. Their number is the dimension.",
+      "source_ids": [
+        "ila-independence"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.rank",
+      "title": "Rank",
+      "lesson_id": "M04-02",
+      "definition": "The number of independent rows or columns.",
+      "source_ids": [
+        "ila-rank"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.null-space",
+      "title": "Null space",
+      "lesson_id": "M04-02",
+      "definition": "All vectors that a matrix sends to zero.",
+      "source_ids": [
+        "ila-rank"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.eigenvector",
+      "title": "Eigenvector",
+      "lesson_id": "M04-03",
+      "definition": "A direction that a matrix does not turn.",
+      "source_ids": [
+        "mit-eigen"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.eigenvalue",
+      "title": "Eigenvalue",
+      "lesson_id": "M04-03",
+      "definition": "The factor by which a matrix stretches its eigenvector.",
+      "source_ids": [
+        "mit-eigen"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.symmetric",
+      "title": "Symmetric matrix",
+      "lesson_id": "M04-03",
+      "definition": "A matrix that equals its transpose. Its eigenvectors stand at right angles.",
+      "source_ids": [
+        "mit-symmetric"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matrix.steady-state",
+      "title": "Steady state",
+      "lesson_id": "M04-03",
+      "definition": "A vector that one more step does not change: eigenvalue 1.",
+      "source_ids": [
+        "mit-eigen"
       ],
       "scientific_status": "draft"
     }
@@ -12724,6 +12929,238 @@
       "source_ids": [
         "mit-inventory",
         "vssut-economics"
+      ]
+    },
+    {
+      "id": "edge.618",
+      "from": "equation.system",
+      "to": "matrix.matrix",
+      "type": "prerequisite_for",
+      "reason": "The numbers of a system fit into a table.",
+      "conditions": "Linear equations.",
+      "source_ids": [
+        "algebra-elimination"
+      ]
+    },
+    {
+      "id": "edge.619",
+      "from": "vector.component",
+      "to": "matrix.matrix",
+      "type": "prerequisite_for",
+      "reason": "A vector is a matrix with one column.",
+      "conditions": "Fixed axes.",
+      "source_ids": [
+        "algebra-inverses"
+      ]
+    },
+    {
+      "id": "edge.620",
+      "from": "vector.dot-product",
+      "to": "matrix.product",
+      "type": "relates_to",
+      "reason": "Each element of a product is a dot product.",
+      "conditions": "Matching sizes.",
+      "source_ids": [
+        "algebra-inverses"
+      ]
+    },
+    {
+      "id": "edge.621",
+      "from": "matrix.matrix",
+      "to": "matrix.product",
+      "type": "prerequisite_for",
+      "reason": "You need rows and columns first.",
+      "conditions": "Matching sizes.",
+      "source_ids": [
+        "algebra-inverses"
+      ]
+    },
+    {
+      "id": "edge.622",
+      "from": "matrix.matrix",
+      "to": "matrix.elimination",
+      "type": "prerequisite_for",
+      "reason": "Row steps work on the table.",
+      "conditions": "Linear equations.",
+      "source_ids": [
+        "algebra-elimination"
+      ]
+    },
+    {
+      "id": "edge.623",
+      "from": "equation.solution-count",
+      "to": "matrix.determinant",
+      "type": "relates_to",
+      "reason": "The determinant tells whether there is exactly one solution.",
+      "conditions": "Square matrix.",
+      "source_ids": [
+        "algebra-inverses"
+      ]
+    },
+    {
+      "id": "edge.624",
+      "from": "matrix.determinant",
+      "to": "matrix.inverse",
+      "type": "prerequisite_for",
+      "reason": "An inverse exists only for a determinant that is not zero.",
+      "conditions": "Square matrix.",
+      "source_ids": [
+        "algebra-inverses"
+      ]
+    },
+    {
+      "id": "edge.625",
+      "from": "matrix.elimination",
+      "to": "matrix.inverse",
+      "type": "distinguishes_from",
+      "reason": "Elimination solves one system, the inverse holds the answer for all right sides.",
+      "conditions": "Square matrix.",
+      "source_ids": [
+        "algebra-elimination",
+        "algebra-inverses"
+      ]
+    },
+    {
+      "id": "edge.626",
+      "from": "matrix.product",
+      "to": "matrix.transformation",
+      "type": "prerequisite_for",
+      "reason": "Matrix times vector gives the image of the vector.",
+      "conditions": "Linear map.",
+      "source_ids": [
+        "ila-transformations"
+      ]
+    },
+    {
+      "id": "edge.627",
+      "from": "matrix.determinant",
+      "to": "matrix.transformation",
+      "type": "relates_to",
+      "reason": "It is the factor by which areas or volumes grow.",
+      "conditions": "Square matrix.",
+      "source_ids": [
+        "ila-volumes"
+      ]
+    },
+    {
+      "id": "edge.628",
+      "from": "vector.sum",
+      "to": "matrix.independence",
+      "type": "prerequisite_for",
+      "reason": "You ask whether one arrow is a sum of multiples of the others.",
+      "conditions": "Same space.",
+      "source_ids": [
+        "ila-independence"
+      ]
+    },
+    {
+      "id": "edge.629",
+      "from": "matrix.independence",
+      "to": "matrix.basis",
+      "type": "prerequisite_for",
+      "reason": "A basis has no arrow too much.",
+      "conditions": "Arrows span the space.",
+      "source_ids": [
+        "ila-independence"
+      ]
+    },
+    {
+      "id": "edge.630",
+      "from": "matrix.elimination",
+      "to": "matrix.rank",
+      "type": "prerequisite_for",
+      "reason": "After elimination, count the rows that are not zero.",
+      "conditions": "Any matrix.",
+      "source_ids": [
+        "ila-rank"
+      ]
+    },
+    {
+      "id": "edge.631",
+      "from": "matrix.independence",
+      "to": "matrix.rank",
+      "type": "prerequisite_for",
+      "reason": "The rank counts independent columns.",
+      "conditions": "Any matrix.",
+      "source_ids": [
+        "ila-rank"
+      ]
+    },
+    {
+      "id": "edge.632",
+      "from": "matrix.rank",
+      "to": "matrix.null-space",
+      "type": "relates_to",
+      "reason": "Both dimensions add up to the number of columns.",
+      "conditions": "Any matrix.",
+      "source_ids": [
+        "ila-rank"
+      ]
+    },
+    {
+      "id": "edge.633",
+      "from": "matrix.transformation",
+      "to": "matrix.eigenvector",
+      "type": "prerequisite_for",
+      "reason": "You look for arrows that the map does not turn.",
+      "conditions": "Square matrix.",
+      "source_ids": [
+        "mit-eigen"
+      ]
+    },
+    {
+      "id": "edge.634",
+      "from": "matrix.determinant",
+      "to": "matrix.eigenvalue",
+      "type": "prerequisite_for",
+      "reason": "The eigenvalues solve det(A − λI) = 0.",
+      "conditions": "Square matrix.",
+      "source_ids": [
+        "mit-eigen"
+      ]
+    },
+    {
+      "id": "edge.635",
+      "from": "matrix.eigenvector",
+      "to": "matrix.eigenvalue",
+      "type": "relates_to",
+      "reason": "Each eigenvector has its own factor.",
+      "conditions": "Square matrix.",
+      "source_ids": [
+        "mit-eigen"
+      ]
+    },
+    {
+      "id": "edge.636",
+      "from": "matrix.symmetric",
+      "to": "stress.principal",
+      "type": "relates_to",
+      "reason": "Principal stresses are the eigenvalues of the symmetric stress matrix.",
+      "conditions": "Moments in balance.",
+      "source_ids": [
+        "mit-symmetric"
+      ]
+    },
+    {
+      "id": "edge.637",
+      "from": "matrix.eigenvector",
+      "to": "matrix.symmetric",
+      "type": "prerequisite_for",
+      "reason": "Symmetric matrices have eigenvectors at right angles.",
+      "conditions": "Real numbers.",
+      "source_ids": [
+        "mit-symmetric"
+      ]
+    },
+    {
+      "id": "edge.638",
+      "from": "matrix.eigenvalue",
+      "to": "matrix.steady-state",
+      "type": "prerequisite_for",
+      "reason": "A state that stays has the eigenvalue 1.",
+      "conditions": "Same matrix in each step.",
+      "source_ids": [
+        "mit-eigen"
       ]
     }
   ]

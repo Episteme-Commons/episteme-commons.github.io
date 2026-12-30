@@ -1,0 +1,70 @@
+---
+minutes: 60
+goals:
+  - Use the rules for determinants without long calculations.
+  - Split a matrix into L·U and use it.
+  - Find the value of k for each case of a system.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Quick rules for determinants
+
+GATE asks for a value and gives only a property. These rules are enough for most questions. A has n rows.
+
+| Step | Effect on det |
+| --- | --- |
+| swap two rows | changes the sign |
+| multiply one row by k | × k |
+| add a multiple of a row to another one | no change |
+| k·A | × kⁿ |
+| Aᵀ | no change |
+| A<sup>−1</sup> | 1/det A |
+| A·B | det A · det B |
+| triangle of zeros | product of the diagonal |
+
+**Example 1.** A is 3 × 3 with det A = 4. det(2A<sup>−1</sup>) = 2³/4 = **2**.
+
+**3 × 3:** go along the first row, with the signs +, −, +. Each number times the determinant that is left without its row and column.
+
+<Math tex={String.raw`\det\begin{pmatrix}2&1&0\\1&3&2\\0&1&4\end{pmatrix}=2(12-2)-1(4-0)+0=16`} display={true}/>
+
+### Forms and special matrices
+
+- **Symmetric:** Aᵀ = A. **Skew:** Aᵀ = −A, so the diagonal is zero. Each square matrix is the sum of both: (A + Aᵀ)/2 and (A − Aᵀ)/2.
+- **Orthogonal:** Aᵀ·A = I. Its inverse is its transpose, and det = ±1.
+- xᵀ·A·x is one single number. Energy has this form: ½·xᵀ·K·x for springs.
+
+<Ask id="M04-01.q45" />
+
+### Splitting into L·U
+
+Elimination does more than you see. Keep the factors that you used in a lower matrix L. The table that is left is U. Then A = L·U.
+
+<Diagram draw="rows" args={{m:'2 1 / 6 8'}} caption="Row 2 − 3 × row 1 gives (0, 5). So L = (1, 0; 3, 1) and U = (2, 1; 0, 5)." />
+
+**Example 2.** Solve with b = (4, 22). First L·y = b: y₁ = 4, y₂ = 22 − 12 = 10. Then U·x = y: x₂ = 10/5 = 2, x₁ = (4 − 2)/2 = 1. And det A = 2 × 5 = **10**.
+
+### Cramer's rule
+
+x = det(A₁)/det(A). In A₁, the right side b stands in place of the first column. For y, it stands in the second one. It is good for one unknown of a small system.
+
+### The question with k
+
+**Example 3.** x + y + z = 3, x + 2y + 3z = 6, x + 3y + kz = m.
+
+1. Eliminate: (0, 1, 2 | 3), and row 3 gives (0, 2, k − 1 | m − 3).
+2. Again: (0, 0, k − 5 | m − 9).
+3. **k ≠ 5:** exactly one solution.
+4. **k = 5, m = 9:** infinitely many. **k = 5, m ≠ 9:** none.
+
+<Ask id="M04-01.q46" />
+
+**Exam habit.** First set the determinant to zero to find k. Then look at the right side. Two different k may come out: test each one.
+
+### What costs the marks
+
+- det(A + B) is **not** det A + det B.
+- (A + B)² = A² + A·B + B·A + B². The middle is not 2A·B.
+- "Has a solution other than zero" for A·x = 0 means det A = 0.

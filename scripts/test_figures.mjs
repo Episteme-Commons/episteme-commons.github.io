@@ -2,6 +2,7 @@ import {stripsSum,slopeAt,gradAt} from '../src/lib/maths.mjs';
 import {throwPlan,crashPlan,pullPlan,spinPlan,loopPlan,waveAt} from '../src/lib/move.mjs';
 import {barPlan,pistonPlan,planetPlan,camAt,rotorPlan,shakeAt} from '../src/lib/mech.mjs';
 import {fitPlan,mouldPlan,rollPlan,diePlan,pressPlan,cupPlan,chipPlan,forcePlan,lathePlan} from '../src/lib/make.mjs';
+import {rowsPlan,timesPlan,spinPlan as eigenPlan} from '../src/lib/matrix.mjs';
 import {seamPlan,spotPlan,erodePlan,printPlan,sinePlan,roughPlan,wiresPlan,stockPlan,jobsPlan,linePlan,cashPlan} from '../src/lib/shop.mjs';
 import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/lib/parts.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
@@ -397,4 +398,23 @@ test('welding, measuring and planning figures agree with independent ways to the
  const l=linePlan({st:'5+3 / 9 / 4+3'});assert.equal(l.C,9);near(l.eff,24/27);assert.equal(l.idle,3);
  // Present worth: put it in the bank and pay the savings out of it each year. In the end, nothing is left.
  const c=cashPlan({flows:'-5000 2000 2000 2000',i:8});let bank=c.npv+5000;for(let y=0;y<3;y++)bank=bank*1.08-2000;near(bank,0,1e-6);
+});
+test('Crossing lines, a pushed grid and a turned arrow match independent values',()=>{
+ const n=x=>Number(x.replace('−','-').split('°')[0]);
+ // Put the point into both equations. Without a determinant there is no point.
+ for(let m=-3;m<=3;m+=.25){const r=rows('M04-01',m);if(m===-1){assert.equal(r.x,'none');continue}const x=n(r.x),y=n(r.y);assert.ok(Math.abs(x+y-4)<.011);assert.ok(Math.abs(y-m*x-1)<.02)}
+ // Add the columns: two times the first, one time the second. The area from the corners of the square.
+ for(let k=-1.5;k<=1.5;k+=.25){const r=rows('M04-02',k),c=r['Column 2'].replaceAll('−','-').match(/-?[\d.]+/g).map(Number),p=r['Point (2, 1) goes to'].replaceAll('−','-').match(/-?[\d.]+/g).map(Number);assert.deepEqual(p,[2+c[0],c[1]]);assert.equal(n(r['Area of the square']),1*c[1]-0*c[0])}
+ // |Ax|² = xᵀ(AᵀA)x with AᵀA = (10, 6; 6, 10). The angle from the dot product.
+ for(let d=0;d<=180;d+=5){const r=rows('M04-03',d),t=d*Math.PI/180,L=Math.sqrt(10+6*Math.sin(2*t)),dot=3+Math.sin(2*t);assert.ok(Math.abs(n(r['Length of A·x'])-L)<.0051);assert.ok(Math.abs(n(r['Angle between both'])-Math.acos(Math.min(1,dot/L))*180/Math.PI)<.0511)}
+});
+test('matrix figures: row operations, products and eigen-directions agree with direct checks',()=>{
+ const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`);
+ // The solution (1, 3) of the first table fits each later table.
+ for(const s of rowsPlan({m:'2 1 5 / 1 3 10',go:'s 1 2 / 2 -2 1 / x 2 -0.2'}))for(const [a,b,c] of s.M)near(a*1+b*3,c);
+ // (AB)x = A(Bx) for some x.
+ const A=[[1,2],[3,-4]],B=[[5,6],[7,8]],{C}=timesPlan({A:'1 2 / 3 -4',B:'5 6 / 7 8'}),act=(M,x)=>M.map(r=>r[0]*x[0]+r[1]*x[1]);for(const x of [[1,0],[2,-3],[.5,4]])act(C,x).forEach((v,i)=>near(v,act(A,act(B,x))[i]));
+ // The largest stretch, found by turning in small steps, and A·x = λ·x for each stated direction.
+ for(const m of ['2 1 1 2','3 1 0 -2','80 40 40 20','1 2 3 4']){const p=eigenPlan({m});let top=0;for(let g=0;g<180;g+=.05)top=Math.max(top,Math.hypot(...p.to(g)));near(p.big,top,1e-5);assert.equal(p.eig.length,2);for(const e of p.eig){const [x,y]=p.to(e.angle);near(x,e.l*Math.cos(e.angle*Math.PI/180),1e-6);near(y,e.l*Math.sin(e.angle*Math.PI/180),1e-6)}}
+ assert.equal(eigenPlan({m:'0 -1 1 0'}).eig.length,0);assert.equal(eigenPlan({m:'1 1 0 1'}).eig.length,1);
 });

@@ -1,0 +1,75 @@
+---
+minutes: 60
+goals:
+  - Recognise turns and mirrors, and change the basis.
+  - Use Gram–Schmidt and coordinates in a basis.
+  - Answer rank questions with two unknown numbers.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Turn or mirror?
+
+Matrices with Aᵀ·A = I keep all lengths and angles.
+
+| | det | Form |
+| --- | --- | --- |
+| Turn by θ | +1 | (cos θ, −sin θ; sin θ, cos θ) |
+| Mirror at the line with the angle θ | −1 | (cos 2θ, sin 2θ; sin 2θ, −cos 2θ) |
+
+- Two turns: the angles add up. So the n-th power turns by n·θ.
+- A mirror twice: nothing has changed.
+- Two mirrors: a turn by twice the angle between them.
+
+<Ask id="M04-02.q45" />
+
+**Example 1.** The mirror at y = x has θ = 45°: (0, 1; 1, 0). It sends (3, 1) to (1, 3).
+
+<Diagram draw="vecs" args={{v:'3 1 before / 2.5 2.5 mirror / 1 3 after',max:4}} caption="The image stands as far behind the mirror as the arrow before it." />
+
+### Change of basis
+
+Put the new basis arrows into the columns of T. Then x = T·x′, and
+
+<Math tex={String.raw`A'=T^{-1}A\,T,\qquad K'=T^{\mathsf T}K\,T`} display={true}/>
+
+The first form is for a map. The second one is for energy, such as a stiffness. If T is a turn, both are the same, since T<sup>−1</sup> = Tᵀ. The transformation of stresses, with its cos² and 2·sin·cos, is exactly this product.
+
+**What stays?** Trace, determinant, rank and eigenvalues do not change with T<sup>−1</sup>AT.
+
+### Coordinates and right angles
+
+**Example 2.** Write (5, 1) with u = (1, 1) and v = (1, −1). They stand at a right angle, so use shadows: x = (5 + 1)/2 = 3 and y = (5 − 1)/2 = 2. No system to solve!
+
+**Gram–Schmidt** makes right angles:
+
+1. Keep u.
+2. Take from v its part along u.
+3. Divide both by their lengths.
+
+For u = (3, 4) and v = (2, 1): the part is 10/25 = 0.4 of u. What is left is (0.8, −0.6), and it has the length 1.
+
+<Diagram draw="vecs" args={{v:'3 4 u / 2 1 v / 0.8 -0.6 rest',max:5}} caption="The rest stands at a right angle to u: 3·0.8 − 4·0.6 = 0." />
+
+### Rank in the exam
+
+| Fact | |
+| --- | --- |
+| rank A = rank Aᵀ | also equal to rank AᵀA |
+| rank(A·B) | not larger than either one |
+| rank(A + B) | not larger than the sum |
+| u·vᵀ | rank 1 |
+| m × n | not larger than the smaller number |
+
+**Example 3.** For which m has x + 2y + z = 1, 2x + 5y + 3z = 4, 3x + 7y + 4z = m solutions? Row 3 is row 1 + row 2 on the left side. So m must be 1 + 4 = **5**. Then one unknown is free.
+
+<Ask id="M04-02.q46" />
+
+**Exam habit.** Before you eliminate, look for a row that is a sum of others. Many GATE questions hide one.
+
+### What costs the marks
+
+- "4 equations, 3 unknowns" does not mean "no solution". Compare ranks.
+- The null space of A has n − r dimensions (columns), that of Aᵀ has m − r (rows).
+- An order matters: T<sup>−1</sup>·A·T, from right to left.

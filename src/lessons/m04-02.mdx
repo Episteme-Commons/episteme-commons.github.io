@@ -1,0 +1,63 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What does a matrix do?
+
+A matrix is more than a table. It is a **machine for arrows**: an arrow goes in, another one comes out. It can turn, stretch, mirror or press flat.
+
+You can read the whole action from the columns:
+
+- the first column is the new place of (1, 0),
+- the second column is the new place of (0, 1).
+
+<Ask id="M04-02.q01" />
+
+All other arrows follow, since the action is **linear**. Sums stay sums, and twice the arrow gives twice the result:
+
+<Math tex={String.raw`A\begin{pmatrix}x\\y\end{pmatrix}=x\cdot(\text{column 1})+y\cdot(\text{column 2})`} display={true}/>
+
+<Ask id="M04-02.q02" />
+
+Push the grid below. Straight lines stay straight, and the origin stays at its place.
+
+<Explore id="M04-02" />
+
+**First A, then B** is the product B·A. The matrix next to the arrow acts first.
+
+### Which places can you reach?
+
+You stand at the origin. You may walk only along some given arrows, forward and back. All points that you can reach are the **span** of the arrows.
+
+<Ask id="M04-02.q03" />
+
+One arrow gives a line. Two arrows give the plane, but only if they do not lie on one line. Then they are **independent**: none of them can be made from the others.
+
+<Ask id="M04-02.q04" />
+
+A **basis** is a set of arrows that reaches everything, with no arrow too much. The number of arrows is the **dimension**. The plane has 2, space has 3.
+
+### How much does a matrix really tell you?
+
+Three equations are not always three pieces of information. If the third one is the sum of the first two, it says nothing new.
+
+The **rank** is the number of independent rows. To find it, make zeros by row steps, and count the rows that are left.
+
+<Ask id="M04-02.q05" />
+
+<Math tex={String.raw`\text{free unknowns}=\text{number of unknowns}-\text{rank}`} display={true}/>
+
+If the rank is smaller than the number of unknowns, some arrows are pressed to zero. They form the **null space**. A camera does this: all points on one line of sight fall on the same point of the picture.
+
+### Worked engineering example
+
+A small table has the matrix with the rows (1, 2, 3), (2, 4, 6) and (1, 0, 1). They stand for three equations with three unknown forces.
+
+1. **Row 2 − 2 × row 1** = (0, 0, 0). Row 2 was only a copy.
+2. **Row 3 − row 1** = (0, −2, −2).
+3. **Count:** two rows are left. The rank is **2**.
+4. **Free unknowns:** 3 − 2 = **1**.
+
+**What does it mean?** The three equations cannot fix three forces. One force can be chosen freely. An engineer says: the structure is statically indeterminate. You need one more equation, for example from the bending of the parts.
+
+For more, read about [matrix transformations](https://textbooks.math.gatech.edu/ila/matrix-transformations.html) and the [rank theorem](https://textbooks.math.gatech.edu/ila/rank-thm.html) in Interactive Linear Algebra.

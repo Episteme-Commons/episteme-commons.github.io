@@ -1,0 +1,61 @@
+---
+minutes: 45
+goals:
+  - Explain why computers use one more coordinate.
+  - See spaces in structures, signals and shapes.
+  - Judge the rank of measured data.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Robots and graphics: one more coordinate
+
+A matrix keeps the origin. But a robot arm must also shift. The trick: add a third number that is always 1.
+
+<Math tex={String.raw`\begin{pmatrix}\cos\theta&-\sin\theta&p\\\sin\theta&\cos\theta&q\\0&0&1\end{pmatrix}\begin{pmatrix}x\\y\\1\end{pmatrix}`} display={true}/>
+
+Now turn and shift are one matrix. A robot with six joints is a product of six of them.
+
+<Ask id="M04-02.q58" />
+
+<Diagram draw="vecs" args={{v:'3 1 start / -1 3 turned / 6 5 end',max:8}} caption="Turn by 90°, then shift by (7, 2). Shift first and then turn ends at another place: (−3, 10)." />
+
+**Order matters** in space, even for two turns. Turn a book by 90° around a level axis, then around the upright one. Now do it the other way around. It lies differently.
+
+### Counting before calculating
+
+A plane truss has 2 equations for each joint. The unknowns are the bars and the support forces:
+
+<Math tex={String.raw`\text{bars}+\text{supports}=2\cdot\text{joints}`} display={true}/>
+
+<Ask id="M04-02.q59" />
+
+- **More unknowns:** the null space of the equilibrium equations holds **self-stress**. Bars can be pulled without any load, for example by a wrong length.
+- **More equations:** there are movements without force. It is a mechanism.
+
+The count alone is not enough. Three bars that meet in one point can fit the count and still move. Only the rank is certain.
+
+### Spaces of functions
+
+Arrows are not the only vectors. You can add functions, too, and multiply them by numbers. So all rules of this topic hold for them.
+
+- **Finite elements:** the shape of a bent beam is a sum of simple shapes. The shapes are the basis, the movements of the nodes are the coordinates.
+- **Fourier:** sines and cosines stand at right angles to each other. "Dot product" now means the integral of the product. Each part of a signal is a shadow on one sine.
+
+<Diagram draw="plot" args={{f:'sin(57.2958*x) / sin(114.5916*x)',names:'sin x / sin 2x',xmin:0,xmax:6.2832,ymin:-1.2,ymax:1.2,xl:'x',yl:'value'}} caption="Multiply both curves and add up over one period: the result is zero. They are orthogonal." />
+
+### The rank of measured data
+
+Exact rank is a question for exact numbers. A small error makes almost each matrix full rank. So programs use the **singular values**: how much does the matrix stretch in each of its main directions? If they are 120, 45, 0.002, the rank is "really" 2.
+
+This is useful. 50 sensors with nearly rank 3 mean that only three things happen in the machine. You can save the data with three numbers per moment, and an outlier shows up at once.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **What is a vector space?** A set in which you can add and multiply by numbers without leaving it. Arrows, forces and functions are examples.
+2. **What does the null space mean for a structure?** For stiffness: movements without force. For equilibrium: forces without load.
+3. **Why are orthogonal matrices good for computers?** The inverse is the transpose, and errors do not grow.
+4. **How do you find the rank of measured data?** With singular values and a limit that fits the noise.
