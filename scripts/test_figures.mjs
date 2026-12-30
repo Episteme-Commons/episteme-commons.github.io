@@ -162,3 +162,15 @@ test('narrow pipe, blade, Venturi tube and wind tunnel match independent values'
  // Same Reynolds number with a kinematic viscosity of 15 mm²/s.
  for(let s=1;s<=10;s++){const r=rows('E05-07',s),V=n(r['Wind for the same Reynolds number']);assert.ok(Math.abs(V*(4/s)/15e-6-20*4/15e-6)<1);assert.ok(Math.abs(n(r['Mach number of this wind'])*340-V)<=1.7+1e-9)}
 });
+test('dye line, pipe loss, wing, choked nozzle and pump match independent values',()=>{
+ const n=x=>Number(x.split(' ')[0].replace('−','-').replace('%',''));
+ for(let re=1000;re<=10000;re+=1000){const r=rows('E05-08',re);assert.equal(r['Kind of flow'],re<=2000?'laminar':re<4000?'changes back and forth':'turbulent');if(re<=2000)assert.ok(Math.abs(n(r['Friction factor f'])*re-64)<=re*.0005+1e-9);if(re===10000)assert.ok(Math.abs(n(r['Friction factor f'])-.0316)<.001)}
+ // The explicit formula of Swamee and Jain agrees with the Colebrook equation within a few percent.
+ for(let d=60;d<=160;d+=10){const r=rows('E05-09',d),D=d/1000,V=.06/(Math.PI*D*D),f=.25/Math.log10(4.5e-5/D/3.7+5.74/(V*D*1e6)**.9)**2,h=f*(200/D)*V*V/2/9.81;assert.ok(Math.abs(n(r['Speed of the water'])-V)<.006);assert.ok(Math.abs(n(r['Lost head in 200 m'])-h)<.03*h+.051);assert.ok(Math.abs(n(r['Power lost to friction'])-1000*9.81*.015*h/1000)<.03*1.5*h/10+.01)}
+ for(let a=0;a<=14;a+=2)assert.ok(Math.abs(n(rows('E05-10',a)['Lift on 1 m² at 50 m/s'].replace(/[ ,\u202f](?=\d)/g,''))-.5*1.2*2500*a*.1)<1);
+ for(const a of [16,18,20])assert.ok(n(rows('E05-10',a)['Lift coefficient'])<n(rows('E05-10',a-2)['Lift coefficient']));
+ // Mass flow from the speed that the enthalpy drop gives and the density, for air at 300 K and 1 bar.
+ const flow=q=>{const T=300*q**(2/7);return q*1e5/(287*T)*Math.sqrt(Math.max(0,2*1004.5*(300-T)))},best=Math.max(...Array.from({length:999},(_,i)=>flow((i+1)/1000)));
+ for(let p=10;p<=100;p+=5){const r=rows('E05-11',p);assert.ok(Math.abs(n(r['Mass flow'])-100*(p<=50?1:flow(p/100)/best))<=.51,p);if(p<=50)assert.equal(n(r['Mach number in the throat']),1)}
+ for(let s=65;s<=100;s+=5){const r=rows('E05-12',s),Q=n(r['Volume flow']),H=n(r['Head']);assert.ok(Math.abs(40*(s/100)**2-.1*Q*Q-H)<.2);assert.ok(Math.abs(15+.15*Q*Q-H)<.25);assert.ok(Math.abs(n(r['Power into the water'])-9.81*Q*H/1000)<.04)}
+});

@@ -1,0 +1,79 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How much pressure does a long pipe eat?
+
+Water rubs along the wall of a pipe. The pump must pay for this. Dimensional analysis and many tests lead to one simple formula, the law of **Darcy and Weisbach**:
+
+<Math tex={String.raw`h_f=f\,\frac LD\,\frac{V^2}{2g}\qquad\text{or}\qquad\Delta p=f\,\frac LD\,\tfrac12\rho V^2`} display={true}/>
+
+- L/D says how many diameters the pipe is long.
+- V²/(2g) is the head of the motion.
+- f is the **friction factor**, a number without a unit, often between 0.01 and 0.05.
+
+<Ask id="E05-09.q01" />
+
+### Where do you find f?
+
+**Laminar flow** (Re below 2300): f = 64/Re. This is the law of Hagen and Poiseuille in a new form.
+
+**Turbulent flow:** f depends on Re and on the **relative roughness** ε/D. Read it from the **Moody chart**, or calculate it with the Colebrook equation:
+
+<Math tex={String.raw`\frac1{\sqrt f}=-2\log_{10}\!\left(\frac{\varepsilon/D}{3.7}+\frac{2.51}{Re\sqrt f}\right)`} display={true}/>
+
+At a very high Re the second part vanishes. Then only the roughness counts, and f stays constant. So the loss grows with V².
+
+<Ask id="E05-09.q02" />
+
+**A warning:** some books use a friction factor that is four times smaller (Fanning). Check that laminar flow gives 64/Re.
+
+### What about bends and valves?
+
+Each fitting stirs up eddies and costs extra head:
+
+<Math tex={String.raw`h=K\,\frac{V^2}{2g}`} display={true}/>
+
+Typical values of K: sharp inlet 0.5, outlet into a tank 1, bend 0.3, open globe valve 10. They are called **minor losses**. In a short pipe with many fittings they are the largest part!
+
+**Why is K = 1 at an outlet?** The jet mixes with the water at rest. All its energy of motion is lost.
+
+<Ask id="E05-09.q03" />
+
+### What if the pipe is not round?
+
+Use the **hydraulic diameter** D_h = 4A/P. A is the area of the flow, and P is the length of wall that the fluid touches. For a round, full pipe this gives D.
+
+### How do pipes work together?
+
+- **In series** (one after the other): the same flow, and the losses add up.
+- **In parallel** (side by side): the same loss, and the flows add up.
+
+It is like electric resistors. But here the loss grows with Q², not with Q.
+
+<Ask id="E05-09.q04" />
+
+Choose a pipe for a given flow. A small change of the diameter has a big effect.
+
+<Explore id="E05-09" />
+
+For a constant f, the loss at a fixed flow goes with 1/D⁵: V goes with 1/D², so V² with 1/D⁴, and L/D brings one more D.
+
+<Ask id="E05-09.q05" />
+
+### Worked engineering example
+
+A steel pipe (ε = 0.045 mm) is 200 m long and 100 mm wide. It carries 15 l/s of water. It has a sharp inlet, 4 bends (K = 0.3) and an outlet into a tank. Find the lost head and the pressure loss.
+
+1. **Speed:** V = 0.015/0.007 85 = 1.91 m/s. V²/(2g) = 0.186 m.
+2. **Reynolds number:** 1.91 × 0.1/0.000 001 = 191 000. Turbulent.
+3. **Friction factor:** ε/D = 0.000 45. The Colebrook equation gives f ≈ 0.0186.
+4. **Pipe friction:** 0.0186 × 2000 × 0.186 = 6.9 m.
+5. **Fittings:** K = 0.5 + 4 × 0.3 + 1 = 2.7. Loss: 2.7 × 0.186 = 0.50 m.
+6. **Together:** **7.4 m** of head, or about 73 kPa.
+
+**What do you see?** In this long pipe the fittings are only 7%. In a pipe of 5 m, they would be three times the pipe friction.
+
+**How to decide on the diameter?** With 125 mm the friction falls to about a third. The pipe costs more, but the pump needs less energy for many years. Engineers look for the lowest sum.
+
+For more, read about [losses in pipe flows](https://engineering.purdue.edu/~wassgren/teaching/ME30900/NotesAndReading/PipeFlows_Losses_Reading.pdf) by Carl Wassgren.

@@ -1,0 +1,84 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### When does air stop behaving like water?
+
+At low speed, the density of air hardly changes. At high speed, pressure changes are large, and the density follows. What counts is the **Mach number**:
+
+<Math tex={String.raw`M=\frac Va\qquad a=\sqrt{\gamma RT}`} display={true}/>
+
+a is the **speed of sound**. This is how fast a small pressure change travels. In air at 20 °C it is 343 m/s.
+
+- M < 0.3: treat the density as constant. The error is below 5%.
+- M < 1: **subsonic**. The air in front "hears" the body and makes room.
+- M > 1: **supersonic**. The news cannot run ahead. Shock waves form.
+
+<Ask id="E05-11.q01" />
+
+### How hot does the air get when you stop it?
+
+Bring the flow to rest without heat. All energy of motion becomes enthalpy. The result is the **stagnation temperature** T₀:
+
+<Math tex={String.raw`\frac{T_0}{T}=1+\frac{\gamma-1}2M^2\qquad\frac{p_0}{p}=\left(\frac{T_0}{T}\right)^{\gamma/(\gamma-1)}`} display={true}/>
+
+The first comes from the energy balance. The second also needs a flow without losses (isentropic). For air (γ = 1.4) the first is simply 1 + 0.2 M².
+
+<Ask id="E05-11.q02" />
+
+### Why does a supersonic nozzle get wider?
+
+You know that a narrower pipe makes water faster. For a gas, mass conservation with changing density gives:
+
+<Math tex={String.raw`\frac{dA}{A}=(M^2-1)\,\frac{dV}{V}`} display={true}/>
+
+- **M < 1:** the area must shrink to speed up the gas. As usual.
+- **M > 1:** the area must **grow** to speed up the gas! The density now falls faster than the speed rises, so the gas needs more room.
+- **M = 1:** only possible where dA = 0, in the **throat**.
+
+This is why rocket nozzles first get narrow and then wide. It is the nozzle of **de Laval**.
+
+<Ask id="E05-11.q03" />
+
+### What is choking?
+
+A tank with pressure p₀ blows through a nozzle into a room. Lower the pressure in the room. The flow grows, but only until the throat reaches M = 1. After that, **nothing you do downstream changes the mass flow**. The nozzle is **choked**.
+
+**Why?** News travels with the speed of sound. In the throat the gas flows just as fast. So the news of a lower pressure cannot get upstream.
+
+For air, the throat pressure is then
+
+<Math tex={String.raw`\frac{p^*}{p_0}=\left(\frac{2}{\gamma+1}\right)^{\gamma/(\gamma-1)}=0.528`} display={true}/>
+
+<Explore id="E05-11" />
+
+<Ask id="E05-11.q04" />
+
+The choked mass flow depends only on the tank and the throat area:
+
+<Math tex={String.raw`\dot m=\frac{A^*p_0}{\sqrt{T_0}}\sqrt{\frac{\gamma}{R}}\left(\frac{\gamma+1}{2}\right)^{-\frac{\gamma+1}{2(\gamma-1)}}`} display={true}/>
+
+For air with SI units: ṁ = 0.0404 · A\*·p₀/√T₀. Twice the tank pressure gives twice the flow.
+
+<Ask id="E05-11.q05" />
+
+### What is a shock?
+
+A supersonic flow can slow down suddenly, within less than a thousandth of a millimetre. This is a **shock**. Across a normal shock, the pressure, density and temperature jump up and M falls below 1. T₀ stays the same. But p₀ falls and the entropy grows, so a shock is a loss.
+
+### Worked engineering example
+
+A tank holds air with p₀ = 8 bar and T₀ = 300 K. It leaks through a well rounded hole of 5 mm² into the room (1 bar). How much air is lost?
+
+1. **Is it choked?** 1/8 = 0.125 is below 0.528. Yes.
+2. **Throat pressure:** 0.528 × 8 = 4.2 bar.
+3. **Throat temperature:** 300/1.2 = 250 K, and the speed is √(1.4 × 287 × 250) = 317 m/s.
+4. **Mass flow:** 0.0404 × 5·10⁻⁶ × 800 000/√300 = 0.0093 kg/s, so **9.3 g/s**.
+
+**How much is this?** About 34 kg of air per hour, through a hole of the size of a match head. Leaks in compressed air systems cost a lot of money.
+
+**What if the room had 3 bar?** 3/8 = 0.375 is still below 0.528. The leak would lose just as much.
+
+**Remember:** the tank pressure must be the absolute pressure, not the gauge pressure.
+
+For more, see NASA on [choked mass flow](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/mass-flow-choking/) and the [isentropic equations](https://www.grc.nasa.gov/WWW/K-12/airplane/isentrop.html).
