@@ -85,3 +85,15 @@ test('cooling, sag, turned cut and grains match independent values',()=>{
  for(const [a,b] of [[100,25],[80,20],[20,5]])assert.ok(Math.abs(2*(n(rows('E03-12',a)['Yield stress'])-70)-(n(rows('E03-12',b)['Yield stress'])-70))<2);
  assert.equal(rows('E03-12',100)['Yield stress'],'144 MPa');
 });
+test('track, carts, turntable and wheel match independent values',()=>{
+ const n=x=>Number(x.split(' ')[0].replace('−','-'));
+ // Heights known from the shape: 5 m, half way, the valley and the hill of 3 m.
+ for(const [x,h] of [[0,5],[2.5,2.5],[5,0],[7.5,1.5],[10,3]]){const r=rows('P02-03',x);assert.ok(Math.abs(n(r['Potential energy'])-10*h)<.06);assert.ok(Math.abs(n(r.Speed)-Math.sqrt(20*(5-h)))<.06)}
+ // Momentum before is 6, and the carts part with e times the speed of approach.
+ for(const e of [0,.3,.5,1]){const r=rows('P02-04',e),u=n(r['Velocity of 2 kg']),w=n(r['Velocity of 1 kg']);assert.ok(Math.abs(2*u+w-6)<.01);assert.ok(Math.abs(w-u-3*e)<.01);assert.ok(Math.abs(n(r['Kinetic energy'])-u*u-w*w/2)<.011)}
+ // The work of the pull on both weights, 2 kg each, equals the gain of energy.
+ for(const r of [.2,.5,.8]){let W=0;const m=20000;for(let k=0;k<m;k++){const s=r+(k+.5)*(1-r)/m,w=10/(1+4*s*s);W+=2*2*w*w*s*(1-r)/m}assert.ok(Math.abs(n(rows('P02-05',r)['Kinetic energy'])-10-W)<.06,String(r))}
+ // Speed of the rim point from two close positions. The wheel needs t = angle/4 seconds.
+ const p=t=>[2*t-.5*Math.sin(4*t),.5-.5*Math.cos(4*t)];
+ for(const a of [0,45,105,180,300,360]){const t=a*Math.PI/720,h=1e-6,[x1,y1]=p(t-h),[x2,y2]=p(t+h),r=rows('E03-05',a);assert.ok(Math.abs(n(r['Speed of the point'])-Math.hypot(x2-x1,y2-y1)/2/h)<.006);assert.ok(Math.abs(n(r['Distance rolled'])-2*t)<.006)}
+});

@@ -1,0 +1,72 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What is hard to stop?
+
+A slow truck and a fast ball can both be hard to stop. Mass counts, and velocity counts. Their product is the **momentum**:
+
+<Math tex={String.raw`\mathbf p=m\,\mathbf v`} display={true}/>
+
+It is a vector. It points in the direction of the velocity, and its unit is kg·m/s.
+
+<Ask id="P02-04.q01" />
+
+### How do you change momentum?
+
+With a force that acts for some time. Newton's second law says: the net force is the **rate of change of momentum**. Add this up over time, and you get the **impulse** J:
+
+<Math tex={String.raw`\mathbf F=\frac{d\mathbf p}{dt}\qquad\mathbf J=\int\mathbf F\,dt=\Delta\mathbf p`} display={true}/>
+
+So the impulse is the area under the force–time curve. The same change of momentum can come from a large force in a short time or from a small force in a long time. This is why you bend your knees when you land.
+
+<Ask id="P02-04.q02" />
+
+Work and impulse look alike, but they answer different questions. Force times **distance** changes the energy. Force times **time** changes the momentum.
+
+### Why is momentum conserved?
+
+Let two bodies push each other. By the third law, their forces are equal and opposite. They act for the same time. So one body gains exactly the momentum that the other one loses. The total does not change.
+
+**If the net force from outside is zero, the total momentum stays constant.** Inner forces do not matter, however strong or complicated they are. This is what makes the law so useful: you need not know what happens during a crash.
+
+<Ask id="P02-04.q03" />
+
+As a vector law, it holds for each direction separately. Sometimes it holds only in one of them. Also, a very short impact leaves almost no time for weight or friction, so you may often ignore them **during** the impact.
+
+The **centre of mass** shows the same thing in another way. It moves as if all mass and all outside forces were there. Inner forces cannot change its path.
+
+### What happens in a collision?
+
+Momentum is conserved in all collisions without outside forces. Kinetic energy is not.
+
+| Kind | Kinetic energy | Example |
+| --- | --- | --- |
+| Elastic | Stays the same | Steel balls, almost |
+| Inelastic | Gets smaller | Most collisions |
+| Perfectly inelastic | Loses as much as momentum allows | Bodies stick together |
+
+The **coefficient of restitution** e compares the speeds at which two bodies separate and approach. It is 1 for an elastic collision and 0 if they stick.
+
+A cart of 2 kg rolls at 3 m/s into a cart of 1 kg at rest. Change e and watch what stays the same.
+
+<Explore id="P02-04" />
+
+<Ask id="P02-04.q04" />
+
+<Ask id="P02-04.q05" />
+
+### Worked engineering example
+
+A car of 1200 kg drives at 15 m/s into a standing van of 1800 kg. They lock together. How fast do they move, how far do they slide with a friction coefficient of 0.6, and what force acts if the impact takes 0.12 s?
+
+1. **Impact, use momentum:** 1200 × 15 = 3000 × v, so v = 6 m/s.
+2. **Energy before and after:** ½ × 1200 × 15² = 135 kJ and ½ × 3000 × 6² = 54 kJ. So 60% goes into bent metal and heat.
+3. **Slide, use energy:** ½mv² = μmg·d, so d = 6²/(2 × 0.6 × 9.81) ≈ **3.1 m**.
+4. **Force on the van:** 1800 × 6/0.12 = 90 000 N = **90 kN** on average.
+
+**Check:** friction during the impact is at most 0.6 × 3000 × 9.81 ≈ 18 kN. This is small compared with 90 kN, but not zero. So the result is a good estimate, not an exact value.
+
+**Remember the order:** momentum for the impact, energy for what comes before and after.
+
+For more, read the [summary on momentum and collisions](https://openstax.org/books/university-physics-volume-1/pages/9-summary) in University Physics Volume 1.

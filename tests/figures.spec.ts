@@ -30,7 +30,11 @@ const figures=[
  ['m03-08','4','10','37% of the difference'],
  ['e03-09','3','4','The sag is too large'],
  ['e03-11','0','22.5','This is a principal plane'],
- ['e03-12','50','5','Very many boundaries']
+ ['e03-12','50','5','Very many boundaries'],
+ ['p02-03','2','5','The lowest point'],
+ ['p02-04','0.5','1','An elastic collision'],
+ ['p02-05','1','0.2','times as fast as'],
+ ['e03-05','105','180','twice as fast as the centre']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

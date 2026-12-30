@@ -1,0 +1,75 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why do we need energy at all?
+
+Newton's second law tells you the acceleration at each moment. But often you do not care about each moment. How fast is a ball at the bottom of a long, winding slide? With forces, you would have to follow every curve. With energy, it takes one line.
+
+### What is work?
+
+A force does **work** when its point of action moves along the force. Only the part of the force **along** the movement counts:
+
+<Math tex={String.raw`W=F\,s\cos\theta\qquad W=\int_a^b F(x)\,dx`} display={true}/>
+
+The first form is for a constant force, and the second one for a force that changes along the way. The unit is the joule: 1 J = 1 N·m. Work is positive if the force helps the movement and negative if it acts against it.
+
+<Ask id="P02-03.q01" />
+
+<Ask id="P02-03.q02" />
+
+**Example, a spring.** It pulls with kx, which grows from zero. The area under this line is a triangle, so stretching it by x takes ½kx².
+
+### Where does the ½ in ½mv² come from?
+
+Push a body of mass m from rest with a constant force F. Its acceleration is a = F/m. After the distance s, we know v² = 2as. So
+
+<Math tex={String.raw`F\,s=m\,a\,s=\tfrac12 m v^2`} display={true}/>
+
+The work has become **kinetic energy**. This holds for changing forces too. The work of **all** forces together equals the change of ½mv². This is the **work-energy theorem**.
+
+<Ask id="P02-03.q03" />
+
+### When is energy conserved?
+
+Lift a book. Your work is not lost, because the book can fall and do work. We say that it is stored as **potential energy**. Near the ground it is mgh, and in a spring it is ½kx². Only differences count, so you may choose where h = 0 is.
+
+If only gravity and ideal springs do work, the sum stays constant:
+
+<Math tex={String.raw`\tfrac12mv^2+mgh+\tfrac12kx^2=\text{constant}`} display={true}/>
+
+Such forces are called **conservative**. Their work does not depend on the way, only on start and end. Friction is different. It turns some of this energy into heat, and a longer way costs more.
+
+Move the ball along its track and watch the two bars.
+
+<Explore id="P02-03" />
+
+<Ask id="P02-03.q04" />
+
+### What is power?
+
+**Power** is work per time. A small motor can lift the same load as a large one with the right gears. It only takes longer.
+
+<Math tex={String.raw`P=\frac{dW}{dt}=F\,v`} display={true}/>
+
+The second form is for a force along the movement. The unit is the watt: 1 W = 1 J/s. A kilowatt-hour is a unit of energy: 3.6 million joules.
+
+The **efficiency** is the useful power divided by the power that goes in. The rest usually turns into heat.
+
+<Ask id="P02-03.q05" />
+
+### Worked engineering example
+
+A hoist lifts a load of 800 kg at a steady 0.5 m/s, 12 m high. Its gears and ropes have an efficiency of 80%. Which motor does it need, and how much energy does one lift take?
+
+1. Force at constant speed: 800 × 9.81 = 7848 N.
+2. Useful power: 7848 × 0.5 = 3924 W.
+3. Motor power: 3924/0.80 = **4.9 kW**.
+4. Time: 12/0.5 = 24 s.
+5. Energy from the motor: 4905 × 24 ≈ 118 kJ, or **0.033 kWh**.
+
+**Check:** mgh = 7848 × 12 = 94.2 kJ. This is 80% of 118 kJ. ✓
+
+**What is missing?** The start. To speed up the load, the rope must pull harder for a moment. So choose a motor with some reserve.
+
+For more, read the summaries of [work and kinetic energy](https://openstax.org/books/university-physics-volume-1/pages/7-summary) and [conservation of energy](https://openstax.org/books/university-physics-volume-1/pages/8-summary) in University Physics Volume 1.
