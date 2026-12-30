@@ -603,6 +603,40 @@ function narrowing(x){
  return {svg,label:'A steady flow through a narrowing channel with streamlines. A marked drop moves along the middle. An arrow shows its acceleration.',rows:[['Speed of the drop',num(u,1)+' m/s'],['Local part of a','0 m/s²'],['Convective part, u ∂u/∂x',num(a,0)+' m/s²']],text:x===0?'Nothing changes with time at this place. Still, the drop is already speeding up.':x===1?'At the outlet the drop accelerates with 8 times g, in a steady flow.':'The dots get further apart: the drop moves faster and faster.'};
 }
 
+const pipeShape=(d,cy,k)=>{const R=30*k,r=d/2*k,up=[[30,cy-R],[170,cy-R],[220,cy-r],[330,cy-r],[400,cy-R],[450,cy-R]],lo=up.map(([x,y])=>[x,2*cy-y]).reverse();return `<path d="${path([...up,...lo])}Z" fill="var(--accent)" fill-opacity=".16"/><path d="${path(up)}" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="${path(lo)}" fill="none" stroke="var(--ink)" stroke-width="4"/>`};
+function squeeze(d){
+ const f=(60/d)**2,cy=130,k=2.2,L=26,R=30*k,r=d/2*k;let svg=pipeShape(d,cy,k);
+ svg+=`<rect x="70" y="${cy-R+2}" width="${L}" height="${2*R-4}" fill="var(--warm)" fill-opacity=".65"/><rect x="${(275-L*f/2).toFixed(1)}" y="${(cy-r+2).toFixed(1)}" width="${(L*f).toFixed(1)}" height="${(2*r-4).toFixed(1)}" fill="var(--warm)" fill-opacity=".65"/>`;
+ svg+=arrow(104,cy,104+22,cy,'var(--ink)',4)+text(110,218,'60 mm, 1 m/s')+text(275,218,d+' mm, '+num(f)+' m/s')+text(240,30,'both pieces hold the same amount of water');
+ return {svg,label:'A pipe with a narrow part. Two marked pieces of water have the same volume. The piece in the narrow part is thinner and longer.',rows:[['Area of the narrow part',num(100/f,0)+'% of the wide one'],['Speed in the narrow part',num(f)+' m/s'],['Volume flow',num(Math.PI*900/1000)+' l/s everywhere']],text:d===60?'No narrow part: the speed is the same everywhere.':d===30?'Half the diameter: a quarter of the area and four times the speed.':'The longer the piece in the narrow part, the faster it must move.'};
+}
+
+function blade(a){
+ const F=100,c=Math.cos(rad(a)),s=Math.sin(rad(a)),Fx=F*(1-c),Fy=F*s,x0=210,y0=170,R=44,end=[x0+R*s,y0-R*(1-c)],pts=[];
+ for(let t=0;t<=a;t+=5)pts.push([x0+R*Math.sin(rad(t)),y0-R*(1-Math.cos(rad(t)))]);
+ const P=pts.length>1?path(pts):'M210 170L230 170',out=[(pts.at(-1)[0]),(pts.at(-1)[1])];
+ let svg=`<path d="${P}" fill="none" stroke="var(--accent)" stroke-width="16" stroke-opacity=".5"/>`+line(40,y0,x0,y0,'var(--accent)',16,'stroke-opacity=".5"')+line(out[0].toFixed(1),out[1].toFixed(1),(out[0]+100*c).toFixed(1),(out[1]-100*s).toFixed(1),'var(--accent)',16,'stroke-opacity=".5"')+arrow(60,y0,130,y0,'var(--ink)',3)+arrow(out[0]+30*c,out[1]-30*s,out[0]+100*c,out[1]-100*s,'var(--ink)',3);
+ const o=[];for(let t=0;t<=Math.max(a,10);t+=5)o.push([x0+(R+12)*Math.sin(rad(t)),y0-R+(R+12)*Math.cos(rad(t))]);svg+=`<path d="${path(o)}" fill="none" stroke="var(--ink)" stroke-width="6"/>`;
+ svg+=arrow(330,130,330+Fx*.5,130,'var(--warm)',5)+arrow(330,130,330,130+Fy*.9,'var(--warm)',5)+`<circle cx="330" cy="130" r="5" fill="var(--ink)"/>`+text(330,116,'force on the blade','start')+text(84,205,'10 kg/s, 10 m/s');
+ return {svg,label:'A water jet from the left is turned upwards by a curved blade. Two arrows show the force on the blade along the jet and across it.',rows:[['Force along the jet',num(Fx,0)+' N'],['Force across the jet, downwards',num(Fy,0)+' N'],['Speed of the water on leaving','10 m/s']],text:a===0?'The direction does not change, so there is no force.':a===90?'The jet loses all its velocity to the right: 100 N. It also gains velocity upwards: 100 N.':a===180?'The jet comes back. The force along the jet is twice as large as on a flat plate.':a<90?'The jet keeps part of its velocity to the right, so the push is weaker.':'The jet turns back, so the push grows further.'};
+}
+
+function venturi(d){
+ const v=2*(60/d)**2,p=30-(v*v-4)/2,cy=196,k=1.1,h=x=>x*1000/9810*44;let svg=pipeShape(d,cy,k);
+ const tube=(x,top,val)=>`<rect x="${x-8}" y="${(top-h(val)).toFixed(1)}" width="16" height="${h(val).toFixed(1)}" fill="var(--accent)" fill-opacity=".55"/>`+line(x-9,20,x-9,top,'var(--ink)',2.5)+line(x+9,20,x+9,top,'var(--ink)',2.5);
+ svg+=tube(100,cy-33,30)+tube(275,cy-d/2*k,p)+line(118,(cy-33-h(30)).toFixed(1),262,(cy-33-h(30)).toFixed(1),'var(--muted)',1.5,'stroke-dasharray="5 4"');
+ svg+=arrow(50,cy,50+22,cy,'var(--warm)',4)+arrow(240,cy,240+v*11,cy,'var(--warm)',4)+text(100,254,'2 m/s')+text(275,254,num(v)+' m/s')+text(290,40,'height = pressure','start');
+ return {svg,label:'A pipe with a narrow throat and two upright tubes. The water stands lower in the tube above the throat.',rows:[['Pressure in the wide part','30 kPa'],['Pressure in the throat',num(p,1)+' kPa'],['Speed in the throat',num(v)+' m/s']],text:d===60?'Without a throat, both columns have the same height.':d===30?'Four times the speed: the whole gauge pressure is used up.':'The faster water in the throat has a lower pressure.'};
+}
+
+function windTunnel(n){
+ const V=20*n,M=V/340,s=1/n,car=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k.toFixed(3)})"><path d="M-90 0V-26Q-60 -34 -44 -36Q-20 -62 20 -60Q46 -56 58 -34Q86 -32 92 -20V0Z" fill="var(--accent)" fill-opacity=".45" stroke="var(--ink)" stroke-width="${(3.5/Math.sqrt(k)).toFixed(1)}"/><circle cx="-50" cy="0" r="15" fill="var(--ink)"/><circle cx="54" cy="0" r="15" fill="var(--ink)"/></g>`;
+ let svg=car(130,170,1)+car(355,170,s)+line(20,186,240,186,'var(--ink)',2.5)+line(262,186,448,186,'var(--ink)',2.5)+text(130,212,'car, 4 m long')+text(355,212,'model 1:'+n);
+ for(const y of [70,90])svg+=arrow(30,y,30+15,y,'var(--accent)',3)+arrow(268,y,268+15*Math.min(n,11),y,'var(--warm)',3);
+ svg+=text(30,54,'20 m/s','start')+text(268,54,num(V,0)+' m/s','start');
+ return {svg,label:'A car and its small model in a wind tunnel. Arrows show the wind speed. The smaller the model, the longer its arrow.',rows:[['Wind for the same Reynolds number',num(V,0)+' m/s'],['Mach number of this wind',num(M)],['Drag of the model','as large as for the car']],text:n===1?'The full-size car itself: no scaling needed, but a huge wind tunnel.':M>.3?'Too fast: above about 100 m/s, the density of the air begins to change.':'Half the length needs twice the wind. Then the pattern of the flow is the same.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -657,6 +691,10 @@ export const figures={
  'M03-07':{title:'Spread, spin and come together',control:'Turn all arrows by',min:0,max:180,step:15,start:30,unit:'°',draw:arrows},
  'E05-01':{title:'Oil between two plates',control:'Thickness of the oil',min:.1,max:1,step:.1,start:.5,unit:'mm',draw:gap},
  'E05-02':{title:'Water in front of a gate',control:'Water above the gate',min:0,max:6,step:.5,start:1,unit:'m',draw:gate},
- 'E05-03':{title:'Ride through a nozzle',control:'Position of the drop',min:0,max:1,step:.1,start:.3,unit:'m',draw:narrowing}
+ 'E05-03':{title:'Ride through a nozzle',control:'Position of the drop',min:0,max:1,step:.1,start:.3,unit:'m',draw:narrowing},
+ 'E05-04':{title:'Squeeze the water',control:'Diameter of the narrow part',min:30,max:60,step:5,start:40,unit:'mm',draw:squeeze},
+ 'E05-05':{title:'Turn a jet with a blade',control:'Turning angle',min:0,max:180,step:15,start:60,unit:'°',draw:blade},
+ 'E05-06':{title:'Speed for pressure',control:'Diameter of the throat',min:30,max:60,step:5,start:40,unit:'mm',draw:venturi},
+ 'E05-07':{title:'Test a small model',control:'Model smaller by the factor',min:1,max:10,step:1,start:3,unit:'',draw:windTunnel}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

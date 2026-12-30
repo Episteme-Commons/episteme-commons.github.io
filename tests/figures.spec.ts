@@ -53,7 +53,11 @@ const figures=[
  ['m03-07','30','90','turns like a solid wheel'],
  ['e05-01','0.5','0.1','the friction is large'],
  ['e05-02','1','6','the pressure is almost even'],
- ['e05-03','0.3','1','with 8 times g']
+ ['e05-03','0.3','1','with 8 times g'],
+ ['e05-04','40','30','four times the speed'],
+ ['e05-05','60','180','twice as large as on a flat plate'],
+ ['e05-06','40','30','the whole gauge pressure is used up'],
+ ['e05-07','3','10','the density of the air begins to change']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

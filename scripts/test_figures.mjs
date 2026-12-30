@@ -150,3 +150,15 @@ test('hill, arrows, oil film, gate and nozzle match independent values',()=>{
  // Acceleration from the way of a drop, stepped through time.
  for(let i=0;i<=10;i++){const x=i/10,u=z=>2+8*z,h=1e-6,r=rows('E05-03',x);assert.ok(Math.abs(n(r['Convective part, u ∂u/∂x'])-(u(x+u(x)*h)-u(x))/h)<.51)}
 });
+test('narrow pipe, blade, Venturi tube and wind tunnel match independent values',()=>{
+ const n=x=>Number(x.split(' ')[0].replace('−','-').replace('%',''));
+ for(let d=30;d<=60;d+=5){
+  // Volume that passes in one second, from the speed and the radius in millimetres.
+  const r=rows('E05-04',d),v=n(r['Speed in the narrow part']);assert.ok(Math.abs(Math.PI*(d/2)**2*v/1000-n(r['Volume flow']))<.012);assert.ok(Math.abs(n(r['Area of the narrow part'])-100*(d/60)**2)<=.5+1e-9);
+  // Energy of one litre in the wide part and in the throat, in joules.
+  const q=rows('E05-06',d),w=n(q['Speed in the throat']);assert.ok(Math.abs(30+.5*4-(n(q['Pressure in the throat'])+.5*w*w))<.1);assert.ok(Math.abs(w-2*v)<.011);assert.ok(n(q['Pressure in the throat'])>=0)}
+ // The force from the momentum of the water before and after the blade; its size is 2 m V sin(a/2).
+ for(let a=0;a<=180;a+=15){const r=rows('E05-05',a),x=n(r['Force along the jet']),y=n(r['Force across the jet, downwards']);assert.ok(Math.abs(Math.hypot(x,y)-200*Math.sin(a*Math.PI/360))<1);if(a)assert.ok(Math.abs(Math.atan2(x,y)*360/Math.PI-a)<2)}
+ // Same Reynolds number with a kinematic viscosity of 15 mm²/s.
+ for(let s=1;s<=10;s++){const r=rows('E05-07',s),V=n(r['Wind for the same Reynolds number']);assert.ok(Math.abs(V*(4/s)/15e-6-20*4/15e-6)<1);assert.ok(Math.abs(n(r['Mach number of this wind'])*340-V)<=1.7+1e-9)}
+});

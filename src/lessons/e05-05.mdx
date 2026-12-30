@@ -1,0 +1,66 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why does a fire hose push back?
+
+Force changes momentum. This is Newton's second law. A nozzle makes water fast. So the nozzle pushes the water forward, and the water pushes the nozzle back. The fire fighter feels this push.
+
+For a steady flow through a control volume with one inlet and one outlet, the law takes a simple form:
+
+<Math tex={String.raw`\sum\vec F=\dot m\,(\vec V_{\text{out}}-\vec V_{\text{in}})`} display={true}/>
+
+**Where does this come from?** In each second, ṁ kilograms enter with the velocity V_in and leave with V_out. The change of momentum per second is the force. In the lesson on momentum you had F·Δt = m·ΔV. Here, m/Δt becomes ṁ.
+
+<Ask id="E05-05.q01" />
+
+### How do you use it?
+
+1. **Draw the border.** Cut the jets at a right angle, where the pressure is known.
+2. **Choose the axes** and write one equation for each axis. Velocities have signs!
+3. **List all forces on what is inside:** pressure on the cut areas, weight, and the force of walls, bolts or your hand.
+4. **Solve.** The fluid pushes the wall with the opposite force.
+
+The law contains the forces **on the fluid**. Most mistakes come from forgetting this.
+
+<Ask id="E05-05.q02" />
+
+### What about the pressure?
+
+The air presses on everything from all sides. So use **gauge pressure**, and the air cancels. A free jet in the open air has a gauge pressure of zero. Inside a pipe, p·A pushes on each cut area, always towards the inside of the control volume.
+
+<Ask id="E05-05.q03" />
+
+### How hard does a jet push?
+
+A jet with the speed V hits a plate at a right angle and flows off to the sides. It loses all its velocity in the direction of the jet:
+
+<Math tex={String.raw`F=\dot m V=\rho A V^2`} display={true}/>
+
+Double the speed gives four times the force: twice the water, and each kilogram brings twice the momentum.
+
+If a curved blade turns the jet back by 180°, the velocity changes from +V to −V. The force is **twice** as large. Turn the blade and see.
+
+<Explore id="E05-05" />
+
+<Ask id="E05-05.q04" />
+
+**If the blade moves away** with the speed U, sit on the blade. You see the jet arrive with V − U. Use this speed everywhere. This idea drives water turbines and, turned around, ship propellers and jet engines.
+
+<Ask id="E05-05.q05" />
+
+### Worked engineering example
+
+A pipe with an inner diameter of 100 mm makes a 90° bend in a level plane. It carries 30 l/s of water at a gauge pressure of 200 kPa, and we ignore the pressure loss. Which force must the supports hold?
+
+1. **Area:** π × 0.1²/4 = 0.007 85 m². **Speed:** 0.03/0.007 85 = 3.82 m/s. **Mass flow:** 30 kg/s.
+2. **Axes:** the water comes in along +x and leaves along +y.
+3. **x-direction:** pA + R_x = ṁ(0 − V). So R_x = −(200 000 × 0.007 85 + 30 × 3.82) = −(1571 + 115) = −1685 N.
+4. **y-direction:** −pA + R_y = ṁ(V − 0). So R_y = +1685 N.
+5. **Size:** √2 × 1685 = **2380 N**, about the weight of 240 kg.
+
+**What do you see?** Here the pressure does most of the work, not the motion. This is why bends in water mains sit in blocks of concrete, even if the water moves slowly.
+
+**Check:** the bend pushes the water back and to the side, towards the inside of the curve. The water pushes the bend outwards. ✓
+
+For more, read about [conservation of momentum with control volumes](https://me.psu.edu/cimbala/Learning/Fluid/CV_Momentum/home.htm) by John Cimbala.
