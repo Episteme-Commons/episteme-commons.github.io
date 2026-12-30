@@ -1,0 +1,65 @@
+---
+minutes: 70
+goals:
+  - Explain entropy with molecules and with information.
+  - Turn generated entropy into lost work.
+  - Judge real losses in plants, pipes and nature.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What is entropy, really?
+
+There are three pictures, and all give the same number.
+
+1. **Clausius:** add up dQ/T on a slow path.
+2. **Boltzmann:** count the arrangements, S = k·ln W.
+3. **Information:** the number of yes-or-no questions that you would need to find the exact state.
+
+**Why the logarithm?** Take two systems. Their arrangements multiply. Their entropies must add up. Only the logarithm turns a product into a sum.
+
+**Example 1.** A gas doubles its volume. Each molecule has twice as many places. So W grows by 2<sup>N</sup>, and ΔS = N·k·ln 2 = n·R·ln 2. This is the same as from dQ/T.
+
+<Ask id="E04-08.q57" />
+
+### Zero of entropy
+
+At 0 K, a perfect crystal has one arrangement. So S = k·ln 1 = 0. This is the **third law**. It gives absolute values for tables. It also says that no finite number of steps reaches 0 K: near zero, all lines in the T–s diagram run together.
+
+### Lost work
+
+<Math tex={String.raw`W_{lost}=T_0\,S_{gen}`} display={true}/>
+
+T₀ is the temperature of the surroundings. This is the most useful formula of this topic. It puts a price on each loss.
+
+<Diagram draw="pair" args={{hot:'1500',cold:'500',Q:'1000 kJ',names:'Flame / Steam'}} />
+
+**Example 2.** 1000 kJ pass from 1500 K to 500 K. New: 2 − 0.67 = 1.33 kJ/K. With T₀ = 300 K, **400 kJ** of work are lost. This happens in every boiler, without any friction and without any leak.
+
+| Loss | Entropy |
+| --- | --- |
+| Heat Q from T<sub>a</sub> to T<sub>b</sub> | Q·(1/T<sub>b</sub> − 1/T<sub>a</sub>) |
+| Friction in a pipe | m·v·Δp/T |
+| Electric heater | power/T |
+| Gas through a valve | m·R·ln(p₁/p₂) |
+
+The same friction costs more at low temperature. So plants for liquid gases use very smooth, large pipes and small gaps of 1 to 3 K in their exchangers.
+
+### Order from flow
+
+<Ask id="E04-08.q58" />
+
+A closed, insulated system goes to disorder. An open one can build order, if energy flows through it. Storms, flames and living cells live from such a flow.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Is entropy disorder?** It is a handy picture, but not exact. Better: it measures how many arrangements fit what you see. Some crystals form because this gives the rest of the liquid more room.
+2. **Does ΔS = 0 mean an ideal process?** No. A process with losses that gives off heat can have ΔS = 0. Only S<sub>gen</sub> = 0 means ideal.
+3. **Why does time have a direction, if the laws of motion have none?** A backward film breaks no law of motion. But it needs one very special start for all molecules. The universe began in a state of low entropy. Why it did is an open question.
+4. **Can a refrigerator with an open door cool the kitchen?** No. It gives off more heat at the back than it takes in at the front. The difference is its electric work.
+5. **Which loss in a power station is the largest?** The heat transfer from the flame to the steam, and the burning itself. The condenser gives off much energy, but this heat is only a little warmer than the river.
+6. **What is negative temperature?** In some systems with a highest energy, more energy can mean fewer arrangements. Then 1/T = dS/dU is negative. Such a system is hotter than any other: heat flows from it to everything. Normal gases cannot do this.
