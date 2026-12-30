@@ -1,0 +1,80 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### When does a rod break?
+
+A thin wire breaks under a load that a thick rod carries easily. So the force alone does not decide. What counts is how much force each square millimetre has to pass on. Cut the rod in your mind. The force inside is spread over the cut. This gives the **normal stress**:
+
+<Math tex={String.raw`\sigma=\frac{F}{A}`} display={true}/>
+
+F is the force at a right angle to the cut, and A is the area of the cut. Pulling gives tension, usually counted positive. Pressing gives compression, usually negative. A handy unit: 1 N/mm² = 1 MPa.
+
+<Ask id="E03-06.q01" />
+
+<Ask id="E03-06.q02" />
+
+If the force acts **along** the cut, as with scissors or a bolt between two plates, you get a **shear stress** τ = F/A.
+
+Both formulas give the mean over the cut. Near holes, sharp corners and points of load, the real stress is higher.
+
+### How much does it stretch?
+
+Pull two rods of the same steel and thickness with the same force. If one is twice as long, it stretches twice as much. To compare them fairly, divide the stretch by the length. This is the **strain**:
+
+<Math tex={String.raw`\varepsilon=\frac{\Delta L}{L}`} display={true}/>
+
+Strain has no unit. In metals it is small, so “mm per metre” is easy to read.
+
+<Ask id="E03-06.q03" />
+
+### How are stress and strain linked?
+
+Force and stretch depend on the size of the rod. Stress and strain do not. So their relation shows the behaviour of the **material**. For small strains it is a straight line, called **Hooke's law**:
+
+<Math tex={String.raw`\sigma=E\,\varepsilon`} display={true}/>
+
+The slope E is **Young's modulus**. It measures stiffness.
+
+| Material | E, rounded |
+| --- | --- |
+| Steel | 200 GPa |
+| Aluminium | 70 GPa |
+
+Put the three formulas together, and you get the stretch of a rod: ΔL = FL/(EA).
+
+<Ask id="E03-06.q04" />
+
+### What happens when you pull further?
+
+Below the **yield stress**, the strain is **elastic**. It disappears when you remove the load. Beyond it, atoms have slipped into new positions, and a part of the strain stays. This part is **plastic**.
+
+The figure uses a simple model of a soft steel. Stretch the bar, and look at what stays after you let go.
+
+<Explore id="E03-06" />
+
+When you remove the load, the bar follows a line with the same slope E as at the start.
+
+<Ask id="E03-06.q05" />
+
+Three words that people often mix up:
+
+- **Stiff**: you need much stress for a small strain. Look at the slope.
+- **Strong**: it yields or breaks only at a high stress. Look at the height.
+- **Ductile**: it can take a large plastic strain before it breaks. Look at the width. The opposite is **brittle**.
+
+Glass is stiff but brittle. Rubber is not stiff at all, but it stretches far.
+
+### Worked engineering example
+
+A steel tie rod has a diameter of 16 mm and a length of 2.5 m. It carries 30 kN. Take E = 200 GPa and a yield stress of 250 MPa. Is it safe, and how much does it stretch?
+
+1. Area: π × 16²/4 = 201 mm².
+2. Stress: 30 000/201 = **149 MPa**.
+3. Safety factor against yielding: 250/149 ≈ **1.7**.
+4. Strain: 149/200 000 = 0.00075, or 0.75 mm/m.
+5. Stretch: 0.75 × 2.5 ≈ **1.9 mm**.
+
+**What do you learn?** The stress is below the yield stress, so the rod springs back. Whether 1.7 is enough depends on how well you know the load, and on the rules for your structure. The thread at the end of the rod has a smaller area, so check the stress there too.
+
+For more, read [Stress, Strain, and Elastic Modulus in University Physics](https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus).

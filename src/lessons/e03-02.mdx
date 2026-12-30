@@ -1,0 +1,74 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### When does a body stay at rest?
+
+A bridge, a shelf and a parked car have one thing in common: they do not accelerate. By Newton's second law, the forces on them must cancel. This state is called **equilibrium**. It lets you find forces that you cannot see, such as the push of a support.
+
+Cancelling forces are not enough. Push a book with two equal and opposite forces at different corners. It does not move away, but it turns. So the moments must cancel too:
+
+<Math tex={String.raw`\sum F_x=0\qquad\sum F_y=0\qquad\sum M=0`} display={true}/>
+
+<Ask id="E03-02.q01" />
+
+These conditions also hold for a body that moves at a constant velocity without turning.
+
+### What if all forces meet in one point?
+
+For a ring or a knot, all forces pass through one point. None of them has a lever arm, so the moments say nothing new. Two equations are left, and they give you two unknowns.
+
+<Ask id="E03-02.q02" />
+
+A lamp of weight W hangs from two equal ropes. Each rope makes an angle θ with the horizontal. The vertical parts of the two pulls carry the lamp: 2T sin θ = W. So
+
+<Math tex={String.raw`T=\frac{W}{2\sin\theta}`} display={true}/>
+
+For a flat rope, sin θ is small and the pull is huge. That is why nobody can pull a loaded washing line completely straight.
+
+### How do you treat a rigid body?
+
+1. Draw the **free-body diagram**.
+2. Choose axes and a sign for moments, such as positive anticlockwise.
+3. Take **moments** about a point where unknown forces act. They have no lever arm there, so they drop out.
+4. Use the **force** equations for the rest.
+5. **Check** with moments about another point.
+
+<Ask id="E03-02.q03" />
+
+Why may you choose any point? If the forces cancel, moving the reference point does not change the total moment. So if the total is zero about one point, it is zero about all of them.
+
+<Ask id="E03-02.q04" />
+
+Now move a load along a beam. The beam stands on two supports, at 0 m and at 3 m, and sticks out over the right one.
+
+<Explore id="E03-02" />
+
+Beyond the right support, the left force becomes negative. The support would have to hold the beam **down**. If the beam only lies on it, it lifts off and tips.
+
+### When does something tip?
+
+A body stands safely as long as its weight acts inside its base. If you push it sideways at a height h, your moment is Fh. The weight answers with W times its distance to the edge. At the start of tipping, the floor pushes only at this edge. A wide base and a low centre of gravity help.
+
+<Ask id="E03-02.q05" />
+
+### Can you always find all forces?
+
+A body in a plane gives you **three** equations. With three unknown reactions, you can usually find them all. The problem is **statically determinate**. With more unknowns, balance alone is not enough, and you must also ask how much the parts deform. This is one reason to study stress and strain.
+
+Three unknowns do not always work. Three parallel rollers cannot stop a beam from sliding sideways.
+
+### Worked engineering example
+
+A uniform beam of 200 N is 4 m long. It lies on a pin at A, at its left end, and on a roller at B, at its right end. A motor of 500 N stands 1 m from A. Find the support forces.
+
+1. Unknowns: Ax, Ay and By.
+2. Moments about A, anticlockwise positive: By × 4 − 200 × 2 − 500 × 1 = 0, so By = 900/4 = **225 N**.
+3. Vertical forces: Ay + 225 − 200 − 500 = 0, so Ay = **475 N**.
+4. Horizontal forces: Ax = 0, because nothing pushes sideways.
+
+**Check about B:** −475 × 4 + 200 × 2 + 500 × 3 = −1900 + 400 + 1500 = 0. ✓
+
+**Does it make sense?** A is closer to the motor, so it must carry more. It does.
+
+For more, read about the [conditions for static equilibrium in University Physics](https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium).

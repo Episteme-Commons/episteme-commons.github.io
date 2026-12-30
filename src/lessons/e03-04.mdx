@@ -1,0 +1,83 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Where does an area balance?
+
+Cut a shape out of cardboard and balance it on a pin. You have found its **centroid**, the mean position of its area. The weight of a uniform plate acts there.
+
+If a shape has an axis of symmetry, the centroid lies on it. For a rectangle this gives the answer at once.
+
+<Ask id="E03-04.q01" />
+
+For a shape made of simple parts, take the mean of their centroids. Large parts count more, so weigh each one with its area:
+
+<Math tex={String.raw`\bar y=\frac{\sum A_i\,y_i}{\sum A_i}`} display={true}/>
+
+A hole is a part with a **negative** area. For a shape without simple parts, the sum becomes an integral over thin strips.
+
+<Ask id="E03-04.q02" />
+
+The product of area and distance is called the **first moment of area**. About an axis through the centroid it is zero, because both sides balance.
+
+### Why is a ruler stiff on its edge?
+
+Bend a ruler laid flat, and then standing on its edge. It has the same material and the same area, but it feels completely different.
+
+When a beam bends, one side gets longer and the other side shorter. In between is a layer that keeps its length, at the **centroidal axis**. Material at twice the distance from it is stretched twice as much, so it pulls twice as hard. It also has twice the lever arm. Together, its effect is four times as large. So each piece of area counts with the **square** of its distance:
+
+<Math tex={String.raw`I=\int y^2\,dA`} display={true}/>
+
+This is the **second moment of area**, also called the area moment of inertia. Its unit is mm⁴.
+
+<Ask id="E03-04.q03" />
+
+For a rectangle of width b and height h, add up thin strips of area b dy:
+
+<Math tex={String.raw`I=\int_{-h/2}^{h/2}b\,y^2\,dy=\frac{b\,h^3}{12}`} display={true}/>
+
+The height has the third power. The width has only the first.
+
+<Ask id="E03-04.q04" />
+
+The figure shows sections with the same area. Make the section taller and see what happens to the beam.
+
+<Explore id="E03-04" />
+
+<Ask id="E03-04.q05" />
+
+### What if the axis lies somewhere else?
+
+Tables list I about the centroid of each shape. For a parallel axis at a distance d, use the **parallel axis theorem**:
+
+<Math tex={String.raw`I=I_{\text{centroid}}+A\,d^2`} display={true}/>
+
+The extra term is never negative. So among parallel axes, the one through the centroid gives the smallest value. Always start **from the centroid** of the part. You may not jump from one outside axis to another.
+
+You can add the values of several parts only when all of them refer to the same axis.
+
+| Shape | I about its centroid |
+| --- | --- |
+| Rectangle, width b, height h | bh³/12 |
+| Solid circle, diameter d | πd⁴/64 |
+| Triangle, base b, height h | bh³/36 |
+
+### Worked engineering example
+
+A T-section has a web, 20 mm wide and 100 mm high. On top lies a flange, 100 mm wide and 20 mm high. Find the centroid and I about the horizontal axis through it.
+
+**Centroid**, measured from the bottom:
+
+- Web: A = 2000 mm², y = 50 mm.
+- Flange: A = 2000 mm², y = 100 + 10 = 110 mm.
+- ȳ = (2000 × 50 + 2000 × 110)/4000 = **80 mm**.
+
+**Second moment**, with a distance of 30 mm for both parts:
+
+- Web: 20 × 100³/12 + 2000 × 30² = 1.667 × 10⁶ + 1.8 × 10⁶ = 3.467 × 10⁶ mm⁴.
+- Flange: 100 × 20³/12 + 2000 × 30² = 0.067 × 10⁶ + 1.8 × 10⁶ = 1.867 × 10⁶ mm⁴.
+- Sum: I ≈ **5.33 × 10⁶ mm⁴** = 533 cm⁴.
+
+**What do you learn?** The flange has almost no I of its own. Nearly all of its share comes from its distance. That is the idea behind every I-beam.
+
+For more, read [Geometric Properties in Strength of Materials](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/08%3A_Geometric_Properties).

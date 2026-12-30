@@ -385,6 +385,54 @@
       "locator": "Bodies and Free Body Diagrams",
       "url": "https://mechanicsmap.psu.edu/websites/1_mechanics_basics/1-6_free_body_diagrams/free_body_diagrams.html",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-fluids",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 14 Summary; density, pressure and buoyancy",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-equilibrium",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "§12.1 Conditions for Static Equilibrium",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-stress",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "§12.3 Stress, Strain, and Elastic Modulus",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-equilibrium-summary",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 12 Summary; equilibrium and elasticity",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mechanics-map-centroid",
+      "author": "Mechanics Map, Penn State",
+      "title": "Mechanics Map",
+      "locator": "Centroids via Composite Parts",
+      "url": "https://mechanicsmap.psu.edu/websites/A2_moment_intergrals/A2-4_centroid_composite/centroidcomposite.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "strength-geometry",
+      "author": "J. K. Lord, A. Richardson, S. Davison and D. A. Dillard",
+      "title": "Strength of Materials",
+      "locator": "Chapter 8: Geometric Properties",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/08%3A_Geometric_Properties",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -1374,6 +1422,180 @@
       "source_ids": [
         "physics-forces",
         "mechanics-map-fbd"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matter.density",
+      "title": "Density",
+      "lesson_id": "P02-08",
+      "definition": "Mass per volume of a material.",
+      "source_ids": [
+        "physics-fluids"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.pressure",
+      "title": "Pressure",
+      "lesson_id": "P02-08",
+      "definition": "Force per area, for a force at a right angle to the area.",
+      "source_ids": [
+        "physics-fluids"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.depth-pressure",
+      "title": "Pressure at a depth",
+      "lesson_id": "P02-08",
+      "definition": "In a liquid of constant density at rest, the pressure grows by ρgh over a depth h.",
+      "source_ids": [
+        "physics-fluids"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.gauge-pressure",
+      "title": "Gauge and absolute pressure",
+      "lesson_id": "P02-08",
+      "definition": "Gauge pressure is the difference to the air pressure. Absolute pressure includes the air pressure.",
+      "source_ids": [
+        "physics-fluids"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.pascal",
+      "title": "Pascal’s principle",
+      "lesson_id": "P02-08",
+      "definition": "A change of pressure in a closed liquid at rest reaches every part of it without loss.",
+      "source_ids": [
+        "physics-fluids"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.buoyancy",
+      "title": "Buoyancy",
+      "lesson_id": "P02-08",
+      "definition": "The net upward push of a fluid on a body. It equals the weight of the fluid pushed aside.",
+      "source_ids": [
+        "physics-fluids"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "equilibrium.conditions",
+      "title": "Conditions of equilibrium",
+      "lesson_id": "E03-02",
+      "definition": "The forces on a rigid body cancel, and so do their moments about any point.",
+      "source_ids": [
+        "physics-equilibrium",
+        "physics-equilibrium-summary"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "equilibrium.determinacy",
+      "title": "Static determinacy",
+      "lesson_id": "E03-02",
+      "definition": "A problem in which the conditions of equilibrium are enough to find all unknown forces.",
+      "source_ids": [
+        "physics-equilibrium"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "equilibrium.tipping",
+      "title": "Tipping",
+      "lesson_id": "E03-02",
+      "definition": "A standing body starts to rotate about an edge when its weight can no longer balance the other moments.",
+      "source_ids": [
+        "physics-equilibrium"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "section.centroid",
+      "title": "Centroid of an area",
+      "lesson_id": "E03-04",
+      "definition": "The mean position of an area; the first moment about any axis through it is zero.",
+      "source_ids": [
+        "mechanics-map-centroid",
+        "strength-geometry"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "section.second-moment",
+      "title": "Second moment of area",
+      "lesson_id": "E03-04",
+      "definition": "The integral of the squared distance from an axis over an area; it measures how well a shape resists bending.",
+      "source_ids": [
+        "strength-geometry"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "section.parallel-axis",
+      "title": "Parallel axis theorem",
+      "lesson_id": "E03-04",
+      "definition": "The second moment about a parallel axis is the one about the centroid plus area times distance squared.",
+      "source_ids": [
+        "strength-geometry"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "solid.normal-stress",
+      "title": "Normal stress",
+      "lesson_id": "E03-06",
+      "definition": "Force per area at a right angle to a cut through a body.",
+      "source_ids": [
+        "physics-stress",
+        "physics-equilibrium-summary"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "solid.shear-stress",
+      "title": "Shear stress",
+      "lesson_id": "E03-06",
+      "definition": "Force per area along a cut through a body.",
+      "source_ids": [
+        "physics-stress"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "solid.strain",
+      "title": "Strain",
+      "lesson_id": "E03-06",
+      "definition": "The change of length divided by the first length.",
+      "source_ids": [
+        "physics-stress",
+        "physics-equilibrium-summary"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "solid.youngs-modulus",
+      "title": "Young’s modulus",
+      "lesson_id": "E03-06",
+      "definition": "The ratio of tensile stress to strain in the linear range; it measures stiffness.",
+      "source_ids": [
+        "physics-stress"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "solid.yielding",
+      "title": "Elastic and plastic strain",
+      "lesson_id": "E03-06",
+      "definition": "Elastic strain disappears with the load. Plastic strain stays after the elastic limit is passed.",
+      "source_ids": [
+        "physics-equilibrium-summary"
       ],
       "scientific_status": "draft"
     }
@@ -2872,6 +3094,305 @@
       "source_ids": [
         "physics-forces",
         "mechanics-map-fbd"
+      ]
+    },
+    {
+      "id": "edge.130",
+      "from": "geometry.volume",
+      "to": "matter.density",
+      "type": "prerequisite_for",
+      "reason": "Density divides mass by volume.",
+      "conditions": "For a uniform material, or as a mean value.",
+      "source_ids": [
+        "geometry-solids",
+        "physics-fluids"
+      ]
+    },
+    {
+      "id": "edge.131",
+      "from": "geometry.area",
+      "to": "fluid.pressure",
+      "type": "prerequisite_for",
+      "reason": "Pressure divides a force by an area.",
+      "conditions": "The force acts at a right angle to the area.",
+      "source_ids": [
+        "geometry-key",
+        "physics-fluids"
+      ]
+    },
+    {
+      "id": "edge.132",
+      "from": "force.weight",
+      "to": "fluid.depth-pressure",
+      "type": "prerequisite_for",
+      "reason": "The weight of the liquid column causes the pressure.",
+      "conditions": "Liquid at rest.",
+      "source_ids": [
+        "physics-forces",
+        "physics-fluids"
+      ]
+    },
+    {
+      "id": "edge.133",
+      "from": "matter.density",
+      "to": "fluid.depth-pressure",
+      "type": "prerequisite_for",
+      "reason": "A denser liquid gives more pressure at the same depth.",
+      "conditions": "Constant density.",
+      "source_ids": [
+        "physics-fluids"
+      ]
+    },
+    {
+      "id": "edge.134",
+      "from": "fluid.pressure",
+      "to": "fluid.depth-pressure",
+      "type": "prerequisite_for",
+      "reason": "The weight of the column is divided by its area.",
+      "conditions": "Liquid at rest.",
+      "source_ids": [
+        "physics-fluids"
+      ]
+    },
+    {
+      "id": "edge.135",
+      "from": "fluid.depth-pressure",
+      "to": "fluid.gauge-pressure",
+      "type": "prerequisite_for",
+      "reason": "ρgh is measured from the open surface. The air pressure adds to it.",
+      "conditions": "The surface is open to the air.",
+      "source_ids": [
+        "physics-fluids"
+      ]
+    },
+    {
+      "id": "edge.136",
+      "from": "fluid.pressure",
+      "to": "fluid.pascal",
+      "type": "prerequisite_for",
+      "reason": "The change of pressure, not of force, is the same everywhere.",
+      "conditions": "Closed liquid at rest.",
+      "source_ids": [
+        "physics-fluids"
+      ]
+    },
+    {
+      "id": "edge.137",
+      "from": "fluid.depth-pressure",
+      "to": "fluid.buoyancy",
+      "type": "prerequisite_for",
+      "reason": "The pressure below a body is larger than above it.",
+      "conditions": "The liquid can reach the lower side.",
+      "source_ids": [
+        "physics-fluids"
+      ]
+    },
+    {
+      "id": "edge.138",
+      "from": "force.second-law",
+      "to": "equilibrium.conditions",
+      "type": "prerequisite_for",
+      "reason": "Without acceleration, the net force is zero.",
+      "conditions": "In an inertial frame.",
+      "source_ids": [
+        "physics-second-law",
+        "physics-equilibrium"
+      ]
+    },
+    {
+      "id": "edge.139",
+      "from": "force.moment",
+      "to": "equilibrium.conditions",
+      "type": "prerequisite_for",
+      "reason": "The moments must cancel as well as the forces.",
+      "conditions": "For a body that does not start to turn.",
+      "source_ids": [
+        "physics-torque",
+        "physics-equilibrium"
+      ]
+    },
+    {
+      "id": "edge.140",
+      "from": "force.free-body",
+      "to": "equilibrium.conditions",
+      "type": "prerequisite_for",
+      "reason": "The diagram shows which forces enter the equations.",
+      "conditions": "All external forces must be shown.",
+      "source_ids": [
+        "mechanics-map-fbd",
+        "physics-equilibrium"
+      ]
+    },
+    {
+      "id": "edge.141",
+      "from": "force.reaction",
+      "to": "equilibrium.determinacy",
+      "type": "prerequisite_for",
+      "reason": "The number of unknown reactions is compared with the number of equations.",
+      "conditions": "Three equations for a rigid body in a plane.",
+      "source_ids": [
+        "mechanics-map-fbd",
+        "physics-equilibrium"
+      ]
+    },
+    {
+      "id": "edge.142",
+      "from": "equilibrium.conditions",
+      "to": "equilibrium.determinacy",
+      "type": "prerequisite_for",
+      "reason": "Only independent equations count.",
+      "conditions": "Three equations for a rigid body in a plane.",
+      "source_ids": [
+        "physics-equilibrium"
+      ]
+    },
+    {
+      "id": "edge.143",
+      "from": "equilibrium.conditions",
+      "to": "equilibrium.tipping",
+      "type": "prerequisite_for",
+      "reason": "At the start of tipping, the support force acts at the edge.",
+      "conditions": "The body does not slide.",
+      "source_ids": [
+        "physics-equilibrium"
+      ]
+    },
+    {
+      "id": "edge.144",
+      "from": "integral.definite",
+      "to": "section.centroid",
+      "type": "prerequisite_for",
+      "reason": "For a general shape, the weighted sum becomes an integral.",
+      "conditions": "Uniform area.",
+      "source_ids": [
+        "calculus-integral",
+        "strength-geometry"
+      ]
+    },
+    {
+      "id": "edge.145",
+      "from": "equilibrium.conditions",
+      "to": "section.centroid",
+      "type": "prerequisite_for",
+      "reason": "A uniform plate balances at its centroid.",
+      "conditions": "Uniform thickness and density.",
+      "source_ids": [
+        "physics-equilibrium",
+        "mechanics-map-centroid"
+      ]
+    },
+    {
+      "id": "edge.146",
+      "from": "integral.definite",
+      "to": "section.second-moment",
+      "type": "prerequisite_for",
+      "reason": "Thin strips are added up with the square of their distance.",
+      "conditions": "State the axis.",
+      "source_ids": [
+        "calculus-integral",
+        "strength-geometry"
+      ]
+    },
+    {
+      "id": "edge.147",
+      "from": "section.centroid",
+      "to": "section.second-moment",
+      "type": "prerequisite_for",
+      "reason": "For bending, the axis usually passes through the centroid.",
+      "conditions": "Straight elastic beam.",
+      "source_ids": [
+        "strength-geometry"
+      ]
+    },
+    {
+      "id": "edge.148",
+      "from": "section.centroid",
+      "to": "section.parallel-axis",
+      "type": "prerequisite_for",
+      "reason": "The theorem starts from an axis through the centroid.",
+      "conditions": "Parallel axes only.",
+      "source_ids": [
+        "strength-geometry"
+      ]
+    },
+    {
+      "id": "edge.149",
+      "from": "section.second-moment",
+      "to": "section.parallel-axis",
+      "type": "prerequisite_for",
+      "reason": "It moves a known value to a parallel axis.",
+      "conditions": "One of the axes passes through the centroid.",
+      "source_ids": [
+        "strength-geometry"
+      ]
+    },
+    {
+      "id": "edge.150",
+      "from": "force.internal",
+      "to": "solid.normal-stress",
+      "type": "prerequisite_for",
+      "reason": "Stress spreads the internal force over the cut.",
+      "conditions": "Mean value over the cut.",
+      "source_ids": [
+        "physics-forces",
+        "physics-stress"
+      ]
+    },
+    {
+      "id": "edge.151",
+      "from": "fluid.pressure",
+      "to": "solid.normal-stress",
+      "type": "relates_to",
+      "reason": "Both are force per area. In a liquid at rest it is equal in all directions, in a solid it is usually not.",
+      "conditions": "Name the cut.",
+      "source_ids": [
+        "physics-fluids",
+        "physics-stress"
+      ]
+    },
+    {
+      "id": "edge.152",
+      "from": "solid.normal-stress",
+      "to": "solid.shear-stress",
+      "type": "distinguishes_from",
+      "reason": "One acts at a right angle to the cut, the other along it.",
+      "conditions": "For the same cut.",
+      "source_ids": [
+        "physics-stress"
+      ]
+    },
+    {
+      "id": "edge.153",
+      "from": "solid.normal-stress",
+      "to": "solid.youngs-modulus",
+      "type": "prerequisite_for",
+      "reason": "The modulus is stress divided by strain.",
+      "conditions": "Linear range.",
+      "source_ids": [
+        "physics-stress"
+      ]
+    },
+    {
+      "id": "edge.154",
+      "from": "solid.strain",
+      "to": "solid.youngs-modulus",
+      "type": "prerequisite_for",
+      "reason": "The modulus is stress divided by strain.",
+      "conditions": "Linear range.",
+      "source_ids": [
+        "physics-stress"
+      ]
+    },
+    {
+      "id": "edge.155",
+      "from": "solid.youngs-modulus",
+      "to": "solid.yielding",
+      "type": "prerequisite_for",
+      "reason": "The straight line ends, and a part of the strain stays.",
+      "conditions": "Ductile metals such as soft steel.",
+      "source_ids": [
+        "physics-stress",
+        "physics-equilibrium-summary"
       ]
     }
   ]

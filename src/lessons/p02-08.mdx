@@ -1,0 +1,80 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How much material fits into a space?
+
+Lift a brick and a sponge of the same size. The brick is heavier because each litre of it contains more mass. **Density** puts this into a number:
+
+<Math tex={String.raw`\rho=\frac{m}{V}`} display={true}/>
+
+Its unit is kg/m³. Density belongs to the **material**. If you cut a bar in half, mass and volume both halve, and the density stays the same.
+
+<Ask id="P02-08.q01" />
+
+| Material | Density, rounded | One litre weighs about |
+| --- | --- | --- |
+| Air, at the ground | 1.2 kg/m³ | 0.01 N |
+| Water | 1000 kg/m³ | 10 N |
+| Aluminium | 2700 kg/m³ | 26 N |
+| Steel | 7850 kg/m³ | 77 N |
+
+<Ask id="P02-08.q02" />
+
+Such properties do not depend on the amount, but they can depend on temperature. Most materials expand when they get warm, so their density falls a little. Take values from a table that states the conditions.
+
+### Why does a sharp knife cut?
+
+You push a sharp and a blunt knife with the same force. The sharp one has a much smaller area at its edge. What counts is force **per area**, the **pressure**:
+
+<Math tex={String.raw`p=\frac{F}{A}`} display={true}/>
+
+F is the force at a right angle to the area A. The unit is the pascal: 1 Pa = 1 N/m². This is tiny, so you will often meet kPa and MPa.
+
+<Ask id="P02-08.q03" />
+
+### Why does pressure grow with depth?
+
+Imagine a column of water above an area A, with a height h. Its mass is ρAh, so its weight is ρAhg. This weight rests on A. Divide by A, and the area cancels:
+
+<Math tex={String.raw`p=\rho g h`} display={true}/>
+
+So the shape and the width of the tank do not matter. Only depth and density do. In water, the pressure grows by about 10 kPa for each metre.
+
+<Explore id="P02-08" />
+
+In a liquid at rest, the pressure at a point is the same in all directions, and it pushes on every surface at a right angle.
+
+The air above adds its own pressure of about 100 kPa. Two words keep this apart:
+
+- **Gauge pressure** is the difference to the air outside. A tyre gauge shows this.
+- **Absolute pressure** also contains the pressure of the air.
+
+<Ask id="P02-08.q04" />
+
+### How can a small push lift a car?
+
+Press on a closed liquid. The pressure rises by the same amount everywhere. This is **Pascal's principle**. In a hydraulic press, a small piston and a large one share this pressure. The large piston has more area, so it gets more force. You pay with distance: the small piston moves far, and the large one only a little.
+
+### Why do things float?
+
+The lower side of a body is deeper than its upper side, so the pressure there is larger. The result is a net push upwards, the **buoyant force**. It equals the weight of the liquid that the body pushes aside. This is **Archimedes' principle**.
+
+- If the push is smaller than the weight, the body sinks.
+- If it would be larger, the body rises until only a part of it is in the water. Then both are equal, and it floats.
+
+<Ask id="P02-08.q05" />
+
+### Worked engineering example
+
+A tank is filled with water to a height of 8 m. In its floor is a hatch of 0.6 m × 0.5 m. What force must the bolts of the hatch hold? Take ρ = 1000 kg/m³ and g = 9.81 m/s².
+
+1. Gauge pressure at the floor: 1000 × 9.81 × 8 = 78 480 Pa ≈ 78.5 kPa.
+2. Area: 0.6 × 0.5 = 0.30 m².
+3. Force: 78 480 × 0.30 ≈ 23 500 N = 23.5 kN.
+
+**Why the gauge pressure?** The air presses on the hatch from below as well as on the water from above. These two effects cancel.
+
+**Does the size make sense?** The column above the hatch holds 0.30 × 8 = 2.4 m³ of water, or 2400 kg. Its weight is about 23.5 kN, so both ways agree. That is roughly the weight of a large van, on a hatch the size of a small table.
+
+For more, read the [chapter summary in University Physics](https://openstax.org/books/university-physics-volume-1/pages/14-summary).
