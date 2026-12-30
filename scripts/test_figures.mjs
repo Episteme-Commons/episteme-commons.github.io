@@ -1,6 +1,7 @@
 import {stripsSum,slopeAt,gradAt} from '../src/lib/maths.mjs';
 import {throwPlan,crashPlan,pullPlan,spinPlan,loopPlan,waveAt} from '../src/lib/move.mjs';
 import {barPlan,pistonPlan,planetPlan,camAt,rotorPlan,shakeAt} from '../src/lib/mech.mjs';
+import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/lib/parts.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
 import {nozzlePlan} from '../src/lib/flow.mjs';
 // The four interactive lesson figures: known values and every slider position.
@@ -245,7 +246,6 @@ test('planetary gear, cam, balanced disc and isolator match independent values',
  // Put A cos + B sin into the equation of motion and solve for A and B; the force on the floor is that of spring and damper.
  for(let v=0;v<=40;v++){const w=v/10,a=1-w*w,b=.2*w,D=a*a+b*b,A=-b/D,B=a/D,r=rows('E07-06',v),fs=B-b*A,fc=A+b*B;assert.ok(Math.abs(n(r.Magnification)-Math.hypot(A,B))<.0051);assert.ok(Math.abs(n(r['Force on the floor'])-Math.hypot(fs,fc))<.0051,v+'')}
 });
-
 const near=(a,b,t=.002)=>assert.ok(Math.abs(a-b)<t,`${a} is not ${b}`);
 // Values from the printed tables for air (gamma 1.4) at A/A* = 2.
 test('a nozzle matches the tables for air',()=>{
@@ -301,4 +301,28 @@ test('maths figures: strips, slopes and gradients match exact values',()=>{
  near(stripsSum({...S,how:'mid'}),2.625);near(stripsSum({...S,how:'trap'}),2.75);
  near(slopeAt('x*x*x-4*x',2),8,1e-5);near(slopeAt('sqrt(x)',4),.25,1e-5);
  const g=gradAt('x*x*y+3*y',1,2);near(g[0],4,1e-5);near(g[1],4,1e-5);
+});
+test('Goodman diagram, shaft, bearing and bolted joint match independent values',()=>{
+ const n=x=>Number(x.replace(/(\d)[ ,\u202f](?=\d{3}(\D|$))/g,'$1').split(' ')[0].replace('−','-').replace('°','').replace(',',''));
+ // Enlarge both stresses together until the point leaves the safe region.
+ const grow=out=>{let a=0,b=20;for(let i=0;i<60;i++){const c=(a+b)/2;if(out(c))b=c;else a=c}return a};
+ for(let m=0;m<=400;m+=20){const r=rows('E07-07',m);assert.ok(Math.abs(n(r['Safety against fatigue'])-grow(k=>k*80>200*(1-k*m/600)))<.0051);assert.ok(Math.abs(n(r['Safety against yielding'])-grow(k=>k*80+k*m>400))<.0051)}
+ // Add up the shear stress of thin rings, and take the largest shear from the bending and the torque stress at the surface.
+ for(let d=20;d<=60;d+=5){const R=d/2000,k=4000;let J=0,A=0,I=0;for(let i=0;i<k;i++){const q=(i+.5)*R/k,w=2*Math.PI*q*R/k;A+=w;J+=w*q*q}I=J/2;const s=300*R/I/1e6,t=400*R/J/1e6,r=rows('E07-08',d);assert.ok(Math.abs(n(r['Shear stress'])-Math.hypot(s/2,t))<.06);assert.ok(Math.abs(n(r['Twist per metre'])-400/(80e9*J)*180/Math.PI)<.0052);assert.ok(Math.abs(n(r['Mass per metre'])-A*7850)<.051)}
+ // The share of the life that is used up in one hour.
+ for(let p=2;p<=15;p++){const r=rows('E07-09',p),used=1500*60/1e6*(p/30)*(p/30)*(p/30);assert.ok(Math.abs(n(r['At 1500 rev/min'])*used-1)<.01);assert.ok(Math.abs(n(r['Life L₁₀'])*1e6/90000-1/used)<6)}
+ // Bolt and plates as springs: search the stretch at which all forces are in balance. The plates cannot pull.
+ for(let P=0;P<=60;P+=5){const kb=1,km=4,b=x=>30+kb*x,m=x=>Math.max(0,30-km*x);let lo=0,hi=100;for(let i=0;i<60;i++){const c=(lo+hi)/2;if(b(c)-m(c)<P)lo=c;else hi=c}const r=rows('E07-10',P);assert.ok(Math.abs(n(r['Force in the bolt'])-b(lo))<.051,P+'');assert.ok(Math.abs(n(r['Force between the parts'])-m(lo))<.051)}
+});
+test('machine parts: bolt group, joint, shoe brake, clutch and spring match independent values',()=>{
+ const near=(a,b,t=1e-6)=>assert.ok(Math.abs(a-b)<t,`${a} is not ${b}`);
+ // The bolts must hold the plate still: all forces and all moments together are in balance with the load.
+ for(const at of [100,250]){const p=boltPlan({pts:'0 0 / 100 0 / 0 60 / 100 60 / 30 20',P:12,at});let fx=0,fy=0,m=0;p.forces.forEach((f,i)=>{const [x,y]=p.q[i];fx+=f.sum[0];fy+=f.sum[1];m+=x*f.sum[1]-y*f.sum[0]});near(fx,0);near(fy,-12);near(m,-12*at)}
+ // Bolt and parts as springs: before they separate, the forces differ by the outer force. Afterwards the parts carry nothing.
+ for(const P of [0,20,49,60]){const j=jointPlan({F:40,C:.2,P});near(j.bolt-j.clamp,P);assert.equal(j.open,P>50)}
+ // Moments about the pivot of the lever.
+ for(const way of [1,-1]){const s=shoePlan({F:300,a:600,b:250,c:60,mu:.3,way});near(300*600+way*s.friction*60,s.N*250)}
+ assert.ok(shoePlan({F:300,a:600,b:50,c:200,mu:.3,way:1}).locks);
+ const c=clutchPlan({I1:2,I2:3,w1:100,w2:0});near(5*c.w,200);near(c.lost,.5*2*1e4-.5*5*c.w**2);
+ near(coilPlan({d:5,D:40,coils:8}).k,12.20703,1e-4);near(journalAt(.999).angle,2,1.1);assert.ok(journalAt(.1).angle>80);
 });

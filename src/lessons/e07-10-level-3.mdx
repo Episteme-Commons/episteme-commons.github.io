@@ -1,0 +1,70 @@
+---
+minutes: 85
+goals:
+  - Check a bolted joint against fatigue and separation.
+  - Solve bolt groups, riveted joints and power screws.
+  - Find forces in shoe, cone and band brakes, also when they lock.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Bolts under a pulsing force
+
+If P runs from 0 to P<sub>max</sub>, the bolt feels only C·P. So
+
+<Math tex={String.raw`\sigma_a=\frac{C P_{max}}{2A_t}\qquad\sigma_m=\frac{F_i}{A_t}+\sigma_a`} display={true}/>
+
+Only σ<sub>a</sub> can grow, the preload stays. Goodman then gives
+
+<Math tex={String.raw`n=\frac{S_{ut}-\sigma_i}{\sigma_a\left(1+S_{ut}/S_e\right)}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'36-0.75*x / 36+0.25*x',names:'parts / bolt',xmax:60,ymax:60,xl:'outer force in kN',yl:'force in kN',mark:'48 0'}} caption="The parts lose three quarters of the outer force until they separate. The bolt gains only one quarter." />
+
+<Ask id="E07-10.q44" />
+
+**Example 1.** F<sub>i</sub> = 36 kN, C = 0.25, P from 0 to 16 kN, A<sub>t</sub> = 84.3 mm². σ<sub>i</sub> = 427 MPa. σ<sub>a</sub> = 4000/2/84.3 = 23.7 MPa. With S<sub>ut</sub> = 830 and S<sub>e</sub> = 129: n = 403/(23.7 × 7.43) = **2.3**. Without preload, σ<sub>a</sub> would be 95 MPa, and the bolt would break soon.
+
+### Power screws
+
+With the slope tan λ = lead/(π·d<sub>m</sub>) and the friction angle φ = arctan μ:
+
+<Math tex={String.raw`T=\frac{W d_m}{2}\tan(\lambda+\varphi)\qquad\eta=\frac{\tan\lambda}{\tan(\lambda+\varphi)}`} display={true}/>
+
+To let the load down, use φ − λ. If φ > λ, the screw holds by itself. Then η is **below 50%**. For a thread with sides at an angle α, take μ/cos α.
+
+### Bolt groups
+
+**Example 2.** Four bolts at (±60, ±40) mm, 10 kN at 300 mm from the centre. Σr² = 4 × (3600 + 1600) = 20 800 mm². M = 3 000 000 N·mm. Turning share of a right bolt: sideways M·40/Σr² = 5.77 kN, down M·60/Σr² = 8.65 kN. Direct: 2.5 kN down. Sum: √(5.77² + 11.15²) = **12.6 kN**. This is more than the whole load.
+
+For welds, treat the throat as a thin line and do the same: direct stress F/A and turning stress M·r/J.
+
+### Shoe brakes
+
+<Diagram draw="shoe" args={{F:'300',a:'600',b:'250',c:'60',mu:'0.3',way:'1',on:2}} />
+
+Moments about the pivot of the lever:
+
+<Math tex={String.raw`F a=N\,(b\mp\mu c)`} display={true}/>
+
+Minus: the drum runs **towards** the pivot at the shoe, and the friction helps (self-energizing). For b ≤ μ·c, no force is needed: the brake **locks**.
+
+<Ask id="E07-10.q45" />
+
+**Differential band brake:** F·a = T₂·b − T₁·c. It locks when e<sup>μθ</sup> ≥ b/c.
+
+### Heat in a slipping clutch
+
+A motor side I₁ at ω₁ meets a machine I₂ at rest. The angular momentum stays, energy is lost:
+
+<Math tex={String.raw`Q=\frac12\,\frac{I_1I_2}{I_1+I_2}\,(\omega_1-\omega_2)^2`} display={true}/>
+
+This holds if the motor gives no torque during the slip. The time of the slip does not matter for Q, only for the temperature.
+
+### Exam traps
+
+- z counts faces, not plates. n plates in all give n − 1 pairs.
+- θ in **radians** in e<sup>μθ</sup>.
+- "Lap joint" cuts the rivet once, "butt joint with two covers" twice.
+- Even wear for design, even pressure for new linings.
+- Cone clutch: divide by sin α with α as the **half** angle.

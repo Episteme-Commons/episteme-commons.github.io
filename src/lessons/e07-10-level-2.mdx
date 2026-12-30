@@ -1,0 +1,64 @@
+---
+minutes: 55
+goals:
+  - Find the forces in a bolted joint with preload.
+  - Compare the ways to fail of rivets and welds.
+  - Calculate clutches, band brakes and brake heat.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Bolt and parts share the load
+
+Bolt and parts are two springs. The preload has already stretched one and pressed the other. An outer force P moves both by the **same** small way, so it splits by the stiffness:
+
+<Math tex={String.raw`C=\frac{k_b}{k_b+k_m}\qquad F_b=F_i+CP\qquad F_m=F_i-(1-C)P`} display={true}/>
+
+<Diagram draw="joint" args={{F:'40',C:'0.2',P:'60'}} />
+
+The bars show the forces at P = 60 kN. The parts have separated, so the bolt is alone.
+
+<Ask id="E07-10.q31" />
+
+**Example 1.** F<sub>i</sub> = 40 kN, C = 0.2, P = 30 kN. Bolt: 46 kN. Parts: 16 kN. They separate at 40/0.8 = 50 kN.
+
+**What is written on a bolt?** Class 8.8: S<sub>ut</sub> = 800 MPa and S<sub>y</sub> = 0.8 × 800 = 640 MPa. Use the **stress area** of the thread, not π·d²/4.
+
+### Rivets: three ways to fail
+
+| Way | Force per pitch |
+| --- | --- |
+| tearing of the plate | (p − d)·t·σ<sub>t</sub> |
+| shear of the rivet | n·(π/4)·d²·τ, twice this for two covers |
+| crushing | n·d·t·σ<sub>c</sub> |
+
+n is the number of rivets per pitch. Efficiency = smallest value/(p·t·σ<sub>t</sub>).
+
+### A force beside the centre
+
+<Diagram draw="bolts" args={{pts:'0 0 / 100 0 / 0 100 / 100 100',P:'12',at:'250',arm:'200 mm',on:3}} />
+
+1. Direct share: P/n for each bolt, in the direction of the force.
+2. Turning share: F = M·r/Σr², at right angles to the line to the centre.
+3. Add the arrows. Bolts on the side of the load get the largest sum.
+
+<Ask id="E07-10.q32" />
+
+### Clutches
+
+<Math tex={String.raw`T=z\,\mu\,F\,r_m\qquad r_m=\frac{r_o+r_i}{2}`} display={true}/>
+
+z counts the **faces**: a plate with linings on both sides has two. With even pressure, r<sub>m</sub> = (2/3)(r<sub>o</sub>³ − r<sub>i</sub>³)/(r<sub>o</sub>² − r<sub>i</sub>²).
+
+<Diagram draw="clutch" args={{w1:'100',on:1}} caption="While the faces slip, one side slows down and the other speeds up." />
+
+<Ask id="E07-10.q33" />
+
+### Band brakes and heat
+
+T₁/T₂ = e<sup>μθ</sup> with θ in radians. Torque = (T₁ − T₂)·r. The largest pressure is at the tight end: p = T₁/(b·r).
+
+**Example 2.** T₁ = 4 kN, θ = 270° = 4.71 rad, μ = 0.25. T₂ = 4·e<sup>−1.18</sup> = 1.23 kN. With r = 0.2 m, the torque is **554 N·m**.
+
+A brake turns ½·m·v² into heat. Twice the speed means four times the heat.

@@ -1203,6 +1203,14 @@
       "usage": "link-and-original-paraphrase-only"
     },
     {
+      "id": "nptel-fatigue-design",
+      "author": "NPTEL, IIT Madras",
+      "title": "Machine Design II",
+      "locator": "Lecture 6; fatigue under combined loads",
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/112106137/pdf/1_8.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
       "id": "stanford-fatigue",
       "author": "Stanford University",
       "title": "ME 111 handout",
@@ -1240,6 +1248,78 @@
       "title": "Glossary",
       "locator": "Leak-before-break",
       "url": "https://www.nrc.gov/reading-rm/basic-ref/glossary/leak-before-break.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "purdue-machine-design",
+      "author": "Purdue University",
+      "title": "ME 354 lecture notes",
+      "locator": "Failure, fatigue, shafts and keys",
+      "url": "https://www.purdue.edu/freeform/me354/wp-content/uploads/sites/28/2022/06/220607_ME354_LectureNotes_BHess.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "rgpv-shafts",
+      "author": "Rajiv Gandhi Proudyogiki Vishwavidyalaya",
+      "title": "ME 602 notes",
+      "locator": "Unit II; shafts, keys and couplings",
+      "url": "https://www.rgpv.ac.in/campus/ME/Unit%202%20-%20Machine%20Component%20Design.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "city-bearings",
+      "author": "City, University of London",
+      "title": "ME 1110 lecture",
+      "locator": "Lecture 14; bearings",
+      "url": "https://www.staff.city.ac.uk/~ra600/ME1105/Lectures/ME1110-14.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "iitkgp-journal-bearings",
+      "author": "IIT Kharagpur",
+      "title": "Design of machine elements slides",
+      "locator": "Chapter 7; journal bearings",
+      "url": "https://facweb.iitkgp.ac.in/~jeevanjyoti/teaching/dome/2025/notes/journal_bearings.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "dan-springs",
+      "author": "University of Cambridge (host)",
+      "title": "DANotes",
+      "locator": "Springs; introduction",
+      "url": "https://www-mdp.eng.cam.ac.uk/web/library/enginfo/textbooks_dvd_only/DAN/springs/intro/intro.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "dan-bolted-joints",
+      "author": "University of Cambridge (host)",
+      "title": "DANotes",
+      "locator": "Threaded fasteners; assemblies",
+      "url": "https://www-mdp.eng.cam.ac.uk/web/library/enginfo/textbooks_dvd_only/DAN/threads/assemblies/assemblies.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "koc-fasteners",
+      "author": "Koç University",
+      "title": "Course notes",
+      "locator": "Chapter 14; screws and fasteners",
+      "url": "https://mysite.ku.edu.tr/wp-content/uploads/sites/352/2023/07/fastenersCourseNotes.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "vssut-machine-design",
+      "author": "Veer Surendra Sai University of Technology",
+      "title": "Lecture notes",
+      "locator": "Clutches and journal bearings",
+      "url": "https://vssut.ac.in/lecture_notes/lecture1529931898.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nptel-brakes",
+      "author": "NPTEL, IIT Madras",
+      "title": "Machine Design II",
+      "locator": "Lecture 3.4; energy of brakes",
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/112106137/pdf/3_4.pdf",
       "usage": "link-and-original-paraphrase-only"
     }
   ],
@@ -4678,6 +4758,213 @@
       "definition": "The speed at which a shaft with a disc whirls strongly, equal to its natural frequency.",
       "source_ids": [
         "physics-oscillations"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "design.stress-concentration",
+      "title": "Stress concentration",
+      "lesson_id": "E07-07",
+      "definition": "A hole, groove or step raises the local stress by the factor K_t.",
+      "source_ids": [
+        "purdue-machine-design"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fatigue.endurance-limit",
+      "title": "Endurance limit of a part",
+      "lesson_id": "E07-07",
+      "definition": "The value of a polished rod, reduced for surface, size, load, temperature and reliability.",
+      "source_ids": [
+        "purdue-machine-design",
+        "nptel-fatigue-design"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fatigue.notch-factor",
+      "title": "Fatigue notch factor",
+      "lesson_id": "E07-07",
+      "definition": "The part of K_t that counts in fatigue, set by the notch sensitivity.",
+      "source_ids": [
+        "purdue-machine-design",
+        "nptel-fatigue-design"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fatigue.goodman",
+      "title": "Goodman line",
+      "lesson_id": "E07-07",
+      "definition": "A straight line between the endurance limit and the ultimate strength for a stress with a mean value.",
+      "source_ids": [
+        "stanford-fatigue",
+        "purdue-machine-design"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "shaft.equivalent-torque",
+      "title": "Equivalent torque",
+      "lesson_id": "E07-08",
+      "definition": "The torque alone that would give the same largest shear stress as bending and torque together.",
+      "source_ids": [
+        "rgpv-shafts"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "shaft.key",
+      "title": "Key",
+      "lesson_id": "E07-08",
+      "definition": "A bar between shaft and hub, checked for shear and crushing.",
+      "source_ids": [
+        "purdue-machine-design",
+        "rgpv-shafts"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "shaft.coupling",
+      "title": "Coupling",
+      "lesson_id": "E07-08",
+      "definition": "A rigid or flexible link between two shafts.",
+      "source_ids": [
+        "rgpv-shafts"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "shaft.universal-joint",
+      "title": "Universal joint",
+      "lesson_id": "E07-08",
+      "definition": "A joint for shafts at an angle, with an uneven speed at its exit.",
+      "source_ids": [
+        "rgpv-shafts"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "bearing.rating-life",
+      "title": "Rating life of a rolling bearing",
+      "lesson_id": "E07-09",
+      "definition": "The number of turns that 90% of the bearings reach.",
+      "source_ids": [
+        "city-bearings"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "bearing.hydrodynamic-film",
+      "title": "Hydrodynamic film",
+      "lesson_id": "E07-09",
+      "definition": "Oil that is dragged into a wedge and lifts the shaft.",
+      "source_ids": [
+        "iitkgp-journal-bearings",
+        "vssut-machine-design"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "bearing.stribeck-curve",
+      "title": "Stribeck curve",
+      "lesson_id": "E07-09",
+      "definition": "The friction against viscosity times speed over pressure, with three states of lubrication.",
+      "source_ids": [
+        "iitkgp-journal-bearings"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "bearing.petroff",
+      "title": "Petroff’s law",
+      "lesson_id": "E07-09",
+      "definition": "The friction of a light journal bearing with a full film.",
+      "source_ids": [
+        "iitkgp-journal-bearings"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "spring.helical",
+      "title": "Helical spring",
+      "lesson_id": "E07-09",
+      "definition": "A coiled wire that is twisted when the spring is pressed.",
+      "source_ids": [
+        "dan-springs"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "spring.index",
+      "title": "Spring index",
+      "lesson_id": "E07-09",
+      "definition": "Coil diameter divided by wire diameter.",
+      "source_ids": [
+        "dan-springs"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "joint.preload",
+      "title": "Preload of a bolted joint",
+      "lesson_id": "E07-10",
+      "definition": "The force from tightening that keeps the parts pressed together.",
+      "source_ids": [
+        "dan-bolted-joints",
+        "koc-fasteners"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "joint.stiffness-share",
+      "title": "Joint constant",
+      "lesson_id": "E07-10",
+      "definition": "The share of an outer force that the bolt feels.",
+      "source_ids": [
+        "dan-bolted-joints",
+        "koc-fasteners"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "joint.shear-joint",
+      "title": "Joint under a cross force",
+      "lesson_id": "E07-10",
+      "definition": "A joint that is checked for shear, tearing, crushing and turning.",
+      "source_ids": [
+        "koc-fasteners"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "friction.disc-clutch",
+      "title": "Disc clutch",
+      "lesson_id": "E07-10",
+      "definition": "Pressed faces that pass on torque at a mean radius.",
+      "source_ids": [
+        "vssut-machine-design"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "friction.band-brake",
+      "title": "Band brake",
+      "lesson_id": "E07-10",
+      "definition": "A band whose pull grows with the angle of contact by the factor e^(μθ).",
+      "source_ids": [
+        "vssut-machine-design"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "friction.brake-energy",
+      "title": "Energy of a brake",
+      "lesson_id": "E07-10",
+      "definition": "The energy of motion that a brake turns into heat.",
+      "source_ids": [
+        "nptel-brakes"
       ],
       "scientific_status": "draft"
     }
@@ -10608,6 +10895,304 @@
       "conditions": "Speed close to the critical one.",
       "source_ids": [
         "fiu-forced-vibration"
+      ]
+    },
+    {
+      "id": "edge.520",
+      "from": "failure.yield-criterion",
+      "to": "design.stress-concentration",
+      "type": "prerequisite_for",
+      "reason": "The local stress is compared with the strength.",
+      "conditions": "One steady load.",
+      "source_ids": [
+        "purdue-machine-design"
+      ]
+    },
+    {
+      "id": "edge.521",
+      "from": "failure.fatigue",
+      "to": "fatigue.endurance-limit",
+      "type": "prerequisite_for",
+      "reason": "It is the stress below which no fatigue is expected.",
+      "conditions": "Steel.",
+      "source_ids": [
+        "nptel-fatigue-design"
+      ]
+    },
+    {
+      "id": "edge.522",
+      "from": "design.stress-concentration",
+      "to": "fatigue.notch-factor",
+      "type": "prerequisite_for",
+      "reason": "K_f follows from K_t and the notch sensitivity.",
+      "conditions": "Fatigue.",
+      "source_ids": [
+        "purdue-machine-design"
+      ]
+    },
+    {
+      "id": "edge.523",
+      "from": "fatigue.endurance-limit",
+      "to": "fatigue.goodman",
+      "type": "prerequisite_for",
+      "reason": "It is one end of the line.",
+      "conditions": "Pull as mean stress.",
+      "source_ids": [
+        "stanford-fatigue"
+      ]
+    },
+    {
+      "id": "edge.524",
+      "from": "fatigue.notch-factor",
+      "to": "fatigue.goodman",
+      "type": "prerequisite_for",
+      "reason": "It raises the amplitude.",
+      "conditions": "Ductile part.",
+      "source_ids": [
+        "purdue-machine-design"
+      ]
+    },
+    {
+      "id": "edge.525",
+      "from": "material.strengthening",
+      "to": "fatigue.endurance-limit",
+      "type": "relates_to",
+      "reason": "A stronger steel usually has a higher limit.",
+      "conditions": "Up to about 1400 MPa.",
+      "source_ids": [
+        "stanford-fatigue"
+      ]
+    },
+    {
+      "id": "edge.526",
+      "from": "torsion.shear-stress",
+      "to": "shaft.equivalent-torque",
+      "type": "prerequisite_for",
+      "reason": "The formula for torque is used with a larger torque.",
+      "conditions": "Solid round shaft.",
+      "source_ids": [
+        "rgpv-shafts"
+      ]
+    },
+    {
+      "id": "edge.527",
+      "from": "stress.principal",
+      "to": "shaft.equivalent-torque",
+      "type": "prerequisite_for",
+      "reason": "The largest shear stress joins bending and torque.",
+      "conditions": "Surface of the shaft.",
+      "source_ids": [
+        "rgpv-shafts"
+      ]
+    },
+    {
+      "id": "edge.528",
+      "from": "fatigue.goodman",
+      "to": "shaft.equivalent-torque",
+      "type": "relates_to",
+      "reason": "In a turning shaft, bending is an amplitude and torque often a mean value.",
+      "conditions": "Steady load.",
+      "source_ids": [
+        "purdue-machine-design"
+      ]
+    },
+    {
+      "id": "edge.529",
+      "from": "torsion.shear-stress",
+      "to": "shaft.key",
+      "type": "relates_to",
+      "reason": "Both are found from the same torque.",
+      "conditions": "Steady torque.",
+      "source_ids": [
+        "purdue-machine-design"
+      ]
+    },
+    {
+      "id": "edge.530",
+      "from": "shaft.key",
+      "to": "shaft.coupling",
+      "type": "relates_to",
+      "reason": "Each half of a coupling sits on a key.",
+      "conditions": "Keyed hubs.",
+      "source_ids": [
+        "rgpv-shafts"
+      ]
+    },
+    {
+      "id": "edge.531",
+      "from": "shaft.coupling",
+      "to": "shaft.universal-joint",
+      "type": "prerequisite_for",
+      "reason": "It is a coupling for a large angle.",
+      "conditions": "Shafts that cross.",
+      "source_ids": [
+        "rgpv-shafts"
+      ]
+    },
+    {
+      "id": "edge.532",
+      "from": "vibration.critical-speed",
+      "to": "shaft.equivalent-torque",
+      "type": "relates_to",
+      "reason": "A shaft must be stiff enough as well as strong enough.",
+      "conditions": "Fast shaft.",
+      "source_ids": [
+        "purdue-machine-design"
+      ]
+    },
+    {
+      "id": "edge.533",
+      "from": "failure.fatigue",
+      "to": "bearing.rating-life",
+      "type": "prerequisite_for",
+      "reason": "The rings die of fatigue under the balls.",
+      "conditions": "Clean, greased bearing.",
+      "source_ids": [
+        "city-bearings"
+      ]
+    },
+    {
+      "id": "edge.534",
+      "from": "viscous.laminar",
+      "to": "bearing.hydrodynamic-film",
+      "type": "prerequisite_for",
+      "reason": "The oil flows in layers.",
+      "conditions": "Thin film.",
+      "source_ids": [
+        "iitkgp-journal-bearings"
+      ]
+    },
+    {
+      "id": "edge.535",
+      "from": "bearing.hydrodynamic-film",
+      "to": "bearing.stribeck-curve",
+      "type": "prerequisite_for",
+      "reason": "The full film is one of the three states.",
+      "conditions": "Journal bearing.",
+      "source_ids": [
+        "iitkgp-journal-bearings"
+      ]
+    },
+    {
+      "id": "edge.536",
+      "from": "bearing.hydrodynamic-film",
+      "to": "bearing.petroff",
+      "type": "prerequisite_for",
+      "reason": "It gives the friction of the film.",
+      "conditions": "Light load, shaft in the centre.",
+      "source_ids": [
+        "iitkgp-journal-bearings"
+      ]
+    },
+    {
+      "id": "edge.537",
+      "from": "bearing.rating-life",
+      "to": "bearing.hydrodynamic-film",
+      "type": "distinguishes_from",
+      "reason": "A rolling bearing has a limited life. A full film has nearly no wear.",
+      "conditions": "Correct use.",
+      "source_ids": [
+        "city-bearings",
+        "iitkgp-journal-bearings"
+      ]
+    },
+    {
+      "id": "edge.538",
+      "from": "torsion.shear-stress",
+      "to": "spring.helical",
+      "type": "prerequisite_for",
+      "reason": "The wire is a twisted shaft.",
+      "conditions": "Close coils.",
+      "source_ids": [
+        "dan-springs"
+      ]
+    },
+    {
+      "id": "edge.539",
+      "from": "spring.index",
+      "to": "spring.helical",
+      "type": "prerequisite_for",
+      "reason": "It sets the stiffness and the extra stress.",
+      "conditions": "Round wire.",
+      "source_ids": [
+        "dan-springs"
+      ]
+    },
+    {
+      "id": "edge.540",
+      "from": "spring.helical",
+      "to": "joint.preload",
+      "type": "relates_to",
+      "reason": "A bolt behaves like a very stiff spring.",
+      "conditions": "Elastic bolt.",
+      "source_ids": [
+        "dan-bolted-joints"
+      ]
+    },
+    {
+      "id": "edge.541",
+      "from": "joint.preload",
+      "to": "joint.stiffness-share",
+      "type": "prerequisite_for",
+      "reason": "The share is valid while the parts press on each other.",
+      "conditions": "No separation.",
+      "source_ids": [
+        "dan-bolted-joints"
+      ]
+    },
+    {
+      "id": "edge.542",
+      "from": "fatigue.goodman",
+      "to": "joint.stiffness-share",
+      "type": "relates_to",
+      "reason": "A small share means a small amplitude.",
+      "conditions": "Pulsing force.",
+      "source_ids": [
+        "dan-bolted-joints"
+      ]
+    },
+    {
+      "id": "edge.543",
+      "from": "friction.static",
+      "to": "joint.shear-joint",
+      "type": "prerequisite_for",
+      "reason": "A tight joint carries the force by friction.",
+      "conditions": "No slip.",
+      "source_ids": [
+        "koc-fasteners"
+      ]
+    },
+    {
+      "id": "edge.544",
+      "from": "friction.coefficient",
+      "to": "friction.disc-clutch",
+      "type": "prerequisite_for",
+      "reason": "The torque is proportional to μ.",
+      "conditions": "Dry linings.",
+      "source_ids": [
+        "vssut-machine-design"
+      ]
+    },
+    {
+      "id": "edge.545",
+      "from": "friction.coefficient",
+      "to": "friction.band-brake",
+      "type": "prerequisite_for",
+      "reason": "μ stands in the exponent.",
+      "conditions": "Band that slips.",
+      "source_ids": [
+        "vssut-machine-design"
+      ]
+    },
+    {
+      "id": "edge.546",
+      "from": "energy.kinetic",
+      "to": "friction.brake-energy",
+      "type": "relates_to",
+      "reason": "The brake takes up this energy.",
+      "conditions": "Full stop.",
+      "source_ids": [
+        "nptel-brakes"
       ]
     }
   ]

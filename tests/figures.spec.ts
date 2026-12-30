@@ -81,7 +81,11 @@ const figures=[
  ['e07-03','24','36','the planets get small'],
  ['e07-04','25','50','The price is a larger cam'],
  ['e07-05','120','225','all three arrows cancel'],
- ['e07-06','5','30','Now the springs isolate']
+ ['e07-06','5','30','Now the springs isolate'],
+ ['e07-07','120','280','Now yielding decides'],
+ ['e07-08','30','40','Just thick enough'],
+ ['e07-09','5','12','Take a larger bearing'],
+ ['e07-10','15','45','the bolt carries the whole force']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

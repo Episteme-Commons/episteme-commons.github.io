@@ -1,0 +1,63 @@
+---
+minutes: 55
+goals:
+  - Explain why bolts lose their preload and how to keep it.
+  - Choose between bolts, welds, rivets and glue.
+  - Design brakes that fail to the safe side.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why do bolts get loose?
+
+Two different things have one name:
+
+- **Settling:** rough spots get flat, paint and gaskets flow. The bolt gets shorter by some µm and loses force. Nothing turned.
+- **Turning loose:** the joint **slides** sideways to and fro. In that moment, the friction in the thread has no direction left to hold, and the nut creeps.
+
+The best cure for both is a **high preload and a long bolt**. A long bolt is a soft spring, so 10 µm of settling matter less. Simple spring washers are flat long before the preload is reached, so they do nothing.
+
+<Ask id="E07-10.q56" />
+
+How do you know the preload? By torque ±30%, by angle ±15%, by measuring the length of the bolt with ultrasound a few percent. For a reactor lid, one stretches the bolts with oil pressure and then only sets the nuts.
+
+### Where the bolt breaks
+
+About 65% break at the first thread in the nut, 20% where the thread ends, 15% under the head. The first thread carries about a third of the force.
+
+### Which joint?
+
+| | Good | Bad |
+| --- | --- | --- |
+| bolts | open again, no heat | heavy, preload can get lost |
+| rivets | thin sheets, a crack stops at the edge | slow, holes |
+| welds | tight, light | notch, stress from cooling, heat zone |
+| glue | large area, no holes, all materials | heat, age, hard to inspect |
+
+For a weld under changing load, the strength of the steel hardly counts. A long joint is not better in the same way: glue and long bolt rows carry most of the load at their **ends**.
+
+### Brakes as heat machines
+
+A brake must take up the energy at once and get rid of it later. For a single stop, the **mass** of the disc counts. For a long descent, the **air flow** counts: P = m·g·v·sin(slope).
+
+**Example.** A truck of 40 t rolls down 6% at 20 m/s. P = 40 000 × 9.81 × 20 × 0.06 = **470 kW**. This is why trucks also brake with the engine or with magnets.
+
+<Diagram draw="shoe" args={{F:'300',a:'600',b:'250',c:'60',mu:'0.3',way:'-1',on:2}} />
+
+Here, the drum turns away from the pivot, and the friction pushes the shoe off. Compare this with level 3. A brake that helps itself also exaggerates each change of μ. Discs do not.
+
+<Ask id="E07-10.q57" />
+
+### Fail-safe
+
+Ask for each machine: what happens when power, oil or air is gone? For trains, elevators and cranes, springs press the brake on, and power holds it open. In a reactor, magnets hold the rods, and gravity drops them. **The failure itself leads to the safe state.**
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does a bolt that is tightened hard live longer under a pulsing load?
+2. How would you prove that the bolts of a flange have the right preload?
+3. A brake squeals. Where does the energy of the sound come from?
+4. Bolted or welded: what do you choose for a pipe that is opened once a year?

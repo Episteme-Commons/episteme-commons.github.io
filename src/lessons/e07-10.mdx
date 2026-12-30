@@ -1,0 +1,97 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why must you tighten a bolt so hard?
+
+You want to close a lid under pressure. Would it not be better to leave some strength for the pressure? No. **A bolt that is tightened hard lives longer.** Here is why.
+
+### What does the preload do?
+
+Tightening stretches the bolt like a spring. It presses the parts together with the same force, the **preload** F_i. Now an outer force P pulls at the joint. It does two things at once: it stretches the bolt a bit more, and it lets the pressed parts expand. The stiff parts take most of it:
+
+<Math tex={String.raw`F_b=F_i+C\,P\qquad F_m=F_i-(1-C)\,P\qquad C=\frac{k_b}{k_b+k_m}`} display={true}/>
+
+F_b is the force in the bolt and F_m the force between the parts. C is often about 0.2. So **the bolt feels only a fifth of the changing force**, and changing forces cause fatigue.
+
+This works only while the parts still press on each other. They **separate** at
+
+<Math tex={String.raw`P=\frac{F_i}{1-C}`} display={true}/>
+
+and then the bolt must carry all of it.
+
+<Ask id="E07-10.q01" />
+
+<Explore id="E07-10" />
+
+- Take 75% of the proof load as preload for a joint that you open again, 90% for a permanent one.
+- **Long, thin bolts are soft.** They make C smaller, so they last longer.
+- The torque for tightening is about T ≈ 0.2·F_i·d. Most of it is lost to friction, so the preload is never exact.
+
+A screw stays tight because it is **self-locking**: the friction is larger than the slope of the thread, μ > tan λ.
+
+<Ask id="E07-10.q02" />
+
+### And if the force goes across the joint?
+
+A tight bolt carries it by **friction** between the plates. Rivets and loose bolts carry it by shear. Then you check each way to fail:
+
+- **Shear of the rivet:** F = (π/4)d²·τ
+- **Tearing of the plate** between two holes with the pitch p: F = (p − d)·t·σ
+- **Crushing** of the hole: F = d·t·σ_c
+
+The weakest one decides. Divide it by the strength of the plate without holes, and you have the **efficiency** of the joint.
+
+If the force passes beside the centre of the group, it also turns the joint. Each bolt then gets a second force, F = M·r/Σr². **The bolt farthest from the centre gets most of it.** Add both forces as arrows.
+
+A **fillet weld** breaks at its thinnest place, the throat. For a leg s, it is 0.707·s wide:
+
+<Math tex={String.raw`F=0.707\,s\,l\,\tau`} display={true}/>
+
+<Ask id="E07-10.q03" />
+
+### How does a clutch pass on torque?
+
+Two discs are pressed together, and friction does the rest. A **worn** clutch wears evenly, and then the force acts at the mean radius:
+
+<Math tex={String.raw`T=z\,\mu\,F\,\frac{r_o+r_i}2`} display={true}/>
+
+z is the number of friction faces. A plate with linings on both sides has two. A **new** clutch presses evenly, and this gives slightly more torque:
+
+<Math tex={String.raw`T=z\,\mu\,F\cdot\frac23\,\frac{r_o^3-r_i^3}{r_o^2-r_i^2}`} display={true}/>
+
+Design with the first formula. It is on the safe side.
+
+<Ask id="E07-10.q04" />
+
+### How does a brake use its own motion?
+
+Lay a band around a drum. The drum drags the band along, and the pull grows from one end to the other:
+
+<Math tex={String.raw`\frac{T_1}{T_2}=e^{\mu\theta}\qquad T=(T_1-T_2)\,r`} display={true}/>
+
+θ is the angle of contact in radians. A sailor holds a ship in this way, with a few turns of a rope.
+
+**Self-energizing** means that the friction helps to press the brake on. You need less force. But the brake reacts strongly to each change of μ. If the friction does all the work, the brake is **self-locking** and grabs. Turned the other way, the same brake is weak. A disc brake has no such help, so it is predictable.
+
+**A brake is a heat machine.** It turns all the kinetic energy into heat. The rise in temperature is ΔT = E/(m·c). A hot lining loses friction. This is **fading**, and it is the danger on a long way down a mountain.
+
+<Ask id="E07-10.q05" />
+
+### Worked engineering example
+
+**Part 1.** A lid of a pressure vessel has a sealing diameter of 200 mm and 8 bolts M12. The pressure is 1 MPa. The bolts have a stress area of 84.3 mm² and a proof strength of 600 MPa. C = 0.25.
+
+1. **Force on the lid:** 1 × π × 200²/4 = 31.4 kN, so P = 3.9 kN per bolt.
+2. **Preload:** 0.75 × 600 × 84.3 = **37.9 kN**.
+3. **Bolt:** 37.9 + 0.25 × 3.9 = 38.9 kN.
+4. **Between the parts:** 37.9 − 0.75 × 3.9 = 35 kN. The lid stays tight.
+
+If the pressure comes and goes, the bolt feels a change of only 1 kN instead of 3.9 kN.
+
+**Part 2.** A clutch plate has two faces, radii of 120 and 80 mm and μ = 0.3. The spring presses with 2 kN.
+
+1. Even wear: T = 2 × 0.3 × 2000 × 0.1 = **120 N·m**.
+2. Even pressure: the radius is 101.3 mm, so T = 122 N·m. The difference is small.
+
+For more, see the page on [bolted joints](https://www-mdp.eng.cam.ac.uk/web/library/enginfo/textbooks_dvd_only/DAN/threads/assemblies/assemblies.html) of the University of Cambridge.

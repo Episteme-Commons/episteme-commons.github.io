@@ -1,0 +1,67 @@
+---
+minutes: 80
+goals:
+  - Decide whether fatigue or yielding limits a part.
+  - Calculate a finite life from the S-N line.
+  - Solve combined bending and torsion with a mean stress.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two lines, one safe region
+
+Goodman guards against cracks. The line σ<sub>a</sub> + σ<sub>m</sub> = S<sub>y</sub> guards against yielding on the first cycle. The safe region lies below **both**.
+
+<Diagram draw="plot" args={{f:'200*(1-x/600) / 400-x',names:'Goodman / yield',xmax:600,ymax:420,xl:'mean stress in MPa',yl:'amplitude in MPa',mark:'300 100'}} caption="Left of the corner, fatigue decides. Right of the corner, yielding decides." />
+
+If both stresses grow together, the load point moves on a line through zero with the slope σ<sub>a</sub>/σ<sub>m</sub>. If this line is steeper than the one through the corner, fatigue decides.
+
+<Ask id="E07-07.q44" />
+
+### Brittle parts with pressure and pull
+
+Brittle metals bear much more pressure than pull. Coulomb-Mohr for σ₁ > 0 > σ₃:
+
+<Math tex={String.raw`\frac{\sigma_1}{S_{ut}}-\frac{\sigma_3}{S_{uc}}=\frac1n`} display={true}/>
+
+### A finite life
+
+Between 10³ and 10⁶ cycles, S = A·N<sup>b</sup>. With the strength f·S<sub>ut</sub> at 10³ (f is about 0.9):
+
+<Math tex={String.raw`A=\frac{(f S_{ut})^2}{S_e}\qquad b=-\frac13\log_{10}\frac{f S_{ut}}{S_e}\qquad N=\left(\frac{\sigma_a}{A}\right)^{1/b}`} display={true}/>
+
+<Diagram draw="sn" args={{s1:'540 MPa',s2:'180 MPa',ask:4.5}} />
+
+<Ask id="E07-07.q45" />
+
+**Example 1.** S<sub>ut</sub> = 600, S<sub>e</sub> = 180, σ<sub>a</sub> = 250 MPa. A = 540²/180 = 1620 MPa. b = −0.159. N = (250/1620)<sup>−6.29</sup> = **127 000 cycles**.
+
+**With a mean stress**, first find the amplitude that does the same harm without it: σ<sub>eq</sub> = σ<sub>a</sub>/(1 − σ<sub>m</sub>/S<sub>ut</sub>). Then use the line.
+
+### Bending and torsion together
+
+Build von Mises stresses for each part, the amplitude and the mean:
+
+<Math tex={String.raw`\sigma_a'=\sqrt{(K_f\sigma_a)^2+3(K_{fs}\tau_a)^2}\qquad \sigma_m'=\sqrt{\sigma_m^2+3\tau_m^2}`} display={true}/>
+
+A turning shaft with steady loads has σ<sub>a</sub> from the bending and τ<sub>m</sub> from the torque. The other two are zero.
+
+**Example 2.** K<sub>f</sub>·σ<sub>a</sub> = 100, τ<sub>m</sub> = 60, S<sub>e</sub> = 220, S<sub>ut</sub> = 700, S<sub>y</sub> = 450 MPa. σ<sub>m</sub>' = 104 MPa. 100/220 + 104/700 = 0.603. n = **1.66**. First cycle: √(100² + 104²) = 144 MPa, n = 3.1. Fatigue decides.
+
+### Which rule for the mean stress?
+
+| Rule | Equation (n = 1) | Use |
+| --- | --- | --- |
+| Soderberg | σ<sub>a</sub>/S<sub>e</sub> + σ<sub>m</sub>/S<sub>y</sub> = 1 | very careful |
+| Goodman | σ<sub>a</sub>/S<sub>e</sub> + σ<sub>m</sub>/S<sub>ut</sub> = 1 | usual, exams |
+| Gerber | σ<sub>a</sub>/S<sub>e</sub> + (σ<sub>m</sub>/S<sub>ut</sub>)² = 1 | explains tests |
+| ASME ellipse | (σ<sub>a</sub>/S<sub>e</sub>)² + (σ<sub>m</sub>/S<sub>y</sub>)² = 1 | shafts |
+
+### Exam traps
+
+- "Completely reversed" means σ<sub>m</sub> = 0. "Repeated" means σ<sub>min</sub> = 0.
+- The factor n multiplies **both** stresses, unless only one of them can grow.
+- A load factor for torsion (0.58) and von Mises (√3) do the same job. Use only one of them.
+- S<sub>e</sub> = 0.5·S<sub>ut</sub> stops at about 700 MPa.
+- K<sub>t</sub> is for the area that is left at the notch, unless the chart says something else.

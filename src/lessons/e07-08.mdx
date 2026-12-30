@@ -1,0 +1,93 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why is a shaft never just a round bar?
+
+Look into a gearbox. The shaft has steps, grooves and slots. A step holds the bearing in its place. A slot takes the key of the gear. Each of these details has a job, and each is a notch where a crack can start.
+
+A shaft carries **torque** from one part to the next. The torque follows from the power:
+
+<Math tex={String.raw`T=\frac P\omega\approx\frac{9550\,P}{n}`} display={true}/>
+
+The second form takes P in kW and n in rev/min, and gives T in N·m. A slow shaft carries more torque at the same power, so **the slow shaft is the thick one**.
+
+<Ask id="E07-08.q01" />
+
+### How thick must it be?
+
+The gears and belts also **bend** the shaft. At the surface, bending gives a normal stress and torque gives a shear stress. The theory of the largest shear stress joins both to one **equivalent torque**:
+
+<Math tex={String.raw`T_e=\sqrt{M^2+T^2}\qquad\tau_\text{max}=\frac{16\,T_e}{\pi d^3}`} display={true}/>
+
+Solve this for d. Because of the d³, a little more diameter helps a lot.
+
+<Ask id="E07-08.q02" />
+
+<Explore id="E07-08" />
+
+**The shaft turns, but the load does not.** So each point of the surface is pulled and pressed once per turn. The bending is an amplitude, even when the load is steady. The torque is often a mean value. This is why the bending is the dangerous part, and why you check fatigue. For the start, codes multiply M and T with shock factors.
+
+**Strength is not all.** A shaft can be strong enough and still be bad:
+
+- If it **bends** too much, the gear teeth touch only at one edge.
+- If it **twists** too much, a machine gets out of step.
+- If it runs near its **critical speed**, it whirls.
+
+Stiffness depends on E and G. They are nearly the same for all steels. **A stronger steel does not make a shaft stiffer.** Place the bearings close together, and the gears close to the bearings.
+
+### How does the torque get into a gear?
+
+Often by a **key**: a small bar, half in the shaft and half in the hub. The force on it is
+
+<Math tex={String.raw`F=\frac{2T}d`} display={true}/>
+
+It can fail in two ways. With the width w, height h and length l:
+
+<Math tex={String.raw`\text{shear: }\tau=\frac F{wl}\qquad\text{crushing: }\sigma_c=\frac F{(h/2)\,l}`} display={true}/>
+
+A square key has a width of about d/4. If it needs to be longer than about 1.5 d, take two keys or a **splined shaft**, which has many teeth around.
+
+**The key should be the weakest part.** It is cheap. If the machine jams, the key breaks and saves the gear.
+
+<Ask id="E07-08.q03" />
+
+The slot for the key weakens the shaft. A first guess is to count on only 75% of its strength.
+
+### How do you join two shafts?
+
+With a **coupling**. The question is how well the shafts are in line.
+
+- **Rigid:** a flange or a sleeve makes one shaft from two. It is cheap and strong, but the shafts must be exactly in line. If not, the coupling bends them at each turn.
+- **Flexible:** rubber, a thin steel disc or curved teeth between the halves. It accepts small errors and softens shocks.
+- **Universal joint:** for a large angle, as in the drive shaft of a truck.
+
+The bolts of a flange sit at the radius R. If they carry the torque by shear, then
+
+<Math tex={String.raw`T=z\cdot\frac{\pi d_b^2}4\cdot\tau\cdot R`} display={true}/>
+
+<Ask id="E07-08.q04" />
+
+**The universal joint has a secret.** If the first shaft turns evenly, the second one does not. At the angle β, its speed changes between ω·cos β and ω/cos β, twice per turn. Two joints with equal angles and forks in line cancel this. Therefore trucks have two.
+
+<Ask id="E07-08.q05" />
+
+### Worked engineering example
+
+A shaft carries 10 kW at 191 rev/min. A gear with a diameter of 200 mm sits in the middle between two bearings, 300 mm apart. Allow 40 MPa of shear stress. Leave out the radial tooth force.
+
+1. **Torque:** 9550 × 10/191 = **500 N·m**.
+2. **Tooth force:** 2 × 500/0.2 = 5000 N.
+3. **Bending:** M = FL/4 = 5000 × 0.3/4 = 375 N·m.
+4. **Together:** T_e = √(375² + 500²) = **625 N·m**.
+5. **Diameter:** d³ = 16 × 625 000/(π × 40) = 79 580 mm³, so d = 43 mm. Take **45 mm**.
+
+**The key** is 14 mm wide and 9 mm high. Allow 50 MPa in shear and 100 MPa in crushing.
+
+1. F = 2 × 500 000/45 = 22 200 N.
+2. Shear: l = 22 200/(14 × 50) = 32 mm.
+3. Crushing: l = 22 200/(4.5 × 100) = 49 mm.
+
+Crushing decides. Take **50 mm**. This is shorter than 1.5 × 45 = 67 mm, so one key is enough.
+
+For more, see the notes on [keys and shafts](https://www.purdue.edu/freeform/me354/wp-content/uploads/sites/28/2022/06/220607_ME354_LectureNotes_BHess.pdf) of Purdue University.
