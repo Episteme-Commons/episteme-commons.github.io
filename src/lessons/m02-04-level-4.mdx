@@ -1,0 +1,43 @@
+---
+minutes: 45
+goals:
+  - Explain what a vector is.
+  - Know random walks.
+  - See limits of the arrow picture.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Many random arrows
+
+<Ask id="M02-04.q56" />
+
+This is why smoke spreads by √t: four times the time for twice the distance. It is also why the mean of n readings has an error that falls with 1/√n.
+
+<Diagram draw="plot" args={{f:'x / sqrt(x)',names:'straight / random',xmin:'0',xmax:'30',ymin:'0',ymax:'30',xl:'steps',yl:'distance'}} />
+
+### What is a vector?
+
+<Ask id="M02-04.q57" />
+
+In mathematics, a vector is anything that you can add and stretch: arrows, lists, sounds, functions. In physics, the numbers must also change in the right way with the axes.
+
+### Laws without axes
+
+ΣF = m·a is one statement for all views. If a law needed special axes, space would have a special direction. Nobody has found one.
+
+### Where simple adding ends
+
+- Large turns: their order matters.
+- Speeds near light: another rule for the sum.
+- On a curved surface, arrows at two places cannot be compared without a rule for how to carry them.
+
+### Interview questions
+
+Answer aloud first.
+
+- Can a boat sail faster than the wind? <br/>**Idea:** yes, across it: the felt wind changes.
+- Is an area a vector? <br/>**Idea:** with its normal, yes; flow = v·A.
+- Why does no rope hang fully straight? <br/>**Idea:** the upright part needs an angle.
+- A plane flies in a circle at constant speed. Is there a force? <br/>**Idea:** yes, to the centre.

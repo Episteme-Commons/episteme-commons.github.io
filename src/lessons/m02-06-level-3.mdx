@@ -1,0 +1,46 @@
+---
+minutes: 50
+goals:
+  - Find moments in space.
+  - Replace forces by a force and a couple.
+  - Work with triple products.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The best push
+
+<Ask id="M02-06.q44" />
+
+<Ask id="M02-06.q45" />
+
+### In space
+
+<Math tex={String.raw`\vec r\times\vec F=(yF_z-zF_y,\ zF_x-xF_z,\ xF_y-yF_x)`} display={true}/>
+
+**Example 1.** r = (0, 2, 1), F = (10, 0, 5): M = (2·5 − 0, 1·10 − 0, 0 − 2·10) = **(10, 10, −20)**. Test: M·F = 100 − 100 = 0.
+
+The moment about an **axis** with the unit vector e is e·(r × F).
+
+### Moving a force
+
+Move F to the side by d: add the couple F·d. In general, M_B = M_A + BA × F.
+
+**Example 2.** 3 kN acts 0.5 m beside a column. At the column: 3 kN and 1.5 kN·m.
+
+### Spread loads
+
+Replace an even load by its resultant in the middle, a triangle load at ⅓ from its large end.
+
+### Turning in space
+
+v = ω × r gives the speed of each point of a turning body. For ω along z: v = (−ω·y, ω·x, 0).
+
+<Diagram draw="field" args={{u:'0-y',v:'x',w:'2'}} />
+
+### GATE habits
+
+- Take moments about the point where most unknown forces meet.
+- a·(b × c) = 0: the three lie in one plane.
+- Area of a triangle in space: ½·|a × b|.

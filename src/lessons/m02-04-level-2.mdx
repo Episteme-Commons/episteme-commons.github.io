@@ -1,0 +1,50 @@
+---
+minutes: 45
+goals:
+  - Go from size and angle to components and back.
+  - Add and subtract vectors.
+  - Choose axes that help.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Components
+
+<Math tex={String.raw`F_x=F\cos\theta,\quad F_y=F\sin\theta,\quad F=\sqrt{F_x^2+F_y^2}`} display={true}/>
+
+θ is measured from the positive x-axis, anticlockwise.
+
+<Ask id="M02-04.q31" />
+
+If Fx is negative, tan⁻¹(Fy/Fx) of the calculator is wrong by 180°. A drawing shows it at once.
+
+### Adding
+
+Put the arrows tip to tail. The sum goes from the first start to the last tip. In numbers: add all x, add all y.
+
+<Diagram draw="vecs" args={{v:'4 1 a / -1 3 b',chain:'1',sum:'a + b',max:'5'}} />
+
+<Ask id="M02-04.q32" />
+
+**Example 1.** 60 N at 20° and 40 N at 110°. x: 56.4 − 13.7 = 42.7. y: 20.5 + 37.6 = 58.1. Sum: **72.1 N at 53.7°**.
+
+### Difference
+
+a − b goes from the tip of b to the tip of a. Change of velocity and motion seen from another body are differences.
+
+### Balance
+
+A body at rest: the arrows form a closed way. ΣFx = 0, ΣFy = 0.
+
+<Ask id="M02-04.q33" />
+
+### In space
+
+A third component is added: |v| = √(x² + y² + z²).
+
+### Common mistakes
+
+- Sizes added instead of arrows.
+- The angle is given to the y-axis, but used from the x-axis.
+- A sign lost on the way.

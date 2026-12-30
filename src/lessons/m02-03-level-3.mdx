@@ -1,0 +1,46 @@
+---
+minutes: 50
+goals:
+  - Add waves with arrows.
+  - Solve equations with sines.
+  - Use double angles in integrals and stresses.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two waves of one frequency
+
+a·cos θ + b·sin θ is again **one** wave: R·cos(θ − δ) with R = √(a² + b²) and tan δ = b/a.
+
+<Ask id="M02-03.q44" />
+
+<Diagram draw="vecs" args={{v:'2 0 2·cos / 0 4 4·sin',chain:'1',sum:'R = 4.47',max:'5'}} />
+
+**Example 1.** 2·cos θ + 4·sin θ: R = 4.47, δ = 63.4°.
+
+### Two waves of different frequency
+
+<Ask id="M02-03.q45" />
+
+### Equations
+
+1. Bring all to one function: sin² = 1 − cos².
+2. Factor. Never divide by sin θ or cos θ.
+3. Write all solutions in the wanted range.
+
+**Example 2.** 2·cos²θ + 3·sin θ = 3 → 2·sin²θ − 3·sin θ + 1 = 0 → sin θ = 1 or ½ → **30°, 90°, 150°**.
+
+### Mean values
+
+sin² = ½·(1 − cos 2θ). The mean of the wave part is zero, so the mean of sin² is ½. This gives the effective value A/√2.
+
+### Motion
+
+x = A·cos ωt → speed up to A·ω, acceleration up to A·ω². At high ω, tiny swings give large forces.
+
+### GATE habits
+
+- sin 3θ = c has three times as many solutions.
+- For the size of a sum, only the phase **difference** counts.
+- 2θ in stress formulas comes from sin² and cos².

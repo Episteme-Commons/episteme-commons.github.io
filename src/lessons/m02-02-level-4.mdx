@@ -1,0 +1,45 @@
+---
+minutes: 45
+goals:
+  - Measure what you cannot reach.
+  - Explain why radians are natural.
+  - Know geometry on a ball.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From the Earth to the stars
+
+<Ask id="M02-02.q56" />
+
+Each step gives the base for the next one: Earth radius → distance of the Moon → of the Sun → of near stars → brightness of known stars → galaxies.
+
+### Small angles
+
+<Ask id="M02-02.q57" />
+
+For small angles, size = distance × angle. The Sun and the Moon both have about 0.0093 rad. So the Moon can just cover the Sun.
+
+<Diagram draw="plot" args={{f:'x*3.14159/180 / sin(x)',names:'θ in rad / sin θ',xmin:'0',xmax:'90',ymin:'0',ymax:'1.6',xl:'angle in degrees',yl:'value'}} />
+
+### Why radians
+
+In radians, sin θ/θ → 1. So (sin x)' = cos x has no extra factor, and the series sin x = x − x³/6 + … has simple numbers. Degrees come from the calendar, radians from the circle.
+
+### Angles in space
+
+A cone cuts a part out of a ball. Its solid angle is area/R². The full ball has 4π. Light, heat rays and antennas are calculated with it.
+
+### On a ball
+
+The shortest way from India to North America goes far to the north. On a ball, "straight" is a great circle. Its triangles have more than 180°, and the extra angle gives the area.
+
+### Interview questions
+
+Answer aloud first.
+
+- How would you measure the height of this building with a phone? <br/>**Idea:** angle and distance, shadow, or fall time. Compare the errors.
+- Why does GPS need four satellites? <br/>**Idea:** three places and the error of the clock.
+- Why is the horizon at 5 km? <br/>**Idea:** d = √(2Rh) with h = 1.7 m.
+- Is a radian a unit? <br/>**Idea:** length/length; a name for the number 1.

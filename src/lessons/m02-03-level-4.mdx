@@ -1,0 +1,43 @@
+---
+minutes: 45
+goals:
+  - Build signals from sines.
+  - Use complex numbers for waves.
+  - Know limits of measured signals.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Any signal from sines
+
+<Ask id="M02-03.q56" />
+
+Fourier's idea was called impossible at first: how can smooth waves make a corner? Near a jump, the sum always overshoots by about 9% of the jump. But the place of the overshoot gets thinner and thinner.
+
+### One formula
+
+<Math tex={String.raw`e^{i\theta}=\cos\theta+i\sin\theta`} display={true}/>
+
+<Ask id="M02-03.q57" />
+
+Multiplying by e^(iθ) turns an arrow by θ. Multiplying by i is a turn by 90°. Two such turns give −1: this is why i² = −1.
+
+<Diagram draw="circle" args={{angle:'60',show:'sin cos',name:'e^(iθ), θ = 60°'}} />
+
+### Reading a signal
+
+You must read more than twice per period of the highest tone. Else a high tone looks like a low one. The false tone cannot be removed later.
+
+### Waves that meet
+
+Two equal waves with the way difference Δ: amplitude 2·|cos(π·Δ/λ)|. Quiet headphones use Δ = λ/2 on purpose.
+
+### Interview questions
+
+Answer aloud first.
+
+- Why are bridges closed for marching groups? <br/>**Idea:** a regular push at the natural frequency.
+- Why does a triangle wave need fewer sines than a square wave? <br/>**Idea:** no jump; its parts fall like 1/n².
+- What does a phase of 90° between voltage and current mean? <br/>**Idea:** the mean power is zero.
+- How does a robot find its joint angles? <br/>**Idea:** law of cosines and atan2; two solutions.

@@ -1,0 +1,45 @@
+---
+minutes: 45
+goals:
+  - Prove volumes by comparing slices.
+  - Think about space with more dimensions.
+  - See where a drawing fools you.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Straight lines hide in circles
+
+<Ask id="M02-01.q56" />
+
+### Cavalieri
+
+<Ask id="M02-01.q57" />
+
+Two bodies with equal slices at each height have equal volumes. Push a stack of coins to the side: the volume stays.
+
+### Endless bodies
+
+The horn y = 1/x turns around the x-axis. Its volume is finite, its surface is not.
+
+<Diagram draw="plot" args={{f:'1/x / 0-1/x',names:'edge / edge',xmin:'1',xmax:'8',ymin:'-1.2',ymax:'1.2',xl:'x',yl:'y'}} />
+
+The slice area falls like 1/x², but the edge of the slice only like 1/x. The first sum has a limit, the second one does not.
+
+### More dimensions
+
+A cube with side 1 has corners that lie further and further out: the diagonal is √n. The ball inside gets nearly no share of the volume. So "near the middle" is rare if there are many features. Machine learning calls this the curse of dimensions.
+
+### Curved space
+
+On a ball, the edge of a circle is shorter than 2πr. Creatures on the surface could measure this. In the same way, light and clocks show that mass bends space.
+
+### Interview questions
+
+Answer aloud first.
+
+- Why is the surface of a ball the derivative of its volume? <br/>**Idea:** a thin skin has the volume A·dr.
+- Which shape has a tank for hot water and why? <br/>**Idea:** nearly h = d; a ball is best, but costly.
+- How do you measure the volume of a stone? <br/>**Idea:** water pushed aside.
+- Why do soap bubbles meet at 120°? <br/>**Idea:** least surface, three equal pulls.
