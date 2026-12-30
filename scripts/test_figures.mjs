@@ -212,3 +212,20 @@ test('tube, radiator, shields, cooler, boiling curve and wet cloth match indepen
  // The common formula for a wet-bulb thermometer at 101.3 kPa.
  for(let u=0;u<=100;u+=10){const T=n(rows('E06-10',u)['Temperature of the cloth']),es=t=>6.112*Math.exp(17.62*t/(243.12+t));assert.ok(Math.abs(es(T)-.000662*1013*(30-T)-u/100*es(30))<.9,u+' '+T)}
 });
+test('unit circle, damper, string, four-bar and engine match independent values',()=>{
+ const n=x=>Number(x.replace(/(\d)[ ,\u202f](?=\d{3}(\D|$))/g,'$1').split(' ')[0].replace('−','-').replace('%','').replace('°','').replace(',',''));
+ // Many tiny turns instead of the sine function.
+ for(let d=0;d<=360;d+=15){let x=1,y=0;const h=d*Math.PI/180/20000;for(let i=0;i<20000;i++){const a=x-h*y/2,b=y+h*x/2;x-=h*b;y+=h*a}const r=rows('M02-03',d);assert.ok(Math.abs(n(r['cos θ (blue)'])-x)<.001);assert.ok(Math.abs(n(r['sin θ (red)'])-y)<.001);
+  const o=r['Same sine at'];if(!o.startsWith('no'))assert.ok(Math.abs(Math.sin(n(o)*Math.PI/180)-Math.sin(d*Math.PI/180))<1e-9);else assert.equal(d%180,90)}
+ // The equation of motion stepped through time.
+ for(let b=0;b<=8;b+=.5){let y=1,v=0,low=0;const h=1e-4;for(let i=0;i<60000;i++){const ym=y+h/2*v,vm=v+h/2*(-b*v-4*y);y+=h*vm;v+=h*(-b*vm-4*ym);low=Math.min(low,y)}const r=rows('M03-09',b);assert.ok(Math.abs(n(r['Swings past the middle by'])+100*low)<.6,b);assert.equal(n(r['b² − 4mk']),b*b-16)}
+ // Two waves that run in opposite directions are zero at each node at all times.
+ for(let k=1;k<=6;k++){const r=rows('P02-06',k),lam=n(r.Wavelength)/100,f=n(r.Frequency);assert.ok(Math.abs(lam*f-286)<1);assert.equal(Number(r['Nodes, with both ends']),k+1);for(let i=0;i<=k;i++)for(const t of [0,.13,.4,.77]){const x=.65*i/k,q=2*Math.PI*x/(1.3/k),p=2*Math.PI*t;assert.ok(Math.abs(Math.sin(q-p)+Math.sin(q+p))<1e-9)}}
+ // Turn the crank in small steps and look whether the coupler and the rocker still reach each other.
+ for(let c=20;c<=65;c+=5){let can=0,lo=9,hi=-9;for(let i=0;i<36000;i++){const t=(i+.5)*Math.PI/18000,x=c*Math.cos(t),y=c*Math.sin(t),d=Math.hypot(100-x,y);if(d>150||d<10)continue;can++;
+   const u=Math.atan2(y,x-100),e=Math.acos((d*d+4900-6400)/(140*d)),a=Math.PI-(u-e),z=Math.atan2(Math.sin(a),Math.cos(a));lo=Math.min(lo,z);hi=Math.max(hi,z)}
+  const r=rows('E07-01',c);if(c<=50){assert.equal(can,36000);assert.equal(r['The crank can turn'],'all the way');assert.ok(Math.abs(n(r['The rocker swings by'])-(hi-lo)*180/Math.PI)<.6,c+' '+(hi-lo)*180/Math.PI)}else assert.ok(Math.abs(Number(r['The crank can turn'].match(/\d+/)[0])-can/100)<.6)}
+ // Positions of the piston, then differences in time.
+ const pos=t=>{const a=314.159265*t;return .2-.05*Math.cos(a)-Math.sqrt(.0225-(.05*Math.sin(a))**2)};
+ for(let d=0;d<=360;d+=15){const t=d/18000,h=1e-6,r=rows('E07-02',d);assert.ok(Math.abs(n(r['Way from the top'])-1000*pos(t))<.051);assert.ok(Math.abs(n(r.Speed)-(pos(t+h)-pos(t-h))/2/h)<.052);assert.ok(Math.abs(n(r.Acceleration)-(pos(t+1e-5)-2*pos(t)+pos(t-1e-5))/1e-10)<3)}
+});

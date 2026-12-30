@@ -1089,6 +1089,78 @@
       "locator": "Mass Transfer",
       "url": "https://archive.nptel.ac.in/content/storage2/courses/112108149/pdf/M10/M10TeacherSlides.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "trig-graphs",
+      "author": "OpenStax",
+      "title": "Algebra and Trigonometry 2e",
+      "locator": "Chapter 8 Key Concepts; periodic functions",
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/8-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "trig-identities",
+      "author": "OpenStax",
+      "title": "Algebra and Trigonometry 2e",
+      "locator": "Chapter 9 Key Concepts; identities and equations",
+      "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/9-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calc3-second-order",
+      "author": "OpenStax",
+      "title": "Calculus Volume 3",
+      "locator": "Chapter 7 Key Concepts; second-order differential equations",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/7-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-oscillations",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 15 Summary; oscillations",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-waves",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 16 Summary; waves",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "arizona-mechanisms",
+      "author": "University of Arizona",
+      "title": "AME 352 course notes",
+      "locator": "Fundamentals of mechanisms",
+      "url": "https://www.u.arizona.edu/~pen/ame352/Notes%20PDF/1%20Fundamentals.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "sommer-mobility",
+      "author": "H. J. Sommer III",
+      "title": "ME 481 notes, Penn State",
+      "locator": "Mobility and Grashof criterion",
+      "url": "https://www.me.psu.edu/sommer/me481/notes_01_01.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "sathyabama-velocity",
+      "author": "Sathyabama Institute of Science and Technology",
+      "title": "Course material, unit II",
+      "locator": "Velocity and acceleration diagrams",
+      "url": "https://www.sathyabama.ac.in/sites/default/files/course-material/2020-10/UNIT-II.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "vssut-machines",
+      "author": "Veer Surendra Sai University of Technology",
+      "title": "Lecture notes on the theory of machines",
+      "locator": "Relative velocity and instantaneous centres",
+      "url": "https://vssut.ac.in/lecture_notes/lecture1425073247.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -4111,6 +4183,230 @@
       "definition": "The same correlations hold with Sh and Sc in place of Nu and Pr.",
       "source_ids": [
         "nptel-mass"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "angle.unit-circle",
+      "title": "Unit circle",
+      "lesson_id": "M02-03",
+      "definition": "A circle of radius 1. The point at the angle θ has the coordinates cos θ and sin θ.",
+      "source_ids": [
+        "trig-key"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "wave.sinusoid",
+      "title": "Sine wave",
+      "lesson_id": "M02-03",
+      "definition": "A function A sin(Bt + φ) + D with an amplitude, a period, a phase and a middle line.",
+      "source_ids": [
+        "trig-graphs"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "angle.identities",
+      "title": "Trigonometric identities",
+      "lesson_id": "M02-03",
+      "definition": "Equations between trigonometric functions that hold for every angle.",
+      "source_ids": [
+        "trig-identities"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ode.characteristic",
+      "title": "Characteristic equation",
+      "lesson_id": "M03-09",
+      "definition": "The quadratic equation that you get when you put e^(rt) into a linear equation with constant coefficients.",
+      "source_ids": [
+        "calc3-second-order"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ode.damping-cases",
+      "title": "Overdamped, critical and underdamped",
+      "lesson_id": "M03-09",
+      "definition": "Three kinds of motion, decided by the sign of b² − 4mk.",
+      "source_ids": [
+        "calc3-second-order"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ode.particular-solution",
+      "title": "Transient and steady state",
+      "lesson_id": "M03-09",
+      "definition": "The free part that dies out, and one solution for the outside force that stays.",
+      "source_ids": [
+        "calc3-second-order"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ode.boundary-value",
+      "title": "Boundary value problem",
+      "lesson_id": "M03-09",
+      "definition": "A differential equation with conditions at two different places.",
+      "source_ids": [
+        "calc3-second-order"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "oscillation.simple-harmonic",
+      "title": "Simple harmonic motion",
+      "lesson_id": "P02-06",
+      "definition": "The sine-shaped motion under a restoring force in proportion to the displacement.",
+      "source_ids": [
+        "physics-oscillations"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "oscillation.period",
+      "title": "Period and natural frequency",
+      "lesson_id": "P02-06",
+      "definition": "The time of one full cycle, and the frequency of a system that swings alone.",
+      "source_ids": [
+        "physics-oscillations"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "oscillation.resonance",
+      "title": "Resonance",
+      "lesson_id": "P02-06",
+      "definition": "A large response when the push comes at the natural frequency.",
+      "source_ids": [
+        "physics-oscillations"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "wave.travelling",
+      "title": "Travelling wave",
+      "lesson_id": "P02-06",
+      "definition": "A disturbance that carries energy through a medium, with v = λf.",
+      "source_ids": [
+        "physics-waves"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "wave.standing",
+      "title": "Standing wave",
+      "lesson_id": "P02-06",
+      "definition": "Two equal waves in opposite directions; nodes never move.",
+      "source_ids": [
+        "physics-waves"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mechanism.link-joint",
+      "title": "Link and joint",
+      "lesson_id": "E07-01",
+      "definition": "A rigid part of a mechanism, and the connection that leaves some motion between two parts.",
+      "source_ids": [
+        "arizona-mechanisms",
+        "sommer-mobility"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mechanism.mobility",
+      "title": "Mobility",
+      "lesson_id": "E07-01",
+      "definition": "The number of independent inputs of a mechanism, 3(n − 1) − 2j₁ − j₂ in a plane.",
+      "source_ids": [
+        "arizona-mechanisms",
+        "sommer-mobility"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mechanism.grashof",
+      "title": "Condition of Grashof",
+      "lesson_id": "E07-01",
+      "definition": "S + L ≤ P + Q: at least one link of a four-bar can make full turns.",
+      "source_ids": [
+        "arizona-mechanisms",
+        "sommer-mobility"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mechanism.inversion",
+      "title": "Inversion",
+      "lesson_id": "E07-01",
+      "definition": "The same chain of links with another link held fixed.",
+      "source_ids": [
+        "arizona-mechanisms"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mechanism.transmission-angle",
+      "title": "Transmission angle",
+      "lesson_id": "E07-01",
+      "definition": "The angle between the coupler and the output link.",
+      "source_ids": [
+        "arizona-mechanisms"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mechanism.relative-velocity",
+      "title": "Relative velocity in a link",
+      "lesson_id": "E07-02",
+      "definition": "Two points of a rigid link differ in velocity by ω times their distance, at a right angle to the line between them.",
+      "source_ids": [
+        "sathyabama-velocity",
+        "vssut-machines"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mechanism.acceleration-parts",
+      "title": "Normal and tangential acceleration",
+      "lesson_id": "E07-02",
+      "definition": "ω²r towards the centre, and αr along the path.",
+      "source_ids": [
+        "sathyabama-velocity"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mechanism.coriolis",
+      "title": "Coriolis acceleration",
+      "lesson_id": "E07-02",
+      "definition": "The acceleration 2ωv of a point that slides along a turning link.",
+      "source_ids": [
+        "sathyabama-velocity"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mechanism.kennedy",
+      "title": "Theorem of Kennedy",
+      "lesson_id": "E07-02",
+      "definition": "The three instantaneous centres of any three links lie on one line.",
+      "source_ids": [
+        "vssut-machines"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mechanism.slider-crank-motion",
+      "title": "Motion of a slider-crank",
+      "lesson_id": "E07-02",
+      "definition": "The position, velocity and acceleration of a piston that a turning crank drives.",
+      "source_ids": [
+        "sathyabama-velocity"
       ],
       "scientific_status": "draft"
     }
@@ -9412,6 +9708,316 @@
       "conditions": "Water and air.",
       "source_ids": [
         "nptel-mass"
+      ]
+    },
+    {
+      "id": "edge.463",
+      "from": "angle.ratios",
+      "to": "angle.unit-circle",
+      "type": "prerequisite_for",
+      "reason": "In the first quarter, the circle gives the ratios of the triangle.",
+      "conditions": "Radius 1.",
+      "source_ids": [
+        "trig-key"
+      ]
+    },
+    {
+      "id": "edge.464",
+      "from": "angle.unit-circle",
+      "to": "wave.sinusoid",
+      "type": "prerequisite_for",
+      "reason": "The height of the turning point drawn against the angle is the sine wave.",
+      "conditions": "Even rotation.",
+      "source_ids": [
+        "trig-graphs"
+      ]
+    },
+    {
+      "id": "edge.465",
+      "from": "function.graph",
+      "to": "wave.sinusoid",
+      "type": "prerequisite_for",
+      "reason": "The wave is the graph of a function that repeats.",
+      "conditions": "Angles in radians.",
+      "source_ids": [
+        "trig-graphs"
+      ]
+    },
+    {
+      "id": "edge.466",
+      "from": "geometry.pythagoras",
+      "to": "angle.identities",
+      "type": "prerequisite_for",
+      "reason": "It gives sin² + cos² = 1 on the unit circle.",
+      "conditions": "Radius 1.",
+      "source_ids": [
+        "trig-identities"
+      ]
+    },
+    {
+      "id": "edge.467",
+      "from": "angle.unit-circle",
+      "to": "angle.identities",
+      "type": "prerequisite_for",
+      "reason": "The identities follow from points on the circle.",
+      "conditions": "All angles.",
+      "source_ids": [
+        "trig-identities"
+      ]
+    },
+    {
+      "id": "edge.468",
+      "from": "ode.equation",
+      "to": "ode.characteristic",
+      "type": "prerequisite_for",
+      "reason": "A trial function turns the differential equation into an algebraic one.",
+      "conditions": "Linear, constant coefficients.",
+      "source_ids": [
+        "calc3-second-order"
+      ]
+    },
+    {
+      "id": "edge.469",
+      "from": "ode.characteristic",
+      "to": "ode.damping-cases",
+      "type": "prerequisite_for",
+      "reason": "The type of its roots decides the kind of motion.",
+      "conditions": "Positive m and k.",
+      "source_ids": [
+        "calc3-second-order"
+      ]
+    },
+    {
+      "id": "edge.470",
+      "from": "wave.sinusoid",
+      "to": "ode.damping-cases",
+      "type": "prerequisite_for",
+      "reason": "Imaginary roots give sine and cosine.",
+      "conditions": "Weak damping.",
+      "source_ids": [
+        "calc3-second-order"
+      ]
+    },
+    {
+      "id": "edge.471",
+      "from": "ode.steady-state",
+      "to": "ode.particular-solution",
+      "type": "prerequisite_for",
+      "reason": "The steady state is the part that does not die out.",
+      "conditions": "Damping is there.",
+      "source_ids": [
+        "calc3-second-order"
+      ]
+    },
+    {
+      "id": "edge.472",
+      "from": "ode.initial-value",
+      "to": "ode.boundary-value",
+      "type": "distinguishes_from",
+      "reason": "One has its conditions at one point, the other at two.",
+      "conditions": "Second-order equation.",
+      "source_ids": [
+        "calc3-second-order"
+      ]
+    },
+    {
+      "id": "edge.473",
+      "from": "force.second-law",
+      "to": "oscillation.simple-harmonic",
+      "type": "prerequisite_for",
+      "reason": "Newton’s law with the force of a spring gives the equation of motion.",
+      "conditions": "F = −kx.",
+      "source_ids": [
+        "physics-oscillations"
+      ]
+    },
+    {
+      "id": "edge.474",
+      "from": "ode.characteristic",
+      "to": "oscillation.simple-harmonic",
+      "type": "prerequisite_for",
+      "reason": "Its imaginary roots give a pure swing.",
+      "conditions": "No damping.",
+      "source_ids": [
+        "physics-oscillations",
+        "calc3-second-order"
+      ]
+    },
+    {
+      "id": "edge.475",
+      "from": "oscillation.simple-harmonic",
+      "to": "oscillation.period",
+      "type": "prerequisite_for",
+      "reason": "The period follows from k and m.",
+      "conditions": "Small amplitudes for a pendulum.",
+      "source_ids": [
+        "physics-oscillations"
+      ]
+    },
+    {
+      "id": "edge.476",
+      "from": "oscillation.period",
+      "to": "oscillation.resonance",
+      "type": "prerequisite_for",
+      "reason": "Resonance happens at the natural frequency.",
+      "conditions": "Weak damping.",
+      "source_ids": [
+        "physics-oscillations"
+      ]
+    },
+    {
+      "id": "edge.477",
+      "from": "ode.particular-solution",
+      "to": "oscillation.resonance",
+      "type": "prerequisite_for",
+      "reason": "The steady state gets large when the push comes at the natural frequency.",
+      "conditions": "Weak damping.",
+      "source_ids": [
+        "physics-oscillations"
+      ]
+    },
+    {
+      "id": "edge.478",
+      "from": "wave.sinusoid",
+      "to": "wave.travelling",
+      "type": "prerequisite_for",
+      "reason": "The simplest wave has the form of a sine.",
+      "conditions": "One frequency.",
+      "source_ids": [
+        "physics-waves"
+      ]
+    },
+    {
+      "id": "edge.479",
+      "from": "wave.travelling",
+      "to": "wave.standing",
+      "type": "prerequisite_for",
+      "reason": "Two of them in opposite directions make a standing wave.",
+      "conditions": "Equal frequency and height.",
+      "source_ids": [
+        "physics-waves"
+      ]
+    },
+    {
+      "id": "edge.480",
+      "from": "ode.boundary-value",
+      "to": "wave.standing",
+      "type": "relates_to",
+      "reason": "The fixed ends allow only certain wavelengths.",
+      "conditions": "String fixed at both ends.",
+      "source_ids": [
+        "physics-waves"
+      ]
+    },
+    {
+      "id": "edge.481",
+      "from": "body.plane-motion",
+      "to": "mechanism.mobility",
+      "type": "prerequisite_for",
+      "reason": "A free body in a plane has three ways to move.",
+      "conditions": "Plane mechanism.",
+      "source_ids": [
+        "arizona-mechanisms"
+      ]
+    },
+    {
+      "id": "edge.482",
+      "from": "mechanism.link-joint",
+      "to": "mechanism.mobility",
+      "type": "prerequisite_for",
+      "reason": "The formula counts links and joints.",
+      "conditions": "No special lengths.",
+      "source_ids": [
+        "arizona-mechanisms",
+        "sommer-mobility"
+      ]
+    },
+    {
+      "id": "edge.483",
+      "from": "mechanism.grashof",
+      "to": "mechanism.inversion",
+      "type": "prerequisite_for",
+      "reason": "If it holds, the fixed link decides which links turn fully.",
+      "conditions": "Four-bar.",
+      "source_ids": [
+        "arizona-mechanisms"
+      ]
+    },
+    {
+      "id": "edge.484",
+      "from": "mechanism.link-joint",
+      "to": "mechanism.inversion",
+      "type": "prerequisite_for",
+      "reason": "Another link takes the part of the frame.",
+      "conditions": "Same lengths.",
+      "source_ids": [
+        "arizona-mechanisms"
+      ]
+    },
+    {
+      "id": "edge.485",
+      "from": "body.plane-motion",
+      "to": "mechanism.relative-velocity",
+      "type": "prerequisite_for",
+      "reason": "A rigid link moves as a shift plus a rotation.",
+      "conditions": "Rigid link.",
+      "source_ids": [
+        "sathyabama-velocity"
+      ]
+    },
+    {
+      "id": "edge.486",
+      "from": "body.instantaneous-centre",
+      "to": "mechanism.kennedy",
+      "type": "prerequisite_for",
+      "reason": "The theorem finds hidden centres from known ones.",
+      "conditions": "Plane motion.",
+      "source_ids": [
+        "vssut-machines"
+      ]
+    },
+    {
+      "id": "edge.487",
+      "from": "motion.acceleration",
+      "to": "mechanism.acceleration-parts",
+      "type": "prerequisite_for",
+      "reason": "One part changes the direction, the other the size of the velocity.",
+      "conditions": "Motion on a circle.",
+      "source_ids": [
+        "sathyabama-velocity"
+      ]
+    },
+    {
+      "id": "edge.488",
+      "from": "mechanism.acceleration-parts",
+      "to": "mechanism.coriolis",
+      "type": "distinguishes_from",
+      "reason": "The Coriolis part needs a sliding motion as well.",
+      "conditions": "Turning link.",
+      "source_ids": [
+        "sathyabama-velocity"
+      ]
+    },
+    {
+      "id": "edge.489",
+      "from": "mechanism.relative-velocity",
+      "to": "mechanism.slider-crank-motion",
+      "type": "prerequisite_for",
+      "reason": "It links the crank pin with the piston.",
+      "conditions": "Rigid rod.",
+      "source_ids": [
+        "sathyabama-velocity"
+      ]
+    },
+    {
+      "id": "edge.490",
+      "from": "mechanism.acceleration-parts",
+      "to": "mechanism.slider-crank-motion",
+      "type": "prerequisite_for",
+      "reason": "They give the acceleration of the piston.",
+      "conditions": "Even rotation of the crank.",
+      "source_ids": [
+        "sathyabama-velocity"
       ]
     }
   ]

@@ -1,0 +1,84 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What do a swing, a guitar string and a bridge have in common?
+
+They all have a place of rest. If you move them away from it, something pulls them back. And they have mass, so they overshoot. This is an **oscillation**.
+
+<Ask id="P02-06.q01" />
+
+The simplest case: the force that pulls back grows in step with the displacement, F = −kx. Then the motion is a pure sine wave. It is called **simple harmonic motion**:
+
+<Math tex={String.raw`x=A\cos(\omega t+\varphi)\qquad\omega=\sqrt{\frac km}\qquad T=\frac{2\pi}{\omega}=2\pi\sqrt{\frac mk}`} display={true}/>
+
+A stiffer spring makes it faster. A larger mass makes it slower. Four times the mass doubles the period.
+
+**The period does not depend on the amplitude.** A large swing has a longer way, but the force is also larger. Both effects cancel. That is why clocks use oscillations.
+
+<Ask id="P02-06.q02" />
+
+### Where is it fastest?
+
+- In the **middle**: the speed is largest, v = Aω, and the acceleration is zero.
+- At the **ends**: the speed is zero, and the acceleration is largest, a = Aω².
+
+The energy changes its form all the time: ½kx² in the spring and ½mv² in the motion. The sum stays ½kA². So twice the amplitude means **four times the energy**.
+
+<Ask id="P02-06.q03" />
+
+### And a pendulum?
+
+Here gravity pulls back. For small angles, sin θ ≈ θ, and you get
+
+<Math tex={String.raw`T=2\pi\sqrt{\frac Lg}`} display={true}/>
+
+The mass is not in it. A heavy and a light child swing with the same period. For angles above about 15° the formula gets worse.
+
+### Why can a small push do so much?
+
+Real oscillations fade, because friction takes energy. But push a swing once per swing, at the right moment, and it goes higher and higher. A push at the **natural frequency** gives **resonance**. Little damping makes the peak high and narrow. Bridges, shafts and buildings must stay away from it.
+
+### How does an oscillation travel?
+
+Shake one end of a rope. The next piece follows a little later, then the next one. A **wave** runs along. The rope itself only moves up and down. **A wave carries energy, not matter.**
+
+- **Transverse**: the motion is across the direction of travel, as on a rope.
+- **Longitudinal**: the motion is along it, as in sound.
+
+During one period T, the wave moves on by one **wavelength** λ:
+
+<Math tex={String.raw`v=\frac\lambda T=\lambda f`} display={true}/>
+
+<Ask id="P02-06.q04" />
+
+**What sets the speed?** Always the same idea: v = √(stiffness/inertia). For a string with the tension F and the mass per length μ, v = √(F/μ). In a fluid, v = √(K/ρ). Sound in air at 20 °C runs at 343 m/s. The source sets f, the medium sets v, and λ follows.
+
+### What happens when two waves meet?
+
+They simply add up. Crest on crest gives more, crest on valley gives less. They can even cancel.
+
+Two equal waves in opposite directions make a **standing wave**. Some points never move: the **nodes**. A string that is fixed at both ends must have a node at each end. So only whole numbers of half waves fit:
+
+<Math tex={String.raw`L=n\,\frac\lambda2\qquad f_n=\frac{nv}{2L}`} display={true}/>
+
+<Explore id="P02-06" />
+
+<Ask id="P02-06.q05" />
+
+The lowest one is the **fundamental**, the others are overtones. Together they give a guitar its sound. In the same way, a turbine blade or a pipe has its own natural frequencies.
+
+### Worked engineering example
+
+A machine of 200 kg stands on four springs. They sink by 4 mm under its weight. What is its natural frequency? Is a motor with 1500 rev/min a danger?
+
+1. **Stiffness:** k = mg/δ = 200 × 9.81/0.004 = 490 000 N/m.
+2. **Angular frequency:** ω = √(490 000/200) = √2450 = 49.5 rad/s.
+3. **Frequency:** f = 49.5/2π = **7.9 Hz**.
+4. **Motor:** 1500/60 = 25 Hz. This is three times as high, so there is no resonance while it runs.
+
+**But:** when the motor starts, it passes 7.9 Hz at 470 rev/min. The machine shakes for a moment. So go through this speed quickly.
+
+**Short cut:** the mass cancels, ω = √(g/δ). You only need the sink of the spring!
+
+For more, see OpenStax on [oscillations](https://openstax.org/books/university-physics-volume-1/pages/15-summary) and [waves](https://openstax.org/books/university-physics-volume-1/pages/16-summary).

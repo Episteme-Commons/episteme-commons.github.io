@@ -1,0 +1,96 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why do things swing?
+
+Pull a weight on a spring and let go. The spring pulls it back. But when it reaches the middle, it is fast, so it shoots past. Then the spring pulls the other way.
+
+Newton's law describes this. The force of the spring is −ky, a damper adds −by′, and mass times acceleration is my″:
+
+<Math tex={String.raw`my''+by'+ky=0`} display={true}/>
+
+The highest derivative is the second one. So this is a **second-order** equation.
+
+<Ask id="M03-09.q01" />
+
+**Two starting values** are needed now: where the weight starts, and how fast.
+
+### How do you solve it?
+
+A function is needed whose derivatives look like the function itself. The exponential function e^(rt) does that. Its derivatives are re^(rt) and r²e^(rt). Put it in and divide by e^(rt):
+
+<Math tex={String.raw`mr^2+br+k=0`} display={true}/>
+
+This is the **characteristic equation**. A differential equation has become a simple quadratic equation!
+
+Solve it. In general you get two roots r₁ and r₂, and the solution is
+
+<Math tex={String.raw`y=C_1e^{r_1t}+C_2e^{r_2t}`} display={true}/>
+
+The two starting values fix C₁ and C₂.
+
+<Ask id="M03-09.q02" />
+
+### What do the roots tell you?
+
+Everything depends on what stands under the root: b² − 4mk.
+
+| b² − 4mk | Roots | Solution | Motion |
+| --- | --- | --- | --- |
+| positive | two real ones | C₁e^(r₁t) + C₂e^(r₂t) | creeps back, **overdamped** |
+| zero | one, twice | (C₁ + C₂t)e^(rt) | fastest return without swinging, **critical** |
+| negative | α ± iβ | e^(αt)(C₁cos βt + C₂sin βt) | swings and fades, **underdamped** |
+
+**Why do sine and cosine appear?** A negative number under the root gives i, with i² = −1. And e^(iβt) = cos βt + i sin βt. For you this means: the real part α tells how fast it fades, and the other part β how fast it swings.
+
+<Ask id="M03-09.q03" />
+
+<Explore id="M03-09" />
+
+<Ask id="M03-09.q04" />
+
+**Without damping** (b = 0) it never stops: y = C₁cos ωt + C₂sin ωt, with ω = √(k/m).
+
+### What if something pushes from outside?
+
+Then the right side is not zero:
+
+<Math tex={String.raw`my''+by'+ky=F(t)`} display={true}/>
+
+The solution has two parts:
+
+1. **The free part**: the solution with zero on the right. With damping, it dies out. It is called **transient**.
+2. **One particular solution** for the force. It stays. This is the **steady state**.
+
+Find the particular solution with a guess of the same type as the force:
+
+| Force | Guess |
+| --- | --- |
+| constant | A |
+| line ct | At + B |
+| e^(pt) | Ae^(pt) |
+| sin ωt or cos ωt | A cos ωt + B sin ωt |
+
+If the guess is already part of the free solution, multiply it by t. **Then the answer grows without end.** This is resonance.
+
+<Ask id="M03-09.q05" />
+
+### And if the conditions stand at two ends?
+
+A beam is held at x = 0 and at x = L. Then you know y at two places, not y and y′ at one. This is a **boundary value problem**. It can have one solution, none or endlessly many. For y″ + λy = 0 with y = 0 at both ends, something interesting happens: only certain values of λ give a solution that is not zero. That is why a string has fixed notes and a column a fixed buckling load.
+
+### Worked engineering example
+
+A door closer: m = 1 kg, b = 2 N·s/m, k = 5 N/m. It is pushed with a constant force of 10 N and starts at rest at y = 0. Find y(t).
+
+1. **Characteristic equation:** r² + 2r + 5 = 0, so r = −1 ± 2i.
+2. **Free part:** e^(−t)(C₁cos 2t + C₂sin 2t).
+3. **Particular solution:** guess A. Then 5A = 10, so A = 2.
+4. **Start at 0:** 2 + C₁ = 0, so C₁ = −2.
+5. **Start at rest:** y′(0) = −C₁ + 2C₂ = 0, so C₂ = −1.
+6. **Result:** y = 2 − e^(−t)(2 cos 2t + sin 2t).
+
+**Check:** for large t, y goes to 2 = F/k. After about 1.6 s (half a swing) it overshoots to 2.4 m. To avoid this, b must be at least 2√(mk) = 4.5 N·s/m.
+
+For more, see OpenStax on [second-order equations](https://openstax.org/books/calculus-volume-3/pages/7-key-concepts).

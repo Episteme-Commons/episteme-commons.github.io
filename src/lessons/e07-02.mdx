@@ -1,0 +1,86 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How fast is a piston?
+
+The crank of an engine turns evenly. But the piston stops at the top, races down, stops at the bottom and races up. At 3000 rev/min this happens 50 times in a second. How fast is it, and which forces does that need?
+
+### How does a turning link move?
+
+A point at the distance r from a fixed pin moves on a circle:
+
+- **Velocity:** v = ωr, at a right angle to the link.
+- **Normal acceleration:** a_n = ω²r = v²/r, always **towards the pin**. It is there even at constant speed, because the direction changes.
+- **Tangential acceleration:** a_t = αr, along the path. It is there only if ω changes.
+
+<Ask id="E07-02.q01" />
+
+### And if no point is fixed?
+
+Take two points A and B on the same rigid link. The distance between them stays the same. So B can only turn around A:
+
+<Math tex={String.raw`\vec v_B=\vec v_A+\vec v_{BA}\qquad v_{BA}=\omega\cdot AB`} display={true}/>
+
+The part v_BA stands at a **right angle to AB**. For most mechanisms this is enough: you know v_A fully, and you know the direction of v_B. Draw the triangle, and you have the rest.
+
+<Ask id="E07-02.q02" />
+
+The acceleration works in the same way, but v_BA now has two parts: ω²·AB from B towards A, and α·AB at a right angle to AB.
+
+### Is there a shorter way?
+
+At each moment, a moving link turns around one point that is at rest: the **instantaneous centre**. You find it where the lines at right angles to two velocities meet. Then v = ω × distance for every point of the link.
+
+Any two links have such a centre. So n links have
+
+<Math tex={String.raw`N=\frac{n(n-1)}2`} display={true}/>
+
+of them. A four-bar has 6. Four are the pins. You find the other two with the **theorem of Kennedy**: the three centres of any three links lie on one line.
+
+- **Pin:** the centre is the pin.
+- **Rolling without slipping:** it is the point of contact.
+- **Slide:** it is infinitely far away, at a right angle to the slide.
+
+<Ask id="E07-02.q03" />
+
+### The piston, in numbers
+
+Crank r, rod l, and n = l/r. θ is the angle from the top. For n of about 3 or more, these are very good:
+
+<Math tex={String.raw`v\approx r\omega\left(\sin\theta+\frac{\sin2\theta}{2n}\right)\qquad a\approx r\omega^2\left(\cos\theta+\frac{\cos2\theta}n\right)`} display={true}/>
+
+- **At the top**, a = rω²(1 + 1/n). This is the largest value.
+- **At the bottom**, a = rω²(1 − 1/n) in size. The rod makes the difference.
+- **Twice the speed gives four times the acceleration**, and four times the load on the rod.
+
+<Explore id="E07-02" />
+
+<Ask id="E07-02.q04" />
+
+### What if something slides on a turning link?
+
+You walk outwards on a turning disc. You get to places that move faster and faster, so something must push you sideways. This is the **Coriolis acceleration**:
+
+<Math tex={String.raw`a_C=2\,\omega\,v_{rel}`} display={true}/>
+
+It is there only if a point **slides along a link that turns**. To get its direction, turn v_rel by 90° in the sense of ω. You need it for quick returns with a slotted bar, but not for a normal piston engine, because its cylinder does not turn.
+
+<Ask id="E07-02.q05" />
+
+### Worked engineering example
+
+An engine has a crank of 50 mm and a rod of 150 mm. It runs at 3000 rev/min. The piston has 0.5 kg. Find its acceleration at the top and the force that this needs. How fast is the piston when the crank stands at 90°?
+
+1. **Angular velocity:** ω = 3000 × 2π/60 = 314 rad/s.
+2. **Ratio:** n = 150/50 = 3.
+3. **rω²** = 0.05 × 314² = 4930 m/s².
+4. **At the top:** a = 4930 × (1 + 1/3) = **6580 m/s²**. This is 670 times g.
+5. **Force:** 0.5 × 6580 = **3.3 kN**, the weight of 335 kg, pulling on a rod.
+6. **At 90°:** v = rω × (1 + 0) = 0.05 × 314 = **15.7 m/s**.
+
+**Check with the instantaneous centre:** at 90°, the crank pin and the piston move in the same direction. The two lines at right angles never meet, so the centre is infinitely far away. The rod does not turn at this moment, and both ends have the same speed. It fits.
+
+**Lesson for design:** the load grows with ω². This is why fast engines have short strokes and light pistons.
+
+For more, see the notes on [velocity and acceleration diagrams](https://www.sathyabama.ac.in/sites/default/files/course-material/2020-10/UNIT-II.pdf).
