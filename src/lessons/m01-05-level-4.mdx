@@ -1,0 +1,49 @@
+---
+minutes: 45
+goals:
+  - Find solutions in steps and judge them.
+  - Prove that a limit holds everywhere.
+  - See when a system is weak.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Solutions in steps
+
+Newton's idea: follow the slope down to zero, and repeat.
+
+<Math tex={String.raw`x_{new}=x-\frac{f(x)}{f'(x)}`} display={true}/>
+
+<Ask id="M01-05.q56" />
+
+Near the solution, the number of right digits doubles in each step. Far away, it can jump off. So start with a drawing.
+
+<Diagram draw="plot" args={{f:'x*x-5 / 6*(x-3)+4',names:'x² − 5 / slope at 3',xmin:'0',xmax:'4',ymin:'-6',ymax:'12',xl:'x',yl:'f'}} />
+
+### Proof, not samples
+
+<Ask id="M01-05.q57" />
+
+Good proofs of a limit are short:
+
+- the function only rises, so the end point is the worst case
+- it is a sum of squares, so it is never negative
+- it is a parabola, so check the top and both ends
+
+### Weak systems
+
+x + y = 2 and x + 1.001y = 2.001 has the solution (1, 1). Change 2.001 into 2.002, and it becomes (0, 2). The lines are nearly parallel, so a tiny error moves the crossing far away. Such a system is called **ill-conditioned**. No better calculator helps; you need other measurements.
+
+### Too many equations
+
+With more readings than unknowns, no exact solution exists. Take the one with the smallest sum of squared errors.
+
+### Interview questions
+
+Answer aloud first.
+
+- Why has a cubic equation always a real solution? <br/>**Idea:** it goes from −∞ to +∞ without a jump.
+- What does a negative D mean in a real design? <br/>**Idea:** the wish cannot be met; the curves do not meet.
+- How would you solve 10⁶ equations? <br/>**Idea:** in steps, and use that most factors are zero.
+- What do you test first in a computed solution? <br/>**Idea:** put it back into the equations.

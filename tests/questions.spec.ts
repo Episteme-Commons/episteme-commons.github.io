@@ -30,7 +30,7 @@ async function clean(page:Page){
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 }
 test('in-lesson question: names the slip, allows a retry, then new numbers',async({page})=>{
- await page.goto('/learn/m01-01/');await expect(page.locator('.ask .q')).toHaveCount(5);
+ await page.goto('/learn/m01-01/');await expect(page.locator('.ask .q')).toHaveCount(12);
  const ask=page.locator('.ask').nth(1),prompt=ask.locator('.q-prompt');
  const [a,b,c]=(await prompt.innerText()).match(/\d+/g)!.map(Number);
  await ask.getByRole('button',{name:'Check'}).click();await expect(ask.getByRole('status')).toHaveText('Type a number first.');
@@ -114,13 +114,13 @@ test('exam draws evenly from completed topics and submits itself',async({page})=
  await expect(page.locator('[data-result] h1')).toHaveText('3 out of 300');await expect(page.locator('[data-announce]')).toContainText('Time ran out');
 });
 test('closing set survives a reload; earlier studied marks are kept and can be reopened',async({page})=>{
- await complete(page,['M01-01']);await page.goto('/learn/m01-01/close/');await expect(page.locator('[data-standing]')).toContainText('still counts as completed');
- await page.getByRole('button',{name:'Start'}).click();const items=(await record(page)).closings['M01-01'].active.items;
+ await complete(page,['F00-02']);await page.goto('/learn/f00-02/close/');await expect(page.locator('[data-standing]')).toContainText('still counts as completed');
+ await page.getByRole('button',{name:'Start'}).click();const items=(await record(page)).closings['F00-02'].active.items;
  await fill(page,items[0],'right',false);await page.locator('[data-next]').click();await page.reload();
  await expect(page.locator('.q-head')).toHaveText('Question 2 of 10');await expect(page.locator('[data-answered]')).toHaveText('1 of 10 answered');
  await page.getByRole('button',{name:'Submit'}).click();await page.getByRole('button',{name:'Submit now'}).click();
- await expect(page.locator('[data-summary]')).toContainText('stays completed');expect((await study(page)).completed).toEqual(['M01-01']);
- await page.goto('/learn/m01-01/#oral');await page.getByRole('button',{name:'Reopen topic'}).click();
+ await expect(page.locator('[data-summary]')).toContainText('stays completed');expect((await study(page)).completed).toEqual(['F00-02']);
+ await page.goto('/learn/f00-02/#oral');await page.getByRole('button',{name:'Reopen topic'}).click();
  await expect(page.locator('[data-study-feedback]')).toContainText('Topic reopened');expect((await study(page)).completed).toEqual([]);
 });
 test('unreadable question record is kept and a set still works',async({page})=>{

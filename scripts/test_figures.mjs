@@ -1,3 +1,4 @@
+import {stripsSum,slopeAt,gradAt} from '../src/lib/maths.mjs';
 import {throwPlan,crashPlan,pullPlan,spinPlan,loopPlan,waveAt} from '../src/lib/move.mjs';
 import {barPlan,pistonPlan,planetPlan,camAt,rotorPlan,shakeAt} from '../src/lib/mech.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
@@ -292,4 +293,12 @@ test('motion figures: throws, hits, ropes, spin, loops and standing waves',()=>{
   const l=loopPlan({h:5,R:2});assert.ok(l.through);near(l.need,5);assert.ok(!loopPlan({h:4.9,R:2}).through);
   for(const x of [0,1/3,2/3,1])near(waveAt(x,{loops:3}),0);
   near(waveAt(0,{loops:2,ends:'pipe'}),0);near(Math.abs(waveAt(1,{loops:2,ends:'pipe'})),1);
+});
+test('maths figures: strips, slopes and gradients match exact values',()=>{
+ const near=(a,b,t=1e-6)=>assert.ok(Math.abs(a-b)<t,`${a} is not ${b}`);
+ const S={f:'x*x',a:0,b:2,n:4};
+ near(stripsSum({...S,how:'left'}),1.75);near(stripsSum({...S,how:'right'}),3.75);
+ near(stripsSum({...S,how:'mid'}),2.625);near(stripsSum({...S,how:'trap'}),2.75);
+ near(slopeAt('x*x*x-4*x',2),8,1e-5);near(slopeAt('sqrt(x)',4),.25,1e-5);
+ const g=gradAt('x*x*y+3*y',1,2);near(g[0],4,1e-5);near(g[1],4,1e-5);
 });

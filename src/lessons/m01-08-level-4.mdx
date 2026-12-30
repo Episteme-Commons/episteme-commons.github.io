@@ -1,0 +1,49 @@
+---
+minutes: 45
+goals:
+  - Explain what an endless sum means.
+  - Know when series fail.
+  - Use series in finance and physics.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What does "endless sum" mean?
+
+<Ask id="M01-08.q57" />
+
+Nobody adds endlessly many terms. The sum is **defined** as the limit of the partial sums. If there is no limit, there is no sum.
+
+### Tests
+
+- **Ratio:** |next term/term| → below 1: it converges. Above 1: it does not.
+- **Compare:** with 1/n² (converges) or 1/n (does not).
+- **Area:** compare with the area below a curve.
+
+<Diagram draw="strips" args={{f:'1/x',a:'1',b:'6',n:'5',how:'left',xmin:'0',xmax:'7',ymin:'0',ymax:'1.2',xl:'n',yl:'1/n'}} />
+
+The strips 1, ½, ⅓ … lie above the curve 1/x. Its area grows like ln n without a limit, so the sum does, too.
+
+### Where does a series end?
+
+1/(1 + x²) is smooth for all x. But its series 1 − x² + x⁴ − … works only for |x| &lt; 1. The reason lies in the complex numbers: at x = i, the function has a pole.
+
+### Small corrections in good clocks
+
+<Ask id="M01-08.q56" />
+
+This is why clocks use small swings, and why Huygens looked for a better path than a circle.
+
+### Money
+
+A payment in n years is worth K/(1 + i)ⁿ today. Equal payments for ever are worth K/i. With 1000 € per year and 4%: **25 000 €**.
+
+### Interview questions
+
+Answer aloud first.
+
+- Why do engineers love the first term? <br/>**Idea:** it is linear, so effects can be added.
+- Does a series that converges always help? <br/>**Idea:** no; it can be slow or lose digits.
+- Why has sin x only odd powers? <br/>**Idea:** symmetry.
+- Your simulation gives 10.0, 10.8 and 11.0 for finer and finer meshes. What is the true value? <br/>**Idea:** the differences shrink by 4, so about 11.07.

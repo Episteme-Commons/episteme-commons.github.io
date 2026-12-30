@@ -48,7 +48,7 @@ test('review one card at a time by lesson, use journal jump and progress',async(
  await expect(page.locator('#journal h2')).toBeInViewport();
 });
 test('study steps keyboard access, disclosure, history and mobile accessibility',async({page})=>{
- await page.setViewportSize({width:375,height:812});await page.goto('/learn/m01-02/');
+ await page.setViewportSize({width:375,height:812});await page.goto('/learn/f00-03/');
  await page.getByRole('link',{name:'Practice',exact:true}).press('Enter');
  await expect(page.locator('#exercises')).toBeVisible();
  for(const step of ['Practice','Recall','Interview']){
@@ -57,7 +57,7 @@ test('study steps keyboard access, disclosure, history and mobile accessibility'
   expect(report.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
  }
  await page.goBack();await expect(page.locator('#recall')).toBeVisible();
- await page.getByRole('link',{name:'Log a mistake'}).click();await expect(page.locator('#journal-lesson')).toHaveValue('M01-02');
+ await page.getByRole('link',{name:'Log a mistake'}).click();await expect(page.locator('#journal-lesson')).toHaveValue('F00-03');
 });
 test('an assumed sensor bias changes the inference while both readings stay fixed',async({page})=>{
  await page.goto('/');

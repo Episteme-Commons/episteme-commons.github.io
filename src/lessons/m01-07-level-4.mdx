@@ -1,0 +1,49 @@
+---
+minutes: 45
+goals:
+  - Explain where e comes from.
+  - Know the end of each growth.
+  - Tell laws of decay apart.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why e?
+
+<Ask id="M01-07.q56" />
+
+The slope of aˣ is aˣ·ln a. For a = e, the factor is 1. So e^(kt) is the natural solution of dy/dt = k·y.
+
+A second way: interest in smaller and smaller parts. (1 + 1/n)ⁿ goes to e.
+
+### No growth is endless
+
+Food, space or customers get short. Then the growth rate falls with the size:
+
+<Math tex={String.raw`\frac{dN}{dt}=k\,N\left(1-\frac NK\right)`} display={true}/>
+
+<Diagram draw="plot" args={{f:'100/(1+99*exp(0-x)) / exp(x)',names:'limited / free',xmin:'0',xmax:'10',ymin:'0',ymax:'120',xl:'time',yl:'N'}} />
+
+At the start, both curves look the same. So early data cannot tell you where the limit is.
+
+### Speed-up tests
+
+<Ask id="M01-07.q57" />
+
+The better law is Arrhenius: rate = A·e^(−E/(R·T)) with T in K. The "factor 2 for 10 °C" is only a local rule. It fails if at high temperature a new kind of damage starts.
+
+### Logs in nature and technology
+
+- information: a rare event tells more; bits = log₂(1/p)
+- entropy: S = k·ln W turns products of possibilities into sums
+- sorting n names needs about n·log₂ n steps
+
+### Interview questions
+
+Answer aloud first.
+
+- Why does a decay never reach zero, but the last atom does decay? <br/>**Idea:** the law is about a mean of many.
+- How do you find τ from noisy data? <br/>**Idea:** ln y against t, fit a line, trust the early points more.
+- 2% growth of energy use for 1000 years: possible? <br/>**Idea:** a factor of 4·10⁸. No.
+- Why does ln appear in ideal gas work? <br/>**Idea:** the sum of dV/V.

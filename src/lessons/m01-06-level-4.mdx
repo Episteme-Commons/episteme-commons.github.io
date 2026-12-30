@@ -1,0 +1,49 @@
+---
+minutes: 45
+goals:
+  - Estimate unknown things in steps.
+  - Find powers from units.
+  - Work with chains of roots.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Fermi's way
+
+How many litres of water does a town of 200 000 people need per day? Nobody tells you, but you can say:
+
+- one person: between 50 and 300 litres, so about 120
+- industry and losses: about the same again
+- total: 200 000 × 240 ≈ **5·10⁷ L**
+
+If you know only limits, take the **geometric** mean: √(50 × 300) = 122. Errors of the single steps partly cancel.
+
+<Diagram draw="axis" args={{min:'1',max:'3',spans:'1.7 2.48 50 to 300',dots:'2.09 122'}} />
+
+(The line shows powers of ten. The geometric mean is the middle.)
+
+### Powers from units
+
+<Ask id="M01-06.q56" />
+
+List what can play a role. Write the units. Solve for the powers.
+
+### Chains
+
+<Ask id="M01-06.q57" />
+
+A chain that never ends can still have a value. x = √(2 + √(2 + …)) means x = √(2 + x). So x² − x − 2 = 0 and x = 2.
+
+### What is 0⁰?
+
+x⁰ = 1 for all x > 0, but 0ˣ = 0 for all x > 0. Both cannot be continued at the same time. In series, one sets it to 1; as a limit, it stays open.
+
+### Interview questions
+
+Answer aloud first.
+
+- How many piano tuners work in a big city? <br/>**Idea:** people → pianos → tunings per year → hours.
+- Why do we use powers of ten and not long numbers? <br/>**Idea:** size and precision are seen at once.
+- Why is x⁰ = 1? <br/>**Idea:** xᵃ/xᵃ must be 1 and also xᵃ⁻ᵃ.
+- Your estimate is wrong by a factor of 3. Is it useless? <br/>**Idea:** no, if the choice changes only at a factor of 10.

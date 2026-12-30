@@ -1,0 +1,44 @@
+---
+minutes: 50
+goals:
+  - Combine several scaling laws.
+  - Work with the part that does not change.
+  - Use base rates and weighted means.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Length, area, volume
+
+For bodies of the same shape: A ~ L², V ~ L³. So A ~ V^(2/3).
+
+<Ask id="M01-03.q44" />
+
+<Diagram draw="plot" args={{f:'x*x / x*x*x',names:'area / volume',xmin:'0',xmax:'2.2',ymin:'0',ymax:'10',xl:'length factor',yl:'growth'}} />
+
+Volume always wins for large bodies. This is behind many facts of nature.
+
+<Ask id="M01-03.q45" />
+
+### Several factors at once
+
+If P ~ d²·v³, multiply the single factors. With 1.4 times d and 0.9 times v: 1.96 × 0.729 = 1.43.
+
+If the result shall stay the same, solve for the unknown factor. Q²/d⁵ = constant gives d ~ Q^0.4.
+
+### Follow what stays
+
+**Example 1.** 60 kg of wet sand has 10% water. It dries to 4% water. The dry sand stays: 54 kg = 96% of the new mass. New mass: **56.25 kg**. Water lost: 3.75 kg.
+
+### Hits and false alarms
+
+Count people, not percentages.
+
+**Example 2.** 2% of all parts have a crack. A test finds 90% of them, and gives a false alarm for 5% of the good ones. Of 1000 parts: 20 cracked → 18 found; 980 good → 49 alarms. An alarm is true in 18/67 = **27%** of the cases.
+
+### GATE habits
+
+- Write the ratio "new : old" first. Constants cancel.
+- For small changes: Δy/y ≈ n·Δx/x.
+- For equal parts at different speeds, use the harmonic mean.

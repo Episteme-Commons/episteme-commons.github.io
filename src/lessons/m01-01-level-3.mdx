@@ -1,0 +1,50 @@
+---
+minutes: 50
+goals:
+  - Work with nested fractions, means and rates.
+  - Keep track of errors and digits.
+  - Use ranges and centres.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Ranges
+
+A range from p to q has the centre m = (p + q)/2 and the half width t = (q − p)/2:
+
+<Math tex={String.raw`p\le x\le q\quad\Leftrightarrow\quad |x-m|\le t`} display={true}/>
+
+<Ask id="M01-01.q44" />
+
+### Is a root rational?
+
+Write the number as a fraction in lowest terms. The root is rational only if top **and** bottom are squares.
+
+<Ask id="M01-01.q45" />
+
+### Rates and means
+
+If parts work side by side, their **rates** add:
+
+<Math tex={String.raw`\frac1T=\frac1{T_1}+\frac1{T_2}+\dots`} display={true}/>
+
+This holds for pumps, for resistors side by side and for a mean speed over equal ways.
+
+**Example 1.** One pump needs 4 h, one 12 h. Together: 1/4 + 1/12 = 1/3 per hour, so **3 h**.
+
+<Diagram draw="bars" args={{v:'4 / 12 / 3',names:'pump A / pump B / both',unit:'h',max:'14'}} />
+
+### How many digits?
+
+- In sums, the last known **place** counts.
+- In products, the number of **known digits** counts.
+- The difference of two nearly equal numbers loses digits.
+
+**Example 2.** 5.43 − 5.41 = 0.02, each ±0.005. The error is up to 0.01. So the result is only known to **50%**. Measure the difference directly instead.
+
+### GATE habits
+
+- Write units in each line.
+- Ratios of temperatures and pressures need a true zero (K, absolute pressure).
+- Round only at the end.

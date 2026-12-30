@@ -1,0 +1,48 @@
+---
+minutes: 50
+goals:
+  - Use series in real problems.
+  - Add more terms for a better estimate.
+  - Say how large the error is.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Things that come back
+
+<Ask id="M01-08.q44" />
+
+The same pattern: each time, a fixed share stays. Balls, light between two mirrors, a drug taken each day.
+
+**Example 1.** A filter keeps 70% of the dust in each pass. After 3 passes, 0.3³ = 2.7% is left.
+
+### Taylor series
+
+A function near x = 0 is a sum of powers:
+
+<Math tex={String.raw`f(x)=f(0)+f'(0)\,x+\frac{f''(0)}{2}x^2+\frac{f'''(0)}{6}x^3+\dots`} display={true}/>
+
+- eˣ = 1 + x + x²/2 + x³/6 + …
+- sin x = x − x³/6 + x⁵/120 − …
+- cos x = 1 − x²/2 + x⁴/24 − …
+
+<Diagram draw="plot" args={{f:'sin(57.2958*x) / x / x-x*x*x/6',names:'sin x / 1 term / 2 terms',xmin:'0',xmax:'3',ymin:'-1',ymax:'3',xl:'x in rad',yl:'y'}} />
+
+<Ask id="M01-08.q45" />
+
+### How large is the error?
+
+The first term that you leave out shows it.
+
+**Example 2.** sin 0.4 ≈ 0.4. Next term: 0.4³/6 = 0.011. So the error is about 2.7%.
+
+### Telescopes
+
+If each term is a difference, nearly all cancel. 1/(k(k + 2)) = ½·(1/k − 1/(k + 2)).
+
+### GATE habits
+
+- Limits 0/0: insert the first terms. (1 − cos x)/x² → ½.
+- Test |r| &lt; 1 before you use a/(1 − r).
+- For many small steps: (1 + x)ⁿ ≈ e^(nx).

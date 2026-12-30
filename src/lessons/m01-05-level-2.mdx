@@ -1,0 +1,57 @@
+---
+minutes: 50
+goals:
+  - Solve pairs of equations and simple quadratics.
+  - Solve inequalities and turn the sign when needed.
+  - Say how many solutions a system has.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A solution is a crossing
+
+Each equation with x and y is a line. The solution lies on both lines.
+
+<Diagram draw="plot" args={{f:'2*x / 6-x',names:'y = 2x / y = 6 − x',xmin:'0',xmax:'6',ymin:'0',ymax:'8',xl:'x',yl:'y'}} />
+
+2x = 6 − x gives x = 2 and y = 4.
+
+<Ask id="M01-05.q31" />
+
+Two ways to calculate:
+
+- **insert:** solve one equation for y, put it into the other one
+- **add:** multiply the equations so that one letter cancels
+
+### How many solutions?
+
+| Lines | Solutions |
+|---|---|
+| they cross | one |
+| parallel | none |
+| the same line | endlessly many |
+
+<Ask id="M01-05.q33" />
+
+### Quadratic equations
+
+<Math tex={String.raw`ax^2+bx+c=0:\quad x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}`} display={true}/>
+
+D = b² − 4ac decides: D > 0 two solutions, D = 0 one, D &lt; 0 none.
+
+**Example 1.** x² − 7x + 10 = 0. D = 49 − 40 = 9. x = (7 ± 3)/2 = **5 and 2**. Test: 5 + 2 = 7, 5 × 2 = 10.
+
+### Inequalities
+
+You may add and subtract as usual. But if you multiply or divide by a **negative** number, the sign turns around.
+
+<Ask id="M01-05.q32" />
+
+**Example 2.** 8 − 4x > 0 → −4x > −8 → x **&lt;** 2.
+
+### Common mistakes
+
+- Only one solution of a quadratic given.
+- Divided by x and lost x = 0.
+- Dropped a solution without saying why.

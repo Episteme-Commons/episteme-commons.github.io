@@ -1,0 +1,54 @@
+---
+minutes: 45
+goals:
+  - Tell rational from irrational numbers with reasons.
+  - Calculate with fractions, powers and brackets.
+  - Change units before you calculate.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where do numbers live?
+
+Each real number is one point on a line. Fractions fill it very densely, but there are gaps, such as √2.
+
+<Diagram draw="axis" args={{min:'0',max:'4',dots:'1.414 √2 / 2.5 5/2 / 3.1416 π'}} />
+
+- **rational:** a fraction of two whole numbers. Its decimals end or repeat.
+- **irrational:** all others. Their decimals never end and never repeat.
+
+<Ask id="M01-01.q31" />
+
+A repeating decimal becomes a fraction with a small trick. Let x = 0.4545… Then 100x = 45.4545…, so 99x = 45 and x = 45/99 = **5/11**.
+
+### Which step comes first?
+
+1. brackets, and all above or below a fraction bar
+2. powers and roots
+3. × and ÷, from left to right
+4. + and −, from left to right
+
+<Ask id="M01-01.q32" />
+
+**Example 1.** 20 − 3 × 2³ ÷ 4 = 20 − 3 × 8 ÷ 4 = 20 − 6 = **14**.
+
+### Distance
+
+|x| is the distance from zero. |x − y| is the distance between x and y. So |x − 25| ≤ 0.1 means: x lies at most 0.1 away from 25.
+
+### Units first
+
+A quantity is a number **and** a unit. Treat units like letters: they multiply and cancel.
+
+<Math tex={String.raw`54\,\frac{\text{km}}{\text h}=54\cdot\frac{1000\ \text m}{3600\ \text s}=15\,\frac{\text m}{\text s}`} display={true}/>
+
+For areas and volumes, the factor counts two or three times: 1 m² = 10⁶ mm², 1 m³ = 1000 L.
+
+<Ask id="M01-01.q33" />
+
+### Common mistakes
+
+- −3² read as 9.
+- a/b·c written for a/(b·c).
+- mm and m mixed in one product.

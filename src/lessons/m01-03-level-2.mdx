@@ -1,0 +1,56 @@
+---
+minutes: 45
+goals:
+  - Always name the base of a percentage.
+  - Use powers in scaling laws.
+  - Compare rates, not bare numbers.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Percent of what?
+
+<Math tex={String.raw`\text{change in \%}=\frac{\text{new}-\text{old}}{\text{old}}\cdot 100`} display={true}/>
+
+The old value is the base.
+
+<Ask id="M01-03.q31" />
+
+- a rise of 25% means × 1.25
+- a fall of 20% means × 0.80
+- both one after the other: 1.25 × 0.80 = 1.00
+
+<Ask id="M01-03.q33" />
+
+**Example 1.** A chain with 90%, 85% and 96%: 0.90 × 0.85 × 0.96 = **73.4%**.
+
+### Mixtures
+
+Add the amounts of the pure substance, then divide by the whole amount. The result is a **weighted** mean.
+
+<Diagram draw="bars" args={{v:'15 / 40 / 25',names:'6 L / 4 L / mixture',unit:'%',max:'50'}} />
+
+6 L with 15% and 4 L with 40%: (0.9 + 1.6)/10 = 25%.
+
+### Scaling with a power
+
+If y ~ xⁿ, then
+
+<Math tex={String.raw`\frac{y_2}{y_1}=\left(\frac{x_2}{x_1}\right)^n`} display={true}/>
+
+No other constants are needed. To go backwards, take the n-th root.
+
+<Ask id="M01-03.q32" />
+
+**Example 2.** The load of a shaft goes with d³. For 3 times the load: ∛3 = **1.44** times the diameter.
+
+### Rates
+
+Accidents per car, defects per part, cost per kWh: divide by what makes the cases comparable. A bare number says little.
+
+### Common mistakes
+
+- +20% and −20% taken as "nothing".
+- Percentages of different bases added.
+- Three points on a line through (0, 5) called "proportional".

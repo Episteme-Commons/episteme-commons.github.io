@@ -1,0 +1,53 @@
+---
+minutes: 45
+goals:
+  - Prove small facts with algebra.
+  - Find extreme values without derivatives.
+  - Check long formulas like a professional.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### One forbidden step
+
+<Ask id="M01-04.q56" />
+
+### Squares are never negative
+
+From (a − b)² ≥ 0 follows a² + b² ≥ 2ab. With a = √x and b = √y:
+
+<Math tex={String.raw`\frac{x+y}{2}\ge\sqrt{xy}`} display={true}/>
+
+So a sum c·x + d/x has its smallest value where both parts are **equal**.
+
+**Example.** Cost = 5x + 80/x. Equal parts: x² = 16, x = 4. Smallest cost: **40**.
+
+<Diagram draw="plot" args={{f:'5*x / 80/x / 5*x+80/x',names:'5x / 80/x / sum',xmin:'1',xmax:'10',ymin:'0',ymax:'90',xl:'x',yl:'cost'}} />
+
+<Ask id="M01-04.q57" />
+
+### Sums that fold up
+
+(1 − x)(1 + x + x² + … + xⁿ) = 1 − xⁿ⁺¹. All inner terms cancel. Such "telescopes" turn long sums into two terms.
+
+### When there is no formula
+
+x = cos x has a solution, but no formula. Then use steps:
+
+1. Find two values with different signs.
+2. Halve the interval, or use the slope (Newton).
+3. Stop when the change is smaller than you need.
+
+### Old theory inside the new one
+
+E = m·c²/√(1 − v²/c²) looks new, but for small v it gives m·c² + ½·m·v². Always look for the old law as a limit.
+
+### Interview questions
+
+Answer aloud first.
+
+- Show that the square has the largest area for a given edge length. <br/>**Idea:** x·y ≤ ((x + y)/2)².
+- How do you check a formula of a colleague in two minutes? <br/>**Idea:** units, extreme cases, one known case.
+- Why is √(x + h) − √x bad on a computer? <br/>**Idea:** nearly equal numbers; use h/(√(x + h) + √x).
+- Can units prove that a formula is right? <br/>**Idea:** no; pure numbers are not seen.

@@ -1,0 +1,54 @@
+---
+minutes: 45
+goals:
+  - Use rules of functions to find their form.
+  - Explain what a model can and cannot show.
+  - Know the limits of measured signals.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A rule gives the function
+
+Some functions are fixed by one simple rule:
+
+- f(x + y) = f(x) + f(y) → f(x) = k·x
+- f(x + y) = f(x)·f(y) → f(x) = aˣ
+- f(x·y) = f(x) + f(y) → f(x) = k·ln x
+
+This is why exponentials appear everywhere: each equal step of time multiplies by the same factor.
+
+### How many solutions?
+
+Draw a level line and count the crossings.
+
+<Diagram draw="plot" args={{f:'x*x*x/3-4*x',names:'y',xmin:'-4',xmax:'4',ymin:'-8',ymax:'8',xl:'x',yl:'y'}} />
+
+<Ask id="M01-02.q57" />
+
+If the level moves past a hill, two solutions vanish at once. Real systems then **jump**: a pressed can snaps, a ship tips over.
+
+### What is a good model?
+
+<Ask id="M01-02.q56" />
+
+- It explains old readings with few free numbers.
+- It says what must **not** happen.
+- It names the range where it holds.
+- If it is new, it contains the old model as a limit.
+
+### Between the points
+
+A table says nothing about the space between its values. For a signal with parts up to the frequency f, you need more than 2f readings per second. Else a fast swing looks like a slow one.
+
+**Example.** A wheel with 24 turns/s is filmed with 25 pictures/s. It seems to turn backwards, once per second.
+
+### Interview questions
+
+Answer aloud first.
+
+- Correlation 0.95: is it a cause? <br/>**Idea:** no; a third factor or chance can do it.
+- Why not always use the model with the smallest residuals? <br/>**Idea:** it can follow the noise; test with new data.
+- Is a circle the graph of a function y(x)? <br/>**Idea:** no; two y for one x. Use the angle as the input.
+- What does "f is continuous" mean in plain words? <br/>**Idea:** small changes of x give small changes of y.
