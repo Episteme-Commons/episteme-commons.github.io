@@ -1,0 +1,62 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What does a force do?
+
+A common belief is that motion needs a force. Push a book across a table, and it stops when you stop pushing. But friction stops it. On very smooth ice it would slide on and on. A force does not keep things moving. It **changes** how they move.
+
+**First law.** If the forces on a body cancel, it stays at rest or keeps moving at the same velocity in a straight line.
+
+**Second law.** If they do not cancel, the body accelerates in the direction of the net force:
+
+<Math tex={String.raw`\mathbf F_{\text{net}}=m\,\mathbf a`} display={true}/>
+
+The net force is the vector sum of all forces **on** this body. The mass m tells you how hard it is to change its motion. The unit of force follows: 1 N = 1 kg·m/s².
+
+<Ask id="P02-02.q01" />
+
+<Ask id="P02-02.q02" />
+
+The first law sounds like a special case of the second. It also says something more: it tells you from where you may look. In a braking bus, a loose ball rolls forward without any push. Seen from the bus, the laws seem to fail. They hold directly only in a frame that does not accelerate, called an **inertial frame**. For most machines, the ground is good enough.
+
+### Which forces are common?
+
+| Force | Direction | Size |
+| --- | --- | --- |
+| Weight | Straight down | mg, with g ≈ 9.81 m/s² |
+| Normal force | At a right angle to the contact, away from the surface | As large as needed |
+| Friction | Along the contact, against sliding | Limited |
+| Tension | Along a rope, always pulling | As large as needed |
+| Spring force | Back towards the relaxed length | kx, for small x |
+
+“As large as needed” means: you find it from the laws of motion, not from its own formula. The normal force is **not** always equal to the weight.
+
+<Ask id="P02-02.q03" />
+
+Stand on a scale in a lift. The scale shows how hard it pushes on you. Change the acceleration of the lift.
+
+<Explore id="P02-02" />
+
+### Where do forces come from?
+
+**Third law.** Forces come in pairs. If A pushes B, then B pushes A equally hard in the opposite direction. The two forces act on **different** bodies, so they never cancel for one body.
+
+<Ask id="P02-02.q04" />
+
+<Ask id="P02-02.q05" />
+
+To find the partner of a force, swap the names: “the Earth pulls the apple” becomes “the apple pulls the Earth”.
+
+### Worked engineering example
+
+A winch pulls a wagon of 600 kg up a slope of 10°. The rolling resistance is 150 N. What pull does the winch need for an acceleration of 0.4 m/s²?
+
+1. Put the x-axis along the slope, pointing up.
+2. The weight along the slope is 600 × 9.81 × sin 10° ≈ 1022 N, pointing down.
+3. Second law along x: T − 1022 − 150 = 600 × 0.4 = 240.
+4. T ≈ 1412 N.
+
+Check the parts: most of the pull holds the wagon against the slope. At a constant speed, 1172 N would be enough. The start decides how strong the cable must be.
+
+For more, read University Physics Volume 1, [§5.3 on the second law](https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law) and [§5.5 on the third law](https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law).

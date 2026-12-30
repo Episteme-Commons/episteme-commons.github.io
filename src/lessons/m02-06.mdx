@@ -1,0 +1,59 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why is a long spanner easier to use?
+
+You push with the same force, but the nut turns more easily. What counts for turning is the **moment**: the force times its distance from the axis. Moment and torque are two words for this turning effect.
+
+The right distance is the **lever arm**. It is the shortest distance from the axis to the line along which the force acts, measured at a right angle to this line.
+
+<Math tex={String.raw`M=F\,r_\perp=F\,r\sin\theta`} display={true}/>
+
+<Ask id="M02-06.q01" />
+
+<Ask id="M02-06.q02" />
+
+Turn the direction of the push below. The size of the force stays the same, but the lever arm changes.
+
+<Explore id="M02-06" />
+
+<Ask id="M02-06.q03" />
+
+### How do vectors describe a turn?
+
+The **cross product** r × F combines the arm and the force. Its size is the moment. Its direction is the axis of the turn, at a right angle to both arrows. The right-hand rule fixes the sense: curl your fingers from r to F, and your thumb shows the axis.
+
+<Ask id="M02-06.q04" />
+
+In a plane you need only one number:
+
+<Math tex={String.raw`M=x\,F_y-y\,F_x`} display={true}/>
+
+A positive result means anticlockwise, if x points right and y points up. Unlike the dot product, the cross product changes its sign when you swap the two vectors: F × r = −(r × F). It is zero for parallel arrows.
+
+### What if two forces cancel, but still turn something?
+
+Turn a steering wheel with both hands. One hand pushes up, the other pulls down. The forces add up to zero, but their moments do not. Such a pair is called a **couple**. Its moment is one force times the distance between the two lines. It is the same about every point.
+
+### What happens when you turn the axes?
+
+Turn the axes anticlockwise by an angle φ. The components of a force in the new axes are its projections onto them:
+
+<Math tex={String.raw`F_{x'}=F_x\cos\varphi+F_y\sin\varphi\qquad F_{y'}=-F_x\sin\varphi+F_y\cos\varphi`} display={true}/>
+
+The force itself does not change. So its size √(F_x² + F_y²) must stay the same. This is a quick check. Later you will turn axes to find the direction in which a material carries the largest load.
+
+<Ask id="M02-06.q05" />
+
+### Worked engineering example
+
+A bracket is fixed at the origin. At the point (0.30, 0.20) m, a cable pulls with (−100, 150) N. What moment does it cause at the fixing?
+
+1. x·Fy = 0.30 × 150 = 45 N·m, anticlockwise.
+2. y·Fx = 0.20 × (−100) = −20 N·m.
+3. M = 45 − (−20) = 65 N·m, anticlockwise.
+
+Check in parts: the upward pull, right of the origin, turns anticlockwise. The pull to the left, above the origin, also turns anticlockwise. So both parts must add up, and 45 + 20 = 65 is right.
+
+For more, read the summaries of [chapter 2](https://openstax.org/books/university-physics-volume-1/pages/2-summary) and [chapter 10](https://openstax.org/books/university-physics-volume-1/pages/10-summary) of University Physics Volume 1, sections 2.4 and 10.6.

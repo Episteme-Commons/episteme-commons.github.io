@@ -2582,6 +2582,369 @@
       }
     },
     {
+      "id": "M02-05",
+      "title": "Dot products and projections",
+      "prerequisites": [
+        "M02-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 50,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "vector.dot-product",
+        "vector.projection",
+        "force.work"
+      ],
+      "revisited_concepts": [
+        "vector.component"
+      ],
+      "source_ids": [
+        "physics-vectors",
+        "physics-components"
+      ],
+      "outcomes": [
+        {
+          "id": "M02-05.calculate",
+          "action": "Calculate dot products and angles between vectors.",
+          "level": "apply",
+          "evidence_task": "Find two dot products and one angle, and check their size.",
+          "concept_ids": [
+            "vector.dot-product"
+          ]
+        },
+        {
+          "id": "M02-05.project",
+          "action": "Find the part of a vector along a given direction.",
+          "level": "apply",
+          "evidence_task": "Project one force onto a rail and explain the sign.",
+          "concept_ids": [
+            "vector.projection"
+          ]
+        },
+        {
+          "id": "M02-05.apply",
+          "action": "Use dot products for work, power, flow and right angles.",
+          "level": "apply",
+          "evidence_task": "Calculate the work of two forces and explain one case of zero work.",
+          "concept_ids": [
+            "force.work",
+            "vector.dot-product",
+            "vector.projection"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, chapter 2 summary (section 2.4); original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Work along curved paths and dot products in more than three dimensions are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How much of your pull really moves a sledge forward?",
+        "explanation_ref": "src/lessons/m02-05.mdx",
+        "visual_model": "Interactive force on a rail, with its shadow along the rail.",
+        "equations_and_assumptions": "a · b = |a||b| cos θ, or the sum of the products of matching components. W = F · d for a constant force and a straight path.",
+        "worked_example": "A frame corner is measured at about 89.6° from two vectors.",
+        "exercises": [
+          {
+            "id": "m02-05.exercise.1",
+            "prompt": "a = (4, −1) and b = (2, 5). Find a · b and the angle between them.",
+            "hints": [
+              "Multiply matching components.",
+              "cos θ = a · b/(|a||b|)."
+            ],
+            "solution": "a · b = 8 − 5 = 3. Lengths: √17 ≈ 4.12 and √29 ≈ 5.39. cos θ ≈ 0.135, so θ ≈ 82°. The small positive result fits an angle a little below 90°. Mastery: the sign, both lengths, the angle and the check.",
+            "outcome_ids": [
+              "M02-05.calculate"
+            ]
+          },
+          {
+            "id": "m02-05.exercise.2",
+            "prompt": "A force of (30, 40) N acts on a trolley that can move only along the direction (0.8, 0.6). What part of the force acts along the track, and what part does the track have to take?",
+            "hints": [
+              "The direction already has length 1.",
+              "The two parts form a right triangle with the force of 50 N."
+            ],
+            "solution": "Along the track: 30 × 0.8 + 40 × 0.6 = 48 N. At a right angle: √(50² − 48²) = 14 N. Mastery: the unit vector, the projection and the use of the right triangle.",
+            "outcome_ids": [
+              "M02-05.project"
+            ]
+          },
+          {
+            "id": "m02-05.exercise.3",
+            "prompt": "You push a trolley with 60 N over 15 m along a level floor. Friction is 45 N. Find the work of your push, of friction, of the weight and the total. What does the total tell you?",
+            "hints": [
+              "What is the angle between each force and the motion?",
+              "Work of the weight: the angle is 90°."
+            ],
+            "solution": "Push: 900 J. Friction: −675 J. Weight: 0 J. Total: 225 J. This energy goes into the motion of the trolley, so it gets faster. Mastery: all three signs, the zero with its reason and the meaning of the total.",
+            "outcome_ids": [
+              "M02-05.apply"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m02-05.recall.1",
+            "prompt": "Give two formulas for a · b.",
+            "answer": "The products of matching components added up, and |a||b| cos θ.",
+            "outcome_ids": [
+              "M02-05.calculate"
+            ]
+          },
+          {
+            "id": "m02-05.recall.2",
+            "prompt": "What does a dot product of zero mean for two arrows that have a length?",
+            "answer": "They are at a right angle.",
+            "outcome_ids": [
+              "M02-05.calculate",
+              "M02-05.apply"
+            ]
+          },
+          {
+            "id": "m02-05.recall.3",
+            "prompt": "How do you find the part of a along b?",
+            "answer": "Divide a · b by the length of b.",
+            "outcome_ids": [
+              "M02-05.project"
+            ]
+          },
+          {
+            "id": "m02-05.recall.4",
+            "prompt": "When is the work of a force negative?",
+            "answer": "When it has a part against the motion.",
+            "outcome_ids": [
+              "M02-05.apply"
+            ]
+          },
+          {
+            "id": "m02-05.recall.5",
+            "prompt": "What is the largest possible value of a · b?",
+            "answer": "The product of the two lengths, for arrows in the same direction.",
+            "outcome_ids": [
+              "M02-05.calculate"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why you do no work on a suitcase that you carry along a level floor, although your arm gets tired. Mastery: the right angle, the dot product, and the difference between work on the suitcase and the energy your muscles use.",
+        "limitations": "Vectors in a plane with constant forces. Work and energy in general follow later.",
+        "connection_ids": [
+          "edge.102",
+          "edge.103",
+          "edge.104",
+          "edge.105",
+          "edge.106",
+          "edge.108",
+          "edge.112"
+        ]
+      }
+    },
+    {
+      "id": "M02-06",
+      "title": "Cross products, moments and coordinate changes",
+      "prerequisites": [
+        "M02-05"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "vector.cross-product",
+        "force.moment",
+        "force.couple",
+        "vector.rotated-axes"
+      ],
+      "revisited_concepts": [
+        "vector.dot-product",
+        "vector.component"
+      ],
+      "source_ids": [
+        "physics-vectors",
+        "physics-torque",
+        "physics-components"
+      ],
+      "outcomes": [
+        {
+          "id": "M02-06.moment",
+          "action": "Calculate the moment of a force about a point.",
+          "level": "apply",
+          "evidence_task": "Find three moments with a lever arm, an angle and components.",
+          "concept_ids": [
+            "force.moment",
+            "force.couple"
+          ]
+        },
+        {
+          "id": "M02-06.direction",
+          "action": "Find the sense of a moment and the direction of a cross product.",
+          "level": "explain",
+          "evidence_task": "Give the sense of three moments and explain one zero.",
+          "concept_ids": [
+            "vector.cross-product",
+            "force.moment"
+          ]
+        },
+        {
+          "id": "M02-06.transform",
+          "action": "Change axes or reference points and check what stays the same.",
+          "level": "apply",
+          "evidence_task": "Turn the axes for one force and check its size.",
+          "concept_ids": [
+            "vector.rotated-axes",
+            "force.moment"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, chapter 2 summary (section 2.4), chapter 10 summary (section 10.6) and §2.2; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Cross products with three components in full, and rotation matrices, are not covered. The formulas for turned axes were derived here from projections, not compared with a source.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a longer spanner turn a nut more easily?",
+        "explanation_ref": "src/lessons/m02-06.mdx",
+        "visual_model": "Interactive spanner with a push at any angle and its lever arm.",
+        "equations_and_assumptions": "M = F r sin θ = x·Fy − y·Fx, positive anticlockwise.",
+        "worked_example": "A bracket with a cable pull of (−100, 150) N at (0.30, 0.20) m carries a moment of 65 N·m.",
+        "exercises": [
+          {
+            "id": "m02-06.exercise.1",
+            "prompt": "A force of 80 N acts at the end of a lever 0.25 m long, at 40° to the lever. Find its moment. By how much would the moment grow at a right angle?",
+            "hints": [
+              "Use the sine of the angle between lever and force.",
+              "At 90° the sine is 1."
+            ],
+            "solution": "M = 80 × 0.25 × sin 40° ≈ 12.9 N·m. At 90° it is 20 N·m, about 56% more. Mastery: metres, the sine, both values and the comparison.",
+            "outcome_ids": [
+              "M02-06.moment"
+            ]
+          },
+          {
+            "id": "m02-06.exercise.2",
+            "prompt": "A force (20, −30) N acts at (0.5, 0.4) m. Find its moment about the origin and give its sense. Check the sense of each part with a sketch.",
+            "hints": [
+              "M = x·Fy − y·Fx.",
+              "Take the parts one by one: down on the right, and to the right above."
+            ],
+            "solution": "M = 0.5 × (−30) − 0.4 × 20 = −15 − 8 = −23 N·m, so clockwise. Both parts turn clockwise. Mastery: both signs, the sense and the sketch.",
+            "outcome_ids": [
+              "M02-06.moment",
+              "M02-06.direction"
+            ]
+          },
+          {
+            "id": "m02-06.exercise.3",
+            "prompt": "A force is (50, 20) N. Turn the axes by 30° anticlockwise. Find the new components and check the size.",
+            "hints": [
+              "Fx′ = Fx cos φ + Fy sin φ.",
+              "Fy′ = −Fx sin φ + Fy cos φ."
+            ],
+            "solution": "Fx′ = 43.3 + 10 = 53.3 N and Fy′ = −25 + 17.3 = −7.7 N. Size before: √2900 ≈ 53.9 N. After: √(53.3² + 7.7²) ≈ 53.9 N. Mastery: both components, the minus sign with its meaning and the check.",
+            "outcome_ids": [
+              "M02-06.transform"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m02-06.recall.1",
+            "prompt": "What is a lever arm?",
+            "answer": "The shortest distance from the axis to the line of action of the force.",
+            "outcome_ids": [
+              "M02-06.moment"
+            ]
+          },
+          {
+            "id": "m02-06.recall.2",
+            "prompt": "When is a moment zero although a force acts?",
+            "answer": "When its line of action passes through the axis.",
+            "outcome_ids": [
+              "M02-06.moment",
+              "M02-06.direction"
+            ]
+          },
+          {
+            "id": "m02-06.recall.3",
+            "prompt": "How does r × F differ from F × r?",
+            "answer": "They have opposite directions.",
+            "outcome_ids": [
+              "M02-06.direction"
+            ]
+          },
+          {
+            "id": "m02-06.recall.4",
+            "prompt": "What is a couple?",
+            "answer": "Two equal and opposite forces on parallel lines. They turn without pushing.",
+            "outcome_ids": [
+              "M02-06.moment"
+            ]
+          },
+          {
+            "id": "m02-06.recall.5",
+            "prompt": "What stays the same when you turn the axes?",
+            "answer": "The size of the vector.",
+            "outcome_ids": [
+              "M02-06.transform"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a door handle sits far away from the hinges, and what happens if you push at 30° to the door. Mastery: the lever arm, the sine and a number for the loss.",
+        "limitations": "Moments in a plane. Balance of moments follows in the lessons on equilibrium.",
+        "connection_ids": [
+          "edge.107",
+          "edge.108",
+          "edge.109",
+          "edge.110",
+          "edge.111",
+          "edge.112",
+          "edge.128"
+        ]
+      }
+    },
+    {
       "id": "M03-01",
       "title": "Limits and continuity",
       "prerequisites": [
@@ -3498,6 +3861,568 @@
           "edge.099",
           "edge.100",
           "edge.101"
+        ]
+      }
+    },
+    {
+      "id": "P02-01",
+      "title": "Motion, velocity and acceleration",
+      "prerequisites": [
+        "M03-02",
+        "M02-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "motion.displacement",
+        "motion.velocity",
+        "motion.acceleration",
+        "motion.constant-acceleration"
+      ],
+      "revisited_concepts": [
+        "derivative.derivative",
+        "vector.vector"
+      ],
+      "source_ids": [
+        "physics-motion",
+        "calculus-derivative",
+        "trig-vectors"
+      ],
+      "outcomes": [
+        {
+          "id": "P02-01.describe",
+          "action": "Describe motion with position, displacement, velocity and graphs.",
+          "level": "explain",
+          "evidence_task": "Read three facts from one position–time graph.",
+          "concept_ids": [
+            "motion.displacement",
+            "motion.velocity"
+          ]
+        },
+        {
+          "id": "P02-01.calculate",
+          "action": "Calculate motion with constant acceleration.",
+          "level": "apply",
+          "evidence_task": "Solve one braking problem and one free fall.",
+          "concept_ids": [
+            "motion.constant-acceleration",
+            "motion.acceleration"
+          ]
+        },
+        {
+          "id": "P02-01.interpret",
+          "action": "Interpret the signs and limits of a model of motion.",
+          "level": "explain",
+          "evidence_task": "Explain one sign and one case where the formulas fail.",
+          "concept_ids": [
+            "motion.acceleration",
+            "motion.velocity",
+            "motion.constant-acceleration"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, chapter 3 summary; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Motion on curves in detail, relative motion and air resistance are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Does a ball that stops at its highest point have an acceleration there?",
+        "explanation_ref": "src/lessons/p02-01.mdx",
+        "visual_model": "Interactive ball thrown upwards, with its height and velocity over time.",
+        "equations_and_assumptions": "v = u + at, s = ut + ½at² and v² = u² + 2as, for constant acceleration along a line.",
+        "worked_example": "A crane trolley covers 12 m between two stops in 10 s.",
+        "exercises": [
+          {
+            "id": "p02-01.exercise.1",
+            "prompt": "A driver at 25 m/s sees an obstacle. The driver reacts after 0.8 s and then brakes with 6 m/s². How far does the car move in total?",
+            "hints": [
+              "During the reaction time, the speed does not change.",
+              "Braking distance = v²/(2a)."
+            ],
+            "solution": "Reaction: 25 × 0.8 = 20 m. Braking: 625/12 ≈ 52 m. Total: about 72 m. Mastery: two phases, the constant speed in the first one and the total.",
+            "outcome_ids": [
+              "P02-01.calculate"
+            ]
+          },
+          {
+            "id": "p02-01.exercise.2",
+            "prompt": "A position is x = 3 + 12t − 2t², in metres and seconds. Find velocity and acceleration. When does the object turn round, and where?",
+            "hints": [
+              "Differentiate once and twice.",
+              "At the turning point, the velocity is zero."
+            ],
+            "solution": "v = 12 − 4t and a = −4 m/s². It turns at t = 3 s, at x = 3 + 36 − 18 = 21 m. Mastery: both derivatives, the turning time and the position.",
+            "outcome_ids": [
+              "P02-01.calculate",
+              "P02-01.describe"
+            ]
+          },
+          {
+            "id": "p02-01.exercise.3",
+            "prompt": "A student uses s = ½ × 9.81 × t² to find the depth of a well from the time until the splash, 3.0 s. The result is 44 m. Name two things this leaves out, and say whether each makes the true depth smaller or larger than 44 m.",
+            "hints": [
+              "How does the sound reach the student?",
+              "What does the air do to the stone?"
+            ],
+            "solution": "The sound needs time to travel up, so the stone fell for less than 3.0 s. Air resistance slows the stone, so it falls less far in the same time. Both make the true depth smaller than 44 m. Mastery: two effects and the right direction for each.",
+            "outcome_ids": [
+              "P02-01.interpret"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "p02-01.recall.1",
+            "prompt": "How does displacement differ from distance?",
+            "answer": "Displacement is the change of position. Distance is the length of the path.",
+            "outcome_ids": [
+              "P02-01.describe"
+            ]
+          },
+          {
+            "id": "p02-01.recall.2",
+            "prompt": "What do slope and area mean on a velocity–time graph?",
+            "answer": "The slope is the acceleration, the area is the displacement.",
+            "outcome_ids": [
+              "P02-01.describe"
+            ]
+          },
+          {
+            "id": "p02-01.recall.3",
+            "prompt": "Give the formula for the displacement at constant acceleration.",
+            "answer": "s = ut + ½at².",
+            "outcome_ids": [
+              "P02-01.calculate"
+            ]
+          },
+          {
+            "id": "p02-01.recall.4",
+            "prompt": "What is the acceleration at the top of a vertical throw?",
+            "answer": "g downwards, the same as everywhere on the way.",
+            "outcome_ids": [
+              "P02-01.interpret"
+            ]
+          },
+          {
+            "id": "p02-01.recall.5",
+            "prompt": "When does a body slow down?",
+            "answer": "When velocity and acceleration have opposite signs.",
+            "outcome_ids": [
+              "P02-01.interpret"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why doubling your speed makes the braking distance four times as long. Mastery: braking time, average speed, their product, and one real effect that changes the result.",
+        "limitations": "Motion along a line with constant acceleration, with a short look at motion in a plane.",
+        "connection_ids": [
+          "edge.113",
+          "edge.114",
+          "edge.115",
+          "edge.116",
+          "edge.117",
+          "edge.118",
+          "edge.121"
+        ]
+      }
+    },
+    {
+      "id": "P02-02",
+      "title": "Newton’s laws and forces",
+      "prerequisites": [
+        "P02-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "force.net-force",
+        "force.second-law",
+        "force.third-law",
+        "force.weight"
+      ],
+      "revisited_concepts": [
+        "motion.acceleration",
+        "vector.sum"
+      ],
+      "source_ids": [
+        "physics-forces",
+        "physics-second-law",
+        "physics-third-law",
+        "physics-motion",
+        "trig-vectors"
+      ],
+      "outcomes": [
+        {
+          "id": "P02-02.analyse",
+          "action": "Use the second law to find forces and accelerations.",
+          "level": "apply",
+          "evidence_task": "Solve one problem on a level floor and one on a slope.",
+          "concept_ids": [
+            "force.second-law",
+            "force.net-force",
+            "force.weight"
+          ]
+        },
+        {
+          "id": "P02-02.pairs",
+          "action": "Identify pairs of forces between bodies.",
+          "level": "explain",
+          "evidence_task": "Name the partner of three forces and reject one false pair.",
+          "concept_ids": [
+            "force.third-law"
+          ]
+        },
+        {
+          "id": "P02-02.explain",
+          "action": "Explain everyday motion with Newton’s laws.",
+          "level": "explain",
+          "evidence_task": "Correct one false belief about force and motion.",
+          "concept_ids": [
+            "force.net-force",
+            "force.second-law",
+            "force.weight"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, chapter 5 summary, §5.3 and §5.5; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Friction laws, circular motion and systems with changing mass are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why do you feel heavier when a lift starts to move up?",
+        "explanation_ref": "src/lessons/p02-02.mdx",
+        "visual_model": "Interactive lift with a person on a scale.",
+        "equations_and_assumptions": "F_net = ma for constant mass in an inertial frame. W = mg.",
+        "worked_example": "A winch needs about 1412 N to start a 600 kg wagon up a slope of 10°.",
+        "exercises": [
+          {
+            "id": "p02-02.exercise.1",
+            "prompt": "A box of 20 kg is pushed with 90 N along a level floor. Friction is 50 N. Find its acceleration and its speed after 3 s from rest. What happens if you then push with only 50 N?",
+            "hints": [
+              "Find the net force first.",
+              "With 50 N, the forces cancel."
+            ],
+            "solution": "Net force: 40 N. a = 2 m/s². v = 6 m/s. With 50 N, the net force is zero, so the box keeps moving at 6 m/s. It does not stop. Mastery: the net force, the speed and the use of the first law.",
+            "outcome_ids": [
+              "P02-02.analyse",
+              "P02-02.explain"
+            ]
+          },
+          {
+            "id": "p02-02.exercise.2",
+            "prompt": "Two blocks of 3 kg and 2 kg touch each other on a smooth floor. You push the 3 kg block with 20 N against the other one. Find the acceleration and the force between the blocks.",
+            "hints": [
+              "Take both blocks as one body first.",
+              "Then look at the 2 kg block alone."
+            ],
+            "solution": "a = 20/5 = 4 m/s². The 2 kg block needs 2 × 4 = 8 N, and this comes from the first block. Check with the first block: 20 − 8 = 12 N = 3 × 4. Mastery: the choice of the body, both results and the check with the third law.",
+            "outcome_ids": [
+              "P02-02.analyse",
+              "P02-02.pairs"
+            ]
+          },
+          {
+            "id": "p02-02.exercise.3",
+            "prompt": "“A fly hits a windscreen. The windscreen hits the fly harder than the fly hits the windscreen.” Correct this and explain why the results are so different.",
+            "hints": [
+              "What does the third law say about the two forces?",
+              "Compare the accelerations and the strength of the bodies."
+            ],
+            "solution": "Both forces are equal in size. The fly has a tiny mass, so the same force gives it a huge acceleration, and its body is weak. The car hardly notices. Mastery: equal forces, different masses and different effects.",
+            "outcome_ids": [
+              "P02-02.pairs",
+              "P02-02.explain"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "p02-02.recall.1",
+            "prompt": "What happens to a body if the net force is zero?",
+            "answer": "It stays at rest or keeps its velocity.",
+            "outcome_ids": [
+              "P02-02.explain"
+            ]
+          },
+          {
+            "id": "p02-02.recall.2",
+            "prompt": "State the second law.",
+            "answer": "Net force = mass × acceleration.",
+            "outcome_ids": [
+              "P02-02.analyse"
+            ]
+          },
+          {
+            "id": "p02-02.recall.3",
+            "prompt": "On which bodies do the two forces of a pair act?",
+            "answer": "On two different bodies.",
+            "outcome_ids": [
+              "P02-02.pairs"
+            ]
+          },
+          {
+            "id": "p02-02.recall.4",
+            "prompt": "Is the normal force always equal to the weight?",
+            "answer": "No. It is as large as needed, for example smaller on a slope.",
+            "outcome_ids": [
+              "P02-02.analyse",
+              "P02-02.explain"
+            ]
+          },
+          {
+            "id": "p02-02.recall.5",
+            "prompt": "How does weight differ from mass?",
+            "answer": "Weight is a force, mg. Mass measures inertia and does not depend on the place.",
+            "outcome_ids": [
+              "P02-02.explain"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain what a scale shows in a lift that goes up, from start to stop. Mastery: the two forces on the person, the second law, and the three phases: more, normal, less.",
+        "limitations": "Bodies that move without turning. Friction laws and balance of rigid bodies follow.",
+        "connection_ids": [
+          "edge.119",
+          "edge.120",
+          "edge.121",
+          "edge.122",
+          "edge.123",
+          "edge.124",
+          "edge.125",
+          "edge.126"
+        ]
+      }
+    },
+    {
+      "id": "E03-01",
+      "title": "Free-body diagrams and constraints",
+      "prerequisites": [
+        "P02-02",
+        "M02-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "force.free-body",
+        "force.reaction",
+        "force.internal"
+      ],
+      "revisited_concepts": [
+        "force.net-force",
+        "force.moment",
+        "force.third-law"
+      ],
+      "source_ids": [
+        "physics-forces",
+        "mechanics-map-fbd",
+        "physics-torque",
+        "physics-third-law"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-01.isolate",
+          "action": "Choose a body and draw all external forces on it.",
+          "level": "apply",
+          "evidence_task": "Draw one complete diagram and name the cause of each force.",
+          "concept_ids": [
+            "force.free-body",
+            "force.internal"
+          ]
+        },
+        {
+          "id": "E03-01.support",
+          "action": "Replace supports and contacts by the right reactions.",
+          "level": "apply",
+          "evidence_task": "Give the reactions of four supports and count the unknowns.",
+          "concept_ids": [
+            "force.reaction"
+          ]
+        },
+        {
+          "id": "E03-01.check",
+          "action": "Find missing, invented or wrongly drawn forces.",
+          "level": "critique",
+          "evidence_task": "Correct one faulty diagram and interpret one negative result.",
+          "concept_ids": [
+            "force.free-body",
+            "force.reaction",
+            "force.internal"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Mechanics Map, page on bodies and free body diagrams; OpenStax University Physics Volume 1, chapter 5 summary; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Supports in three dimensions, distributed loads and full solutions are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Which forces does a beam really feel?",
+        "explanation_ref": "src/lessons/e03-01.mdx",
+        "visual_model": "Step-by-step free-body diagram of a crate on a rough ramp.",
+        "equations_and_assumptions": "Ideal supports in a plane. Cables only pull. A pin gives two unknowns, a roller one and a fixed support three.",
+        "worked_example": "A beam with a motor on a pin and a roller has three unknown reactions.",
+        "exercises": [
+          {
+            "id": "e03-01.exercise.1",
+            "prompt": "A ladder of 100 N leans against a smooth wall and stands on a rough floor. List all forces on the ladder with their directions and causes.",
+            "hints": [
+              "Go round the outline: which bodies touch the ladder?",
+              "A smooth wall cannot supply friction."
+            ],
+            "solution": "Weight 100 N, down, at its centre, from the Earth. Push of the wall, horizontal, away from the wall. Push of the floor, straight up. Friction from the floor, horizontal, towards the wall. Mastery: four forces with a cause each, no friction at the wall and the right direction of the friction at the floor.",
+            "outcome_ids": [
+              "E03-01.isolate",
+              "E03-01.support"
+            ]
+          },
+          {
+            "id": "e03-01.exercise.2",
+            "prompt": "A sign hangs on a horizontal bar. The bar is hinged to a wall at one end and held by a slanted cable at the other end. Draw the diagram of the bar without its weight. Count the unknowns.",
+            "hints": [
+              "The hinge is a pin.",
+              "You know the direction of the cable pull, but not its size."
+            ],
+            "solution": "Forces on the bar: the pull of the sign (known), the cable pull along the cable (one unknown) and the hinge force with two components (two unknowns). Three unknowns in a plane can be found from three equations. Mastery: all forces, the direction of the cable and the count.",
+            "outcome_ids": [
+              "E03-01.support",
+              "E03-01.isolate"
+            ]
+          },
+          {
+            "id": "e03-01.exercise.3",
+            "prompt": "Someone draws a diagram of a car that drives at constant speed: weight, one normal force, air resistance backwards, and “engine force” forwards at the engine. What would you correct?",
+            "hints": [
+              "Which outside body pushes the car forwards?",
+              "The engine is a part of the car."
+            ],
+            "solution": "The engine is inside the car, so its forces are internal. The road pushes the driven tyres forwards by friction. The normal forces act at the tyres, so there are at least two in a side view. At constant speed, the forward and backward forces cancel. Mastery: internal against external, the road as the cause and the place where the forces act.",
+            "outcome_ids": [
+              "E03-01.check"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-01.recall.1",
+            "prompt": "What belongs in a free-body diagram?",
+            "answer": "One body and all external forces and moments on it.",
+            "outcome_ids": [
+              "E03-01.isolate"
+            ]
+          },
+          {
+            "id": "e03-01.recall.2",
+            "prompt": "Which reactions do a roller, a pin and a fixed support give in a plane?",
+            "answer": "One force; two force components; two force components and a moment.",
+            "outcome_ids": [
+              "E03-01.support"
+            ]
+          },
+          {
+            "id": "e03-01.recall.3",
+            "prompt": "What can a cable never do?",
+            "answer": "Push.",
+            "outcome_ids": [
+              "E03-01.support",
+              "E03-01.check"
+            ]
+          },
+          {
+            "id": "e03-01.recall.4",
+            "prompt": "How do you make an internal force visible?",
+            "answer": "Cut the body there and draw one part.",
+            "outcome_ids": [
+              "E03-01.isolate",
+              "E03-01.check"
+            ]
+          },
+          {
+            "id": "e03-01.recall.5",
+            "prompt": "What does a negative reaction mean?",
+            "answer": "It points against the direction you guessed.",
+            "outcome_ids": [
+              "E03-01.check"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you would draw the free-body diagram of a bicycle with a rider. Mastery: the choice of the body, contacts at both wheels, weight, air, and the forces that become internal.",
+        "limitations": "Ideal supports and contacts in a plane. Solving for the reactions follows in the next lesson.",
+        "connection_ids": [
+          "edge.124",
+          "edge.125",
+          "edge.126",
+          "edge.127",
+          "edge.128",
+          "edge.129"
         ]
       }
     }

@@ -329,6 +329,62 @@
       "locator": "§5.5 Substitution",
       "url": "https://openstax.org/books/calculus-volume-1/pages/5-5-substitution",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-vectors",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 2 Summary; products of vectors",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/2-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-torque",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 10 Summary; torque",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/10-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-motion",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 3 Summary; motion along a straight line",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/3-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-forces",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "Chapter 5 Summary; Newton’s laws of motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-second-law",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "§5.3 Newton’s Second Law",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-third-law",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "§5.5 Newton’s Third Law",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mechanics-map-fbd",
+      "author": "Mechanics Map, Penn State",
+      "title": "Mechanics Map",
+      "locator": "Bodies and Free Body Diagrams",
+      "url": "https://mechanicsmap.psu.edu/websites/1_mechanics_basics/1-6_free_body_diagrams/free_body_diagrams.html",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -1136,6 +1192,188 @@
       "definition": "The chain rule in reverse: an inner function becomes the new variable.",
       "source_ids": [
         "calculus-substitution"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vector.dot-product",
+      "title": "Dot product",
+      "lesson_id": "M02-05",
+      "definition": "The sum of the products of matching components; also |a||b| cos θ.",
+      "source_ids": [
+        "physics-vectors"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vector.projection",
+      "title": "Projection",
+      "lesson_id": "M02-05",
+      "definition": "The signed length of the shadow of one vector on the line of another.",
+      "source_ids": [
+        "physics-vectors"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "force.work",
+      "title": "Work of a constant force",
+      "lesson_id": "M02-05",
+      "definition": "The dot product of force and displacement; the energy the force transfers.",
+      "source_ids": [
+        "physics-vectors"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vector.cross-product",
+      "title": "Cross product",
+      "lesson_id": "M02-06",
+      "definition": "A vector at a right angle to two others, with the size |a||b| sin θ and a sense given by the right-hand rule.",
+      "source_ids": [
+        "physics-vectors"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "force.moment",
+      "title": "Moment of a force",
+      "lesson_id": "M02-06",
+      "definition": "The turning effect of a force about a point: force times lever arm.",
+      "source_ids": [
+        "physics-torque"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "force.couple",
+      "title": "Couple",
+      "lesson_id": "M02-06",
+      "definition": "Two equal and opposite forces on parallel lines, with no net force but a moment.",
+      "source_ids": [
+        "physics-torque"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vector.rotated-axes",
+      "title": "Turned axes",
+      "lesson_id": "M02-06",
+      "definition": "New axes at an angle to the old ones. Components change, but the size of the vector does not.",
+      "source_ids": [
+        "physics-components"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "motion.displacement",
+      "title": "Displacement",
+      "lesson_id": "P02-01",
+      "definition": "The change of position from start to end, with a direction.",
+      "source_ids": [
+        "physics-motion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "motion.velocity",
+      "title": "Velocity",
+      "lesson_id": "P02-01",
+      "definition": "The rate of change of position.",
+      "source_ids": [
+        "physics-motion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "motion.acceleration",
+      "title": "Acceleration",
+      "lesson_id": "P02-01",
+      "definition": "The rate of change of velocity, in size or direction.",
+      "source_ids": [
+        "physics-motion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "motion.constant-acceleration",
+      "title": "Constant acceleration",
+      "lesson_id": "P02-01",
+      "definition": "Motion with a straight velocity–time line, described by v = u + at and s = ut + ½at².",
+      "source_ids": [
+        "physics-motion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "force.net-force",
+      "title": "Net force",
+      "lesson_id": "P02-02",
+      "definition": "The vector sum of all forces on a body.",
+      "source_ids": [
+        "physics-forces"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "force.second-law",
+      "title": "Newton’s second law",
+      "lesson_id": "P02-02",
+      "definition": "The net force on a body equals its mass times its acceleration, for constant mass in an inertial frame.",
+      "source_ids": [
+        "physics-second-law"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "force.third-law",
+      "title": "Newton’s third law",
+      "lesson_id": "P02-02",
+      "definition": "Two bodies push or pull on each other with equal and opposite forces.",
+      "source_ids": [
+        "physics-third-law"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "force.weight",
+      "title": "Weight",
+      "lesson_id": "P02-02",
+      "definition": "The gravitational force on a body, mg near the ground.",
+      "source_ids": [
+        "physics-forces"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "force.free-body",
+      "title": "Free-body diagram",
+      "lesson_id": "E03-01",
+      "definition": "A drawing of one body with all forces and moments that act on it from outside.",
+      "source_ids": [
+        "physics-forces",
+        "mechanics-map-fbd"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "force.reaction",
+      "title": "Support reaction",
+      "lesson_id": "E03-01",
+      "definition": "The force or moment with which a support prevents a movement.",
+      "source_ids": [
+        "mechanics-map-fbd"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "force.internal",
+      "title": "Internal force",
+      "lesson_id": "E03-01",
+      "definition": "A force between parts of the chosen body. It appears only when you cut there.",
+      "source_ids": [
+        "physics-forces",
+        "mechanics-map-fbd"
       ],
       "scientific_status": "draft"
     }
@@ -2310,6 +2548,330 @@
       "source_ids": [
         "calculus-chain",
         "calculus-substitution"
+      ]
+    },
+    {
+      "id": "edge.102",
+      "from": "vector.component",
+      "to": "vector.dot-product",
+      "type": "prerequisite_for",
+      "reason": "The dot product adds products of matching components.",
+      "conditions": "Both vectors use the same axes.",
+      "source_ids": [
+        "trig-vectors",
+        "physics-vectors"
+      ]
+    },
+    {
+      "id": "edge.103",
+      "from": "angle.ratios",
+      "to": "vector.dot-product",
+      "type": "prerequisite_for",
+      "reason": "The cosine links the components with lengths and angle.",
+      "conditions": "For the angle between the two vectors.",
+      "source_ids": [
+        "trig-right-triangle",
+        "physics-vectors"
+      ]
+    },
+    {
+      "id": "edge.104",
+      "from": "vector.dot-product",
+      "to": "vector.projection",
+      "type": "prerequisite_for",
+      "reason": "A dot product with a vector of length 1 gives the projection.",
+      "conditions": "For other vectors, divide by the length.",
+      "source_ids": [
+        "physics-vectors"
+      ]
+    },
+    {
+      "id": "edge.105",
+      "from": "vector.dot-product",
+      "to": "force.work",
+      "type": "prerequisite_for",
+      "reason": "Only the part of a force along the motion transfers energy.",
+      "conditions": "Constant force and straight path.",
+      "source_ids": [
+        "physics-vectors"
+      ]
+    },
+    {
+      "id": "edge.106",
+      "from": "integral.definite",
+      "to": "force.work",
+      "type": "relates_to",
+      "reason": "For a changing force, work is the integral of the force along the path.",
+      "conditions": "Force along the path.",
+      "source_ids": [
+        "calculus-integral",
+        "physics-vectors"
+      ]
+    },
+    {
+      "id": "edge.107",
+      "from": "vector.component",
+      "to": "vector.cross-product",
+      "type": "prerequisite_for",
+      "reason": "In a plane the result is x·Fy − y·Fx.",
+      "conditions": "Both vectors use the same axes.",
+      "source_ids": [
+        "physics-vectors"
+      ]
+    },
+    {
+      "id": "edge.108",
+      "from": "vector.dot-product",
+      "to": "vector.cross-product",
+      "type": "distinguishes_from",
+      "reason": "One gives a number and is largest for parallel vectors. The other gives a vector and is largest at a right angle.",
+      "conditions": "For two vectors of given lengths.",
+      "source_ids": [
+        "physics-vectors"
+      ]
+    },
+    {
+      "id": "edge.109",
+      "from": "vector.cross-product",
+      "to": "force.moment",
+      "type": "prerequisite_for",
+      "reason": "The moment is the cross product of arm and force.",
+      "conditions": "State the reference point.",
+      "source_ids": [
+        "physics-vectors",
+        "physics-torque"
+      ]
+    },
+    {
+      "id": "edge.110",
+      "from": "force.moment",
+      "to": "force.couple",
+      "type": "prerequisite_for",
+      "reason": "The moments of the two forces add up although the forces cancel.",
+      "conditions": "Equal and opposite forces on parallel lines.",
+      "source_ids": [
+        "physics-torque"
+      ]
+    },
+    {
+      "id": "edge.111",
+      "from": "vector.axes",
+      "to": "vector.rotated-axes",
+      "type": "prerequisite_for",
+      "reason": "Turning the axes gives new components for the same vector.",
+      "conditions": "For axes at a right angle.",
+      "source_ids": [
+        "physics-components"
+      ]
+    },
+    {
+      "id": "edge.112",
+      "from": "vector.projection",
+      "to": "vector.rotated-axes",
+      "type": "prerequisite_for",
+      "reason": "New components are projections onto the new axes.",
+      "conditions": "The new axes have unit vectors.",
+      "source_ids": [
+        "physics-vectors",
+        "physics-components"
+      ]
+    },
+    {
+      "id": "edge.113",
+      "from": "vector.vector",
+      "to": "motion.displacement",
+      "type": "prerequisite_for",
+      "reason": "Displacement has a size and a direction.",
+      "conditions": "In one dimension the sign gives the direction.",
+      "source_ids": [
+        "trig-vectors",
+        "physics-motion"
+      ]
+    },
+    {
+      "id": "edge.114",
+      "from": "motion.displacement",
+      "to": "motion.velocity",
+      "type": "prerequisite_for",
+      "reason": "Velocity is displacement per time, in the limit of short times.",
+      "conditions": "The position must be a smooth function of time.",
+      "source_ids": [
+        "physics-motion"
+      ]
+    },
+    {
+      "id": "edge.115",
+      "from": "derivative.derivative",
+      "to": "motion.velocity",
+      "type": "prerequisite_for",
+      "reason": "Velocity is the derivative of position.",
+      "conditions": "The derivative must exist.",
+      "source_ids": [
+        "calculus-derivative",
+        "physics-motion"
+      ]
+    },
+    {
+      "id": "edge.116",
+      "from": "motion.velocity",
+      "to": "motion.acceleration",
+      "type": "prerequisite_for",
+      "reason": "Acceleration is the derivative of velocity.",
+      "conditions": "A change of direction counts too.",
+      "source_ids": [
+        "physics-motion"
+      ]
+    },
+    {
+      "id": "edge.117",
+      "from": "motion.acceleration",
+      "to": "motion.constant-acceleration",
+      "type": "prerequisite_for",
+      "reason": "If a is constant, the velocity is a straight line.",
+      "conditions": "Straight-line motion with constant acceleration only.",
+      "source_ids": [
+        "physics-motion"
+      ]
+    },
+    {
+      "id": "edge.118",
+      "from": "integral.net-change",
+      "to": "motion.velocity",
+      "type": "relates_to",
+      "reason": "The integral of velocity is the change of position.",
+      "conditions": "Areas below the axis count as negative.",
+      "source_ids": [
+        "calculus-integral-key",
+        "physics-motion"
+      ]
+    },
+    {
+      "id": "edge.119",
+      "from": "vector.sum",
+      "to": "force.net-force",
+      "type": "prerequisite_for",
+      "reason": "Forces on one body add as vectors.",
+      "conditions": "Only forces on the same body.",
+      "source_ids": [
+        "trig-vectors",
+        "physics-forces"
+      ]
+    },
+    {
+      "id": "edge.120",
+      "from": "force.net-force",
+      "to": "force.second-law",
+      "type": "prerequisite_for",
+      "reason": "The net force decides the acceleration.",
+      "conditions": "Constant mass and an inertial frame.",
+      "source_ids": [
+        "physics-forces",
+        "physics-second-law"
+      ]
+    },
+    {
+      "id": "edge.121",
+      "from": "motion.acceleration",
+      "to": "force.second-law",
+      "type": "prerequisite_for",
+      "reason": "The law links force with acceleration, not with velocity.",
+      "conditions": "In an inertial frame.",
+      "source_ids": [
+        "physics-motion",
+        "physics-second-law"
+      ]
+    },
+    {
+      "id": "edge.122",
+      "from": "force.second-law",
+      "to": "force.weight",
+      "type": "prerequisite_for",
+      "reason": "In free fall the weight alone gives the acceleration g.",
+      "conditions": "Near the ground, without air resistance.",
+      "source_ids": [
+        "physics-forces"
+      ]
+    },
+    {
+      "id": "edge.123",
+      "from": "force.net-force",
+      "to": "force.third-law",
+      "type": "distinguishes_from",
+      "reason": "A net force adds forces on one body. A pair of the third law acts on two bodies.",
+      "conditions": "Name both bodies for every force.",
+      "source_ids": [
+        "physics-forces",
+        "physics-third-law"
+      ]
+    },
+    {
+      "id": "edge.124",
+      "from": "force.net-force",
+      "to": "force.free-body",
+      "type": "prerequisite_for",
+      "reason": "The diagram collects the forces that make up the net force.",
+      "conditions": "All external forces must be shown.",
+      "source_ids": [
+        "physics-forces",
+        "mechanics-map-fbd"
+      ]
+    },
+    {
+      "id": "edge.125",
+      "from": "force.weight",
+      "to": "force.free-body",
+      "type": "prerequisite_for",
+      "reason": "Weight acts on every body with mass, at its centre of gravity.",
+      "conditions": "It may be left out only if it is small.",
+      "source_ids": [
+        "physics-forces"
+      ]
+    },
+    {
+      "id": "edge.126",
+      "from": "force.third-law",
+      "to": "force.free-body",
+      "type": "prerequisite_for",
+      "reason": "Each contact force is one half of a pair. Only the half on the chosen body is drawn.",
+      "conditions": "Draw one body at a time.",
+      "source_ids": [
+        "physics-third-law",
+        "mechanics-map-fbd"
+      ]
+    },
+    {
+      "id": "edge.127",
+      "from": "force.free-body",
+      "to": "force.reaction",
+      "type": "prerequisite_for",
+      "reason": "A support is replaced by its reactions.",
+      "conditions": "They follow from the movements it prevents.",
+      "source_ids": [
+        "mechanics-map-fbd"
+      ]
+    },
+    {
+      "id": "edge.128",
+      "from": "force.moment",
+      "to": "force.reaction",
+      "type": "prerequisite_for",
+      "reason": "A fixed support can also supply a moment.",
+      "conditions": "For supports that prevent rotation.",
+      "source_ids": [
+        "physics-torque",
+        "mechanics-map-fbd"
+      ]
+    },
+    {
+      "id": "edge.129",
+      "from": "force.free-body",
+      "to": "force.internal",
+      "type": "prerequisite_for",
+      "reason": "Internal forces cancel in the diagram and appear only at a cut.",
+      "conditions": "The choice of the body decides what is internal.",
+      "source_ids": [
+        "physics-forces",
+        "mechanics-map-fbd"
       ]
     }
   ]

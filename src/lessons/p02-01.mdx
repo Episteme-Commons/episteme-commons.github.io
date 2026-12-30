@@ -1,0 +1,57 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How do you describe motion without asking for its cause?
+
+First say where something is. Choose a zero point and a positive direction. The **position** x then has a sign. The **displacement** is the change of position, from start to end. It is not the same as the distance covered. After a full lap, your displacement is zero, but your legs know better.
+
+<Ask id="P02-01.q01" />
+
+The **velocity** tells you how fast the position changes, and the **acceleration** how fast the velocity changes. Both are derivatives:
+
+<Math tex={String.raw`v=\frac{dx}{dt}\qquad a=\frac{dv}{dt}`} display={true}/>
+
+So the slope of a position–time graph is the velocity, and the slope of a velocity–time graph is the acceleration. Go backwards with integrals: the area under a velocity–time graph is the displacement.
+
+<Ask id="P02-01.q02" />
+
+<Ask id="P02-01.q03" />
+
+### What if the acceleration is constant?
+
+Then the velocity follows a straight line, v = u + at, where u is the velocity at the start. The displacement is the area under this line: a rectangle ut plus a triangle ½at².
+
+<Math tex={String.raw`v=u+at\qquad s=ut+\tfrac12at^2\qquad v^2=u^2+2as`} display={true}/>
+
+The third formula follows from the first two if you remove t. Use it when you do not know the time. None of them holds if the acceleration changes. Then you must integrate.
+
+<Ask id="P02-01.q04" />
+
+### What happens in free fall?
+
+Near the ground, and without air resistance, every body has the same acceleration: g ≈ 9.81 m/s² downwards. It does not depend on the mass. Throw a ball straight up and follow it. Here g is rounded to 10 m/s².
+
+<Explore id="P02-01" />
+
+The velocity falls steadily through zero. The acceleration never changes, not even at the top.
+
+<Ask id="P02-01.q05" />
+
+### What does a minus sign mean?
+
+It means “in the negative direction”, no more. A negative acceleration slows down a body that moves forwards. It speeds up a body that already moves backwards. A body slows down when velocity and acceleration have **opposite** signs.
+
+In a plane, treat x and y separately. A thrown ball keeps its horizontal velocity while it falls like a dropped one. A steady speed around a bend is still an accelerated motion, because the direction of the velocity changes.
+
+### Worked engineering example
+
+A crane trolley must travel 12 m between two stops. It speeds up with 0.5 m/s², never goes faster than 2 m/s and brakes with 0.5 m/s². How long does the trip take?
+
+1. Speeding up takes 2/0.5 = 4 s and covers ½ × 0.5 × 4² = 4 m. Braking takes the same.
+2. The rest, 12 − 8 = 4 m, is covered at 2 m/s in 2 s.
+3. Total time: 4 + 2 + 4 = 10 s.
+
+Check with the graph: the area under the velocity line is a trapezium, ½ × (10 + 2) × 2 = 12 m. For a trip shorter than 8 m, the trolley would never reach 2 m/s. Then this solution would not apply.
+
+For more, read the [chapter 3 summary of University Physics Volume 1](https://openstax.org/books/university-physics-volume-1/pages/3-summary).

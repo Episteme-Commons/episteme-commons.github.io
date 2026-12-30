@@ -17,7 +17,7 @@ if(authored&&(!content||!ArticleBody))throw new Error('Authored lesson lacks a r
 const index=pilotLessons.findIndex(l=>l.id===lesson.id);
 const prev=pilotLessons[index-1],next=pilotLessons[index+1];
 const edges=relationships.filter(e=>lesson.introduced_concepts.includes(e.from)||lesson.introduced_concepts.includes(e.to));
-const reviewRecord=['M02-01','M02-02','M02-04','M03-04','M03-05'].includes(lesson.id)?'M02_M03_LESSONS_REVIEW.md':lesson.id==='F00-03'?'G5_F00-03_REVIEW.md':lesson.id==='F00-01'?'G4_F00-01_REVIEW.md':lesson.id>'M01-06'?'M01_M03_LESSONS_REVIEW.md':lesson.id>'M01-02'?'M01_LESSONS_REVIEW.md':'G6_PILOT_REVIEW.md';
+const reviewRecord=JSON.stringify(lesson.review).match(/docs\/([\w-]+\.md)/)?.[1]??(lesson.id==='F00-03'?'G5_F00-03_REVIEW.md':lesson.id==='F00-01'?'G4_F00-01_REVIEW.md':'G6_PILOT_REVIEW.md');
 const videos={
  'F00-01':['Lt3FuRpQNmE','Observation vs Inference','Liz Meredith'],
  'F00-02':['DN2KGkJBq9c','Converting units','The Organic Chemistry Tutor'],
@@ -37,7 +37,12 @@ const videos={
  'M02-02':['Jsiy4TxgIME','Basic trigonometry','Khan Academy'],
  'M02-04':['fNk_zzaMoSs','Vectors','3Blue1Brown'],
  'M03-04':['rfG8ce4nNh0','Integration and the fundamental theorem of calculus','3Blue1Brown'],
- 'M03-05':['FnJqaIESC2s','What does area have to do with slope?','3Blue1Brown']
+ 'M03-05':['FnJqaIESC2s','What does area have to do with slope?','3Blue1Brown'],
+ 'M02-05':['LyGKycYT2v0','Dot products and duality','3Blue1Brown'],
+ 'M02-06':['eu6i7WJeinw','Cross products','3Blue1Brown'],
+ 'P02-01':['ZM8ECpBuQYE','Motion in a straight line','CrashCourse'],
+ 'P02-02':['kKKM8Y-u7ds','Newton’s laws','CrashCourse'],
+ 'E03-01':['AfQEEymfzaI','Free body diagrams','MIT OpenCourseWare']
 };
 const video=videos[lesson.id];
 const steps=[['lesson','Learn'],['exercises','Practice'],['recall','Recall'],['oral','Interview']];

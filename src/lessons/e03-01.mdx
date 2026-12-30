@@ -1,0 +1,63 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why draw a body all alone?
+
+Real machines have many parts that push and pull on each other. If you look at everything at once, you lose track of which force acts on what. So choose **one** body and cut it free in your mind. Everything you removed, you replace by the force it exerted on the body. The result is a **free-body diagram**.
+
+<Ask id="E03-01.q01" />
+
+### How do you draw one?
+
+1. **Choose** the body, or a group of bodies.
+2. **Outline** it, with nothing around it.
+3. Add its **weight** at the centre of gravity.
+4. Go round the outline. At **each contact**, add the force that the neighbour exerts.
+5. Add axes, dimensions and names.
+
+Try it with a crate at rest on a rough ramp.
+
+<Explore id="E03-01" />
+
+For every arrow you must be able to say which body causes it. “Force of motion” fails this test: nobody exerts it.
+
+<Ask id="E03-01.q02" />
+
+### Which force does a support exert?
+
+Ask which movements it prevents. A prevented movement needs a force. A prevented rotation needs a moment.
+
+| Connection, in a plane | It prevents | Unknowns |
+| --- | --- | --- |
+| Cable | Moving away along the cable | One pull along the cable |
+| Roller or smooth surface | Moving into the surface | One push at a right angle to it |
+| Rough surface | Moving in, and sliding up to a limit | A push and friction |
+| Pin or hinge | Moving in x and y | Two force components |
+| Fixed support | Moving in x and y, and turning | Two force components and a moment |
+
+<Ask id="E03-01.q03" />
+
+<Ask id="E03-01.q04" />
+
+You need not know the true direction of a reaction. Guess it. A negative result tells you that it points the other way. A cable or a roller is different. If a cable comes out as pushing, your model is wrong, because a cable cannot push.
+
+### What happens to internal forces?
+
+Parts inside the body push on each other in equal and opposite pairs. In the diagram of the whole body, these pairs cancel, so you leave them out. If you want to know such a force, cut there and draw one of the pieces. Then it becomes an external force. This idea leads straight to stress.
+
+<Ask id="E03-01.q05" />
+
+### Worked engineering example
+
+A uniform beam of 200 N lies on a pin at its left end A and a roller at its right end B. A motor of 500 N stands on the beam. Draw the diagram and count the unknowns.
+
+1. Body: the beam alone, without the motor.
+2. Weight: 200 N down at the middle of the beam.
+3. The motor pushes down with 500 N where it stands. This equals its weight only because the motor is at rest.
+4. Pin at A: unknown components Ax and Ay.
+5. Roller at B: one unknown push By, straight up.
+
+There are three unknowns. A rigid body in a plane has three conditions of balance: forces in x, forces in y, and moments. So this problem can be solved. With a second pin instead of the roller there would be four unknowns, and balance alone would not be enough. Without a load along the beam, Ax turns out to be zero.
+
+For more, read the [Mechanics Map page on free body diagrams](https://mechanicsmap.psu.edu/websites/1_mechanics_basics/1-6_free_body_diagrams/free_body_diagrams.html).
