@@ -1420,6 +1420,53 @@ SOLUTIONS = {
     'E03-02.q68': lambda a: line_root(lambda p: a*2*2-p*2),
     'E03-02.q69': lambda a: math.hypot(float(line_root(lambda h: h*a-1000*25)), 1000),
     'E03-02.q70': lambda a: math.sqrt(a**2-(a/2)**2),
+    'E03-04.q31': lambda a: line_root(lambda y: 2000*(50-y)+20*a*(110-y)),
+    'E03-04.q32': lambda a: (60*2*area(lambda y: y*y, 0, 50)-40*2*area(lambda y: y*y, 0, F(a)/2))/1000000,
+    'E03-04.q34': lambda a: area(lambda y: y*(60+(a-60)*y/90), 0, 90)/area(lambda y: 60+(a-60)*y/90, 0, 90),
+    'E03-04.q35': lambda a: (2/3*float(a)**3)/(math.pi*float(a)**2/2),
+    'E03-04.q36': lambda a: line_root(lambda x: 20000*(100-x)-a*a*(150-x)),
+    'E03-04.q37': lambda a: (area(lambda y: y*y*60*(1-F(y)/a), 0, a)-30*a*(F(a)/3)**2)/1000,
+    'E03-04.q38': lambda a: (100*F(a+20)**3-90*F(a)**3)/12/1000000,
+    'E03-04.q39': lambda a: F(60)*a*(F(60)**2+F(a)**2)/12/1000000,
+    'E03-04.q41': lambda a: math.sqrt(area(lambda x: 2*x*x, 0, F(a)/2)/a),
+    'E03-04.q42': lambda a: (lambda b: b*(a*b)**3/12*12/(a*b*b)**2)(F(1)),
+    'E03-04.q45': lambda a: peak(lambda t: 50+30*math.cos(t)+float(a)*math.sin(t), 0, math.pi/2),
+    'E03-04.q46': lambda a: (lambda r: math.pi*((50+r)**2-(50-r)**2)*math.pi*r/2)(float(a)/2),
+    'E03-04.q48': lambda a: (lambda r: (r*r*r/2-r**3/3)/(r*r-math.pi*r*r/4))(float(a)),
+    'E03-04.q49': lambda a: area(lambda x: x**3, 0, a)/area(lambda x: x*x, 0, a),
+    'E03-04.q50': lambda a: search(lambda h: h*h/2-2/3*3/8*float(a)**2, 0, 0, 1000),
+    'E03-04.q51': lambda a: (lambda r: (100*2*100**3/3-2*math.pi*r*r*(r*r/4+3600))/1e6)(float(a)/2),
+    'E03-04.q52': lambda a: (lambda r: math.pi*r**4/8-(2/3*r**3)**2/(math.pi*r*r/2))(float(a)),
+    'E03-04.q53': lambda a: area(lambda x: x, 0, 4)*area(lambda y: y, 0, a),
+    'E03-04.q55': lambda a: search(lambda x: float(a)+25*(x/2)**2, 400, 0, 100),
+    'E03-04.q56': lambda a: 100*area(lambda y: y*y, 0, F(a)/100)/area(lambda y: y*y, 0, 1),
+    'E03-04.q59': lambda a: line_root(lambda i: i+50-a-30),
+    'E03-04.q62': lambda a: line_root(lambda y: 2000*(5-y)+70*a*(10+F(a)/2-y)),
+    'E03-04.q63': lambda a: (lambda f: area(lambda y: y*f(y), 0, F(1, 2))/area(f, 0, F(1, 2))*a)(lambda y: (1-y)**2),
+    'E03-04.q66': lambda a: sum(math.sin(2*math.pi*i/360)**2 for i in range(360))*2*math.pi/360*float(a)**3*2/1000,
+    'E03-04.q67': lambda a: line_root(lambda i: (i-36*a)-(500-16*a)),
+    'E03-04.q69': lambda a: ((F(a)+1)**3-F(a)**3),
+    'E03-01.q31': lambda a: math.degrees(math.atan2(1-F(a)/4, F(a)/4*4/3)),
+    'E03-01.q32': lambda a: abs(complex(-a, 0)+complex(0, -a)),
+    'E03-01.q34': lambda a: line_root(lambda c: (60-c)/a-F(c)/6),
+    'E03-01.q35': lambda a: line_root(lambda x: x-600-60*a),
+    'E03-01.q36': lambda a: line_root(lambda t: t-(600-t)-F(a)),
+    'E03-01.q37': lambda a: area(lambda x: x*F(a)*x/6, 0, 6)/6,
+    'E03-01.q38': lambda a: line_root(lambda m: m-5-sum([F(a)]*3)),
+    'E03-01.q39': lambda a: line_root(lambda r: 4*r*math.cos(math.radians(a))-200),
+    'E03-01.q43': lambda a: abs(sum(f*x for f, x in ((60, 0), (40, 5), (-100, F(a))))),
+    'E03-01.q45': lambda a: math.degrees(math.acos(-math.sqrt(1-((50-F(a))/50)**2))),
+    'E03-01.q46': lambda a: (lambda t: 100/math.tan(t))(math.acos((a-20)/20)),
+    'E03-01.q48': lambda a: (lambda t: 400*math.tan(t))(math.acos((50-a)/50)),
+    'E03-01.q49': lambda a: line_root(lambda t: 10-t/F(a)-(t/F(2)-10)),
+    'E03-01.q50': lambda a: line_root(lambda t: F(t)/a-(20-F(t))/2),
+    'E03-01.q51': lambda a: math.degrees(math.acos(10/math.hypot(10, a))),
+    'E03-01.q52': lambda a: line_root(lambda h: h*F(str(a))-90),
+    'E03-01.q53': lambda a: abs((complex(F(17, 10), 0).conjugate()*complex(0, -a)).imag+(complex(0, 0.2).conjugate()*complex(-a, 0)).imag),
+    'E03-01.q55': lambda a: (3+a+2)-2*3,
+    'E03-01.q59': lambda a: sum(F(100, 10) for _ in range(int(a), 10)),
+    'E03-01.q63': lambda a: 50/math.cos(math.radians(90-a)),
+    'E03-01.q69': lambda a: line_root(lambda c: c-F(1200, a)*(a+1)),
 }
 # ---- Harder tier. General methods instead of the short formulas: eigenvalues of the
 # full stress tensor, a numeric search, and rotation of a cut.
@@ -1522,10 +1569,10 @@ def exponents(text):
     return tuple(out.values())
 
 def compute(expression, values):
-    if not re.fullmatch(r'(?:sqrt|ln|exp|sin|cos|tan|pi|[\d.a-d+\-*/^() ])+', expression):
+    if not re.fullmatch(r'(?:sqrt|ln|exp|sin|cos|tan|atan|pi|[\d.a-d+\-*/^() ])+', expression):
         raise ValueError(expression)
     code = re.sub(r'(\d+(?:\.\d+)?)', r"F('\1')", expression).replace('^', '**')
-    return eval(code, {'__builtins__': {}, 'F': F, 'sqrt': math.sqrt, 'pi': math.pi, 'ln': math.log, 'exp': math.exp, **{n: (lambda x, f=getattr(math, n): f(math.radians(x))) for n in ('sin', 'cos', 'tan')}}, values)
+    return eval(code, {'__builtins__': {}, 'F': F, 'sqrt': math.sqrt, 'pi': math.pi, 'ln': math.log, 'exp': math.exp, 'atan': lambda x: math.degrees(math.atan(x)), **{n: (lambda x, f=getattr(math, n): f(math.radians(x))) for n in ('sin', 'cos', 'tan')}}, values)
 
 def combinations(q):
     names = list(q['vars'])

@@ -1,0 +1,76 @@
+---
+minutes: 70
+goals:
+  - Explain what the mean and the spread of an area have in common with statistics.
+  - Use symmetry in place of integrals.
+  - Handle sections made of two materials.
+  - Tell what limits a light section in practice.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Mean and spread
+
+You may know these integrals from another subject. The centroid is the **mean** of the positions. I/A is the **variance**, and the radius of gyration is the **standard deviation**. The product I<sub>xy</sub>/A is the covariance.
+
+So the parallel axis theorem is a rule of statistics: the mean square about any point is the variance plus the square of the distance to the mean. The principal axes are what data analysts call principal components. **One idea, three subjects.**
+
+### Let symmetry work
+
+- A mirror line contains the centroid and is a principal axis.
+- A shape that repeats after a turn has its centroid at the centre of the turn.
+- If it repeats after a turn of less than 180°, I is the same about **every** axis through the centroid.
+
+Why the last one? Turn the axes with the shape. The largest I would then belong to two or more directions. But the circle for I allows only one direction for the largest value, unless its radius is zero.
+
+<Ask id="E03-04.q59" />
+
+The sum I<sub>x</sub> + I<sub>y</sub> and the product I<sub>x</sub>I<sub>y</sub> − I<sub>xy</sub>² never change when you turn the axes. They belong to the shape, not to your drawing.
+
+### Two materials
+
+Glue steel on aluminium and bend the strip. Flat sections stay flat, so the strain grows evenly with the height. But at the same strain, steel pulls three times as hard. So each area counts with its E:
+
+<Math tex={String.raw`\bar y=\frac{\sum E_iA_iy_i}{\sum E_iA_i}\qquad (EI)=\sum E_i\left(I_{i,\text{own}}+A_i d_i^2\right)`} display={true}/>
+
+**Example.** 10 mm of steel (200 GPa) lies below 20 mm of aluminium (70 GPa), both 30 mm wide.
+
+1. E·A per mm of width: 2000 and 1400.
+2. ȳ = (2000 × 5 + 1400 × 20)/3400 = **11.2 mm**. It lies just above the joint.
+3. The geometric centroid is at 15 mm. With it, the stresses would be wrong.
+
+Books often change the width instead: they draw steel 200/70 = 2.9 times as wide. This is the same sum in a drawing.
+
+### Why not make it infinitely thin?
+
+With a fixed area, I grows without end if you move the area out. Four limits stop you:
+
+1. **Local buckling.** A thin wall folds. Its critical stress goes with E(t/b)².
+2. **Flattening.** A bent thin tube gets oval. Then I falls, and it kinks. A drinking straw shows this.
+3. **Shear.** The web or core must carry the shear force between the flanges.
+4. **Making and handling.** Dents, rust and welds set a smallest thickness.
+
+<Ask id="E03-04.q58" />
+
+A **sandwich** plate solves the first three with a light core. The core holds the skins apart, supports them against folding and carries the shear. If you split a plate and move the halves apart by four times its thickness, it becomes 61 times as stiff.
+
+### Open and closed
+
+I tells you about bending, not about torsion. Take a tube with a mean radius of 25 mm and a wall of 2 mm:
+
+- Closed: J = 2πr³t = 196 × 10³ mm⁴.
+- With a slit: J = 2πr·t³/3 = 0.42 × 10³ mm⁴.
+
+One thin cut takes away **99.8%** of the torsional stiffness. Yet I stays nearly the same. This is why car bodies use closed profiles, and why a cardboard box is stiff only when it is taped.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Why does the distance count with its square?** One factor comes from the strain, which grows with the distance. The other comes from the lever arm of the force.
+2. **Is the centroid the same as the centre of mass?** Only if the density is the same everywhere. The centre of gravity also needs a uniform gravity field. For a satellite, these small differences turn it.
+3. **How can you measure I of a strange profile?** Bend it as a beam with a known load and length. Measure the sag and use the known E. Do this in several directions to find the principal axes.
+4. **Why do bones have a hollow shaft?** For the same mass, the tube is stiffer and stronger in bending and torsion. The wall is still thick enough not to fold. The inside is used for marrow.
+5. **Does more I always mean less stress?** No. Stress goes with c/I. Add a thin, high rib to a plate: I grows a little, but c grows a lot. The stress at the tip of the rib can be **larger** than before.

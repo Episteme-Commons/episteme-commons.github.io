@@ -21,6 +21,12 @@ export const pen={line,arrow,both,curl,twist,box,text,pathOf,n,INK,BLUE,WARM,MUT
 // Places of the truss joints on the figure, in one scale for both directions.
 export const trussPlan=nodes=>{const N=nodes.split(' / ').map(p=>p.split(' ').map(Number)),X=N.map(p=>p[0]),Y=N.map(p=>p[1]),x0=Math.min(...X),y1=Math.max(...Y),k=Math.min(280/(Math.max(...X)-x0),170/(y1-Math.min(...Y))),pad=60+(280-k*(Math.max(...X)-x0))/2;
  return {N,at:i=>[pad+(N[i][0]-x0)*k,58+(y1-N[i][1])*k],hi:58,list:t=>String(t).split(',').map(x=>x.trim()).filter(Boolean)}};
+// Places on a rig, in one scale for both directions. Every list holds numbers first, then a label.
+const rows=(t,k)=>String(t??'').split(' / ').filter(Boolean).map(r=>{const p=r.split(' ');return [...p.slice(0,k).map(v=>Number(v.replace('−','-'))),p.slice(k).join(' ')]});
+export function rigPlan({bars,ropes,solid,round,wheels,sup,P,joint,marks}){
+ const pts=[...[bars,ropes,solid].flatMap(t=>rows(t,4).flatMap(r=>[[r[0],r[1]],[r[2],r[3]]])),...[...rows(round,3),...rows(wheels,3)].flatMap(([x,y,r])=>[[x-r,y-r],[x+r,y+r]]),...[sup,P,marks].flatMap(t=>rows(t,2))],X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),k=Math.min(230/(x1-x0||1),165/(y1-y0||1)),px=195-(x0+x1)/2*k;
+ return {k,rows,low:62+(y1-y0)*k,at:(x,y)=>[px+x*k,62+(y1-y)*k],joint:joint?rows(joint,2)[0].slice(0,2):null};
+}
 const muText=m=>/\d/.test(m)?'μ = '+m:m;
 const draws={
  // A round shaft. parts: "label|height|length / …"; torques: "position|label|1 or -1 / …"; wall marks at the ends.
@@ -33,11 +39,11 @@ const draws={
   for(const t of torques?torques.split(' / '):[]){const [i,l,g]=t.split('|');s+=twist(at[+i],g==='-1')+text(at[+i],58,l,'middle',WARM)}
   return {svg:s,size:[360,180],label:'A round shaft with its torques'}},
 
- // A cross-section from boxes "x y width height / …" in mm, y down from the top. notes: "x y text / …". dims: "x1 x2 label" below, sides: "y1 y2 label" at the right. axis: y of the neutral axis.
+ // A cross-section from boxes "x y width height / …" in mm, y down from the top. The word hole after a box takes it away. notes: "x y text / …". dims: "x1 x2 label" below, sides: "y1 y2 label" at the right. axis: y of the neutral axis.
  section({parts,round,notes='',dims='',sides='',axis}){
   const P=parts?parts.split(' / ').map(p=>p.split(' ').map(Number)):[],[D,d]=round?String(round).split(' ').map(Number):[0,0];
   const W=round?D:Math.max(...P.map(p=>p[0]+p[2])),H=round?D:Math.max(...P.map(p=>p[1]+p[3])),k=Math.min(150/W,130/H),X=v=>150+(v-W/2)*k,Y=v=>16+v*k;let s='';
-  for(const [x,y,w,h] of P)s+=box(X(x),Y(y),w*k,h*k);
+  for(const [x,y,w,h,hole] of P)s+=hole===undefined?box(X(x),Y(y),w*k,h*k):`<rect x="${n(X(x))}" y="${n(Y(y))}" width="${n(w*k)}" height="${n(h*k)}" fill="var(--paper)" stroke="${INK}" stroke-width="2"/>`;
   if(round)s+=`<path fill-rule="evenodd" d="M${n(X(0))} ${n(Y(D/2))}a${n(D/2*k)} ${n(D/2*k)} 0 1 0 ${n(D*k)} 0a${n(D/2*k)} ${n(D/2*k)} 0 1 0 ${n(-D*k)} 0Z${d?`M${n(X((D-d)/2))} ${n(Y(D/2))}a${n(d/2*k)} ${n(d/2*k)} 0 1 0 ${n(d*k)} 0a${n(d/2*k)} ${n(d/2*k)} 0 1 0 ${n(-d*k)} 0Z`:''}" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2"/>`;
   if(axis)s+=line(X(0)-14,Y(+axis),X(W)+14,Y(+axis),WARM,2)+text(X(0)-18,Y(+axis)+5,'axis','end',WARM);
   const yb=Y(H)+16;for(const t of dims?dims.split(' / '):[]){const [a,b,...l]=t.split(' ');s+=both(X(+a),yb,X(+b),yb)+text(X((+a + +b)/2),yb+18,l.join(' '))}
@@ -195,6 +201,24 @@ const draws={
   for(let i=0;i<=120;i++)p.push([50+i*1.9,Y((H+L)/2+(H-L)/2*Math.sin(i*Math.PI/20))]);
   return {svg:arrow(50,205,50,12,MUTED,1.5)+arrow(50,Y(0),300,Y(0),MUTED,1.5)+text(306,Y(0)+(L>0?18:5),'time','start',MUTED)+text(56,16,'stress','start',MUTED)+line(50,Y(H),284,Y(H),MUTED,1.2,dash)+(L===0?'':line(50,Y(L),284,Y(L),MUTED,1.2,dash))+pathOf(p,BLUE)
    +text(290,Y(H)+5,top,'start')+(L===0?text(44,Y(0)+5,'0','end'):text(290,Y(L)+5,low,'start')+text(44,Y(0)+5,'0','end'))+(mean===undefined?'':line(50,Y((H+L)/2),284,Y((H+L)/2),WARM,1.5,dash)+text(290,Y((H+L)/2)+(Math.abs(H+L)<.01?-6:5),mean,'start',WARM)),size:[390,215],label:'Stress that goes up and down with time'}},
+ // Any body with its supports, in its own units, y upwards. bars, ropes and solid (floors and walls): "x1 y1 x2 y2 / …"; round: "x y r / …"; wheels: the same, but not part of the body;
+ // sup: "x y kind / …" with hinge, roller, pin (on a wall), wall; P: "x y angle label / …", angle counted from the right, against the clock; marks: "x y text / …"; dims: "x1 x2 text / …"; joint: "x y" of the force that is asked for.
+ rig(a){
+  const {bars,ropes,solid,round,wheels,sup,P,marks,dims,joint}=a,{at,k,low}=rigPlan({bars,ropes,solid,round,wheels,sup,P,joint,marks}),disc=([x,y,r])=>{const [p,q]=at(x,y);return `<circle cx="${n(p)}" cy="${n(q)}" r="${n(r*k)}" fill="${BLUE}" fill-opacity=".18" stroke="${INK}" stroke-width="2"/>`};let s=rows(wheels,3).map(disc).join('');
+  for(const [x,y,u,v] of rows(solid,4))s+=line(...at(x,y),...at(u,v),INK,5);
+  for(const [x,y,kind] of rows(sup,2)){const [p,q]=at(x,y);
+   if(kind==='wall')s+=line(p,q-34,p,q+34,INK,5);else if(kind==='pin')s+=line(p-14,q-26,p-14,q+26,INK,5)+`<path d="M${n(p)} ${n(q)}l-14 -9v18Z" fill="${INK}" fill-opacity=".65"/>`;
+   else s+=`<path d="M${n(p)} ${n(q+4)}l-11 17h22Z" fill="${INK}" fill-opacity=".65"/>`+(kind==='roller'?`<circle cx="${n(p-6)}" cy="${n(q+25)}" r="4" fill="${INK}"/><circle cx="${n(p+6)}" cy="${n(q+25)}" r="4" fill="${INK}"/>`:line(p-15,q+23,p+15,q+23,INK,2))}
+  for(const [x,y,u,v] of rows(ropes,4))s+=line(...at(x,y),...at(u,v),INK,2);
+  s+='<g data-body="">';
+  s+=rows(round,3).map(disc).join('');
+  for(const [x,y,u,v] of rows(bars,4))s+=line(...at(x,y),...at(u,v),BLUE,7);
+  for(const [x,y,d,l] of rows(P,3)){const [p,q]=at(x,y),e=Math.cos(d*Math.PI/180),f=Math.sin(d*Math.PI/180);s+=arrow(p,q,p+e*48,q-f*48,WARM)+text(p+e*48+(Math.abs(e)>.5?0:9),q-f*48+(Math.abs(e)>.5?-9:f<0?2:4),l,Math.abs(e)>.5?'middle':'start',WARM)}
+  s+='</g>';
+  if(joint){const [p,q]=at(...rows(joint,2)[0].slice(0,2));s+=`<circle cx="${n(p)}" cy="${n(q)}" r="6" fill="var(--paper)" stroke="${INK}" stroke-width="2"/>`}
+  for(const [x,y,t] of rows(marks,2)){const [p,q]=at(x,y);s+=text(p,q+5,t)}
+  const y=low+60;for(const [u,v,t] of rows(dims,2)){const p=at(u,0)[0],q=at(v,0)[0];s+=both(p,y,q,y)+text((p+q)/2,y+18,t)}
+  return {svg:s,size:[390,Math.ceil(low+(dims?88:70))],label:'A body with its loads and supports'}},
  // Straight S-N line on log-log paper.
  sn({s1,s2,n1='10³',n2='10⁶',ask}){
   const x=v=>90+v*62;let s=arrow(60,190,60,18,MUTED,1.5)+arrow(60,190,340,190,MUTED,1.5)+text(66,22,'amplitude (log)','start',MUTED)+text(338,232,'cycles (log)','end',MUTED)
@@ -242,7 +266,7 @@ export function drawing({draw,args={}}){
  const read=new Set(),d=draws[draw](new Proxy(plain,{get:(o,k)=>{read.add(k);return o[k]}})),lost=Object.keys(args).find(k=>!read.has(k));
  if(lost)throw new Error(`Drawing ${draw} has no option ${lost}`);
  // Drawings that are described by lists of positions name the texts that they show.
- const labels=['steps','beam','vm','section','shaft','parallel','truss','slope'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
+ const labels=['steps','beam','vm','section','shaft','parallel','truss','slope','rig'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
  const label=d.label+(labels.length?'. Labels: '+labels.join(', ')+'.':'.');
  return `<svg viewBox="0 0 ${d.size[0]} ${d.size[1]}" role="img" aria-label="${esc(label)}" class="drawing" style="max-width:${d.size[0]*1.15}px">${d.svg}</svg>`;
 }

@@ -172,3 +172,9 @@ test('journal keeps one entry per question and leaves other notes alone',()=>{
   assert.equal(s.journal.length,2);assert.equal(s.journal[0].date,21005);assert.ok(validateStudy(s),q.id);
  }
 });
+
+test('section figure: centroid and second moment of the T-section in the lesson',()=>{
+ const s=scene({draw:'centre',args:{parts:'0 0 100 20 / 40 20 20 100'}});
+ assert.match(s.steps[1].say,/= 80 mm above the base/);assert.match(s.steps[3].say,/I = 5\.33 × 10⁶/);
+ assert.match(scene({draw:'centre',args:{parts:'0 0 60 100 / 10 20 40 60 hole'}}).steps[3].say,/no A·d² is needed.*4\.28/);
+});

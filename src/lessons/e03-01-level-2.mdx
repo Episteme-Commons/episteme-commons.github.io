@@ -1,0 +1,84 @@
+---
+minutes: 70
+goals:
+  - Choose the body so that the wanted force appears.
+  - Cut ropes, pulleys and connected bodies correctly.
+  - Replace spread loads by one force.
+  - Use the rule for three forces, and test a finished diagram.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The cut decides
+
+A force appears in your diagram only if your cut goes through it. **So choose the cut by the force that you want.**
+
+- Two blocks as one body: the force between them is hidden.
+- One block alone: the same force appears.
+
+Often you need both. The first diagram gives the motion, the second one the inner force.
+
+**Example 1.** Blocks of 3 kg and 5 kg touch each other on ice. You push the first one with 40 N.
+
+1. Both together: a = 40/8 = 5 m/s².
+2. Second block alone: only the first one pushes it. C = 5 × 5 = **25 N**.
+3. Check with the first block: 40 − 25 = 15 N, and 3 × 5 = 15 N.
+
+<Ask id="E03-01.q33" />
+
+### Ropes and pulleys
+
+A rope can only **pull**, along its own line. If the pulley has no mass and no friction, the pull is the same on both sides.
+
+Do not draw a force “around the pulley”. Cut the rope on **both** sides. Each cut shows one pull.
+
+<Ask id="E03-01.q32" />
+
+If a body holds a rope that comes back over a pulley, the cut goes through the rope twice. A person on a platform can lift themselves with half of the weight.
+
+### Supports block movement
+
+Ask for each support: which movement does it stop? For each one, draw one reaction.
+
+| Support in a plane | Blocks | Reactions |
+| --- | --- | --- |
+| Rope | moving away along the rope | one pull |
+| Roller, smooth face | movement into the face | one push at a right angle |
+| Pin in a slot | movement across the slot | one force at a right angle, both ways |
+| Hinge | both shifts | two components |
+| Built-in end | both shifts and the turn | two components and a moment |
+
+A roller on a slope pushes at a right angle **to the slope**, not straight up.
+
+### Spread loads
+
+Replace a spread load by one force. Its size is the **area** of the load figure. It acts at the **centroid** of this area.
+
+<Diagram draw="beam" args={{L:'6',sup:'hinge:0,roller:6',tri:'0-6:4 kN/m',dim:'0-6:6 m'}} />
+
+**Example 2.** The load grows from zero to 4 kN/m over 6 m.
+
+1. Size: ½ × 6 × 4 = 12 kN.
+2. Place: two thirds of the length, so 4 m from the left.
+3. Moments about the hinge: R × 6 = 12 × 4, so the roller gives **8 kN** and the hinge 4 kN.
+
+This works for the reactions. For the inner forces at a cut, replace only the part of the load on your side of the cut.
+
+### Two forces, three forces
+
+- **Two forces** in balance lie on one line. So a light bar with a pin at each end pulls or pushes along its own line.
+- **Three forces** in balance meet at one point, or they are parallel. If two lines are known, the crossing gives you the third.
+
+Why? Take moments about the crossing of two lines. Both have no arm there. So the third may not have one either.
+
+<Ask id="E03-01.q31" />
+
+### Test your diagram
+
+1. Can you name the **other body** for each force? If not, delete the force.
+2. Did you touch every contact on your cut line?
+3. Are unknown directions marked? A minus sign in the result then turns the arrow.
+4. After solving, test with a moment equation about a **new** point.
+
+For more, read the [Mechanics Map page on free-body diagrams](https://mechanicsmap.psu.edu/websites/1_mechanics_basics/1-6_free_body_diagrams/free_body_diagrams.html).
