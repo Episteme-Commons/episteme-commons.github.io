@@ -1,0 +1,52 @@
+---
+minutes: 50
+goals:
+  - Use the gradient for heat flow and normal vectors.
+  - Use the theorems of Gauss and Stokes.
+  - Test if a field has a potential.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Heat goes down the slope
+
+<Ask id="M03-07.q44" />
+
+q = −λ·∇T. The arrows of the heat flow cross the lines of equal temperature at right angles.
+
+<Diagram draw="hills" args={{f:'10+x*x+2*y*y',at:'2 1',w:'3'}} />
+
+A surface f = C has the normal ∇f. For x² + y² + 4z² = 8 at (2, 0, 1): **(4, 0, 8)**.
+
+### Gauss
+
+<Ask id="M03-07.q45" />
+
+<Math tex={String.raw`\int_V \operatorname{div}\vec v\;dV=\oint_A \vec v\cdot d\vec A`} display={true}/>
+
+**Example 1.** v = (3x, 2y, z) and a ball of 5 m³. div = 6. Outflow: **30**. You need no surface integral.
+
+For a point source in the plane, the speed falls like 1/r. In space, it falls like 1/r². This follows from the size of the circle and of the ball.
+
+### Stokes
+
+<Math tex={String.raw`\int_A \operatorname{curl}\vec v\;dA=\oint \vec v\cdot d\vec s`} display={true}/>
+
+**Example 2.** Solid rotation, ω = 2 rad/s, radius 0.5 m. Curl 4, area 0.785. Γ = **3.14 m²/s**. Direct: speed 1 m/s · 3.14 m.
+
+### Potential
+
+If curl v = 0 (and there is no hole), the work depends only on start and end. Then v = ∇φ.
+
+- curl(∇f) = 0, always.
+- div(curl v) = 0, always.
+- div(∇f) = ∇²f: "Laplace".
+
+Heat with a source: λ·∇²T + q̇ = 0.
+
+### GATE habits
+
+- Water and slow air: div v = 0. Free of rotation: curl v = 0.
+- For F = (P, Q): conservative if ∂Q/∂x = ∂P/∂y.
+- Green: closed line integral of P dx + Q dy = area integral of (Q<sub>x</sub> − P<sub>y</sub>).

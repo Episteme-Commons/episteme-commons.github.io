@@ -1,0 +1,51 @@
+---
+minutes: 50
+goals:
+  - Use the trapezium and Simpson rules and their errors.
+  - Integrate loads, forces and rates.
+  - Find means and centroids.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Loads on beams
+
+<Ask id="M03-04.q44" />
+
+A load q(x) in kN/m is a force per length. Its area is the total force, and it acts at the centroid of the area.
+
+<Diagram draw="strips" args={{f:'6-x',a:'0',b:'6',n:'12',how:'mid',xmin:'0',xmax:'6',ymin:'0',ymax:'7',xl:'x in m',yl:'load in kN/m'}} />
+
+### Simpson
+
+<Ask id="M03-04.q45" />
+
+<Math tex={String.raw`\int_a^b f\,dx\approx\frac{h}{3}\,(f_0+4f_1+2f_2+4f_3+f_4)`} display={true}/>
+
+It needs an **even** number of strips. It is exact up to x³.
+
+| Rule | Error | Twice the strips |
+|---|---|---|
+| Trapezium | ~ h² | error/4 |
+| Simpson | ~ h⁴ | error/16 |
+
+**Example 1.** ∫ 1/x from 1 to 2, two strips. Trapezium: 0.708. Simpson: **0.6944**. Exact: ln 2 = 0.6931.
+
+The trapezium rule gives too much where the curve is like a bowl, and too little where it is like a hill.
+
+### Means
+
+Mean of sin over half a wave: 2/π = 0.637. Effective value of a full wave: 1/√2 = 0.707. A parabola from zero to zero has a mean of ⅔ of its top.
+
+**Example 2.** Centroid of y = x² from 0 to a: ∫x³/∫x² = **¾·a**.
+
+### Work with a changing force
+
+Pulling up a chain: the force falls as the chain gets shorter. Work = ∫F ds, or weight × way of the centroid.
+
+### GATE habits
+
+- Count points and strips: 5 values are 4 strips.
+- Uneven steps: use the trapezium rule piece by piece.
+- An endless area can be finite: ∫₀^∞ e<sup>−x</sup> dx = 1.

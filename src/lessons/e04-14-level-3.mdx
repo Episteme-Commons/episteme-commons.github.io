@@ -12,11 +12,11 @@ import Diagram from '../components/Diagram.astro';
 
 ### Change the total pressure
 
-ω = 0.622·p_v/(p − p_v) holds for every total pressure. Compress moist air: p_v = y·p grows, but the limit p_g(T) stays. So compressed air is almost always full after cooling.
+ω = 0.622·p<sub>v</sub>/(p − p<sub>v</sub>) holds for every total pressure. Compress moist air: p<sub>v</sub> = y·p grows, but the limit p<sub>g</sub>(T) stays. So compressed air is almost always full after cooling.
 
 <Ask id="E04-14.q45" />
 
-**Example 1.** Air at 100 kPa with p_v = 2 kPa is pressed to 600 kPa and cooled to 25 °C (p_g = 3.17 kPa). Before: 622 × 2/98 = 12.7 g/kg. After: 622 × 3.17/596.8 = 3.3 g/kg. So **9.4 g/kg** drip out.
+**Example 1.** Air at 100 kPa with p<sub>v</sub> = 2 kPa is pressed to 600 kPa and cooled to 25 °C (p<sub>g</sub> = 3.17 kPa). Before: 622 × 2/98 = 12.7 g/kg. After: 622 × 3.17/596.8 = 3.3 g/kg. So **9.4 g/kg** drip out.
 
 ### Reheating
 
@@ -26,7 +26,7 @@ After a cooler, the air is cold and full. Heating brings φ down.
 
 <Diagram draw="air" args={{from:'10 7.6',go:'T 21'}} />
 
-For exact values, use the formula p_g = 0.6112·e<sup>17.62·T/(243.12 + T)</sup> kPa. Solved for T, with L = ln(p_v/0.6112):
+For exact values, use the formula p<sub>g</sub> = 0.6112·e<sup>17.62·T/(243.12 + T)</sup> kPa. Solved for T, with L = ln(p<sub>v</sub>/0.6112):
 
 <Math tex={String.raw`T_{\text{dew}}=\frac{243.12\,L}{17.62-L}`} display={true}/>
 
@@ -60,12 +60,12 @@ A **cooling tower** uses the last two. Its balance is ṁ_w·c·ΔT ≈ ṁ_a·�
 
 ### Other mixtures
 
-- **Flue gas:** p_v = y·p gives its dew point, for example 54 °C for 15% water.
-- **Tank with two gases:** the total internal energy stays: T = Σ m·c_v·T/Σ m·c_v.
+- **Flue gas:** p<sub>v</sub> = y·p gives its dew point, for example 54 °C for 15% water.
+- **Tank with two gases:** the total internal energy stays: T = Σ m·c<sub>v</sub>·T/Σ m·c<sub>v</sub>.
 - **Entropy of mixing:** ΔS = −R·Σ y·ln y per kmol. It is always positive for different gases.
 
 ### Exam traps
 
-- ω uses p − p_v, the pressure of the **dry** air, in the denominator.
+- ω uses p − p<sub>v</sub>, the pressure of the **dry** air, in the denominator.
 - h contains 2501·ω. At 30 °C and 60%, the vapour holds more than half of h.
 - The wet-bulb line is almost a line of constant h.

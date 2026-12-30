@@ -1,0 +1,51 @@
+---
+minutes: 45
+goals:
+  - Use Newton’s method and know when it fails.
+  - Fit data by least squares.
+  - See how whole curves can be the best.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Best line
+
+<Ask id="M03-03.q56" />
+
+For y = m·x through the origin, the sum of the squared errors is a parabola in m. Its bottom is m = Σxy/Σx². Gauss found a lost small planet with this idea.
+
+### Downhill
+
+<Ask id="M03-03.q57" />
+
+Follow −f′ in small steps. You reach **a** bottom, but not always the lowest one.
+
+<Diagram draw="plot" args={{f:'x*x*x*x/4-x*x+0.3*x',names:'cost',xmin:'-2.2',xmax:'2.2',ymin:'-2',ymax:'2',xl:'x',yl:'cost'}} />
+
+Help: start at many places, or add some noise that shakes you out of small hollows.
+
+### Newton
+
+x − f/f′ follows the tangent to zero. Near the solution, the number of right digits doubles with each step.
+
+**Example 1.** √2: x² − 2 = 0. 1.5 → 1.4167 → 1.414216 → 1.41421356. Three steps for eight digits.
+
+It fails when f′ is near zero, or when the start is far away.
+
+### Why nature seems to optimise
+
+Light takes the way with the shortest time. A soap film takes the smallest area. In mechanics, the true motion makes the "action" stationary. Set the derivative to zero, and out come the laws of Snell and Newton.
+
+### Flat tops are kind
+
+Near the best point, f changes only with the square of the error. 10% away from the best size often costs less than 1%. So choose the standard size next to it.
+
+### Interview questions
+
+Answer aloud first.
+
+1. How do you know that you have found the best point of all?
+2. Why does Newton's method converge so fast?
+3. Where is the best value if the derivative is never zero?
+4. Give an example where the calculated best design is a bad design.

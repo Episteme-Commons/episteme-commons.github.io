@@ -13,7 +13,7 @@ import Diagram from '../components/Diagram.astro';
 
 Write the balance, separate the variables, integrate. Three cases return again and again.
 
-**Mixing:** a full tank with volume V, and Q flows through it. The share of the old liquid is e^(−Qt/V).
+**Mixing:** a full tank with volume V, and Q flows through it. The share of the old liquid is e<sup>−Qt/V</sup>.
 
 <Diagram draw="plot" args={{f:'100*exp(-0.01*x)',names:'old liquid in %',xmax:'300',ymax:'100',xl:'time in s',yl:'share in %'}} />
 
@@ -25,11 +25,11 @@ Write the balance, separate the variables, integrate. Three cases return again a
 
 This is twice the time at the first speed.
 
-**Example 1.** A = 2 m², hole 0.001 m², C_d = 0.6, h = 1 m. t = 3333 × 0.4515 = **1505 s**, or 25 min.
+**Example 1.** A = 2 m², hole 0.001 m², C<sub>d</sub> = 0.6, h = 1 m. t = 3333 × 0.4515 = **1505 s**, or 25 min.
 
 **A tank with sloping walls:** use the area of the surface at this moment: A(h)·dh/dt = Q. Do not use the volume divided by the height.
 
-**A vacuum pump** takes the same volume each second, but less and less mass: p = p₀·e^(−St/V).
+**A vacuum pump** takes the same volume each second, but less and less mass: p = p₀·e<sup>−St/V</sup>.
 
 ### Flow through the side
 
@@ -45,7 +45,7 @@ Draw the box, give each side its flow, and set the sum to zero.
 
 ### Profiles with a power law
 
-Turbulent flow in a pipe follows roughly u = U·(y/R)^(1/n). The integral over the rings gives
+Turbulent flow in a pipe follows roughly u = U·(y/R)<sup>1/n</sup>. The integral over the rings gives
 
 <Math tex={String.raw`\frac VU=\frac{2n^2}{(n+1)(2n+1)}`} display={true}/>
 

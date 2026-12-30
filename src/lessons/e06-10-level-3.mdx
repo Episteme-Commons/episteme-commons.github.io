@@ -15,7 +15,7 @@ Heat from the air = heat for the vapour:
 
 <Math tex={String.raw`h\,(T-T_w)=h_{fg}\,h_m\,(\rho_w-\rho_\infty)`} display={true}/>
 
-h/h_m is fixed for air and water. So the speed of the air cancels. With pressures, this is a straight line: p_sat(T_w) − p = 0.066 kPa/K·(T − T_w).
+h/h<sub>m</sub> is fixed for air and water. So the speed of the air cancels. With pressures, this is a straight line: p<sub>sat</sub>(T<sub>w</sub>) − p = 0.066 kPa/K·(T − T<sub>w</sub>).
 
 <Diagram draw="plot" args={{f:'0.6112*exp(17.62*x/(243.12+x)) / 1.2+0.0665*(35-x)',names:'saturated / balance',xmin:'5',xmax:'35',ymax:'5',xl:'temperature in °C',yl:'vapour pressure in kPa'}} />
 
@@ -43,13 +43,13 @@ At 20 °C, the correction is 1%. At 80 °C, the flow is about 35% above the simp
 
 ### Drying times
 
-m·h_fg = h·A·(T_air − T_w)·t, as long as the surface is wet. Later, the water must come from inside. Then the drying slows down with √t.
+m·h<sub>fg</sub> = h·A·(T<sub>air</sub> − T<sub>w</sub>)·t, as long as the surface is wet. Later, the water must come from inside. Then the drying slows down with √t.
 
 **Drops:** d² falls evenly with time. Twice the size lives four times as long.
 
 ### The bottleneck
 
-1/k_total = 1/h_m + 1/k_reaction. The smaller of both rules. A test: change the speed of the flow. If the output changes, h_m rules.
+1/k<sub>total</sub> = 1/h<sub>m</sub> + 1/k_reaction. The smaller of both rules. A test: change the speed of the flow. If the output changes, h<sub>m</sub> rules.
 
 ### Exam traps
 

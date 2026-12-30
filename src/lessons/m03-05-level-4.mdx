@@ -1,0 +1,53 @@
+---
+minutes: 45
+goals:
+  - Know what "no formula" means.
+  - Use tricks: a parameter, symmetry, a return.
+  - Check long integrals with numbers.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### No formula
+
+<Ask id="M03-05.q56" />
+
+e<sup>−x²</sup>, sin x/x and 1/ln x have areas, but no antiderivative from the usual functions. So one gives the area a name: erf(x). The logarithm was born in the same way.
+
+<Diagram draw="strips" args={{f:'exp(0-x*x)',a:'0',b:'1',n:'10',how:'mid',xmin:'-2.5',xmax:'2.5',ymin:'0',ymax:'1.2',xl:'x',yl:'y'}} />
+
+### Differentiate under the integral
+
+<Ask id="M03-05.q57" />
+
+Put in a parameter b, or use one that is there. Differentiate by b. Often the new integral is easy.
+
+### The integral that comes back
+
+I = ∫e<sup>−t</sup>·sin t dt. By parts two times: I = 1 − I. So I = **½**. The unknown stands on both sides, like in algebra.
+
+### Symmetry
+
+∫₀^90° sinⁿ/(sinⁿ + cosⁿ): swap x and 90° − x. Both forms add up to 90°. So the value is **45°** for each n.
+
+### Why it is an art
+
+Differentiating follows fixed rules. Integrating is guessing with skill. There is a program (Risch, 1969) that decides if a formula exists, but it is long. Most programs try many tricks and then test.
+
+So test them, too: insert ordinary numbers and compare with strips.
+
+### What you find on the way
+
+- cosh: the form of a hanging chain, and upside down the best arch.
+- 200·ln(m₀/m): the law of rockets.
+- ∫₁^∞ dx/x² = 1: a finite work lifts you endlessly far from the Earth.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does an antiderivative give an area?
+2. How do you integrate a function that you only know as a table?
+3. Is 1 + ½ + ⅓ + … finite? Show it with an integral.
+4. Your program and your friend's program give different formulas. What do you do?

@@ -1,0 +1,51 @@
+---
+minutes: 45
+goals:
+  - Think in many dimensions.
+  - Explain the Lagrange multiplier as a price.
+  - Use mixed derivatives to test for state variables.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Level lines through a saddle
+
+<Ask id="M03-06.q56" />
+
+At a saddle, lines of equal height cross. They cut the plane into parts that go up and parts that go down.
+
+<Diagram draw="hills" args={{f:'x*x-3*y*y',at:'2 0.5',w:'3'}} />
+
+With 1000 variables, a flat point is nearly always a saddle: for a bottom, all 1000 directions must go up.
+
+### The price of a limit
+
+<Ask id="M03-06.q57" />
+
+λ tells how much the best value gains if you relax the limit a little. It is the price you may pay for 1 kg more material or 1 kW more power. For λ = 0, the limit does not matter.
+
+In mechanics, λ is the force of a guide that keeps a body on its way.
+
+### Is it a state variable?
+
+P·dx + Q·dy comes from a function only if ∂P/∂y = ∂Q/∂x. Heat fails this test: it depends on the way. Entropy passes.
+
+**Maxwell relations** use this: (∂s/∂p)<sub>T</sub> = −(∂v/∂T)ₚ. A simple length measurement gives a change of entropy.
+
+### Waves
+
+Each function f(x − ct) solves u<sub>tt</sub> = c²·u<sub>xx</sub>. A fixed form runs with the speed c. You can check it with two chain rules.
+
+### Least squares
+
+The error sum is a bowl of second order in m and b. Two slopes to zero give two linear equations. One bowl has only one bottom, so no search is needed.
+
+### Interview questions
+
+Answer aloud first.
+
+1. How would you show a function of three variables in a picture?
+2. Why does the steepest way not lead straight to the lowest point?
+3. What does a Lagrange multiplier mean in a design?
+4. Why is c<sub>p</sub> different from c<sub>v</sub>?

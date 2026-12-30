@@ -1,0 +1,51 @@
+---
+minutes: 45
+goals:
+  - Read the exact definition as a contract.
+  - Find a safe input range for a given output range.
+  - Judge limits of sequences and of two variables.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The contract
+
+<Ask id="M03-01.q55" />
+
+"The limit is L" means: you name any allowed error ε for the output. I can then name a distance δ for the input that keeps it.
+
+This is the daily work of an engineer: the tolerance of the product is given. How exact must the machine be?
+
+<Ask id="M03-01.q56" />
+
+<Diagram draw="plot" args={{f:'x*x / 4.4 / 3.6',names:'y = x² / +0.4 / −0.4',xmin:'1.6',xmax:'2.4',ymin:'2.5',ymax:'6',xl:'x',yl:'y'}} />
+
+**Example 1.** y = x², at x = 2, error of y below 0.4. Slope 4, so δ ≈ 0.4/4 = **0.1**. More exact on the upper side: √4.4 − 2 = 0.098.
+
+### Limits of steps
+
+x(n + 1) = √(2 + x(n)): 1.41, 1.85, 1.96, 1.99 … **If** there is a limit, x = √(2 + x) gives x = 2. That there is one needs a second reason: the values rise and stay below 2.
+
+Without this second part, you can "prove" nonsense. For S = 1 + 2 + 4 + …, S = 1 + 2S gives S = −1.
+
+### Two variables
+
+xy/(x² + y²) at (0, 0): along the x-axis 0, along y = x it is ½. So there is no limit. In the plane, you can come from endlessly many directions, and all must agree.
+
+### Continuous is not smooth
+
+|x| has a corner. There are even curves that are continuous everywhere and have a corner everywhere. A coastline or a share price is close to this.
+
+### What a computer does
+
+(1 + 10⁻¹⁷)<sup>10¹⁷</sup> gives 1 on a computer, not e. The 1 swallows the small number. A true limit and a calculated one are two different things.
+
+### Interview questions
+
+Answer aloud first.
+
+1. What does 0.999… = 1 mean?
+2. Why is division by zero not allowed, but a limit 0/0 is fine?
+3. A sensor works in ±0.5%. How do you find the limits for its input?
+4. When does L'Hospital's rule fail?

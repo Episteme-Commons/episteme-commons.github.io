@@ -1,0 +1,52 @@
+---
+minutes: 50
+goals:
+  - Use damping ratio, envelope and log decrement.
+  - Find amplitude and phase of a driven system.
+  - Handle resonance and higher orders.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Damped swing
+
+<Ask id="M03-09.q44" />
+
+m·y″ + c·y′ + k·y = 0. ω₀ = √(k/m), ζ = c/(2√(k·m)).
+
+- Envelope: e<sup>−ζω₀t</sup> = e<sup>−ct/(2m)</sup>.
+- Frequency: ω<sub>d</sub> = ω₀·√(1 − ζ²).
+- Peak to peak: ln(y₁/y₂) = 2πζ/√(1 − ζ²).
+
+**Example 1.** Each peak is half of the last one. ln 2 = 0.693. ζ ≈ 0.693/6.283 = **0.11**.
+
+### Resonance
+
+<Ask id="M03-09.q45" />
+
+Without damping: t·sin ω₀t grows in a straight line. If the trial already solves the free equation, multiply it by t.
+
+<Diagram draw="plot" args={{f:'x*sin(171.9*x)/3',names:'y',xmin:'0',xmax:'10',ymin:'-3.5',ymax:'3.5',xl:'t',yl:'y',fine:'1'}} />
+
+### Amplitude and phase
+
+y″ + b·y′ + c·y = F·sin ωt. Spring minus mass: c − ω². Damper: b·ω. They stand at a right angle:
+
+<Math tex={String.raw`A=\frac{F}{\sqrt{(c-\omega^2)^2+(b\,\omega)^2}},\qquad \tan\varphi=\frac{b\,\omega}{c-\omega^2}`} display={true}/>
+
+**Example 2.** y″ + 2y′ + 10y = 12·sin 3t. A = 12/√(1 + 36) = **1.97**.
+
+Slow drive: in step. At resonance: 90° late. Fast drive: 180° late.
+
+### Higher orders
+
+y⁗ − 16y = 0: r = ±2, ±2i. Beam vibrations have this form.
+
+Order 3, r³ + a₂r² + a₁r + a₀: stable if all are positive and a₂·a₁ > a₀ (Routh).
+
+### GATE habits
+
+- For e<sup>at</sup>: forced part = e<sup>at</sup>/P(a), if P(a) ≠ 0.
+- Two start values for order 2: y(0) and y′(0).
+- Conditions at both ends (y(0) = y(L) = 0) can have none, one or endlessly many solutions.

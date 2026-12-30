@@ -1,0 +1,48 @@
+---
+minutes: 50
+goals:
+  - Solve linear equations of first order.
+  - Find rest points and their stability.
+  - Know the limits of Euler’s method.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Rest points
+
+<Ask id="M03-08.q44" />
+
+A body falls: v′ = g − k·v². At rest: v = √(g/k), the final speed.
+
+<Diagram draw="plot" args={{f:'2*(1-exp(0-4*x))/(1+exp(0-4*x)) / 2',names:'v / limit',xmin:'0',xmax:'2.5',ymin:'0',ymax:'2.5',xl:'t',yl:'v'}} />
+
+If y′ is positive below and negative above, the point is **stable**.
+
+### Balance
+
+<Ask id="M03-08.q45" />
+
+C·T′ = P − k·(T − Tₐ). Rest: T = Tₐ + P/k. Time constant: τ = C/k. Both follow without solving.
+
+### Linear, first order
+
+y′ + p(x)·y = q(x). Multiply by μ = e<sup>∫p dx</sup>. Then the left side is (μ·y)′.
+
+**Example 1.** y′ + y/x = 4x, y(1) = 0. μ = x. (xy)′ = 4x². xy = 4x³/3 − 4/3. y(2) = 28/6 = **4.67**.
+
+**Example 2.** A room of 50 m³, 100 m³/h fresh air, from 2000 to 800 ppm with 400 ppm outside: t = 0.5 h·ln(1600/400) = **42 min**.
+
+### Not all tanks are e-curves
+
+h′ = −k·√h: 2√h falls in a straight line. The tank **is** empty after 2√h₀/k. An e-curve never gets to zero.
+
+### Euler's method
+
+y(n + 1) = y(n) + h·f. For y′ = −k·y, each step multiplies by 1 − k·h. For h > 2/k, the result swings up, although the true solution dies out.
+
+### GATE habits
+
+- M dx + N dy = 0 is exact if ∂M/∂y = ∂N/∂x.
+- Bernoulli y′ + py = qyⁿ: set u = y<sup>1−n</sup>.
+- Curves at a right angle: replace y′ by −1/y′.

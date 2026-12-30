@@ -1,0 +1,50 @@
+---
+minutes: 45
+goals:
+  - Read slopes and shapes from contour lines.
+  - Find partial derivatives.
+  - Add up the effects of several small changes.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+Pressure depends on temperature **and** volume. A height depends on two directions. So a slope now needs a direction.
+
+### Contour lines
+
+<Ask id="M03-06.q31" />
+
+<Diagram draw="hills" args={{f:'x*x/2+y*y',at:'1 1',w:'3'}} />
+
+- Lines close together: steep.
+- The steepest way is at a right angle to the lines.
+- Closed rings: a top or a hollow. A line that crosses itself: a saddle.
+
+<Ask id="M03-06.q33" />
+
+### Partial derivatives
+
+Hold all other variables fixed, and differentiate as usual.
+
+<Ask id="M03-06.q32" />
+
+**Example 1.** f = x²y + 3y². ∂f/∂x = 2xy. ∂f/∂y = x² + 6y.
+
+Engineers write (∂p/∂T)ᵥ: the small letter says what is held fixed. Heating a closed tin is not the same as heating an open pot.
+
+### Small changes add up
+
+<Math tex={String.raw`df=\frac{\partial f}{\partial x}\,dx+\frac{\partial f}{\partial y}\,dy`} display={true}/>
+
+**Example 2.** P = U·I with U = 10 V, I = 5 A, dU = 0.2 V, dI = −0.1 A. dP = 5·0.2 − 10·0.1 = **0 W**.
+
+### Chain rule
+
+If x and y depend on time: df/dt = ∂f/∂x·x′ + ∂f/∂y·y′. Add over all ways that lead to f.
+
+### Common mistakes
+
+- Treating y as a variable while you differentiate by x.
+- Forgetting the indirect way: y may depend on x.
+- Reading the direction to the lowest point as the steepest way.

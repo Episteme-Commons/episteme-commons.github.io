@@ -1,0 +1,54 @@
+---
+minutes: 45
+goals:
+  - Find limits by cancelling, by the conjugate and from known limits.
+  - Compare how fast functions grow.
+  - Choose a constant so that a function is continuous.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+A limit asks: where is the function heading? The point itself may be missing.
+
+### Holes
+
+<Ask id="M03-01.q31" />
+
+(x² − a²)/(x − a) is x + a everywhere except at x = a. The graph is a line with one missing point.
+
+<Diagram draw="plot" args={{f:'(x*x-4)/(x-2)',names:'y',xmin:'0',xmax:'3.99',ymin:'0',ymax:'7',xl:'x',yl:'y'}} />
+
+**Why cancel?** For x → a, x is near a but never equal to a. So x − a is not zero, and you may divide by it.
+
+### Three tools for 0/0
+
+1. **Factor** and cancel.
+2. **Conjugate:** multiply top and bottom by √(x + a) + √a. The roots disappear.
+3. **Known limits:** sin x/x → 1 (radians) and (eˣ − 1)/x → 1.
+
+<Ask id="M03-01.q32" />
+
+**Example 1.** (√(x + 9) − 3)/x = x/(x·(√(x + 9) + 3)) → 1/(3 + 3) = **1/6**.
+
+### Large x
+
+Divide by the highest power. (3x² + x)/(2x² − 5) → 3/2. Only the leaders count.
+
+Who wins for large x: ln x &lt; √x &lt; x &lt; x² &lt; eˣ. An exponential beats each power.
+
+<Diagram draw="plot" args={{f:'ln(x) / sqrt(x) / exp(x/2)',names:'ln / root / exp',xmin:'1',xmax:'6',ymin:'0',ymax:'10',xl:'x',yl:'y'}} />
+
+### Continuous
+
+<Ask id="M03-01.q33" />
+
+A function is continuous at a point if three values agree: from the left, from the right, and at the point.
+
+**Example 2.** f = x² for x &lt; 2 and f = k·x for x ≥ 2. Left: 4, right: 2k. So k = **2**.
+
+### Common mistakes
+
+- "0/0 = 1" or "0/0 = 0". It is an open form: work is needed.
+- Degrees in sin x/x. The limit is then π/180.
+- Using "large x" rules for x → 0. There, the lowest power leads.

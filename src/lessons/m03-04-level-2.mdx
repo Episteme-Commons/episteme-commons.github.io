@@ -1,0 +1,57 @@
+---
+minutes: 45
+goals:
+  - Find integrals by strips, triangles and means.
+  - Read the meaning of an area from its units.
+  - Use signs and symmetry.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+An integral adds up many small pieces: height × width.
+
+### Strips
+
+<Ask id="M03-04.q31" />
+
+<Diagram draw="strips" args={{f:'x*x/2',a:'0',b:'4',n:'8',how:'mid',xmin:'0',xmax:'4',ymin:'0',ymax:'8',xl:'x',yl:'y'}} />
+
+| Rule | Height of a strip |
+|---|---|
+| Left, right | at one side |
+| Middle | in the centre |
+| Trapezium | mean of both sides |
+
+**Example 1.** Speeds 0, 4, 6, 7 m/s at t = 0, 2, 4, 6 s. Trapezium: 2·(0/2 + 4 + 6 + 7/2) = **27 m**.
+
+### Areas you know
+
+<Ask id="M03-04.q32" />
+
+Straight lines give triangles and rectangles. You need no formula for them.
+
+### The unit tells the meaning
+
+<Ask id="M03-04.q33" />
+
+| Curve | Area |
+|---|---|
+| speed over time | way |
+| force over way | work |
+| force over time | change of momentum |
+| flow over time | volume |
+
+### Sign and mean
+
+Area below the axis counts as negative. The mean of f is integral/length.
+
+**Example 2.** A line from (0, −2) to (6, 4). Mean height 1. Integral **6**, although parts lie below the axis.
+
+An odd function (x³, sin x) from −a to a gives zero. An even one (x², cos x) gives twice the right half.
+
+### Common mistakes
+
+- Adding heights without the width.
+- Taking the mean of the end values for a curve.
+- "Integral = way" for a car that also drives back. The integral gives the change of place.

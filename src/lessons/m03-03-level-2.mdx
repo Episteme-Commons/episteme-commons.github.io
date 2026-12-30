@@ -1,0 +1,53 @@
+---
+minutes: 45
+goals:
+  - Differentiate products, quotients and nested functions.
+  - Find a best value and test it.
+  - Use derivatives to check known formulas.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The rules
+
+| Function | Derivative |
+|---|---|
+| u·v | u′v + uv′ |
+| u/v | (u′v − uv′)/v² |
+| f(g(x)) | f′(g)·g′ |
+
+**Example 1.** (x² + 1)⁵: outside 5·(…)⁴, inside 2x. Together **10x·(x² + 1)⁴**.
+
+### Best values
+
+<Ask id="M03-03.q31" />
+
+<Diagram draw="plot" args={{f:'100*x/((x+2)*(x+2))',names:'power',xmin:'0',xmax:'10',ymin:'0',ymax:'14',xl:'load R in Ω',yl:'power in W'}} />
+
+The recipe:
+
+1. Write the thing you want as a function of **one** variable. Use the limits to remove the others.
+2. Set the derivative to zero.
+3. Test: is it a top or a bottom? Look at f″ or at two neighbours.
+4. Test the ends of the range.
+
+**Example 2.** A tin with the volume V: A = 2πr² + 2V/r. A′ = 4πr − 2V/r² = 0. So V = 2πr³, and h = V/(πr²) = **2r**. The best tin is as high as it is wide.
+
+### Products with e
+
+<Ask id="M03-03.q32" />
+
+x²·e<sup>−x</sup> rises first by x², then falls by e<sup>−x</sup>. Its top is where both rates are equal: 2/x = 1.
+
+### Check with derivatives
+
+<Ask id="M03-03.q33" />
+
+The derivative of the volume of a ball is its surface: 4πr². A thin skin has the volume surface × thickness.
+
+### Common mistakes
+
+- (u·v)′ is not u′·v′.
+- Forgetting the inner derivative.
+- Finding x, but the question asks for the best **value**.

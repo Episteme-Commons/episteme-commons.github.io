@@ -15,11 +15,13 @@ export function plotPlan({f,xmin=0,xmax,ymin=0,ymax}){
 }
 const nice=w=>{const p=10**Math.floor(Math.log10(w/3)),k=w/3/p;return p*(k<1.5?1:k<3.5?2:k<7.5?5:10)};
 function plot(a){
- const {F,x0,x1,y0,y1,X,Y}=plotPlan(a),names=list(a.names),colors=[BLUE,WARM,INK];let o='';
+ const {F,x0,x1,y0,y1,X,Y}=plotPlan(a),names=list(a.names),colors=[BLUE,WARM,INK],ends=[];let o='';
  if(a.ticks!=='none'){const dx=nice(x1-x0),dy=nice(y1-y0);for(let x=Math.ceil(x0/dx)*dx;x<=x1+1e-9;x+=dx)o+=line(X(x),184,X(x),188,INK,1.5)+text(X(x),202,say(x));for(let y=Math.ceil(y0/dy)*dy;y<=y1+1e-9;y+=dy)o+=line(46,Y(y),50,Y(y),INK,1.5)+text(43,Y(y)+5,say(y),'end')}
- F.forEach((f,i)=>{const pts=[];for(let j=0,J=a.fine?320:80;j<=J;j++){const x=lerp(x0,x1,j/J),y=f(x);if(Number.isFinite(y)&&y>=y0-1e-9&&y<=y1*1.0001)pts.push([X(x),Y(y)])}if(!pts.length)return;const e=pts.at(-1);o+=pathOf(pts,colors[i],3)+text(e[0]<270?e[0]+6:297,Math.min(176,Math.max(24,e[1]+(e[0]<270?0:5))),names[i],'start',colors[i])});
+ F.forEach((f,i)=>{const pts=[];for(let j=0,J=a.fine?320:80;j<=J;j++){const x=lerp(x0,x1,j/J),y=f(x);if(Number.isFinite(y)&&y>=y0-1e-9&&y<=y1*1.0001)pts.push([X(x),Y(y)])}if(!pts.length)return;const e=pts.at(-1);o+=pathOf(pts,colors[i],3);ends.push({x:e[0]<270?e[0]+6:297,y:Math.min(176,Math.max(24,e[1]+(e[0]<270?0:5))),i})});
+ ends.sort((p,q)=>p.y-q.y);ends.forEach((e,k)=>{const p=ends[k-1];if(p&&Math.abs(p.x-e.x)<60)e.y=Math.max(e.y,p.y+15)});for(let k=ends.length-1,low=176;k>=0;k--){const e=ends[k];if(e.y>low&&k<ends.length-1&&Math.abs(ends[k+1].x-e.x)<60||e.y>176)e.y=low;low=e.y-15}
+ for(const e of ends)o+=text(e.x,e.y,names[e.i]??'','start',colors[e.i]);
  for(const m of list(a.mark)){const [x,y,...t]=m.split(' '),p=X(num(x)),q=Y(num(y));o+=line(p,q,p,184,MUTED,1.2,dash)+line(50,q,p,q,MUTED,1.2,dash)+dot(p,q)+text(p+8,q-8,t.join(' '),'start')}
- return {svg:line(50,184,294,184)+line(50,184,50,26)+text(294,220,a.xl,'end')+text(50,16,a.yl,'start')+o,size:[360,228],label:'A diagram with '+(F.length>1?'curves':'a curve')+`: ${a.yl} against ${a.xl}`};
+ return {svg:line(50,184,294,184)+line(50,184,50,26)+text(294,220,a.xl,'end')+text(50,16,a.yl,'start')+o,size:[Math.max(360,...ends.map(e=>Math.ceil(e.x+4+8.6*(names[e.i]??'').length))),228],label:'A diagram with '+(F.length>1?'curves':'a curve')+`: ${a.yl} against ${a.xl}`};
 }
 function plotScene(a){
  const s=plot(a),{F,x0,x1,y0,y1,X,Y}=plotPlan(a),at=(i,x)=>{const y=F[i](x);return Number.isFinite(y)&&y>=y0-1e-9&&y<=y1*1.0001?dot(X(x),Y(y),WARM,7):''},base={size:s.size,label:s.label,follow:'Follow the curve',load:u=>s.svg+at(0,lerp(x0,x1,u))};

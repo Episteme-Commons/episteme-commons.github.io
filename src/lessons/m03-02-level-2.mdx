@@ -1,0 +1,52 @@
+---
+minutes: 45
+goals:
+  - Read slopes from curves and tables.
+  - Connect the graph of f with that of f′.
+  - Use a derivative as a rate with a unit.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+The derivative is the slope of the curve at one point: what you see when you zoom in until the curve looks straight.
+
+### Slope by hand
+
+<Ask id="M03-02.q31" />
+
+<Diagram draw="tangent" args={{f:'x*x/2',x:'2',xmin:'-1',xmax:'4',ymin:'-1',ymax:'7'}} />
+
+From a table, take the points on **both** sides: (f(x + h) − f(x − h))/(2h). The errors of the bending cancel.
+
+**Example 1.** v(2) = 8.0 m/s, v(4) = 14.0 m/s. a(3) ≈ 6/2 = **3 m/s²**.
+
+### A derivative has a unit
+
+Unit of f divided by unit of x: m/s, W/K, €/part.
+
+<Ask id="M03-02.q32" />
+
+"dV/dt = −3 L/min" says: at this moment, the tank loses 3 litres per minute. It says nothing about how much is left.
+
+### From f to f′
+
+<Ask id="M03-02.q33" />
+
+| f | f′ |
+|---|---|
+| rises | positive |
+| falls | negative |
+| top or bottom | zero |
+| straight line | constant |
+| steepest place | top or bottom |
+
+<Diagram draw="plot" args={{f:'x*x*x/3-x / x*x-1',names:'f / f′',xmin:'-2',xmax:'2',ymin:'-1.5',ymax:'3',xl:'x',yl:'y'}} />
+
+**Example 2.** f′ goes from − to + at x = 1. f falls, then rises: x = 1 is a **bottom**.
+
+### Common mistakes
+
+- Mixing up height and slope. A high point can have the slope zero.
+- Reading f′ > 0 as "f is positive".
+- The mean speed of a trip is not the speed at one moment.

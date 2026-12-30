@@ -1,0 +1,49 @@
+---
+minutes: 50
+goals:
+  - Use the chain f, f′, f″ in engineering diagrams.
+  - Choose a step for numerical derivatives.
+  - Use a tangent for small changes.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The beam chain
+
+<Ask id="M03-02.q44" />
+
+Deflection → slope → moment → shear force → load. Each is (up to E·I and a sign) the derivative of the one before. So the moment is largest where the shear force is zero.
+
+<Diagram draw="plot" args={{f:'x*(4-x) / 4-2*x',names:'M / Q',xmin:'0',xmax:'4',ymin:'-4',ymax:'5',xl:'x in m',yl:'M, Q'}} />
+
+### Second derivative
+
+f″ > 0: the curve bends upward like a bowl. f″ &lt; 0: like a hill. f″ changes its sign: a turning point, where the slope is extreme.
+
+**Example 1.** x = t³ − 6t². x″ = 6t − 12. For t &lt; 2 s it brakes, then it pushes. The speed is lowest at **2 s**.
+
+### Errors of numerical slopes
+
+<Ask id="M03-02.q45" />
+
+| Formula | Error |
+|---|---|
+| One side | ~ h |
+| Both sides | ~ h² |
+
+A smaller step is better, but only up to a point. For a very small h, you subtract two nearly equal numbers, and noise is divided by h.
+
+**Example 2.** Noise ±0.01 m, h = 0.01 s: the speed is wrong by up to ±1 m/s. So measured data are smoothed before you differentiate.
+
+### Tangent as a forecast
+
+f(x + h) ≈ f(x) + f′(x)·h.
+
+**Example 3.** √26 ≈ 5 + 1/(2·5) = **5.1**. Exact: 5.0990.
+
+### GATE habits
+
+- Continuous does not mean smooth. Smooth always means continuous.
+- Mean value theorem: on the way from a to b, the slope is somewhere equal to the mean slope.
+- For three points: f″ ≈ (f₋ − 2f₀ + f₊)/h².

@@ -15,7 +15,7 @@ The water leaves along the blade. β is the angle between blade and edge:
 
 <Math tex={String.raw`c_{u2}=u_2-\frac{c_{m2}}{\tan\beta_2}`} display={true}/>
 
-**Example 1.** u = 30 m/s, c_m = 4 m/s, β = 30°. c_u = 30 − 6.93 = 23.1 m/s. H = 30 × 23.1/9.81 = **71 m**.
+**Example 1.** u = 30 m/s, c<sub>m</sub> = 4 m/s, β = 30°. c<sub>u</sub> = 30 − 6.93 = 23.1 m/s. H = 30 × 23.1/9.81 = **71 m**.
 
 <Diagram draw="vel" args={{u:'30',cu:'23.1',cm:'4'}} />
 
@@ -39,7 +39,7 @@ Set pump = system: A − B·Q² = z + K·Q². Is it stable? The curve of the sys
 
 <Diagram draw="plot" args={{f:'60-4*x*x / 20+6*x*x',names:'pump / system',xmax:'4',ymax:'80',xl:'flow',yl:'head in m',mark:'2 44'}} />
 
-**NPSH offered:** (p_in − p_v)/(ρg) + V²/(2g), with absolute pressures and the vapour pressure at the real temperature.
+**NPSH offered:** (p<sub>in</sub> − p<sub>v</sub>)/(ρg) + V²/(2g), with absolute pressures and the vapour pressure at the real temperature.
 
 ### Similar machines
 
@@ -51,10 +51,10 @@ are equal at similar points. For turbines: n·D/√H is equal.
 
 ### Stages
 
-For z wheels in series, use H/z in n_q. For a wheel that sucks from both sides, use Q/2.
+For z wheels in series, use H/z in n<sub>q</sub>. For a wheel that sucks from both sides, use Q/2.
 
 ### Exam traps
 
-- Unit speed n₁ = n·D/√H, unit flow Q/(D²√H), unit power P/(D²·H^1.5).
-- Specific speed of turbines is often n√P/H^(5/4). Check the definition.
+- Unit speed n₁ = n·D/√H, unit flow Q/(D²√H), unit power P/(D²·H<sup>1.5</sup>).
+- Specific speed of turbines is often n√P/H<sup>5/4</sup>. Check the definition.
 - The new point after a change of speed lies on the **system's** curve. It is a similar point only without height.

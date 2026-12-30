@@ -1,0 +1,57 @@
+---
+minutes: 50
+goals:
+  - Find and classify flat points of f(x, y).
+  - Combine errors of several measured values.
+  - Use the total derivative and Lagrange’s method.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Tops, hollows, saddles
+
+<Ask id="M03-06.q44" />
+
+Set both slopes to zero. Then test with D = f<sub>xx</sub>·f<sub>yy</sub> − f<sub>xy</sub>².
+
+| D | f<sub>xx</sub> | Kind |
+|---|---|---|
+| > 0 | > 0 | bottom |
+| > 0 | &lt; 0 | top |
+| &lt; 0 | any | saddle |
+
+<Diagram draw="hills" args={{f:'x*x-y*y',at:'2 1',w:'3'}} />
+
+**Example 1.** f = x³ − 3x + y². Flat at (1, 0) and (−1, 0). f<sub>xx</sub> = 6x, f<sub>yy</sub> = 2. At (1, 0): **bottom**. At (−1, 0): **saddle**.
+
+### Errors
+
+<Ask id="M03-06.q45" />
+
+For f = xᵃ·yᵇ, the relative errors count with their powers:
+
+- worst case: a·εₓ + b·ε<sub>y</sub>
+- independent errors: √((a·εₓ)² + (b·ε<sub>y</sub>)²)
+
+So measure the diameter best: it appears as d³ or d⁴.
+
+### Moving through a field
+
+dT/dt = ∂T/∂t + v·∂T/∂z. A balloon gets colder because the evening comes **and** because it climbs. In fluids, the second part is the convective one.
+
+### Lagrange
+
+Best value of f under g = 0: the gradients are parallel, ∇f = λ·∇g.
+
+**Example 2.** Largest x·y² for x + y = 6. (y², 2xy) = λ·(1, 1). So y = 2x: **x = 2, y = 4**.
+
+### Thermodynamics
+
+(∂p/∂V)·(∂V/∂T)·(∂T/∂p) = **−1**, not +1. Partial derivatives are not fractions.
+
+### GATE habits
+
+- f<sub>xy</sub> = f<sub>yx</sub> saves work.
+- For homogeneous f of degree n: x·f<sub>x</sub> + y·f<sub>y</sub> = n·f (Euler).
+- D = 0 decides nothing. Test points near by.

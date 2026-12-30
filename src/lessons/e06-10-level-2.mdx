@@ -17,7 +17,7 @@ import Diagram from '../components/Diagram.astro';
 | --- | --- | --- |
 | drive | temperature | concentration |
 | property | α | D |
-| at a wall | h, Nu | h_m, Sh |
+| at a wall | h, Nu | h<sub>m</sub>, Sh |
 | fluid | Pr = ν/α | Sc = ν/D |
 
 D in air: about 25 mm²/s. In water: 0.002. In solids: far less.
@@ -34,19 +34,19 @@ The same flow, the same formula, other letters:
 
 <Math tex={String.raw`Nu=C\,Re^mPr^n\;\Rightarrow\;Sh=C\,Re^mSc^n,\qquad h_m=\frac{h}{\rho c\,Le^{2/3}},\quad Le=\frac{\alpha}{D}`} display={true}/>
 
-For vapour in air, Le is about 0.85. So h_m = h/(ρc) is a good first guess.
+For vapour in air, Le is about 0.85. So h<sub>m</sub> = h/(ρc) is a good first guess.
 
 <Ask id="E06-10.q32" />
 
-**Example 1.** h = 12 W/(m²·K) in air: h_m = 12/1200 = **0.01 m/s**.
+**Example 1.** h = 12 W/(m²·K) in air: h<sub>m</sub> = 12/1200 = **0.01 m/s**.
 
 ### Evaporation cools
 
-The flow of vapour is J = h_m·(ρ_w − ρ_air). ρ_w is the vapour density for saturated air at the water surface. It carries the heat J·h_fg away.
+The flow of vapour is J = h<sub>m</sub>·(ρ_w − ρ_air). ρ_w is the vapour density for saturated air at the water surface. It carries the heat J·h<sub>fg</sub> away.
 
 <Ask id="E06-10.q33" />
 
-**Example 2.** h_m = 0.01 m/s, 17 g/m³ at the water, 9 in the air. J = 0.08 g/(m²·s). Heat: 0.08 × 2450 = **196 W/m²**.
+**Example 2.** h<sub>m</sub> = 0.01 m/s, 17 g/m³ at the water, 9 in the air. J = 0.08 g/(m²·s). Heat: 0.08 × 2450 = **196 W/m²**.
 
 **Wet-bulb temperature:** a wet body cools until the air brings as much heat as the vapour takes away.
 

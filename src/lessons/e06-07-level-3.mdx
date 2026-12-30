@@ -11,7 +11,7 @@ import Diagram from '../components/Diagram.astro';
 
 ### Balance with the sun
 
-What a plate takes up from the sun, it must give away: α·I = ε·σ·T⁴ + h·(T − T_air).
+What a plate takes up from the sun, it must give away: α·I = ε·σ·T⁴ + h·(T − T<sub>air</sub>).
 
 <Diagram draw="plot" args={{f:'5.67*(x/100)*(x/100)*(x/100)*(x/100) / 800',names:'sent out / taken up',xmin:'200',xmax:'450',ymax:'2000',xl:'temperature in K',yl:'heat flux in W/m²'}} />
 
@@ -45,11 +45,11 @@ Each gray surface has a resistance (1 − ε)/(εA). Between two surfaces lies 1
 
 ### A sensor among hot or cold walls
 
-h·(T_gas − T) = ε·σ·(T⁴ − T_wall⁴). The reading lies between gas and wall. In a furnace, this error can be 100 K.
+h·(T<sub>gas</sub> − T) = ε·σ·(T⁴ − T<sub>wall</sub>⁴). The reading lies between gas and wall. In a furnace, this error can be 100 K.
 
 ### Exam traps
 
 - Read which area the answer belongs to.
 - Shields of other ε: do not use 1/(N + 1).
 - "Large parallel plates" means F = 1.
-- Reradiating surface: J = E_b, but its temperature is not given.
+- Reradiating surface: J = E<sub>b</sub>, but its temperature is not given.
