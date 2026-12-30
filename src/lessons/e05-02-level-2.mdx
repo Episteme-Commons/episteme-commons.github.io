@@ -1,0 +1,70 @@
+---
+minutes: 60
+goals:
+  - Read tilted and double manometers.
+  - Find force and place on flat and curved walls.
+  - Find draught and GM of a floating box.
+  - Weigh a body in water.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Manometers in practice
+
+**Tilted tube:** only the height counts. h = L·sin α. A small angle gives a long, easy reading.
+
+<Ask id="E05-02.q33" />
+
+**Between two water pipes:** beside the mercury, there is water on the other side. So
+
+<Math tex={String.raw`\Delta p=(\rho_{\text{Hg}}-\rho_{\text{water}})\,g\,h`} display={true}/>
+
+For mercury and water, the factor is 12.6, not 13.6.
+
+**Example 1.** h = 80 mm: Δp = 12.6 × 9.81 × 0.08 = **9.9 kPa**.
+
+### Force on a flat wall
+
+F = ρ·g·h_c·A, at a right angle to the wall. h_c is the vertical depth of the centroid. A tilt changes only h_c.
+
+<Diagram draw="gate" args={{top:'1',tall:'2',angle:'60'}} />
+
+The force acts below the centroid. Along the wall, the distance is
+
+<Math tex={String.raw`y_p-y_c=\frac{I_c}{y_c\,A}`} display={true}/>
+
+y is measured **along the wall** from the surface. For a rectangle, I_c/A = L²/12. For a circle, it is d²/16.
+
+<Ask id="E05-02.q31" />
+
+### Curved walls
+
+Do not integrate. Split:
+
+- **Horizontal:** the force on a flat upright wall of the same height.
+- **Vertical:** the weight of the water above the wall. If the water is below the wall, take the weight of the water that is missing. It pushes up.
+
+**Example 2.** A quarter circle with R = 1 m at the surface, 1 m long: F_h = ½ × 9.81 × 1 = 4.9 kN, F_v = 9.81 × π/4 = 7.7 kN. Together **9.1 kN**. The line of the force passes through the centre of the circle.
+
+### Floating and stability
+
+- Draught: ρ·(volume under water) = mass.
+- BM = I/V. For a box of width b and draught d: BM = b²/(12·d).
+- GM = BM − BG. It must be positive.
+
+<Diagram draw="hull" args={{b:'10',d:'2',kg:'3',high:'4'}} />
+
+<Ask id="E05-02.q32" />
+
+### Weigh a body in water
+
+The loss of weight is the weight of the pushed-aside water. So
+
+<Math tex={String.raw`\frac{\rho_{\text{body}}}{\rho_{\text{water}}}=\frac{W_{\text{air}}}{W_{\text{air}}-W_{\text{water}}}`} display={true}/>
+
+### Common mistakes
+
+- Using the length along a sloped wall as the depth.
+- Letting the force act in the centroid.
+- Measuring G from the water line and B from the bottom.

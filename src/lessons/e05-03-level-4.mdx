@@ -1,0 +1,57 @@
+---
+minutes: 50
+goals:
+  - Say where vorticity comes from and how it is stretched.
+  - Compare moving and fixed frames.
+  - Explain how velocity fields are measured.
+  - Explain mixing by stretching and folding.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The life of vorticity
+
+Pressure acts through the centre of a small ball of fluid. So it cannot make the ball turn, as long as the density is constant. Friction can. At a wall, the fluid sticks, and strong shear forms.
+
+<Ask id="E05-03.q57" />
+
+From the wall, vorticity spreads by viscosity and is carried along by the flow. Outside this layer and the wake, the flow is almost free of vorticity. This one fact made the theory of wings possible.
+
+**Stretching.** If a vortex is pulled longer, it gets thinner and turns faster. This happens when bath water runs into the drain, and in a tornado under a strong upwind. In turbulence, stretching passes the energy from large eddies to small ones. In two dimensions, there is no stretching. So the large eddies of the weather can live for many days.
+
+### Which frame?
+
+<Ask id="E05-03.q58" />
+
+For a pump wheel, the flow is steady only in the frame that turns with it. Then two more accelerations appear:
+
+- centrifugal: Ω²·r outwards
+- Coriolis: 2·Ω·V across the relative velocity
+
+On the turning Earth, Coriolis decides for flows of hundreds of kilometres. For a bath tub, it does not: V = 0.1 m/s gives only 0.000 01 m/s².
+
+### How do you measure a whole field?
+
+**PIV:** add tiny grains, light a thin sheet with two short laser flashes, take two pictures. A computer compares small windows of both. Shift divided by time gives the velocity in each window.
+
+- Time too short: the shift is too small to measure.
+- Time too long: grains leave the sheet.
+
+**Hot wire:** a thin heated wire is cooled by the flow. It is fast, but measures only one place. **Laser Doppler:** a grain crosses a pattern of light and dark lines, and its light flickers.
+
+### Mixing
+
+In a stretching flow, a line of dye grows as e<sup>γt</sup>. In a simple shear flow, it grows only evenly with time. Good mixers stretch **and fold**, like a baker with dough. In micro-channels, there is no turbulence. There, bent channels with grooves do the folding.
+
+<Diagram draw="patch" args={{a:'1',d:'-1'}} />
+
+### Interview questions
+
+Answer aloud first.
+
+1. Can a flow be steady for one person and unsteady for another one?
+2. Is there vorticity in a straight pipe flow?
+3. Why does a tornado turn faster than the cloud above it?
+4. Does the water in a sink turn differently in India and in Australia?
+5. You stir tea with leaves. Why do the leaves gather in the middle?

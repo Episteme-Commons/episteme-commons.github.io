@@ -1,0 +1,63 @@
+---
+minutes: 70
+goals:
+  - Find moments and holding forces of gates.
+  - Find the water level that opens a gate.
+  - Find the limit height of floating bodies.
+  - Treat tanks that speed up or turn.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Gates with a hinge
+
+Take moments about the hinge. Then its unknown force drops out.
+
+<Ask id="E05-02.q45" />
+
+**Example 1.** A gate of 2 m × 3 m (height × width), hinged at the top edge, which lies at the surface. F = 9.81 × 1 × 6 = 58.9 kN at 4/3 m. Force at the lower edge: 58.9 × (4/3)/2 = **39.2 kN**.
+
+**Gates that open by themselves.** The hinge lies between the edges. The gate is at the limit when the centre of pressure lies exactly at the hinge. When the water rises, the centre of pressure moves **up** towards the centroid. If it passes above the hinge, the gate turns.
+
+**Water on both sides.** Draw both triangles of pressure. Their difference is a triangle above the lower level and a rectangle below it.
+
+### Long walks through a tube
+
+Write one line: start pressure, plus for down, minus for up, end pressure. Put in all liquids with their factor of 9.81 kN/m³: oil 0.8, mercury 13.6.
+
+### Limits of stability
+
+Set GM = 0. For an upright cylinder with the relative density s:
+
+<Math tex={String.raw`\frac{d^2}{16\,sH}=\frac{H(1-s)}{2}\quad\Rightarrow\quad\frac Hd=\frac{1}{\sqrt{8s(1-s)}}`} display={true}/>
+
+For a square beam that floats with one side level, b²/(12sH) takes the place of the left side. The worst case is s = 0.5.
+
+**Swinging:** T = 2π·k/√(g·GM). Small GM means slow, soft rolling.
+
+**A half-full tank** takes away ρ_l·I_tank/(ρ·V) of GM. The width of the free surface counts with its cube.
+
+<Ask id="E05-02.q46" />
+
+### Tanks that move
+
+The liquid rests relative to the tank. Add −a to g.
+
+**Level acceleration a:** the surface tilts with tan α = a/g. **Up:** use g + a.
+
+**Turning with ω:** the surface is a parabola
+
+<Math tex={String.raw`z=\frac{\omega^2r^2}{2g}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'0.1835*x*x',xmin:'-3',xmax:'3',ymax:'2',xl:'r in dm',yl:'height in dm'}} />
+
+This is a tank with a radius of 0.3 m at 6 rad/s. Its volume is half of the cylinder around it. So, against the level at rest, the wall rises as much as the middle falls.
+
+**Example 2.** R = 0.2 m, 8 rad/s: z = 64 × 0.04/19.62 = **0.13 m**. The middle falls by 6.5 cm.
+
+### Exam traps
+
+- GATE often gives sg (relative density) for all liquids. Multiply by 9.81 kN/m³ at the end.
+- In a closed, full tank that turns, there is no free surface. The pressure still grows by ρ·ω²·r²/2.
+- A body at the border of two liquids is lifted by both.

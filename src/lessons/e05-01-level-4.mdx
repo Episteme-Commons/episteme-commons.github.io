@@ -1,0 +1,62 @@
+---
+minutes: 55
+goals:
+  - Explain viscosity with molecules.
+  - Judge films in bearings that heat up.
+  - Explain damage by bubbles.
+  - Say when a solid behaves like a fluid.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where does viscosity come from?
+
+**In a gas**, molecules fly between the layers and carry their speed with them. Simple theory gives
+
+<Math tex={String.raw`\mu\approx\tfrac13\,\rho\,\bar c\,\lambda`} display={true}/>
+
+More pressure gives more molecules (ρ), but a shorter free path (λ). So μ hardly depends on the pressure. More heat means faster molecules, so μ rises.
+
+<Ask id="E05-01.q56" />
+
+**In a liquid**, each molecule sits in a cage of its neighbours. It must jump to move on. Heat helps, so μ falls quickly, about as e<sup>B/T</sup>.
+
+### A bearing finds its own state
+
+Friction heats the oil. Then μ falls, and friction falls as well. Heat removal and friction meet at one temperature. A load presses the film together. But a thinner film builds up more pressure, about as 1/h². So the film also finds its own thickness. The limit is reached when the rough surfaces touch.
+
+<Diagram draw="plot" args={{f:'50*exp(-0.03*x) / 8+0.6*x',names:'friction heat / cooling',xmax:'60',ymax:'50',xl:'oil temperature above the hall in K',yl:'power in W'}} />
+
+The two lines meet at one point. This is the temperature that the bearing reaches.
+
+### Bubbles as hammers
+
+If p falls to the vapour pressure, bubbles form at tiny gas pockets. Further on, p rises, and they fall in. Close to a wall, one side falls in first. A thin jet shoots through the bubble and hits the wall with more than 100 m/s.
+
+<Ask id="E05-01.q57" />
+
+Ways out: more pressure at the inlet, lower speed, harder steel. Ultrasonic baths use the same effect to clean.
+
+### Solid or fluid? A question of time
+
+Compare the time of the load with the relaxation time μ/G:
+
+- short load: the material springs back like a solid
+- long load: it flows
+
+Glass at 550 °C, pitch, ice in a glacier and the Earth's mantle all flow. The starch mixture is another case: its grains jam when it is pressed too fast.
+
+### Small channels
+
+In a gas flow, slip starts at a Knudsen number of about 0.01. Then more gas passes than the normal formula says. If the free path is much longer than the channel is wide, viscosity loses its meaning. Vacuum technology lives in this range.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does engine oil carry a name such as 5W-30?
+2. Which is larger: the viscosity of hot or of cold air? Why?
+3. Why does a small bubble blow up a large one when you join them?
+4. Can water resist a pull?
+5. How would you measure the viscosity of ketchup?
