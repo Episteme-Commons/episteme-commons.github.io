@@ -1,0 +1,62 @@
+---
+minutes: 75
+goals:
+  - Balance in two planes with moments.
+  - Find what is left in engines with several cylinders.
+  - Find ΔE from a turning moment diagram.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two planes with moments
+
+Choose correction planes A and B. Take moments about A. Then B follows alone. Then take the forces for A.
+
+**Example 1.** 15 g·m, 200 mm from A, distance AB = 600 mm. B = 15 × 200/600 = 5, A = 10 g·m, both opposite to the unbalance.
+
+If the weight lies **outside** of A and B, one correction points the other way, and the other one is larger than the unbalance itself.
+
+<Diagram draw="rotor" args={{parts:'5 40 / 4 170 / 3 260',close:'1'}} />
+
+<Ask id="E07-05.q44" />
+
+### Balance quality
+
+G = e·ω in mm/s. G 6.3 is usual for fans and pumps, G 2.5 for turbines, G 0.4 for grinding spindles. The allowed eccentricity e = G/ω falls with speed.
+
+### Engines with several cylinders
+
+Write the crank angles, then **twice** the crank angles. Add the arrows for each.
+
+| Engine | Primary force | Secondary force | Couples |
+| --- | --- | --- | --- |
+| 2 in line, 180° | 0 | adds | primary |
+| 3 in line, 120° | 0 | 0 | both |
+| 4 in line, 0-180-180-0 | 0 | adds | 0 |
+| 6 in line | 0 | 0 | 0 |
+| V 90°, one pin | constant, turns | across | – |
+
+<Ask id="E07-05.q45" />
+
+**Part balance.** With the part c of a single piston balanced: along the cylinder (1 − c)·F·cos θ, across c·F·sin θ. The largest sum is smallest for c = ½.
+
+### ΔE from the diagram
+
+The areas between the moment curve and the mean line are energies. **Add them one after the other** and note the energy at each crossing. ΔE is the largest minus the smallest value.
+
+**Example 2.** +50, −80, +70, −40. Energies: 0, 50, −30, 40, 0. ΔE = 50 − (−30) = **80 J**.
+
+For a punch: energy of the stroke minus what the motor gives in the same time.
+
+### Stress in the rim
+
+<Math tex={String.raw`\sigma=\rho v^2`} display={true}/>
+
+A thin rim only feels its speed v, not its thickness.
+
+### Exam traps
+
+- T(θ) in N·m must be integrated over **radians**.
+- For T with sin 2θ, one swing goes over 180°, not 360°.
+- C_s = 0.02 and "±1%" are the same.

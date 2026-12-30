@@ -14993,7 +14993,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 240,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "mechanism.link-joint",
@@ -15009,7 +15009,8 @@
         "arizona-mechanisms",
         "sommer-mobility",
         "mechanics-map-relative-motion",
-        "mechanics-map-plane-motion"
+        "mechanics-map-plane-motion",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -15064,7 +15065,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Space mechanisms, coupler curves and the design of a linkage for given positions are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -15173,7 +15174,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "mechanism.relative-velocity",
@@ -15192,7 +15193,8 @@
         "vssut-machines",
         "mechanics-map-relative-motion",
         "mechanics-map-plane-motion",
-        "physics-motion"
+        "physics-motion",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -15248,7 +15250,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Drawn acceleration polygons for longer chains and the forces in the links are not covered. The formulas for the piston are the usual approximation for a long rod.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -15359,7 +15361,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 260,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "gear.law",
@@ -15375,7 +15377,8 @@
       "source_ids": [
         "tntech-gears",
         "arizona-mechanisms",
-        "sommer-mobility"
+        "sommer-mobility",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -15431,7 +15434,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The strength of teeth against bending and wear, and the geometry of helical and bevel gears are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -15543,7 +15546,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 50,
+      "estimated_minutes": 215,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "cam.program",
@@ -15559,7 +15562,8 @@
         "ksu-cams",
         "physics-motion",
         "arizona-mechanisms",
-        "sommer-mobility"
+        "sommer-mobility",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -15613,7 +15617,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Drawing the cam outline, cutter paths, polynomial curves and contact stress are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -15723,7 +15727,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "balance.static",
@@ -15740,7 +15744,8 @@
         "tikrit-balancing",
         "nptel-flywheel",
         "physics-torque",
-        "trig-vectors"
+        "trig-vectors",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -15794,7 +15799,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Balancing machines, V-engines, flexible rotors and the stress in a flywheel are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -15907,7 +15912,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 260,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "vibration.damping-ratio",
@@ -15924,7 +15929,8 @@
       "source_ids": [
         "calc3-second-order",
         "fiu-forced-vibration",
-        "physics-oscillations"
+        "physics-oscillations",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -15979,7 +15985,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Several degrees of freedom, vibration absorbers and sudden loads are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

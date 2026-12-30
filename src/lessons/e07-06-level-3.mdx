@@ -1,0 +1,65 @@
+---
+minutes: 75
+goals:
+  - Find the stiffness of beams and rolling systems.
+  - Solve unbalance, base motion and critical speed.
+  - Design a mount backwards from T.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Stiffness of usual parts
+
+| Part | k |
+| --- | --- |
+| cantilever, load at the end | 3EI/L³ |
+| beam on two supports, load in the middle | 48EI/L³ |
+| beam fixed at both ends, load in the middle | 192EI/L³ |
+| rod, pulled | EA/L |
+| shaft, turned | GI_p/L |
+
+<Ask id="E07-06.q45" />
+
+### Systems that turn: use energy
+
+Write the largest kinetic and the largest elastic energy with **one** variable. Then compare with ½·m·v² and ½·k·x².
+
+**Example 1.** A solid cylinder rolls, with a spring at its axle. ½·m·v² + ½·(½·m·r²)·(v/r)² = ½·(1.5·m)·v². ω_n = √(k/(1.5·m)).
+
+### Damping from several swings
+
+<Math tex={String.raw`\delta_{log}=\frac1n\ln\frac{x_0}{x_n}`} display={true}/>
+
+For ζ below 0.3, the frequency with damping, ω_n·√(1 − ζ²), is nearly ω_n.
+
+### Unbalance
+
+The force m·e·ω² grows with speed itself:
+
+<Math tex={String.raw`\frac{M X}{m e}=\frac{r^2}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}`} display={true}/>
+
+At high speed, this goes to 1. The machine then turns about its common centre of mass.
+
+### Critical speed
+
+A shaft with a disc: ω_c = √(g/δ), with δ as its bending under the weight. The same number holds for a standing shaft. Gravity is only a trick to find k/m.
+
+Several discs (Dunkerley): 1/ω² = 1/ω₁² + 1/ω₂² + … The result is a bit too low, so it is safe.
+
+### Mounts, backwards
+
+<Diagram draw="shake" args={{r:'1.8',z:'0.08',kind:'floor'}} />
+
+T is given. r² = 1 + 1/T. ω_n = ω/r. k = m·ω_n². The formula is the same for a force on the machine and for a floor that shakes.
+
+<Ask id="E07-06.q44" />
+
+**Example 2.** T = 0.1 at 20 Hz: r = 3.32, f_n = 6.0 Hz. The spring sinks by 9.81/(2π × 6.0)² = **6.8 mm**.
+
+### Exam traps
+
+- The peak lies at r = √(1 − 2ζ²), not exactly at 1.
+- With damping: T = √(1 + (2ζr)²)/√((1 − r²)² + (2ζr)²).
+- All curves of T pass through 1 at r = √2.
+- For k of a **group** of four mounts, divide by four for each.

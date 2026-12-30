@@ -1,0 +1,60 @@
+---
+minutes: 50
+goals:
+  - Choose a law for high speed.
+  - Judge contact stress, jamming and accuracy.
+  - Compare cams with motors under program control.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Laws from polynomials
+
+Do you need v = 0 and a = 0 at both ends? Together with the two lifts, these are six conditions. So a polynomial with six terms fits:
+
+<Math tex={String.raw`\frac sh=10x^3-15x^4+6x^5`} display={true}/>
+
+With the jerk as well, one gets eight conditions and the 4-5-6-7 law. More smoothness costs a higher peak.
+
+<Diagram draw="plot" args={{f:'10*x*x*x-15*x*x*x*x+6*x*x*x*x*x',names:'3-4-5',xmin:'0',xmax:'1',ymax:'1.1',xl:'x',yl:'s/h'}} />
+
+### Springy parts
+
+At high speed, the valve does not follow the cam exactly. Rod and lever swing. The lift curve is a sum of tones. The high tones must stay far from the natural frequency of the valve train.
+
+So the best curve is not the one with the smallest peak, but the one with few high tones.
+
+<Ask id="E07-04.q56" />
+
+### Contact stress
+
+A roller on a cam touches along a line. The stress grows with the **root** of the force:
+
+<Math tex={String.raw`\sigma\propto\sqrt{\frac Fb\left(\frac1{r_1}+\frac1{r_2}\right)}`} display={true}/>
+
+The nose has the smallest radius. At low speed, the spring force is not reduced by braking there. So cam noses often wear at idle speed.
+
+<Ask id="E07-04.q57" />
+
+### Jamming
+
+The side force presses the rod against both ends of its guide. Friction there works against the motion. With a short guide or a large φ, the rod locks. More force makes it worse.
+
+### Cam or motor?
+
+| | Cam | Motor with program |
+| --- | --- | --- |
+| speed | very high | high |
+| change of motion | new part | new numbers |
+| in step with others | always | needs control |
+| price for many pieces | low | high |
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why does an engine cam turn at half speed?** One cycle takes two turns of the crank.
+2. **Why are there two valve springs, one inside the other?** They have different natural frequencies, so they do not swing together. If one breaks, the other holds the valve.
+3. **How would you find the law of an unknown cam?** Measure the lift at small steps and differentiate twice. Noise grows with each step, so smooth the data.
+4. **Why is a play left between cam and valve?** The valve gets longer when hot. Without play, it would not close.

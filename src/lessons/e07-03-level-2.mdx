@@ -1,0 +1,70 @@
+---
+minutes: 60
+goals:
+  - Find ratio, speed and torque of gear trains.
+  - Use module, base circle and tooth forces.
+  - Handle a simple planetary gear.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Ratio
+
+Two gears have the same speed at their pitch circles. So
+
+<Math tex={String.raw`\frac{n_1}{n_2}=\frac{z_2}{z_1}=\frac{T_2}{T_1}`} display={true}/>
+
+The last part holds without losses.
+
+<Diagram draw="gears" args={{z:'16 28 40'}} />
+
+In a row, the gears between cancel. They only change the direction and fill the space. If two gears sit on **one shaft**, the ratios are multiplied.
+
+<Ask id="E07-03.q31" />
+
+**Example 1.** 20 drives 50, on its shaft 18 drives 72. i = 2.5 × 4 = **10**.
+
+### Size of the teeth
+
+The **module** m tells the size: d = m·z. Two gears fit only with the same module and pressure angle.
+
+<Math tex={String.raw`a=\frac{m(z_1+z_2)}2,\qquad d_b=d\cos\alpha,\qquad p=\pi m`} display={true}/>
+
+Usual heights: 1·m above the pitch circle, 1.25·m below.
+
+### Why involutes?
+
+The contact point moves on a **straight line**, the tangent of both base circles. So the force keeps its direction, and the ratio is constant, even if the shafts are a little too far apart.
+
+<Ask id="E07-03.q32" />
+
+### Forces on a tooth
+
+- Around: F_t = T/(d/2). It passes the power.
+- Outwards: F_r = F_t·tan α. It bends the shaft.
+- Helical teeth also push along the shaft: F_a = F_t·tan β.
+
+**Example 2.** 40 N·m, d = 80 mm. F_t = **1000 N**, F_r = 364 N.
+
+### Planetary gears
+
+The planets turn about pins on a **carrier** that moves. Look from the carrier: then it is an ordinary gear train.
+
+<Math tex={String.raw`\frac{n_s-n_c}{n_r-n_c}=-\frac{z_r}{z_s},\qquad z_r=z_s+2z_p`} display={true}/>
+
+<Diagram draw="planet" args={{sun:'20',ring:'60'}} />
+
+| Held | Ratio |
+| --- | --- |
+| ring | n_s/n_c = 1 + z_r/z_s, slow and strong |
+| sun | n_r/n_c = 1 + z_s/z_r, small |
+| carrier | n_s/n_r = −z_r/z_s, reverse |
+
+<Ask id="E07-03.q33" />
+
+### Common mistakes
+
+- The diameter is used as a lever arm. It is the radius.
+- Middle gears change the size of the ratio in a wrong solution.
+- The ratio with a held carrier is used for a held ring.

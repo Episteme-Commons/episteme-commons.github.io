@@ -2,7 +2,8 @@
 import {scene,frame,acting,say} from './motion.mjs';
 import {actNames as flowNames} from './flow.mjs';
 import {heatNames} from './heat.mjs';
-const actNames={...flowNames,...heatNames};
+import {mechNames} from './mech.mjs';
+const actNames={...flowNames,...heatNames,...mechNames};
 type View=any;type Answer=number|string|null;
 const el=(tag:string,cls='',text='')=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;

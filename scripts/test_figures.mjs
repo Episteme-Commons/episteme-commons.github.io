@@ -1,3 +1,4 @@
+import {barPlan,pistonPlan,planetPlan,camAt,rotorPlan,shakeAt} from '../src/lib/mech.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
 import {nozzlePlan} from '../src/lib/flow.mjs';
 // The four interactive lesson figures: known values and every slider position.
@@ -265,4 +266,19 @@ test('wall, cooling plate and heat exchanger match independent values',()=>{
  for(const [h,c,flow] of [['90 50','20 45','counter'],['90 60','20 45','parallel'],['90 50','30 70','counter']]){const s=swapPlan({h,c,flow}),[a,b]=h.split(' ').map(Number),[u,v]=c.split(' ').map(Number),n=4000,A=[0];
   for(let i=0;i<n;i++){const x=(i+.5)/n,H=a+(b-a)*x,C=flow==='counter'?v+(u-v)*x:u+(v-u)*x;A.push(A.at(-1)+1/(H-C))}
   for(const i of [1000,2000,3000])assert.ok(Math.abs(s.hot(A[i]/A[n])-(a+(b-a)*i/n))<.01)}
+});
+
+test('linkage, piston, planetary gear, cam, rotor and vibration match independent values',()=>{
+ const near=(a,b,t=1e-6)=>assert.ok(Math.abs(a-b)<t,`${a} is not ${b}`),d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+ // Four-bar: all lengths hold; transmission angle from the law of cosines; speed ratio from a small turn.
+ for(let t=0;t<360;t+=30){const A={a:30,b:70,c:60,d:90},b=barPlan({...A,t}),e=.001,turn=(barPlan({...A,t:t+e}).rocker-barPlan({...A,t:t-e}).rocker)/(2*e);
+  near(d(b.P,[0,0]),30);near(d(b.P,b.Q),70);near(d(b.Q,[90,0]),60);near(Math.cos(b.angle*Math.PI/180),(70*70+60*60-d(b.P,[90,0])**2)/(2*70*60));near(b.ratio,turn,1e-4);
+  const S={r:50,l:200},p=pistonPlan({...S,t});near(d(p.P,[p.x,0]),200);near(p.v,(pistonPlan({...S,t:t+e}).x-pistonPlan({...S,t:t-e}).x)/(2*e*Math.PI/180),1e-3)}
+ // Planetary set: no slip at both contacts, seen from the carrier.
+ for(const fix of ['ring','sun','carrier']){const w=planetPlan({sun:24,ring:72,fix});near((w.sun-w.arm)*24+(w.ring-w.arm)*72,0);assert.equal(w[fix==='carrier'?'arm':fix],0)}
+ // Each law starts at zero, ends at the full lift and rests at the top.
+ for(const law of ['steady','parabola','harmonic','cycloid']){const c={h:20,r0:30,rise:90,top:40,back:100,law};near(camAt(c,0).s,0);near(camAt(c,45).s,10);near(camAt(c,110).s,20);near(camAt(c,300).s,0)}
+ near(camAt({h:20,r0:30,rise:90,top:40,back:100,law:'harmonic'},30).s,5);
+ const r=rotorPlan({parts:'3 0 / 4 90'});near(r.size,5);near(r.angle,180+Math.atan2(4,3)*180/Math.PI);
+ near(shakeAt(1,.1),5);near(shakeAt(2,0),1/3);near(shakeAt(Math.SQRT2,.3,'floor'),1);
 });

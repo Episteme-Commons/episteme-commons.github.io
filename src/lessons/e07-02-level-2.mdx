@@ -1,0 +1,73 @@
+---
+minutes: 60
+goals:
+  - Find velocities with centres and relative motion.
+  - Split accelerations into their parts.
+  - Use Kennedy’s rule.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two points of one link
+
+The length of a link stays the same. So the velocity of B relative to A can only stand **at a right angle to AB**:
+
+<Math tex={String.raw`\vec v_B=\vec v_A+\vec v_{BA},\qquad v_{BA}=\omega\cdot AB`} display={true}/>
+
+### The instantaneous centre
+
+At each moment, a link turns about one point. Draw a line at a right angle to the velocity of A, and one for B. They meet in the centre I.
+
+<Diagram draw="bar4" args={{a:'35',b:'80',c:'65',d:'100',t:'75',show:'centre'}} />
+
+<Math tex={String.raw`\frac{v_A}{IA}=\frac{v_B}{IB}=\omega`} display={true}/>
+
+**Example 1.** v_A = 3 m/s, IA = 0.6 m, IB = 0.4 m. ω = 5 rad/s. v_B = **2 m/s**.
+
+<Ask id="E07-02.q32" />
+
+### Kennedy's rule
+
+n links have n·(n − 1)/2 centres. Any three links have their three centres **in one line**.
+
+For links 2 and 4 with the frame 1:
+
+<Math tex={String.raw`\omega_2\cdot I_{12}I_{24}=\omega_4\cdot I_{14}I_{24}`} display={true}/>
+
+### The piston
+
+<Diagram draw="piston" args={{r:'40',l:'160',t:'55'}} />
+
+With θ from the outer end:
+
+<Math tex={String.raw`v\approx r\omega\left(\sin\theta+\frac{r}{2l}\sin2\theta\right)`} display={true}/>
+
+At both ends of the stroke, v = 0. It is largest when crank and rod form about a right angle.
+
+<Ask id="E07-02.q31" />
+
+### Accelerations
+
+A point on a turning link has two parts:
+
+- **along the link, to the pin:** r·ω². It turns the direction.
+- **across the link:** r·α. It changes the speed.
+
+<Ask id="E07-02.q33" />
+
+For the piston:
+
+<Math tex={String.raw`a\approx r\omega^2\left(\cos\theta+\frac rl\cos2\theta\right)`} display={true}/>
+
+**Example 2.** r = 50 mm, l = 200 mm, ω = 100 rad/s, outer end: a = 500 × 1.25 = **625 m/s²**.
+
+### Coriolis
+
+If a block slides on a **turning** rod, one more part appears: a = 2·ω·v, across the rod. One half comes from the new direction of v, the other half from the larger radius.
+
+### Common mistakes
+
+- The centre is taken as a fixed point. It holds for one moment.
+- The centre gives velocities, not accelerations.
+- rev/min used as rad/s.

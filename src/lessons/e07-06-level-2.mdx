@@ -1,0 +1,66 @@
+---
+minutes: 60
+goals:
+  - Find natural frequency and damping.
+  - Read the answer to a swinging force.
+  - Choose soft mounts.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Free swing
+
+<Math tex={String.raw`\omega_n=\sqrt{\frac km}=\sqrt{\frac g\delta},\qquad f_n=\frac{\omega_n}{2\pi}`} display={true}/>
+
+δ is how far the spring sinks under the weight.
+
+<Ask id="E07-06.q32" />
+
+**Springs side by side** move by the same way: add k. **In a row**, they feel the same force: add 1/k.
+
+### Damping
+
+<Math tex={String.raw`\zeta=\frac{c}{2\sqrt{km}},\qquad \delta_{log}=\ln\frac{x_1}{x_2}\approx2\pi\zeta`} display={true}/>
+
+- ζ < 1: it swings and dies down.
+- ζ = 1: fastest return without passing zero.
+- ζ > 1: it creeps back.
+
+**Example 1.** From 8 to 6 mm in one swing: δ = 0.288, ζ = **0.046**.
+
+### Forced swing
+
+A force F·sin ωt acts. With r = ω/ω_n:
+
+<Math tex={String.raw`\frac{X}{F/k}=\frac1{\sqrt{(1-r^2)^2+(2\zeta r)^2}}`} display={true}/>
+
+<Diagram draw="shake" args={{r:'0.7',z:'0.15'}} />
+
+| Region | Who holds the force? | Motion |
+| --- | --- | --- |
+| r well below 1 | the spring | in step |
+| r near 1 | the damper | very large, 90° behind |
+| r well above 1 | the mass | small, against the force |
+
+At r = 1, the factor is 1/(2ζ).
+
+<Ask id="E07-06.q31" />
+
+### Keep the force away from the floor
+
+The **transmissibility** T is the part of the force that reaches the floor. Without damping, above resonance:
+
+<Math tex={String.raw`T=\frac1{r^2-1}`} display={true}/>
+
+T is below 1 only for r > √2. So mounts must be **soft**.
+
+<Ask id="E07-06.q33" />
+
+**Example 2.** r = 4: T = 1/15 = **6.7%**.
+
+### Common mistakes
+
+- rad/s and Hz are mixed: a factor of 6.28.
+- N/mm is used with kg. Turn it into N/m.
+- "Stiffer is better" for a mount. It is the other way round.
