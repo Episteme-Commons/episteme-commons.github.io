@@ -4815,6 +4815,567 @@
       }
     },
     {
+      "id": "M04-01",
+      "title": "Matrices and linear systems",
+      "prerequisites": [
+        "M01-05",
+        "M02-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 225,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "matrix.matrix",
+        "matrix.product",
+        "matrix.elimination",
+        "matrix.determinant",
+        "matrix.inverse"
+      ],
+      "revisited_concepts": [
+        "equation.system",
+        "equation.solution-count",
+        "vector.component"
+      ],
+      "source_ids": [
+        "algebra-elimination",
+        "algebra-inverses",
+        "ila-volumes",
+        "algebra-systems",
+        "physics-components",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "M04-01.multiply",
+          "action": "Multiply matrices and vectors.",
+          "level": "apply",
+          "evidence_task": "Find two products and one that does not exist.",
+          "concept_ids": [
+            "matrix.matrix",
+            "matrix.product"
+          ]
+        },
+        {
+          "id": "M04-01.solve",
+          "action": "Solve a linear system by elimination.",
+          "level": "apply",
+          "evidence_task": "Solve one system and check it.",
+          "concept_ids": [
+            "matrix.elimination"
+          ]
+        },
+        {
+          "id": "M04-01.count",
+          "action": "Tell how many solutions a system has.",
+          "level": "explain",
+          "evidence_task": "Sort three systems by their determinant and last row.",
+          "concept_ids": [
+            "matrix.determinant",
+            "matrix.inverse"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax College Algebra, elimination and inverses; original examples and exercises; see docs/M04_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can a computer find 1000 unknown forces at once?",
+        "explanation_ref": "src/lessons/m04-01.mdx",
+        "visual_model": "Interactive second line that turns until both lines are parallel.",
+        "equations_and_assumptions": "A·x = b. det(a, b; c, d) = ad − bc.",
+        "worked_example": "Two ropes carry 700 N with 420 N and 560 N.",
+        "exercises": [
+          {
+            "id": "m04-01.exercise.1",
+            "prompt": "A = (1, 2; 3, 1) and B = (2, 0; 1, 4). Find A·B and B·A. Are they equal? Why can you not multiply A by a vector with three numbers?",
+            "hints": [
+              "Row times column.",
+              "Four elements each."
+            ],
+            "solution": "A·B = (4, 8; 7, 4). B·A = (2, 4; 13, 6). They are different. A has two columns, so the vector needs two numbers. Mastery: both products, the comparison and the sizes.",
+            "outcome_ids": [
+              "M04-01.multiply"
+            ]
+          },
+          {
+            "id": "m04-01.exercise.2",
+            "prompt": "Solve x + 2y = 8 and 3x − y = 3 by elimination. Write each table and check the result.",
+            "hints": [
+              "Row 2 − 3 × row 1.",
+              "−7y = −21."
+            ],
+            "solution": "(1, 2 | 8), (0, −7 | −21). y = 3, x = 2. Check: 2 + 6 = 8 and 6 − 3 = 3. Mastery: row step, back substitution and check in both equations.",
+            "outcome_ids": [
+              "M04-01.solve"
+            ]
+          },
+          {
+            "id": "m04-01.exercise.3",
+            "prompt": "How many solutions has x + 2y = 4 together with (a) 2x + 4y = 8, (b) 2x + 4y = 9, (c) 2x + 3y = 8? Find the determinants and draw the lines.",
+            "hints": [
+              "det first.",
+              "(a) and (b) have the determinant 0."
+            ],
+            "solution": "(a) det 0, same line: infinitely many. (b) det 0, parallel: none. (c) det 3 − 4 = −1: exactly one, x = 4 and y = 0. Mastery: three determinants, three cases and the picture.",
+            "outcome_ids": [
+              "M04-01.count"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m04-01.recall.1",
+            "prompt": "When can you multiply A by B?",
+            "answer": "The number of columns of A equals the number of rows of B.",
+            "outcome_ids": [
+              "M04-01.multiply"
+            ]
+          },
+          {
+            "id": "m04-01.recall.2",
+            "prompt": "Is A·B equal to B·A?",
+            "answer": "Usually not. The order matters.",
+            "outcome_ids": [
+              "M04-01.multiply"
+            ]
+          },
+          {
+            "id": "m04-01.recall.3",
+            "prompt": "Which three row steps keep the solution?",
+            "answer": "Swap rows, multiply a row by a number that is not zero, add a multiple of another row.",
+            "outcome_ids": [
+              "M04-01.solve"
+            ]
+          },
+          {
+            "id": "m04-01.recall.4",
+            "prompt": "What does the row (0, 0 | 5) mean?",
+            "answer": "A contradiction: there is no solution.",
+            "outcome_ids": [
+              "M04-01.count"
+            ]
+          },
+          {
+            "id": "m04-01.recall.5",
+            "prompt": "What does a determinant that is not zero tell you?",
+            "answer": "Exactly one solution, and an inverse exists.",
+            "outcome_ids": [
+              "M04-01.count"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you find the forces in a frame with a computer. Mastery: equations, table, elimination, determinant, and what it means if there is no single solution.",
+        "limitations": "Linear equations with exact numbers.",
+        "connection_ids": [
+          "edge.618",
+          "edge.619",
+          "edge.620",
+          "edge.621",
+          "edge.622",
+          "edge.623",
+          "edge.624",
+          "edge.625",
+          "edge.626",
+          "edge.627",
+          "edge.630",
+          "edge.634"
+        ]
+      }
+    },
+    {
+      "id": "M04-02",
+      "title": "Linear transformations and vector spaces",
+      "prerequisites": [
+        "M04-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 220,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "matrix.transformation",
+        "matrix.independence",
+        "matrix.basis",
+        "matrix.rank",
+        "matrix.null-space"
+      ],
+      "revisited_concepts": [
+        "matrix.product",
+        "vector.sum"
+      ],
+      "source_ids": [
+        "ila-transformations",
+        "ila-independence",
+        "ila-rank",
+        "algebra-inverses",
+        "trig-vectors",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "M04-02.map",
+          "action": "Read what a matrix does from its columns.",
+          "level": "explain",
+          "evidence_task": "Describe three matrices and find one.",
+          "concept_ids": [
+            "matrix.transformation"
+          ]
+        },
+        {
+          "id": "M04-02.span",
+          "action": "Tell which points a set of arrows can reach.",
+          "level": "explain",
+          "evidence_task": "Test two sets of arrows.",
+          "concept_ids": [
+            "matrix.independence",
+            "matrix.basis"
+          ]
+        },
+        {
+          "id": "M04-02.rank",
+          "action": "Find the rank and the free unknowns.",
+          "level": "apply",
+          "evidence_task": "Find the rank of one table and explain it.",
+          "concept_ids": [
+            "matrix.rank",
+            "matrix.null-space"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Interactive Linear Algebra, §2.5, §2.9, §3.1 and §4.3; original examples and exercises; see docs/M04_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How does a picture on a screen turn, stretch and lean?",
+        "explanation_ref": "src/lessons/m04-02.mdx",
+        "visual_model": "Interactive grid that leans.",
+        "equations_and_assumptions": "A·(x, y) = x·column 1 + y·column 2. Free unknowns = unknowns − rank.",
+        "worked_example": "Three equations with rank 2 leave one force free.",
+        "exercises": [
+          {
+            "id": "m04-02.exercise.1",
+            "prompt": "What do these matrices do: (a) (3, 0; 0, 3), (b) (1, 0; 0, −1), (c) (0, −1; 1, 0)? Find a matrix that doubles x and leaves y.",
+            "hints": [
+              "Read the columns.",
+              "Where does (0, 1) go?"
+            ],
+            "solution": "(a) All lengths × 3. (b) Mirror at the x-axis. (c) Turn by 90° to the left. The new one: (2, 0; 0, 1). Mastery: columns as images, three actions and the new matrix.",
+            "outcome_ids": [
+              "M04-02.map"
+            ]
+          },
+          {
+            "id": "m04-02.exercise.2",
+            "prompt": "Are these arrows independent: (a) (1, 3) and (2, 6), (b) (1, 3) and (2, 5)? Write (4, 11) with the pair that works.",
+            "hints": [
+              "Is one a multiple of the other?",
+              "x + 2y = 4 and 3x + 5y = 11."
+            ],
+            "solution": "(a) No: the second one is twice the first. (b) Yes. x = 2, y = 1: 2·(1, 3) + (2, 5) = (4, 11). Mastery: test, reason and recipe.",
+            "outcome_ids": [
+              "M04-02.span"
+            ]
+          },
+          {
+            "id": "m04-02.exercise.3",
+            "prompt": "Find the rank of the rows (1, 1, 2), (2, 3, 5), (3, 4, 7). How many unknowns are free in A·x = 0? Give one x that is not zero.",
+            "hints": [
+              "Make zeros.",
+              "Row 3 = row 1 + row 2."
+            ],
+            "solution": "Rank 2. 3 − 2 = 1 free unknown. With z = −1: x = 1, y = 1. Check: 1 + 1 − 2 = 0. Mastery: rank, number of free unknowns, and a checked vector.",
+            "outcome_ids": [
+              "M04-02.rank"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m04-02.recall.1",
+            "prompt": "What do the columns of a matrix show?",
+            "answer": "The new places of the unit arrows.",
+            "outcome_ids": [
+              "M04-02.map"
+            ]
+          },
+          {
+            "id": "m04-02.recall.2",
+            "prompt": "Why is a shift not linear?",
+            "answer": "It moves the origin.",
+            "outcome_ids": [
+              "M04-02.map"
+            ]
+          },
+          {
+            "id": "m04-02.recall.3",
+            "prompt": "When are two arrows independent?",
+            "answer": "If they do not lie on one line.",
+            "outcome_ids": [
+              "M04-02.span"
+            ]
+          },
+          {
+            "id": "m04-02.recall.4",
+            "prompt": "What is a basis?",
+            "answer": "Independent arrows that reach the whole space.",
+            "outcome_ids": [
+              "M04-02.span"
+            ]
+          },
+          {
+            "id": "m04-02.recall.5",
+            "prompt": "What is the rank?",
+            "answer": "The number of independent rows. It equals that of the columns.",
+            "outcome_ids": [
+              "M04-02.rank"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain what it means that three equations have the rank 2. Mastery: copies, free unknown, line of solutions, and an example from a structure.",
+        "limitations": "Real numbers, plane and space.",
+        "connection_ids": [
+          "edge.626",
+          "edge.627",
+          "edge.628",
+          "edge.629",
+          "edge.630",
+          "edge.631",
+          "edge.632",
+          "edge.633"
+        ]
+      }
+    },
+    {
+      "id": "M04-03",
+      "title": "Eigenvalues and eigenvectors",
+      "prerequisites": [
+        "M04-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 230,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "matrix.eigenvector",
+        "matrix.eigenvalue",
+        "matrix.symmetric",
+        "matrix.steady-state"
+      ],
+      "revisited_concepts": [
+        "matrix.determinant",
+        "matrix.transformation"
+      ],
+      "source_ids": [
+        "mit-eigen",
+        "mit-symmetric",
+        "algebra-inverses",
+        "ila-volumes",
+        "ila-transformations",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "M04-03.find",
+          "action": "Find the eigenvalues of a small matrix.",
+          "level": "apply",
+          "evidence_task": "Find and check two eigenvalues.",
+          "concept_ids": [
+            "matrix.eigenvalue"
+          ]
+        },
+        {
+          "id": "M04-03.axis",
+          "action": "Find eigenvectors and explain them.",
+          "level": "explain",
+          "evidence_task": "Find the directions for one matrix and draw them.",
+          "concept_ids": [
+            "matrix.eigenvector",
+            "matrix.symmetric"
+          ]
+        },
+        {
+          "id": "M04-03.use",
+          "action": "Use eigenvalues for stress, vibration and long-run behaviour.",
+          "level": "apply",
+          "evidence_task": "Find the steady state of one process.",
+          "concept_ids": [
+            "matrix.steady-state",
+            "matrix.eigenvalue"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "MIT 18.06SC, eigenvalues and symmetric matrices; original examples and exercises; see docs/M04_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a bridge have favourite ways to swing?",
+        "explanation_ref": "src/lessons/m04-03.mdx",
+        "visual_model": "Interactive arrow that turns with its image.",
+        "equations_and_assumptions": "A·x = λ·x. det(A − λI) = 0. Sum = trace, product = det.",
+        "worked_example": "A plate with 50, 20 and 20 MPa has the principal stresses 60 and 10 MPa.",
+        "exercises": [
+          {
+            "id": "m04-03.exercise.1",
+            "prompt": "Find the eigenvalues of (5, 2; 2, 2). Check their sum and their product.",
+            "hints": [
+              "λ² − 7λ + 6 = 0.",
+              "(λ − 6)(λ − 1)."
+            ],
+            "solution": "λ = 6 and 1. Sum 7 = 5 + 2. Product 6 = 10 − 4. Mastery: equation, both values and both checks.",
+            "outcome_ids": [
+              "M04-03.find"
+            ]
+          },
+          {
+            "id": "m04-03.exercise.2",
+            "prompt": "Find the eigenvectors of (5, 2; 2, 2) for λ = 6 and λ = 1. Which angle lies between them? What does the matrix do to a circle?",
+            "hints": [
+              "Row 1: (5 − λ)x + 2y = 0.",
+              "(2, 1) and (1, −2)."
+            ],
+            "solution": "λ = 6: (2, 1). λ = 1: (1, −2). Dot product 2 − 2 = 0: 90°. The circle becomes an ellipse with axes 6 and 1 along these directions. Mastery: both vectors, right angle and picture.",
+            "outcome_ids": [
+              "M04-03.axis"
+            ]
+          },
+          {
+            "id": "m04-03.exercise.3",
+            "prompt": "Each month, 20% of the customers of shop A go to B, and 10% of B go to A. In the long run, how are 300 customers divided? What is the eigenvalue of this state?",
+            "hints": [
+              "What leaves A must come back.",
+              "0.2·A = 0.1·B."
+            ],
+            "solution": "B = 2A, so A = 100 and B = 200. The state stays the same: λ = 1. Mastery: balance, both numbers, and the meaning of λ = 1.",
+            "outcome_ids": [
+              "M04-03.use"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m04-03.recall.1",
+            "prompt": "What is an eigenvector?",
+            "answer": "A direction that the matrix does not turn.",
+            "outcome_ids": [
+              "M04-03.axis"
+            ]
+          },
+          {
+            "id": "m04-03.recall.2",
+            "prompt": "How do you find eigenvalues?",
+            "answer": "det(A − λI) = 0.",
+            "outcome_ids": [
+              "M04-03.find"
+            ]
+          },
+          {
+            "id": "m04-03.recall.3",
+            "prompt": "How do you check them?",
+            "answer": "Their sum is the trace, their product is the determinant.",
+            "outcome_ids": [
+              "M04-03.find"
+            ]
+          },
+          {
+            "id": "m04-03.recall.4",
+            "prompt": "What is special about symmetric matrices?",
+            "answer": "Their eigenvectors stand at right angles.",
+            "outcome_ids": [
+              "M04-03.axis"
+            ]
+          },
+          {
+            "id": "m04-03.recall.5",
+            "prompt": "Which eigenvalue decides in the long run?",
+            "answer": "The one with the largest size.",
+            "outcome_ids": [
+              "M04-03.use"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain what principal stresses, axes of a turn and shapes of vibration have in common. Mastery: direction that stays, factor, equation, and one example.",
+        "limitations": "Square matrices with real numbers.",
+        "connection_ids": [
+          "edge.633",
+          "edge.634",
+          "edge.635",
+          "edge.636",
+          "edge.637",
+          "edge.638"
+        ]
+      }
+    },
+    {
       "id": "P02-01",
       "title": "Motion, velocity and acceleration",
       "prerequisites": [

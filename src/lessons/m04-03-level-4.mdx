@@ -1,0 +1,56 @@
+---
+minutes: 45
+goals:
+  - Explain how computers find eigenvalues.
+  - Judge when eigenvectors can be trusted.
+  - Use eigenvalues in design, data and reactors.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### How computers do it
+
+You solve det(A − λI) = 0 on paper. For 100 rows, this polynomial is useless: a tiny rounding error moves its roots far away.
+
+<Ask id="M04-03.q57" />
+
+**Power iteration** is the simplest way. Take any arrow, multiply by A, make its length 1, repeat. The part along the largest eigenvalue wins:
+
+<Math tex={String.raw`x_n\approx \lambda_1^n\left(c_1v_1+c_2\left(\tfrac{\lambda_2}{\lambda_1}\right)^nv_2+\dots\right)`} display={true}/>
+
+<Diagram draw="plot" args={{f:'0.5^x / 0.9^x',names:'ratio 0.5 / ratio 0.9',xmin:0,xmax:20,ymax:1.1,xl:'number of steps',yl:'error that is left'}} caption="With λ₂/λ₁ = 0.5, ten steps are enough. With 0.9, you need far more." />
+
+<Ask id="M04-03.q58" />
+
+- For the **smallest** one, such as the lowest frequency, use A<sup>−1</sup>, that is, solve a system in each step.
+- For **all** of them, programs turn the matrix with orthogonal matrices again and again (QR method).
+
+**A quick limit.** Each eigenvalue lies in a circle around a diagonal number. The radius is the sum of the sizes of the other numbers in the row (Gershgorin). You see at once whether a matrix can have negative eigenvalues.
+
+### When can you trust the directions?
+
+For symmetric matrices, the eigenvalues are safe: an error of 0.01 in the matrix moves them by about 0.01. The **directions** are safe only if the eigenvalues are far from each other.
+
+If two are equal, each direction in their plane is an eigenvector. A pipe under pure inner pressure at its end cap has the same stress all around: no direction is special. So the arrows in a stress plot may point anywhere. This is no error.
+
+### Four uses
+
+**Vibration.** The lowest λ of K·x = λ·M·x gives the lowest natural frequency. To move it: more stiffness where the shape bends, less mass where it moves most.
+
+**Buckling.** A column bends when its stiffness, reduced by the load, gets the eigenvalue zero. So Euler's load is an eigenvalue, and the bent form is its eigenvector.
+
+**Data.** The matrix of common changes of all sensors is symmetric. Its first eigenvector is the pattern that explains most of the movement. This is principal component analysis.
+
+**Reactor.** The neutron balance is an eigenvalue problem. Its largest eigenvalue is k, the factor from one generation to the next. k = 1 is critical: a steady state. The eigenvector is the shape of the neutron field.
+
+<Diagram draw="spin" args={{m:'1.2 0.5 0.5 0.8',at:30,show:1}} caption="One matrix, two directions. In vibration they are shapes, in stress they are axes, in data they are patterns." />
+
+### Interview questions
+
+Answer aloud first.
+
+1. **What is an eigenvector, without a formula?** A direction that a process does not turn, only makes longer or shorter.
+2. **Why are principal stresses always at right angles?** The stress matrix is symmetric, because the moments on a small cube must balance.
+3. **What happens to a system with an eigenvalue of 1.02 per step?** It grows by 2% each time, slowly at first, and doubles after 35 steps.
+4. **Why does the lowest frequency matter most?** It needs the least force to swing, and its movements are the largest.

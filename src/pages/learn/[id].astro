@@ -21,6 +21,9 @@ const prev=pilotLessons[index-1],next=pilotLessons[index+1];
 const edges=relationships.filter(e=>lesson.introduced_concepts.includes(e.from)||lesson.introduced_concepts.includes(e.to));
 const reviewRecord=JSON.stringify(lesson.review).match(/docs\/([\w-]+\.md)/)?.[1]??(lesson.id==='F00-03'?'G5_F00-03_REVIEW.md':lesson.id==='F00-01'?'G4_F00-01_REVIEW.md':'G6_PILOT_REVIEW.md');
 const videos={
+ 'M04-01':['uQhTuRlWMxw','Inverse matrices, column space and null space','3Blue1Brown'],
+ 'M04-02':['kYB8IZa5AuE','Linear transformations and matrices','3Blue1Brown'],
+ 'M04-03':['PFDu9oVAE-g','Eigenvectors and eigenvalues','3Blue1Brown'],
  'F00-01':['Lt3FuRpQNmE','Observation vs Inference','Liz Meredith'],
  'F00-02':['DN2KGkJBq9c','Converting units','The Organic Chemistry Tutor'],
  'F00-03':['c2KhOBz3y7s','Checking equations with dimensions','Khan Academy India'],

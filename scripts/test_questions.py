@@ -82,6 +82,44 @@ def root(x):
     """Square root by search; fails if it is not a whole number of tenths."""
     return next(F(k, 10) for k in range(100000) if F(k, 10)**2 == x)
 
+def det(m):
+    """The sum over all orders of the columns, with the sign of each order."""
+    total = 0
+    for p in itertools.permutations(range(len(m))):
+        sign = (-1)**sum(p[i] > p[j] for i in range(len(p)) for j in range(i + 1, len(p)))
+        term = F(1)
+        for i, j in enumerate(p): term *= F(m[i][j])
+        total += sign * term
+    return total
+
+def solve_rows(m):
+    """The solution of a square system from rows (coefficients, right side), by determinants."""
+    a = [r[:-1] for r in m]
+    return [det([r[:j] + [row[-1]] + r[j + 1:] for r, row in zip(a, m)]) / det(a) for j in range(len(a))]
+
+def rank(m):
+    """The size of the largest square part with a determinant that is not zero."""
+    rows, cols = range(len(m)), range(len(m[0]))
+    return max((k for k in range(1, min(len(m), len(m[0])) + 1) for r in itertools.combinations(rows, k) for c in itertools.combinations(cols, k) if det([[m[i][j] for j in c] for i in r]) != 0), default=0)
+
+def eigen(m):
+    """Both real eigenvalues of a 2 x 2 matrix: where det(A - x I) changes its sign, left and right of the middle."""
+    (a, b), (c, d) = [[float(v) for v in r] for r in m]
+    f = lambda x: (a - x) * (d - x) - b * c
+    mid, far, out = (a + d) / 2, 1 + sum(map(abs, (a, b, c, d))), []
+    for end in (mid - far, mid + far):
+        inner, outer = mid, end
+        for _ in range(200):
+            x = (inner + outer) / 2
+            if f(x) > 0: outer = x
+            else: inner = x
+        out.append(inner)
+    return out
+
+def repeat_float(step, x, n):
+    for _ in range(n): x = step(x)
+    return x
+
 def trig(f, degrees):
     return F(str(round(f(math.radians(degrees)), 9)))
 
@@ -3914,6 +3952,120 @@ SOLUTIONS = {
     'E08-11.q62': lambda a: 100*integral(lambda x: 1/x, 10, a)/integral(lambda x: 1/x, 1, 2),
     'E08-11.q65': lambda a: line_root(lambda k: a + 4*k - 60),
     'E08-11.q67': lambda a: F(a,100)*20000 - F(100-a,100)*10000,
+    # M04-01 to M04-03, level 1: counting, repeated steps and trying out.
+    'M04-01.q02': lambda a: repeat(8, a, lambda x: x + 3),
+    'M04-01.q04': lambda a: next(x for x in range(20) if x - (10 - x) == a),
+    'M04-01.q08': lambda a: repeat(4, a, lambda x: x + 3),
+    'M04-01.q11': lambda a: repeat(20, 3, lambda x: x + a),
+    'M04-01.q12': lambda a: repeat(7, a, lambda x: x + 1),
+    'M04-01.q15': lambda a: line_root(lambda m: a - m),
+    'M04-01.q16': lambda a: next(z for z in range(99) if 3*z == a),
+    'M04-01.q17': lambda a: line_root(lambda x: x + 2*a - 15),
+    'M04-01.q19': lambda a: next(F(c,2) for c in range(40) if 2*F(c,2) + (5 - F(c,2)) == a),
+    'M04-01.q21': lambda a: next(y for y in range(20) if 2*(7 - y) + 3*y == a),
+    'M04-01.q22': lambda a: F(3)*(4 - F(2*a, 3)),
+    'M04-01.q26': lambda a: line_root(lambda k: 2*k - 6*a),
+    'M04-01.q28': lambda a: area(lambda t: F(str(float(a)))*2, 0, 1),
+    'M04-01.q30': lambda a: F(1)*0 - a*1,
+    'M04-02.q02': lambda a: repeat(0, a, lambda x: x + 2),
+    'M04-02.q08': lambda a: repeat(6, a, lambda x: x + 5),
+    'M04-02.q10': lambda a: repeat(4, a, lambda x: x + 1),
+    'M04-02.q11': lambda a: repeat(0, 2, lambda x: x + a),
+    'M04-02.q13': lambda a: math.hypot(3*a, 4*a),
+    'M04-02.q15': lambda a: line_root(lambda x: x - a),
+    'M04-02.q16': lambda a: next(y for y in range(30) if 3 + y == a),
+    'M04-02.q19': lambda a: line_root(lambda k: 2*k - 3*a),
+    'M04-02.q23': lambda a: next(k for k in range(20) if k + 2 == a),
+    'M04-02.q27': lambda a: next(k for k in range(9) if k + a == 5),
+    'M04-02.q29': lambda a: len([*range(int(a)), 'b']),
+    'M04-03.q02': lambda a: sum((2*a, a)),
+    'M04-03.q06': lambda a: max(a, 2),
+    'M04-03.q07': lambda a: repeat(3, a, lambda x: x + 1),
+    'M04-03.q08': lambda a: line_root(lambda d: d + 2 - 3*a),
+    'M04-03.q10': lambda a: next(x for x in range(2, 9) if x*x - (a+1)*x + a == 0),
+    'M04-03.q11': lambda a: repeat(0, 2, lambda x: x + a),
+    'M04-03.q12': lambda a: repeat(4, a, lambda x: x + 1),
+    'M04-03.q15': lambda a: repeat(0, 2, lambda x: x + a),
+    'M04-03.q20': lambda a: line_root(lambda y: y*1 - 2*a),
+    'M04-03.q23': lambda a: repeat(1, a, lambda x: x * 2),
+    'M04-03.q25': lambda a: line_root(lambda x: x*10 - 9*a),
+    'M04-03.q27': lambda a: root(a),
+    'M04-03.q30': lambda a: line_root(lambda x: x*10 - 11*a),
+    'M04-01.q31': lambda a: sum(p*q for p, q in zip((4, 3), (1, a))),
+    'M04-01.q32': lambda a: solve_rows([[2, 1, 5], [1, 3, a]])[1],
+    'M04-01.q33': lambda a: line_root(lambda k: det([[2, 3], [a, k]])),
+    'M04-01.q34': lambda a: repeat(30, a, lambda x: x + 5),
+    'M04-01.q35': lambda a: repeat(0, 3, lambda x: x + a),
+    'M04-01.q37': lambda a: F(200*a*300, 1000),
+    'M04-01.q38': lambda a: solve_rows([[F(3,5), F(-4,5), 0], [F(4,5), F(3,5), a]])[0],
+    'M04-01.q39': lambda a: solve_rows([[1, 1, 1, 12], [0, 1, 2, 8], [0, 0, 3, a]])[0],
+    'M04-01.q41': lambda a: solve_rows([[4, 1, 1], [2, a, 0]])[0],
+    'M04-01.q42': lambda a: det([[2, 0, 1], [3, a, 4], [0, 0, 5]]),
+    'M04-01.q43': lambda a: det([[2*a, 0, 0], [0, 2, 0], [0, 0, 2]]),
+    'M04-01.q45': lambda a: sum(p*m*q for r, p in zip(((1, 2), (3, 4)), (a, -1)) for m, q in zip(r, (a, -1))),
+    'M04-01.q46': lambda a: line_root(lambda k: det([[1, 2, 1], [2, 1, 3], [1, a, k]])),
+    'M04-01.q47': lambda a: repeat(1, 3, lambda x: x*a),
+    'M04-01.q50': lambda a: det([[1, a], [a, 5]]),
+    'M04-01.q51': lambda a: solve_rows([[2, 3, 1, 9], [1, 2, 3, 6], [3, 1, 2, a]])[2],
+    'M04-01.q52': lambda a: next(x for x in range(0, 21) if 100*x + 80*(20 - a - x) + 60*a == 1600),
+    'M04-01.q53': lambda a: solve_rows([[3, 2, a], [1, 4, 5]])[0],
+    'M04-01.q55': lambda a: line_root(lambda k: det([[1, 2], [a, k]])),
+    'M04-01.q56': lambda a: det([[0, 0, 1], [4, 1, 1], [a, 5, 1]])/2,
+    'M04-01.q57': lambda a: 1/F(str(float(a)))*F(str(float(a)))**2,
+    'M04-01.q60': lambda a: repeat(F(1,2), 3, lambda x: x*a/1000),
+    'M04-01.q63': lambda a: sum(range(1, int(a) + 1)),
+    'M04-01.q64': lambda a: solve_rows([[1, 1, 2], [1, F(101,100), F(201,100) + F(str(a))]])[0],
+    'M04-01.q67': lambda a: math.factorial(int(a)),
+    'M04-01.q70': lambda a: repeat(0, 10, lambda x: x + F(a)/100),
+    'M04-02.q31': lambda a: repeat(6, a, lambda x: x + 1),
+    'M04-02.q32': lambda a: solve_rows([[1, 1, 7], [1, -1, a]])[0],
+    'M04-02.q33': lambda a: rank([[1, 2, 1], [2, 5, 3], [3, 7, a]]),
+    'M04-02.q35': lambda a: F(2) + F(str(float(a)))*3,
+    'M04-02.q36': lambda a: sum(p*q for p, q in zip((0, -a), (1, 2))),
+    'M04-02.q37': lambda a: det([[3*a, 1*a], [1, 2]]),
+    'M04-02.q38': lambda a: line_root(lambda k: det([[1, 2, 3], [0, 1, a], [2, 5, k]])),
+    'M04-02.q41': lambda a: F(3*a + 16, 5),
+    'M04-02.q42': lambda a: next(r for r in range(20) if r + 2 == a),
+    'M04-02.q45': lambda a: next(k for k in range(1, 99) if k*a % 360 == 0),
+    'M04-02.q46': lambda a: next(m for m in range(60) if rank([[1,1,1,4],[2,3,1,a],[3,4,2,m]]) == 2),
+    'M04-02.q47': lambda a: 4*math.sin(math.radians(a))*math.cos(math.radians(a)),
+    'M04-02.q48': lambda a: sum(p*k*q for r, p in zip(((4, 1), (1, 3)), (a, 1)) for k, q in zip(r, (a, 1))),
+    'M04-02.q50': lambda a: solve_rows([[1, 1, 2], [1, -1, 2*a]])[0],
+    'M04-02.q51': lambda a: solve_rows([[1, 1, 0, 4], [1, 0, 1, a], [0, 1, 1, 2]])[0],
+    'M04-02.q52': lambda a: math.hypot(5 - 3*(15 + 4*a)/25, a - 4*(15 + 4*a)/25),
+    'M04-02.q54': lambda a: next(k for k in range(9) if k + a == 5),
+    'M04-02.q55': lambda a: line_root(lambda p: det([[1, 2, 3], [a, p, 6], [1, 2, 5]])),
+    'M04-02.q59': lambda a: next(b for b in range(99) if b + 3 == 2*a),
+    'M04-02.q62': lambda a: round(float((F(101,100)*(1 + F(a,100)) - 1)*100)),
+    'M04-02.q64': lambda a: next(k for k in range(2000) if 2*k >= a),
+    'M04-02.q68': lambda a: next(k for k in range(30) if k + 4 == a),
+    'M04-02.q69': lambda a: det([[0, -1, a], [1, 0, 2], [0, 0, 1]])*0 + sum(F(u)*v for u, v in zip([0, -1, a], [3, 1, 1])),
+    'M04-03.q31': lambda a: max(eigen([[4, 2], [1, a]])),
+    'M04-03.q32': lambda a: 45 if a > 0 else 135,
+    'M04-03.q33': lambda a: 100*repeat_float(lambda g: 0.9*g + float(a)/100*(1 - g), 1.0, 500),
+    'M04-03.q34': lambda a: min(eigen([[5, a], [a, 5]])),
+    'M04-03.q35': lambda a: next(p for p in range(1, 99) if p*a == 24),
+    'M04-03.q36': lambda a: max(eigen([[9 + a, 5], [0, 4 + a]])),
+    'M04-03.q37': lambda a: max(eigen([[6 + a, 2], [2, 3 + a]])),
+    'M04-03.q38': lambda a: line_root(lambda y: 4*a + y - 2*a),
+    'M04-03.q40': lambda a: math.sqrt(min(eigen([[a + 2, -2], [-2, a + 2]]))),
+    'M04-03.q41': lambda a: max(eigen([[a, 30], [30, 20]])),
+    'M04-03.q44': lambda a: sum(x*y for r, c in zip(((1, 2, 0), (2, 1, 0), (0, 0, a)), zip((1, 2, 0), (2, 1, 0), (0, 0, a))) for x, y in zip(r, c)),
+    'M04-03.q45': lambda a: max(eigen([[0, 1], [-a, -5]])),
+    'M04-03.q46': lambda a: F(1, 2) + F(1, a),
+    'M04-03.q47': lambda a: F(5)**2 - a,
+    'M04-03.q48': lambda a: sum((2 + a, 1, 1)),
+    'M04-03.q49': lambda a: math.degrees(math.atan2(max(eigen([[80, a], [a, 20]])) - 80, float(a))),
+    'M04-03.q51': lambda a: max(eigen([[5, -3], [-3, a]])),
+    'M04-03.q52': lambda a: line_root(lambda y: 2 + a*y - 5),
+    'M04-03.q53': lambda a: math.sqrt(max(eigen([[2*a, -a], [-a, 2*a]]))),
+    'M04-03.q55': lambda a: 100*(F(4,5)*F(4,5) + F(1,5)*F(a,100)),
+    'M04-03.q56': lambda a: min(eigen([[1, 2], [2, a]])),
+    'M04-03.q58': lambda a: math.log10(1000)/(1 - math.log10(a)),
+    'M04-03.q60': lambda a: 10 + sum(map(abs, (1, -a))),
+    'M04-03.q63': lambda a: min(eigen([[a + 500, 500], [500, a + 500]])),
+    'M04-03.q65': lambda a: 100*(math.exp(10*float(a)*math.log(1.001)) - 1),
+    'M04-03.q67': lambda a: line_root(lambda h: 1 - a*h + 1),
 }
 # ---- Harder tier. General methods instead of the short formulas: eigenvalues of the
 # full stress tensor, a numeric search, and rotation of a cut.

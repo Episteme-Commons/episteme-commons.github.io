@@ -1,0 +1,75 @@
+---
+minutes: 65
+goals:
+  - Find sums, products and powers without the eigenvalues.
+  - Use Cayley–Hamilton and the diagonal form.
+  - Use eigenvalues for principal axes, differential equations and stability.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Answers without solving
+
+GATE often asks for a sum or a product. Then you need no single eigenvalue.
+
+- Sum = trace. Product = determinant.
+- Sum of the squares = trace of A².
+- For a symmetric matrix, the trace of A² is the sum of the squares of all elements.
+
+**Example 1.** A = (1, 2; 2, 4). Sum 5, product 0. So the eigenvalues are 5 and 0. The sum of the squares is 25 = 1 + 4 + 4 + 16.
+
+<Ask id="M04-03.q44" />
+
+### Cayley–Hamilton: a matrix satisfies its own equation
+
+<Math tex={String.raw`\lambda^2-T\lambda+D=0\quad\Rightarrow\quad A^2-T\,A+D\,I=0`} display={true}/>
+
+**Example 2.** T = 5, D = 6. Then A² = 5A − 6I. The inverse follows, too: multiply by A<sup>−1</sup>. A − 5I + 6A<sup>−1</sup> = 0, so A<sup>−1</sup> = (5I − A)/6.
+
+### The diagonal form
+
+Put the eigenvectors into the columns of P. Then
+
+<Math tex={String.raw`A=P\,D\,P^{-1},\qquad A^n=P\,D^n\,P^{-1}`} display={true}/>
+
+D has the eigenvalues on its diagonal. Read it from the right: go to the natural axes, stretch, come back.
+
+**When does it work?** If there are n independent eigenvectors. This is certain for n different eigenvalues and for each symmetric matrix. (1, 1; 0, 1) has only one direction, so it fails.
+
+<Diagram draw="spin" args={{m:'1 1 0 1',at:40,show:1}} caption="A shear. Only the level direction stays. One eigenvector is not enough for the plane." />
+
+### Principal axes
+
+The angle of the first axis, for a symmetric matrix (p, q; q, r):
+
+<Math tex={String.raw`\tan2\theta=\frac{2q}{p-r}`} display={true}/>
+
+It holds for stress, strain and moments of inertia. In these axes, the elements beside the diagonal are zero.
+
+**The sign of xᵀAx.** All eigenvalues positive: always above zero, like a bowl. This is **positive definite**. For 2 × 2: a > 0 and det > 0. Different signs: a saddle.
+
+### Differential equations
+
+y″ + p·y′ + q·y = 0 with x = (y, y′) gives x′ = A·x:
+
+<Math tex={String.raw`A=\begin{pmatrix}0&1\\-q&-p\end{pmatrix},\qquad \lambda^2+p\lambda+q=0`} display={true}/>
+
+The solutions are e^(λt) along the eigenvectors.
+
+| Eigenvalues | Movement |
+| --- | --- |
+| both below zero | dies out |
+| one above zero | grows: unstable |
+| complex, real part below zero | swings and dies out |
+| pure imaginary | swings forever |
+
+<Diagram draw="plot" args={{f:'exp(0-x) / exp(0-4*x)',names:'λ = −1 / λ = −4',xmin:0,xmax:4,ymax:1.1,xl:'time in s',yl:'part'}} caption="y″ + 5y′ + 4y = 0. The fast part is gone after one second. The slow part decides." />
+
+<Ask id="M04-03.q45" />
+
+### What costs the marks
+
+- In steps, x → A·x, "stable" means |λ| < 1. In time, x′ = A·x, it means that the real part of λ is below 0.
+- For tan 2θ, halve the angle at the end.
+- Skew matrices have the eigenvalue 0 or pure imaginary ones. Orthogonal ones have |λ| = 1.

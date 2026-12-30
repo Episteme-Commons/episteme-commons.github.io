@@ -1,0 +1,67 @@
+---
+minutes: 45
+goals:
+  - Judge the cost of a calculation.
+  - Explain what an ill-conditioned system is.
+  - Connect matrices with real engineering programs.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What does a calculation cost?
+
+| Task with n unknowns | Multiplications, about |
+| --- | --- |
+| A·x | n² |
+| Elimination | n³/3 |
+| A·B | n³ |
+| Inverse | n³ |
+| Determinant by all orders | more than n! |
+
+For n = 1000, elimination needs 330 million multiplications. With all orders, no computer would ever finish.
+
+<Ask id="M04-01.q59" />
+
+**So nobody inverts large matrices.** Programs split A = L·U once. Each new load then costs only n². This is why a finite-element program can test many loads cheaply.
+
+<Diagram draw="plot" args={{f:'0.5*(x/1000)^3.0',names:'time',xmin:0,xmax:3000,ymax:15,xl:'number of equations',yl:'seconds',mark:'2000 4'}} caption="Here, 1000 equations take 0.5 s and 2000 take 4 s." />
+
+<Ask id="M04-01.q60" />
+
+### Zeros are valuable
+
+In a frame, each joint touches only a few bars. So nearly all elements of its stiffness matrix are zero: it is **sparse**. Programs store only the others. A good numbering of the joints keeps them near the diagonal. This saves memory and time.
+
+### When a correct answer is wrong
+
+<Math tex={String.raw`x+y=2,\qquad x+1.01\,y=2.01\quad\Rightarrow\quad x=y=1`} display={true}/>
+
+Change 2.01 to 2.02. Then y = 2 and x = 0! A change of half a percent has changed the answer completely. The lines are nearly parallel. The system is **ill-conditioned**.
+
+<Diagram draw="plot" args={{f:'2-x / (2.01-x)/1.01',names:'line 1 / line 2',xmin:-4,xmax:4,ymin:-3,ymax:7,xl:'x',yl:'y'}} caption="Two nearly parallel lines. You can hardly see where they cross." />
+
+The **condition number** measures this. A number near 1 is perfect. With 10⁶, you lose about six digits. A small determinant is **no** good sign of it: (0.001, 0; 0, 0.001) has a tiny determinant, but a condition number of 1.
+
+**What helps?** Swap rows so that the largest number becomes the pivot. Use good units. Measure in directions that are not nearly parallel.
+
+### What "singular" means in a machine
+
+Forces in a truss follow K·u = F. If K is singular, there is a movement u that needs no force. The structure can slide or fold. So the message is not about computers. It says: **a support is missing**.
+
+### Too many equations
+
+Twenty measurements, two unknowns: no exact solution. Then you look for the x with the smallest sum of squared errors. It follows from the **normal equations**:
+
+<Math tex={String.raw`A^{\mathsf T}A\,x=A^{\mathsf T}b`} display={true}/>
+
+This is the root of each fitted line in a laboratory.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why do programs not calculate the inverse?** It costs three times as much as L·U, and it loses accuracy and zeros.
+2. **Your program says "singular matrix". What do you do?** Look for missing supports, parts that are not joined, and materials with zero stiffness.
+3. **Is a small determinant bad?** Not by itself. It changes with the units. Look at the condition number.
+4. **Why is the stiffness matrix symmetric?** A force at 1 moves 2 as much as the same force at 2 moves 1. This is Maxwell's rule.

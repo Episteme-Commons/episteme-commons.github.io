@@ -1,0 +1,78 @@
+---
+minutes: 55
+goals:
+  - Find eigenvalues with trace and determinant.
+  - Find eigenvectors and use symmetry.
+  - Use eigenvalues for stress, frequencies and steady states.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Eigenvalues of a 2 × 2 matrix
+
+With the trace T = a + d and the determinant D = ad − bc:
+
+<Math tex={String.raw`\lambda=\frac T2\pm\sqrt{\left(\frac T2\right)^2-D}`} display={true}/>
+
+**Example 1.** A = (4, 1; 2, 3). T = 7, D = 10. λ = 3.5 ± √(12.25 − 10) = 3.5 ± 1.5: **5 and 2**.
+
+<Ask id="M04-03.q31" />
+
+**Shortcuts:**
+
+| Matrix | Eigenvalues |
+| --- | --- |
+| zeros below or above the diagonal | the diagonal itself |
+| A + k·I | λ + k |
+| Aⁿ | λⁿ |
+| A<sup>−1</sup> | 1/λ |
+| Aᵀ | the same as A |
+| rows that all have the sum s | one of them is s |
+
+The eigenvectors of A + kI, Aⁿ and A<sup>−1</sup> are the same as those of A.
+
+### Eigenvectors
+
+Put λ into the first row of (A − λI)·x = 0. The second row says the same.
+
+**Example 2.** A = (2, 1; 1, 2), λ = 3 and 1.
+
+- λ = 3: −x + y = 0, so (1, 1).
+- λ = 1: x + y = 0, so (1, −1).
+
+<Diagram draw="spin" args={{m:'2 1 1 2',at:45,show:1}} caption="At 45°, Ax lies on the line of x and is 3 times as long. The dashed lines are both eigen-directions." />
+
+<Ask id="M04-03.q32" />
+
+For a **symmetric** matrix, all eigenvalues are real, and the directions stand at right angles.
+
+### Principal stresses
+
+The stress state is a symmetric matrix: (σ<sub>x</sub>, τ; τ, σ<sub>y</sub>). Its eigenvalues are the principal stresses. The formula above becomes the formula that you know:
+
+<Math tex={String.raw`\sigma_{1,2}=\frac{\sigma_x+\sigma_y}{2}\pm\sqrt{\left(\frac{\sigma_x-\sigma_y}{2}\right)^2+\tau^2}`} display={true}/>
+
+Mohr's circle is a picture of this: centre T/2, radius the root.
+
+### Natural frequencies
+
+Masses and springs give K·x = ω²·M·x. For equal masses m, λ = ω² are the eigenvalues of K/m.
+
+**Example 3.** K/m = (5, −4; −4, 5). λ = 1 and 9. So ω = **1 and 3 rad/s**. For ω = 1, both move together: (1, 1). For ω = 3, they move against each other: (1, −1).
+
+### Steady states
+
+If each column of a matrix has the sum 1, it shares things out: machines, customers, water. Then λ = 1 is an eigenvalue, and its eigenvector is the **steady state**.
+
+You do not need the matrix. What flows out must flow in:
+
+<Math tex={String.raw`\text{good}\times\text{failure rate}=\text{broken}\times\text{repair rate}`} display={true}/>
+
+<Ask id="M04-03.q33" />
+
+### Common mistakes
+
+- 0 is a normal eigenvalue. It means det A = 0. But the zero arrow is never an eigenvector.
+- Any multiple of an eigenvector is one, too. (2, 2) is as good as (1, 1).
+- The eigenvalues of A + B are not the sums of those of A and B.

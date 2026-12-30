@@ -938,6 +938,29 @@ function futureMoney(i){
  return {svg,label:'Bars show the price of a machine and its savings in four years, all in the value of today.',rows:[['Savings, value today',num(sum+10000,0)+' €'],['Minus the price',num(sum,0)+' €']],text:i===0?'Without interest, you just add: 14 000 € for 10 000 €.':sum>150?'The machine earns more than the bank would pay.':sum>-150?'Close to zero: the machine earns about as much as the bank. This interest is its internal rate of return.':'With this interest, the bank is better than the machine.'};
 }
 
+function crossLines(m){
+ // x + y = 4 and y = m·x + 1. As a table: (1, 1 | 4) and (−m, 1 | 1).
+ const X=x=>230+x*30,Y=y=>150-y*24,d=1+m,one=Math.abs(d)>1e-9,x=3/d,y=4-x,clip=f=>{const p=[];for(let t=-5.8;t<=5.81;t+=.1){const v=f(t);if(v>-3.2&&v<5.6)p.push([X(t),Y(v)])}return path(p)};
+ let svg='';for(let i=-5;i<=5;i++)svg+=line(X(i),18,X(i),226);for(let i=-3;i<=5;i++)svg+=line(50,Y(i),410,Y(i));
+ svg+=line(50,Y(0),410,Y(0),'var(--ink)',2)+line(X(0),18,X(0),226,'var(--ink)',2)+`<path d="${clip(t=>4-t)}" fill="none" stroke="var(--accent)" stroke-width="5"/><path d="${clip(t=>m*t+1)}" fill="none" stroke="var(--warm)" stroke-width="5"/>`;
+ if(one&&Math.abs(x)<5.8&&y>-3.2&&y<5.6)svg+=`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="9" fill="var(--ink)"/>`;
+ return {svg,label:'Two lines in a grid. A dot marks the point where they cross.',rows:[['Determinant',num(d,2)],['x',one?num(x,2):'none'],['y',one?num(y,2):'none']],text:!one?'Both lines have the same slope. They never meet: no solution.':Math.abs(d)<.45?'The lines are nearly parallel. The crossing point lies far away, and a small change moves it a lot.':'The lines cross once. The system has exactly one solution.'};
+}
+
+function pushGrid(k){
+ const X=(x,y)=>[(200+(x+k*y)*48).toFixed(1),(170-y*48).toFixed(1)],l=(a,b,c,w)=>line(...X(...a),...X(...b),c,w);let svg='';
+ for(let i=-1;i<=3;i++)svg+=l([-3,i],[4,i],'var(--muted)',1.5);for(let i=-3;i<=4;i++)svg+=l([i,-1],[i,3],'var(--muted)',1.5);
+ svg+=`<path d="M${X(0,0).join(' ')}L${X(1,0).join(' ')}L${X(1,1).join(' ')}L${X(0,1).join(' ')}Z" fill="var(--accent)" fill-opacity=".4" stroke="var(--ink)" stroke-width="2.5"/>`+l([0,0],[1,0],'var(--warm)',6)+l([0,0],[0,1],'var(--accent)',6)+`<circle cx="${X(0,0)[0]}" cy="${X(0,0)[1]}" r="6" fill="var(--ink)"/>`;
+ return {svg,label:'A grid that is pushed sideways. One square is coloured.',rows:[['Column 1','(1, 0)'],['Column 2','('+num(k,2)+', 1)'],['Point (2, 1) goes to','('+num(2+k,2)+', 1)'],['Area of the square',num(1,0)]],text:k===0?'Nothing moves. This is the identity matrix.':'The grid leans. Straight lines stay straight, the origin stays, and the area of the square stays 1.'};
+}
+
+function turnArrow(deg){
+ const r=deg*Math.PI/180,x=Math.cos(r),y=Math.sin(r),u=3*x+y,v=x+3*y,size=Math.hypot(u,v),between=Math.atan2(x*v-y*u,x*u+y*v)*180/Math.PI,k=26,cx=230,cy=122,P=(a,b)=>[cx+a*k,cy-b*k],on=Math.abs(between)<.01,arrow=(a,b,c)=>{const [p,q]=P(a,b),t=Math.atan2(q-cy,p-cx);return line(cx,cy,(p-8*Math.cos(t)).toFixed(1),(q-8*Math.sin(t)).toFixed(1),c,5)+`<path d="M${p.toFixed(1)} ${q.toFixed(1)}L${(p-15*Math.cos(t-.45)).toFixed(1)} ${(q-15*Math.sin(t-.45)).toFixed(1)}L${(p-15*Math.cos(t+.45)).toFixed(1)} ${(q-15*Math.sin(t+.45)).toFixed(1)}Z" fill="${c}"/>`};
+ let svg=line(60,cy,400,cy,'var(--muted)',1.5)+line(cx,14,cx,230,'var(--muted)',1.5)+`<circle cx="${cx}" cy="${cy}" r="${k}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 4"/>`+arrow(u,v,'var(--warm)')+arrow(x,y,'var(--accent)');
+ svg+=text(24,30,'blue: x','start')+text(24,52,'red: A·x','start');
+ return {svg,label:'A short arrow x and its longer image A·x.',rows:[['Angle of x',num(deg,0)+'°'],['Length of A·x',num(size,2)],['Angle between both',num(Math.abs(between),1)+'°']],text:on?`Both arrows lie on one line. This is an eigenvector, and its eigenvalue is ${num(size,0)}.`:'A·x points in another direction than x. Turn on.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1033,6 +1056,9 @@ export const figures={
  'E08-06':{title:'Change the thickness of the layers',control:'Thickness of a layer',min:.05,max:.5,step:.05,start:.2,unit:'mm',draw:printLayers},
  'E08-07':{title:'Set an angle with blocks',control:'Height of the stack',min:0,max:160,step:5,start:50,unit:'mm',draw:sineAngle},
  'E08-09':{title:'Find the best order size',control:'Parts per order',min:50,max:600,step:10,start:80,unit:'parts',draw:orderCost},
- 'E08-11':{title:'Is the machine worth its price?',control:'Interest per year',min:0,max:30,step:1,start:5,unit:'%',draw:futureMoney}
+ 'E08-11':{title:'Is the machine worth its price?',control:'Interest per year',min:0,max:30,step:1,start:5,unit:'%',draw:futureMoney},
+ 'M04-01':{title:'Turn the second line',control:'Slope of the red line',min:-3,max:3,step:.25,start:1,unit:'',draw:crossLines},
+ 'M04-02':{title:'Push the grid',control:'Second column, first number',min:-1.5,max:1.5,step:.25,start:0,unit:'',draw:pushGrid},
+ 'M04-03':{title:'Find the special directions of A = (3, 1; 1, 3)',control:'Angle of x',min:0,max:180,step:5,start:10,unit:'°',draw:turnArrow}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

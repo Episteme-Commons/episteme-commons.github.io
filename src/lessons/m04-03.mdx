@@ -1,0 +1,71 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Which arrows keep their direction?
+
+A matrix turns most arrows. But some special arrows only get longer or shorter. They stay on their own line. Turn the arrow below and find them.
+
+<Explore id="M04-03" />
+
+Such an arrow is an **eigenvector** x. The factor is its **eigenvalue** λ:
+
+<Math tex={String.raw`A\,x=\lambda\,x`} display={true}/>
+
+<Ask id="M04-03.q01" />
+
+<Ask id="M04-03.q02" />
+
+"Eigen" is German for "own". These are the matrix's own directions.
+
+### How do you find them?
+
+Write A·x = λ·x as (A − λI)·x = 0. This must hold for an arrow x that is not zero. So A − λI presses an arrow flat, and its determinant is zero:
+
+<Math tex={String.raw`\det\begin{pmatrix}a-\lambda&b\\c&d-\lambda\end{pmatrix}=\lambda^2-(a+d)\lambda+(ad-bc)=0`} display={true}/>
+
+This is a quadratic equation. Two facts check your result:
+
+- the **sum** of the eigenvalues is a + d, the trace,
+- their **product** is the determinant.
+
+**Example.** A = (4, 1; 2, 3). Trace 7, determinant 10. λ² − 7λ + 10 = 0, so λ = 5 and 2. Sum 7, product 10. Right.
+
+Then put each λ back: for λ = 5, the first row says −x + y = 0. So the direction is (1, 1).
+
+### What do they mean?
+
+They are the **natural axes** of a problem. Along them, a matrix is only a number.
+
+<Ask id="M04-03.q03" />
+
+<Ask id="M04-03.q04" />
+
+- **Stress:** the principal directions. Only pull or push acts there, no shear.
+- **Turning:** the axis, with λ = 1.
+- **Vibration:** the shapes in which a structure swings, and λ = ω².
+
+If the matrix is **symmetric**, the eigen-directions stand at right angles.
+
+### What happens after many steps?
+
+Use a matrix again and again. Along an eigenvector, each step multiplies by λ. After n steps, you have λⁿ. So the **largest** λ wins.
+
+- Size above 1: it grows.
+- Size below 1: it dies out.
+- Equal to 1: it stays. This is a steady state.
+
+<Ask id="M04-03.q05" />
+
+### Worked engineering example
+
+A plate has the stresses σ<sub>x</sub> = 50, σ<sub>y</sub> = 20 and τ = 20 MPa. As a matrix: (50, 20; 20, 20). In which direction acts only a pull, and how large is it?
+
+1. **Trace** 70, **determinant** 1000 − 400 = 600.
+2. **Equation:** λ² − 70λ + 600 = 0.
+3. **Eigenvalues:** 35 ± √(1225 − 600) = 35 ± 25. So **60 MPa** and **10 MPa**.
+4. **Direction for 60:** first row: −10x + 20y = 0, so x = 2y. The angle has tan θ = 1/2, so θ = **26.6°**.
+
+**Check:** the sum is 70 and the product is 600. The other direction stands at a right angle. This is the same result as with Mohr's circle.
+
+For more, read the [session on eigenvalues](https://www.ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/eigenvalues-and-eigenvectors) of MIT 18.06SC.
