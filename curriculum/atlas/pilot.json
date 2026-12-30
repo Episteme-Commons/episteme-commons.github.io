@@ -433,6 +433,46 @@
       "locator": "Chapter 8: Geometric Properties",
       "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/08%3A_Geometric_Properties",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mechanics-map-friction",
+      "author": "Mechanics Map, Penn State",
+      "title": "Mechanics Map",
+      "locator": "Dry Friction",
+      "url": "https://mechanicsmap.psu.edu/websites/7_friction/7-1_dry_friction/dryfriction.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "strength-axial",
+      "author": "J. K. Lord, A. Richardson, S. Davison and D. A. Dillard",
+      "title": "Strength of Materials",
+      "locator": "Chapter 5: Axial Loading",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/05:_Axial_Loading",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "strength-beams",
+      "author": "J. K. Lord, A. Richardson, S. Davison and D. A. Dillard",
+      "title": "Strength of Materials",
+      "locator": "Chapter 7: Beams",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/07:_Beams",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "strength-torsion",
+      "author": "J. K. Lord, A. Richardson, S. Davison and D. A. Dillard",
+      "title": "Strength of Materials",
+      "locator": "Chapter 6: Torsion",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/06:_Torsion",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "strength-combined",
+      "author": "J. K. Lord, A. Richardson, S. Davison and D. A. Dillard",
+      "title": "Strength of Materials",
+      "locator": "Chapter 14: Combined Loads",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/14:_Combined_Loads",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -1596,6 +1636,146 @@
       "definition": "Elastic strain disappears with the load. Plastic strain stays after the elastic limit is passed.",
       "source_ids": [
         "physics-equilibrium-summary"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "friction.static",
+      "title": "Static friction",
+      "lesson_id": "E03-03",
+      "definition": "The force along a contact that prevents sliding. It is as large as needed, up to μₛN.",
+      "source_ids": [
+        "mechanics-map-friction"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "friction.kinetic",
+      "title": "Kinetic friction",
+      "lesson_id": "E03-03",
+      "definition": "The force along a contact that slides. In the simple model it is μₖN.",
+      "source_ids": [
+        "mechanics-map-friction"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "friction.coefficient",
+      "title": "Coefficient of friction",
+      "lesson_id": "E03-03",
+      "definition": "The ratio of friction to normal force, at the limit of rest or while sliding.",
+      "source_ids": [
+        "mechanics-map-friction"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "solid.axial-stretch",
+      "title": "Stretch of a rod",
+      "lesson_id": "E03-07",
+      "definition": "ΔL = FL/(EA) for a rod with constant force, area and material in the linear range.",
+      "source_ids": [
+        "strength-axial"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "solid.thermal-strain",
+      "title": "Thermal strain",
+      "lesson_id": "E03-07",
+      "definition": "The strain αΔT of a free body when its temperature changes.",
+      "source_ids": [
+        "strength-axial"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "solid.thermal-stress",
+      "title": "Thermal stress",
+      "lesson_id": "E03-07",
+      "definition": "The stress that appears when a thermal strain is prevented.",
+      "source_ids": [
+        "strength-axial"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "solid.compatibility",
+      "title": "Compatibility condition",
+      "lesson_id": "E03-07",
+      "definition": "An equation that says how the deformations of connected parts fit together.",
+      "source_ids": [
+        "strength-axial"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "beam.shear-force",
+      "title": "Shear force",
+      "lesson_id": "E03-08",
+      "definition": "The internal force along a cut across a beam.",
+      "source_ids": [
+        "strength-beams"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "beam.bending-moment",
+      "title": "Bending moment",
+      "lesson_id": "E03-08",
+      "definition": "The internal moment at a cut across a beam that bends it.",
+      "source_ids": [
+        "strength-beams"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "beam.load-relations",
+      "title": "Load, shear and moment relations",
+      "lesson_id": "E03-08",
+      "definition": "The slope of V is the load with its sign. The slope of M is V.",
+      "source_ids": [
+        "strength-beams"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "torsion.shear-stress",
+      "title": "Shear stress in torsion",
+      "lesson_id": "E03-10",
+      "definition": "τ = Tr/J in a round elastic shaft; zero in the centre and largest at the surface.",
+      "source_ids": [
+        "strength-torsion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "torsion.polar-moment",
+      "title": "Polar second moment of area",
+      "lesson_id": "E03-10",
+      "definition": "The integral of the squared distance from the centre over a section.",
+      "source_ids": [
+        "strength-torsion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "torsion.twist",
+      "title": "Angle of twist",
+      "lesson_id": "E03-10",
+      "definition": "φ = TL/(GJ), the angle by which the ends of a round elastic shaft turn against each other.",
+      "source_ids": [
+        "strength-torsion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "solid.superposition",
+      "title": "Superposition",
+      "lesson_id": "E03-10",
+      "definition": "In an elastic body with small deformations, the effects of several loads add up.",
+      "source_ids": [
+        "strength-combined"
       ],
       "scientific_status": "draft"
     }
@@ -3393,6 +3573,261 @@
       "source_ids": [
         "physics-stress",
         "physics-equilibrium-summary"
+      ]
+    },
+    {
+      "id": "edge.156",
+      "from": "equilibrium.conditions",
+      "to": "friction.static",
+      "type": "prerequisite_for",
+      "reason": "Balance tells how much static friction is needed.",
+      "conditions": "The body does not slide.",
+      "source_ids": [
+        "physics-equilibrium",
+        "mechanics-map-friction"
+      ]
+    },
+    {
+      "id": "edge.157",
+      "from": "friction.coefficient",
+      "to": "friction.static",
+      "type": "prerequisite_for",
+      "reason": "The coefficient sets the limit of static friction.",
+      "conditions": "Dry contact.",
+      "source_ids": [
+        "mechanics-map-friction"
+      ]
+    },
+    {
+      "id": "edge.158",
+      "from": "friction.coefficient",
+      "to": "friction.kinetic",
+      "type": "prerequisite_for",
+      "reason": "The coefficient gives the friction while sliding.",
+      "conditions": "Dry contact.",
+      "source_ids": [
+        "mechanics-map-friction"
+      ]
+    },
+    {
+      "id": "edge.159",
+      "from": "friction.static",
+      "to": "friction.kinetic",
+      "type": "distinguishes_from",
+      "reason": "One adjusts itself up to a limit. The other has one value.",
+      "conditions": "Simple model of dry friction.",
+      "source_ids": [
+        "mechanics-map-friction"
+      ]
+    },
+    {
+      "id": "edge.160",
+      "from": "equilibrium.tipping",
+      "to": "friction.static",
+      "type": "relates_to",
+      "reason": "The smaller of the two limits decides whether a body tips or slides.",
+      "conditions": "A push at a given height.",
+      "source_ids": [
+        "physics-equilibrium",
+        "mechanics-map-friction"
+      ]
+    },
+    {
+      "id": "edge.161",
+      "from": "solid.normal-stress",
+      "to": "solid.axial-stretch",
+      "type": "prerequisite_for",
+      "reason": "The stretch follows from stress, strain and modulus.",
+      "conditions": "Uniform stress.",
+      "source_ids": [
+        "physics-stress",
+        "strength-axial"
+      ]
+    },
+    {
+      "id": "edge.162",
+      "from": "solid.youngs-modulus",
+      "to": "solid.axial-stretch",
+      "type": "prerequisite_for",
+      "reason": "The modulus turns stress into strain.",
+      "conditions": "Linear range.",
+      "source_ids": [
+        "physics-stress",
+        "strength-axial"
+      ]
+    },
+    {
+      "id": "edge.163",
+      "from": "solid.strain",
+      "to": "solid.thermal-strain",
+      "type": "prerequisite_for",
+      "reason": "Heat causes a strain without any stress in a free body.",
+      "conditions": "Even change of temperature.",
+      "source_ids": [
+        "physics-stress",
+        "strength-axial"
+      ]
+    },
+    {
+      "id": "edge.164",
+      "from": "solid.thermal-strain",
+      "to": "solid.thermal-stress",
+      "type": "prerequisite_for",
+      "reason": "Only the prevented part of the strain causes stress.",
+      "conditions": "Elastic body.",
+      "source_ids": [
+        "strength-axial"
+      ]
+    },
+    {
+      "id": "edge.165",
+      "from": "solid.axial-stretch",
+      "to": "solid.compatibility",
+      "type": "prerequisite_for",
+      "reason": "The condition compares the stretches of the parts.",
+      "conditions": "The parts stay connected.",
+      "source_ids": [
+        "strength-axial"
+      ]
+    },
+    {
+      "id": "edge.166",
+      "from": "equilibrium.determinacy",
+      "to": "solid.compatibility",
+      "type": "relates_to",
+      "reason": "Compatibility gives the equations that balance alone cannot give.",
+      "conditions": "Statically indeterminate problems.",
+      "source_ids": [
+        "physics-equilibrium",
+        "strength-axial"
+      ]
+    },
+    {
+      "id": "edge.167",
+      "from": "force.internal",
+      "to": "beam.shear-force",
+      "type": "prerequisite_for",
+      "reason": "A cut makes the internal force visible.",
+      "conditions": "Cut across the beam.",
+      "source_ids": [
+        "physics-forces",
+        "strength-beams"
+      ]
+    },
+    {
+      "id": "edge.168",
+      "from": "equilibrium.conditions",
+      "to": "beam.bending-moment",
+      "type": "prerequisite_for",
+      "reason": "The moments on one part of the beam must cancel.",
+      "conditions": "Beam at rest.",
+      "source_ids": [
+        "physics-equilibrium",
+        "strength-beams"
+      ]
+    },
+    {
+      "id": "edge.169",
+      "from": "beam.shear-force",
+      "to": "beam.load-relations",
+      "type": "prerequisite_for",
+      "reason": "The load changes the shear force along the beam.",
+      "conditions": "Between single forces.",
+      "source_ids": [
+        "strength-beams"
+      ]
+    },
+    {
+      "id": "edge.170",
+      "from": "beam.bending-moment",
+      "to": "beam.load-relations",
+      "type": "prerequisite_for",
+      "reason": "The shear force changes the bending moment along the beam.",
+      "conditions": "Between single moments.",
+      "source_ids": [
+        "strength-beams"
+      ]
+    },
+    {
+      "id": "edge.171",
+      "from": "derivative.derivative",
+      "to": "beam.load-relations",
+      "type": "prerequisite_for",
+      "reason": "The relations are derivatives along the beam.",
+      "conditions": "Between single forces and moments.",
+      "source_ids": [
+        "calculus-derivative",
+        "strength-beams"
+      ]
+    },
+    {
+      "id": "edge.172",
+      "from": "section.second-moment",
+      "to": "torsion.polar-moment",
+      "type": "prerequisite_for",
+      "reason": "Both add up area times distance squared, about an axis or a centre.",
+      "conditions": "State the axis or centre.",
+      "source_ids": [
+        "strength-geometry",
+        "strength-torsion"
+      ]
+    },
+    {
+      "id": "edge.173",
+      "from": "solid.shear-stress",
+      "to": "torsion.shear-stress",
+      "type": "prerequisite_for",
+      "reason": "A torque causes shear stress across the section.",
+      "conditions": "Round section.",
+      "source_ids": [
+        "physics-stress",
+        "strength-torsion"
+      ]
+    },
+    {
+      "id": "edge.174",
+      "from": "torsion.polar-moment",
+      "to": "torsion.shear-stress",
+      "type": "prerequisite_for",
+      "reason": "J tells how well the section resists twisting.",
+      "conditions": "Round section, elastic.",
+      "source_ids": [
+        "strength-torsion"
+      ]
+    },
+    {
+      "id": "edge.175",
+      "from": "torsion.polar-moment",
+      "to": "torsion.twist",
+      "type": "prerequisite_for",
+      "reason": "A larger J gives a smaller angle.",
+      "conditions": "Round section, elastic.",
+      "source_ids": [
+        "strength-torsion"
+      ]
+    },
+    {
+      "id": "edge.176",
+      "from": "solid.normal-stress",
+      "to": "solid.superposition",
+      "type": "prerequisite_for",
+      "reason": "Normal stresses in one direction add up with their signs.",
+      "conditions": "Elastic range and small deformations.",
+      "source_ids": [
+        "physics-stress",
+        "strength-combined"
+      ]
+    },
+    {
+      "id": "edge.177",
+      "from": "torsion.shear-stress",
+      "to": "solid.superposition",
+      "type": "prerequisite_for",
+      "reason": "Shear stresses in one direction add up with their signs.",
+      "conditions": "Elastic range and small deformations.",
+      "source_ids": [
+        "strength-torsion",
+        "strength-combined"
       ]
     }
   ]

@@ -22,7 +22,11 @@ const figures=[
  ['p02-08','3','10','is doubled'],
  ['e03-02','1','4','must now pull down with 200 N'],
  ['e03-04','40','120','36 times as large'],
- ['e03-06','1','5','The bar has yielded']
+ ['e03-06','1','5','The bar has yielded'],
+ ['e03-03','120','300','Friction drops to'],
+ ['e03-07','30','80','The wall prevents 0.36 mm'],
+ ['e03-08','1','2','FL/4 = 400 N·m'],
+ ['e03-10','20','60','times the torque of the solid shaft']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

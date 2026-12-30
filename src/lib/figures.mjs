@@ -290,6 +290,49 @@ function tension(e){
  return {svg,label:'Stress against strain for a model steel, with the way back when the load is removed.',rows:[['Stress',num(sig,1)+' MPa'],['Springs back',num(el,2)+' mm/m'],['Stays',num(pl,2)+' mm/m']],text:e===0?'No load yet. Stretch the bar.':e<ey?'The bar is elastic. It returns to its first length when you let go.':e===ey?'This is the yield point at 250 MPa. Up to here, everything springs back.':`The bar has yielded. After you let go, each metre stays ${num(pl,2)} mm longer.`};
 }
 
+function rub(P){
+ const slides=P>200,F=slides?150:P,X=v=>216+v*.68,Y=v=>214-v*.72,k=.26;
+ let svg=line(14,196,176,196,'var(--ink)',2.5)+`<rect x="62" y="126" width="70" height="70" rx="4" fill="var(--accent)" fill-opacity=".35" stroke="var(--accent)" stroke-width="2"/>`+text(97,166,'500 N');
+ if(P)svg+=arrow(58-P*k*.7,150,58,150,'var(--ink)',4)+arrow(134+F*k*.7+4,190,138,190,'var(--warm)',4);
+ svg+=text(40,118,'push','middle','style="font-size:12px"')+text(158,216,'friction','middle','style="font-size:12px"');
+ if(slides)svg+=text(97,250,'slides →');
+ for(const v of [0,100,200])svg+=line(X(0),Y(v),X(300),Y(v))+text(X(0)-8,Y(v)+4,v,'end');
+ for(const v of [0,100,200,300])svg+=text(X(v),Y(0)+18,v);
+ svg+=text(X(0),Y(200)-14,'Friction (N)','start')+text(X(300),Y(0)+40,'Push (N)','end');
+ svg+=line(X(0),Y(0),X(200),Y(200),'var(--warm)',3)+line(X(200),Y(200),X(200),Y(150),'var(--warm)',1.5,'stroke-dasharray="4 4"')+line(X(200),Y(150),X(300),Y(150),'var(--warm)',3)+`<circle cx="${X(P).toFixed(1)}" cy="${Y(F).toFixed(1)}" r="6" fill="var(--ink)"/>`;
+ return {svg,label:'A box that is pushed, with a graph of the friction against the push.',rows:[['Push',num(P)+' N'],['Friction',num(F)+' N'],['Net force',num(P-F)+' N']],text:P===0?'No push, so no friction is needed.':P<200?'The box rests. Friction is exactly as large as your push.':P===200?'This is the limit, 0.4 × 500 = 200 N. A tiny bit more, and the box slides.':`The box slides. Friction drops to 0.3 × 500 = 150 N, and the other ${num(P-150)} N make the box faster.`};
+}
+
+function heat(T){
+ const free=.012*T,held=Math.max(0,free-.6),sig=2.4*Math.max(0,T-50),x0=50,L=270,sc=70,end=x0+L+Math.min(free,.6)*sc,wall=x0+L+.6*sc;
+ let svg=`<rect x="${x0-24}" y="60" width="24" height="120" fill="var(--muted)"/><rect x="${wall}" y="60" width="24" height="120" fill="var(--muted)"/>`;
+ svg+=`<rect x="${x0}" y="100" width="${(end-x0).toFixed(1)}" height="40" fill="${T>50?'var(--warm)':'var(--accent)'}" fill-opacity="${(.3+T/200).toFixed(2)}" stroke="${T>50?'var(--warm)':'var(--accent)'}" stroke-width="2"/>`+text(x0+L/2,125,'1 m of steel');
+ svg+=line(x0+L,150,x0+L,170,'var(--muted)',1.5)+text(x0+L-4,188,'cold length','end','style="font-size:12px"');
+ if(sig>0)svg+=arrow(wall+6-0,80,wall-10-sig*.3,80,'var(--ink)',4)+arrow(x0-6,80,x0+10+sig*.3,80,'var(--ink)',4);
+ svg+=text(225,230,T<50?'gap left: '+num(.6-free,2)+' mm':'gap closed')+text(225,40,'+'+num(T)+' °C')+text(225,258,'gap and growth are drawn much too large','middle','style="font-size:12px"');
+ return {svg,label:'A steel rod between two walls that grows with heat, closes a gap and then presses on the walls.',rows:[['Free growth',num(free,2)+' mm'],['Prevented',num(held,2)+' mm'],['Stress',num(sig,1)+' MPa']],text:T===0?'The rod is cold. The gap is 0.6 mm wide.':T<50?'The rod grows freely, so it has no stress.':T===50?'The rod just touches the wall. There is still no stress.':`The wall prevents ${num(held,2)} mm of growth. Now each degree adds 2.4 MPa of compression.`};
+}
+
+function diagrams(x){
+ const F=400,L=4,A=F*(L-x)/L,B=F*x/L,M=A*x,X=v=>60+v*84,yV=130,yM=196,kV=.09,kM=.14;
+ let svg=line(X(0),46,X(4),46,'var(--accent)',8)+`<path d="M${X(0)} 51l-9 15h18ZM${X(4)} 51l-9 15h18Z" fill="var(--muted)"/>`+arrow(X(x),6,X(x),41,'var(--ink)',4)+text(X(x)+10,18,'400 N','start');
+ svg+=line(X(0),yV,X(4),yV,'var(--muted)',1.5)+text(50,yV+4,'V','end')+`<path d="M${X(0)} ${yV}V${(yV-A*kV).toFixed(1)}H${X(x)}V${(yV+B*kV).toFixed(1)}H${X(4)}V${yV}Z" fill="var(--warm)" fill-opacity=".25" stroke="var(--warm)" stroke-width="2.5"/>`;
+ svg+=line(X(0),yM,X(4),yM,'var(--muted)',1.5)+text(50,yM+4,'M','end')+`<path d="M${X(0)} ${yM}L${X(x)} ${(yM+M*kM).toFixed(1)}L${X(4)} ${yM}Z" fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="2.5"/>`;
+ svg+=line(X(x),46,X(x),yM+M*kM,'var(--muted)',1,'stroke-dasharray="4 4"');
+ for(let v=0;v<=4;v++)svg+=text(X(v),276,v+(v===4?' m':''));
+ return {svg,label:'A beam on two supports with one load. Below it, the diagrams of shear force V and bending moment M. M is drawn downwards, on the stretched side.',rows:[['V left of the load',num(A)+' N'],['V right of the load',num(-B)+' N'],['Largest M',num(M,1)+' N·m']],text:x===2?'In the middle, M reaches its highest value, FL/4 = 400 N·m.':`M grows to ${num(A)} N × ${num(x)} m = ${num(M,1)} N·m under the load. This is the area under V.`};
+}
+
+function tube(di){
+ const Do=Math.sqrt(1600+di*di),J=Math.PI/32*(Do**4-di**4),T=60*J/(Do/2)/1000,cx=140,cy=140,s=2.4,R=Do/2*s,r=di/2*s;
+ let svg=`<path fill-rule="evenodd" d="M${cx-R} ${cy}a${R} ${R} 0 1 0 ${2*R} 0a${R} ${R} 0 1 0 ${-2*R} 0Z${r?`M${cx-r} ${cy}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`:''}" fill="var(--accent)" fill-opacity=".35" stroke="var(--accent)" stroke-width="2"/>`;
+ // Stress along one radius, longest at the surface.
+ const m=R-r>45?3:R-r>24?2:1;for(let k=0;k<=m;k++){const q=r+(R-r)*k/m,l=60*q/R;if(q>2&&(m>1||k))svg+=arrow(cx+q,cy,cx+q,cy-l,'var(--warm)',2.5)}
+ svg+=line(cx,cy,cx+R,cy,'var(--ink)',1.5)+`<circle cx="${cx}" cy="${cy}" r="3" fill="var(--ink)"/>`;
+ const H=T*.045;svg+=line(300,250,430,250,'var(--muted)',1.5)+`<rect x="318" y="${(250-754*.045).toFixed(1)}" width="34" height="${(754*.045).toFixed(1)}" fill="var(--muted)"/><rect x="376" y="${(250-H).toFixed(1)}" width="34" height="${H.toFixed(1)}" fill="var(--accent)"/>`+text(335,268,'solid')+text(393,268,'yours')+text(365,(236-Math.max(H,754*.045)).toFixed(1),'Torque');
+ return {svg,label:'The section of a shaft with a hole, arrows for the shear stress, and bars that compare the torque with a solid shaft.',rows:[['Outer diameter',num(Do,1)+' mm'],['Wall',di?num((Do-di)/2,1)+' mm':'solid'],['Torque at 60 MPa',num(T,0)+' N·m']],text:di===0?'The solid shaft is 40 mm thick. The steel near its centre carries almost nothing.':`The same steel now carries ${num(T/(60*Math.PI*4000/1000),2)} times the torque of the solid shaft.`+(di>=60?' But the wall gets thin and could buckle.':'')};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -313,6 +356,10 @@ export const figures={
  'P02-08':{title:'Dive into a tank of water',control:'Depth',min:0,max:10,step:.5,start:3,unit:'m',draw:depth},
  'E03-02':{title:'Move a load along a beam',control:'Position of the load',min:0,max:4,step:.25,start:1,unit:'m',draw:beam},
  'E03-04':{title:'Same area, different height',control:'Height of the section',min:20,max:120,step:10,start:40,unit:'mm',draw:section},
- 'E03-06':{title:'Stretch a steel bar and let go',control:'Strain',min:0,max:10,step:.25,start:1,unit:'mm/m',draw:tension}
+ 'E03-06':{title:'Stretch a steel bar and let go',control:'Strain',min:0,max:10,step:.25,start:1,unit:'mm/m',draw:tension},
+ 'E03-03':{title:'Push a box until it gives way',control:'Push',min:0,max:300,step:20,start:120,unit:'N',draw:rub},
+ 'E03-07':{title:'Heat a rod between two walls',control:'Change of temperature',min:0,max:100,step:5,start:30,unit:'°C',draw:heat},
+ 'E03-08':{title:'Move the load and watch V and M',control:'Position of the load',min:.5,max:3.5,step:.25,start:1,unit:'m',draw:diagrams},
+ 'E03-10':{title:'Same steel, larger hole',control:'Diameter of the hole',min:0,max:80,step:5,start:20,unit:'mm',draw:tube}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

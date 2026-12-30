@@ -1,0 +1,71 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How far does a loaded rod stretch?
+
+You know three relations: σ = F/A, ε = ΔL/L and σ = Eε. Put them together:
+
+<Math tex={String.raw`\Delta L=\frac{F\,L}{E\,A}`} display={true}/>
+
+Read it like a story. More load or more length gives more stretch. A stiffer material or a thicker rod gives less. The product EA is the **axial stiffness** of the section.
+
+<Ask id="E03-07.q01" />
+
+<Ask id="E03-07.q02" />
+
+The formula holds for one piece with a constant force, area and material. For a rod with steps, use it for each piece and add the results. The force in each piece comes from a free-body diagram.
+
+### What does heat do?
+
+When a metal gets warmer, its atoms swing more and need more room. The strain is proportional to the change of temperature:
+
+<Math tex={String.raw`\varepsilon_T=\alpha\,\Delta T`} display={true}/>
+
+For steel, α is about 0.000012 per degree. In friendlier numbers: each metre grows by 0.012 mm for each degree.
+
+<Ask id="E03-07.q03" />
+
+A free rod grows without any stress. Nothing pushes on it.
+
+<Ask id="E03-07.q04" />
+
+### When does heat cause stress?
+
+If two rigid walls hold the rod, it cannot grow. Think in two steps. First, let it grow freely by αΔT·L. Then press it back to its old length. The force you need for this is what the walls supply. So
+
+<Math tex={String.raw`\sigma=E\,\alpha\,\Delta T`} display={true}/>
+
+Length and area are not in it. For steel you get about 2.4 MPa for each degree. That is a lot: 100 °C can already bring soft steel close to its yield point.
+
+The rod in the figure is 1 m long and has a gap of 0.6 mm to the wall. Heat it up.
+
+<Explore id="E03-07" />
+
+Only the **prevented** part of the expansion causes stress. Engineers use this. They leave gaps, use sliding bearings, or build loops into pipes.
+
+### Who carries more, if two rods share a load?
+
+Suppose a steel and an aluminium rod hold one stiff plate. Balance says F₁ + F₂ = F. That is one equation for two unknowns, so the problem is **statically indeterminate**.
+
+The second equation comes from the **shape**: the plate stays level, so both rods stretch equally. This is a **compatibility condition**. With equal lengths it gives
+
+<Math tex={String.raw`\frac{F_1}{E_1A_1}=\frac{F_2}{E_2A_2}`} display={true}/>
+
+The stiffer rod attracts more load.
+
+<Ask id="E03-07.q05" />
+
+### Worked engineering example
+
+A straight steel pipe is 6 m long and has a section of 800 mm². There is a gap of 2 mm at its end. The pipe warms up by 60 °C. Find the stress and the force on the wall. Take E = 200 GPa.
+
+1. Free expansion: 0.012 × 6 × 60 = 4.32 mm.
+2. Prevented: 4.32 − 2 = 2.32 mm.
+3. Strain: 2.32/6000 = 0.000387.
+4. Stress: 200 000 × 0.000387 = **77 MPa**, compression.
+5. Force: 77.3 × 800 ≈ **62 kN**.
+
+**What do you learn?** The stress is moderate, but the force is as large as the weight of about six tonnes. The wall must take this. A long, thin pipe could also bend sideways, or **buckle**, before it reaches this stress. A gap of 4.5 mm would remove the problem.
+
+For more, read [Axial Loading in Strength of Materials](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/05:_Axial_Loading).

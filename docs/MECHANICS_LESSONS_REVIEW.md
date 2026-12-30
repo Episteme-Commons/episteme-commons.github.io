@@ -13,10 +13,14 @@
 | E03-01 Free-body diagrams and constraints | Mechanics Map, page on free body diagrams; chapter 5 summary | A crate freed from its ramp step by step |
 | P02-08 Pressure, density and physical properties | Chapter 14 summary | A dive into a tank of water |
 | E03-02 Equilibrium of particles and rigid bodies | §12.1 and chapter 12 summary | A load that moves along a beam |
+| E03-03 Friction and contact | Mechanics Map, dry friction | A push on a box that gives way |
 | E03-04 Centroids and area moments of inertia | Strength of Materials, chapter 8 (LibreTexts); Mechanics Map, centroids of composite shapes | Sections of equal area and different height |
 | E03-06 Stress, strain and material behaviour | §12.3 and chapter 12 summary | A steel bar that is stretched and released |
+| E03-07 Axial deformation and thermal stress | Strength of Materials, chapter 5 | A heated rod with a gap to the wall |
+| E03-08 Shear force and bending moment | Strength of Materials, chapter 7 | A moving load with V and M diagrams |
+| E03-10 Torsion and combined loading | Strength of Materials, chapters 6 and 14 | Tubes with the same amount of steel |
 
-University Physics is published by OpenStax. Each lesson has three exercises, five recall cards, an oral challenge and a bank of 30 questions. The first five lessons add 18 concepts, 28 relationships and 7 sources to the atlas. The last four add 17 concepts, 26 relationships and 6 sources.
+University Physics is published by OpenStax. Each lesson has three exercises, five recall cards, an oral challenge and a bank of 30 questions. The first five lessons add 18 concepts, 28 relationships and 7 sources to the atlas. P02-08, E03-02, E03-04 and E03-06 add 17 concepts, 26 relationships and 6 sources. E03-03, E03-07, E03-08 and E03-10 add 14 concepts, 22 relationships and 5 sources.
 
 ## What was checked
 
@@ -29,6 +33,8 @@ University Physics is published by OpenStax. Each lesson has three exercises, fi
 
 - The formulas for turned axes in M02-06, the couple, the two-force member and the count of three equations for a rigid body in a plane are standard, but they were not found on the pages that were read.
 - The second moments listed for a circle and a triangle in E03-04 are standard, but they were not on the pages that were read. The densities in P02-08 are common rounded values.
+- The relation P = Tω, the slide-or-tip comparison, the tilting-board limit tan θ = μₛ and the table of largest moments were derived here. They are standard, but they were not on the pages that were read. Chapters 5, 6 and 14 of Strength of Materials were read except for their last parts.
+- E03-07 has no linked video, because no suitable one could be confirmed.
 - The steel in the figure of E03-06 is a simplified model. Its yield stress of 250 MPa and its slope after yielding are assumed values, not measurements.
 - Worked examples, exercise solutions and the answers of choice questions were checked by the AI author only.
 - Study times are estimates. Nobody has measured them.
