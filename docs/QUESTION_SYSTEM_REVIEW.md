@@ -11,13 +11,20 @@ Status: preview. No subject expert has reviewed the questions.
 
 ## Question banks
 
-`curriculum/questions/` holds 30 questions per lesson: 5 for the lesson and 25 for closing sets and exams. The first option of a choice question is the right one; the site shuffles the order. Number questions change their values each time. In the exam they become four choices, built from the stored mistakes.
+`curriculum/questions/` holds at least 30 questions per lesson: 5 for the lesson and 25 for closing sets and exams. The first option of a choice question is the right one; the site shuffles the order. Number questions change their values each time. In the exam they become four choices, built from the stored mistakes.
 
 The questions are original and were written with AI help. The choice of 8 out of 10, the intervals and the bank size are design decisions, not findings from research.
+
+## Harder tier (sample: E03-11)
+
+Questions with `"level": "gate"` are written for the level of the GATE Mechanical paper: 3 one-mark questions inside the lesson and 24 for closing sets and exams. Where a bank has this tier, seven of ten questions in a closing set and about 70% in an exam come from it.
+
+Compared by the author with these questions of the official papers: 2022 ME-2 Q18, Q50 and Q53; 2023 Q26; 2024 Q56 and Q57; 2025 Q22 and Q43; 2026 Q34, Q51 and Q52. No question is copied. The comparison looked at the number of steps, the ideas that must be joined, and the theory that is assumed. Nobody has measured the difficulty with learners. GATE gives about 2.8 minutes for a question on average. The exam here keeps the 72 seconds of the BARC exam.
 
 ## What was checked
 
 - Every number question was solved again in Python by a separately written formula, for every combination of its values (`scripts/test_questions.py`).
+- Number questions of the harder tier were solved again with general methods: eigenvalues of the full stress tensor, a numeric search, a cut through the traction vector, and numeric second moments of area.
 - Eight questions on dimensions were recomputed from base exponents.
 - Wrong choices differ from the right answer and from each other for every combination.
 - Drawing, marking, timing, storage and the retry queue have tests (`scripts/test_questions.mjs`), and the whole cycle runs in a browser (`tests/questions.spec.ts`).

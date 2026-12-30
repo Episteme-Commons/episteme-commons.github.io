@@ -6,13 +6,14 @@ import {bankOf} from '../../../lib/banks';
 import {CLOSING_SIZE,CLOSING_PASS} from '../../../lib/questions.mjs';
 export function getStaticPaths(){return topics.map((topic,i)=>({params:{id:topic.id.toLowerCase()},props:{topic,next:topics[i+1]??null}}))}
 const {topic,next}=Astro.props;
-const pool=bankOf(topic.id)!.questions.filter(q=>!q.quick).length;
+const drawn=bankOf(topic.id)!.questions.filter(q=>!q.quick),pool=drawn.length,hard=drawn.some(q=>q.level==='gate');
 ---
 <Base title={'Closing set: '+topic.title} description={`${CLOSING_SIZE} random questions that close the topic ${topic.title}.`}>
  <nav class="breadcrumb top" aria-label="Breadcrumb"><a href={topic.href}>{topic.title}</a><span aria-hidden="true">/</span><span>Closing set</span></nav>
  <Runner kind="close" topics={[topic]} next={next}>
   <h1>Close this topic</h1>
   <p class="lead">{CLOSING_SIZE} questions on {topic.title.replace(/^./,c=>c.toLowerCase())}, drawn at random from {pool}. There is no time limit. Get {CLOSING_PASS} right to complete the topic.</p>
+  {hard&&<p>Seven of the ten are at GATE level and need several steps. Keep paper and a calculator ready.</p>}
   <p data-standing hidden></p>
   <p>A wrong answer costs nothing here. It goes to your error journal, and the question comes back later on your study desk.</p>
   <p class="notice">Preview. Answers to number questions were recalculated by script. No subject expert has reviewed these questions.</p>

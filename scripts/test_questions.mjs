@@ -54,6 +54,13 @@ test('exam: even split, no repeats, least recently seen first, capped by the ban
  const first=Q.drawExam(banks,50,{},seeded(3)),seen=Object.fromEntries(first.map(i=>[i.id,9]));
  const again=Q.drawExam(banks,50,seen,seeded(4));assert.ok(again.filter(i=>seen[i.id]).length<=6);
 });
+test('harder tier: seven of ten in a closing set, about 70% in an exam, roots and rounding',()=>{
+ const bank=banks.find(b=>b.questions.some(q=>q.level==='gate')),hard=items=>items.filter(i=>Q.findQuestion(banks,i.id).level==='gate').length;
+ for(let s=1;s<40;s++)assert.equal(hard(Q.drawClosing(bank,{},seeded(s))),7);
+ let n=0;for(let s=1;s<=200;s++)n+=hard(Q.drawExam([bank,...banks.filter(b=>b!==bank).slice(0,9)],10,{},seeded(s*977)));assert.ok(n>110&&n<170,String(n));
+ assert.ok(Math.abs(Q.evaluate('2*sqrt(a^2+9)*pi',{a:4})-10*Math.PI)<1e-9);assert.throws(()=>Q.evaluate('sqrt 4'));assert.throws(()=>Q.evaluate('sqrt(0-1)'));
+ assert.equal(Q.fill('{a/3|1} and {a}',{a:10}),'3.3 and 10');
+});
 test('BARC marking and pace',()=>{
  assert.deepEqual(Q.examScore(['right','right','wrong','blank']),{right:2,wrong:1,blank:1,marks:5,max:12});
  assert.equal(Q.examScore(['wrong','wrong']).marks,-2);assert.equal(Q.examSeconds(100),120*60);

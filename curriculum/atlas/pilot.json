@@ -1201,6 +1201,22 @@
       "locator": "Chapter 3; harmonically excited systems",
       "url": "https://web.eng.fiu.edu/LEVY/images/EML4220/Mechanical%20Vibration%20CH%203%20Harmonically%20excited%20systems.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "stanford-fatigue",
+      "author": "Stanford University",
+      "title": "ME 111 handout",
+      "locator": "Lecture 26; fatigue",
+      "url": "https://web.stanford.edu/class/me111/handouts/lecture_26.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "gate-2027-me-syllabus",
+      "author": "IIT Madras, GATE 2027",
+      "title": "Mechanical Engineering syllabus",
+      "locator": "Section 2, applied mechanics and design",
+      "url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [

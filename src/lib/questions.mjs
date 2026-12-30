@@ -18,6 +18,8 @@ export function evaluate(source,vars={}){
  const atom=()=>{
   const t=tokens[i++];
   if(t==='('){const x=sum();if(tokens[i++]!==')')throw new Error('Unclosed bracket: '+source);return x}
+  if(t==='sqrt'){if(tokens[i]!=='(')throw new Error('Bad root: '+source);return Math.sqrt(atom())}
+  if(t==='pi')return Math.PI;
   if(/^\d/.test(t??''))return Number(t);
   if(t!==undefined&&Object.hasOwn(vars,t))return vars[t];
   throw new Error('Unknown value in: '+source);
@@ -27,10 +29,12 @@ export function evaluate(source,vars={}){
  return x;
 }
 export const tidy=x=>Number(x.toPrecision(6));
+const rounded=(x,n)=>n===undefined?x:Number(x.toFixed(n));
 export const show=x=>String(tidy(x)).replace('-','−');
+// {a/3|1} shows one decimal.
 // Powers are written as 10^3 or 10^{a} in the banks and shown as 10³.
 const raised=t=>t.replace(/\^([-−]?\d+)/g,(_,n)=>[...n].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]??'⁻').join(''));
-export const fill=(text,vars)=>raised(text.replace(/\{([^}]+)\}/g,(_,e)=>show(evaluate(e,vars))));
+export const fill=(text,vars)=>raised(text.replace(/\{([^}|]+)(?:\|(\d))?\}/g,(_,e,n)=>show(rounded(evaluate(e,vars),n))));
 export const close=(x,answer)=>Math.abs(x-answer)<=Math.max(Math.abs(answer)*.005,1e-9);
 // Accepts 1,000 · 0,5 · 1e3 · −4 · 3/4. Returns null when it is not a plain number.
 export function parseNumber(text){
@@ -56,10 +60,10 @@ export function valuesOf(q,item){return Object.fromEntries(Object.entries(q.vars
 export function view(q,item,asChoice=false){
  const vars=valuesOf(q,item);
  if(q.type==='number'){
-  const answer=tidy(evaluate(q.answer,vars));vars.ans=answer;
+  const answer=tidy(rounded(evaluate(q.answer,vars),q.decimals));vars.ans=answer;
   const mistakes=[];
   for(const m of q.mistakes){
-   const value=tidy(evaluate(m.value,vars));
+   const value=tidy(rounded(evaluate(m.value,vars),q.decimals));
    if(!close(value,answer)&&!mistakes.some(x=>show(x.value)===show(value)))mistakes.push({value,why:m.why?fill(m.why,vars):''});
   }
   const base={id:q.id,prompt:fill(q.prompt,vars),working:fill(q.working,vars),unit:q.unit??'',answer};
@@ -90,14 +94,22 @@ export function pickFrom(pool,n,seen={},rng=Math.random,mixGoals=false){
  return out;
 }
 export const poolOf=bank=>bank.questions.filter(q=>!q.quick);
+// Seven of ten questions come from the harder tier, where a bank has one.
+export const GATE_SHARE=.7;
+export function pickMixed(bank,n,seen={},rng=Math.random,mixGoals=false){
+ const pool=poolOf(bank),hard=pool.filter(q=>q.level==='gate'),base=pool.filter(q=>q.level!=='gate');
+ if(!hard.length)return pickFrom(pool,n,seen,rng,mixGoals);
+ const want=Math.floor(n*GATE_SHARE+(mixGoals?rng():1e-9)),h=Math.min(hard.length,Math.max(want,n-base.length));
+ return [...pickFrom(hard,h,seen,rng,mixGoals),...pickFrom(base,n-h,seen,rng,mixGoals)];
+}
 export function drawClosing(bank,seen={},rng=Math.random){
- return shuffle(pickFrom(poolOf(bank),CLOSING_SIZE,seen,rng),rng).map(q=>drawItem(q,rng));
+ return shuffle(pickMixed(bank,CLOSING_SIZE,seen,rng),rng).map(q=>drawItem(q,rng));
 }
 export function drawExam(banks,n,seen={},rng=Math.random){
  const topics=shuffle(banks,rng),room=topics.map(b=>poolOf(b).length),share=topics.map(()=>0);
  let left=Math.min(n,room.reduce((s,x)=>s+x,0));
  while(left)for(let i=0;i<topics.length&&left;i++)if(share[i]<room[i]){share[i]++;left--}
- return shuffle(topics.flatMap((b,i)=>pickFrom(poolOf(b),share[i],seen,rng,true)),rng).map(q=>drawItem(q,rng));
+ return shuffle(topics.flatMap((b,i)=>pickMixed(b,share[i],seen,rng,true)),rng).map(q=>drawItem(q,rng));
 }
 export const findQuestion=(banks,id)=>banks.find(b=>id.startsWith(b.lesson+'.'))?.questions.find(q=>q.id===id);
 export const lessonOf=id=>id.split('.')[0];
