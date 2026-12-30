@@ -881,6 +881,46 @@
       "locator": "Chapter 4, Section 1",
       "url": "https://user.engineering.uiowa.edu/~fluids/archive/lecture_notes/Chapter_4_Sec1/Chap_4_Sec1_2005.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "cimbala-cv",
+      "author": "J. M. Cimbala",
+      "title": "Introductory fluid mechanics, learning modules",
+      "locator": "Control Volume (Integral) Technique",
+      "url": "https://www.me.psu.edu/cimbala/Learning/Fluid/Control_Volume/home.htm",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "cimbala-momentum",
+      "author": "J. M. Cimbala",
+      "title": "Introductory fluid mechanics, learning modules",
+      "locator": "Conservation of Momentum using Control Volumes",
+      "url": "https://me.psu.edu/cimbala/Learning/Fluid/CV_Momentum/home.htm",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-flow-rate",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "§14.7, Fluid Dynamics",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.07%3A_Fluid_Dynamics",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-bernoulli",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "§14.8, Bernoulli’s Equation",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.08%3A_Bernoullis_Equation",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "cimbala-dimensional",
+      "author": "J. M. Cimbala",
+      "title": "Introductory fluid mechanics, learning modules",
+      "locator": "Dimensional Analysis and Similarity",
+      "url": "https://www.me.psu.edu/cimbala/Learning/Fluid/Dim_anal/dim_anal.htm",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -3218,6 +3258,127 @@
       "definition": "The curl of the velocity, twice the turning rate of a small piece of fluid.",
       "source_ids": [
         "iowa-kinematics"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluidlaw.control-volume",
+      "title": "Control volume for fluids",
+      "lesson_id": "E05-04",
+      "definition": "A chosen part of space for a balance. Fluid may cross its border.",
+      "source_ids": [
+        "cimbala-cv"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluidlaw.volume-flow",
+      "title": "Volume flow",
+      "lesson_id": "E05-04",
+      "definition": "The volume that passes an area per second: average speed times area.",
+      "source_ids": [
+        "physics-flow-rate"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluidlaw.continuity",
+      "title": "Continuity equation",
+      "lesson_id": "E05-04",
+      "definition": "In a steady flow the same mass flow passes every cross-section; for constant density, VA stays the same.",
+      "source_ids": [
+        "physics-flow-rate",
+        "cimbala-cv"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluidlaw.transport-theorem",
+      "title": "Reynolds transport theorem",
+      "lesson_id": "E05-04",
+      "definition": "The change for a moving portion of fluid equals the change inside a control volume plus the net outflow.",
+      "source_ids": [
+        "cimbala-cv"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluidlaw.momentum-balance",
+      "title": "Momentum balance of a flow",
+      "lesson_id": "E05-05",
+      "definition": "The sum of the forces on the fluid equals the mass flow times the change of velocity, in a steady flow.",
+      "source_ids": [
+        "cimbala-momentum"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluidlaw.jet-force",
+      "title": "Force of a jet",
+      "lesson_id": "E05-05",
+      "definition": "The force that a jet puts on a surface that changes its velocity.",
+      "source_ids": [
+        "cimbala-momentum"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluidlaw.bernoulli",
+      "title": "Bernoulli’s equation",
+      "lesson_id": "E05-06",
+      "definition": "Without friction and with constant density, p + ½ρV² + ρgz stays the same along a streamline of a steady flow.",
+      "source_ids": [
+        "physics-bernoulli"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluidlaw.stagnation-pressure",
+      "title": "Stagnation pressure",
+      "lesson_id": "E05-06",
+      "definition": "The pressure where a flow is brought to rest without friction: p + ½ρV².",
+      "source_ids": [
+        "physics-bernoulli"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluidlaw.head",
+      "title": "Head",
+      "lesson_id": "E05-06",
+      "definition": "An energy per weight of fluid, given as a height in metres.",
+      "source_ids": [
+        "physics-bernoulli"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "similarity.pi-theorem",
+      "title": "Buckingham Pi theorem",
+      "lesson_id": "E05-07",
+      "definition": "A law with n quantities and j independent dimensions can be written with n − j groups without a unit.",
+      "source_ids": [
+        "cimbala-dimensional"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "similarity.reynolds-number",
+      "title": "Reynolds number",
+      "lesson_id": "E05-07",
+      "definition": "The ratio ρVL/μ, which compares inertia with viscosity.",
+      "source_ids": [
+        "cimbala-dimensional"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "similarity.dynamic",
+      "title": "Dynamic similarity",
+      "lesson_id": "E05-07",
+      "definition": "Model and original have the same shape and the same values of all important groups.",
+      "source_ids": [
+        "cimbala-dimensional"
       ],
       "scientific_status": "draft"
     }
@@ -7321,6 +7482,228 @@
       "conditions": "Viscous fluid.",
       "source_ids": [
         "iowa-kinematics"
+      ]
+    },
+    {
+      "id": "edge.355",
+      "from": "flow.eulerian",
+      "to": "fluidlaw.control-volume",
+      "type": "prerequisite_for",
+      "reason": "A control volume is watched from fixed places.",
+      "conditions": "None beyond the definition.",
+      "source_ids": [
+        "cimbala-cv"
+      ]
+    },
+    {
+      "id": "edge.356",
+      "from": "fluidlaw.volume-flow",
+      "to": "fluidlaw.continuity",
+      "type": "prerequisite_for",
+      "reason": "Continuity compares the flow through different areas.",
+      "conditions": "Average speeds.",
+      "source_ids": [
+        "physics-flow-rate"
+      ]
+    },
+    {
+      "id": "edge.357",
+      "from": "flow.mass-rate",
+      "to": "fluidlaw.continuity",
+      "type": "prerequisite_for",
+      "reason": "The mass flow is the same at every cross-section.",
+      "conditions": "Steady flow, one pipe.",
+      "source_ids": [
+        "physics-flow-rate",
+        "cimbala-cv"
+      ]
+    },
+    {
+      "id": "edge.358",
+      "from": "field.divergence",
+      "to": "fluidlaw.continuity",
+      "type": "relates_to",
+      "reason": "At one point, constant density means that the divergence is zero.",
+      "conditions": "Constant density.",
+      "source_ids": [
+        "cimbala-cv"
+      ]
+    },
+    {
+      "id": "edge.359",
+      "from": "fluidlaw.control-volume",
+      "to": "fluidlaw.transport-theorem",
+      "type": "prerequisite_for",
+      "reason": "It connects a moving portion of fluid with a control volume.",
+      "conditions": "Both fill the same space at one moment.",
+      "source_ids": [
+        "cimbala-cv"
+      ]
+    },
+    {
+      "id": "edge.360",
+      "from": "flow.material-derivative",
+      "to": "fluidlaw.transport-theorem",
+      "type": "relates_to",
+      "reason": "Both split a change into a part at a fixed place and a part by motion.",
+      "conditions": "Same quantity.",
+      "source_ids": [
+        "cimbala-cv"
+      ]
+    },
+    {
+      "id": "edge.361",
+      "from": "fluidlaw.transport-theorem",
+      "to": "fluidlaw.momentum-balance",
+      "type": "prerequisite_for",
+      "reason": "It turns Newton’s second law into a law for control volumes.",
+      "conditions": "Border does not accelerate.",
+      "source_ids": [
+        "cimbala-momentum"
+      ]
+    },
+    {
+      "id": "edge.362",
+      "from": "momentum.momentum",
+      "to": "fluidlaw.momentum-balance",
+      "type": "prerequisite_for",
+      "reason": "The force equals the change of momentum per time.",
+      "conditions": "Forces on the fluid.",
+      "source_ids": [
+        "cimbala-momentum"
+      ]
+    },
+    {
+      "id": "edge.363",
+      "from": "fluidlaw.momentum-balance",
+      "to": "fluidlaw.jet-force",
+      "type": "prerequisite_for",
+      "reason": "The force follows from the change of the velocity of the jet.",
+      "conditions": "Free jet, steady flow.",
+      "source_ids": [
+        "cimbala-momentum"
+      ]
+    },
+    {
+      "id": "edge.364",
+      "from": "fluid.gauge-pressure",
+      "to": "fluidlaw.momentum-balance",
+      "type": "relates_to",
+      "reason": "With gauge pressure, the push of the air cancels.",
+      "conditions": "Air all around.",
+      "source_ids": [
+        "cimbala-momentum"
+      ]
+    },
+    {
+      "id": "edge.365",
+      "from": "flow.energy-balance",
+      "to": "fluidlaw.bernoulli",
+      "type": "prerequisite_for",
+      "reason": "Without heat, work and friction, the energy balance becomes Bernoulli’s equation.",
+      "conditions": "Constant density.",
+      "source_ids": [
+        "physics-bernoulli"
+      ]
+    },
+    {
+      "id": "edge.366",
+      "from": "flow.streamline",
+      "to": "fluidlaw.bernoulli",
+      "type": "prerequisite_for",
+      "reason": "The sum stays the same along a streamline.",
+      "conditions": "Steady flow without friction.",
+      "source_ids": [
+        "physics-bernoulli"
+      ]
+    },
+    {
+      "id": "edge.367",
+      "from": "fluidlaw.continuity",
+      "to": "fluidlaw.bernoulli",
+      "type": "relates_to",
+      "reason": "Continuity gives the speeds, Bernoulli gives the pressures.",
+      "conditions": "Same flow.",
+      "source_ids": [
+        "physics-flow-rate",
+        "physics-bernoulli"
+      ]
+    },
+    {
+      "id": "edge.368",
+      "from": "fluidlaw.bernoulli",
+      "to": "fluidlaw.stagnation-pressure",
+      "type": "prerequisite_for",
+      "reason": "It follows if the speed falls to zero.",
+      "conditions": "No friction on the way.",
+      "source_ids": [
+        "physics-bernoulli"
+      ]
+    },
+    {
+      "id": "edge.369",
+      "from": "fluidlaw.bernoulli",
+      "to": "fluidlaw.head",
+      "type": "prerequisite_for",
+      "reason": "Divided by ρg, each part becomes a height.",
+      "conditions": "Constant density.",
+      "source_ids": [
+        "physics-bernoulli"
+      ]
+    },
+    {
+      "id": "edge.370",
+      "from": "dimension.consistency",
+      "to": "similarity.pi-theorem",
+      "type": "prerequisite_for",
+      "reason": "Laws have the same dimensions on both sides, so they can be written with groups.",
+      "conditions": "All important quantities are known.",
+      "source_ids": [
+        "cimbala-dimensional"
+      ]
+    },
+    {
+      "id": "edge.371",
+      "from": "similarity.pi-theorem",
+      "to": "similarity.reynolds-number",
+      "type": "prerequisite_for",
+      "reason": "It is one of the groups that the method gives.",
+      "conditions": "Flow with ρ, V, L and μ.",
+      "source_ids": [
+        "cimbala-dimensional"
+      ]
+    },
+    {
+      "id": "edge.372",
+      "from": "fluid.viscosity",
+      "to": "similarity.reynolds-number",
+      "type": "prerequisite_for",
+      "reason": "Viscosity stands below the line.",
+      "conditions": "Newtonian fluid.",
+      "source_ids": [
+        "cimbala-dimensional"
+      ]
+    },
+    {
+      "id": "edge.373",
+      "from": "similarity.reynolds-number",
+      "to": "similarity.dynamic",
+      "type": "prerequisite_for",
+      "reason": "It must often be equal for model and original.",
+      "conditions": "Viscosity matters.",
+      "source_ids": [
+        "cimbala-dimensional"
+      ]
+    },
+    {
+      "id": "edge.374",
+      "from": "similarity.pi-theorem",
+      "to": "similarity.dynamic",
+      "type": "prerequisite_for",
+      "reason": "It tells which groups must be equal.",
+      "conditions": "Same shape.",
+      "source_ids": [
+        "cimbala-dimensional"
       ]
     }
   ]

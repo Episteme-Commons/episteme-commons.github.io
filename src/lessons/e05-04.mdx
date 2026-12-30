@@ -1,0 +1,75 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Where can the water go?
+
+Mass does not appear and does not vanish. For a tank with pipes this gives a simple bookkeeping rule, like that for a bank account:
+
+<Math tex={String.raw`\underbrace{\frac{\mathrm dm}{\mathrm dt}}_{\text{change inside}}=\underbrace{\sum\dot m_{\text{in}}}_{\text{enters}}-\underbrace{\sum\dot m_{\text{out}}}_{\text{leaves}}`} display={true}/>
+
+The part of space that you watch is the **control volume**. You choose its border. A clever border makes the problem easy: cut where you know the speed, or where you want to know it.
+
+<Ask id="E05-04.q01" />
+
+### How much flows through a pipe?
+
+In one second, a slice of water moves forward by the distance V. Its volume is V times the area A. So the **volume flow** is Q = V·A, and the mass flow is
+
+<Math tex={String.raw`\dot m=\rho\,V\,A`} display={true}/>
+
+Only the velocity at a right angle to the area counts. Flow along a surface does not pass through it.
+
+In a real pipe, the water is fast in the middle and rests at the wall. V then means the **average** speed:
+
+<Math tex={String.raw`V=\frac1A\int u\,\mathrm dA`} display={true}/>
+
+For slow, orderly flow in a round pipe, the average is half of the speed in the middle.
+
+<Ask id="E05-04.q02" />
+
+### What happens in a narrow place?
+
+If nothing changes with time, the same mass flow passes every cross-section. For water, the density is constant too:
+
+<Math tex={String.raw`V_1A_1=V_2A_2`} display={true}/>
+
+This is the **continuity equation**. Half the diameter means a quarter of the area, and so four times the speed.
+
+<Ask id="E05-04.q03" />
+
+<Explore id="E05-04" />
+
+**Careful with gases:** if the density changes, use ρVA. In a hot exhaust pipe, the same mass needs more room, so the gas is faster.
+
+<Ask id="E05-04.q04" />
+
+### What if the tank fills up?
+
+Then the storage term matters. For water in a tank with the base area A_T:
+
+<Math tex={String.raw`A_T\,\frac{\mathrm dh}{\mathrm dt}=Q_{\text{in}}-Q_{\text{out}}`} display={true}/>
+
+This is a differential equation of first order, as you know it from calculus.
+
+<Ask id="E05-04.q05" />
+
+### How do the big and the small picture fit?
+
+Make the control volume tiny. The rule then becomes a statement about one point. For water it says: the divergence of the velocity is zero. You know this from the last lessons.
+
+**One rule for everything:** the same bookkeeping works for momentum and energy. The change for a moving portion of fluid equals the change inside the control volume plus what flows out minus what flows in. This is the **Reynolds transport theorem**. It lets us use the laws for fixed bodies on flowing fluids.
+
+### Worked engineering example
+
+A tank with a base of 2 m² gets 12 litres per second through a pipe. Water leaves through a pipe of 50 mm diameter with 3 m/s. How fast does the level rise? How long does it take to rise by 1.5 m?
+
+1. **Border:** around the water in the tank.
+2. **Outflow:** A = π × 0.05²/4 = 0.001 963 m². Q = 3 × 0.001 963 = 0.005 89 m³/s = 5.89 l/s.
+3. **Storage:** 12 − 5.89 = 6.11 l/s stay in the tank.
+4. **Level:** 0.006 11/2 = 0.003 05 m/s, about **3 mm per second**.
+5. **Time:** 1.5/0.003 05 = 491 s, about **8 minutes**.
+
+**What did we ignore?** With a higher level, the water leaves faster. So in reality the level rises more and more slowly, until inflow and outflow are equal. The lesson on Bernoulli shows how fast.
+
+For more, read about [control volumes](https://www.me.psu.edu/cimbala/Learning/Fluid/Control_Volume/home.htm) by John Cimbala.

@@ -1,0 +1,75 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What does a fast flow pay with?
+
+Water in a nozzle gets faster. Its energy of motion grows. Where does this energy come from? You know that the nozzle does not add any. The **pressure** pays: it falls.
+
+For a steady flow without friction and with constant density, three things add up to the same sum along a streamline:
+
+<Math tex={String.raw`p+\tfrac12\rho V^2+\rho g z=\text{constant}`} display={true}/>
+
+This is **Bernoulli's equation**. Each part is an energy per cubic metre: work of the pressure, energy of motion and energy of height.
+
+**Why is this true?** Push a cubic metre of water from place 1 to place 2. The pressure behind does the work p₁, and the pressure in front takes back p₂. The difference makes the water faster and lifts it.
+
+<Ask id="E05-06.q01" />
+
+### When may you use it?
+
+Check four conditions:
+
+1. **Steady** flow.
+2. **Constant density.** For air this is good enough below about 100 m/s.
+3. **No friction** worth mentioning: short ways, and not close to walls.
+4. **No pump or turbine** between the two points, and both points on one streamline.
+
+<Ask id="E05-06.q02" />
+
+### What can you do with it?
+
+**Speed from pressure.** Point a tube into the flow. The water stops at its mouth, and the pressure rises to the **stagnation pressure** p + ½ρV². Compare it with the pressure at the side:
+
+<Math tex={String.raw`V=\sqrt{\frac{2\,\Delta p}{\rho}}`} display={true}/>
+
+This is a **Pitot tube**. Every aircraft has one.
+
+**Water from a hole.** The surface of a tank and the jet both have the pressure of the air. So all the height turns into speed: V = √(2gh). This is as fast as a stone that falls from the same height.
+
+<Ask id="E05-06.q03" />
+
+**Flow from a narrow place.** In a **Venturi tube** the water must get faster in the throat. From the fall of the pressure you find the flow.
+
+<Explore id="E05-06" />
+
+<Ask id="E05-06.q04" />
+
+### What if there is a pump, or friction?
+
+Then go back to the energy balance. Divide by ρg, and every part becomes a height in metres, called a **head**:
+
+<Math tex={String.raw`\frac{p_1}{\rho g}+\frac{V_1^2}{2g}+z_1+h_{\text{pump}}=\frac{p_2}{\rho g}+\frac{V_2^2}{2g}+z_2+h_{\text{turbine}}+h_{\text{loss}}`} display={true}/>
+
+Friction turns mechanical energy into heat. The energy is not gone, but the water can no longer use it. The power that a pump gives to the water is ρgQ·h.
+
+Draw the sum of the three heads along a pipe. This is the **energy line**. It falls with friction and jumps up at a pump. It never rises by itself.
+
+<Ask id="E05-06.q05" />
+
+### Worked engineering example
+
+A pump lifts 20 l/s of water from a lake into a tank 25 m higher. The pipe has a diameter of 100 mm and loses 6 m of head. Its end lies in the open air above the tank. The pump has an efficiency of 75%. How much power does it need?
+
+1. **Point 1:** the surface of the lake. p = 0 (gauge), V ≈ 0, z = 0.
+2. **Point 2:** the jet at the end. p = 0, z = 25 m.
+3. **Speed:** V = 0.02/0.007 85 = 2.55 m/s, so V²/(2g) = 0.33 m.
+4. **Head of the pump:** 25 + 0.33 + 6 = 31.3 m.
+5. **Power to the water:** 1000 × 9.81 × 0.02 × 31.3 = 6150 W.
+6. **Power to the pump:** 6150/0.75 = **8.2 kW**.
+
+**What do you see?** The height matters most, then friction. The energy of motion hardly counts. A thicker pipe would cut the loss.
+
+**A common wrong picture:** “air above a wing is faster because it must arrive together with the air below.” Nothing forces it to. Bernoulli tells how speed and pressure belong together. It does not say why the air got faster.
+
+For more, read about [Bernoulli's equation](https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.08%3A_Bernoullis_Equation) in University Physics.

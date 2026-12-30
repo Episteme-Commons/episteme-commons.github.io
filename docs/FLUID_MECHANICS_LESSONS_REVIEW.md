@@ -11,8 +11,12 @@
 | E05-01 Fluid properties and continuum model | F. Stern, class notes, chapter 1; University Physics Volume 1, §14.9 | Oil between two plates |
 | E05-02 Fluid statics and buoyancy | J. M. Cimbala, handout on plane surfaces and lesson 3D; A. H. Techet, MIT 13.012, reading 3 | A gate with a changing water level |
 | E05-03 Flow description and kinematics | J. M. Cimbala, Descriptions of Fluid Flows; University of Iowa, lecture notes, chapter 4; Fluid Mechanics Wikibook | A drop that moves through a nozzle |
+| E05-04 Mass conservation and control volumes | J. M. Cimbala, Control Volume Technique; University Physics Volume 1, §14.7 | A pipe with a narrow part |
+| E05-05 Momentum conservation and forces | J. M. Cimbala, Conservation of Momentum using Control Volumes | A blade that turns a jet |
+| E05-06 Energy equation and Bernoulli’s principle | University Physics Volume 1, §14.8 | A Venturi tube |
+| E05-07 Dimensional analysis and similarity | J. M. Cimbala, Dimensional Analysis and Similarity | A car model in a wind tunnel |
 
-The two maths lessons come first, because the description of flows needs them. Each lesson has three exercises, five recall cards, an oral challenge and a bank of 30 questions. The five lessons add 21 concepts, 29 relationships and 9 sources to the atlas.
+The two maths lessons come first, because the description of flows needs them. Each lesson has three exercises, five recall cards, an oral challenge and a bank of 30 questions. The first five lessons add 21 concepts, 29 relationships and 9 sources to the atlas. E05-04 to E05-07 add 12 concepts, 20 relationships and 5 sources.
 
 ## What was checked
 
@@ -27,6 +31,8 @@ The two maths lessons come first, because the description of flows needs them. E
 - The formula BM = I/V was not readable in the source. It is the standard one.
 - The statement that the curl of a gradient is zero is standard, but that part of §6.5 was not readable.
 - The law h ∝ 1/r for thin tubes and the bulk modulus of water, 2.2 GPa, are common knowledge. The mean free path in air is given as about 10⁻⁸ m in the class notes by Stern. The lesson uses the common value of about 0.07 µm, rounded.
-- None of these lessons has a linked video, because no suitable one was confirmed.
+- Only E05-06 has a linked video. Its title and channel were checked on the page of the publisher. The video was not watched. For the other lessons, no suitable one was confirmed.
+- The energy equation with heads, the speed from a hole √(2gh), the Venturi tube and the groups Fr, Ma and We were not in the pages that were read. They are standard.
+- The limit of about 100 m/s for treating air as a fluid of constant density is a common rule (30% of the speed of sound).
 - Worked examples, exercise solutions and the answers of choice questions were checked by the AI author only.
 - Study times are estimates. Nobody has measured them.

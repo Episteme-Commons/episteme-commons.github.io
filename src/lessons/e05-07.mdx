@@ -1,0 +1,75 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How can a small model tell you about a big ship?
+
+A new aircraft costs a fortune. Nobody builds ten of them to find the best shape. Engineers test a small model in a wind tunnel. But how do you turn the force on the model into the force on the real thing? You need the right **ratios**.
+
+You know from the first lessons that an equation must have the same dimensions on both sides. Nature does not care whether you use metres or feet. So every law can be written with numbers **without a unit**.
+
+<Ask id="E05-07.q01" />
+
+### How many numbers do you need?
+
+The drag force F on a ball depends on its diameter D, the speed V, the density ρ and the viscosity μ. These are 5 quantities. To test each of the four causes with 10 values, you would need 10 000 tests.
+
+Now count the basic dimensions: mass, length and time. These are 3. The **Buckingham Pi theorem** says:
+
+<Math tex={String.raw`\text{number of groups}=n-j=5-3=2`} display={true}/>
+
+Two groups without a unit are enough. Ten tests give you one curve that is true for every ball, in air, water or honey.
+
+<Ask id="E05-07.q02" />
+
+### How do you find the groups?
+
+1. **List** all quantities that matter, with their dimensions.
+2. **Choose j repeating quantities** that together contain all dimensions. ρ, V and D are a good choice. Do not take the quantity you look for.
+3. **Combine** each other quantity with them, so that all units cancel.
+
+For μ (in kg/(m·s)): divide ρVD by μ, and all units cancel. This is the **Reynolds number**. For F: ρV²D² has the unit of a force. So:
+
+<Math tex={String.raw`\frac{F}{\rho V^2D^2}=f\!\left(\frac{\rho VD}{\mu}\right)`} display={true}/>
+
+The method gives you the groups. It does **not** give you the function f. You need tests or a theory for this. And if you forget an important quantity, the result is wrong.
+
+<Ask id="E05-07.q03" />
+
+### What do the groups mean?
+
+Most of them compare two forces.
+
+<Math tex={String.raw`\begin{array}{ll}Re=\dfrac{\rho VL}{\mu}&\text{inertia against viscosity: nearly every flow}\\[2ex]Fr=\dfrac{V}{\sqrt{gL}}&\text{inertia against gravity: waves, ships}\\[2ex]Ma=\dfrac{V}{c}&\text{speed against sound: fast gases}\\[2ex]We=\dfrac{\rho V^2L}{\sigma}&\text{inertia against surface tension: drops}\end{array}`} display={true}/>
+
+<Ask id="E05-07.q04" />
+
+### When does a model behave like the original?
+
+- **Geometric similarity:** the same shape, only scaled.
+- **Kinematic similarity:** the same pattern of streamlines.
+- **Dynamic similarity:** the same ratios of forces. For this, all important groups must have the same value.
+
+Then the force coefficient is the same too, and you can calculate the real force.
+
+<Explore id="E05-07" />
+
+**The trouble:** a car model of one fifth of the size needs five times the wind speed for the same Reynolds number. This can get close to the speed of sound, and then the Mach number is wrong. With ships, Reynolds and Froude even ask for opposite things. Ship builders keep the Froude number and correct the friction by calculation.
+
+<Ask id="E05-07.q05" />
+
+### Worked engineering example
+
+A small submarine is 4 m long and dives with 3 m/s. A model of 1:5 is tested in the same water. Which speed does it need? The model shows a drag of 480 N. How large is the real drag?
+
+1. **Important group:** deep under water there are no waves, so only the Reynolds number counts.
+2. **Same Re, same water:** V_m·L_m = V·L. So V_m = 3 × 5 = **15 m/s**.
+3. **Same coefficient:** F/(ρV²L²) is equal for both.
+4. **Ratio:** F/F_m = (V/V_m)² × (L/L_m)² = (1/5)² × 5² = 1.
+5. **Real drag:** **480 N**.
+
+**Is this a surprise?** The small model needs the same force as the large boat! In the same fluid and with the same Reynolds number, this is always true: F = const × μ²/ρ.
+
+**Is it practical?** 15 m/s in water is very fast, and the low pressure could cause cavitation. Often you accept a smaller Re, if the coefficient hardly changes any more.
+
+For more, read about [dimensional analysis and similarity](https://www.me.psu.edu/cimbala/Learning/Fluid/Dim_anal/dim_anal.htm) by John Cimbala.

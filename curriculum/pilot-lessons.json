@@ -10920,6 +10920,727 @@
           "edge.354"
         ]
       }
+    },
+    {
+      "id": "E05-04",
+      "title": "Mass conservation and control volumes",
+      "prerequisites": [
+        "E05-03",
+        "E04-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 55,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "fluidlaw.control-volume",
+        "fluidlaw.volume-flow",
+        "fluidlaw.continuity",
+        "fluidlaw.transport-theorem"
+      ],
+      "revisited_concepts": [
+        "flow.mass-rate",
+        "flow.steady",
+        "field.divergence"
+      ],
+      "source_ids": [
+        "cimbala-cv",
+        "physics-flow-rate",
+        "thermo-steady-flow",
+        "calc3-divergence"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-04.rate",
+          "action": "Calculate volume flow and mass flow.",
+          "level": "apply",
+          "evidence_task": "Find both flows for one pipe.",
+          "concept_ids": [
+            "fluidlaw.volume-flow"
+          ]
+        },
+        {
+          "id": "E05-04.continuity",
+          "action": "Use the continuity equation.",
+          "level": "apply",
+          "evidence_task": "Find speeds in a pipe with a changing width.",
+          "concept_ids": [
+            "fluidlaw.continuity"
+          ]
+        },
+        {
+          "id": "E05-04.storage",
+          "action": "Write a balance for a control volume with storage.",
+          "level": "apply",
+          "evidence_task": "Find how fast the level of one tank changes.",
+          "concept_ids": [
+            "fluidlaw.control-volume",
+            "fluidlaw.transport-theorem"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "J. M. Cimbala, Control Volume Technique; OpenStax University Physics Volume 1, §14.7; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The full proof of the transport theorem, moving and deforming control volumes and the stream function are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does the jet from a tap get thinner on its way down?",
+        "explanation_ref": "src/lessons/e05-04.mdx",
+        "visual_model": "Interactive pipe with a narrow part of changing width.",
+        "equations_and_assumptions": "dm/dt = Σṁ_in − Σṁ_out. V₁A₁ = V₂A₂ for constant density.",
+        "worked_example": "A tank with 12 l/s in and 5.9 l/s out rises 3 mm per second.",
+        "exercises": [
+          {
+            "id": "e05-04.exercise.1",
+            "prompt": "A pipe of 80 mm diameter carries 10 l/s of water. It narrows to 40 mm. Find both speeds.",
+            "hints": [
+              "A = πd²/4.",
+              "Half the diameter gives a quarter of the area."
+            ],
+            "solution": "A₁ = 0.00503 m², V₁ = 1.99 m/s. V₂ = 4 × 1.99 = 7.96 m/s. Mastery: area, both speeds and the factor 4.",
+            "outcome_ids": [
+              "E05-04.rate",
+              "E05-04.continuity"
+            ]
+          },
+          {
+            "id": "e05-04.exercise.2",
+            "prompt": "Air of 1.2 kg/m³ enters a room through a window of 0.5 m² with 2 m/s. It leaves through a fan opening of 0.1 m². The door is closed. How fast is it in the fan opening, and how large is the mass flow?",
+            "hints": [
+              "The density hardly changes.",
+              "What comes in must go out."
+            ],
+            "solution": "ṁ = 1.2 × 2 × 0.5 = 1.2 kg/s. V = 2 × 0.5/0.1 = 10 m/s. Mastery: mass flow, speed and the reason for the constant density.",
+            "outcome_ids": [
+              "E05-04.continuity",
+              "E05-04.rate"
+            ]
+          },
+          {
+            "id": "e05-04.exercise.3",
+            "prompt": "A tank with a base of 3 m² gets 6 l/s. Its outflow is 2h l/s, where h is the level in metres. At which level does it stop rising? How fast does it rise at h = 1 m?",
+            "hints": [
+              "At the end, inflow equals outflow.",
+              "Use the storage equation at h = 1 m."
+            ],
+            "solution": "6 = 2h, so h = 3 m. At 1 m, 6 − 2 = 4 l/s stay in the tank: 0.004/3 = 1.3 mm/s. Mastery: the final level, the balance at 1 m and the falling rate of rise.",
+            "outcome_ids": [
+              "E05-04.storage"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-04.recall.1",
+            "prompt": "What is a control volume?",
+            "answer": "A chosen part of space for a balance; fluid may cross its border.",
+            "outcome_ids": [
+              "E05-04.storage"
+            ]
+          },
+          {
+            "id": "e05-04.recall.2",
+            "prompt": "How do you calculate a mass flow?",
+            "answer": "ṁ = ρVA, with the average speed at a right angle to the area.",
+            "outcome_ids": [
+              "E05-04.rate"
+            ]
+          },
+          {
+            "id": "e05-04.recall.3",
+            "prompt": "When is V₁A₁ = V₂A₂ true?",
+            "answer": "In a steady flow with constant density.",
+            "outcome_ids": [
+              "E05-04.continuity"
+            ]
+          },
+          {
+            "id": "e05-04.recall.4",
+            "prompt": "What must you add if the tank fills up?",
+            "answer": "The storage term dm/dt.",
+            "outcome_ids": [
+              "E05-04.storage"
+            ]
+          },
+          {
+            "id": "e05-04.recall.5",
+            "prompt": "What does the transport theorem connect?",
+            "answer": "A moving portion of fluid with a control volume.",
+            "outcome_ids": [
+              "E05-04.storage"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how a thumb on a garden hose makes the water fly further. Mastery: the smaller area, the mass flow (does it stay the same?), the higher speed, and where the energy comes from.",
+        "limitations": "Average speeds; steady flow unless storage is included.",
+        "connection_ids": [
+          "edge.355",
+          "edge.356",
+          "edge.357",
+          "edge.358",
+          "edge.359",
+          "edge.360",
+          "edge.361",
+          "edge.367"
+        ]
+      }
+    },
+    {
+      "id": "E05-05",
+      "title": "Momentum conservation and forces",
+      "prerequisites": [
+        "E05-04",
+        "P02-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "fluidlaw.momentum-balance",
+        "fluidlaw.jet-force"
+      ],
+      "revisited_concepts": [
+        "momentum.momentum",
+        "fluid.gauge-pressure"
+      ],
+      "source_ids": [
+        "cimbala-momentum",
+        "physics-momentum",
+        "physics-fluids"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-05.balance",
+          "action": "Write the momentum balance of a flow.",
+          "level": "apply",
+          "evidence_task": "Find the force on the water in one nozzle or bend.",
+          "concept_ids": [
+            "fluidlaw.momentum-balance"
+          ]
+        },
+        {
+          "id": "E05-05.pressure",
+          "action": "Include the pressure on cut areas.",
+          "level": "apply",
+          "evidence_task": "Find the support force of one pipe bend.",
+          "concept_ids": [
+            "fluidlaw.momentum-balance"
+          ]
+        },
+        {
+          "id": "E05-05.jet",
+          "action": "Calculate forces of jets on fixed and moving blades.",
+          "level": "apply",
+          "evidence_task": "Compare a plate and a curved blade.",
+          "concept_ids": [
+            "fluidlaw.jet-force"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "J. M. Cimbala, Conservation of Momentum using Control Volumes; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The correction for uneven velocity, accelerating control volumes and the balance of angular momentum are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a fire hose push back?",
+        "explanation_ref": "src/lessons/e05-05.mdx",
+        "visual_model": "Interactive blade that turns a water jet by a changing angle.",
+        "equations_and_assumptions": "ΣF = ṁ(V_out − V_in).",
+        "worked_example": "A 90° bend with 30 l/s at 200 kPa needs supports for 2.4 kN.",
+        "exercises": [
+          {
+            "id": "e05-05.exercise.1",
+            "prompt": "A jet of 5 kg/s hits a fixed plate at a right angle with 12 m/s. Find the force. What changes if the plate moves away with 4 m/s? The jet area is constant.",
+            "hints": [
+              "F = ṁV.",
+              "Both the speed and the mass flow that hits the plate change."
+            ],
+            "solution": "Fixed: 5 × 12 = 60 N. Moving: relative speed 8 m/s, mass flow 5 × 8/12 = 3.33 kg/s. F = 3.33 × 8 = 26.7 N. Mastery: both relative values and both forces.",
+            "outcome_ids": [
+              "E05-05.jet"
+            ]
+          },
+          {
+            "id": "e05-05.exercise.2",
+            "prompt": "A nozzle at the end of a pipe narrows from 0.004 m² to 0.001 m². It carries 8 l/s of water at 28 kPa above the air pressure at its inlet. Find the force that the bolts must hold.",
+            "hints": [
+              "Find both speeds first.",
+              "Forces on the water: pressure at the inlet and the wall."
+            ],
+            "solution": "V₁ = 2 m/s, V₂ = 8 m/s. pA = 112 N. 112 + R = 8 × (8 − 2) = 48, so R = −64 N on the water. The bolts must hold the nozzle against 64 N in the direction of the flow. Mastery: speeds, balance with signs and the direction.",
+            "outcome_ids": [
+              "E05-05.pressure",
+              "E05-05.balance"
+            ]
+          },
+          {
+            "id": "e05-05.exercise.3",
+            "prompt": "A friend says: “A straight pipe with a steady flow needs no support force along its axis, because the momentum does not change.” Is this right?",
+            "hints": [
+              "Which forces act along the pipe?",
+              "Think of friction and the pressure at both ends."
+            ],
+            "solution": "Not quite. The momentum of the water does not change, so the pressure difference times the area equals the friction at the wall. The water drags the pipe forward with this friction force. So the pipe needs a support, if friction matters. Mastery: zero change of momentum, the two forces and the force on the pipe.",
+            "outcome_ids": [
+              "E05-05.balance",
+              "E05-05.pressure"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-05.recall.1",
+            "prompt": "What is the momentum balance for a steady flow with one inlet and one outlet?",
+            "answer": "ΣF = ṁ(V_out − V_in), for each axis.",
+            "outcome_ids": [
+              "E05-05.balance"
+            ]
+          },
+          {
+            "id": "e05-05.recall.2",
+            "prompt": "Which forces does it contain?",
+            "answer": "All outside forces on the fluid.",
+            "outcome_ids": [
+              "E05-05.balance"
+            ]
+          },
+          {
+            "id": "e05-05.recall.3",
+            "prompt": "What is the gauge pressure in a free jet?",
+            "answer": "Zero.",
+            "outcome_ids": [
+              "E05-05.pressure"
+            ]
+          },
+          {
+            "id": "e05-05.recall.4",
+            "prompt": "How large is the force of a jet on a flat plate at a right angle?",
+            "answer": "ρAV².",
+            "outcome_ids": [
+              "E05-05.jet"
+            ]
+          },
+          {
+            "id": "e05-05.recall.5",
+            "prompt": "Which speed counts for a moving blade?",
+            "answer": "The speed of the jet as seen from the blade.",
+            "outcome_ids": [
+              "E05-05.jet"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how a jet engine pushes an aircraft. Mastery: air in and air out, mass flow, change of velocity, the force on the air, and the opposite force on the engine.",
+        "limitations": "Steady flow with even velocity at each opening.",
+        "connection_ids": [
+          "edge.361",
+          "edge.362",
+          "edge.363",
+          "edge.364"
+        ]
+      }
+    },
+    {
+      "id": "E05-06",
+      "title": "Energy equation and Bernoulli’s principle",
+      "prerequisites": [
+        "E05-04",
+        "E04-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 75,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "fluidlaw.bernoulli",
+        "fluidlaw.stagnation-pressure",
+        "fluidlaw.head"
+      ],
+      "revisited_concepts": [
+        "flow.energy-balance",
+        "flow.devices",
+        "fluid.depth-pressure"
+      ],
+      "source_ids": [
+        "physics-bernoulli",
+        "thermo-steady-flow",
+        "thermo-devices",
+        "physics-fluids"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-06.idea",
+          "action": "Explain Bernoulli’s equation and its conditions.",
+          "level": "critique",
+          "evidence_task": "Decide for three flows if it may be used.",
+          "concept_ids": [
+            "fluidlaw.bernoulli"
+          ]
+        },
+        {
+          "id": "E05-06.speed",
+          "action": "Find speeds and flows from pressures.",
+          "level": "apply",
+          "evidence_task": "Calculate the flow in one Venturi tube.",
+          "concept_ids": [
+            "fluidlaw.bernoulli",
+            "fluidlaw.stagnation-pressure"
+          ]
+        },
+        {
+          "id": "E05-06.head",
+          "action": "Use the energy equation with pumps, turbines and losses.",
+          "level": "apply",
+          "evidence_task": "Find the power of one pump.",
+          "concept_ids": [
+            "fluidlaw.head"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, §14.8; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Flows that change with time, the correction for uneven velocity and the calculation of the losses are not covered here.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does the pressure fall where water flows faster?",
+        "explanation_ref": "src/lessons/e05-06.mdx",
+        "visual_model": "Interactive Venturi tube with a changing throat.",
+        "equations_and_assumptions": "p + ½ρV² + ρgz = constant. In heads: with pump, turbine and loss.",
+        "worked_example": "A pump that lifts 20 l/s by 25 m needs 8.2 kW.",
+        "exercises": [
+          {
+            "id": "e05-06.exercise.1",
+            "prompt": "A level Venturi tube narrows from 0.01 m² to 0.005 m². The pressure of the water falls by 6 kPa. Find the volume flow.",
+            "hints": [
+              "V₂ = 2V₁.",
+              "Put this into Bernoulli."
+            ],
+            "solution": "6000 = ½ × 1000 × (4V₁² − V₁²) = 1500 V₁². V₁ = 2 m/s. Q = 2 × 0.01 = 0.02 m³/s = 20 l/s. Mastery: continuity, Bernoulli, the speed and the flow.",
+            "outcome_ids": [
+              "E05-06.speed"
+            ]
+          },
+          {
+            "id": "e05-06.exercise.2",
+            "prompt": "May you use the simple Bernoulli equation here? (a) from a lake into the start of a short pipe, (b) from one end of an oil pipeline to the other, (c) across a fan. Give a reason.",
+            "hints": [
+              "Look for friction and machines.",
+              "Is the way long or short?"
+            ],
+            "solution": "(a) Yes, the way is short and friction is small. (b) No, friction decides. Use the energy equation with a loss. (c) No, the fan adds energy. Mastery: three right decisions with reasons.",
+            "outcome_ids": [
+              "E05-06.idea"
+            ]
+          },
+          {
+            "id": "e05-06.exercise.3",
+            "prompt": "Water falls 80 m from a lake to a turbine. The flow is 3 m³/s, the pipe loses 5 m of head, and the turbine has an efficiency of 90%. Find the power. Use g = 9.81 m/s².",
+            "hints": [
+              "Which head is left for the turbine?",
+              "P = ρgQh·η."
+            ],
+            "solution": "Head: 75 m. ρgQh = 1000 × 9.81 × 3 × 75 = 2.21 MW. With 90%: 1.99 MW. Mastery: head, power of the water, efficiency.",
+            "outcome_ids": [
+              "E05-06.head"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-06.recall.1",
+            "prompt": "Name the four conditions for Bernoulli’s equation.",
+            "answer": "Steady, constant density, no friction, no machine between two points on one streamline.",
+            "outcome_ids": [
+              "E05-06.idea"
+            ]
+          },
+          {
+            "id": "e05-06.recall.2",
+            "prompt": "What is the stagnation pressure?",
+            "answer": "p + ½ρV²: the pressure where the flow comes to rest.",
+            "outcome_ids": [
+              "E05-06.speed"
+            ]
+          },
+          {
+            "id": "e05-06.recall.3",
+            "prompt": "How fast does water leave a hole at the depth h?",
+            "answer": "√(2gh).",
+            "outcome_ids": [
+              "E05-06.speed"
+            ]
+          },
+          {
+            "id": "e05-06.recall.4",
+            "prompt": "What is a head?",
+            "answer": "An energy per weight, given in metres.",
+            "outcome_ids": [
+              "E05-06.head"
+            ]
+          },
+          {
+            "id": "e05-06.recall.5",
+            "prompt": "How much power does a pump give to the water?",
+            "answer": "ρgQ·h.",
+            "outcome_ids": [
+              "E05-06.head"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how a Pitot tube shows the speed of an aircraft. Mastery: two pressures, the flow that comes to rest, the formula, and why thin air at great height matters.",
+        "limitations": "Constant density; losses are given.",
+        "connection_ids": [
+          "edge.365",
+          "edge.366",
+          "edge.367",
+          "edge.368",
+          "edge.369"
+        ]
+      }
+    },
+    {
+      "id": "E05-07",
+      "title": "Dimensional analysis and similarity",
+      "prerequisites": [
+        "E05-06",
+        "F00-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "similarity.pi-theorem",
+        "similarity.reynolds-number",
+        "similarity.dynamic"
+      ],
+      "revisited_concepts": [
+        "dimension.consistency",
+        "fluid.viscosity"
+      ],
+      "source_ids": [
+        "cimbala-dimensional",
+        "physics-dimensions",
+        "physics-viscosity",
+        "stern-properties"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-07.groups",
+          "action": "Find groups without a unit for a problem.",
+          "level": "derive",
+          "evidence_task": "Derive both groups for the drag of a ball.",
+          "concept_ids": [
+            "similarity.pi-theorem"
+          ]
+        },
+        {
+          "id": "E05-07.meaning",
+          "action": "Explain what the most important groups compare.",
+          "level": "explain",
+          "evidence_task": "Choose the right group for three flows.",
+          "concept_ids": [
+            "similarity.reynolds-number"
+          ]
+        },
+        {
+          "id": "E05-07.model",
+          "action": "Transfer results from a model to the original.",
+          "level": "apply",
+          "evidence_task": "Find speed and force for one model test.",
+          "concept_ids": [
+            "similarity.dynamic"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "J. M. Cimbala, Dimensional Analysis and Similarity; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The proof of the Pi theorem, cases with fewer independent dimensions and heat transfer groups are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can a small model tell you the force on a big ship?",
+        "explanation_ref": "src/lessons/e05-07.mdx",
+        "visual_model": "Interactive model test with a changing scale.",
+        "equations_and_assumptions": "Number of groups = n − j. Re = ρVL/μ.",
+        "worked_example": "A 1:5 model in the same water needs five times the speed and shows the same drag.",
+        "exercises": [
+          {
+            "id": "e05-07.exercise.1",
+            "prompt": "The power P of a fan depends on its diameter D, its speed of rotation N (1/s) and the density ρ. Find the group without a unit. What happens to P if N doubles?",
+            "hints": [
+              "4 quantities, 3 dimensions.",
+              "P has the unit kg·m²/s³."
+            ],
+            "solution": "One group: P/(ρN³D⁵). It must be constant. So P grows with N³: twice the speed needs 8 times the power. Mastery: number of groups, the right powers and the factor 8.",
+            "outcome_ids": [
+              "E05-07.groups"
+            ]
+          },
+          {
+            "id": "e05-07.exercise.2",
+            "prompt": "Which group decides in each case: (a) honey flows from a spoon, (b) a ship makes waves, (c) an aircraft flies at 900 km/h?",
+            "hints": [
+              "Which force or speed is compared with inertia?",
+              "More than one can matter. Name the most special one."
+            ],
+            "solution": "(a) Reynolds: it is small, viscosity wins. (b) Froude: waves live from gravity. (c) Mach: the speed is close to that of sound. Mastery: three groups with their meaning.",
+            "outcome_ids": [
+              "E05-07.meaning"
+            ]
+          },
+          {
+            "id": "e05-07.exercise.3",
+            "prompt": "A car of 4 m length drives at 20 m/s. A 1:2 model is tested in the same air. Find the wind speed for the same Reynolds number. The model has a drag of 350 N. How large is the drag of the car?",
+            "hints": [
+              "V·L is the same.",
+              "The force grows with V²L²."
+            ],
+            "solution": "V_m = 40 m/s. The drag of the car: 350 × (1/2)² × 2² = 350 N. Mastery: speed, the two factors and the result.",
+            "outcome_ids": [
+              "E05-07.model"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-07.recall.1",
+            "prompt": "What does the Pi theorem give?",
+            "answer": "The number of groups without a unit: n − j.",
+            "outcome_ids": [
+              "E05-07.groups"
+            ]
+          },
+          {
+            "id": "e05-07.recall.2",
+            "prompt": "What does it not give?",
+            "answer": "The function that connects the groups.",
+            "outcome_ids": [
+              "E05-07.groups"
+            ]
+          },
+          {
+            "id": "e05-07.recall.3",
+            "prompt": "What does the Reynolds number compare?",
+            "answer": "Inertia with viscosity.",
+            "outcome_ids": [
+              "E05-07.meaning"
+            ]
+          },
+          {
+            "id": "e05-07.recall.4",
+            "prompt": "What does the Froude number compare?",
+            "answer": "Inertia with gravity.",
+            "outcome_ids": [
+              "E05-07.meaning"
+            ]
+          },
+          {
+            "id": "e05-07.recall.5",
+            "prompt": "When are two flows dynamically similar?",
+            "answer": "If they have the same shape and the same values of all important groups.",
+            "outcome_ids": [
+              "E05-07.model"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why engineers test small models in wind tunnels. Mastery: fewer tests, groups without a unit, the same Reynolds number, and one limit of the method.",
+        "limitations": "All important quantities are known; shape is scaled exactly.",
+        "connection_ids": [
+          "edge.370",
+          "edge.371",
+          "edge.372",
+          "edge.373",
+          "edge.374"
+        ]
+      }
     }
   ]
 }
