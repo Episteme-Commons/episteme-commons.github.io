@@ -1,0 +1,52 @@
+---
+minutes: 45
+goals:
+  - Find all angles that fit.
+  - Read amplitude, period and phase.
+  - Use the main identities.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### All angles, not only sharp ones
+
+On the unit circle, cos θ is the way to the right and sin θ the height.
+
+<Diagram draw="circle" args={{angle:'205',show:'sin cos'}} />
+
+| Quarter | sin | cos | tan |
+|---|---|---|---|
+| 1 | + | + | + |
+| 2 | + | − | − |
+| 3 | − | − | + |
+| 4 | − | + | − |
+
+<Ask id="M02-03.q31" />
+
+So sin θ = c has the solutions θ and 180° − θ, cos θ = c has θ and −θ, tan θ = c has θ and θ + 180°.
+
+### Waves
+
+<Math tex={String.raw`y=y_m+A\sin(\omega t+\varphi),\qquad \omega=2\pi f=\frac{2\pi}{T}`} display={true}/>
+
+<Ask id="M02-03.q32" />
+
+**Example 1.** A voltage swings between 1 V and 5 V, 50 times per second. y_m = 3, A = 2, ω = 314. So y = 3 + 2·sin(314·t).
+
+### Identities
+
+- sin² + cos² = 1
+- sin(α ± β) = sin α·cos β ± cos α·sin β
+- cos(α ± β) = cos α·cos β ∓ sin α·sin β
+- sin 2α = 2·sin α·cos α, cos 2α = 1 − 2·sin²α
+
+<Ask id="M02-03.q33" />
+
+**Example 2.** sin 75° = sin 45°·cos 30° + cos 45°·sin 30° = **0.966**.
+
+### Common mistakes
+
+- Only the solution of the calculator given.
+- ω and f mixed up.
+- +φ read as "later" (it is earlier).

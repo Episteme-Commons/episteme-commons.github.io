@@ -42,8 +42,8 @@ function circle(a,at,ask=a.ask){
  const w=((v%360)+360)%360,pts=Array.from({length:31},(_,i)=>[x+24*Math.cos(w*i/30*rad),y-24*Math.sin(w*i/30*rad)]);o+=pathOf(pts,MUTED,2);
  if(on.includes('cos'))o+=line(x,y,p[0],y,WARM,5);if(on.includes('sin'))o+=line(p[0],y,...p,BLUE,5);
  if(big)o+=line(x+R,12,x+R,200,MUTED,1.3,dash)+line(x+R,y,x+R,clamp(y-R*s/c,4,204),INK,4)+line(...p,x+R,y-R*s/c,MUTED,1.5,dash);
- o+=line(x,y,...p,INK,3)+dot(...p,INK,6)+text(238,46,a.name??`angle ${say(v)}°`,'start');
- if(!ask)on.forEach((t,i)=>{o+=text(238,76+26*i,`${t} = ${t==='tan'&&Math.abs(c)<1e-9?'no value':say(t==='sin'?s:t==='cos'?c:s/c)}`,'start',t==='sin'?BLUE:t==='cos'?WARM:INK)});
+ o+=line(x,y,...p,INK,3)+dot(...p,INK,6)+text(238,46,a.name??`angle ${say(Number(v.toFixed(1)))}°`,'start');
+ if(!ask)on.forEach((t,i)=>{o+=text(238,76+26*i,`${t} = ${t==='tan'&&Math.abs(c)<1e-9?'no value':say(Number((t==='sin'?s:t==='cos'?c:s/c).toFixed(3)))}`,'start',t==='sin'?BLUE:t==='cos'?WARM:INK)});
  return {svg:o,size:[360,212],label:'The unit circle with an angle, its sine and its cosine',C:[x,y],R};
 }
 const circleScene=a=>{const s=circle(a),v=num(a.angle);return {size:s.size,label:s.label,follow:'Turn the point',load:u=>circle({...a,name:' '},360*u,1).svg,steps:[{say:a.go??'The point runs round the circle. Its height is the sine, its place to the side is the cosine.',draw:u=>circle({...a,name:undefined},v*u).svg}]}};
@@ -61,7 +61,7 @@ function vecs(a,u){
  const w=u===undefined?1:clamp(u*(V.length+1)-V.length,0,1);if(a.chain&&!a.ask&&w>.05&&Math.hypot(...sum)*k*w>8)o+=arrow(...O,...S(sum[0]*w,sum[1]*w),INK,4)+(w===1&&a.sum?text(S(...sum)[0]+10,S(...sum)[1]-8,a.sum,'start'):'');
  return {svg:o+dot(...O),size:[360,212],label:a.chain?'Arrows one after the other, and the arrow from start to end':'Arrows from one point in a grid'};
 }
-const vecsScene=a=>{const s=vecs(a);return {size:s.size,label:s.label,follow:'Draw the arrows',load:u=>vecs(a,u).svg,steps:[{say:a.go??(a.chain?'Put the arrows one after the other. The arrow from the start to the end is the sum.':'Compare lengths and directions.'),draw:u=>vecs(a,u).svg}]}};
+const vecsScene=a=>{const s=vecs(a);return {size:s.size,label:s.label,follow:'Draw the arrows',load:u=>vecs(a,u).svg,steps:list(a.go).length>1?list(a.go).map((t,i,L)=>({say:t,draw:u=>vecs(a,(i+u)/L.length).svg})):[{say:a.go??(a.chain?'Put the arrows one after the other. The arrow from the start to the end is the sum.':'Compare lengths and directions.'),draw:u=>vecs(a,u).svg}]}};
 // ---- Strips below a curve from a to b. how: left, right, mid or trap.
 export const stripsSum=({f,a,b,n:m,how='mid'})=>{const F=formula(f,'x'),A=num(a),h=(num(b)-A)/num(m);let s=0;for(let i=0;i<num(m);i++){const x=A+i*h;s+=h*(how==='left'?F(x):how==='right'?F(x+h):how==='mid'?F(x+h/2):(F(x)+F(x+h))/2)}return s};
 export const slopeAt=(f,x)=>{const F=formula(f,'x'),h=1e-5*Math.max(1,Math.abs(x));return (F(x+h)-F(x-h))/(2*h)};

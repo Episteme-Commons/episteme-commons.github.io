@@ -1,0 +1,52 @@
+---
+minutes: 45
+goals:
+  - Calculate moments in two ways.
+  - Use the right-hand rule.
+  - Change between axes.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Moment
+
+<Math tex={String.raw`M=F\cdot(\text{lever arm})=r\,F\sin\theta=x\,F_y-y\,F_x`} display={true}/>
+
+The lever arm is the shortest distance from the point to the **line** of the force. Anticlockwise is plus.
+
+<Ask id="M02-06.q31" />
+
+**Example 1.** r = (2, 1) m, F = (30, 40) N: M = 2·40 − 1·30 = **50 N·m**.
+
+### Direction
+
+a × b is at a right angle to both. Curl the fingers of the right hand from a to b: the thumb shows the direction.
+
+<Ask id="M02-06.q33" />
+
+- |a × b| = area of the parallelogram
+- b × a = −(a × b)
+- parallel vectors: zero
+
+**Example 2.** Triangle with the edges (3, 1) and (1, 4): A = ½·|12 − 1| = **5.5**.
+
+### Turned axes
+
+The arrow stays, only the numbers change:
+
+<Math tex={String.raw`x'=x\cos\varphi+y\sin\varphi,\qquad y'=-x\sin\varphi+y\cos\varphi`} display={true}/>
+
+<Ask id="M02-06.q32" />
+
+If the **arrow** turns and the axes stay, both signs of sin are swapped.
+
+<Diagram draw="grid" args={{m:'0.866 -0.5 0.5 0.866'}} />
+
+This is a turn by 30°. All lengths and angles stay.
+
+### Common mistakes
+
+- The distance to the point taken instead of the lever arm.
+- F × r instead of r × F: wrong sign.
+- A couple treated as if it needed a reference point.

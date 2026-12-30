@@ -1,0 +1,48 @@
+---
+minutes: 50
+goals:
+  - Find areas below curves and volumes by slices.
+  - Find centroids of joined shapes.
+  - Look for the best shape.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Slices
+
+If a shape has a curved edge, cut it into thin strips. Each one is nearly a rectangle.
+
+<Ask id="M02-01.q44" />
+
+For bodies: volume = sum of slice area × thickness.
+
+<Math tex={String.raw`V=\int A(z)\,dz`} display={true}/>
+
+**Example 1.** A ball: the slice at height z has A = π(r² − z²). Sum from −r to r: 4/3·πr³.
+
+<Ask id="M02-01.q45" />
+
+### Centroid
+
+<Math tex={String.raw`\bar y=\frac{\sum A_i\,y_i}{\sum A_i}`} display={true}/>
+
+Holes have a negative area. The centroid of a triangle lies at ⅓ of the height, of a half circle at 4r/(3π).
+
+**Example 2.** An L from two parts: 15 cm² at y = 5 and 20 cm² at y = 1. ȳ = (75 + 20)/35 = **2.71 cm**.
+
+### Pappus
+
+A flat shape turns around an axis outside of it: V = A × way of the centroid. For surfaces: line length × way of the centroid.
+
+### The best shape
+
+<Diagram draw="plot" args={{f:'6.2832*x*x+660/x',names:'can',xmin:'1',xmax:'8',ymin:'0',ymax:'700',xl:'radius in cm',yl:'surface in cm²'}} />
+
+A can of 330 cm³ needs the least metal at r = 3.74 cm, with h = 2r. Near the lowest point, the curve is flat: small changes cost little.
+
+### GATE habits
+
+- Similar bodies: areas with k², volumes with k³.
+- A cone filled to half its height holds ⅛.
+- For thin walls: A ≈ 2πr_m·t, exact for a ring.

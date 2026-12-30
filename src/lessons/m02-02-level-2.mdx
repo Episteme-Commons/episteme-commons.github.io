@@ -1,0 +1,48 @@
+---
+minutes: 45
+goals:
+  - Go from slope to angle and back.
+  - Use radians for arcs, areas and speeds.
+  - Solve triangles without a right angle.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Slope and angle
+
+<Ask id="M02-02.q31" />
+
+tan θ = height/ground. The angle is not proportional to the slope: 100% is 45°, 200% is only 63°.
+
+### Radians
+
+One radian is the angle whose arc is as long as the radius.
+
+<Math tex={String.raw`s=r\,\theta,\qquad v=r\,\omega,\qquad A=\tfrac12 r^2\theta`} display={true}/>
+
+<Ask id="M02-02.q32" />
+
+**Example 1.** A disc with r = 0.15 m turns with 3000 rpm. ω = 314 rad/s. v = **47 m/s**.
+
+### Sine and cosine in a picture
+
+<Diagram draw="circle" args={{angle:'35',show:'sin cos'}} />
+
+<Ask id="M02-02.q33" />
+
+### Triangles without a right angle
+
+<Math tex={String.raw`\frac{a}{\sin\alpha}=\frac{b}{\sin\beta},\qquad c^2=a^2+b^2-2ab\cos\gamma`} display={true}/>
+
+- two sides and the angle between: law of cosines
+- three sides: law of cosines
+- one side and two angles: law of sines
+
+**Example 2.** Sides 6 and 9 with 40° between: c² = 36 + 81 − 108·0.766 = 34.3. c = **5.85**.
+
+### Common mistakes
+
+- The calculator is set to radians and you type degrees.
+- sin for the side next to the angle.
+- sin⁻¹ x taken as 1/sin x.

@@ -1,0 +1,47 @@
+---
+minutes: 45
+goals:
+  - Read a matrix as a change of space.
+  - Explain precession.
+  - Know why the cross product is special.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What a matrix does
+
+<Ask id="M02-06.q57" />
+
+The columns of a matrix are the new places of (1, 0) and (0, 1). All the rest follows, since the grid stays straight.
+
+<Diagram draw="grid" args={{m:'1.5 0.5 0.5 1.5'}} />
+
+Along (1, 1), this matrix only stretches (by 2), and along (1, −1) by 1. These are its **eigenvectors**. The determinant is their product: 2.
+
+- det = 0: flat, no way back
+- det &lt; 0: mirrored
+- det(AB) = det A·det B
+
+### A spinning top
+
+<Ask id="M02-06.q58" />
+
+The turn of the axis has the speed Ω = m·g·r/(J·ω). The faster the spin, the slower the walk. Bicycles, drones and satellites all feel this.
+
+### A stack of books
+
+Each book may stand out by half of what is left: ½, ¼, ⅙ … The sum has no limit. So with enough books, the top one can be as far out as you like.
+
+### A trick of three dimensions
+
+A turn happens in a plane. Only in 3D has a plane one normal, so a turn can be drawn as an arrow. This arrow behaves strangely in a mirror: a wheel that rolls away keeps its spin arrow. Physicists call it an axial vector.
+
+### Interview questions
+
+Answer aloud first.
+
+- Why do helicopters have a tail rotor? <br/>**Idea:** the motor turns the body the other way.
+- Why does a cat land on its feet? <br/>**Idea:** it changes its shape; the angular momentum stays zero.
+- What is the difference between a moment and energy? <br/>**Idea:** × and ·, vector and number.
+- What does it mean if a system matrix has det ≈ 0? <br/>**Idea:** tiny errors get huge.

@@ -1,0 +1,50 @@
+---
+minutes: 45
+goals:
+  - Calculate dot products and angles.
+  - Find the part of a vector along a line.
+  - Use it for work and power.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two ways, one number
+
+<Math tex={String.raw`\vec a\cdot\vec b=a_xb_x+a_yb_y+a_zb_z=|\vec a||\vec b|\cos\theta`} display={true}/>
+
+It is the length of b times the shadow of a on b.
+
+<Ask id="M02-05.q31" />
+
+Both forms together give the angle.
+
+<Diagram draw="vecs" args={{v:'5 1 a / 2 4 b',max:'6'}} />
+
+**Example 1.** a = (5, 1), b = (2, 4): a·b = 14. cos θ = 14/(5.10·4.47) = 0.614. θ = **52°**.
+
+<Ask id="M02-05.q32" />
+
+| a·b | Angle |
+|---|---|
+| > 0 | below 90° |
+| = 0 | 90° |
+| &lt; 0 | above 90° |
+
+### Part along a direction
+
+Part of a along b = a·b/|b|. As an arrow: (a·b/b²)·b. What is left is at a right angle to b.
+
+### Work and power
+
+W = F·s, P = F·v.
+
+<Ask id="M02-05.q33" />
+
+**Example 2.** F = (30, −10) N, s = (4, 2) m: W = 120 − 20 = **100 J**.
+
+### Common mistakes
+
+- The result written as a vector.
+- The angle not measured between the **starts** of both arrows.
+- a·b = a·c "shortened" to b = c.

@@ -1,0 +1,46 @@
+---
+minutes: 50
+goals:
+  - Use angles in ropes, belts and surveying.
+  - Know when a triangle has two solutions.
+  - Estimate errors of angles.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Ropes
+
+<Ask id="M02-02.q44" />
+
+Two equal ropes with the angle θ above the horizontal: S = G/(2·sin θ). At θ = 5°, each rope pulls 5.7 times the load.
+
+<Diagram draw="plot" args={{f:'0.5/sin(x)',names:'S/G',xmin:'3',xmax:'90',ymin:'0',ymax:'8',xl:'angle in degrees',yl:'rope pull/load'}} />
+
+### Two triangles
+
+<Ask id="M02-02.q45" />
+
+sin θ = sin(180° − θ). So the law of sines cannot tell a sharp from a blunt angle. The law of cosines can.
+
+### Two sights
+
+A height h is seen at α, and after d metres closer at β:
+
+<Math tex={String.raw`h=\frac{d}{\cot\alpha-\cot\beta}`} display={true}/>
+
+**Example 1.** α = 25°, β = 40°, d = 30 m. h = 30/(2.145 − 1.192) = **31.5 m**.
+
+### Belts
+
+Open belt: sin β = (R − r)/distance. The contact angle is 180° − 2β on the small pulley and 180° + 2β on the large one.
+
+### Errors
+
+Use the slope: Δ(tan θ) = Δθ/cos²θ, with Δθ in **radians**. Heights from angles are best near 45°.
+
+### GATE habits
+
+- For small angles: sin θ ≈ tan θ ≈ θ (rad). The error of the sine is θ²/6.
+- Slope in % is tan, the force along the slope goes with sin.
+- Check: the largest side lies opposite to the largest angle.

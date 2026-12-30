@@ -1,0 +1,44 @@
+---
+minutes: 50
+goals:
+  - Find distances to lines and planes.
+  - Sum up work along a way.
+  - Fit data with projections.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The foot of the shortest way
+
+<Ask id="M02-05.q44" />
+
+b = (a·e)·e with the unit vector e. The rest a − b meets the line at a right angle. Its length is the distance.
+
+### Planes
+
+A plane is n·r = d. If n has the length 1, d is the distance from the origin. For a point P: distance = |n·P − d|.
+
+**Example 1.** Plane 3x + 4z = 10, point (4, 7, 2). n = (0.6, 0, 0.8), d = 2. n·P = 4. Distance: **2**.
+
+### Work along a way
+
+If the force changes, cut the way into small steps:
+
+<Math tex={String.raw`W=\int \vec F\cdot d\vec s`} display={true}/>
+
+<Ask id="M02-05.q45" />
+
+<Diagram draw="strips" args={{f:'0.5*x*x',a:'0',b:'3',n:'6',how:'mid',xmin:'0',xmax:'4',ymin:'0',ymax:'8',xl:'x in m',yl:'F in N'}} />
+
+**Example 2.** F = 0.5·x² N from 0 to 3 m: W = 27/6 = **4.5 J**.
+
+### The best line through zero
+
+For data y ≈ m·x, take m = Σxy/Σx². This is the projection of y onto x.
+
+### GATE habits
+
+- |a + b|² = a² + b² + 2a·b.
+- An angle given "to the surface" is 90° minus the angle to the normal.
+- Weight does the work m·g·Δh on every way.
