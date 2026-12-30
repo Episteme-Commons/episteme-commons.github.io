@@ -43,7 +43,12 @@ const figures=[
  ['e04-06','20','40','Much air, but only warm'],
  ['e04-07','900','600','gives only half'],
  ['e04-08','400','300','counts twice as much'],
- ['e04-09','85','100','The perfect turbine']
+ ['e04-09','85','100','The perfect turbine'],
+ ['e04-10','60','20','This is the dead state'],
+ ['e04-11','6','16','a quarter of the outlet flow is water'],
+ ['e04-12','10','40','the area gets thinner'],
+ ['e04-13','-20','10','as in an air conditioner'],
+ ['e04-14','26','12','Below the dew point']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

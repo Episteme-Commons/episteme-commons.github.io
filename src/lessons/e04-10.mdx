@@ -1,0 +1,71 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why is not all energy equally useful?
+
+The sea contains a huge amount of internal energy. Yet no ship can run on it. A small battery holds much less, but it can drive a motor. So besides the **amount** of energy, we need a measure of its **quality**.
+
+The measure is **exergy**: the most work you can get from a system until it is in equilibrium with its surroundings. This final state is called the **dead state**. There, nothing is hotter, faster, higher or under more pressure than the surroundings. No difference is left that could drive a machine.
+
+<Ask id="E04-10.q01" />
+
+We write T₀ and p₀ for the temperature and the pressure of the surroundings.
+
+| Kind of energy | Exergy |
+| --- | --- |
+| Electric energy, work | All of it |
+| Kinetic and potential energy | All of it |
+| Heat Q from a body at T | Q·(1 − T₀/T) |
+| Flow of a fluid, per kilogram | (h − h₀) − T₀(s − s₀) |
+| The surroundings themselves | Nothing |
+
+The factor 1 − T₀/T is the Carnot limit. So heat is worth more at a higher temperature.
+
+<Ask id="E04-10.q02" />
+
+Compare the energy and the exergy of 1 kg of water. The room has 20 °C. Also try water that is **colder** than the room.
+
+<Explore id="E04-10" />
+
+### Where does exergy go?
+
+Energy is conserved, but exergy is not. Every irreversible process **destroys** some of it. The lost work follows directly from the generated entropy:
+
+<Math tex={String.raw`W_{\text{lost}}=T_0\,S_{\text{gen}}`} display={true}/>
+
+This is the Gouy–Stodola theorem. It turns the abstract number S_gen into something you can pay for: kilojoules of lost work.
+
+<Ask id="E04-10.q03" />
+
+<Ask id="E04-10.q04" />
+
+**What is this good for?** An energy balance of a power station says that the condenser loses most of the energy. So should you improve the condenser? The exergy balance says something else. The heat of the condenser is at about 35 °C and has hardly any exergy. The largest loss is in the **boiler**, where heat falls from a flame of perhaps 2000 K to steam at 800 K. This is where better ideas pay off.
+
+### How well do you use it?
+
+The **second-law efficiency** compares what you do with the best that is possible:
+
+<Math tex={String.raw`\eta_{II}=\frac{\text{useful exergy}}{\text{exergy supplied}}`} display={true}/>
+
+An electric heater has a first-law efficiency of 100%. But a room at 20 °C needs very little exergy. If it is 0 °C outside, a perfect heat pump would need only 7% of the electric power. So the second-law efficiency of the heater is 7%.
+
+<Ask id="E04-10.q05" />
+
+**The rule for practice:** match the quality of the source to the quality that the task needs. Do not warm a room with electric arcs or flames, if waste heat would do.
+
+### Worked engineering example
+
+Steam enters a turbine at 6 MPa and 500 °C (h₁ = 3423 kJ/kg, s₁ = 6.882 kJ/(kg·K)). It leaves at 10 kPa with h₂ = 2366 kJ/kg and s₂ = 7.467 kJ/(kg·K). No heat is lost. The surroundings have 290 K. How much work is lost, and what is the second-law efficiency?
+
+1. **Real work:** w = 3423 − 2366 = 1057 kJ/kg.
+2. **Generated entropy:** s₂ − s₁ = 0.585 kJ/(kg·K), because no heat crosses the boundary.
+3. **Lost work:** T₀·s_gen = 290 × 0.585 = **170 kJ/kg**.
+4. **Fall of exergy:** 1057 + 170 = 1227 kJ/kg. This is the best possible work between these two states.
+5. **Second-law efficiency:** 1057/1227 = **86%**.
+
+**What do you see?** The lost work is a little less than the 186 kJ/kg that this turbine loses in comparison with the perfect one. The reason: the real outlet steam has more enthalpy, and a part of it is still exergy.
+
+**Check:** the lost work is positive, and the efficiency lies below 100%. ✓
+
+For more, read about [exergy](https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter7a.html) by Israel Urieli, or the [MIT lecture on conversion efficiency](https://ocw.mit.edu/courses/2-60j-fundamentals-of-advanced-energy-conversion-spring-2020/54a791b898a31befeea178f796efcd9c_MIT2_60s20_lec2.pdf).

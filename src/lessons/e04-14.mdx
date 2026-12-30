@@ -1,0 +1,78 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How do gases share a room?
+
+Air is a mixture. Molecules of an ideal gas do not notice each other. So each gas behaves **as if it were alone** in the whole volume. It has its own **partial pressure**, and all of them add up:
+
+<Math tex={String.raw`p=p_1+p_2+\dots\qquad p_i=y_i\,p`} display={true}/>
+
+Here y_i is the share of the **molecules**, not of the mass. This is Dalton's law. For the whole mixture, use the average molar mass and R = 8.314/M.
+
+<Ask id="E04-14.q01" />
+
+### What is moist air?
+
+For air conditioning, two parts are enough: **dry air** and **water vapour**. The vapour has a small partial pressure p_v. It cannot grow without limit. At the saturation pressure p_g of the present temperature, water starts to condense.
+
+Two numbers describe the moisture:
+
+<Math tex={String.raw`\varphi=\frac{p_v}{p_g(T)}\qquad\omega=\frac{m_v}{m_{\text{dry air}}}=0.622\,\frac{p_v}{p-p_v}`} display={true}/>
+
+- The **relative humidity** φ says how close the air is to its limit. Your skin and your hair feel this number.
+- The **humidity ratio** ω says how much water is really there, per kilogram of dry air. The dry air is the reference, because its amount stays the same.
+
+The 0.622 is the ratio of the molar masses, 18/29.
+
+<Ask id="E04-14.q02" />
+
+<Ask id="E04-14.q03" />
+
+**Do not mix them up.** The limit p_g grows fast with temperature: 0.61 kPa at 0 °C, 2.3 kPa at 20 °C, 7.4 kPa at 40 °C. So if you heat a room, ω stays the same, but φ falls. This is why heated rooms are dry in winter.
+
+<Ask id="E04-14.q04" />
+
+### What is the dew point?
+
+Cool moist air down without taking water away. The limit falls, until it reaches the vapour pressure. At this temperature, the **dew point**, φ = 100%. Cool it further, and water drips out.
+
+The **psychrometric chart** shows all this in one picture: temperature on the horizontal axis, ω on the vertical axis, and the curve for 100% as a border. Start with air of 30 °C and 60%, and cool it.
+
+<Explore id="E04-14" />
+
+<Ask id="E04-14.q05" />
+
+**How do you measure humidity?** Put a wet cloth around a thermometer and let air blow over it. Evaporating water takes heat from the cloth. The drier the air, the lower this **wet-bulb temperature**. If both thermometers show the same, the air is full.
+
+### How does an air conditioner work?
+
+For moist air, count everything per kilogram of **dry** air. The enthalpy is, with T in °C:
+
+<Math tex={String.raw`h\approx1.005\,T+\omega\,(2501+1.88\,T)\quad\text{in kJ/kg}`} display={true}/>
+
+The second part is the energy of the vapour. It is often larger than the first one.
+
+| Process | In the chart | T | ω | φ |
+| --- | --- | --- | --- | --- |
+| Heating | to the right | up | same | down |
+| Cooling above the dew point | to the left | down | same | up |
+| Cooling below the dew point | left, then down along the border | down | down | 100% |
+| Evaporating water into the air | up and to the left | down | up | up |
+
+### Worked engineering example
+
+A room needs fresh air of 20 °C. The air outside has 30 °C and φ = 60%, at a total pressure of 101.3 kPa. The machine cools it to 12 °C, lets the water drip off, and then heats it to 20 °C. The flow is 0.5 kg/s of dry air. Find the water, the cooling power and the final humidity. Saturation pressures: 4.25 kPa at 30 °C, 1.40 kPa at 12 °C, 2.34 kPa at 20 °C.
+
+1. **Outside:** p_v = 0.6 × 4.25 = 2.55 kPa. ω₁ = 0.622 × 2.55/(101.3 − 2.55) = 16.1 g/kg.
+2. **After cooling:** full air at 12 °C: ω₂ = 0.622 × 1.40/(101.3 − 1.40) = 8.7 g/kg.
+3. **Water:** 0.5 × (16.1 − 8.7) = **3.7 g/s**, or 13 litres per hour.
+4. **Enthalpies:** h₁ = 71.2 kJ/kg and h₂ = 34.1 kJ/kg.
+5. **Cooling power:** 0.5 × (71.2 − 34.1) ≈ **18.6 kW**. The small energy of the water that drips off is left out.
+6. **Final humidity:** heating does not change p_v. φ = 1.40/2.34 = **60%**.
+
+**What do you see?** Cooling dry air by 18 K would take only about 9 kW. The other half goes into condensing the water. This is why air conditioning is so expensive in moist climates.
+
+**Check:** the dew point of the outside air is about 21 °C. The machine cools below it, so water must drip off. ✓
+
+For more, read about [air–water vapour mixtures](https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter10a.html) and [the psychrometric chart](https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter10b.html) by Israel Urieli.

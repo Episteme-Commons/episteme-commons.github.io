@@ -120,3 +120,20 @@ test('hair dryer, engine, heat flow and turbine match independent values',()=>{
  r=rows('E04-09',85);assert.ok(Math.abs(n(r.Work)-1056.6)<1);assert.equal(r['Entropy generated'],'0.58 kJ/(kg·K)');assert.equal(r['Quality at the end'],'0.91');
  for(let p=70;p<=100;p+=5)assert.ok(n(rows('E04-09',p)['Quality at the end'])<=1);
 });
+test('useful water, steam, gas turbine, fridge and moist air match independent values',()=>{
+ const n=x=>Number(x.split(' ')[0].replace('−','-').replace('%',''));
+ // Exergy as the sum of the work of many small ideal engines between water and room.
+ for(let t=0;t<=100;t+=10){let W=0;const m=20000;for(let k=0;k<m;k++){const T=293.15+(t-20)*(k+.5)/m;W+=4.18*(t-20)/m*(1-293.15/T)}const r=rows('E04-10',t);assert.ok(Math.abs(n(r.Exergy)-W)<.06,String(t));assert.equal(n(r['Heat it can give']),Math.round(4.18*(t-20)))}
+ // Ideal cycles from IAPWS-IF97 enthalpies: h3, h4s, pump work.
+ for(const [p,h3,h4,w] of [[2,3468.1,2355.7,2],[4,3445.8,2246.8,4],[6,3422.9,2179.9,6.1],[8,3399.4,2130.2,8.1],[10,3375.1,2089.6,10.1]]){const r=rows('E04-11',p);assert.ok(Math.abs(n(r.Efficiency)-100*(h3-h4-w)/(h3-191.8-w))<.1);assert.ok(Math.abs(n(r['Quality behind the turbine'])-(h4-191.8)/2392.1)<.007)}
+ let last=0;for(let p=2;p<=16;p+=2){const e=n(rows('E04-11',p).Efficiency);assert.ok(e>last);last=e}
+ // Net work = efficiency × heat, with T2 taken from the table row.
+ let best=0,at=0;for(let q=2;q<=40;q+=2){const r=rows('E04-12',q),w=n(r['Net work']),T2=n(r['Behind the compressor']);assert.ok(Math.abs(w-n(r.Efficiency)/100*1.005*(1500-T2))<7);assert.ok(Math.abs((T2/290)**3.5/q-1)<.01);if(w>=best){best=w;at=q}}
+ assert.equal(at,18);
+ // The COP must stay below the Carnot limit and grow with the evaporator temperature.
+ last=0;for(let t=-30;t<=10;t+=5){const c=n(rows('E04-13',t).COP);assert.ok(c>last&&c<(t+273.15)/(40-t));last=c}
+ assert.equal(rows('E04-13',-20).COP,'3.1');
+ // Full air from IAPWS-IF97 saturation pressures (with the correction for air, CoolProp): g/kg.
+ for(const [t,w] of [[8,6.68],[10,7.66],[12,8.77],[14,10.01],[16,11.42],[18,12.99],[20,14.76]]){const r=rows('E04-14',t);assert.equal(n(r['Relative humidity']),100);assert.ok(Math.abs(n(r['Humidity ratio'])-w)<.12);assert.ok(Math.abs(n(r['Humidity ratio'])+n(r['Water dripped off'])-16)<.12)}
+ assert.equal(n(rows('E04-14',30)['Relative humidity']),60);assert.equal(n(rows('E04-14',40)['Water dripped off']),0);
+});

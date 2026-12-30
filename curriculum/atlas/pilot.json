@@ -729,6 +729,86 @@
       "locator": "Chapter 6a, Entropy and adiabatic efficiency",
       "url": "https://people.ohio.edu/urieli/thermo/Intro/Chapt.1_6/Chapter6a.html",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "urieli-exergy",
+      "author": "I. Urieli",
+      "title": "Engineering Thermodynamics: A Graphical Approach",
+      "locator": "Chapter 7a, Exergy",
+      "url": "https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter7a.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-availability",
+      "author": "A. Ghoniem",
+      "title": "Fundamentals of Advanced Energy Conversion (MIT 2.60J)",
+      "locator": "Lecture 2, Thermodynamics and tools to analyze conversion efficiency",
+      "url": "https://ocw.mit.edu/courses/2-60j-fundamentals-of-advanced-energy-conversion-spring-2020/54a791b898a31befeea178f796efcd9c_MIT2_60s20_lec2.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "urieli-steam",
+      "author": "I. Urieli",
+      "title": "Engineering Thermodynamics: A Graphical Approach",
+      "locator": "Chapter 8a, Steam power cycles",
+      "url": "https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter8a.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-rankine",
+      "author": "Z. S. Spakovszky, E. M. Greitzer and I. A. Waitz",
+      "title": "Thermodynamics and Propulsion (MIT 16.Unified notes)",
+      "locator": "§8.5 Rankine power cycles",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node65.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-otto",
+      "author": "Z. S. Spakovszky, E. M. Greitzer and I. A. Waitz",
+      "title": "Thermodynamics and Propulsion (MIT 16.Unified notes)",
+      "locator": "§3.5 The internal combustion engine (Otto cycle)",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node26.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-diesel",
+      "author": "Z. S. Spakovszky, E. M. Greitzer and I. A. Waitz",
+      "title": "Thermodynamics and Propulsion (MIT 16.Unified notes)",
+      "locator": "§3.6 Diesel cycle",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node27.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-brayton",
+      "author": "Z. S. Spakovszky, E. M. Greitzer and I. A. Waitz",
+      "title": "Thermodynamics and Propulsion (MIT 16.Unified notes)",
+      "locator": "§3.7 Brayton cycle",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node28.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "urieli-refrigeration",
+      "author": "I. Urieli",
+      "title": "Engineering Thermodynamics: A Graphical Approach",
+      "locator": "Chapter 4c, Refrigerators and heat pumps",
+      "url": "https://people.ohio.edu/urieli/thermo/Intro/Chapt.1_6/Chapter4c.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "urieli-moist-air",
+      "author": "I. Urieli",
+      "title": "Engineering Thermodynamics: A Graphical Approach",
+      "locator": "Chapter 10a, Air–water vapour mixtures",
+      "url": "https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter10a.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "urieli-chart",
+      "author": "I. Urieli",
+      "title": "Engineering Thermodynamics: A Graphical Approach",
+      "locator": "Chapter 10b, The psychrometric chart",
+      "url": "https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter10b.html",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -2669,6 +2749,190 @@
       "definition": "The comparison of a real adiabatic device with a reversible one between the same inlet state and outlet pressure.",
       "source_ids": [
         "urieli-entropy"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "exergy.exergy",
+      "title": "Exergy",
+      "lesson_id": "E04-10",
+      "definition": "The most work a system can give until it is in equilibrium with its surroundings.",
+      "source_ids": [
+        "urieli-exergy",
+        "mit-availability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "exergy.dead-state",
+      "title": "Dead state",
+      "lesson_id": "E04-10",
+      "definition": "The state of equilibrium with the surroundings, in which the exergy is zero.",
+      "source_ids": [
+        "urieli-exergy"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "exergy.destruction",
+      "title": "Exergy destruction",
+      "lesson_id": "E04-10",
+      "definition": "The work lost in an irreversible process, T₀ times the generated entropy.",
+      "source_ids": [
+        "mit-availability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "exergy.second-law-efficiency",
+      "title": "Second-law efficiency",
+      "lesson_id": "E04-10",
+      "definition": "Useful exergy divided by the exergy supplied.",
+      "source_ids": [
+        "urieli-exergy",
+        "mit-availability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "steam.rankine",
+      "title": "Rankine cycle",
+      "lesson_id": "E04-11",
+      "definition": "The steam power cycle of pump, boiler, turbine and condenser.",
+      "source_ids": [
+        "urieli-steam",
+        "mit-rankine"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "steam.mean-temperature",
+      "title": "Mean temperature of heat input",
+      "lesson_id": "E04-11",
+      "definition": "The average temperature at which a cycle takes in heat; a higher value gives a higher efficiency.",
+      "source_ids": [
+        "mit-rankine"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "steam.reheat",
+      "title": "Reheating",
+      "lesson_id": "E04-11",
+      "definition": "Heating the steam again between two turbines, mainly for a drier outlet.",
+      "source_ids": [
+        "urieli-steam"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gascycle.air-standard",
+      "title": "Air-standard model",
+      "lesson_id": "E04-12",
+      "definition": "A model that replaces the burning gas by air that is heated from outside.",
+      "source_ids": [
+        "mit-otto"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gascycle.otto",
+      "title": "Otto cycle",
+      "lesson_id": "E04-12",
+      "definition": "The ideal petrol engine: two isentropic steps and two steps at constant volume.",
+      "source_ids": [
+        "mit-otto"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gascycle.diesel",
+      "title": "Diesel cycle",
+      "lesson_id": "E04-12",
+      "definition": "The ideal diesel engine: like the Otto cycle, but with heat input at constant pressure.",
+      "source_ids": [
+        "mit-diesel"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gascycle.brayton",
+      "title": "Brayton cycle",
+      "lesson_id": "E04-12",
+      "definition": "The ideal gas turbine: two isentropic steps and two steps at constant pressure.",
+      "source_ids": [
+        "mit-brayton"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "refrigeration.vapour-compression",
+      "title": "Vapour-compression cycle",
+      "lesson_id": "E04-13",
+      "definition": "The cycle of compressor, condenser, throttle valve and evaporator that moves heat from cold to hot.",
+      "source_ids": [
+        "urieli-refrigeration"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "refrigeration.cop",
+      "title": "COP from enthalpies",
+      "lesson_id": "E04-13",
+      "definition": "The wanted heat divided by the compressor work, both read as differences of enthalpy.",
+      "source_ids": [
+        "urieli-refrigeration"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "refrigeration.refrigerant",
+      "title": "Refrigerant",
+      "lesson_id": "E04-13",
+      "definition": "A fluid that boils at a low temperature under a moderate pressure and carries heat in the cycle.",
+      "source_ids": [
+        "urieli-refrigeration"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "moistair.partial-pressure",
+      "title": "Partial pressure",
+      "lesson_id": "E04-14",
+      "definition": "The pressure a gas of a mixture would have alone in the whole volume.",
+      "source_ids": [
+        "urieli-moist-air"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "moistair.relative-humidity",
+      "title": "Relative humidity",
+      "lesson_id": "E04-14",
+      "definition": "The pressure of the water vapour divided by its saturation pressure at the same temperature.",
+      "source_ids": [
+        "urieli-moist-air",
+        "urieli-chart"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "moistair.humidity-ratio",
+      "title": "Humidity ratio",
+      "lesson_id": "E04-14",
+      "definition": "The mass of water vapour per mass of dry air.",
+      "source_ids": [
+        "urieli-moist-air"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "moistair.dew-point",
+      "title": "Dew point",
+      "lesson_id": "E04-14",
+      "definition": "The temperature at which cooled moist air starts to lose water.",
+      "source_ids": [
+        "urieli-chart"
       ],
       "scientific_status": "draft"
     }
@@ -6065,6 +6329,393 @@
       "source_ids": [
         "thermo-devices",
         "urieli-entropy"
+      ]
+    },
+    {
+      "id": "edge.293",
+      "from": "secondlaw.carnot",
+      "to": "exergy.exergy",
+      "type": "prerequisite_for",
+      "reason": "The Carnot factor tells how much work heat can give.",
+      "conditions": "The surroundings are the cold side.",
+      "source_ids": [
+        "thermo-carnot",
+        "mit-availability"
+      ]
+    },
+    {
+      "id": "edge.294",
+      "from": "thermo.state",
+      "to": "exergy.dead-state",
+      "type": "prerequisite_for",
+      "reason": "The dead state is a state of equilibrium with the surroundings.",
+      "conditions": "Surroundings stay unchanged.",
+      "source_ids": [
+        "thermo-state",
+        "urieli-exergy"
+      ]
+    },
+    {
+      "id": "edge.295",
+      "from": "exergy.dead-state",
+      "to": "exergy.exergy",
+      "type": "prerequisite_for",
+      "reason": "Exergy is counted from this state.",
+      "conditions": "T₀ and p₀ are known.",
+      "source_ids": [
+        "urieli-exergy"
+      ]
+    },
+    {
+      "id": "edge.296",
+      "from": "thermo.enthalpy",
+      "to": "exergy.exergy",
+      "type": "prerequisite_for",
+      "reason": "The exergy of a flow uses differences of h and s.",
+      "conditions": "Steady flow, without speed and height.",
+      "source_ids": [
+        "thermo-tables",
+        "mit-availability"
+      ]
+    },
+    {
+      "id": "edge.297",
+      "from": "entropy.generation",
+      "to": "exergy.destruction",
+      "type": "prerequisite_for",
+      "reason": "Lost work is T₀ times the generated entropy.",
+      "conditions": "T₀ is the temperature of the surroundings.",
+      "source_ids": [
+        "thermo-entropy",
+        "mit-availability"
+      ]
+    },
+    {
+      "id": "edge.298",
+      "from": "exergy.exergy",
+      "to": "exergy.second-law-efficiency",
+      "type": "prerequisite_for",
+      "reason": "It compares used and supplied exergy.",
+      "conditions": "Say clearly what counts as useful.",
+      "source_ids": [
+        "urieli-exergy",
+        "mit-availability"
+      ]
+    },
+    {
+      "id": "edge.299",
+      "from": "secondlaw.heat-engine",
+      "to": "exergy.second-law-efficiency",
+      "type": "relates_to",
+      "reason": "The first-law efficiency compares with energy, the second-law efficiency with the best machine.",
+      "conditions": "Same boundary for both.",
+      "source_ids": [
+        "thermo-second-law",
+        "mit-availability"
+      ]
+    },
+    {
+      "id": "edge.300",
+      "from": "secondlaw.heat-engine",
+      "to": "steam.rankine",
+      "type": "prerequisite_for",
+      "reason": "A steam power station is a heat engine.",
+      "conditions": "Whole cycle.",
+      "source_ids": [
+        "thermo-second-law",
+        "mit-rankine"
+      ]
+    },
+    {
+      "id": "edge.301",
+      "from": "flow.devices",
+      "to": "steam.rankine",
+      "type": "prerequisite_for",
+      "reason": "Each of its four machines is a steady-flow device.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "thermo-devices",
+        "urieli-steam"
+      ]
+    },
+    {
+      "id": "edge.302",
+      "from": "phase.saturation",
+      "to": "steam.rankine",
+      "type": "prerequisite_for",
+      "reason": "The water boils and condenses in the cycle.",
+      "conditions": "Below the critical pressure.",
+      "source_ids": [
+        "thermo-phase",
+        "mit-rankine"
+      ]
+    },
+    {
+      "id": "edge.303",
+      "from": "isentropic.efficiency",
+      "to": "steam.rankine",
+      "type": "prerequisite_for",
+      "reason": "It gives the real work of turbine and pump.",
+      "conditions": "Adiabatic machines.",
+      "source_ids": [
+        "urieli-entropy",
+        "urieli-steam"
+      ]
+    },
+    {
+      "id": "edge.304",
+      "from": "entropy.ts-diagram",
+      "to": "steam.mean-temperature",
+      "type": "prerequisite_for",
+      "reason": "The mean temperature is the heat divided by the change of entropy.",
+      "conditions": "Reversible heat input.",
+      "source_ids": [
+        "thermo-entropy",
+        "mit-rankine"
+      ]
+    },
+    {
+      "id": "edge.305",
+      "from": "steam.mean-temperature",
+      "to": "steam.reheat",
+      "type": "relates_to",
+      "reason": "Reheating can also raise the mean temperature, if its pressure is chosen well.",
+      "conditions": "Reheat pressure not too low.",
+      "source_ids": [
+        "urieli-steam",
+        "mit-rankine"
+      ]
+    },
+    {
+      "id": "edge.306",
+      "from": "steam.rankine",
+      "to": "steam.reheat",
+      "type": "prerequisite_for",
+      "reason": "It adds a second heating to the simple cycle.",
+      "conditions": "Two turbines.",
+      "source_ids": [
+        "urieli-steam"
+      ]
+    },
+    {
+      "id": "edge.307",
+      "from": "phase.quality",
+      "to": "steam.reheat",
+      "type": "prerequisite_for",
+      "reason": "The quality at the outlet shows if reheating is needed.",
+      "conditions": "Wet steam at the outlet.",
+      "source_ids": [
+        "thermo-tables",
+        "urieli-steam"
+      ]
+    },
+    {
+      "id": "edge.308",
+      "from": "thermo.ideal-gas",
+      "to": "gascycle.air-standard",
+      "type": "prerequisite_for",
+      "reason": "The model treats the gas as ideal air.",
+      "conditions": "Constant specific heats.",
+      "source_ids": [
+        "thermo-ideal-gas",
+        "mit-otto"
+      ]
+    },
+    {
+      "id": "edge.309",
+      "from": "gascycle.air-standard",
+      "to": "gascycle.otto",
+      "type": "prerequisite_for",
+      "reason": "It turns the burning into heat at constant volume.",
+      "conditions": "Closed system.",
+      "source_ids": [
+        "mit-otto"
+      ]
+    },
+    {
+      "id": "edge.310",
+      "from": "isentropic.ideal-gas",
+      "to": "gascycle.otto",
+      "type": "prerequisite_for",
+      "reason": "T₂/T₁ follows from the compression ratio.",
+      "conditions": "Isentropic compression.",
+      "source_ids": [
+        "thermo-specific-entropy",
+        "mit-otto"
+      ]
+    },
+    {
+      "id": "edge.311",
+      "from": "gascycle.otto",
+      "to": "gascycle.diesel",
+      "type": "distinguishes_from",
+      "reason": "Heat goes in at constant volume in one and at constant pressure in the other.",
+      "conditions": "Compare at the same compression ratio.",
+      "source_ids": [
+        "mit-otto",
+        "mit-diesel"
+      ]
+    },
+    {
+      "id": "edge.312",
+      "from": "gascycle.air-standard",
+      "to": "gascycle.brayton",
+      "type": "prerequisite_for",
+      "reason": "It turns the combustion chamber into heating at constant pressure.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "mit-brayton"
+      ]
+    },
+    {
+      "id": "edge.313",
+      "from": "isentropic.ideal-gas",
+      "to": "gascycle.brayton",
+      "type": "prerequisite_for",
+      "reason": "T₂/T₁ follows from the pressure ratio.",
+      "conditions": "Isentropic compression.",
+      "source_ids": [
+        "thermo-specific-entropy",
+        "mit-brayton"
+      ]
+    },
+    {
+      "id": "edge.314",
+      "from": "flow.devices",
+      "to": "gascycle.brayton",
+      "type": "prerequisite_for",
+      "reason": "Compressor and turbine are steady-flow devices.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "thermo-devices",
+        "mit-brayton"
+      ]
+    },
+    {
+      "id": "edge.315",
+      "from": "gascycle.brayton",
+      "to": "steam.rankine",
+      "type": "relates_to",
+      "reason": "In a combined cycle, the hot exhaust of the gas turbine makes the steam.",
+      "conditions": "Exhaust hotter than the steam.",
+      "source_ids": [
+        "mit-brayton",
+        "mit-rankine"
+      ]
+    },
+    {
+      "id": "edge.316",
+      "from": "secondlaw.heat-pump",
+      "to": "refrigeration.vapour-compression",
+      "type": "prerequisite_for",
+      "reason": "It is the usual way to build a refrigerator or heat pump.",
+      "conditions": "Work goes in.",
+      "source_ids": [
+        "thermo-second-law",
+        "urieli-refrigeration"
+      ]
+    },
+    {
+      "id": "edge.317",
+      "from": "phase.saturation",
+      "to": "refrigeration.vapour-compression",
+      "type": "prerequisite_for",
+      "reason": "The pressure decides at which temperature the fluid boils and condenses.",
+      "conditions": "Two pressures.",
+      "source_ids": [
+        "thermo-phase",
+        "urieli-refrigeration"
+      ]
+    },
+    {
+      "id": "edge.318",
+      "from": "flow.devices",
+      "to": "refrigeration.vapour-compression",
+      "type": "prerequisite_for",
+      "reason": "Compressor, valve and both heat exchangers are steady-flow devices.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "thermo-devices",
+        "urieli-refrigeration"
+      ]
+    },
+    {
+      "id": "edge.319",
+      "from": "refrigeration.vapour-compression",
+      "to": "refrigeration.cop",
+      "type": "prerequisite_for",
+      "reason": "The heats and the work are differences of enthalpy between its states.",
+      "conditions": "No heat loss of the compressor.",
+      "source_ids": [
+        "urieli-refrigeration"
+      ]
+    },
+    {
+      "id": "edge.320",
+      "from": "refrigeration.refrigerant",
+      "to": "refrigeration.vapour-compression",
+      "type": "prerequisite_for",
+      "reason": "It carries the heat around the cycle.",
+      "conditions": "Suitable pressures.",
+      "source_ids": [
+        "urieli-refrigeration"
+      ]
+    },
+    {
+      "id": "edge.321",
+      "from": "thermo.ideal-gas",
+      "to": "moistair.partial-pressure",
+      "type": "prerequisite_for",
+      "reason": "Each gas follows the ideal-gas law as if it were alone.",
+      "conditions": "Low pressure.",
+      "source_ids": [
+        "thermo-ideal-gas",
+        "urieli-moist-air"
+      ]
+    },
+    {
+      "id": "edge.322",
+      "from": "phase.saturation",
+      "to": "moistair.relative-humidity",
+      "type": "prerequisite_for",
+      "reason": "The saturation pressure is the limit for the vapour.",
+      "conditions": "Same temperature.",
+      "source_ids": [
+        "thermo-phase",
+        "urieli-moist-air"
+      ]
+    },
+    {
+      "id": "edge.323",
+      "from": "moistair.partial-pressure",
+      "to": "moistair.relative-humidity",
+      "type": "prerequisite_for",
+      "reason": "It compares the vapour pressure with its limit.",
+      "conditions": "None beyond the definition.",
+      "source_ids": [
+        "urieli-moist-air"
+      ]
+    },
+    {
+      "id": "edge.324",
+      "from": "moistair.partial-pressure",
+      "to": "moistair.humidity-ratio",
+      "type": "prerequisite_for",
+      "reason": "ω = 0.622 p_v/(p − p_v) follows from two partial pressures.",
+      "conditions": "Ideal gases.",
+      "source_ids": [
+        "urieli-moist-air"
+      ]
+    },
+    {
+      "id": "edge.325",
+      "from": "moistair.relative-humidity",
+      "to": "moistair.dew-point",
+      "type": "prerequisite_for",
+      "reason": "At the dew point, the relative humidity reaches 100%.",
+      "conditions": "Cooling at constant pressure.",
+      "source_ids": [
+        "urieli-chart"
       ]
     }
   ]

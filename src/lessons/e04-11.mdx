@@ -1,0 +1,74 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How does a steam power station work?
+
+Coal, gas, uranium or mirrors in the desert: many power stations differ only in how they make heat. What follows is the same. Water runs in a circle through four machines. This is the **Rankine cycle**.
+
+| Step | Machine | What happens | Per kilogram |
+| --- | --- | --- | --- |
+| 1 → 2 | Pump | Water gets a high pressure | Work in: v(p₂ − p₁) |
+| 2 → 3 | Boiler | Water becomes hot steam at constant pressure | Heat in: h₃ − h₂ |
+| 3 → 4 | Turbine | Steam expands and drives the generator | Work out: h₃ − h₄ |
+| 4 → 1 | Condenser | Steam becomes water at constant pressure | Heat out: h₄ − h₁ |
+
+In the ideal cycle, pump and turbine are isentropic.
+
+<Ask id="E04-11.q01" />
+
+**Why condense the steam at all?** The second law demands a cold side. And there is a practical reason. A liquid has a tiny volume, so the pump needs only about 1% of the turbine work. Pressing steam back to the high pressure would eat up most of the work.
+
+<Ask id="E04-11.q02" />
+
+### How do you calculate it?
+
+Use the balance for steady flow at each machine and take h from the steam tables. Then
+
+<Math tex={String.raw`w_{\text{net}}=(h_3-h_4)-(h_2-h_1)\qquad\eta=\frac{w_{\text{net}}}{h_3-h_2}`} display={true}/>
+
+<Ask id="E04-11.q03" />
+
+<Ask id="E04-11.q04" />
+
+### How can you make it better?
+
+There is one idea behind every improvement. For an ideal cycle,
+
+<Math tex={String.raw`\eta=1-\frac{\bar T_{\text{out}}}{\bar T_{\text{in}}}`} display={true}/>
+
+with the **average** temperatures at which heat goes in and out. So take in heat as hot as possible and give it off as cold as possible.
+
+- **Lower condenser pressure:** the steam condenses at a lower temperature. River or sea water sets the limit.
+- **Hotter steam:** good for the efficiency and for a dry outlet. The steel sets the limit at about 600 °C.
+- **Higher boiler pressure:** the water boils at a higher temperature. But look what happens at the outlet.
+
+Here the steam always enters the turbine at 500 °C. Raise the pressure and watch both numbers.
+
+<Explore id="E04-11" />
+
+<Ask id="E04-11.q05" />
+
+The efficiency grows, but the steam at the outlet gets wetter. Below a quality of about 0.9, drops damage the blades. **Reheating** solves this: the steam leaves the first turbine, goes back to the boiler and then enters a second turbine.
+
+**Feedwater heating** takes some steam from the turbine to warm the water before the boiler. The turbine gives a little less, but the fire no longer has to heat cold water. So the average temperature of the heat input rises.
+
+**Combined cycle:** a gas turbine works on top, at more than 1400 °C, and its hot exhaust makes the steam. Such stations exceed 60%.
+
+### Worked engineering example
+
+A station makes steam of 8 MPa and 500 °C (h₃ = 3399 kJ/kg, s₃ = 6.726 kJ/(kg·K)). The condenser works at 10 kPa, where h_f = 192 kJ/kg and v = 0.00101 m³/kg. A perfect turbine would end at h₄ₛ = 2130 kJ/kg. The isentropic efficiencies are 87% for the turbine and 80% for the pump. Find the efficiency and the steam flow for 100 MW.
+
+1. **Pump:** 0.00101 × (8000 − 10)/0.80 = 10 kJ/kg. So h₂ = 202 kJ/kg.
+2. **Boiler:** 3399 − 202 = 3197 kJ/kg.
+3. **Turbine:** 0.87 × (3399 − 2130) = 1104 kJ/kg.
+4. **Efficiency:** (1104 − 10)/3197 = **34%**.
+5. **Steam flow:** 100 000/1094 = **91 kg/s**.
+
+**Is the outlet dry enough?** h₄ = 3399 − 1104 = 2295 kJ/kg. x = (2295 − 192)/2392 = 0.88. This is just at the limit.
+
+**Check:** the condenser takes 2295 − 192 = 2103 kJ/kg. Together with the net work of 1094 kJ/kg this makes 3197 kJ/kg, the heat of the boiler. ✓
+
+The steam values were calculated with IAPWS-IF97.
+
+For more, read about [steam power cycles](https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter8a.html) by Israel Urieli and [Rankine cycles](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node65.html) in the MIT notes on thermodynamics.

@@ -9078,6 +9078,930 @@
           "edge.292"
         ]
       }
+    },
+    {
+      "id": "E04-10",
+      "title": "Exergy",
+      "prerequisites": [
+        "E04-08"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "exergy.exergy",
+        "exergy.dead-state",
+        "exergy.destruction",
+        "exergy.second-law-efficiency"
+      ],
+      "revisited_concepts": [
+        "secondlaw.carnot",
+        "entropy.generation"
+      ],
+      "source_ids": [
+        "urieli-exergy",
+        "mit-availability",
+        "thermo-carnot",
+        "thermo-entropy"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-10.exergy",
+          "action": "Explain exergy and calculate it for heat and work.",
+          "level": "explain",
+          "evidence_task": "Explain which of two energy sources is more useful.",
+          "concept_ids": [
+            "exergy.exergy",
+            "exergy.dead-state"
+          ]
+        },
+        {
+          "id": "E04-10.destruction",
+          "action": "Find lost work from generated entropy.",
+          "level": "apply",
+          "evidence_task": "Calculate the lost work of one process.",
+          "concept_ids": [
+            "exergy.destruction"
+          ]
+        },
+        {
+          "id": "E04-10.rating",
+          "action": "Judge machines with the second-law efficiency.",
+          "level": "critique",
+          "evidence_task": "Compare two ways to heat a room.",
+          "concept_ids": [
+            "exergy.second-law-efficiency"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "I. Urieli, Engineering Thermodynamics, chapter 7a; MIT 2.60J, lecture 2; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The exergy of fuels and of mixtures, and the full exergy balance of a closed system, are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why can no ship run on the warmth of the sea?",
+        "explanation_ref": "src/lessons/e04-10.mdx",
+        "visual_model": "Interactive bath of water with bars for energy and exergy.",
+        "equations_and_assumptions": "Exergy of heat: Q(1 − T₀/T). Lost work: T₀·S_gen.",
+        "worked_example": "A steam turbine loses 170 kJ/kg of possible work and reaches a second-law efficiency of 86%.",
+        "exercises": [
+          {
+            "id": "e04-10.exercise.1",
+            "prompt": "You have 10 MJ of heat at 90 °C and 3 MJ of electric energy. The surroundings have 15 °C. Which one has more exergy?",
+            "hints": [
+              "Use the Carnot factor for the heat.",
+              "Use kelvin."
+            ],
+            "solution": "Heat: 10 × (1 − 288/363) = 2.07 MJ. Electric energy: 3 MJ, all of it. So the smaller amount of energy is more useful. Mastery: the factor in kelvin, both values and the conclusion.",
+            "outcome_ids": [
+              "E04-10.exergy"
+            ]
+          },
+          {
+            "id": "e04-10.exercise.2",
+            "prompt": "A throttle valve lowers the pressure of a gas flow. Its entropy grows by 0.4 kJ/(kg·K). The flow is 2 kg/s, and the surroundings have 293 K. How much power is lost? A colleague says: “Nothing is lost, because the enthalpy stays the same.” What do you answer?",
+            "hints": [
+              "Lost work = T₀·s_gen.",
+              "Multiply by the mass flow."
+            ],
+            "solution": "293 × 0.4 × 2 = 234 kW. The colleague is right about the energy. But a turbine in the same place could have given up to 234 kW. Mastery: the value with its unit and a clear difference between energy and exergy.",
+            "outcome_ids": [
+              "E04-10.destruction"
+            ]
+          },
+          {
+            "id": "e04-10.exercise.3",
+            "prompt": "A room at 21 °C needs 5 kW of heat. Outside it is 0 °C. Find the second-law efficiency of an electric heater and of a heat pump with a COP of 4.",
+            "hints": [
+              "The least power is Q(1 − T₀/T).",
+              "Compare it with the power that is used."
+            ],
+            "solution": "Least power: 5 × (1 − 273/294) = 0.357 kW. Heater: 0.357/5 = 7%. Heat pump: it uses 1.25 kW, so 0.357/1.25 = 29%. Both can still get better, but the heat pump is four times as good. Mastery: least power, both efficiencies and the comparison.",
+            "outcome_ids": [
+              "E04-10.rating"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-10.recall.1",
+            "prompt": "What is exergy?",
+            "answer": "The most work you can get until the system is in equilibrium with its surroundings.",
+            "outcome_ids": [
+              "E04-10.exergy"
+            ]
+          },
+          {
+            "id": "e04-10.recall.2",
+            "prompt": "What is the dead state?",
+            "answer": "The state of equilibrium with the surroundings.",
+            "outcome_ids": [
+              "E04-10.exergy"
+            ]
+          },
+          {
+            "id": "e04-10.recall.3",
+            "prompt": "How much exergy does heat Q at the temperature T have?",
+            "answer": "Q(1 − T₀/T).",
+            "outcome_ids": [
+              "E04-10.exergy"
+            ]
+          },
+          {
+            "id": "e04-10.recall.4",
+            "prompt": "How do you get lost work from entropy?",
+            "answer": "Lost work = T₀·S_gen.",
+            "outcome_ids": [
+              "E04-10.destruction"
+            ]
+          },
+          {
+            "id": "e04-10.recall.5",
+            "prompt": "What does a second-law efficiency compare?",
+            "answer": "The useful exergy with the exergy supplied.",
+            "outcome_ids": [
+              "E04-10.rating"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why saving electric energy is more important than saving the same amount of lukewarm water. Mastery: amount and quality, the Carnot factor, one example, and how electricity is made.",
+        "limitations": "Large surroundings with constant temperature and pressure.",
+        "connection_ids": [
+          "edge.293",
+          "edge.294",
+          "edge.295",
+          "edge.296",
+          "edge.297",
+          "edge.298",
+          "edge.299"
+        ]
+      }
+    },
+    {
+      "id": "E04-11",
+      "title": "Vapour power cycles",
+      "prerequisites": [
+        "E04-09"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 75,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "steam.rankine",
+        "steam.mean-temperature",
+        "steam.reheat"
+      ],
+      "revisited_concepts": [
+        "flow.devices",
+        "isentropic.efficiency",
+        "phase.saturation",
+        "phase.quality"
+      ],
+      "source_ids": [
+        "urieli-steam",
+        "mit-rankine",
+        "thermo-devices",
+        "urieli-entropy",
+        "thermo-phase",
+        "thermo-tables"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-11.cycle",
+          "action": "Describe the Rankine cycle and its machines.",
+          "level": "explain",
+          "evidence_task": "Explain the purpose of each machine and draw the cycle.",
+          "concept_ids": [
+            "steam.rankine"
+          ]
+        },
+        {
+          "id": "E04-11.improve",
+          "action": "Explain how to raise the efficiency.",
+          "level": "critique",
+          "evidence_task": "Judge three changes by the mean temperatures.",
+          "concept_ids": [
+            "steam.mean-temperature",
+            "steam.reheat"
+          ]
+        },
+        {
+          "id": "E04-11.plant",
+          "action": "Calculate work, heat and efficiency of a cycle.",
+          "level": "apply",
+          "evidence_task": "Solve one cycle with real turbine and pump.",
+          "concept_ids": [
+            "steam.rankine"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "I. Urieli, Engineering Thermodynamics, chapter 8a; MIT notes, §8.5; steam values calculated with IAPWS-IF97; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Calculations with feedwater heaters, cycles above the critical pressure and the design of boilers are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a steam power station turn its steam back into water?",
+        "explanation_ref": "src/lessons/e04-11.mdx",
+        "visual_model": "Interactive T–s diagram with a changing boiler pressure.",
+        "equations_and_assumptions": "η = (w_turbine − w_pump)/q_boiler. Ideal cycles: η = 1 − T̄_out/T̄_in.",
+        "worked_example": "A cycle with steam of 8 MPa and 500 °C has an efficiency of 34%.",
+        "exercises": [
+          {
+            "id": "e04-11.exercise.1",
+            "prompt": "Steam enters a perfect turbine with 3300 kJ/kg and leaves it with 2100 kJ/kg. The water leaves the condenser with 190 kJ/kg. The pump needs 10 kJ/kg. Find the efficiency and the heat of the condenser.",
+            "hints": [
+              "The boiler starts at 200 kJ/kg.",
+              "Net work = turbine minus pump."
+            ],
+            "solution": "Boiler: 3300 − 200 = 3100 kJ/kg. Net work: 1200 − 10 = 1190 kJ/kg. Efficiency: 38%. Condenser: 2100 − 190 = 1910 kJ/kg. Check: 3100 − 1190 = 1910. Mastery: all four energies, the efficiency and the check.",
+            "outcome_ids": [
+              "E04-11.plant"
+            ]
+          },
+          {
+            "id": "e04-11.exercise.2",
+            "prompt": "Judge these three ideas for a steam station with one sentence each: (a) hotter steam, (b) a warmer condenser, (c) a much higher boiler pressure without any other change.",
+            "hints": [
+              "Think of the average temperatures.",
+              "Look at the outlet of the turbine too."
+            ],
+            "solution": "(a) Good: the heat goes in hotter, and the outlet gets drier. The steel sets the limit. (b) Bad: the heat goes out hotter, and the turbine gives less work. It makes sense only if the heat is used, for example in houses. (c) The ideal efficiency grows, but the outlet gets too wet. Reheating is needed. Mastery: three right judgements, each with a reason.",
+            "outcome_ids": [
+              "E04-11.improve"
+            ]
+          },
+          {
+            "id": "e04-11.exercise.3",
+            "prompt": "Draw the ideal Rankine cycle with superheated steam in a T–s diagram, together with the curve for saturated water and steam. Mark the four machines and the area for the net work.",
+            "hints": [
+              "Two lines are vertical.",
+              "Boiling is a level line."
+            ],
+            "solution": "Pump: a very short vertical line at the lower left. Boiler: up along the liquid curve, level during boiling, then steeply up. Turbine: a vertical line down into the wet area. Condenser: a level line back to the left. The net work is the area inside the loop. Mastery: the right order, two vertical lines, the level parts and the area.",
+            "outcome_ids": [
+              "E04-11.cycle"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-11.recall.1",
+            "prompt": "Name the four machines of the Rankine cycle in order.",
+            "answer": "Pump, boiler, turbine, condenser.",
+            "outcome_ids": [
+              "E04-11.cycle"
+            ]
+          },
+          {
+            "id": "e04-11.recall.2",
+            "prompt": "Why does the pump need so little work?",
+            "answer": "Water has a very small volume per kilogram.",
+            "outcome_ids": [
+              "E04-11.cycle"
+            ]
+          },
+          {
+            "id": "e04-11.recall.3",
+            "prompt": "How do you calculate the thermal efficiency of the cycle?",
+            "answer": "Net work divided by the heat of the boiler.",
+            "outcome_ids": [
+              "E04-11.plant"
+            ]
+          },
+          {
+            "id": "e04-11.recall.4",
+            "prompt": "Which idea is behind every improvement?",
+            "answer": "Take in heat at a high average temperature and give it off at a low one.",
+            "outcome_ids": [
+              "E04-11.improve"
+            ]
+          },
+          {
+            "id": "e04-11.recall.5",
+            "prompt": "What is reheating good for?",
+            "answer": "It keeps the steam at the outlet dry enough at a high boiler pressure.",
+            "outcome_ids": [
+              "E04-11.improve"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain the white clouds over a power station. Mastery: the condenser, the second law, water droplets from the cooling tower, and why they are not smoke.",
+        "limitations": "Steady operation; losses in pipes are left out.",
+        "connection_ids": [
+          "edge.300",
+          "edge.301",
+          "edge.302",
+          "edge.303",
+          "edge.304",
+          "edge.305",
+          "edge.306",
+          "edge.307",
+          "edge.315"
+        ]
+      }
+    },
+    {
+      "id": "E04-12",
+      "title": "Gas power cycles",
+      "prerequisites": [
+        "E04-09"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 75,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "gascycle.air-standard",
+        "gascycle.otto",
+        "gascycle.diesel",
+        "gascycle.brayton"
+      ],
+      "revisited_concepts": [
+        "isentropic.ideal-gas",
+        "isentropic.efficiency",
+        "flow.devices",
+        "thermo.ideal-gas"
+      ],
+      "source_ids": [
+        "mit-otto",
+        "mit-diesel",
+        "mit-brayton",
+        "thermo-specific-entropy",
+        "urieli-entropy",
+        "thermo-devices",
+        "thermo-ideal-gas"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-12.piston",
+          "action": "Describe and calculate the Otto cycle and explain the diesel cycle.",
+          "level": "apply",
+          "evidence_task": "Find efficiency and temperatures of one ideal petrol engine.",
+          "concept_ids": [
+            "gascycle.otto",
+            "gascycle.diesel",
+            "gascycle.air-standard"
+          ]
+        },
+        {
+          "id": "E04-12.turbine",
+          "action": "Calculate the Brayton cycle with real machines.",
+          "level": "apply",
+          "evidence_task": "Find net work and efficiency of one gas turbine.",
+          "concept_ids": [
+            "gascycle.brayton"
+          ]
+        },
+        {
+          "id": "E04-12.compare",
+          "action": "Compare engines and models.",
+          "level": "critique",
+          "evidence_task": "Choose an engine for two tasks and name the limits of the model.",
+          "concept_ids": [
+            "gascycle.air-standard",
+            "gascycle.otto",
+            "gascycle.diesel",
+            "gascycle.brayton"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "MIT notes on thermodynamics, §3.5 to §3.7; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The efficiency formula of the diesel cycle, burning in detail, two-stroke engines and cycles with regeneration in numbers are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a diesel engine need no spark plug?",
+        "explanation_ref": "src/lessons/e04-12.mdx",
+        "visual_model": "Interactive T–s diagram of a gas turbine with a changing pressure ratio.",
+        "equations_and_assumptions": "η_Otto = 1 − r^(1−k). η_Brayton = 1 − r_p^((1−k)/k).",
+        "worked_example": "A gas turbine with a pressure ratio of 12 reaches 37%, the ideal one 51%.",
+        "exercises": [
+          {
+            "id": "e04-12.exercise.1",
+            "prompt": "An ideal petrol engine has a compression ratio of 9. The air starts at 300 K, and 1000 kJ/kg of heat goes in. Use k = 1.4, c_v = 0.718 kJ/(kg·K) and 9^0.4 = 2.41. Find T₂, T₃, the efficiency and the work.",
+            "hints": [
+              "T₂ = T₁·r^0.4.",
+              "The heat goes in at constant volume."
+            ],
+            "solution": "T₂ = 723 K. T₃ = 723 + 1000/0.718 = 2116 K. Efficiency: 1 − 1/2.41 = 58.5%. Work: 585 kJ/kg. Real engines reach far less, because of heat losses, friction and slow burning. Mastery: both temperatures, efficiency, work and one reason for the difference.",
+            "outcome_ids": [
+              "E04-12.piston",
+              "E04-12.compare"
+            ]
+          },
+          {
+            "id": "e04-12.exercise.2",
+            "prompt": "A gas turbine has 300 K at the inlet, a pressure ratio of 8 and 1300 K at the turbine inlet. Both machines are perfect. Use c_p = 1.005 kJ/(kg·K) and 8^0.286 = 1.81. Find the net work, the efficiency and the share of the turbine work that the compressor takes.",
+            "hints": [
+              "Find T₂ and T₄ first.",
+              "T₄ = T₃/1.81."
+            ],
+            "solution": "T₂ = 543 K, T₄ = 718 K. Compressor: 244 kJ/kg. Turbine: 585 kJ/kg. Net: 341 kJ/kg. Heat: 1.005 × (1300 − 543) = 761 kJ/kg. Efficiency: 45%, equal to 1 − 1/1.81. Share: 42%. Mastery: two temperatures, both works, efficiency and share.",
+            "outcome_ids": [
+              "E04-12.turbine"
+            ]
+          },
+          {
+            "id": "e04-12.exercise.3",
+            "prompt": "Choose an engine for each task and give reasons: (a) a passenger aircraft, (b) a cargo ship, (c) a power station that must start within minutes.",
+            "hints": [
+              "Think of weight, fuel and time.",
+              "Which engine has the best efficiency at a low speed?"
+            ],
+            "solution": "(a) Gas turbine: much power for its weight. (b) Large slow diesel engine: the lowest use of fuel, and weight hardly matters. (c) Gas turbine: it starts fast, while a steam station needs hours. If it runs all the time, a combined cycle is better. Mastery: three sensible choices with reasons.",
+            "outcome_ids": [
+              "E04-12.compare"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-12.recall.1",
+            "prompt": "What is the compression ratio?",
+            "answer": "The largest volume of the cylinder divided by the smallest one.",
+            "outcome_ids": [
+              "E04-12.piston"
+            ]
+          },
+          {
+            "id": "e04-12.recall.2",
+            "prompt": "How does the heat go in: in the Otto cycle and in the diesel cycle?",
+            "answer": "At constant volume in the Otto cycle, at constant pressure in the diesel cycle.",
+            "outcome_ids": [
+              "E04-12.piston"
+            ]
+          },
+          {
+            "id": "e04-12.recall.3",
+            "prompt": "What limits the compression ratio of a petrol engine?",
+            "answer": "Knocking: the mixture would burn too early.",
+            "outcome_ids": [
+              "E04-12.piston"
+            ]
+          },
+          {
+            "id": "e04-12.recall.4",
+            "prompt": "Name the steps of the ideal Brayton cycle.",
+            "answer": "Isentropic compression, heat at constant pressure, isentropic expansion, cooling at constant pressure.",
+            "outcome_ids": [
+              "E04-12.turbine"
+            ]
+          },
+          {
+            "id": "e04-12.recall.5",
+            "prompt": "Why does the compressor matter so much in a gas turbine?",
+            "answer": "It takes about half of the turbine work.",
+            "outcome_ids": [
+              "E04-12.turbine",
+              "E04-12.compare"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a car engine gets hot although we want work and not heat. Mastery: the second law, heat in the exhaust and the cooling water, the ideal limit by the compression ratio, and one real loss.",
+        "limitations": "Air as an ideal gas with constant specific heats; heat from outside replaces the burning.",
+        "connection_ids": [
+          "edge.308",
+          "edge.309",
+          "edge.310",
+          "edge.311",
+          "edge.312",
+          "edge.313",
+          "edge.314",
+          "edge.315"
+        ]
+      }
+    },
+    {
+      "id": "E04-13",
+      "title": "Refrigeration and heat pumps",
+      "prerequisites": [
+        "E04-09"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "refrigeration.vapour-compression",
+        "refrigeration.cop",
+        "refrigeration.refrigerant"
+      ],
+      "revisited_concepts": [
+        "secondlaw.heat-pump",
+        "phase.saturation",
+        "flow.devices"
+      ],
+      "source_ids": [
+        "urieli-refrigeration",
+        "thermo-second-law",
+        "thermo-phase",
+        "thermo-devices"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-13.cycle",
+          "action": "Describe the vapour-compression cycle.",
+          "level": "explain",
+          "evidence_task": "Explain each step with pressure, temperature and state.",
+          "concept_ids": [
+            "refrigeration.vapour-compression",
+            "refrigeration.refrigerant"
+          ]
+        },
+        {
+          "id": "E04-13.cop",
+          "action": "Calculate heats, work and COP.",
+          "level": "apply",
+          "evidence_task": "Solve one cycle from enthalpies.",
+          "concept_ids": [
+            "refrigeration.cop"
+          ]
+        },
+        {
+          "id": "E04-13.use",
+          "action": "Judge the use of refrigerators and heat pumps.",
+          "level": "critique",
+          "evidence_task": "Give reasons for three measures that save electric energy.",
+          "concept_ids": [
+            "refrigeration.cop",
+            "refrigeration.vapour-compression"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "I. Urieli, Engineering Thermodynamics, chapter 4c; Yan, §6.2; R134a values calculated with CoolProp; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Cycles with several stages, absorption machines and cooling with gases are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can a machine move heat from a cold freezer into a warm kitchen?",
+        "explanation_ref": "src/lessons/e04-13.mdx",
+        "visual_model": "Interactive p–h diagram with a changing evaporator temperature.",
+        "equations_and_assumptions": "COP = (h₁ − h₄)/(h₂ − h₁) for a refrigerator, one more for a heat pump.",
+        "worked_example": "A freezer that removes 150 W needs 69 W of electric power.",
+        "exercises": [
+          {
+            "id": "e04-13.exercise.1",
+            "prompt": "A heat pump works with these enthalpies: 400 kJ/kg before and 440 kJ/kg after the compressor, 260 kJ/kg before the valve. The house needs 9 kW. Find the COP, the refrigerant flow, the electric power and the heat from outside.",
+            "hints": [
+              "The condenser gives h₂ − h₃.",
+              "Use the balance for the check."
+            ],
+            "solution": "Condenser: 180 kJ/kg. Work: 40 kJ/kg. COP = 4.5. Flow: 9/180 = 0.05 kg/s. Power: 2 kW. From outside: 0.05 × 140 = 7 kW. Check: 7 + 2 = 9. Mastery: COP for the warm side, flow, both powers and the check.",
+            "outcome_ids": [
+              "E04-13.cop"
+            ]
+          },
+          {
+            "id": "e04-13.exercise.2",
+            "prompt": "Follow the refrigerant of a freezer once around the cycle. Say for each of the four parts: Is the pressure high or low? Is it warmer or colder than what surrounds it? Is it liquid or vapour?",
+            "hints": [
+              "Start behind the compressor.",
+              "Heat always flows by itself from hot to cold."
+            ],
+            "solution": "Condenser: high pressure, warmer than the kitchen, from vapour to liquid. Valve: from high to low pressure, it gets very cold, a small part evaporates. Evaporator: low pressure, colder than the inside, from mixture to vapour. Compressor: from low to high pressure, hot vapour. Mastery: right states at all four parts and both temperature differences.",
+            "outcome_ids": [
+              "E04-13.cycle"
+            ]
+          },
+          {
+            "id": "e04-13.exercise.3",
+            "prompt": "Give a reason with the second law for each piece of advice: (a) Choose floor heating for a heat pump. (b) Remove dust from the condenser of your refrigerator. (c) Let hot food cool down before you put it in.",
+            "hints": [
+              "What happens to the two temperatures?",
+              "The third one is about the amount of heat."
+            ],
+            "solution": "(a) Large surfaces need less hot water, so the condensing temperature is lower and the COP higher. (b) Dust hinders the heat flow, so the condenser must get hotter and the COP falls. (c) The food gives its first heat to the kitchen for free, so the machine moves less heat. Mastery: three right reasons with temperature or amount of heat.",
+            "outcome_ids": [
+              "E04-13.use"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-13.recall.1",
+            "prompt": "Name the four parts in the order of the flow.",
+            "answer": "Compressor, condenser, throttle valve, evaporator.",
+            "outcome_ids": [
+              "E04-13.cycle"
+            ]
+          },
+          {
+            "id": "e04-13.recall.2",
+            "prompt": "What stays constant in the valve?",
+            "answer": "The enthalpy.",
+            "outcome_ids": [
+              "E04-13.cycle"
+            ]
+          },
+          {
+            "id": "e04-13.recall.3",
+            "prompt": "What is the COP of a refrigerator in enthalpies?",
+            "answer": "(h₁ − h₄)/(h₂ − h₁).",
+            "outcome_ids": [
+              "E04-13.cop"
+            ]
+          },
+          {
+            "id": "e04-13.recall.4",
+            "prompt": "How are the COP of a heat pump and of a refrigerator connected?",
+            "answer": "The value for the heat pump is larger by 1.",
+            "outcome_ids": [
+              "E04-13.cop"
+            ]
+          },
+          {
+            "id": "e04-13.recall.5",
+            "prompt": "What raises the COP?",
+            "answer": "A smaller difference between the two temperatures.",
+            "outcome_ids": [
+              "E04-13.use"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how a heat pump can heat a house with air of −5 °C. Mastery: the colder evaporator, boiling at low pressure, the compressor, the condenser that is hotter than the room, and the energy balance.",
+        "limitations": "Steady operation, one compressor and no pressure loss in the pipes.",
+        "connection_ids": [
+          "edge.316",
+          "edge.317",
+          "edge.318",
+          "edge.319",
+          "edge.320"
+        ]
+      }
+    },
+    {
+      "id": "E04-14",
+      "title": "Mixtures and psychrometrics",
+      "prerequisites": [
+        "E04-02",
+        "E04-05"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "moistair.partial-pressure",
+        "moistair.relative-humidity",
+        "moistair.humidity-ratio",
+        "moistair.dew-point"
+      ],
+      "revisited_concepts": [
+        "thermo.ideal-gas",
+        "phase.saturation"
+      ],
+      "source_ids": [
+        "urieli-moist-air",
+        "urieli-chart",
+        "thermo-ideal-gas",
+        "thermo-phase"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-14.mixture",
+          "action": "Calculate with mixtures of ideal gases.",
+          "level": "apply",
+          "evidence_task": "Find partial pressures and the molar mass of one mixture.",
+          "concept_ids": [
+            "moistair.partial-pressure"
+          ]
+        },
+        {
+          "id": "E04-14.moist",
+          "action": "Describe moist air with the right numbers.",
+          "level": "apply",
+          "evidence_task": "Find both kinds of humidity and the dew point from measured values.",
+          "concept_ids": [
+            "moistair.relative-humidity",
+            "moistair.humidity-ratio",
+            "moistair.dew-point"
+          ]
+        },
+        {
+          "id": "E04-14.process",
+          "action": "Follow the processes of air conditioning.",
+          "level": "explain",
+          "evidence_task": "Explain what heating, cooling and wetting do to the air.",
+          "concept_ids": [
+            "moistair.humidity-ratio",
+            "moistair.dew-point"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "I. Urieli, Engineering Thermodynamics, chapters 10a and 10b; saturation pressures calculated with IAPWS-IF97; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Real-gas mixtures, burning and the design of cooling towers are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why do your glasses fog up when you come in from the cold?",
+        "explanation_ref": "src/lessons/e04-14.mdx",
+        "visual_model": "Interactive psychrometric chart in which moist air is cooled.",
+        "equations_and_assumptions": "p = Σp_i. φ = p_v/p_g(T). ω = 0.622 p_v/(p − p_v).",
+        "worked_example": "Cooling 0.5 kg/s of moist air to 12 °C takes 18.6 kW, about half of it for condensing water.",
+        "exercises": [
+          {
+            "id": "e04-14.exercise.1",
+            "prompt": "A diver breathes a mixture of 32% oxygen and 68% nitrogen (shares of the molecules). At which total pressure does the oxygen reach a partial pressure of 140 kPa? Find the molar mass of the mixture (32 and 28 kg/kmol).",
+            "hints": [
+              "p_i = y_i·p.",
+              "The molar mass is an average over the molecules."
+            ],
+            "solution": "p = 140/0.32 = 438 kPa, reached at a depth of about 34 m. M = 0.32 × 32 + 0.68 × 28 = 29.3 kg/kmol. Mastery: the pressure, the average and the use of molecule shares.",
+            "outcome_ids": [
+              "E04-14.mixture"
+            ]
+          },
+          {
+            "id": "e04-14.exercise.2",
+            "prompt": "A room has 22 °C and a relative humidity of 50%. The total pressure is 101.3 kPa. The saturation pressure is 2.65 kPa at 22 °C and 1.31 kPa at 11 °C. Find the vapour pressure and the humidity ratio. Will a window pane of 8 °C get wet?",
+            "hints": [
+              "p_v = φ·p_g.",
+              "Where does p_v equal the saturation pressure?"
+            ],
+            "solution": "p_v = 1.32 kPa. ω = 0.622 × 1.32/99.98 = 8.2 g/kg. The dew point is about 11 °C. The pane is colder, so it gets wet. Mastery: vapour pressure, ratio with its unit, the dew point and the decision.",
+            "outcome_ids": [
+              "E04-14.moist",
+              "E04-14.process"
+            ]
+          },
+          {
+            "id": "e04-14.exercise.3",
+            "prompt": "In winter, you open the window for five minutes. The humid air of the room is replaced by cold air. After that, the room is dry again, although it was raining outside. Explain this with ω and φ.",
+            "hints": [
+              "How much water can cold air hold?",
+              "What does heating change?"
+            ],
+            "solution": "Cold air of 5 °C holds at most 5.4 g/kg, even in the rain at φ = 100%. In the room it warms up to 20 °C. ω stays at 5.4 g/kg, but the limit is now 14.8 g/kg, so φ falls to about 37%. Mastery: the difference between φ and ω, constant ω and the fall of φ.",
+            "outcome_ids": [
+              "E04-14.process",
+              "E04-14.moist"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-14.recall.1",
+            "prompt": "What is a partial pressure?",
+            "answer": "The pressure that a gas would have alone in the whole volume.",
+            "outcome_ids": [
+              "E04-14.mixture"
+            ]
+          },
+          {
+            "id": "e04-14.recall.2",
+            "prompt": "What is the relative humidity?",
+            "answer": "The vapour pressure divided by the saturation pressure at the same temperature.",
+            "outcome_ids": [
+              "E04-14.moist"
+            ]
+          },
+          {
+            "id": "e04-14.recall.3",
+            "prompt": "What is the humidity ratio?",
+            "answer": "The mass of vapour per mass of dry air.",
+            "outcome_ids": [
+              "E04-14.moist"
+            ]
+          },
+          {
+            "id": "e04-14.recall.4",
+            "prompt": "What is the dew point?",
+            "answer": "The temperature at which cooled air starts to lose water.",
+            "outcome_ids": [
+              "E04-14.moist"
+            ]
+          },
+          {
+            "id": "e04-14.recall.5",
+            "prompt": "What does simple heating do to ω and φ?",
+            "answer": "ω stays the same and φ falls.",
+            "outcome_ids": [
+              "E04-14.process"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why sweating cools you well in the desert but badly in a rain forest. Mastery: heat of evaporation, relative humidity, the wet-bulb temperature, and what wind changes.",
+        "limitations": "Air and vapour as ideal gases near normal pressure.",
+        "connection_ids": [
+          "edge.321",
+          "edge.322",
+          "edge.323",
+          "edge.324",
+          "edge.325"
+        ]
+      }
     }
   ]
 }

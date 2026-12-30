@@ -499,6 +499,60 @@ function hsTurbine(p){
  return {svg,label:'An enthalpy–entropy diagram. Steam expands from 6 MPa to 10 kPa. A dashed vertical line is the perfect expansion, a coloured line leads to the real end state.',rows:[['Work',num(h1-h,0)+' kJ/kg'],['Entropy generated',num(s-s1)+' kJ/(kg·K)'],['Quality at the end',num(x)]],text:p===100?'The perfect turbine. The line is vertical, but 17% of the outlet flow is water.':`The turbine loses ${num(h-hs,0)} kJ/kg of work. The steam takes this energy with it, so it leaves drier.`};
 }
 
+function usefulWater(t){
+ const T0=293.15,T=t+273.15,e=4.18*(t-20),x=4.18*((T-T0)-T0*Math.log(T/T0)),k=.55,y=214;
+ let svg=`<rect x="36" y="70" width="120" height="${y-70}" rx="8" fill="none" stroke="var(--ink)" stroke-width="4"/><rect x="40" y="98" width="112" height="${y-102}" rx="5" fill="var(--${t>20?'warm':'accent'})" fill-opacity="${(.15+Math.abs(t-20)/110).toFixed(2)}"/>`+text(96,160,num(t)+' °C')+text(96,52,'1 kg of water')+text(96,240,'room 20 °C');
+ svg+=line(210,y,430,y,'var(--ink)',1.5);
+ const bar=(px,v,c,n)=>`<rect x="${px}" y="${(v>0?y-v*k:y).toFixed(1)}" width="60" height="${Math.abs(v*k).toFixed(1)}" fill="var(--${c})"/>`+text(px+30,v<0?(y-8):(y-v*k-8).toFixed(1),num(v,0))+(n==='exergy'||v>=0?text(px+30,y+18,n):text(px+30,(y-v*k+16).toFixed(1),n));
+ svg+=bar(236,e,'accent','heat')+bar(344,x,'warm','exergy')+text(320,18,'in kJ, compared with 20 °C');
+ return {svg,label:'A bath of water in a room of 20 °C. Two bars compare the heat that the water can give with its exergy.',rows:[['Heat it can give',num(e,0)+' kJ'],['Exergy',num(x,1)+' kJ'],['Share',t===20?'none':t<20?'not defined':num(x/e*100,0)+'%']],text:t===20?'Water at room temperature can drive nothing. This is the dead state.':t<20?'Colder than the room: it can only take up heat. But an engine between room and water could still give work.':t===100?'Even boiling water could turn only about an eighth of its heat into work.':'Most of this heat cannot become work. Near room temperature, almost nothing can.'};
+}
+
+// 1 MPa steps: pressure, boiling temperature, entropies (liquid, vapour, two superheated points, 500 °C), efficiency in %, outlet quality. IAPWS-IF97.
+const steamCycles=[[2,212,2.45,6.34,6.64,6.98,7.43,33.9,.9],[4,250,2.8,6.07,6.37,6.68,7.09,36.8,.86],[6,276,3.03,5.89,6.19,6.5,6.88,38.4,.83],[8,295,3.21,5.74,6.05,6.36,6.73,39.4,.81],[10,311,3.36,5.62,5.94,6.24,6.6,40.2,.79],[12,325,3.5,5.49,5.84,6.14,6.49,40.8,.78],[14,337,3.62,5.37,5.74,6.05,6.39,41.2,.77],[16,347,3.75,5.25,5.65,5.96,6.3,41.6,.75]];
+const dome=[[20,.3,8.67],[60,.83,7.91],[100,1.31,7.35],[150,1.84,6.84],[200,2.33,6.43],[250,2.79,6.07],[300,3.25,5.71],[340,3.66,5.34],[360,3.92,5.05],[370,4.11,4.8]];
+function rankine(p){
+ const [,Tb,sf,sg,sa,sb,s3,eta,x]=steamCycles.find(c=>c[0]===p),X=s=>60+s*42,Y=T=>240-T*.41;
+ const D=[...dome.map(([T,a])=>[X(a),Y(T)]),[X(4.41),Y(374)],...dome.slice().reverse().map(([T,,b])=>[X(b),Y(T)])],liq=dome.filter(([T])=>T>46&&T<Tb).map(([T,a])=>[X(a),Y(T)]);
+ const L=[[X(.65),Y(46)],...liq,[X(sf),Y(Tb)],[X(sg),Y(Tb)],[X(sa),Y(Tb+(500-Tb)/5)],[X(sb),Y((Tb+500)/2)],[X(s3),Y(500)],[X(s3),Y(46)]];
+ let svg=line(60,240,440,240,'var(--ink)',1.5)+line(60,240,60,20,'var(--ink)',1.5)+text(68,26,'T in °C','start')+text(440,274,'s in kJ/(kg·K)','end');
+ for(const v of [100,200,300,400,500])svg+=text(52,Y(v)+5,v,'end');for(const v of [2,4,6,8])svg+=text(X(v),258,v);
+ svg+=`<path d="${path(D)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(L)}Z" fill="var(--accent)" fill-opacity=".16" stroke="var(--accent)" stroke-width="3.5" stroke-linejoin="round"/>`;
+ svg+=`<circle cx="${X(s3).toFixed(1)}" cy="${Y(500)}" r="6" fill="var(--warm)"/><circle cx="${X(s3).toFixed(1)}" cy="${Y(46).toFixed(1)}" r="6" fill="var(--${x<.88?'warm':'ink'})"/>`+text(X(s3)+12,Y(280),'turbine','start')+text(X(4.1),Y(46)-8,'condenser')+text(X((sf+sg)/2),Y(Tb)+18,'boiling');
+ return {svg,label:'A temperature–entropy diagram of the ideal steam cycle. A dashed dome shows saturated water and steam. The turbine is a vertical line that ends inside the dome.',rows:[['Efficiency',num(eta,1)+'%'],['Quality behind the turbine',num(x)],['Water boils at',Tb+' °C']],text:x>=.88?'The outlet is dry enough, but the efficiency is modest.':p===16?'A good efficiency, but a quarter of the outlet flow is water. Without reheating, this would ruin the blades.':'More pressure, more efficiency. But the end of the turbine line moves deeper into the wet area.'};
+}
+
+function brayton(r){
+ const T1=290,T3=1500,a=r**(1/3.5),T2=T1*a,T4=T3/a,cp=1.005,w=cp*(T3-T2-T4+T1),e=1-1/a,s3=Math.log(T3/T2),X=s=>90+s*170,Y=T=>240-T*.138,iso=(T,s)=>{const o=[];for(let k=0;k<=20;k++)o.push([X(s*k/20),Y(T*Math.exp(s*k/20))]);return o};
+ let svg=line(60,240,440,240,'var(--ink)',1.5)+line(60,240,60,20,'var(--ink)',1.5)+text(68,26,'T in K','start')+text(440,262,'entropy','end');for(const v of [500,1000,1500])svg+=text(52,Y(v)+5,v,'end');
+ svg+=`<path d="${path([...iso(T2,s3),...iso(T1,s3).reverse()])}Z" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)" stroke-width="3.5" stroke-linejoin="round"/>`;
+ const P=[[X(0),Y(T1),-14,6,'1'],[X(0),Y(T2),-14,2,'2'],[X(s3),Y(T3),14,-2,'3'],[X(s3),Y(T4),14,10,'4']];for(const [x,y,dx,dy,t] of P)svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="var(--ink)"/>`+text((x+dx).toFixed(1),(y+dy).toFixed(1),t);
+ return {svg,label:'A temperature–entropy diagram of the ideal gas turbine cycle with four corners. The area inside is the net work.',rows:[['Efficiency',num(e*100,0)+'%'],['Net work',num(w,0)+' kJ/kg'],['Behind the compressor',num(T2,0)+' K']],text:r===18?'The area, and so the net work, is largest near here.':r<18?'The area still grows with the pressure ratio. So do work and efficiency.':'The efficiency still grows, but the area gets thinner. The machine gives less work per kilogram.'};
+}
+
+// R134a with condensing at 40 °C: evaporating temperature, pressure in kPa, h1, h2 behind a perfect compressor. CoolProp.
+const coolCycles=[[-30,84.4,380.3,432.3],[-25,106.4,383.4,430.6],[-20,132.7,386.6,429],[-15,163.9,389.6,427.7],[-10,200.6,392.7,426.5],[-5,243.3,395.7,425.4],[0,292.8,398.6,424.5],[5,349.7,401.5,423.7],[10,414.6,404.3,422.9]];
+const coolDome=[[148,374,51],[161,380,84],[174,387,133],[187,393,201],[200,399,293],[214,404,415],[227,410,572],[242,415,770],[256,419,1017],[272,423,1318],[288,427,1682],[304,429,2117],[322,429,2633],[343,425,3244],[361,417,3739]];
+function fridge(t){
+ const [,p,h1,h2]=coolCycles.find(c=>c[0]===t),h3=256.4,q=h1-h3,w=h2-h1,X=h=>60+(h-140)*1.22,Y=v=>240-Math.log10(v/50)*112,D=[...coolDome.map(([a,,v])=>[X(a),Y(v)]),[X(390),Y(4059)],...coolDome.slice().reverse().map(([,b,v])=>[X(b),Y(v)])];
+ let svg=line(60,240,440,240,'var(--ink)',1.5)+line(60,240,60,20,'var(--ink)',1.5)+text(68,22,'p in kPa','start')+text(440,274,'h in kJ/kg','end');for(const v of [100,300,1000,3000])svg+=text(52,(Y(v)+5).toFixed(1),v,'end');for(const v of [200,300,400])svg+=text(X(v),258,v);
+ svg+=`<path d="${path(D)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/>`+line(X(h3),Y(p),X(h1),Y(p),'var(--accent)',5)+line(X(h1),Y(p),X(h2),Y(1017),'var(--ink)',4)+line(X(h2),Y(1017),X(h3),Y(1017),'var(--warm)',5)+line(X(h3),Y(1017),X(h3),Y(p),'var(--muted)',4);
+ svg+=text(X(330),Y(1017)-9,'condenser')+text(X(330),(Y(p)+18).toFixed(1),'evaporator')+text(X(h3)+9,((Y(1017)+Y(p))/2+5).toFixed(1),'valve','start');
+ return {svg,label:'A pressure–enthalpy diagram of a refrigerator. A dashed dome shows saturated refrigerant. The cycle is a loop of evaporator, compressor, condenser and valve.',rows:[['Heat from the inside',num(q,0)+' kJ/kg'],['Work of a perfect compressor',num(w,0)+' kJ/kg'],['COP',num(q/w,1)]],text:t===-30?'Deep cold is expensive. The compressor must lift the pressure to twelve times its value.':t===10?'A small lift, as in an air conditioner. Little work moves much heat.':'The warmer the evaporator, the flatter the loop and the less work it needs.'};
+}
+
+const satP=t=>.6112*Math.exp(17.62*t/(243.12+t)),satW=t=>622*satP(t)/(101.325-satP(t));
+function moist(t){
+ const pv=.6*satP(30),w0=622*pv/(101.325-pv),wet=satW(t)<w0,w=wet?satW(t):w0,phi=wet?100:pv/satP(t)*100,X=v=>60+v*9.4,Y=v=>236-v*6.6,c=[];for(let v=0;v<=32;v+=1)c.push([X(v),Y(satW(v))]);
+ let dew=0;while(satW(dew)<w0)dew+=.1;
+ let svg=line(60,236,440,236,'var(--ink)',1.5)+line(440,236,440,20,'var(--ink)',1.5)+text(60,22,'Water in g per kg of dry air','start')+text(430,272,'Temperature in °C','end')+text(X(27)-36,Y(satW(27)),'100%','end');for(const v of [0,10,20,30,40])svg+=text(X(v),254,v);
+ for(const v of [5,10,15,20,25])svg+=text(436,Y(v)+5,v,'end');
+ svg+=`<path d="${path(c)}" fill="none" stroke="var(--accent)" stroke-width="3.5"/>`;
+ const P=[[X(30),Y(w0)]];if(wet){for(let v=dew;v>t;v-=.5)P.push([X(v),Y(satW(v))])}P.push([X(t),Y(w)]);
+ svg+=`<path d="${path(P)}" fill="none" stroke="var(--warm)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(30)}" cy="${Y(w0).toFixed(1)}" r="5" fill="var(--ink)"/>`+text(X(30)+8,(Y(w0)+20).toFixed(1),'start')+`<circle cx="${X(t).toFixed(1)}" cy="${Y(w).toFixed(1)}" r="8" fill="var(--warm)" stroke="var(--ink)" stroke-width="1.5"/>`;
+ return {svg,label:'A psychrometric chart. Temperature runs to the right, the amount of water runs upwards, and a curve marks full air. A thick line shows the path of the air as it is cooled or heated.',rows:[['Relative humidity',num(phi,0)+'%'],['Humidity ratio',num(w,1)+' g/kg'],['Water dripped off',num(w0-w,1)+' g/kg']],text:t===30?'The start: 30 °C and 60%.':wet?'Below the dew point of 21 °C. The air stays full and loses water.':t>30?'Heating. The water stays in the air, but the relative humidity falls.':'Cooling without dripping. The relative humidity rises.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -543,6 +597,11 @@ export const figures={
  'E04-06':{title:'Turn up the fan of a hair dryer',control:'Air flow',min:10,max:40,step:5,start:20,unit:'g/s',draw:dryer},
  'E04-07':{title:'A perfect engine and its limit',control:'Hot side',min:300,max:1500,step:100,start:900,unit:'K',draw:engine},
  'E04-08':{title:'Let heat flow and count entropy',control:'Colder body',min:200,max:600,step:50,start:400,unit:'K',draw:heatFlow},
- 'E04-09':{title:'A perfect and a real turbine',control:'Isentropic efficiency',min:70,max:100,step:5,start:85,unit:'%',draw:hsTurbine}
+ 'E04-09':{title:'A perfect and a real turbine',control:'Isentropic efficiency',min:70,max:100,step:5,start:85,unit:'%',draw:hsTurbine},
+ 'E04-10':{title:'Heat is not the same as useful energy',control:'Water temperature',min:0,max:100,step:10,start:60,unit:'°C',draw:usefulWater},
+ 'E04-11':{title:'Raise the boiler pressure',control:'Boiler pressure',min:2,max:16,step:2,start:6,unit:'MPa',draw:rankine},
+ 'E04-12':{title:'Which pressure ratio is best?',control:'Pressure ratio',min:2,max:40,step:2,start:10,unit:'',draw:brayton},
+ 'E04-13':{title:'How cold must it be?',control:'Evaporator temperature',min:-30,max:10,step:5,start:-20,unit:'°C',draw:fridge},
+ 'E04-14':{title:'Cool down moist air',control:'Air temperature',min:8,max:40,step:2,start:26,unit:'°C',draw:moist}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');
