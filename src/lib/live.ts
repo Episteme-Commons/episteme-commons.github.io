@@ -14,8 +14,8 @@ const once=(host:HTMLElement,act:()=>void)=>{const o=new IntersectionObserver(e=
 // A slider that puts the load on. The figure moves once by itself, unless the reader asked for less motion.
 export function addLoad(host:HTMLElement,v:View){
  const s:any=scene(v.figure);if(!s?.load)return;
- const stage=host.firstElementChild!.parentElement!.querySelector('svg')!,still=stage.innerHTML,row=el('label','q-load'),input=el('input') as HTMLInputElement,wave=v.figure.draw==='cycle';
- input.type='range';input.min='0';input.max='100';input.value='0';input.dataset.load='';row.append(el('span','',wave?'Follow the time':'Put the load on'),input);
+ const stage=host.firstElementChild!.parentElement!.querySelector('svg')!,still=stage.innerHTML,row=el('label','q-load'),input=el('input') as HTMLInputElement,wave=v.figure.draw==='cycle'||!!s.follow;
+ input.type='range';input.min='0';input.max='100';input.value='0';input.dataset.load='';row.append(el('span','',s.follow??(wave?'Follow the time':'Put the load on')),input);
  const show=(u:number)=>{stage.innerHTML=u>0?s.load(u):still};let stop=()=>{};
  input.addEventListener('input',()=>{stop();show(Number(input.value)/100)});
  host.append(row);if(!wave)host.append(el('p','q-scale','The movement is drawn much larger than it is.'));
@@ -23,7 +23,7 @@ export function addLoad(host:HTMLElement,v:View){
 }
 // The answer is set by dragging on the figure or with the sliders below it.
 export function addAct(host:HTMLElement,v:View,answer:Answer,change:(a:Answer)=>void){
- const act=v.act,many=act.kind==='sketch',points:any[]=many?act.points:[act],[min,max]=[act.min,act.max];
+ const act=v.act,many=act.kind==='sketch',points:any[]=many?act.points:[act],min=act.min,max=act.kind==='place'?Math.min(act.max,Number(v.figure.args.L)):act.max;
  const values:number[]=answer===null?points.map(()=>many?0:act.kind==='turn'?0:(min+max)/2):String(answer).split(';').map(Number);
  const draw=()=>acting(v.figure,act,many?values:values[0]) as any,first=draw();
  host.innerHTML=frame(first.svg,first.size,first.label);const svg=host.querySelector('svg')!;svg.classList.add('q-act');

@@ -18,6 +18,9 @@ const bare=t=>String(t).replace(/^[-−]/,'');
 const pathOf=(pts,c,w=2.5,extra='')=>`<path d="M${pts.map(([x,y])=>n(x)+' '+n(y)).join('L')}" stroke="${c}" stroke-width="${w}" fill="none" ${extra}/>`;
 
 export const pen={line,arrow,both,curl,twist,box,text,pathOf,n,INK,BLUE,WARM,MUTED,dash};
+// Places of the truss joints on the figure, in one scale for both directions.
+export const trussPlan=nodes=>{const N=nodes.split(' / ').map(p=>p.split(' ').map(Number)),X=N.map(p=>p[0]),Y=N.map(p=>p[1]),x0=Math.min(...X),y1=Math.max(...Y),k=Math.min(280/(Math.max(...X)-x0),170/(y1-Math.min(...Y))),pad=60+(280-k*(Math.max(...X)-x0))/2;
+ return {N,at:i=>[pad+(N[i][0]-x0)*k,58+(y1-N[i][1])*k],hi:58,list:t=>String(t).split(',').map(x=>x.trim()).filter(Boolean)}};
 const draws={
  // A round shaft. parts: "label|height|length / …"; torques: "position|label|1 or -1 / …"; wall marks at the ends.
  shaft({parts,torques='',left='',right=''}){
@@ -87,6 +90,20 @@ const draws={
   if(su!==undefined)s+=line(50,48,220,48,MUTED,1.2,dash)+text(228,40,su,'start');
   if(back!==undefined)s+=line(180,51,126,200,WARM,2.5,dash)+text(134,192,back,'start',WARM);
   return {svg:s,size:[360,230],label:'A curve of stress against strain that rises steeply, bends at yield and ends at fracture'}},
+ // A truss. nodes: "x y / …" in metres, bars: "0-1,1-2", sup: "0:hinge,3:roller,4:rollerx", P: "2:down:10 kN", dim: "0-1:2 m" along the base, tall: "0-2:3 m", mark: "1-2:F". Nodes are named A, B, C …
+ truss({nodes,bars,sup='',P='',dim='',tall='',mark='',names='1'}){
+  const {at,N,list,hi}=trussPlan(nodes),low=Math.max(...N.map((_,i)=>at(i)[1])),b=list(bars).map(t=>t.split('-').map(Number)),marked=Object.fromEntries(list(mark).map(t=>{const i=t.indexOf(':');return [t.slice(0,i),t.slice(i+1)]}));let s='';
+  for(const [i,j] of b){const m=marked[i+'-'+j];s+=line(...at(i),...at(j),m===undefined?BLUE:WARM,m===undefined?4:5);if(m){const [p,q]=[at(i),at(j)],l=Math.hypot(q[0]-p[0],q[1]-p[1]);s+=text((p[0]+q[0])/2+13*(q[1]-p[1])/l*(q[1]>p[1]?-1:1)*-1,(p[1]+q[1])/2-9*Math.abs(q[0]-p[0])/l+4,m,'middle',WARM)}}
+  for(const t of list(sup)){const [i,k]=t.split(':'),[x,y]=at(+i);if(k==='rollerx')s+=`<path d="M${n(x-6)} ${n(y)}l-16 -10v20Z" fill="${INK}" fill-opacity=".65"/>`+line(x-31,y-18,x-31,y+18,INK,3)+`<circle cx="${n(x-26)}" cy="${n(y-6)}" r="3.5" fill="${INK}"/><circle cx="${n(x-26)}" cy="${n(y+6)}" r="3.5" fill="${INK}"/>`;
+   else if(k==='top')s+=`<path d="M${n(x)} ${n(y-5)}l-11 -17h22Z" fill="${INK}" fill-opacity=".65"/>`+line(x-17,y-23,x+17,y-23,INK,3);
+   else if(k==='wall')s+=`<path d="M${n(x-5)} ${n(y)}l-17 -11v22Z" fill="${INK}" fill-opacity=".65"/>`+line(x-23,y-18,x-23,y+18,INK,3);
+   else s+=`<path d="M${n(x)} ${n(y+5)}l-11 17h22Z" fill="${INK}" fill-opacity=".65"/>`+(k==='roller'?`<circle cx="${n(x-6)}" cy="${n(y+26)}" r="4" fill="${INK}"/><circle cx="${n(x+6)}" cy="${n(y+26)}" r="4" fill="${INK}"/>`:line(x-15,y+24,x+15,y+24,INK,2))}
+  N.forEach((_,i)=>{const [x,y]=at(i);s+=`<circle cx="${n(x)}" cy="${n(y)}" r="5" fill="var(--paper)" stroke="${INK}" stroke-width="2"/>`+(names==='1'?text(x+(y<=hi+1?(/(^|,)\d:top/.test(sup)?16:0):y>=low-1?15:10),y+(y<=hi+1?-12:y>=low-1?20:-8),String.fromCharCode(65+i),y<=hi+1?'middle':'start'):'')});
+  for(const t of list(P)){const [i,d,l]=t.split(':'),[x,y]=at(+i),[u,v]={down:[0,1],up:[0,-1],right:[1,0],left:[-1,0]}[d];s+=arrow(x+u*7,y+v*7,x+u*46,y+v*46,WARM)+text(x+u*46+(v?8:0),y+v*46+(v?0:-9),l,v?'start':'middle',WARM)}
+  const base=low+80;
+  for(const t of list(dim)){const i=t.indexOf(':'),[a,c]=t.slice(0,i).split('-').map(k=>at(+k)[0]);s+=both(a,base,c,base)+text((a+c)/2,base+18,t.slice(i+1))}
+  for(const t of list(tall)){const i=t.indexOf(':'),[a,c]=t.slice(0,i).split('-').map(k=>at(+k)[1]);s+=both(362,a,362,c)+text(368,(a+c)/2+5,t.slice(i+1),'start')}
+  return {svg:s,size:[420,Math.ceil(base+28)],label:'A truss of straight bars with '+N.length+' joints and the bars '+b.map(([i,j])=>String.fromCharCode(65+i,65+j)).join(', ')}},
  // A bar with a slanted joint.
  scarf({a,P}){
   return {svg:box(70,60,220,50)+line(140,110,226,60,WARM,4)+arrow(294,85,340,85)+arrow(66,85,20,85)+text(318,72,P)+text(176,104,a,'start')+text(180,138,'joint','middle',WARM),size:[360,150],label:'A bar with a slanted joint, pulled at both ends'}},
@@ -193,7 +210,7 @@ export function drawing({draw,args={}}){
  const read=new Set(),d=draws[draw](new Proxy(plain,{get:(o,k)=>{read.add(k);return o[k]}})),lost=Object.keys(args).find(k=>!read.has(k));
  if(lost)throw new Error(`Drawing ${draw} has no option ${lost}`);
  // Drawings that are described by lists of positions name the texts that they show.
- const labels=['steps','beam','vm','section','shaft','parallel'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
+ const labels=['steps','beam','vm','section','shaft','parallel','truss'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
  const label=d.label+(labels.length?'. Labels: '+labels.join(', ')+'.':'.');
  return `<svg viewBox="0 0 ${d.size[0]} ${d.size[1]}" role="img" aria-label="${esc(label)}" class="drawing" style="max-width:${d.size[0]*1.15}px">${d.svg}</svg>`;
 }
