@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ModelFigure from '../components/ModelFigure.astro';
 import Plate from '../components/Plate.astro';
-import {pilotLessons,lessonHref} from '../lib/curriculum';
+import {pilotLessons,moduleTitles,lessonHref} from '../lib/curriculum';
 const questions=[
  'Two sensors disagree. Is the centre of the plate really hotter, or does one sensor read high?',
  'A probe displays 42.6 °C. What does that tell you about the rest of the tank?',
@@ -12,7 +12,12 @@ const questions=[
  'Why does a design that works at one size fail when every length is doubled?',
  'How can you turn a formula around without looking up a new one?',
  'When do two facts fix an answer, and when are they not enough?',
- 'How can you tell that an answer is a million times too large?'
+ 'How can you tell that an answer is a million times too large?',
+ 'Why does hot coffee cool fast at first and slowly later?',
+ 'How can you add infinitely many numbers and get a finite answer?',
+ 'How can you find a speed at one instant, when no time passes?',
+ 'What does a speedometer measure, if speed needs a distance and a time?',
+ 'How do you find the best design without testing every size?'
 ];
 const minutes=pilotLessons.reduce((sum,l)=>sum+l.estimated_minutes,0);
 ---
@@ -40,7 +45,7 @@ const minutes=pilotLessons.reduce((sum,l)=>sum+l.estimated_minutes,0);
   <section class="section">
    <div class="section-head"><h2>Study path</h2><span class="small muted">{pilotLessons.length} lessons · {Math.floor(minutes/60)} h {minutes%60} min estimated</span></div>
    {pilotLessons.map((l,i)=><a class="lesson-row" data-id={l.id} data-topic={l.title} data-question={questions[i]} href={lessonHref(l.id)}>
-    <span class="number mono">0{i+1}</span><div><h3>{l.title}</h3><span class="muted small">{i<3?'Scientific reasoning':'Arithmetic & algebra'}</span></div>
+    <span class="number mono">{String(i+1).padStart(2,'0')}</span><div><h3>{l.title}</h3><span class="muted small">{moduleTitles[l.id.slice(0,3)]}</span></div>
     <span class="small timing">{l.estimated_minutes} min</span><span class="arrow" aria-hidden="true">→</span>
    </a>)}
    <p class="small muted bottom">These lessons are previews awaiting independent review. <a href="/curriculum/">See the full curriculum plan</a> or <a href="/atlas/">explore related concepts</a>.</p>
@@ -76,7 +81,7 @@ const minutes=pilotLessons.reduce((sum,l)=>sum+l.estimated_minutes,0);
     const step=localStorage.getItem('episteme.step.'+active.dataset.id);
     button.href=active.href+(start&&['recall','oral','exercises'].includes(step??'')?'#'+step:'');
     button.textContent=start?'Continue lesson →':done?'Start next lesson →':'Start the first lesson →';
-    document.querySelector('#next-meta')!.textContent='Engineering foundations  /  0'+(rows.indexOf(active)+1);
+    document.querySelector('#next-meta')!.textContent='Engineering foundations  /  '+String(rows.indexOf(active)+1).padStart(2,'0');
     if(active!==rows[0])document.querySelector('#next-title')!.textContent=active.dataset.topic!;
     document.querySelector('#next-question')!.textContent=active.dataset.question!;
    }else{

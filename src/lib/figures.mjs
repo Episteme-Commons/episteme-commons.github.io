@@ -64,10 +64,75 @@ function powers(n){
  return {svg,label:'A scale of powers of ten from the size of an atom to the size of the Earth.',rows:[['Power of ten',`10${raise(n)} m`],['Written out',plain(n)+' m'],['Same length',unit]],text:`10${raise(n)} m is ${what}.`};
 }
 
+function decay(n){
+ const left=2**-n,X=(x,o)=>o+x*29,Y=v=>214-v*1.6,L=v=>214-(Math.log10(v))*80;
+ let svg=text(118,22,'Ordinary scale')+text(334,22,'Logarithmic scale');
+ for(const v of [0,25,50,75,100])svg+=line(46,Y(v),191,Y(v))+text(40,Y(v)+4,v,'end');
+ for(const v of [1,10,100])svg+=line(262,L(v),407,L(v))+text(256,L(v)+4,v,'end');
+ for(const o of [46,262])for(let k=0;k<=5;k++)svg+=line(X(k,o),54,X(k,o),214)+text(X(k,o),232,k);
+ const a=[],b=[];for(let x=0;x<=5.001;x+=.1){a.push([X(x,46),Y(100*2**-x)]);b.push([X(x,262),L(100*2**-x)])}
+ svg+=`<path d="${path(a)}" fill="none" stroke="var(--accent)" stroke-width="3"/><path d="${path(b)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+ svg+=`<circle cx="${X(n,46)}" cy="${Y(100*left)}" r="6" fill="var(--warm)" stroke="var(--panel)" stroke-width="2"/><circle cx="${X(n,262)}" cy="${L(100*left)}" r="6" fill="var(--warm)" stroke="var(--panel)" stroke-width="2"/>`+text(226,262,'Number of half-lives');
+ return {svg,label:'The same decay on two scales: a curve on the ordinary scale and a straight line on the logarithmic scale.',rows:[['Left',num(100*left,1)+'%'],['Lost',num(100-100*left,1)+'%'],['As a power','(½)'+(Number.isInteger(n)?raise(n):' to the '+num(n,1))]],
+  text:n===0?'Nothing has decayed yet. Move the slider.':`After ${num(n,1)} half-${n===1?'life':'lives'}, ${num(100*left,1)}% is left. The logarithmic scale shows the same fall as a straight line.`};
+}
+
+const fractions=['1','½','¼','⅛','1/16','1/32','1/64','1/128'];
+function halves(n){
+ const X=v=>40+v*185,colours=['var(--accent)','var(--warm)'];let svg='',at=0;
+ for(let k=0;k<n;k++){const w=2**-k;svg+=`<rect x="${X(at)}" y="92" width="${w*185}" height="62" fill="${colours[k%2]}" stroke="var(--panel)" stroke-width="${k<5?1.5:.4}"/>`;if(k<3)svg+=text(X(at+w/2),84,fractions[k]);at+=w}
+ svg+=line(40,154,410,154,'var(--ink)',1.5)+line(X(2),64,X(2),172,'var(--ink)',1.5,'stroke-dasharray="4 4"');
+ for(const v of [0,.5,1,1.5,2])svg+=line(X(v),154,X(v),162,'var(--ink)',1.5)+text(X(v),180,v);
+ svg+=text(225,216,'Each block is half as long as the one before');
+ const gap=2-at;
+ return {svg,label:'Blocks of length one, one half, one quarter and so on fill the distance from zero towards two.',rows:[['Last term',fractions[n-1]],['Total',num(at,4)],['Gap to 2',num(gap,4)]],text:n===1?'The first block covers half of the distance. Add more terms.':`${n} terms add up to ${num(at,4)}. The gap to 2 is ${num(gap,4)}, the same size as the last term.`};
+}
+
+const steps=[1,.5,.1,.01,.001];
+function approach(i){
+ const h=steps[i],X=x=>60+(x-.5)*112,Y=y=>226-(y-2)*46,f=x=>x+2;let svg='';
+ for(const y of [2,3,4,5,6])svg+=line(60,Y(y),396,Y(y))+text(52,Y(y)+4,y,'end');
+ for(const x of [1,2,3])svg+=line(X(x),Y(6),X(x),Y(2))+text(X(x),246,x);
+ svg+=`<path d="M${X(.5)} ${Y(2.5)}L${X(3.5)} ${Y(5.5)}" stroke="var(--accent)" stroke-width="3"/>`;
+ for(const x of [2-h,2+h])svg+=line(X(x),Y(f(x)),X(x),Y(2),'var(--warm)',1.5,'stroke-dasharray="3 4"')+`<circle cx="${X(x)}" cy="${Y(f(x))}" r="6" fill="var(--warm)"/>`;
+ svg+=`<circle cx="${X(2)}" cy="${Y(4)}" r="7" fill="var(--panel)" stroke="var(--accent)" stroke-width="2.5"/>`+text(228,270,'x');
+ return {svg,label:'A straight line with a hole at x equals 2. Two points on the line approach the hole from both sides.',rows:[['From the left',`f(${num(2-h,3)}) = ${num(f(2-h),3)}`],['From the right',`f(${num(2+h,3)}) = ${num(f(2+h),3)}`],['At x = 2','No value']],text:`At a distance of ${num(h,3)} from 2, the values are ${num(h,3)} away from 4. The open circle has no value, but both sides head for it.`};
+}
+
+const widths=[2,1.5,1,.5,.1,.01];
+function secant(i){
+ const h=widths[i],X=x=>62+x*104,Y=y=>232-y*21,slope=2+h,end=Math.min(3.1,1+9/slope-1/slope);let svg='';
+ for(const y of [0,3,6,9])svg+=line(62,Y(y),390,Y(y))+text(54,Y(y)+4,y,'end');
+ for(const x of [0,1,2,3])svg+=line(X(x),Y(9.5),X(x),Y(0))+text(X(x),250,x);
+ const p=[];for(let x=0;x<=3.08;x+=.05)p.push([X(x),Y(x*x)]);
+ svg+=`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+ const a=1-1/slope;svg+=line(X(a),Y(0),X(end),Y(1+slope*(end-1)),'var(--warm)',2.5);
+ if(h>=.5)svg+=line(X(1),Y(1),X(1+h),Y(1),'var(--ink)',1.5,'stroke-dasharray="3 4"')+line(X(1+h),Y(1),X(1+h),Y((1+h)**2),'var(--ink)',1.5,'stroke-dasharray="3 4"')+text(X(1+h/2),Y(1)+16,'h');
+ for(const x of [1,1+h])svg+=`<circle cx="${X(x)}" cy="${Y(x*x)}" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ svg+=text(226,272,'x');
+ return {svg,label:'The curve x squared with a straight line through two of its points. The points move together as h shrinks.',rows:[['h',num(h)],['Change in f',num((1+h)**2-1,4)],['Slope',num(slope)]],text:`For h = ${num(h)} the slope of the line is ${num((1+h)**2-1,4)}/${num(h)} = ${num(slope)}. As h shrinks, the slope approaches 2.`};
+}
+
+function box(x){
+ const V=v=>v*(12-2*v)**2,D=v=>(12-2*v)*(12-6*v),X=v=>60+v*56,Y=v=>232-v*1.4;let svg='';
+ for(const v of [0,40,80,120])svg+=line(60,Y(v),396,Y(v))+text(52,Y(v)+4,v,'end');
+ for(let k=0;k<=6;k++)svg+=line(X(k),Y(145),X(k),Y(0))+text(X(k),250,k);
+ const p=[];for(let v=0;v<=6.001;v+=.1)p.push([X(v),Y(V(v))]);
+ const s=D(x),d=Math.min(.9,30/Math.max(1,Math.abs(s)));
+ svg+=`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`+line(X(x-d),Y(V(x)-s*d),X(x+d),Y(V(x)+s*d),'var(--warm)',3)+`<circle cx="${X(x)}" cy="${Y(V(x))}" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ svg+=text(228,272,'Cut x (cm)')+text(66,18,'Volume (cm³)','start');
+ return {svg,label:'Volume of the box against the size of the cut, with the tangent at the chosen cut.',rows:[['Base',`${num(12-2*x)} × ${num(12-2*x)} cm`],['Volume',num(V(x),1)+' cm³'],['Slope',num(s,1)+' cm²']],text:Math.abs(s)<1e-9?'The tangent is horizontal. This cut gives the largest box, 128 cm³.':s>0?'The slope is positive, so a larger cut gives more volume.':'The slope is negative, so the cut is already too large.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
  'M01-05':{title:'Does cart A catch cart B?',control:'Speed of cart A',min:1,max:7,step:.5,start:4,unit:'m/s',draw:carts},
- 'M01-06':{title:'Lengths in powers of ten',control:'Exponent',min:-10,max:7,step:1,start:-3,unit:'',draw:powers}
+ 'M01-06':{title:'Lengths in powers of ten',control:'Exponent',min:-10,max:7,step:1,start:-3,unit:'',draw:powers},
+ 'M01-07':{title:'One decay on two scales',control:'Half-lives',min:0,max:5,step:.5,start:1,unit:'',draw:decay},
+ 'M01-08':{title:'Add up 1 + ½ + ¼ + …',control:'Number of terms',min:1,max:8,step:1,start:3,unit:'',draw:halves},
+ 'M03-01':{title:'Move closer to x = 2',control:'Step',min:0,max:4,step:1,start:0,unit:'',draw:approach,shift:1},
+ 'M03-02':{title:'From a secant to the tangent',control:'Step',min:0,max:5,step:1,start:0,unit:'',draw:secant,shift:1},
+ 'M03-03':{title:'Find the best cut for an open box',control:'Cut',min:.5,max:5.5,step:.25,start:1,unit:'cm',draw:box}
 };
-export const shown=(f,v)=>num(v+(f.shift??0),1)+(f.unit?' '+f.unit:'');
+export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?' '+f.unit:'');

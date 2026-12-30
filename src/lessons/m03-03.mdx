@@ -1,0 +1,68 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Do you need the limit every time?
+
+No. Take the limit once for each basic pattern, and then reuse the result. For x³, expand (x + h)³ = x³ + 3x²h + 3xh² + h³. Subtract x³ and divide by h: 3x² + 3xh + h². As h approaches 0, only 3x² is left. In general:
+
+<Math tex={String.raw`\frac{d}{dx}x^{n}=n\,x^{n-1}`} display={true}/>
+
+The exponent comes down as a factor, and the new exponent is one lower. This **power rule** also holds for negative and fractional exponents, wherever the expression is defined.
+
+<Ask id="M03-03.q01" />
+
+Constants keep their place as factors, sums are differentiated term by term, and the derivative of a lone constant is 0.
+
+<Ask id="M03-03.q02" />
+
+### How do you handle products and nested functions?
+
+Think of a rectangle with sides f and g. If both sides grow a little, the area gains two strips: one along each side. The tiny corner piece vanishes in the limit. That is the **product rule**. The quotient rule follows from it.
+
+<Math tex={String.raw`(fg)'=f'g+fg',\qquad\left(\frac{f}{g}\right)'=\frac{f'g-fg'}{g^2}`} display={true}/>
+
+For a function inside a function, use the **chain rule**. If gear A turns 3 times as fast as B, and B turns 2 times as fast as C, then A turns 6 times as fast as C. Rates multiply:
+
+<Math tex={String.raw`\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}`} display={true}/>
+
+For (2x + 1)³, let u = 2x + 1. Then dy/du = 3u² and du/dx = 2, which gives 6(2x + 1)².
+
+Three more results are worth knowing: (eˣ)′ = eˣ, (ln x)′ = 1/x for x above 0, and (sin x)′ = cos x with x in radians. The first explains why e is the natural base: eˣ grows at a rate equal to itself.
+
+<Ask id="M03-03.q03" />
+
+### Why does a best value have slope zero?
+
+If a smooth curve still rises at a point, then a step to the right gives more. If it falls, a step to the left does. So at a maximum inside the range, the slope can only be zero. The same holds for a minimum. Points where f′ is zero or does not exist are called **critical points**.
+
+Cut squares of side x from the corners of a 12 cm sheet and fold up the sides. Find the best x.
+
+<Explore id="M03-03" />
+
+<Ask id="M03-03.q04" />
+
+### Worked engineering example
+
+The figure uses V = x(12 − 2x)², in cm³. Which cut gives the largest box?
+
+1. **Range:** x lies between 0 and 6 cm. At both ends the volume is 0.
+2. **Derivative:** by the product and chain rules, V′ = (12 − 2x)² + x · 2(12 − 2x)(−2) = (12 − 2x)(12 − 6x).
+3. **Critical points:** V′ = 0 at x = 2 and at x = 6.
+4. **Compare:** V(2) = 2 × 8² = 128 cm³. The ends give 0.
+
+So the best cut is 2 cm. The unit of V′ is cm³/cm = cm², which fits a product of two lengths.
+
+### How do you know that you found the right point?
+
+A zero slope is only a candidate. x³ has slope 0 at x = 0, and neither a maximum nor a minimum there. Use one of these checks:
+
+- **Sign of f′:** from plus to minus means a local maximum. From minus to plus means a local minimum.
+- **Sign of f″:** at a point with f′ = 0, a negative f″ means a local maximum, and a positive one a local minimum. If f″ = 0, this test says nothing.
+- **Ends of the range:** the largest or smallest value may sit at an end, where the slope need not be zero.
+
+Finally, ask whether the result is possible. A negative thickness solves some equations, but no one can build it. Close to a smooth optimum the curve is flat, so the nearest standard size usually costs very little.
+
+<Ask id="M03-03.q05" />
+
+For more, read OpenStax Calculus Volume 1, [§3.6 on the chain rule](https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule) and [§4.7 on optimisation](https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems).

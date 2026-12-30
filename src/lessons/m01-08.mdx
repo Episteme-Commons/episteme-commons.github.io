@@ -1,0 +1,70 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What patterns can a list of numbers follow?
+
+A **sequence** is an ordered list of numbers. Two patterns appear again and again:
+
+| Type | Rule | Example | Term number n |
+| --- | --- | --- | --- |
+| Arithmetic | Add the same amount | 4, 7, 10, 13 | a + (n − 1)d |
+| Geometric | Multiply by the same ratio | 4, 12, 36, 108 | a·rⁿ⁻¹ |
+
+Why n − 1 and not n? The first term needs no step. The tenth term lies nine steps after the first. This “fence post” slip is one of the most common errors in counting.
+
+<Ask id="M01-08.q01" />
+
+<Ask id="M01-08.q02" />
+
+### How do you add many terms without adding them all?
+
+A **series** is the sum of a sequence. The symbol Σ is a short way to write it.
+
+For an arithmetic series, pair the first term with the last, the second with the second to last, and so on. Every pair has the same total. So the sum is the number of terms times the average of the first and last term. For 1 to 100 this gives 100 × 50.5 = 5050.
+
+For a geometric series with S = a + ar + ar² + … + arⁿ⁻¹, multiply everything by r and subtract. Almost all terms cancel:
+
+<Math tex={String.raw`S-rS=a-ar^{n}\quad\Rightarrow\quad S=a\,\frac{1-r^{n}}{1-r},\qquad r\neq1`} display={true}/>
+
+### Can infinitely many terms have a finite sum?
+
+Yes, if they shrink fast enough. When r lies between −1 and 1, rⁿ gets as close to zero as you like. The sum then approaches
+
+<Math tex={String.raw`S_\infty=\frac{a}{1-r},\qquad -1<r<1`} display={true}/>
+
+Add the terms of 1 + ½ + ¼ + … below. Each new term covers half of the gap that is left.
+
+<Explore id="M01-08" />
+
+<Ask id="M01-08.q03" />
+
+Small terms alone are not enough. The terms of 1 + ½ + ⅓ + ¼ + … also approach zero, but this sum grows beyond every limit.
+
+### Why can you replace a hard formula with an easy one?
+
+Expand a square: (1 + x)² = 1 + 2x + x². If x = 0.01, the three parts are 1, 0.02 and 0.0001. The last one hardly matters. For small x, and more generally when nx is small as well,
+
+<Math tex={String.raw`(1+x)^{n}\approx1+nx`} display={true}/>
+
+This also works for roots (n = ½) and reciprocals (n = −1). It tells you at a glance how errors spread. If a radius is 1% too large, the area is about 2% too large and the volume about 3%.
+
+<Ask id="M01-08.q04" />
+
+### Worked engineering example
+
+A steel plate of 200 mm × 200 mm is heated by 100 K. Steel expands by about 12 × 10⁻⁶ of its length per kelvin. How much does the area grow?
+
+1. The relative change of length is x = 12 × 10⁻⁶ × 100 = 0.0012.
+2. Both sides grow, so the area grows by about 2x = 0.0024, or 0.24%.
+3. The area is 40 000 mm², so it grows by about 96 mm².
+
+What did we leave out? The part x² = 0.00000144, which is 0.06 mm² here. The uncertainty in the expansion coefficient matters far more.
+
+### When does an approximation fail?
+
+An approximation is a promise with a condition. (1 + x)² ≈ 1 + 2x needs a small x. For x = 0.5 it gives 2 instead of 2.25, an error of 11%. Check the condition every time, and work out the first part you dropped. If that part is small and later parts shrink quickly, the estimate is good.
+
+<Ask id="M01-08.q05" />
+
+For more, read [OpenStax College Algebra §9.4](https://openstax.org/books/college-algebra-2e/pages/9-4-series-and-their-notations) on series. Taylor expansions, which give better approximations for almost any smooth function, follow after calculus.

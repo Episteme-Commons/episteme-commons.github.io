@@ -1,0 +1,66 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why ask about a point you never reach?
+
+What is your speed at exactly 3 o'clock? Speed is distance divided by time, but at one instant no time passes and no distance is covered. The formula gives 0/0. To get around this, take shorter and shorter intervals, and see where the results are heading. That is the idea of a **limit**.
+
+We write
+
+<Math tex={String.raw`\lim_{x\to c}f(x)=L`} display={true}/>
+
+This means: f(x) is as close to L as you like, for all x close enough to c, but different from c. The value at c itself plays no part. The function may even be undefined there.
+
+<Ask id="M03-01.q01" />
+
+### How do you find out where a function is heading?
+
+Take f(x) = (x² − 4)/(x − 2). At x = 2 it gives 0/0, so it has no value. Move closer to 2 from both sides.
+
+<Explore id="M03-01" />
+
+Both sides approach 4. A table or graph like this **suggests** a limit. It does not prove it, because you only see the points you tested.
+
+<Ask id="M03-01.q02" />
+
+Algebra settles the question. For x ≠ 2 you may cancel, because x − 2 is not zero:
+
+<Math tex={String.raw`\frac{x^2-4}{x-2}=\frac{(x-2)(x+2)}{x-2}=x+2`} display={true}/>
+
+So the limit is 2 + 2 = 4. The form 0/0 does not mean “zero” or “no answer”. It means that you have more work to do.
+
+<Ask id="M03-01.q03" />
+
+If the limits of f and g both exist at a point, you may take the limits of sums and products part by part. The same holds for a quotient, provided the limit of the bottom is not zero.
+
+### When is there no limit?
+
+- **The two sides disagree.** A switch that turns on at t = 2 has the limit 0 from the left and 1 from the right. A two-sided limit needs both to agree.
+- **The values grow without bound.** 1/x² does this near zero.
+- **The values never settle.** sin(1/x) swings faster and faster near zero.
+
+You can also let x itself grow. Then 1/x approaches 0. This describes a steady state, such as the final speed of a motor.
+
+### What does it mean for a function to be continuous?
+
+A function is **continuous** at c when the limit exists there, the value f(c) exists, and the two are equal. Loosely, you can draw the graph through the point without lifting the pen. Breaks come in three common kinds: a hole that one value would fill, a jump, and a place where the values grow without bound.
+
+<Ask id="M03-01.q04" />
+
+<Ask id="M03-01.q05" />
+
+Why should an engineer care? A continuous function that goes from −2 to 3 on an interval must be zero somewhere in between. This is the **intermediate value theorem**. Many programs that solve equations rely on it. If the function can jump, the conclusion fails.
+
+### Worked engineering example
+
+A shaft turns with angle θ(t) = 3t², in radians, with t in seconds. How fast does it turn at t = 2 s?
+
+1. The average rate from 2 to 2 + h is (3(2 + h)² − 12)/h.
+2. Expand the top: 12 + 12h + 3h² − 12 = 12h + 3h².
+3. For h ≠ 0, divide by h: 12 + 3h.
+4. Let h approach 0. The rate approaches 12 rad/s.
+
+Check with a number: for h = 0.01 the average is 12.03 rad/s. This limit has a name, the derivative. It is the next lesson.
+
+For more, read OpenStax Calculus Volume 1, [§2.2 on limits](https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function) and [§2.4 on continuity](https://openstax.org/books/calculus-volume-1/pages/2-4-continuity). The formal definition with ε and δ is not covered here.

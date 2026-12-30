@@ -1,0 +1,68 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What makes growth exponential?
+
+Add 3 again and again, and you get a straight line. Multiply by 3 again and again, and you get **exponential** growth. In equal steps, the value changes by an equal factor:
+
+<Math tex={String.raw`y=A\,b^{x},\qquad b>0,\;b\neq1`} display={true}/>
+
+A is the value at x = 0, because b⁰ = 1. The base b is the factor for each step. If b is above 1 the value grows, and if b is between 0 and 1 it decays. Do not confuse this with x². There the variable is the base. Here it is the exponent.
+
+<Ask id="M01-07.q01" />
+
+A loss of 20% each hour means that 80% stays, so b = 0.8. After two hours 0.8² = 64% is left, not 60%. The second loss is taken from a smaller amount.
+
+### What question does a logarithm answer?
+
+A power asks: what is 10³? A **logarithm** asks the reverse: which exponent of 10 gives 1000? The two statements say the same thing:
+
+<Math tex={String.raw`b^{y}=x\quad\Longleftrightarrow\quad y=\log_b x`} display={true}/>
+
+So log₁₀ 1000 = 3. Since a positive base to any real power is positive, x must be positive. You cannot take the real logarithm of 0 or of a negative number.
+
+<Ask id="M01-07.q02" />
+
+<Ask id="M01-07.q03" />
+
+Logarithms are exponents, so they follow the rules of exponents. Multiplying powers adds exponents. Therefore
+
+<Math tex={String.raw`\log(ab)=\log a+\log b,\qquad \log\frac{a}{b}=\log a-\log b,\qquad \log(a^{n})=n\log a`} display={true}/>
+
+The last rule is the most useful one. It brings an unknown down from the exponent. To solve 3ˣ = 20, take logarithms: x log 3 = log 20, so x ≈ 2.73. There is no such rule for log(a + b).
+
+### Why does the number e appear so often?
+
+Many losses are proportional to what is left. A hot part loses heat faster when it is hotter than its surroundings. A tank drains pressure faster when it is fuller. Such processes follow an exponential, usually written with the base e ≈ 2.718:
+
+<Math tex={String.raw`y=A\,e^{-t/\tau}`} display={true}/>
+
+After the time τ, the value has fallen to 1/e, which is about 37%. Calculus will show why e is the natural base. The logarithm to base e is written ln.
+
+The **half-life** is the time in which half is lost. It is the same wherever you start on the curve. Move through the half-lives below, and compare the two scales.
+
+<Explore id="M01-07" />
+
+<Ask id="M01-07.q04" />
+
+### Worked engineering example
+
+A part is 80 K hotter than the air. After 10 minutes it is 40 K hotter. When is it only 5 K hotter? Assume that the difference decays exponentially.
+
+1. **Halvings:** 80 → 40 → 20 → 10 → 5 is four halvings.
+2. **Time:** the first halving took 10 minutes, so four take 40 minutes.
+
+What if the target is 6 K? Then the number of halvings is not whole. Solve 80 × (½)ⁿ = 6 with logarithms: n = log(80/6)/log 2 ≈ 3.74, which gives about 37 minutes. That lies between 30 and 40 minutes, as it should.
+
+It is the difference from the air that decays, not the temperature itself. And the model assumes that the air and the cooling conditions do not change.
+
+### How do you read a logarithmic scale?
+
+On a logarithmic axis, equal distances mean equal factors: 1, 10, 100, 1000. Values of very different size then fit on one plot, and an exponential becomes a straight line. The price is that differences look smaller than they are. One step up may mean ten times as much. Sound level in decibels, pH and some earthquake scales work this way.
+
+<Ask id="M01-07.q05" />
+
+No growth in the real world stays exponential for ever. Food, space or money runs out, and the conditions behind the constant factor change.
+
+For more, read OpenStax College Algebra [§6.3 on logarithms](https://openstax.org/books/college-algebra-2e/pages/6-3-logarithmic-functions) and [§6.5 on their rules](https://openstax.org/books/college-algebra-2e/pages/6-5-logarithmic-properties).

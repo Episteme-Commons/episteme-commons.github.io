@@ -1,0 +1,72 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How can something change at a single instant?
+
+A car covers 20 m between t = 2 s and t = 4 s. Its average speed is 10 m/s. But it may have been slower at first and faster later. To learn about t = 2 s, shorten the interval. An average rate of change is always
+
+<Math tex={String.raw`\frac{\text{change in output}}{\text{change in input}}=\frac{f(x+h)-f(x)}{h}`} display={true}/>
+
+<Ask id="M03-02.q01" />
+
+The **derivative** is the limit of this quotient as h approaches zero:
+
+<Math tex={String.raw`f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}`} display={true}/>
+
+You never put h = 0 into the quotient. That would give 0/0. You ask where the averages are heading.
+
+<Ask id="M03-02.q02" />
+
+### What does it look like on a graph?
+
+The average rate is the slope of a line through two points of the curve, called a **secant**. As the points move together, the secant turns into the **tangent**. The derivative is the slope of the tangent. Shrink h below and watch the slope for f(x) = x² at x = 1.
+
+<Explore id="M03-02" />
+
+The algebra agrees: ((1 + h)² − 1)/h = 2 + h, and this approaches 2. The same steps for any x give f′(x) = 2x. So the derivative is itself a function. It gives you the slope at every point.
+
+### What does a derivative tell you in practice?
+
+Read f′ as “the rate at which f changes, per unit of x”. The unit follows from the quotient: the unit of f divided by the unit of x.
+
+| Quantity | Derivative | Unit |
+| --- | --- | --- |
+| Position over time | Velocity | m/s |
+| Velocity over time | Acceleration | m/s² |
+| Temperature along a rod | Temperature gradient | K/m |
+| Heat supplied over time | Heating power | J/s = W |
+
+<Ask id="M03-02.q03" />
+
+The sign tells you the direction. Where f′ is positive, f rises. Where it is negative, f falls. Where the tangent is horizontal, f′ is zero. A large value of f says nothing about f′: a hot plate can be cooling down.
+
+<Ask id="M03-02.q04" />
+
+The derivative of the derivative, f″, tells you how the rate itself changes. If a temperature rises more and more slowly, T′ is positive and T″ is negative.
+
+### Why is the tangent so useful?
+
+Close to the point, a smooth curve hardly differs from its tangent. So you can estimate nearby values:
+
+<Math tex={String.raw`f(x+h)\approx f(x)+f'(x)\,h`} display={true}/>
+
+This is good for small h only. The further you go, the more the curve bends away.
+
+<Ask id="M03-02.q05" />
+
+### Worked engineering example
+
+A tank empties, and its volume is V(t) = 100 − 20t + t² litres, with t in minutes from 0 to 10. How fast does it empty at t = 4?
+
+1. V(4 + h) − V(4) = −20h + (8h + h²) = −12h + h².
+2. Divide by h: −12 + h.
+3. Let h approach 0: V′(4) = −12 L/min.
+
+The minus sign says that the volume falls. At t = 4 there are 36 L left. The tangent estimates 36 − 12 × 0.5 = 30 L half a minute later. The exact value is 30.25 L. The estimate is a little low, because the flow slows down as the tank empties.
+
+### When is there no derivative?
+
+A function must be continuous to have a derivative, but that is not enough. |x| is continuous at 0 and has a corner there: the slope is −1 on one side and 1 on the other. The limit does not exist. Measured data bring another problem. Noise divided by a very small h becomes huge, so real signals need some smoothing before you differentiate them.
+
+For more, read OpenStax Calculus Volume 1, [§3.1](https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative) and [§3.2](https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function).
