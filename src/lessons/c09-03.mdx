@@ -1,0 +1,77 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### A trick that you know already
+
+To multiply large numbers, people once used logarithms. A hard multiplication became an easy sum. At the end they went back.
+
+The **Laplace transform** does the same for equations with changes over time. "Take the change" becomes "**multiply by s**". Adding up over time becomes "divide by s".
+
+<Ask id="C09-03.q01" />
+
+You need only a small table:
+
+| Over time | In the s form |
+| --- | --- |
+| a step of height 1 | 1/s |
+| e<sup>−at</sup> | 1/(s + a) |
+| the change of y | s·Y (start at zero) |
+| the sum of y over time | Y/s |
+
+<Ask id="C09-03.q02" />
+
+### A box in one fraction
+
+Our tank: 50 × (change of h) = 100·q − h. In the s form:
+
+<Math tex={String.raw`50\,s\,H=100\,Q-H\quad\Rightarrow\quad \frac{H}{Q}=\frac{100}{50s+1}`} display={true}/>
+
+This fraction is the **transfer function**: output divided by input. It describes the tank itself, for each inflow.
+
+You can read two things at once:
+
+- **At rest** nothing changes, so put s = 0. The gain is 100.
+- The number next to s is the **time constant**: 50 s.
+
+<Ask id="C09-03.q03" />
+
+### Poles tell the story
+
+A **pole** is a value of s that makes the lower part zero. For 50s + 1 = 0, it is s = −0.02.
+
+<Ask id="C09-03.q04" />
+
+Each pole p gives a part **e<sup>pt</sup>** in the answer.
+
+<Explore id="C09-03" />
+
+- Pole on the **left** (negative): this part dies out.
+- **Further left:** it dies out faster.
+- Pole on the **right** (positive): it grows without end.
+- A **pair** with ±j: it swings.
+
+<Diagram draw="splane" args={{p:'-1 3',tmax:'6',show:'1'}} caption="Two poles, −1 + 3j and −1 − 3j. The −1 lets the swing die out, the 3 is the speed of the swing." />
+
+<Ask id="C09-03.q05" />
+
+A **zero** makes the upper part zero. Zeros change the shape of the answer, not its speed.
+
+### Worked engineering example
+
+A motor has the transfer function 40/(0.5s + 2). The input is a voltage, and the output is the speed in rad/s.
+
+1. **Bring it to the form K/(τs + 1):** divide by 2. 20/(0.25s + 1).
+2. **Gain:** 20 rad/s for each volt.
+3. **Time constant:** 0.25 s.
+4. **Pole:** 0.5s + 2 = 0, so s = **−4**. It is on the left, so the motor is calm. Check: 1/4 = 0.25 s.
+5. **Step of 6 V:** the final speed is 20 × 6 = **120 rad/s**. After 0.25 s, it has 63% of this: 76 rad/s.
+
+You found all this without solving an equation over time.
+
+### When may you use it?
+
+The system must be **linear**, and its numbers must stay the same. The start is taken as zero. A valve that hits its end is not linear.
+
+For more, read [section 1.4 of Introduction to Control Systems](https://pressbooks.library.torontomu.ca/controlsystems/chapter/1-4-laplace-transforms/) by Malgorzata Zywno.

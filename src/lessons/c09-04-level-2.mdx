@@ -1,0 +1,64 @@
+---
+minutes: 55
+goals:
+  - Move circles and dots without changing the result.
+  - Close loops around boxes with s.
+  - Treat goal and disturbance one after the other.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Boxes with s
+
+All rules of level 1 stay the same. The gains are now fractions with s.
+
+<Diagram draw="reduce" args={{kind:'par',a:'G₁',b:'G₂'}} caption="Side by side: G₁ + G₂. Bring both to one lower part, as with normal fractions." />
+
+<Ask id="C09-04.q31" />
+
+### A loop moves the pole
+
+Put K/(τs + 1) into a loop with the way back 1:
+
+<Math tex={String.raw`\frac{\frac{K}{\tau s+1}}{1+\frac{K}{\tau s+1}}=\frac{K}{\tau s+1+K}`} display={true}/>
+
+Divide by 1 + K and you see two things:
+
+- The gain at rest is K/(1 + K). A small error stays.
+- The time constant is **τ/(1 + K)**. The loop is quicker.
+
+**Example 1.** A motor with K = 9 and τ = 2 s. In the loop: gain 0.9, time constant 0.2 s. This is not magic. At the start, the motor simply gets much more voltage.
+
+<Ask id="C09-04.q32" />
+
+### Move circles and dots
+
+Only one question matters: **does each output stay the same?**
+
+| Move | Extra box |
+| --- | --- |
+| circle from behind G to the front | 1/G |
+| circle from the front of G to behind it | G |
+| dot from behind G to the front | G |
+| dot from the front of G to behind it | 1/G |
+
+You need this if two loops cross. Move one dot or one circle until one loop lies fully inside the other.
+
+### From the inside to the outside
+
+<Diagram draw="reduce" args={{kind:'inner',a:'2',b:'10',c:'3',h:'0.5',k:'1'}} caption="Small loop first, then the row, then the large loop." />
+
+**Example 2.** Small loop: 10/(1 + 10 × 0.5) = 1.667. Row: 2 × 1.667 × 3 = 10. Large loop: 10/11 = **0.909**.
+
+<Ask id="C09-04.q33" />
+
+### Goal and disturbance
+
+A disturbance d enters between the controller C and the process P. Set r = 0:
+
+<Math tex={String.raw`\frac yd=\frac{P}{1+C\,P}`} display={true}/>
+
+In the upper part stands only the way from d to y. In the lower part stands the same 1 + L as always.
+
+**Example 3.** C = 5, P = 2, r = 10, d = −3. Goal: 10 × 10/11 = 9.09. Disturbance: −3 × 2/11 = −0.55. Together: **8.55**.

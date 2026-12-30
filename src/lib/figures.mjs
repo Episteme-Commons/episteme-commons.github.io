@@ -1040,6 +1040,27 @@ function wideTank(A){
  return {svg,label:'A tank with an open hole, and its level over time.',rows:[['Final level',num(end,2)+' m'],['Time constant τ',num(tau,0)+' s'],['Level after 100 s',num(end*(1-Math.exp(-100/tau)),2)+' m']],text:A<=1.5?'A narrow tank fills quickly. The end stands at 1.5 m.':A<4?'More floor, more water to bring in. The end is still 1.5 m.':'A wide tank is slow. But after a long time, it also reaches 1.5 m.'};
 }
 
+function movingPole(p){
+ const X=v=>150+v*22,U=t=>250+t*37,W=v=>200-v*56,P=[];for(let i=0;i<=80;i++){const t=i*.0625,v=Math.exp(p*t);if(v<=3)P.push([U(t),W(v)])}
+ let svg=`<rect x="20" y="30" width="130" height="170" fill="var(--accent)" fill-opacity=".12"/>`+line(14,115,206,115,'var(--ink)',2)+line(150,24,150,206,'var(--ink)',2);for(const v of [-5,-4,-3,-2,-1,1,2])svg+=line(X(v),110,X(v),120,'var(--ink)',2)+(v%2?'':text(X(v),142,num(v,0)));
+ svg+=line(X(p)-9,106,X(p)+9,124,'var(--warm)',5)+line(X(p)-9,124,X(p)+9,106,'var(--warm)',5)+text(85,226,'calm side')+text(182,226,'grows');
+ svg+=line(250,200,440,200,'var(--ink)',3)+line(250,30,250,200,'var(--ink)',3)+`<path d="${path(P)}" fill="none" stroke="var(--warm)" stroke-width="5"/>`+text(345,226,'time: 0 to 5 s')+text(242,W(1)+5,'1','end');
+ return {svg,label:'A pole on a number line, and the part of the answer that belongs to it.',rows:[['Pole',num(p,1)],['Part of the answer','e^('+num(p,1)+'·t)'],[p<0?'Time constant':'After 1 s',p<0?num(-1/p,2)+' s':num(Math.exp(p),2)+' times']],text:p>0?'The pole is on the right side. This part grows without end.':p===0?'A pole at zero: this part stays as it is. It neither fades nor grows.':p>-1?'The pole is close to the edge. The part fades slowly.':'The pole is far on the left. The part is gone quickly.'};
+}
+
+function weakProcess(L){
+ const y=100*L/(1+L),z=100*L/2/(1+L/2),open=50;let svg=line(120,20,120,206,'var(--ink)',3);for(const [i,[t,v,c]] of [['new',y,'--accent'],['half as strong',z,'--warm'],['no loop, half',open,'--muted']].entries())svg+=text(112,56+i*58,t,'end')+`<rect x="120" y="${32+i*58}" width="${(v*2.9).toFixed(1)}" height="36" fill="var(${c})" fill-opacity=".6" stroke="var(--ink)" stroke-width="2"/>`+text(130+v*2.9>400?112+v*2.9:130+v*2.9,56+i*58,num(v,1),130+v*2.9>400?'end':'start');
+ svg+=line(410,20,410,206,'var(--ink)',2,'stroke-dasharray="7 5"')+text(410,228,'goal 100');
+ return {svg,label:'Three bars: the output of a loop, of the same loop with a process that has lost half of its strength, and without a loop.',rows:[['Loop gain',num(L,0)],['Output, new process',num(y,1)],['Output, half as strong',num(z,1)],['Lost',num(100*(1-z/y),1)+' %']],text:L<3?'A weak loop. The loss of the process is clearly seen.':L<12?'The loop hides most of the loss.':'The process has lost half of its strength, and you hardly notice it.'};
+}
+
+function dampedStep(d){
+ const w=2,X=t=>56+t*31,Y=v=>204-v*88,P=[],r=Math.sqrt(Math.abs(1-d*d)),y=t=>1-Math.exp(-d*w*t)*(Math.abs(d-1)<1e-6?1+w*t:d<1?Math.cos(w*r*t)+d/r*Math.sin(w*r*t):Math.cosh(w*r*t)+d/r*Math.sinh(w*r*t));for(let i=0;i<=240;i++)P.push([X(i/20),Y(y(i/20))]);
+ const over=d<1?100*Math.exp(-Math.PI*d/r):0;let last=0;for(let i=0;i<=6000;i++)if(Math.abs(y(i/100)-1)>.02)last=i/100;
+ let svg=line(56,204,440,204,'var(--ink)',3)+line(56,20,56,204,'var(--ink)',3)+line(56,Y(1),440,Y(1),'var(--accent)',2,'stroke-dasharray="8 5"')+`<path d="${path(P)}" fill="none" stroke="var(--warm)" stroke-width="5"/>`+text(48,Y(1)+5,'goal','end')+text(440,228,'time: 12 s','end');
+ return {svg,label:'The answer of a system to a jump of the goal.',rows:[['Overshoot',num(over,0)+' %'],['Stays within 2% after',d<.05?'never':num(last,1)+' s']],text:d<.05?'No damping. The system swings for ever.':d<.45?'It is quick, but it goes too far and swings several times.':d<.85?'A good choice: quick, and nearly no overshoot.':d<=1.05?'Just no swing.':'So much damping that it creeps. It is calm, but slow.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1149,6 +1170,9 @@ export const figures={
  'E08-12':{title:'More pumps: better or worse?',control:'Number of pumps, each one works with 80%',min:1,max:6,step:1,start:1,unit:'',draw:spareParts},
  'F00-04':{title:'Where does the model fail?',control:'Height of the fall',min:1,max:10,step:1,start:1,unit:'m',draw:lightBall},
  'C09-01':{title:'Warm water that comes late',control:'How strongly you correct',min:.1,max:1.1,step:.05,start:.1,unit:'',draw:lateShower},
- 'C09-02':{title:'A wider tank',control:'Floor of the tank',min:1,max:5,step:.5,start:1,unit:'m²',draw:wideTank}
+ 'C09-02':{title:'A wider tank',control:'Floor of the tank',min:1,max:5,step:.5,start:1,unit:'m²',draw:wideTank},
+ 'C09-03':{title:'Move the pole',control:'Place of the pole',min:-5,max:1,step:.5,start:-.5,unit:'',draw:movingPole},
+ 'C09-04':{title:'The process gets weak',control:'Loop gain',min:1,max:30,step:1,start:1,unit:'',draw:weakProcess},
+ 'C09-05':{title:'Turn the damper',control:'Damping ratio ζ',min:0,max:2,step:.1,start:.1,unit:'',draw:dampedStep}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');
