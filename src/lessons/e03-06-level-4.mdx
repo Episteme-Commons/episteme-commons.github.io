@@ -1,0 +1,125 @@
+---
+minutes: 80
+goals:
+  - Explain stiffness and strength from atoms, bonds and dislocations.
+  - Say why two constants are enough, and which values thermodynamics allows.
+  - Show where Hooke’s law and F/A stop working.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why is Hooke’s law true at all?
+
+It is not a law of nature like the balance of forces. It is a **first approximation**. Picture two atoms with an energy U that depends on their distance r. At rest, U has its minimum. Near a minimum, every smooth curve looks like a parabola:
+
+<Math tex={String.raw`U(r)\approx U_0+\tfrac12k\,(r-r_0)^2\quad\Rightarrow\quad F=k\,(r-r_0)`} display={true}/>
+
+So the force is linear for small steps. The curve of the valley gives k, and k gives E: roughly E ≈ k/r₀. A deep, narrow valley means a stiff material with a high melting point. The valley is not symmetric. This is why solids grow when they get warm.
+
+<Ask id="E03-06.q56" />
+
+### Why are metals so weak?
+
+Slide one plane of atoms over the next. A simple estimate gives a needed shear stress of about G/(2π), for iron more than 10 GPa. Real iron crystals yield at a tiny share of this. For years, nobody knew why. In 1934, Orowan, Polanyi and Taylor gave the same answer: **dislocations**. The plane does not slip at once. A line defect moves through it, row by row.
+
+This turns the question around. A metal is not weak because of its bonds. It is weak because dislocations move easily. So you make it stronger if you **block** them: with other atoms, small particles, other dislocations, grain boundaries, or the damage from neutrons.
+
+<Ask id="E03-06.q57" />
+
+### Why are two constants enough?
+
+Stress and strain have six parts each. A linear law between them could need 36 constants. Energy makes the table symmetric, so 21 remain. Each symmetry of the crystal removes more:
+
+| Material | Constants |
+| --- | --- |
+| general crystal | 21 |
+| wood, laminates | 9 |
+| cubic crystal | 3 |
+| same in all directions | 2 |
+
+A steel bar behaves the same in all directions only because it holds millions of small crystals in all positions. Rolled sheet and single-crystal turbine blades do not.
+
+**Which values are possible?** Loading a body must cost energy, or it would collapse by itself. So G > 0 and K > 0. With the formulas from level 2, this gives −1 < ν < 0.5. Foams with a negative ν exist. They get thicker when you pull them.
+
+### Where do the simple rules break?
+
+- **F/A** is wrong near loads, holes and cracks. Saint-Venant’s principle says that the disturbance fades within about one width.
+- **Time:** at high temperature, metals **creep**. They keep stretching under a constant stress. A rough guide: watch it above about 0.4 of the melting temperature in kelvin.
+- **Rate:** a fast blow gives a higher yield stress and often less stretch.
+- **Direction:** after a pull beyond yield, a metal yields earlier under a push. This is the Bauschinger effect.
+- **Rubber:** its stiffness comes from disorder, not from bonds. Warm it, and it pulls harder.
+
+### Example: why can a mouse fall from a roof?
+
+Scale an animal by the factor s, with the same material and shape.
+
+1. Weight grows as s³, and the area of the bones as s². So the stress grows as **s**.
+2. Energy of a fall grows as s³ × height. The bones can store an energy that also grows as s³. So for the same height, the energy per volume is equal.
+3. But air drag grows as s². A small animal soon falls at a constant, low speed.
+4. The insight: size changes physics. Models of bridges and ships must follow scaling laws, not just a smaller drawing.
+
+### Eight interview questions
+
+Answer each one aloud for two minutes. Then open the points and compare.
+
+<details>
+<summary>1. What is the difference between stress and pressure?</summary>
+
+Pressure has one value, the same for all cuts, and always acts straight onto the surface. Stress depends on the cut and can act along it. Pressure is a special state of stress with three equal principal stresses.
+
+</details>
+<details>
+<summary>2. Does a stronger steel make a stiffer beam?</summary>
+
+No. E comes from the bonds and is nearly the same for all steels. Strength comes from obstacles for dislocations. To reduce the sag, change the shape or use another material. Then strength decides how far you may go.
+
+</details>
+<details>
+<summary>3. Why do we use nominal stress for design, although true stress is more correct?</summary>
+
+Designers know the area at the start and need the largest force. Nominal strength gives it directly. In the elastic range, both agree within a percent. True values are needed for forming, necking and computer models of large strain.
+
+</details>
+<details>
+<summary>4. How do you measure Poisson’s ratio?</summary>
+
+Pull a flat bar and use two strain gauges, one along and one across. Take the ratio of the slopes. Or measure E and G, or the speeds of two kinds of sound waves. Mention errors: bending of the bar, gauge angle, small strain across.
+
+</details>
+<details>
+<summary>5. A rod is pulled to its yield stress. You drill a small hole. What changes?</summary>
+
+At the hole, the elastic stress rises to about three times the mean. The metal yields there first. In a ductile rod under a steady load, the strength falls only by the lost area. In a brittle rod or under repeated loads, the peak decides.
+
+</details>
+<details>
+<summary>6. Why is glass strong as a thin fibre and weak as a window?</summary>
+
+The bonds are strong. Small surface cracks decide. A thin fresh fibre has only tiny cracks, and a large pane has a higher chance of a bad one. Toughened glass has pressed surfaces that hold the cracks closed.
+
+</details>
+<details>
+<summary>7. What do neutrons do to the mechanical properties of a steel?</summary>
+
+They knock atoms out of place. The defects block dislocations, so the yield stress rises and the uniform strain falls. The temperature of the change from ductile to brittle rises. Helium and empty sites can also cause swelling. Name how it is watched: samples in the reactor.
+
+</details>
+<details>
+<summary>8. Which would you choose for a light, stiff tie rod: steel, aluminium or carbon fibre?</summary>
+
+For a given stiffness EA/L, the mass goes with ρ/E. Steel, aluminium and titanium have nearly the same E/ρ, so none of them wins. Carbon fibre is several times better along its fibres. Then discuss joints, cost, damage you cannot see, and temperature.
+
+</details>
+
+### Derive it from scratch
+
+Take an empty page. Do these four in 30 minutes:
+
+1. From a valley of energy to σ = Eε.
+2. From pure shear and a turn by 45° to G = E/(2(1 + ν)).
+3. From dF = 0 to the neck at ε = n.
+4. From zero side strain to the side pressure νp/(1 − ν).
+
+For more, read Roylance’s notes on [mechanics of materials](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/).

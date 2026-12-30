@@ -80,7 +80,7 @@ test('levels: a higher check covers the lower ones; a completed topic keeps leve
  s=Q.finishClosing(Q.startClosing(s,key,items,3),key,r(4),4,21000);assert.equal(Q.reachOf(s,[id],id),3);assert.equal(Q.reachOf(s,[],id),0);assert.ok(Q.validateRecord(s));
 });
 test('roots and rounding',()=>{
- assert.ok(Math.abs(Q.evaluate('2*sqrt(a^2+9)*pi',{a:4})-10*Math.PI)<1e-9);assert.throws(()=>Q.evaluate('sqrt 4'));assert.throws(()=>Q.evaluate('sqrt(0-1)'));
+ assert.ok(Math.abs(Q.evaluate('2*sqrt(a^2+9)*pi',{a:4})-10*Math.PI)<1e-9);assert.throws(()=>Q.evaluate('sqrt 4'));assert.ok(Math.abs(Q.evaluate('sin(30)+cos(60)+tan(45)+ln(exp(2))')-4)<1e-12);assert.throws(()=>Q.evaluate('sqrt(0-1)'));
  assert.equal(Q.fill('{a/3|1} and {a}',{a:10}),'3.3 and 10');
 });
 test('BARC marking and pace',()=>{

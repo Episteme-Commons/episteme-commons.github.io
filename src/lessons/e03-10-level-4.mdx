@@ -1,0 +1,118 @@
+---
+minutes: 80
+goals:
+  - Explain why the simple formula belongs to round sections only.
+  - Compare closed and open thin sections, and use the soap film picture.
+  - Follow a shaft into yielding, shocks and whirling.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why only round sections?
+
+The derivation assumed that sections turn as rigid, plane discs. For a circle, symmetry proves this.
+
+<Ask id="E03-10.q55" />
+
+For other shapes, the sections **warp**: some points move out along the axis, others move in. The free surface also gives a strong condition. At a corner, both partners of the shear stress must vanish. So the corner is **stress-free**, although it is farthest from the axis. In a square, the peak is in the middle of each side.
+
+If a clamp blocks the warping, stresses along the axis appear. In open thin beams, they can be large.
+
+### The soap film
+
+Prandtl found that torsion and a soap film over a hole of the same shape follow the same equation.
+
+- The **slope** of the film shows the shear stress.
+- The **volume** under the film shows the torque: T is twice the volume.
+
+Now you can see the answers. Over a long, thin strip, the film is a flat tunnel with little volume. So for a strip of length b and thickness t:
+
+<Math tex={String.raw`J=\tfrac13\,b\,t^3\qquad\tau_\text{max}=\frac{T\,t}J`} display={true}/>
+
+It does not matter if the strip is straight or bent to an L, a U or an open ring.
+
+**Example: a slit tube.** r = 50 mm, t = 2.5 mm.
+
+1. Closed: J = 2πr³t = 1.96 × 10⁶ mm⁴.
+2. Open: J = 2πrt³/3 = 1640 mm⁴.
+3. Ratio: 3(r/t)² = **1200**. A tube with a slit is like a sheet of paper.
+4. The stress at the same torque is 3r/t = 60 times higher.
+
+This is why a cardboard box is stiff only with its lid closed, and why car bodies need closed sills.
+
+### Beyond yield
+
+With a steel that does not harden, the plastic zone grows from the surface inwards. When all yields, T = (2π/3)r³τy.
+
+<Ask id="E03-10.q56" />
+
+After unloading, the surface keeps **−τy/3**, and the core keeps a stress of the first sign. Torsion bars for vehicles are twisted beyond yield on purpose. The next load in the same direction then stays elastic for longer. In the other direction, it gets worse. So such bars are marked “left” and “right”.
+
+### Shafts that move
+
+- **Shock:** a torque that jumps to T gives a peak of 2T in a shaft with a heavy wheel at its end. Work Tθ equals energy kθ²/2.
+- **Swinging:** the shaft is a spring with k = GJ/L. With one wheel, the natural frequency is √(k/I). With two free wheels, one point between them stands still.
+- **Whirling:** a shaft has a critical speed from bending. Imbalance pushes it out, and the push grows with the bend. Pass through this speed quickly, and do not stay there.
+- **Fatigue:** a load with a fixed direction bends a turning shaft up and down in each turn. The torsion stays steady.
+
+### Springs are twisted wires
+
+Cut a helical spring. The section carries a torque FD/2 and a force F. The energy or the angle gives
+
+<Math tex={String.raw`\tau=\frac{8FD}{\pi d^3}\qquad\delta=\frac{8FD^3n}{Gd^4}`} display={true}/>
+
+Derive it in three lines: the wire has the length πDn, it twists by TL/(GJ), and the end moves by D/2 times this angle. On the inner side, direct shear and the short fibres raise the stress.
+
+### Six interview questions
+
+Answer each one aloud for two minutes. Then open the points and compare.
+
+<details>
+<summary>1. How does a piece of chalk break if you twist it, and how does a steel bar?</summary>
+
+Chalk is weak in pulling. The largest pull acts at 45°, so it breaks along a helix. Soft steel is weak in shear, so it breaks flat across. Draw the element: pure shear equals a pull and a push at 45°. Mention the wooden stick that splits along its length.
+
+</details>
+<details>
+<summary>2. Why are the drive shafts of cars often tubes?</summary>
+
+At the same mass, a tube is stiffer and stronger. It also bends less, so its critical speed is higher. The limits are thin walls that buckle under torque, the joints at the ends, and the space.
+
+</details>
+<details>
+<summary>3. A shaft is strong enough, but the machine is not accurate. What do you check?</summary>
+
+The twist, θ = TL/(GJ), and the bending at the gears. A stronger steel has the same G. So use a larger diameter, a shorter shaft or a better place for bearings. Also check play in keys and joints, and vibration near a natural frequency.
+
+</details>
+<details>
+<summary>4. What does a keyway do to a shaft?</summary>
+
+It takes away metal at the surface, where the stress is high, and its sharp inner corners raise the stress. The static strength falls a little. The fatigue strength falls a lot, often by a third or more. Use rounded corners, a press fit or splines, and keep the key away from a step.
+
+</details>
+<details>
+<summary>5. How would you measure G?</summary>
+
+Twist a long thin bar with a known torque and read the angle over a length, away from the clamps. G = TL/(Jθ). The diameter counts with the fourth power, so measure it well. Or hang a disc on a wire and time its swing. Check with G = E/(2(1 + ν)).
+
+</details>
+<details>
+<summary>6. Why does a long drill rod in a deep hole turn at the top before it turns at the bottom?</summary>
+
+The rod is a long, soft spring. Kilometres of pipe twist by several full turns. Friction along the hole changes the torque with depth. If the tip sticks and slips, energy from the twist is released suddenly. This is a vibration that breaks tools.
+
+</details>
+
+### Derive it from scratch
+
+Take an empty page. Do these four in 30 minutes:
+
+1. From the helix on the surface to T/J = τ/r = Gθ/L.
+2. From the shear flow to T = 2Aτt.
+3. From an element of a shaft to √(M² + T²).
+4. From a twisted wire to δ = 8FD³n/(Gd⁴).
+
+For more, read Roylance’s notes on [mechanics of materials](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/).

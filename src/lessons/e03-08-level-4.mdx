@@ -1,0 +1,114 @@
+---
+minutes: 75
+goals:
+  - Say what the internal forces really are, and what the rules need.
+  - Link beams, cables and arches with one equation.
+  - Use influence lines and the bracket method.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What is a shear force, really?
+
+You cannot measure V or M at a point. In a real section, every small area carries a stress. V and M are **sums** of these stresses:
+
+<Math tex={String.raw`V=\int_A\tau\,dA\qquad M=-\int_A\sigma\,y\,dA`} display={true}/>
+
+Many patterns of stress give the same sums. So balance alone cannot tell you the stress. For this you need the shape of the deformation and the law of the material. That is the topic of the next lesson.
+
+The rules q = −V′ and V = M′ need **only balance**. They hold for steel, cracked concrete, wood and a yielding beam.
+
+<Ask id="E03-08.q56" />
+
+**What do point loads hide?** A real load acts on a length c. The shear does not jump. It changes steeply over c, and the peak of M is a little rounder: PL/4 becomes PL/4 − Pc/8. For short beams, this helps.
+
+### Beam, cable and arch: one equation
+
+A cable carries no moment. Cut it at x. The moment from all loads and end forces must be zero:
+
+<Math tex={String.raw`M_\text{beam}(x)-H\,y(x)=0\quad\Rightarrow\quad y(x)=\frac{M_\text{beam}(x)}H`} display={true}/>
+
+So a cable takes the **shape of the moment line** of a simple beam with the same loads. H is its sideways pull.
+
+- An even load along the span gives a parabola.
+- A cable with only its own weight carries an even load along its **own length**. It gives another curve, the catenary, y = c·cosh(x/c).
+- Turn the shape over, and the pull becomes a push. This is the best shape for an **arch** of stone, which can hardly take pulling. Hooke wrote this in 1675: as hangs the chain, so stands the arch.
+
+**Example.** A roof spans 30 m with an even load of 4 kN/m. Compare three answers.
+
+1. Beam: M = 4 × 900/8 = 450 kN·m. With a depth of 1 m between top and bottom chord, the chord force is about 450 kN.
+2. Cable with a sag of 3 m: H = 450/3 = **150 kN**.
+3. Arch with a rise of 3 m: the same 150 kN, but as a push. Now buckling and the feet are the problem.
+4. The insight: M = force × height. A beam has its height inside the section. A cable or arch borrows it from the shape.
+
+### Influence lines
+
+A moment line shows M at **all** places for **one** place of the load. An influence line shows M at **one** place for **all** places of the load. They look alike and are easy to confuse.
+
+<Ask id="E03-08.q57" />
+
+For the shear at mid-span, the influence line goes from 0 down to −½, jumps to +½ and goes back to 0. So a long moving load is worst when it covers only **one half**. A full load gives zero. This surprises many people, and it matters for bridges.
+
+There is a short way to draw them, from **Müller-Breslau**: remove the thing you look for (a support, or the stiffness at a cut) and give it a unit movement. The shape of the beam is the influence line.
+
+### One line for the whole beam
+
+Macaulay’s brackets switch a term on after its place:
+
+<Math tex={String.raw`M(x)=R_1x-P\langle x-a\rangle-\frac q2\langle x-b\rangle^2+M_0\langle x-c\rangle^0`} display={true}/>
+
+If the value in a bracket is negative, the bracket is zero. This one line replaces a list of cases. It is easy to integrate and easy to program.
+
+### Six interview questions
+
+Answer each one aloud for two minutes. Then open the points and compare.
+
+<details>
+<summary>1. Derive the two rules for a slice of a beam. Which terms do you drop?</summary>
+
+Draw a slice dx with V, M on the left and V + dV, M + dM on the right. Up and down: dV = −q dx. Moments about the right side: dM = V dx − q dx²/2. The last term is of second order and vanishes. State your signs before you start.
+
+</details>
+<details>
+<summary>2. Where does a concrete beam over three supports need its steel?</summary>
+
+Where the concrete is pulled: at the bottom in the spans and at the top over the middle support. Near the supports, add stirrups against slanted cracks from shear. The moment line tells you where to stop the bars. Leave some length for the grip.
+
+</details>
+<details>
+<summary>3. Why are tanks on two saddles often supported at about a fifth of the length?</summary>
+
+At 0.207L, both peak moments of an even load are equal and small. For real tanks, the shell near the saddle also bends locally, and the end caps make it stiffer. So designers often go closer to the ends than the simple beam says.
+
+</details>
+<details>
+<summary>4. A beam yields in the middle. Does the moment line change?</summary>
+
+If balance alone gives the reactions, it does not change: the material does not appear. In a beam with extra supports, it does. The yielded part keeps its moment, and other sections take the rest. This is the start of plastic design.
+
+</details>
+<details>
+<summary>5. How would you measure a bending moment?</summary>
+
+Glue strain gauges on the top and the bottom and take half of the difference. This removes a pull along the beam and temperature. Then M = EIε/y, or better, calibrate with a known load. Two sections give the shear force: V = ΔM/Δx.
+
+</details>
+<details>
+<summary>6. How does an aircraft wing carry its load?</summary>
+
+It is a cantilever from both sides of the body. Lift pushes up, and the weight of the wing, fuel and engines pushes down. So fuel in the wings and engines under them lower the moment at the root. In flight, the lower skin is pulled, so fatigue cracks are watched there.
+
+</details>
+
+### Derive it from scratch
+
+Take an empty page. Do these four in 30 minutes:
+
+1. From a slice to q = −V′ and V = M′.
+2. From two equal peaks to x = 0.207L.
+3. From a crane at the place x to the rule for the worst place.
+4. From a cut through a cable to y = M/H, and to H = qL²/(8f).
+
+For more, read Roylance’s notes on [mechanics of materials](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/).

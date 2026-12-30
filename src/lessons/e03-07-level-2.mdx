@@ -1,0 +1,88 @@
+---
+minutes: 75
+goals:
+  - Find the stretch of stepped and tapered bars and of a rod under its own weight.
+  - Handle thermal stress with gaps and walls that give way.
+  - Solve parts side by side and parts between two walls.
+  - Build one equation of shape for each unknown that balance cannot give.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### When the force changes along the bar
+
+The formula FL/(EA) needs a constant force, area and material. If one of them changes in **steps**, add the steps. If it changes **smoothly**, add thin slices, and that means an integral:
+
+<Math tex={String.raw`\Delta L=\sum\frac{F_iL_i}{E_iA_i}\qquad\Delta L=\int_0^L\frac{F(x)}{E\,A(x)}\,dx`} display={true}/>
+
+**Example 1.** A steel bar is fixed at the left. Its first part has 300 mm² over 300 mm, its second part 200 mm² over 500 mm. A force of 50 kN pushes back towards the wall at the step, and 20 kN pulls at the free end. How does the length change?
+
+<Diagram draw="steps" args={{parts:'300 mm²|32|300 / 200 mm²|24|500',forces:'1|50 kN|-1 / 2|20 kN|1',left:1}} />
+
+1. Cut each part and look at the free side. Second part: +20 kN. First part: 20 − 50 = −30 kN.
+2. First part: −30 000 × 300/(300 × 200 000) = −0.15 mm.
+3. Second part: 20 000 × 500/(200 × 200 000) = +0.25 mm.
+4. Sum: **+0.10 mm**.
+
+The mistake to avoid: do not use the outer force of a part. Use the force **inside** it.
+
+### A rod under its own weight
+
+Look at a hanging rod. A cut at the height x above the lower end carries only the weight below it, ρgAx. Put this into the integral:
+
+<Math tex={String.raw`\Delta L=\int_0^L\frac{\rho gA\,x}{EA}\,dx=\frac{\rho gL^2}{2E}`} display={true}/>
+
+<Diagram draw="hang" args={{L:'L',w:'own weight'}} />
+
+The area drops out. A thicker cable stretches just as much, because it is also heavier. The factor ½ appears because the force grows from zero to the full weight.
+
+<Ask id="E03-07.q31" />
+
+For a round bar that gets thinner evenly from d₁ to d₂, the integral gives
+
+<Math tex={String.raw`\Delta L=\frac{4PL}{\pi E\,d_1d_2}`} display={true}/>
+
+Test it: for d₁ = d₂, it must become the normal formula. It does.
+
+### Warm parts with a gap
+
+A temperature change makes a stress only if something **blocks** the growth. Ask three questions in this order:
+
+1. How much would the part grow if it were free? α·ΔT·L.
+2. How much room does it have? This is the gap, or the distance that a wall gives way.
+3. The rest is blocked. It must be pressed back: σ = E × blocked length/L.
+
+**Example 2.** An aluminium rod of 1.5 m has a gap of 0.8 mm at one end. It warms up by 60 °C. E = 70 GPa, α = 23 × 10⁻⁶.
+
+1. Free growth: 23 × 10⁻⁶ × 60 × 1500 = 2.07 mm.
+2. Blocked: 2.07 − 0.8 = 1.27 mm.
+3. σ = 70 000 × 1.27/1500 = **59 MPa** of pressing.
+4. If the free growth were smaller than the gap, the stress would be zero, not negative.
+
+### Two materials side by side
+
+A steel core and a concrete column between the same plates change by the **same length**. So the strain is equal, and each part takes a force in line with its EA:
+
+<Math tex={String.raw`\frac{F_1}{E_1A_1}=\frac{F_2}{E_2A_2}\qquad F_1+F_2=P`} display={true}/>
+
+**Example 3.** A concrete column of 300 mm × 300 mm has four steel rods of 20 mm. It carries 900 kN. E = 200 GPa for steel and 25 GPa for concrete.
+
+1. Steel area: 4 × 314 = 1257 mm². Concrete: 90 000 − 1257 = 88 743 mm².
+2. Steel is 8 times stiffer. So it counts like 8 × 1257 = 10 053 mm² of concrete.
+3. Concrete: 900 000/(88 743 + 10 053) = **9.1 MPa**.
+4. Steel: 8 × 9.1 = **73 MPa**. It is only 1.4% of the area but carries 10% of the load.
+
+### Between two walls
+
+A rod is fixed at both ends and loaded in between. Balance gives one equation, R₁ + R₂ = P, but there are two unknowns. **The shape gives the missing one:** the total length cannot change.
+
+<Diagram draw="steps" args={{parts:'a|28|2 / b|28|3',forces:'1|P|1',left:1,right:1}} />
+
+The left part gets longer by R₁a/(EA), the right part shorter by R₂b/(EA). Both are equal, so R₁ = Pb/L. The wall that is **closer** to the load takes **more**.
+
+<Ask id="E03-07.q32" />
+
+**A recipe for all such problems.** Draw each part free. Write the balance. Count the missing equations. Write one equation of shape for each. Then put F·L/(EA) and α·ΔT·L into the shape.
+
+For more, read Roylance’s notes on [mechanics of materials](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/).

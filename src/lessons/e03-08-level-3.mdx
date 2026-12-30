@@ -1,0 +1,82 @@
+---
+minutes: 85
+goals:
+  - Place supports so that the peak moment is as small as possible.
+  - Find the worst place of loads that move.
+  - Go back from a moment line to the loads.
+  - Handle brackets, bent bars and hinged beams without long equations.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where should the supports go?
+
+A beam with an even load rests on two supports, each at the distance x from its end. Moving them inwards lowers the moment in the middle but raises it over the supports. The best place makes both **equal**:
+
+<Math tex={String.raw`\frac{qx^2}2=\frac q2\left(\frac L2-x\right)^2-\frac{qx^2}2\;\Rightarrow\;\frac L2-x=\sqrt2\,x\;\Rightarrow\;x=0.207\,L`} display={true}/>
+
+<Diagram draw="beam" args={{L:10,sup:'hinge:2.07,roller:7.93',q:'0-10:q',dim:'0-2.07:x,2.07-7.93:L − 2x,7.93-10:x'}} />
+
+**Example 1.** L = 10 m, q = 4 kN/m.
+
+1. x = 2.07 m. M over the support: 4 × 2.07²/2 = **8.6 kN·m**.
+2. With supports at the ends: 4 × 100/8 = 50 kN·m.
+3. So the peak falls to 17%. This costs nothing but thought. Dumbbells, tables and long tanks use the same idea.
+
+This trick, **make two peaks equal**, solves many design questions.
+
+<Ask id="E03-08.q43" />
+
+### The part with pure bending
+
+<Diagram draw="beam" args={{L:6,sup:'hinge:0,roller:6',P:'2:P,4:P',dim:'0-2:a,2-4:b,4-6:a'}} />
+
+Between two equal loads, V = 0 and M = Pa everywhere. Shear does not disturb the result there. This is why bending tests use four points, and why the axle of a railway wagon has its wheels inside its bearings: the part between the wheels has a constant moment.
+
+<Ask id="E03-08.q44" />
+
+### Loads that move
+
+A crane runs over a beam. Where is the worst place? Under one of the wheels, because M peaks at a point load. Move the crane by x and set the derivative to zero. The result is a simple rule:
+
+**The middle of the beam must lie halfway between this wheel and the resultant of all wheels.**
+
+**Example 2.** Two wheels with 40 kN and 20 kN, 3 m apart, run over a beam of 12 m.
+
+1. The resultant is 60 kN. It lies 20 × 3/60 = 1 m from the heavy wheel.
+2. Put the heavy wheel 0.5 m left of the middle, at 5.5 m. The resultant is then at 6.5 m.
+3. R₁ = 60 × (12 − 6.5)/12 = 27.5 kN.
+4. M under the heavy wheel: 27.5 × 5.5 = **151 kN·m**.
+5. Check: with the heavy wheel in the middle, it is 25 × 6 = 150. The peak is flat, so a small error of place costs little.
+
+### From the moment line back to the load
+
+Take the derivative twice. If M = ax − bx³, then V = a − 3bx² and q = 6bx. So the load grows evenly. A kink in M means a point load. A jump in M means a couple.
+
+This is also a check for answers: a parabola for M can only come from an even load.
+
+### Brackets, posts and bent bars
+
+If a load does not act on the beam itself, **move it to the beam and add its couple**. A load P on a bracket with the arm e gives a force P and a couple Pe. Then the moment line jumps by Pe, and you must check both sides of the jump.
+
+For a bent bar, walk from the free end. At each cut, use the straight distance from the line of the force. The moment does not care about the way along the bar.
+
+**Example 3.** A beam is fixed at 0 m, has a hinge at 3 m and rests on a roller at 8 m. 20 kN act at 5.5 m.
+
+<Diagram draw="beam" args={{L:8,sup:'wall:0,inner:3,roller:8',P:'5.5:20 kN',dim:'0-3:3 m,3-5.5:2.5 m,5.5-8:2.5 m'}} />
+
+1. The part from 3 m to 8 m is a simple beam: the hinge gets 10 kN.
+2. Wall: M = −10 × 3 = **−30 kN·m**. Under the load: 10 × 2.5 = **+25 kN·m**.
+3. The largest value is at the wall. It has the other sign.
+
+### Traps that cost marks
+
+- The middle of the beam is the peak only for a symmetric load.
+- An overhang needs two checks: over the support and in the span.
+- A triangle acts at a third from its **high** side.
+- A couple jumps in M but not in V. Its place does not change the reactions.
+- Peaks from two loads may be added only if they lie at the same place.
+- kN/m × m² gives kN·m. For stress, you will need N·mm: multiply by 10⁶.
+
+**About time.** Often you need only the peak. Find the reaction, find where V is zero, and take one area. The scope follows the official [GATE 2027 syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf). All problems are original.

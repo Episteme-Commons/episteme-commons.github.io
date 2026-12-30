@@ -1,0 +1,78 @@
+---
+minutes: 75
+goals:
+  - Derive T/J = τ/r = Gθ/L, and use it for tubes and stepped shafts.
+  - Draw the torque along a shaft with several pulleys.
+  - Size a shaft from power and speed.
+  - Combine pulling, bending and torsion at one point.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where does the torsion formula come from?
+
+It is the same path as for bending: shape, material, balance.
+
+1. **Shape.** A round section turns as a rigid disc. A line along the surface becomes a helix. At the radius r, the shear strain is γ = rθ/L.
+2. **Material.** τ = Gγ = Grθ/L. So the stress grows evenly from the axis to the surface.
+3. **Balance.** Each small area carries τ·dA with the arm r. The sum must be T:
+
+<Math tex={String.raw`T=\int r\,\tau\,dA=\frac{G\theta}L\int r^2dA\quad\Rightarrow\quad\frac TJ=\frac\tau r=\frac{G\theta}L`} display={true}/>
+
+For a tube, J = π(D⁴ − d⁴)/32. For a solid shaft, this gives **τ = 16T/(πd³)**. Note the 16. Bending has 32, because I is half of J.
+
+<Ask id="E03-10.q31" />
+
+### Several torques and several diameters
+
+Cut the shaft. The torque in the section is the sum of all outer torques on one side. Then add the angles of all parts:
+
+<Math tex={String.raw`\theta=\sum\frac{T_iL_i}{G_iJ_i}`} display={true}/>
+
+**Example 1.** A steel shaft is clamped at the left. Its first part has 60 mm over 0.8 m, its second part 40 mm over 0.5 m. A torque of 1200 N·m acts at the step, and 400 N·m acts at the free end in the same direction. G = 80 GPa.
+
+<Diagram draw="shaft" args={{parts:'60 mm|42|8 / 40 mm|28|5',torques:'1|1200 N·m|1 / 2|400 N·m|1',left:1}} />
+
+1. Torques: second part 400 N·m, first part 1600 N·m.
+2. Stresses: 16 × 1.6 × 10⁶/(π × 60³) = 37.7 MPa and 16 × 0.4 × 10⁶/(π × 40³) = 31.8 MPa.
+3. J: 1.272 × 10⁶ and 0.2513 × 10⁶ mm⁴.
+4. Angles: 1.6 × 10⁶ × 800/(80 000 × 1.272 × 10⁶) = 0.01258 rad and 0.4 × 10⁶ × 500/(80 000 × 0.2513 × 10⁶) = 0.00995 rad.
+5. Sum: 0.0225 rad = **1.29°**.
+
+**Where to put the pulleys?** If the power enters in the middle, it splits to both sides. No section then carries the full torque. The order of pulleys changes the size of the shaft.
+
+### Power
+
+Work per second is torque times angular speed:
+
+<Math tex={String.raw`P=T\,\omega=\frac{2\pi n}{60}\,T`} display={true}/>
+
+**Example 2.** A shaft carries 30 kW at 900 revolutions per minute. τ may reach 45 MPa. Find d.
+
+1. ω = 94.2 rad/s. T = 30 000/94.2 = 318 N·m.
+2. d³ = 16 × 318 000/(π × 45) = 36 000 mm³.
+3. d = 33.0 mm. Choose **35 mm**.
+4. Check the twist too. Many machines allow about 0.25° to 1° per metre. For long shafts, this decides.
+
+<Ask id="E03-10.q32" />
+
+### Several loads at one point
+
+Stresses in the **same direction** on the same plane add with their signs: F/A and My/I. A shear stress is another kind. Do not add it. Put both on a small element and use Mohr’s circle.
+
+For a solid round shaft with bending M and torque T:
+
+<Math tex={String.raw`\sigma=\frac{32M}{\pi d^3}\qquad\tau=\frac{16T}{\pi d^3}\qquad\tau_\text{max}=\frac{16}{\pi d^3}\sqrt{M^2+T^2}`} display={true}/>
+
+**Example 3.** d = 50 mm, M = 600 N·m, T = 800 N·m.
+
+<Diagram draw="element" args={{sx:'48.9 MPa',t:'32.6 MPa'}} />
+
+1. σ = 32 × 600 000/(π × 50³) = 48.9 MPa. τ = 16 × 800 000/(π × 50³) = 32.6 MPa.
+2. √(600² + 800²) = 1000 N·m. So the largest shear stress is 16 × 10⁶/(π × 50³) = **40.7 MPa**.
+3. Check: √(24.4² + 32.6²) = 40.7. Good.
+
+**Find the worst point first.** Go through the shaft: where is M largest, where is T largest, where is the shaft thin? Then go around the section.
+
+For more, read Roylance’s notes on [mechanics of materials](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/).

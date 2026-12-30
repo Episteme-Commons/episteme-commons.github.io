@@ -18,6 +18,97 @@ const bare=t=>String(t).replace(/^[-−]/,'');
 const pathOf=(pts,c,w=2.5,extra='')=>`<path d="M${pts.map(([x,y])=>n(x)+' '+n(y)).join('L')}" stroke="${c}" stroke-width="${w}" fill="none" ${extra}/>`;
 
 const draws={
+ // A round shaft. parts: "label|height|length / …"; torques: "position|label|1 or -1 / …"; wall marks at the ends.
+ shaft({parts,torques='',left='',right=''}){
+  const P=parts.split(' / ').map(p=>p.split('|')),len=P.reduce((q,p)=>q+Number(p[2]),0),k=230/len;let x=65,s='';const at=[x];
+  for(const [l,h,w] of P){s+=box(x,105-h/2,w*k,+h)+text(x+w*k/2,170,l);x+=w*k;at.push(x)}
+  s+=`<path d="M55 105H305" stroke="${MUTED}" stroke-width="1" stroke-dasharray="10 4 2 4"/>`;
+  const wall=(u,g)=>line(u,60,u,150,INK,4)+[68,86,104,122,140].map(y=>line(u,y,u+g*10,y+8,INK,1.5)).join('');
+  if(left)s+=wall(63,-1);if(right)s+=wall(x+2,1);
+  for(const t of torques?torques.split(' / '):[]){const [i,l,g]=t.split('|');s+=twist(at[+i],g==='-1')+text(at[+i],58,l,'middle',WARM)}
+  return {svg:s,size:[360,180],label:'A round shaft with its torques'}},
+
+ // A cross-section from boxes "x y width height / …" in mm, y down from the top. notes: "x y text / …". dims: "x1 x2 label" below, sides: "y1 y2 label" at the right. axis: y of the neutral axis.
+ section({parts,round,notes='',dims='',sides='',axis}){
+  const P=parts?parts.split(' / ').map(p=>p.split(' ').map(Number)):[],[D,d]=round?String(round).split(' ').map(Number):[0,0];
+  const W=round?D:Math.max(...P.map(p=>p[0]+p[2])),H=round?D:Math.max(...P.map(p=>p[1]+p[3])),k=Math.min(150/W,130/H),X=v=>150+(v-W/2)*k,Y=v=>16+v*k;let s='';
+  for(const [x,y,w,h] of P)s+=box(X(x),Y(y),w*k,h*k);
+  if(round)s+=`<path fill-rule="evenodd" d="M${n(X(0))} ${n(Y(D/2))}a${n(D/2*k)} ${n(D/2*k)} 0 1 0 ${n(D*k)} 0a${n(D/2*k)} ${n(D/2*k)} 0 1 0 ${n(-D*k)} 0Z${d?`M${n(X((D-d)/2))} ${n(Y(D/2))}a${n(d/2*k)} ${n(d/2*k)} 0 1 0 ${n(d*k)} 0a${n(d/2*k)} ${n(d/2*k)} 0 1 0 ${n(-d*k)} 0Z`:''}" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2"/>`;
+  if(axis)s+=line(X(0)-14,Y(+axis),X(W)+14,Y(+axis),WARM,2)+text(X(0)-18,Y(+axis)+5,'axis','end',WARM);
+  const yb=Y(H)+16;for(const t of dims?dims.split(' / '):[]){const [a,b,...l]=t.split(' ');s+=both(X(+a),yb,X(+b),yb)+text(X((+a + +b)/2),yb+18,l.join(' '))}
+  for(const t of sides?sides.split(' / '):[]){const [a,b,...l]=t.split(' '),x=X(W)+22;s+=both(x,Y(+a),x,Y(+b))+text(x+8,Y((+a + +b)/2)+5,l.join(' '),'start')}
+  for(const t of notes?notes.split(' / '):[]){const [x,y,...l]=t.split(' ');s+=text(X(+x),Y(+y)+5,l.join(' '))}
+  return {svg:s,size:[330,Math.ceil(yb+(dims?26:0))],label:'The cross-section of a beam'}},
+
+ // Shear and moment lines below each other. V and M: "x:value,x:value"; notes: "V|x|value|label / M|…".
+ vm({L,V,M,notes=''}){
+  const pts=t=>t.split(',').map(p=>p.split(':').map(Number)),X=v=>50+Number(v)*270/Number(L);let s='',Y={};
+  for(const [k,t,y0] of [['V',V,65],['M',M,175]]){if(!t)continue;const P=pts(t),h=38/Math.max(...P.map(p=>Math.abs(p[1]))),y=v=>y0-v*h;Y[k]=y;
+   s+=`<path d="M${n(X(P[0][0]))} ${y0}${P.map(p=>`L${n(X(p[0]))} ${n(y(p[1]))}`).join('')}L${n(X(P.at(-1)[0]))} ${y0}Z" fill="${k==='V'?BLUE:WARM}" fill-opacity=".18" stroke="${k==='V'?BLUE:WARM}" stroke-width="2"/>`+line(50,y0,320,y0,INK,1.5)+text(36,y0+5,k,'end')}
+  for(const t of notes?notes.split(' / '):[]){const [k,x,v,l]=t.split('|');s+=text(X(x),Y[k](+v)+(+v<0?16:-7),l,X(x)>280?'end':X(x)<80?'start':'middle')}
+  return {svg:s,size:[360,235],label:'The shear force line and the moment line of the beam'}},
+
+ // Three rods from a ceiling to one point.
+ fan({angle,P}){
+  let s=line(40,30,320,30,INK,4);const d=Math.min(134,100*Math.tan(parseFloat(angle)*Math.PI/180)),y0=130-d/Math.tan(parseFloat(angle)*Math.PI/180);s=line(40,y0,320,y0,INK,4);for(const x of [180-d,180,180+d])s+=line(x,y0,180,130,BLUE,5);
+  return {svg:s+`<circle cx="180" cy="130" r="6" fill="${INK}"/>`+arrow(180,138,180,186,WARM)+text(192,180,P,'start',WARM)+text(186,102,angle,'start'),size:[360,200],label:'Three rods from a ceiling that meet at one point'}},
+ // A beam. Positions are in units of L. sup: hinge, roller, wall or free with a place; P and M: place:label; q: from-to:label (tri for a triangle).
+ // Moments with a leading minus turn clockwise.
+ beam({L,sup='',P='',M='',q='',dim='',rods='',tri='',section}){
+  const k=280/Number(L),X=v=>50+Number(v)*k,y=100,list=t=>String(t).split(',').map(x=>x.trim()).filter(Boolean),cutAt=t=>{const i=t.indexOf(':');return [t.slice(0,i),t.slice(i+1)]};
+  let s=`<rect x="50" y="${y-6}" width="280" height="12" fill="${BLUE}" fill-opacity=".25" stroke="${INK}" stroke-width="2"/>`;
+  for(const t of list(sup)){const [kind,v]=t.split(':'),x=X(v);
+   if(kind==='wall'){const g=Number(v)===0?-1:1;s+=line(x,58,x,142,INK,4)+[66,84,102,120,136].map(u=>line(x,u,x+g*10,u+8,INK,1.5)).join('')}
+   else if(kind==='inner')s+=`<circle cx="${n(x)}" cy="${y}" r="7" fill="var(--paper)" stroke="${INK}" stroke-width="2"/>`;
+   else s+=`<path d="M${n(x)} ${y+6}l-11 18h22Z" fill="${INK}" fill-opacity=".65"/>`+(kind==='roller'?`<circle cx="${n(x-6)}" cy="${y+28}" r="4" fill="${INK}"/><circle cx="${n(x+6)}" cy="${y+28}" r="4" fill="${INK}"/>`:line(x-15,y+25,x+15,y+25,INK,2))}
+  for(const v of list(rods))s+=line(X(v),20,X(v),y-6,INK,4)+line(X(v)-14,20,X(v)+14,20,INK,3);
+  for(const t of list(q)){const [r,l]=cutAt(t),[a,b]=r.split('-').map(X),m=Math.max(3,Math.round((b-a)/28));s+=line(a,60,b,60,WARM,2);for(let i=0;i<=m;i++)s+=arrow(a+(b-a)*i/m,60,a+(b-a)*i/m,y-7,WARM,1.8);s+=text((a+b)/2,50,l,'middle',WARM)}
+  for(const t of list(tri)){const [r,l]=cutAt(t),[a,b]=r.split('-').map(X);const hi=50;s+=line(a,y-8,b,hi,WARM,2);for(let i=1;i<=7;i++){const u=a+(b-a)*i/7,h=(y-8-hi)*i/7;if(h>9)s+=arrow(u,y-8-h,u,y-7,WARM,1.8)}s+=text(b,40,l,b>a?'end':'start',WARM)}
+  for(const t of list(P)){const [v,l]=cutAt(t),x=X(v),up=/^↑/.test(l);s+=up?arrow(x,y+56,x,y+8,WARM):arrow(x,34,x,y-7,WARM);s+=text(up&&x>300?x+8:x,up?y+48:26,l.replace('↑',''),up&&x>300?'start':x<80?'start':x>300?'end':'middle',WARM)}
+  for(const t of list(M)){const [v,l]=cutAt(t),x=X(v);s+=/^[-−]/.test(l)?curl(x,y,24,150,390):curl(x,y,24,30,-210);s+=text(x,y-34,l.replace(/^[-−]/,''),x>300?'end':'middle',WARM)}
+  for(const t of list(dim)){const [r,l]=cutAt(t),[a,b]=r.split('-').map(X);s+=both(a,160,b,160)+line(a,152,a,168,MUTED,1)+line(b,152,b,168,MUTED,1)+text((a+b)/2,180,l)}
+  if(section)s+=text(330,206,section,'end',MUTED);
+  return {svg:s,size:[380,section?214:190],label:'A beam with its supports and loads'}},
+
+ // Two plates (or a rod between two plates) with a pin.
+ lap({P,d,double:two}){
+  const s=two!==undefined?box(40,56,150,22)+box(40,102,150,22)+box(120,79,190,22)+`<rect x="146" y="42" width="24" height="96" fill="${INK}" fill-opacity=".65"/>`+line(140,78,176,78,WARM,3)+line(140,102,176,102,WARM,3)+arrow(312,90,356,90)+arrow(38,67,6,67)+arrow(38,113,6,113)+text(334,80,P)
+   :box(40,66,150,22)+box(120,89,190,22)+`<rect x="146" y="52" width="24" height="74" fill="${INK}" fill-opacity=".65"/>`+line(140,88.5,176,88.5,WARM,3)+arrow(312,100,356,100)+arrow(38,77,6,77)+text(334,90,P);
+  return {svg:s+text(158,162,'pin '+(d??'')),size:[370,175],label:two!==undefined?'A rod between two plates, held by a pin that is cut at two planes':'Two plates held by a pin that is cut at one plane'}},
+ punch({d,t}){
+  return {svg:box(40,110,110,26)+box(210,110,110,26)+box(150,120,60,26,'fill-opacity=".4"')+`<rect x="150" y="40" width="60" height="78" fill="${INK}" fill-opacity=".55"/>`+arrow(180,4,180,36,WARM)+line(150,108,150,138,WARM,3)+line(210,108,210,138,WARM,3)+both(150,162,210,162)+text(180,180,d)+text(328,128,t,'start'),size:[380,190],label:'A round punch that pushes a disc out of a plate'}},
+ // Stress against strain with an elastic line, a yield point and, on request, the shaded energy or an unloading line.
+ curve({sy,su,area,back}){
+  let s=arrow(50,200,50,14,MUTED,1.5)+arrow(50,200,340,200,MUTED,1.5)+text(58,20,'stress σ','start',MUTED)+text(338,222,'strain ε','end',MUTED);
+  if(area!==undefined)s+=`<path d="M50 200L90 90L90 200Z" fill="${WARM}" fill-opacity=".35"/>`+text(100,170,area,'start',WARM);
+  s+=`<path d="M50 200L90 90Q150 50 220 48Q280 50 310 78" stroke="${BLUE}" stroke-width="3" fill="none"/>`+line(303,71,317,85,INK,2)+line(317,71,303,85,INK,2);
+  if(sy!==undefined)s+=line(50,90,90,90,MUTED,1.2,dash)+text(100,104,'yield: '+sy,'start');
+  if(su!==undefined)s+=line(50,48,220,48,MUTED,1.2,dash)+text(228,40,su,'start');
+  if(back!==undefined)s+=line(180,51,126,200,WARM,2.5,dash)+text(134,192,back,'start',WARM);
+  return {svg:s,size:[360,230],label:'A curve of stress against strain that rises steeply, bends at yield and ends at fracture'}},
+ // A bar with a slanted joint.
+ scarf({a,P}){
+  return {svg:box(70,60,220,50)+line(140,110,226,60,WARM,4)+arrow(294,85,340,85)+arrow(66,85,20,85)+text(318,72,P)+text(176,104,a,'start')+text(180,138,'joint','middle',WARM),size:[360,150],label:'A bar with a slanted joint, pulled at both ends'}},
+ // A row of round or flat bars. parts: "label|height|length;…", forces: "position|label|direction;…", wall marks.
+ steps({parts,forces='',left='',right='',gap}){
+  const P=parts.split(' / ').map(p=>p.split('|')),len=P.reduce((q,p)=>q+Number(p[2]),0),k=230/len;let x=65,s='',at=[x];
+  for(const [l,h,w] of P){s+=box(x,100-h/2,w*k,+h)+text(x+w*k/2,100+h/2+20,l);x+=w*k;at.push(x)}
+  const wall=(u,g)=>line(u,50,u,150,INK,4)+[60,80,100,120,140].map(y=>line(u,y,u+g*10,y+8,INK,1.5)).join('');
+  if(left)s+=wall(63,-1);if(right)s+=wall(gap===undefined?x+2:x+14,1);if(gap!==undefined)s+=text(x+8,42,gap);
+  for(const f of forces?forces.split(' / '):[]){const [i,l,g]=f.split('|'),u=at[+i],d=+g,e=+i===0||+i===at.length-1,y=e?100:100;s+=arrow(u+(d>0?2:-2),y,u+d*44,y,WARM)+text(u+d*30,e?88:58,l,'middle',WARM)}
+  return {svg:s,size:[360,185],label:'A bar with parts of different thickness'+(left?', fixed at the left':'')+(right?', with a wall at the right':'')}},
+ // Bars side by side under one stiff plate.
+ parallel({bars,P,down='1'}){
+  const B=bars.split(' / '),w=200/(B.length);let s=`<rect x="70" y="60" width="220" height="16" fill="${INK}" fill-opacity=".7"/>`+line(60,170,300,170,INK,4);
+  B.forEach((b,i)=>{const x=80+w*(i+.5);s+=box(x-14,76,28,94)+text(x,192,b)});
+  s+=down==='1'?arrow(180,12,180,56,WARM)+text(190,26,P,'start',WARM):'';
+  return {svg:s,size:[360,205],label:'Bars side by side under a stiff plate'}},
+ // A bar whose width changes evenly, or one that hangs under its own weight.
+ taper({d1,d2,P,L}){
+  return {svg:`<path d="M70 50L290 78V122L70 150Z" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2"/>`+both(84,54,84,146)+both(276,79,276,121)+text(92,105,d1,'start')+text(268,105,d2,'end')+arrow(294,100,338,100)+arrow(66,100,22,100)+text(320,88,P)+both(70,170,290,170)+text(180,188,L),size:[360,200],label:'A bar that gets thinner evenly from one end to the other'}},
+ hang({L,w,W}){
+  return {svg:line(120,30,240,30,INK,4)+[130,150,170,190,210,230].map(x=>line(x,30,x+8,20,INK,1.5)).join('')+box(168,32,24,140)+both(140,32,140,172)+text(132,106,L,'end')+arrow(180,80,180,130,WARM)+text(202,110,w,'start',WARM)+(W===undefined?'':arrow(180,174,180,212)+text(192,206,W,'start')),size:[360,222],label:'A bar that hangs from a ceiling'}},
+
  // A small square of material. A minus sign turns an arrow inwards. The arrow shows the direction, so its label has no sign.
  element({sx,sy,t,cut}){
   const x=180,y=125,h=46;let s=box(x-h,y-h,2*h,2*h);
@@ -97,7 +188,10 @@ export const drawingNames=Object.keys(draws);
 export function drawing({draw,args={}}){
  if(!Object.hasOwn(draws,draw))throw new Error('Unknown drawing: '+draw);
  const plain=Object.fromEntries(Object.entries(args).map(([k,v])=>[k,/^−[\d.]+$/.test(String(v))&&['hi','lo','x','y'].includes(k)?String(v).replace('−','-'):v]));
- const d=draws[draw](plain),labels=Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
+ const read=new Set(),d=draws[draw](new Proxy(plain,{get:(o,k)=>{read.add(k);return o[k]}})),lost=Object.keys(args).find(k=>!read.has(k));
+ if(lost)throw new Error(`Drawing ${draw} has no option ${lost}`);
+ // Drawings that are described by lists of positions name the texts that they show.
+ const labels=['steps','beam','vm','section','shaft','parallel'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
  const label=d.label+(labels.length?'. Labels: '+labels.join(', ')+'.':'.');
  return `<svg viewBox="0 0 ${d.size[0]} ${d.size[1]}" role="img" aria-label="${esc(label)}" class="drawing" style="max-width:${d.size[0]*1.15}px">${d.svg}</svg>`;
 }
