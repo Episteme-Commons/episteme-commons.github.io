@@ -4802,6 +4802,190 @@
       }
     },
     {
+      "id": "E03-03",
+      "title": "Friction and contact",
+      "prerequisites": [
+        "E03-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 55,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "friction.static",
+        "friction.kinetic",
+        "friction.coefficient"
+      ],
+      "revisited_concepts": [
+        "equilibrium.conditions",
+        "equilibrium.tipping"
+      ],
+      "source_ids": [
+        "mechanics-map-friction",
+        "physics-equilibrium",
+        "physics-equilibrium-summary"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-03.calculate",
+          "action": "Calculate friction forces and their limits.",
+          "level": "apply",
+          "evidence_task": "Find the friction on a level floor and on a slope.",
+          "concept_ids": [
+            "friction.coefficient",
+            "friction.kinetic",
+            "friction.static"
+          ]
+        },
+        {
+          "id": "E03-03.state",
+          "action": "Decide whether a body rests, slides or tips.",
+          "level": "critique",
+          "evidence_task": "Test one assumption against its limit and compare sliding with tipping.",
+          "concept_ids": [
+            "friction.static",
+            "friction.kinetic"
+          ]
+        },
+        {
+          "id": "E03-03.explain",
+          "action": "Explain where friction helps, where it harms and when the model fails.",
+          "level": "explain",
+          "evidence_task": "Explain the direction of friction in one case and name one limit of the model.",
+          "concept_ids": [
+            "friction.static",
+            "friction.coefficient"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Mechanics Map, page on dry friction; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Belts, screws, wedges, rolling resistance and lubrication are not covered in numbers.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a heavy box resist your push and then suddenly give way?",
+        "explanation_ref": "src/lessons/e03-03.mdx",
+        "visual_model": "Interactive push on a box, with friction at rest and while sliding.",
+        "equations_and_assumptions": "F ≤ μₛN at rest and F = μₖN while sliding, for dry contact.",
+        "worked_example": "A crate of 800 N rests on a ramp of 20° and needs 575 N to move up at constant speed.",
+        "exercises": [
+          {
+            "id": "e03-03.exercise.1",
+            "prompt": "A box of 250 N (25 kg) stands on a level floor. μₛ = 0.5 and μₖ = 0.4. You push it first with 110 N and then with 140 N. Find the friction each time, and the acceleration if it moves.",
+            "hints": [
+              "Find the limit of static friction first.",
+              "When it slides, use the kinetic coefficient."
+            ],
+            "solution": "Limit: 125 N. With 110 N it rests, so friction is 110 N. With 140 N it slides. Friction is 0.4 × 250 = 100 N, and a = (140 − 100)/25 = 1.6 m/s². Mastery: the limit, friction equal to the push at rest, and the change to kinetic friction.",
+            "outcome_ids": [
+              "E03-03.calculate",
+              "E03-03.state"
+            ]
+          },
+          {
+            "id": "e03-03.exercise.2",
+            "prompt": "Parcels ride up on a slanted conveyor belt. The static coefficient is 0.35. What is the steepest possible angle? Which angle do you suggest, and why?",
+            "hints": [
+              "At the limit, tan θ = μₛ.",
+              "Think of dust, bumps and wet parcels."
+            ],
+            "solution": "θ = arctan 0.35 ≈ 19°. A safe choice is clearly lower, for example 15°, where tan θ = 0.27. Dust, water or a jerk at the start can lower the friction or raise the need. Mastery: the limit, a lower choice and one real reason.",
+            "outcome_ids": [
+              "E03-03.calculate",
+              "E03-03.explain"
+            ]
+          },
+          {
+            "id": "e03-03.exercise.3",
+            "prompt": "A cabinet weighs 600 N and is 0.6 m wide. The static coefficient is 0.3. You push it at a height of 1.5 m. Does it slide or tip first? Below which height should you push?",
+            "hints": [
+              "Sliding needs μₛW.",
+              "For tipping, take moments about the lower front edge."
+            ],
+            "solution": "Sliding: 0.3 × 600 = 180 N. Tipping: 600 × 0.3/1.5 = 120 N. It tips first. Both happen at the same push for h = 0.3/0.3 = 1.0 m, so push below 1 m. Mastery: both limits, the comparison and the height.",
+            "outcome_ids": [
+              "E03-03.state"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-03.recall.1",
+            "prompt": "How large is static friction?",
+            "answer": "As large as balance needs, up to μₛN.",
+            "outcome_ids": [
+              "E03-03.calculate",
+              "E03-03.state"
+            ]
+          },
+          {
+            "id": "e03-03.recall.2",
+            "prompt": "How large is kinetic friction?",
+            "answer": "μₖN.",
+            "outcome_ids": [
+              "E03-03.calculate"
+            ]
+          },
+          {
+            "id": "e03-03.recall.3",
+            "prompt": "Against what does friction point?",
+            "answer": "Against the sliding that happens or would happen at the contact.",
+            "outcome_ids": [
+              "E03-03.explain"
+            ]
+          },
+          {
+            "id": "e03-03.recall.4",
+            "prompt": "When does a body on a slope start to slide?",
+            "answer": "When tan θ gets larger than μₛ.",
+            "outcome_ids": [
+              "E03-03.state",
+              "E03-03.calculate"
+            ]
+          },
+          {
+            "id": "e03-03.recall.5",
+            "prompt": "Which quantities are missing from the simple friction model?",
+            "answer": "The area of contact and the speed.",
+            "outcome_ids": [
+              "E03-03.explain"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why you should push a tall fridge low down and not at its top. Mastery: the friction limit, the moments about the front edge, and a comparison of both.",
+        "limitations": "Dry friction between solid bodies in a plane.",
+        "connection_ids": [
+          "edge.156",
+          "edge.157",
+          "edge.158",
+          "edge.159",
+          "edge.160"
+        ]
+      }
+    },
+    {
       "id": "E03-04",
       "title": "Centroids and area moments of inertia",
       "prerequisites": [
@@ -5170,6 +5354,554 @@
           "edge.153",
           "edge.154",
           "edge.155"
+        ]
+      }
+    },
+    {
+      "id": "E03-07",
+      "title": "Axial deformation and thermal stress",
+      "prerequisites": [
+        "E03-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "solid.axial-stretch",
+        "solid.thermal-strain",
+        "solid.thermal-stress",
+        "solid.compatibility"
+      ],
+      "revisited_concepts": [
+        "solid.strain",
+        "solid.youngs-modulus"
+      ],
+      "source_ids": [
+        "strength-axial",
+        "physics-stress",
+        "physics-equilibrium-summary"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-07.stretch",
+          "action": "Calculate the stretch of rods, also with several parts.",
+          "level": "apply",
+          "evidence_task": "Find the stretch of a stepped rod.",
+          "concept_ids": [
+            "solid.axial-stretch"
+          ]
+        },
+        {
+          "id": "E03-07.thermal",
+          "action": "Calculate thermal expansion and the stress when it is prevented.",
+          "level": "apply",
+          "evidence_task": "Find the stress in one heated pipe with a gap.",
+          "concept_ids": [
+            "solid.thermal-strain",
+            "solid.thermal-stress"
+          ]
+        },
+        {
+          "id": "E03-07.shared",
+          "action": "Find how parallel parts share a load.",
+          "level": "critique",
+          "evidence_task": "Split one load between two materials with a compatibility condition.",
+          "concept_ids": [
+            "solid.compatibility",
+            "solid.axial-stretch"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Strength of Materials, chapter 5 (LibreTexts); original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Buckling, uneven temperature and forces that change along a rod are not covered in numbers.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why do bridges and pipes need room to grow?",
+        "explanation_ref": "src/lessons/e03-07.mdx",
+        "visual_model": "Interactive steel rod that warms up, closes a gap and then presses against a wall.",
+        "equations_and_assumptions": "ΔL = FL/(EA), ε = αΔT and σ = EαΔT for a fully held rod. Elastic range only.",
+        "worked_example": "A heated steel pipe of 6 m with a 2 mm gap presses with about 62 kN.",
+        "exercises": [
+          {
+            "id": "e03-07.exercise.1",
+            "prompt": "A steel rod has two parts of 500 mm each. One has a section of 200 mm², the other 400 mm². It is pulled with 40 kN. E = 200 GPa. Find the total stretch. Which part has the larger stress?",
+            "hints": [
+              "Both parts carry 40 kN.",
+              "Add the two stretches."
+            ],
+            "solution": "Thin part: 40 000 × 500/(200 000 × 200) = 0.5 mm. Thick part: 0.25 mm. Total: 0.75 mm. The thin part has 200 MPa, the thick one 100 MPa. Mastery: the same force in both parts, two stretches and the stresses.",
+            "outcome_ids": [
+              "E03-07.stretch"
+            ]
+          },
+          {
+            "id": "e03-07.exercise.2",
+            "prompt": "A steel rod is fixed between two rigid walls without stress. It cools down by 30 °C. Find the stress and its kind. Which cooling would bring a steel with a yield stress of 250 MPa to its limit?",
+            "hints": [
+              "Take Eα = 2.4 MPa per degree.",
+              "The rod wants to get shorter."
+            ],
+            "solution": "σ = 2.4 × 30 = 72 MPa, tension. The limit is reached after 250/2.4 ≈ 104 °C. Mastery: the value, tension with its reason and the limit.",
+            "outcome_ids": [
+              "E03-07.thermal"
+            ]
+          },
+          {
+            "id": "e03-07.exercise.3",
+            "prompt": "A steel rod (100 mm², E = 200 GPa) and an aluminium rod (300 mm², E = 70 GPa) have the same length. Together they carry a stiff plate with 41 kN, and the plate stays level. Find both forces and both stresses.",
+            "hints": [
+              "Both rods stretch by the same amount.",
+              "The forces are as EA."
+            ],
+            "solution": "EA: 20 000 and 21 000 kN. The shares are 20 kN for the steel and 21 kN for the aluminium. Stresses: 200 MPa and 70 MPa. The strain is 0.001 in both, which is a check. Mastery: the compatibility condition, both forces and the check.",
+            "outcome_ids": [
+              "E03-07.shared"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-07.recall.1",
+            "prompt": "Give the formula for the stretch of a rod.",
+            "answer": "ΔL = FL/(EA).",
+            "outcome_ids": [
+              "E03-07.stretch"
+            ]
+          },
+          {
+            "id": "e03-07.recall.2",
+            "prompt": "When does heating cause no stress?",
+            "answer": "When the body can expand freely.",
+            "outcome_ids": [
+              "E03-07.thermal"
+            ]
+          },
+          {
+            "id": "e03-07.recall.3",
+            "prompt": "Give the stress in a fully held rod that warms up.",
+            "answer": "σ = EαΔT, compression.",
+            "outcome_ids": [
+              "E03-07.thermal"
+            ]
+          },
+          {
+            "id": "e03-07.recall.4",
+            "prompt": "What is a compatibility condition?",
+            "answer": "An equation for how the deformations fit together.",
+            "outcome_ids": [
+              "E03-07.shared"
+            ]
+          },
+          {
+            "id": "e03-07.recall.5",
+            "prompt": "Which of two parallel rods carries more?",
+            "answer": "The stiffer one, with the larger EA/L.",
+            "outcome_ids": [
+              "E03-07.shared",
+              "E03-07.stretch"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a railway track without gaps can bend sideways on a hot day. Mastery: prevented expansion, compression that does not depend on the length, and sideways bending of a long, thin body.",
+        "limitations": "Straight rods with loads along their axis, elastic and evenly heated.",
+        "connection_ids": [
+          "edge.161",
+          "edge.162",
+          "edge.163",
+          "edge.164",
+          "edge.165",
+          "edge.166"
+        ]
+      }
+    },
+    {
+      "id": "E03-08",
+      "title": "Shear force and bending moment",
+      "prerequisites": [
+        "E03-02",
+        "E03-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "beam.shear-force",
+        "beam.bending-moment",
+        "beam.load-relations"
+      ],
+      "revisited_concepts": [
+        "equilibrium.conditions",
+        "derivative.derivative"
+      ],
+      "source_ids": [
+        "strength-beams",
+        "physics-equilibrium",
+        "physics-equilibrium-summary",
+        "calculus-derivative"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-08.cut",
+          "action": "Find shear force and bending moment at a cut.",
+          "level": "apply",
+          "evidence_task": "Calculate V and M at one point from both sides.",
+          "concept_ids": [
+            "beam.shear-force",
+            "beam.bending-moment"
+          ]
+        },
+        {
+          "id": "E03-08.relate",
+          "action": "Draw and check V and M diagrams with their relations.",
+          "level": "critique",
+          "evidence_task": "Draw both diagrams for one beam and find the largest moment.",
+          "concept_ids": [
+            "beam.load-relations"
+          ]
+        },
+        {
+          "id": "E03-08.design",
+          "action": "Use the diagrams to judge loads and supports.",
+          "level": "explain",
+          "evidence_task": "Explain with numbers where a load or a support should go.",
+          "concept_ids": [
+            "beam.bending-moment",
+            "beam.load-relations"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Strength of Materials, chapter 7 (LibreTexts); original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Frames, curved beams and beams on more than two supports are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Where would a plank across a ditch break?",
+        "explanation_ref": "src/lessons/e03-08.mdx",
+        "visual_model": "Interactive load on a beam, with the diagrams of shear force and bending moment.",
+        "equations_and_assumptions": "dV/dx = −q for a downward load q, and dM/dx = V. M is positive if the lower side is stretched.",
+        "worked_example": "A beam with a machine and an even load has its largest moment of 8 kN·m under the machine.",
+        "exercises": [
+          {
+            "id": "e03-08.exercise.1",
+            "prompt": "A beam sticks out 2 m from a wall. It carries 200 N on each metre and 500 N at its free end. Find V and M at the wall.",
+            "hints": [
+              "Keep the free side of the cut.",
+              "The even load acts at 1 m from the wall."
+            ],
+            "solution": "V = 500 + 400 = 900 N. M = 500 × 2 + 400 × 1 = 1400 N·m, with the upper side stretched, so it is negative in our sign rule. Mastery: both contributions, both lever arms and the stretched side.",
+            "outcome_ids": [
+              "E03-08.cut"
+            ]
+          },
+          {
+            "id": "e03-08.exercise.2",
+            "prompt": "A beam of 8 m lies on supports at its ends. It carries 6 kN at 2 m and 6 kN at 6 m. Draw V and M. What is special between the loads?",
+            "hints": [
+              "The beam is symmetric.",
+              "M grows by the area under V."
+            ],
+            "solution": "Support forces: 6 kN each. V: +6 kN, then 0, then −6 kN. M rises to 6 × 2 = 12 kN·m, stays there between the loads, and falls to 0. Between the loads there is bending without shear. Mastery: both diagrams, the value and the constant part.",
+            "outcome_ids": [
+              "E03-08.relate",
+              "E03-08.cut"
+            ]
+          },
+          {
+            "id": "e03-08.exercise.3",
+            "prompt": "A plank of 4 m lies on supports at its ends. A person of 500 N stands in the middle. Then someone moves both supports 0.5 m inwards. Compare the largest moments. What new danger appears?",
+            "hints": [
+              "Use FL/4 with the distance between the supports.",
+              "What if the person walks to the end?"
+            ],
+            "solution": "Before: 500 × 4/4 = 500 N·m. After: 500 × 3/4 = 375 N·m, a quarter less. But a person on the end that sticks out can tip the plank if it is light. Its moment there is 500 × 0.5 = 250 N·m, with the upper side stretched. Mastery: both values, the comparison and the danger of tipping.",
+            "outcome_ids": [
+              "E03-08.design"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-08.recall.1",
+            "prompt": "What are V and M?",
+            "answer": "The internal force along a cut across a beam, and the internal bending moment there.",
+            "outcome_ids": [
+              "E03-08.cut"
+            ]
+          },
+          {
+            "id": "e03-08.recall.2",
+            "prompt": "How are V and M linked?",
+            "answer": "V is the slope of M.",
+            "outcome_ids": [
+              "E03-08.relate"
+            ]
+          },
+          {
+            "id": "e03-08.recall.3",
+            "prompt": "Where can M have its largest value?",
+            "answer": "Where V passes through zero, or at a support or a wall.",
+            "outcome_ids": [
+              "E03-08.relate",
+              "E03-08.design"
+            ]
+          },
+          {
+            "id": "e03-08.recall.4",
+            "prompt": "Give the largest moment for a load F in the middle of a beam on end supports.",
+            "answer": "FL/4.",
+            "outcome_ids": [
+              "E03-08.cut",
+              "E03-08.design"
+            ]
+          },
+          {
+            "id": "e03-08.recall.5",
+            "prompt": "What does a single force do to the V diagram?",
+            "answer": "It makes a jump by the size of the force.",
+            "outcome_ids": [
+              "E03-08.relate"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain where you would put the steel bars in a concrete beam on two supports, and in a balcony. Mastery: which side is stretched, where the moment is largest, and why concrete needs help in tension.",
+        "limitations": "Straight beams with loads across their axis, found from balance alone.",
+        "connection_ids": [
+          "edge.167",
+          "edge.168",
+          "edge.169",
+          "edge.170",
+          "edge.171"
+        ]
+      }
+    },
+    {
+      "id": "E03-10",
+      "title": "Torsion and combined loading",
+      "prerequisites": [
+        "E03-06",
+        "E03-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "torsion.shear-stress",
+        "torsion.polar-moment",
+        "torsion.twist",
+        "solid.superposition"
+      ],
+      "revisited_concepts": [
+        "section.second-moment",
+        "solid.shear-stress",
+        "solid.normal-stress"
+      ],
+      "source_ids": [
+        "strength-torsion",
+        "strength-combined",
+        "strength-geometry",
+        "physics-stress",
+        "physics-equilibrium-summary"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-10.twist",
+          "action": "Calculate the shear stress and the twist of round shafts.",
+          "level": "apply",
+          "evidence_task": "Find the stress and the angle for one shaft.",
+          "concept_ids": [
+            "torsion.shear-stress",
+            "torsion.polar-moment",
+            "torsion.twist"
+          ]
+        },
+        {
+          "id": "E03-10.power",
+          "action": "Link power, torque and speed of a shaft.",
+          "level": "apply",
+          "evidence_task": "Find the torque before and after a gearbox.",
+          "concept_ids": [
+            "torsion.shear-stress"
+          ]
+        },
+        {
+          "id": "E03-10.combine",
+          "action": "Combine the stresses of several loads.",
+          "level": "critique",
+          "evidence_task": "Add the stresses from pulling and bending with signs and find the critical point.",
+          "concept_ids": [
+            "solid.superposition"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Strength of Materials, chapters 6 and 14 (LibreTexts); original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Sections that are not round, plastic torsion and the combination of normal with shear stress are not covered. The relation P = Tω was derived here from work per time, not compared with a source.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why are so many drive shafts hollow?",
+        "explanation_ref": "src/lessons/e03-10.mdx",
+        "visual_model": "Interactive tube with a fixed amount of steel, and the torque it can carry.",
+        "equations_and_assumptions": "τ = Tr/J, φ = TL/(GJ) and P = Tω, for round elastic shafts.",
+        "worked_example": "A 15 kW motor at 1500 revolutions per minute needs a shaft of about 25 mm.",
+        "exercises": [
+          {
+            "id": "e03-10.exercise.1",
+            "prompt": "A solid shaft with a diameter of 30 mm carries 200 N·m. Find the shear stress at the surface and at half the radius.",
+            "hints": [
+              "At the surface of a solid shaft, τ = 16T/(πd³).",
+              "The stress grows in a straight line from the centre."
+            ],
+            "solution": "τ = 16 × 200 000/(π × 27 000) ≈ 37.7 MPa. At half the radius it is half as large: 18.9 MPa. Mastery: units in N and mm, the value and the straight line.",
+            "outcome_ids": [
+              "E03-10.twist"
+            ]
+          },
+          {
+            "id": "e03-10.exercise.2",
+            "prompt": "A motor gives 4.0 kW at 960 revolutions per minute. A gearbox makes it 5 times slower. Find the torque on both sides, without losses.",
+            "hints": [
+              "ω = 2πn, with n per second.",
+              "The power is the same on both sides."
+            ],
+            "solution": "ω = 2π × 16 = 100.5 rad/s. T = 4000/100.5 ≈ 39.8 N·m. After the gearbox: 5 × 39.8 ≈ 199 N·m at 20.1 rad/s. Check: 199 × 20.1 ≈ 4000 W. Mastery: the angular speed, both torques and the check.",
+            "outcome_ids": [
+              "E03-10.power"
+            ]
+          },
+          {
+            "id": "e03-10.exercise.3",
+            "prompt": "A short square post of 100 mm × 100 mm carries 50 kN, 20 mm beside its centre line. The bending alone gives ±6 MPa at the two sides. Find the bending moment and the stress on both sides. Is this a problem for a post made of loose bricks?",
+            "hints": [
+              "Find the stress from pressing alone first.",
+              "Add the two parts with their signs."
+            ],
+            "solution": "M = 50 000 × 0.02 = 1000 N·m. Pressing: −50 000/10 000 = −5 MPa. Sides: −5 − 6 = −11 MPa and −5 + 6 = +1 MPa. One side is in tension, and loose bricks cannot carry this, so the joint opens. Mastery: the moment, both sums with signs and the conclusion.",
+            "outcome_ids": [
+              "E03-10.combine"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-10.recall.1",
+            "prompt": "Where is the shear stress in a twisted round shaft largest?",
+            "answer": "At its surface.",
+            "outcome_ids": [
+              "E03-10.twist"
+            ]
+          },
+          {
+            "id": "e03-10.recall.2",
+            "prompt": "Give the formula for the shear stress in a round shaft.",
+            "answer": "τ = Tr/J.",
+            "outcome_ids": [
+              "E03-10.twist"
+            ]
+          },
+          {
+            "id": "e03-10.recall.3",
+            "prompt": "How are power and torque linked?",
+            "answer": "P = Tω, with ω in radians per second.",
+            "outcome_ids": [
+              "E03-10.power"
+            ]
+          },
+          {
+            "id": "e03-10.recall.4",
+            "prompt": "When may you add the effects of several loads?",
+            "answer": "When the material is elastic and the deformations are small.",
+            "outcome_ids": [
+              "E03-10.combine"
+            ]
+          },
+          {
+            "id": "e03-10.recall.5",
+            "prompt": "Why can you not simply add normal and shear stress?",
+            "answer": "They act in different directions.",
+            "outcome_ids": [
+              "E03-10.combine"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why the drive shaft of a truck is a tube. Mastery: the straight line of the stress, the lever arm, the same mass with more torque, and the limit of thin walls.",
+        "limitations": "Round shafts in the elastic range. A first look at combined loads.",
+        "connection_ids": [
+          "edge.172",
+          "edge.173",
+          "edge.174",
+          "edge.175",
+          "edge.176",
+          "edge.177"
         ]
       }
     }

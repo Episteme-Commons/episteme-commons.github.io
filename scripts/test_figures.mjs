@@ -61,3 +61,13 @@ test('depth, beam, section and tension match independent values',()=>{
  for(const e of [0,.5,1.25,5,10]){const r=rows('E03-06',e),s=n(r.Stress);assert.ok(Math.abs(n(r['Springs back'])*200-s)<1.01);assert.ok(Math.abs(n(r['Springs back'])+n(r.Stays)-e)<.011);assert.equal(n(r.Stays)>0,e>1.25)}
  assert.equal(rows('E03-06',10).Stress,'285 MPa');
 });
+test('friction, heat, beam diagrams and tube match independent values',()=>{
+ const n=x=>Number(x.split(' ')[0].replace('−','-'));
+ for(const [p,f] of [[0,0],[120,120],[200,200],[220,150],[300,150]])assert.equal(n(rows('E03-03',p).Friction),f);
+ // Stress from the prevented strain of a 1 m rod with E = 200 GPa.
+ for(const t of [0,50,55,100]){const r=rows('E03-07',t);assert.ok(Math.abs(n(r.Stress)-n(r.Prevented)/1000*200000)<.01);assert.ok(Math.abs(n(r['Free growth'])-n(r.Prevented)-Math.min(.6,.012*t))<.011)}
+ // The moment under the load, seen from the right side, and V from moments about the load.
+ for(const x of [.5,1.25,2,3.5]){const r=rows('E03-08',x),a=n(r['V left of the load']),b=-n(r['V right of the load']);assert.ok(Math.abs(b*(4-x)-n(r['Largest M']))<.06);assert.ok(Math.abs(a+b-400)<.01);assert.ok(Math.abs(a*x-b*(4-x))<.06)}
+ // Torque by adding thin rings with a stress that grows with the radius.
+ for(const d of [0,20,60]){const R=Math.sqrt(1600+d*d)/2,m=20000;let T=0;for(let k=0;k<m;k++){const q=d/2+(k+.5)*(R-d/2)/m;T+=60*q/R*q*2*Math.PI*q*(R-d/2)/m}assert.ok(Math.abs(n(rows('E03-10',d)['Torque at 60 MPa'])-T/1000)<.6,String(d))}
+});

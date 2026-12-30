@@ -1,0 +1,81 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What happens inside a beam?
+
+A plank lies across a ditch, and you stand on it. Where would it break? You cannot see the forces inside. So use the trick from the free-body diagram: **cut** it.
+
+Take the part to the left of the cut. It must be in balance too. The right part therefore has to supply two things at the cut:
+
+- a force along the cut, the **shear force V**. It stops the two sides from sliding past each other.
+- a moment, the **bending moment M**. It stops the left part from turning.
+
+<Ask id="E03-08.q01" />
+
+Choose signs and keep them. Here, V is positive if the left part would move up against the right part. M is positive if the beam bends like a smile, with its lower side stretched.
+
+### How do you find V and M?
+
+1. Find the **support forces**.
+2. Cut at a distance x and keep the simpler side.
+3. The vertical forces give V.
+4. The moments about the cut give M.
+
+For a beam that sticks out from a wall, keep the free side. Then you do not even need the support forces.
+
+<Ask id="E03-08.q02" />
+
+<Ask id="E03-08.q03" />
+
+### How do load, V and M belong together?
+
+Cut out a very short piece of length dx, and look at its balance. A downward load q on each metre lowers V. And V, acting over dx, raises M:
+
+<Math tex={String.raw`\frac{dV}{dx}=-q\qquad\frac{dM}{dx}=V`} display={true}/>
+
+This is calculus at work. You can read the diagrams with it:
+
+| Part of the beam | V | M |
+| --- | --- | --- |
+| No load | Constant | Straight line |
+| Even load | Slanted line | Parabola |
+| At a single force | Jump | Kink |
+| Where V passes through zero | Zero | Largest or smallest value |
+
+The change of M between two points is the **area** under the V diagram.
+
+<Ask id="E03-08.q04" />
+
+Move a load of 400 N along a beam of 4 m.
+
+<Explore id="E03-08" />
+
+The peak of M sits under the load, where V jumps from plus to minus. It is highest when the load stands in the middle.
+
+<Ask id="E03-08.q05" />
+
+### Which results are worth knowing?
+
+| Beam of length L | Largest M |
+| --- | --- |
+| Sticks out of a wall, load F at its end | FL, at the wall |
+| Sticks out of a wall, even load q | qL²/2, at the wall |
+| On end supports, load F in the middle | FL/4, in the middle |
+| On end supports, even load q | qL²/8, in the middle |
+
+### Worked engineering example
+
+A beam of 6 m lies on supports at its ends, A and B. It carries 1 kN on each metre and a machine of 3 kN, 2 m from A. Find the largest bending moment.
+
+1. The even load is 6 kN in total. It acts at 3 m.
+2. Moments about A: 6B = 3 × 2 + 6 × 3 = 24, so B = 4 kN. Then A = 9 − 4 = 5 kN.
+3. V starts at +5 kN. It falls by 1 kN per metre, so just left of the machine it is 3 kN. The machine takes away 3 kN, so just right of it V = 0. Then it falls to −4 kN at B.
+4. V reaches zero at x = 2 m. So M is largest there.
+5. M = 5 × 2 − (1 × 2) × 1 = **8 kN·m**.
+
+**Check from the right side:** 4 × 4 − (1 × 4) × 2 = 8 kN·m. ✓
+
+V ends at −4 kN, and the support force of +4 kN brings it back to zero. This is a second check.
+
+For more, read [Beams in Strength of Materials](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/07:_Beams).

@@ -1,0 +1,72 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What happens when you twist a shaft?
+
+Draw a straight line along a piece of foam and twist it. The line becomes a spiral. Each slice of the foam has turned a little against its neighbour.
+
+A moment about the long axis is called a **torque** T. The slices try to slide over each other, so a torque causes **shear stress**. In the centre nothing slides. At the surface the slices slide most. So the stress grows in a straight line from the centre to the surface.
+
+<Ask id="E03-10.q01" />
+
+For a round section, solid or hollow, you get
+
+<Math tex={String.raw`\tau=\frac{T\,r}{J}\qquad J=\int r^2\,dA`} display={true}/>
+
+J is the **polar second moment of area**. It follows the same idea as I for bending, but with the distance from the centre. For a solid shaft with diameter d it is πd⁴/32. For a tube, subtract the hole.
+
+At the surface of a solid shaft this becomes τ = 16T/(πd³). The third power is worth remembering.
+
+<Ask id="E03-10.q02" />
+
+The angle of twist grows with torque and length:
+
+<Math tex={String.raw`\varphi=\frac{T\,L}{G\,J}`} display={true}/>
+
+G is the **shear modulus**, about 80 GPa for steel. The angle comes out in radians. These formulas hold only for round sections in the elastic range. Other sections do not stay flat when they twist.
+
+### Why are many shafts hollow?
+
+The material near the centre has little stress and a short lever arm. It hardly helps. Compare shafts with the **same amount** of steel. Make the hole larger, and see how much torque they carry at the same stress.
+
+<Explore id="E03-10" />
+
+There is a limit. If the wall gets very thin, it dents or buckles.
+
+### How do torque and power belong together?
+
+A torque that turns a shaft does work. In one second, the shaft turns by an angle ω, measured in radians. This is its **angular speed**. So the power is
+
+<Math tex={String.raw`P=T\,\omega\qquad\omega=2\pi n`} display={true}/>
+
+Here n is the number of revolutions per second. For the same power, a slow shaft needs a large torque. This is why the slow shaft of a gearbox is the thick one.
+
+<Ask id="E03-10.q03" />
+
+### What if several loads act at once?
+
+A drive shaft is twisted by its torque and bent by its weight and its belts. As long as the material is elastic and the deformation is small, you may look at each load alone and add the effects. This is **superposition**.
+
+- Stresses of the **same kind and direction** add up with their signs. Pulling gives a tension everywhere. Bending adds to it on one side and reduces it on the other.
+- A normal stress and a shear stress do **not** simply add up. They act in different directions. A later lesson combines them.
+
+<Ask id="E03-10.q04" />
+
+<Ask id="E03-10.q05" />
+
+A load that acts beside the centre line of a column is a common case. It presses **and** bends. With a force F at a distance e, the bending moment is Fe.
+
+### Worked engineering example
+
+An electric motor gives 15 kW at 1500 revolutions per minute. Choose a solid steel shaft for an allowed shear stress of 40 MPa. How much does it twist per metre?
+
+1. Angular speed: ω = 2π × 1500/60 = 157 rad/s.
+2. Torque: T = 15 000/157 = **95.5 N·m** = 95 500 N·mm.
+3. Diameter: d³ = 16T/(πτ) = 16 × 95 500/(π × 40) = 12 160 mm³, so d ≥ 23.0 mm.
+4. Choose **25 mm**. The stress is then 31 MPa.
+5. J = π × 25⁴/32 = 38 350 mm⁴. For 1 m: φ = 95 500 × 1000/(80 000 × 38 350) = 0.031 rad, or about **1.8°**.
+
+**What is missing?** The motor needs more torque when it starts. Belts bend the shaft, and a groove for a key raises the stress. A real design covers these too.
+
+For more, read [Torsion in Strength of Materials](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/06:_Torsion).

@@ -46,6 +46,9 @@ const videos={
  'P02-08':['b5SqYuWT4-4','Fluids at rest','CrashCourse'],
  'E03-02':['9cbF9A6eQNA','Statics','CrashCourse'],
  'E03-04':['Bls5KnQOWkY','Area moment of inertia','The Efficient Engineer'],
+ 'E03-03':['fo_pmp5rtzo','Friction','CrashCourse'],
+ 'E03-08':['C-FEVzI8oe8','Shear force and bending moment diagrams','The Efficient Engineer'],
+ 'E03-10':['1YTKedLQOa0','Understanding torsion','The Efficient Engineer'],
  'E03-06':['aQf6Q8t1FQE','An introduction to stress and strain','The Efficient Engineer']
 };
 const video=videos[lesson.id];
@@ -62,11 +65,11 @@ const steps=[['lesson','Learn'],['exercises','Practice'],['recall','Recall'],['o
     <nav class="step-nav" aria-label="Study steps">{steps.map(([id,label])=><a href={'#'+id}>{label}</a>)}</nav>
     <div id="lesson" data-step>
      <QuickCheck id={lesson.id}/>
-     <div class="support">
+     {video&&<div class="support">
       <a href={'https://www.youtube.com/watch?v='+video[0]} target="_blank" rel="noopener noreferrer">Watch · {video[1]} ↗</a>
       <span class="small muted">{video[2]} on YouTube</span>
       {lesson.id==='F00-03'&&<a href="#laboratory">Open the equation lab →</a>}
-     </div>
+     </div>}
      <section class="authored-prose"><h2 class="sr-only">Explanation &amp; worked example</h2><ArticleBody /></section>
      <a class="button primary" href="#exercises">Try the exercises →</a>
     </div>
