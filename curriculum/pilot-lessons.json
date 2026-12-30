@@ -12243,7 +12243,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 55,
+      "estimated_minutes": 235,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "viscous.laminar",
@@ -12259,7 +12259,8 @@
         "physics-viscosity",
         "wassgren-losses",
         "stern-properties",
-        "cimbala-dimensional"
+        "cimbala-dimensional",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -12313,7 +12314,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The Navier–Stokes equations, the inlet length and turbulence models are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -12427,7 +12428,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 260,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "pipe.friction-factor",
@@ -12443,7 +12444,8 @@
         "wassgren-losses",
         "physics-bernoulli",
         "physics-flow-rate",
-        "cimbala-cv"
+        "cimbala-cv",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -12497,7 +12499,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Loops that need a computer, pressure surges and open channels are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -12610,7 +12612,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 250,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "external.boundary-layer",
@@ -12628,7 +12630,8 @@
         "nasa-lift",
         "nasa-drag",
         "stern-properties",
-        "cimbala-momentum"
+        "cimbala-momentum",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -12682,7 +12685,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The exact solution for the layer, induced drag of wings and unsteady wakes are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -12794,7 +12797,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "gasflow.mach-number",
@@ -12812,7 +12815,8 @@
         "nasa-choking",
         "thermo-specific-entropy",
         "physics-bernoulli",
-        "thermo-steady-flow"
+        "thermo-steady-flow",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -12866,7 +12870,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Tables for shocks, oblique shocks and flows with friction or heat are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -12978,7 +12982,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 260,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "machine.euler-equation",
@@ -12996,7 +13000,8 @@
         "hos-machines",
         "cimbala-momentum",
         "wassgren-losses",
-        "stern-properties"
+        "stern-properties",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -13051,7 +13056,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The design of blades, the losses inside machines, piston pumps and wind turbines are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

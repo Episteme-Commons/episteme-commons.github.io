@@ -1,0 +1,55 @@
+---
+minutes: 80
+goals:
+  - Solve the three kinds of pipe problems.
+  - Find flows in parallel and mixed pipes.
+  - Use pressure lines and equivalent lengths.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three kinds of problems
+
+1. **Find the head** (Q, d given): Re, then f, then h.
+2. **Find the flow** (h, d given): V = √(2gh/(f·L/d + ΣK + 1)). Guess f, repeat.
+3. **Find the diameter** (h, Q given):
+
+<Math tex={String.raw`d^5=\frac{8fLQ^2}{\pi^2 g\,h}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'32*exp(-5*ln(x/100))',names:'loss',xmin:'100',xmax:'250',ymax:'32',xl:'diameter in mm',yl:'loss in m'}} />
+
+<Ask id="E05-09.q45" />
+
+**Example 1.** Between two tanks: 10 m, L = 500 m, d = 0.1 m, f = 0.02. f·L/d = 100. V = √(1.962) = 1.4 m/s, Q = **11 l/s**.
+
+### Parallel pipes
+
+Same head: Q ~ √(d⁵/(f·L)). **Example 2.** Two pipes with 100 and 200 mm, same length and f. Ratio 2^2.5 = 5.66. The wide one takes 85% of the flow.
+
+**A second pipe beside a part of the line:** there, each pipe has half of the flow and a quarter of the loss.
+
+**Equivalent length:** L_e = L·(d_e/d)⁵, for the same f.
+
+### Nozzle at the end
+
+Write all losses with the speed in the pipe, then use V_jet = V·(d/d_n)². A small nozzle slows the water in the pipe. So the pipe costs little, and the jet gets nearly the full head.
+
+### Lines of energy and pressure
+
+The energy line falls with each loss. The pressure line lies V²/(2g) below it. If the **pipe** lies above the pressure line, the pressure is below that of the air. More than about 7 to 8 m is dangerous: air and vapour come out.
+
+<Diagram draw="pipe" args={{parts:'30 6 / 50 6',egl:'10 8 / 7.4 7',hgl:'8 6 / 6.9 6.6'}} />
+
+### Two pumps
+
+Side by side: add the flows at equal head. In series: add the heads at equal flow. The new point lies on the curve of the pipe.
+
+<Ask id="E05-09.q46" />
+
+### Exam traps
+
+- Some books use the Fanning factor: f_Darcy = 4·f_Fanning.
+- "Neglect minor losses" also means: leave out the outlet with K = 1.
+- Power for friction ~ Q³.
+- A diffuser with more than about 7° loses the flow at its wall.

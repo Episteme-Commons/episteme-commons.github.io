@@ -1,0 +1,51 @@
+---
+minutes: 45
+goals:
+  - Judge flow in cracks, films, porous ground and small channels.
+  - Explain liquids that change with shear.
+  - Explain how friction in turbulent flow can be lowered.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where laminar flow rules today
+
+**Bearings and seals.** Power loss in a centred bearing: P = μ·V²·(π·d·L)/h. The oil gets hot and thin, so solve for heat and flow together.
+
+**Cracks.** Q ~ h³·Δp/(μ·L). Hot water has a small μ, so leaks grow with temperature. Nuclear plants use the rule "leak before break": a crack must leak clearly before it can grow fast.
+
+**Ground.** Through sand, V = k·Δh/L (Darcy), as long as Re with the grain size is below about 1.
+
+**Tiny channels.** If molecules fly as far as the channel is wide, the gas slips at the wall.
+
+### Liquids that change with shear
+
+<Diagram draw="plot" args={{f:'1-x*x / 1-x*x*x*x*x',names:'water / thins out',xmax:'1',ymax:'1.1',xl:'r/R',yl:'speed / largest speed'}} />
+
+Blood and paint get thinner when sheared: the profile is flatter. Mud and tooth paste have a yield stress: the core moves like a plug. To start such a pipe, Δp/L must exceed 2·τ_y/R.
+
+<Ask id="E05-08.q57" />
+
+**Example 1.** τ_y = 10 Pa, R = 0.05 m: Δp/L = **400 Pa/m** before anything moves.
+
+### Lower the friction
+
+<Ask id="E05-08.q56" />
+
+- **Polymers** damp the whirls. They work only in turbulent flow.
+- **Fine grooves** along the flow, about 15 wall units wide, keep whirls off the wall.
+- **Smooth walls** help only until the bumps are hidden in the viscous layer (k⁺ < 5).
+
+### The smallest whirls
+
+Large whirls break into smaller ones, down to η = (ν³/ε)^(1/4). In a kitchen mixer, this is about 0.03 mm. A full computation must show them all. Its grid needs about Re^(9/4) points. For a ship or a reactor core, this is far out of reach. So we use models of turbulence.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why is the friction in turbulent flow so much larger, although the liquid is the same?
+2. Where in a pipe is the shear stress zero, and does this depend on the kind of flow?
+3. How would you find the viscosity of an unknown oil with a hose and a bucket?
+4. What does "the wall is smooth" mean for an engineer?

@@ -1,0 +1,60 @@
+---
+minutes: 80
+goals:
+  - Use velocity triangles with blade angles.
+  - Find operating points, NPSH and scaled machines.
+  - Work with specific speed and stages.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From the blade angle to the head
+
+The water leaves along the blade. β is the angle between blade and edge:
+
+<Math tex={String.raw`c_{u2}=u_2-\frac{c_{m2}}{\tan\beta_2}`} display={true}/>
+
+**Example 1.** u = 30 m/s, c_m = 4 m/s, β = 30°. c_u = 30 − 6.93 = 23.1 m/s. H = 30 × 23.1/9.81 = **71 m**.
+
+<Diagram draw="vel" args={{u:'30',cu:'23.1',cm:'4'}} />
+
+<Ask id="E05-12.q45" />
+
+Backward blades (β < 90°): H falls with Q. Radial: H stays. Forward: H grows, and the motor can be overloaded.
+
+### Turbines
+
+**Pelton:** η = 2·(u/V)(1 − u/V)(1 + cos β). Best at u = V/2. Real: 0.46.
+
+**Francis:** w = u₁c_u1 − u₂c_u2. Best without swirl at the outlet.
+
+**Example 2.** u₁ = 25, c_u1 = 22 m/s, no swirl at the outlet: w = 550 J/kg, H = **56 m**.
+
+### The point of operation
+
+<Ask id="E05-12.q44" />
+
+Set pump = system: A − B·Q² = z + K·Q². Is it stable? The curve of the system must be steeper than that of the pump. If not, the flow surges.
+
+<Diagram draw="plot" args={{f:'60-4*x*x / 20+6*x*x',names:'pump / system',xmax:'4',ymax:'80',xl:'flow',yl:'head in m',mark:'2 44'}} />
+
+**NPSH offered:** (p_in − p_v)/(ρg) + V²/(2g), with absolute pressures and the vapour pressure at the real temperature.
+
+### Similar machines
+
+<Math tex={String.raw`\frac{Q}{nD^3},\qquad \frac{gH}{n^2D^2},\qquad \frac{P}{\rho n^3D^5}`} display={true}/>
+
+are equal at similar points. For turbines: n·D/√H is equal.
+
+**Example 3.** A pump with twice the diameter at half the speed: Q × 4, H × 1, P × 4.
+
+### Stages
+
+For z wheels in series, use H/z in n_q. For a wheel that sucks from both sides, use Q/2.
+
+### Exam traps
+
+- Unit speed n₁ = n·D/√H, unit flow Q/(D²√H), unit power P/(D²·H^1.5).
+- Specific speed of turbines is often n√P/H^(5/4). Check the definition.
+- The new point after a change of speed lies on the **system's** curve. It is a similar point only without height.

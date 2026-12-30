@@ -1,3 +1,4 @@
+import {nozzlePlan} from '../src/lib/flow.mjs';
 // The four interactive lesson figures: known values and every slider position.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -239,4 +240,14 @@ test('planetary gear, cam, balanced disc and isolator match independent values',
  for(let d=0;d<360;d+=15){const s=Math.sqrt(Math.max(0,1600*(1+Math.cos((d-45)*Math.PI/180)))),r=rows('E07-05',d);assert.ok(Math.abs(n(r['Remaining m·r'])-100*s)<.51);assert.ok(Math.abs(n(r['Force at 1000 rev/min'])-s*1e-4*10966.227)<.051)}
  // Put A cos + B sin into the equation of motion and solve for A and B; the force on the floor is that of spring and damper.
  for(let v=0;v<=40;v++){const w=v/10,a=1-w*w,b=.2*w,D=a*a+b*b,A=-b/D,B=a/D,r=rows('E07-06',v),fs=B-b*A,fc=A+b*B;assert.ok(Math.abs(n(r.Magnification)-Math.hypot(A,B))<.0051);assert.ok(Math.abs(n(r['Force on the floor'])-Math.hypot(fs,fc))<.0051,v+'')}
+});
+
+const near=(a,b,t=.002)=>assert.ok(Math.abs(a-b)<t,`${a} is not ${b}`);
+// Values from the printed tables for air (gamma 1.4) at A/A* = 2.
+test('a nozzle matches the tables for air',()=>{
+ near(nozzlePlan({exit:1,pb:.3}).P(1),.5283);near(nozzlePlan({exit:1,pb:.8}).P(1),.8);
+ const q=pb=>nozzlePlan({exit:2,pb});
+ near(q(.5).choke,.9372);near(q(.05).P(1),.0939);near(q(.95).P(1),.95);assert.ok(q(.95).P(.4)>.5283);
+ near(q(.7).P(.4),.5283);near(q(.7).P(1),.7);assert.ok(q(.7).shockAt>.4&&q(.7).shockAt<1);assert.ok(q(.6).shockAt>q(.8).shockAt);
+ assert.ok(q(.52).shockAt);assert.equal(q(.505).shockAt,null);
 });

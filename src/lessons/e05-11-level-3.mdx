@@ -1,0 +1,64 @@
+---
+minutes: 80
+goals:
+  - Use the area ratio for nozzles that widen.
+  - Calculate normal shocks.
+  - Find outflow from tanks and flow with friction or heat.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The nozzle of de Laval
+
+It narrows to the throat and then widens. For air:
+
+<Math tex={String.raw`\frac{A}{A^*}=\frac1M\left(\frac{1+0.2M^2}{1.2}\right)^3`} display={true}/>
+
+Each value of A/A* has two answers: one below and one above M = 1.
+
+| A/A* = 2 | M | p/p₀ |
+| --- | --- | --- |
+| slower than sound | 0.31 | 0.937 |
+| faster than sound | 2.20 | 0.094 |
+
+<Diagram draw="nozzle" args={{exit:'2',pb:'0.7'}} />
+
+Lower the pressure outside step by step:
+
+1. Above 0.937: everything is slower than sound.
+2. At 0.937: the throat has M = 1. The mass flow stays from here on.
+3. Between 0.937 and 0.513: a shock stands in the wide part.
+4. At 0.513: the shock stands at the outlet.
+5. Below: shocks or expansions outside. At 0.094, the jet fits exactly.
+
+<Ask id="E05-11.q44" />
+
+### Normal shock
+
+A jump within a thousandth of a millimetre. T₀ stays, p₀ falls, entropy grows.
+
+<Math tex={String.raw`M_2^2=\frac{1+0.2M_1^2}{1.4M_1^2-0.2},\qquad \frac{p_2}{p_1}=1+\frac76(M_1^2-1)`} display={true}/>
+
+**Example 1.** M₁ = 2.5: M₂ = √(2.25/8.55) = **0.51**, p₂/p₁ = 1 + 1.167 × 5.25 = **7.1**.
+
+<Ask id="E05-11.q45" />
+
+### Pitot tube in fast air
+
+M² = 5·((p₀/p)^0.2857 − 1). Bernoulli is good up to M = 0.3. At M = 0.8, it gives too much speed.
+
+### Emptying a tank
+
+While it is choked, ṁ ~ p₀. With constant T₀, p₀ falls as e^(−t/τ). For air: τ = V/(0.0404·R·A·√T₀).
+
+### Friction and heat in a pipe
+
+Both push M towards 1, from below and from above. At M = 1, the pipe is choked. A longer pipe or more heat then lowers the mass flow.
+
+### Exam traps
+
+- "Isentropic" holds up to the shock and again behind it, with a new p₀ and a new A*.
+- p*/p₀: 0.528 for γ = 1.4, 0.546 for hot steam, 0.577 for saturated steam.
+- Is p absolute?
+- T at M = 1 is T₀/1.2, not T₀.
