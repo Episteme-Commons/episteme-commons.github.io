@@ -1,0 +1,77 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What does the first law say?
+
+Energy cannot appear from nothing, and it cannot vanish. For a closed system, this is simple bookkeeping. Heat Q goes in, work W comes out. What stays is stored:
+
+<Math tex={String.raw`\Delta U=Q-W`} display={true}/>
+
+Here U is the internal energy. If the system as a whole also gets faster or higher, add the changes of ½mv² and mgz on the left side. For a tank or a cylinder at rest you can leave them out.
+
+**Watch the signs:** Q is positive **into** the system, W is positive **out of** it.
+
+<Ask id="E04-05.q01" />
+
+**Why is this remarkable?** Q and W both depend on the path. But their difference does not. It only depends on the two end states.
+
+Two short cases help you to feel the law:
+
+- **No heat** (adiabatic): a gas that expands pays for the work with its own internal energy. It gets colder.
+- **A cycle:** ΔU = 0, so the net work equals the net heat. A machine that gives work forever without any energy coming in is impossible.
+
+<Ask id="E04-05.q02" />
+
+### How do you find ΔU?
+
+For water and steam, take u from the tables. For an ideal gas, there is a gift: u depends **only on the temperature**, because the molecules do not attract each other. So
+
+<Math tex={String.raw`\Delta u=c_v\,\Delta T`} display={true}/>
+
+holds for **every** process of an ideal gas, not only at constant volume. If c changes much with temperature, use an average value.
+
+<Ask id="E04-05.q03" />
+
+### Why does a gas have two specific heats?
+
+Give the same heat to the same gas twice: once with a locked lid, once under a piston that can rise.
+
+<Explore id="E04-05" />
+
+With the locked lid, all the heat goes into internal energy. Under the piston, the gas also pushes the outside air away. Less is left for the temperature.
+
+<Ask id="E04-05.q04" />
+
+At constant pressure the work is pΔV, so the heat is Q = ΔU + pΔV = ΔH. This is where the **enthalpy** is useful:
+
+<Math tex={String.raw`\Delta h=c_p\,\Delta T\qquad c_p=c_v+R`} display={true}/>
+
+For air near room temperature, c_v = 0.718 and c_p = 1.005 kJ/(kg·K). Solids and liquids hardly expand, so one value c is enough for them.
+
+<Ask id="E04-05.q05" />
+
+### How do you solve a problem?
+
+1. Choose the system and draw its boundary.
+2. Write down the two states. What do you know, and what stays constant?
+3. Name what crosses the boundary: heat, boundary work, stirring, electric current.
+4. Write ΔU = Q − W and cross out what is zero.
+5. Find u, or use c_v for an ideal gas.
+6. Check the signs and the size of the result.
+
+### Worked engineering example
+
+An insulated cylinder with a free piston holds 0.5 kg of air at 200 kPa and 300 K. An electric heating wire inside gives 100 W for 8 minutes. How hot does the air get, and how much does its volume grow?
+
+1. **System:** the air with the wire. Closed. The pressure stays at 200 kPa, because the piston is free.
+2. **What crosses?** No heat, because of the insulation. Electric work goes in: 0.1 kW × 480 s = 48 kJ. The piston takes work out: pΔV.
+3. **First law:** ΔU = 0 − (pΔV − 48), so ΔU + pΔV = ΔH = 48 kJ.
+4. **Temperature:** 48 = 0.5 × 1.005 × ΔT, so ΔT = 95.5 K and T₂ ≈ **396 K**, or 122 °C.
+5. **Volume:** V₁ = 0.5 × 0.287 × 300/200 = 0.215 m³. At constant pressure V₂ = 0.215 × 395.5/300 = 0.284 m³. It grows by **32%**.
+
+**Check with the parts:** ΔU = 0.5 × 0.718 × 95.5 = 34.3 kJ. The piston work is 200 × 0.0685 = 13.7 kJ. Together 48 kJ. ✓
+
+**What do you see?** The air got hot without any heat crossing the boundary. Heat and temperature are not the same thing.
+
+For more, read about [internal energy](https://pressbooks.bccampus.ca/thermo1/chapter/4-1-internal-energy/) and [the first law for closed systems](https://pressbooks.bccampus.ca/thermo1/chapter/4-5-the-first-law-for-closed-system/) in Introduction to Engineering Thermodynamics.

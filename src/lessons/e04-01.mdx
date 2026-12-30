@@ -1,0 +1,79 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What are you looking at?
+
+A pot of soup, a car engine, a whole power station: before you can count energy, you must say **what you mean**. The part you study is the **system**. Everything else is the **surroundings**. Between them lies the **boundary**. It can be a real wall or just a line in your drawing, and it may move.
+
+What can cross the boundary?
+
+| System | Mass crosses | Energy crosses | Example |
+| --- | --- | --- | --- |
+| Closed | no | yes | Gas behind a piston |
+| Open (control volume) | yes | yes | A turbine |
+| Isolated | no | no | Nearly: a good vacuum flask |
+
+<Ask id="E04-01.q01" />
+
+**Why does it matter?** Take a room with an electric heater. If the heater belongs to your system, electric energy enters. If your system is only the air, heat enters from the heater. Both are right. But you must choose one and stay with it.
+
+### How do you describe a system?
+
+A **property** is something you can state for the system now, without knowing its past: pressure, temperature, volume, mass. One more is the **internal energy** U. It is the energy of the molecules inside: their motion and their attraction.
+
+There are two kinds. Cut a tank of gas into two parts in your mind. **Extensive** properties are shared out: mass, volume, internal energy. **Intensive** ones stay the same in each part: pressure, temperature, density.
+
+<Explore id="E04-01" />
+
+<Ask id="E04-01.q02" />
+
+Divide an extensive property by the mass, and you get a **specific** property. It has a small letter and no longer depends on the amount:
+
+<Math tex={String.raw`v=\frac{V}{m}=\frac1\rho\qquad u=\frac{U}{m}`} display={true}/>
+
+<Ask id="E04-01.q03" />
+
+**Pressure.** In this subject, p is always the absolute pressure. A gauge shows only the difference to the air outside, so add the outside pressure to its reading.
+
+### What is a state?
+
+A system is in **equilibrium** if nothing in it would change when you left it alone: no differences in temperature or pressure drive any flow. Then it has one pressure and one temperature, and we can speak of its **state**.
+
+You do not need every property to fix a state. For a simple substance such as air or water, **two independent intensive properties** are enough. All the others follow. This is why tables and diagrams with two axes can work at all.
+
+<Ask id="E04-01.q04" />
+
+### What happens in a process?
+
+A **process** takes the system from one state to another. If it is slow enough, the system is nearly in equilibrium at every moment. We call this a **quasi-equilibrium** process, and you can draw it as a line in a diagram. A sudden burst has no such line: only its two ends are states.
+
+Some processes keep one property constant:
+
+- **isothermal:** constant temperature
+- **isobaric:** constant pressure
+- **isochoric:** constant volume
+
+A **cycle** ends where it began. So every property returns to its first value, whatever happened on the way.
+
+<Ask id="E04-01.q05" />
+
+**Steady is not the same as equilibrium.** A metal rod between boiling water and ice reaches constant temperatures. But heat flows through it all the time. It is steady, but not in equilibrium.
+
+### Worked engineering example
+
+A vertical cylinder with a diameter of 100 mm holds 2 g of gas. A piston of 24 kg closes it and can slide freely. The air outside has 100 kPa. The gas takes up 1.5 L. Describe its state.
+
+1. **System:** the gas. No mass gets out, so it is closed. Its boundary moves with the piston.
+2. **Area:** A = π × 0.1²/4 = 0.00785 m².
+3. **Forces on the piston at rest:** pA = p₀A + mg.
+4. **Pressure:** p = 100 kPa + 24 × 9.81/0.00785 Pa = 100 + 30 = **130 kPa**.
+5. **Specific volume:** v = 0.0015/0.002 = **0.75 m³/kg**, so the density is 1.33 kg/m³.
+
+Two independent intensive properties are now known, p and v. The state is fixed, and you could find the temperature.
+
+**What if you heat the gas slowly?** The piston rises, but its weight stays the same. So the pressure stays at 130 kPa: an isobaric process.
+
+**Check:** a mass of 24 kg on an area as large as a hand should add a noticeable, but not a huge pressure. 30 kPa is about a third of the pressure of the air. ✓
+
+For more, read about [systems and surroundings](https://pressbooks.bccampus.ca/thermo1/chapter/system-and-surroundings/) and [state, process and cycle](https://pressbooks.bccampus.ca/thermo1/chapter/state-process-and-cycle/) in Introduction to Engineering Thermodynamics.

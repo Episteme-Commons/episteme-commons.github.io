@@ -1,0 +1,72 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What is temperature?
+
+Your hand is a bad thermometer. A metal spoon feels colder than a wooden one from the same drawer, because metal takes heat from your skin faster. So we need a better idea.
+
+Put a hot body and a cold body together. Heat flows until nothing changes any more. They are now in **thermal equilibrium**, and we say: they have the same **temperature**.
+
+The **zeroth law** makes this useful. If A is in equilibrium with B, and B with C, then A is in equilibrium with C. So B can be a thermometer. You can compare two rooms without carrying one into the other.
+
+<Ask id="E04-02.q01" />
+
+**Two scales.** The steps of kelvin and degrees Celsius are equal, but the zero points differ:
+
+<Math tex={String.raw`T/\mathrm{K}=T/^\circ\mathrm{C}+273.15`} display={true}/>
+
+So a **difference** has the same number in both. But for ratios you must use kelvin. From 20 °C to 40 °C is not “twice as hot”.
+
+<Ask id="E04-02.q02" />
+
+### Where is the bottom of the scale?
+
+Warm a gas at constant pressure and it grows in a straight line. Draw the line backwards. For every thin gas, it reaches zero volume at the same temperature: −273.15 °C. This is **absolute zero**, the start of the kelvin scale.
+
+<Explore id="E04-02" />
+
+### What is an ideal gas?
+
+Think of molecules as tiny balls that take up no room and do not attract each other. They fly around and hit the walls. More molecules, more speed or less room means more pressure. In one line:
+
+<Math tex={String.raw`pV=mRT\qquad pv=RT`} display={true}/>
+
+T must be in **kelvin** and p must be the **absolute** pressure. R belongs to the gas. You get it from the molar mass M:
+
+<Math tex={String.raw`R=\frac{8.314\ \mathrm{kJ/(kmol\,K)}}{M}\qquad R_{\text{air}}=0.287\ \mathrm{kJ/(kg\,K)}`} display={true}/>
+
+<Ask id="E04-02.q03" />
+
+For a fixed amount of gas, you often do not need R at all, because pV/T stays constant:
+
+<Math tex={String.raw`\frac{p_1V_1}{T_1}=\frac{p_2V_2}{T_2}`} display={true}/>
+
+Cross out what does not change. In a rigid tank, V cancels, and p is proportional to T.
+
+<Ask id="E04-02.q04" />
+
+### When does the model fail?
+
+Real molecules take up room and attract each other. You notice this if they are close together: at **high pressure** or at **low temperature**, near the point where the gas becomes a liquid. The **compressibility factor** measures the error:
+
+<Math tex={String.raw`Z=\frac{pV}{mRT}`} display={true}/>
+
+For an ideal gas Z = 1. If Z = 0.8, the gas takes up 20% less room than the model says. “High” and “low” are meant in comparison with the critical point of the gas, which you will meet in the next lesson. For air in a room, the error is far below 1%. For dense steam it can be large, so engineers use steam tables.
+
+<Ask id="E04-02.q05" />
+
+### Worked engineering example
+
+A compressor fills a steel tank of 0.5 m³ with air up to a gauge pressure of 700 kPa. The compression has warmed the air to 60 °C. The air outside has 100 kPa. How much air is in the tank? What does the gauge show when the tank has cooled down to 20 °C?
+
+1. **Absolute values:** p₁ = 700 + 100 = 800 kPa, T₁ = 60 + 273.15 = 333.15 K.
+2. **Mass:** m = pV/(RT) = 800 × 0.5/(0.287 × 333.15) = **4.18 kg**.
+3. **Cooling at constant volume and mass:** p₂ = 800 × 293.15/333.15 = 704 kPa.
+4. **The gauge shows** 704 − 100 = **604 kPa**.
+
+**What do you see?** The gauge falls by almost 100 kPa, although no air has leaked out. Before you search for a leak, measure the temperature.
+
+**Check:** air at 100 kPa and 20 °C has about 1.2 kg/m³. Here the pressure is 7 times as high, so expect 1.2 × 7 × 0.5 ≈ 4.2 kg. ✓
+
+For more, read about [ideal gases](https://pressbooks.bccampus.ca/thermo1/chapter/3-1-ideal-gas-and-ideal-gas-equation-of-state/) and [real gases](https://pressbooks.bccampus.ca/thermo1/chapter/3-2-real-gas-and-compressibility-factor/) in Introduction to Engineering Thermodynamics.
