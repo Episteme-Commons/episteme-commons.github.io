@@ -1,0 +1,75 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How can cold water get hotter than the hot water that leaves?
+
+In a **heat exchanger**, two fluids pass each other with a wall between them. Heat goes from one to the other, but they do not mix. You find them in cars, fridges, power plants and heating systems.
+
+- **Parallel flow:** both fluids start at the same end.
+- **Counterflow:** they move against each other.
+
+In counterflow, the cold fluid leaves where the hot fluid enters. So it can get warmer than the hot fluid at its own outlet. In parallel flow this can never happen.
+
+<Ask id="E06-08.q01" />
+
+### First tool: the energy balance
+
+What the hot fluid loses, the cold one gains:
+
+<Math tex={String.raw`\dot Q=\dot m_hc_h(T_{h,in}-T_{h,out})=\dot m_cc_c(T_{c,out}-T_{c,in})`} display={true}/>
+
+The product C = ṁc is the **capacity rate**. The fluid with the smaller C changes its temperature more.
+
+<Ask id="E06-08.q02" />
+
+### How large must it be?
+
+The heat passes the wall with Q̇ = U·A·ΔT. But ΔT changes along the way. The right average is the **logarithmic mean temperature difference** (LMTD):
+
+<Math tex={String.raw`\Delta T_{lm}=\frac{\Delta T_1-\Delta T_2}{\ln(\Delta T_1/\Delta T_2)}\qquad\dot Q=UA\,\Delta T_{lm}`} display={true}/>
+
+ΔT₁ and ΔT₂ are the differences at the **two ends** of the device. If both are equal, take just this value.
+
+For the same four temperatures, counterflow has the larger LMTD. So it needs less area. For more complex types, multiply by a correction factor F below 1.
+
+<Ask id="E06-08.q03" />
+
+<Explore id="E06-08" />
+
+### What if you do not know the outlet temperatures?
+
+Then use the **effectiveness**. It compares the real heat with the largest possible one:
+
+<Math tex={String.raw`\varepsilon=\frac{\dot Q}{C_{min}\,(T_{h,in}-T_{c,in})}\qquad NTU=\frac{UA}{C_{min}}`} display={true}/>
+
+NTU stands for **number of transfer units**. It is the size of the device compared with the flow. For counterflow with C_r = C_min/C_max:
+
+<Math tex={String.raw`\varepsilon=\frac{1-e^{-NTU(1-C_r)}}{1-C_r\,e^{-NTU(1-C_r)}}`} display={true}/>
+
+With equal capacity rates, this becomes ε = NTU/(1 + NTU). If one fluid boils or condenses, C_r = 0 and ε = 1 − e^(−NTU) for every type.
+
+<Ask id="E06-08.q04" />
+
+**When do you use which?** All temperatures known, area wanted: LMTD. Area known, temperatures wanted: NTU.
+
+### What makes it worse with time?
+
+Lime, rust and algae cover the wall. This is **fouling**. It adds a resistance, and U falls. Plan extra area, or clean the device.
+
+<Ask id="E06-08.q05" />
+
+### Worked engineering example
+
+Oil (2 kg/s, c = 2000 J/(kg·K)) must cool from 100 to 60 °C. Water (1 kg/s, c = 4180 J/(kg·K)) enters with 20 °C. U = 400 W/(m²·K). Find the area for counterflow and for parallel flow.
+
+1. **Heat:** 2 × 2000 × 40 = 160 kW.
+2. **Water outlet:** 20 + 160 000/4180 = 58.3 °C.
+3. **Counterflow:** the ends have 100 − 58.3 = 41.7 K and 60 − 20 = 40 K. LMTD = 40.8 K.
+4. **Area:** 160 000/(400 × 40.8) = **9.8 m²**.
+5. **Parallel flow:** the ends have 80 K and 60 − 58.3 = 1.7 K. LMTD = 20.3 K.
+6. **Area:** **19.7 m²**, twice as much.
+
+**What if you want the oil at 50 °C?** The water would reach 67.8 °C. In parallel flow this is impossible: the water cannot get hotter than the oil next to it. Counterflow can do it.
+
+For more, see [heat exchangers](https://archive.nptel.ac.in/content/storage2/courses/112108149/pdf/M7/M7TeacherSlides.pdf) in the NPTEL course.

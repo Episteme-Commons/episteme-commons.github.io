@@ -1,0 +1,78 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why do you feel a campfire on your face, but not on your back?
+
+The heat comes in straight lines, like light. It is the same kind of wave, only with a longer wavelength. This is **thermal radiation**. It needs no air.
+
+A perfect sender is called a **black body**. It takes in all radiation that hits it, and it sends out as much as possible:
+
+<Math tex={String.raw`E_b=\sigma T^4\qquad\sigma=5.67\cdot10^{-8}\ \mathrm{W/(m^2K^4)}`} display={true}/>
+
+T is in kelvin. Double the temperature, and the radiation becomes 16 times as large.
+
+<Ask id="E06-07.q01" />
+
+**Which colour?** The hotter the body, the shorter the wavelength with the strongest radiation. This is the law of **Wien**:
+
+<Math tex={String.raw`\lambda_{max}T=2898\ \mathrm{\mu m\,K}`} display={true}/>
+
+The Sun (5800 K) is strongest at 0.5 µm, in visible light. A person (300 K) is strongest at 10 µm. Heat cameras look for this.
+
+<Ask id="E06-07.q02" />
+
+### What do real surfaces do?
+
+They send out less: E = εσT⁴ with the **emissivity** ε. Of the radiation that hits them, the part α is taken in, ρ is thrown back and τ goes through:
+
+<Math tex={String.raw`\alpha+\rho+\tau=1`} display={true}/>
+
+A good receiver is also a good sender. At the same wavelength, ε = α. This is the law of **Kirchhoff**. A **gray** surface has the same ε for all wavelengths.
+
+**Be careful with colours:** white paint throws back sunlight, but at 10 µm it is almost black! So a white roof stays cool: it takes in little and sends out much.
+
+<Ask id="E06-07.q03" />
+
+### Who sees whom?
+
+The **view factor** F₁₂ is the share of the radiation from surface 1 that hits surface 2 directly. Two rules give you most of them:
+
+<Math tex={String.raw`A_1F_{12}=A_2F_{21}\qquad\sum_jF_{1j}=1`} display={true}/>
+
+The first is called **reciprocity**. The second says: in a closed room, all radiation lands somewhere.
+
+**Example:** a small ball (1) inside a large one (2). All its radiation hits the large one, so F₁₂ = 1. Then F₂₁ = A₁/A₂. The rest, 1 − A₁/A₂, goes from the large ball back to itself.
+
+A flat surface cannot see itself: F₁₁ = 0.
+
+<Ask id="E06-07.q04" />
+
+### How much heat passes in the end?
+
+Both surfaces send. Only the difference counts. Think again of resistances. For two large parallel plates:
+
+<Math tex={String.raw`\frac{\dot Q}{A}=\frac{\sigma(T_1^4-T_2^4)}{\frac1{\varepsilon_1}+\frac1{\varepsilon_2}-1}`} display={true}/>
+
+For a small body in large surroundings it is simply Q̇ = ε₁A₁σ(T₁⁴ − T₂⁴).
+
+A thin shiny sheet between the plates is a **radiation shield**. It adds resistance and holds back most of the heat.
+
+<Explore id="E06-07" />
+
+<Ask id="E06-07.q05" />
+
+### Worked engineering example
+
+Two large plates have 800 K and 400 K. Both have ε = 0.8. How much heat passes per square metre? What does a shield with ε = 0.05 on both sides change?
+
+1. **Difference:** σ(800⁴ − 400⁴) = 5.67·10⁻⁸ × 3.84·10¹¹ = 21 770 W/m².
+2. **Without shield:** 1/0.8 + 1/0.8 − 1 = 1.5. So 21 770/1.5 = **14 500 W/m²**.
+3. **With shield:** two gaps, each with 1/0.8 + 1/0.05 − 1 = 20.25. Together 40.5.
+4. **Result:** 21 770/40.5 = **540 W/m²**. This is 96% less!
+
+**What do you see?** A foil of 0.01 mm works better than many centimetres of a solid. This is why satellites and rescue blankets use shiny foil.
+
+**The catch:** it needs a gap. If the foil touches the hot plate, heat simply passes by conduction.
+
+For more, see the notes on [radiation](https://www.mhtlab.uwaterloo.ca/courses/ece309_mechatronics/lectures/pdffiles/chapter7.pdf) of the University of Waterloo.

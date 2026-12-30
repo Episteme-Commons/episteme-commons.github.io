@@ -1,0 +1,84 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why does wet laundry dry even in the cold?
+
+Water leaves the cloth as vapour. Close to the cloth there is much vapour, far away there is little. The molecules move around at random. So more of them wander to the dry side than back. This is **diffusion**: matter flows from a high to a low **concentration**.
+
+<Ask id="E06-10.q01" />
+
+### Is there a law for it?
+
+Yes, and it looks just like Fourier's law. This is **Fick's law**:
+
+<Math tex={String.raw`j=-D\,\frac{dc}{dx}`} display={true}/>
+
+- j is the mass flux in kg/(m²·s),
+- c is the concentration in kg/m³,
+- D is the **diffusion coefficient** in m²/s.
+
+Vapour in air: D = 25 mm²/s. Salt in water: only 0.0015 mm²/s! In liquids, diffusion is extremely slow. This is why you stir your tea.
+
+For a thin layer in a steady state: j = D·(c₁ − c₂)/L. You can use resistances again.
+
+<Ask id="E06-10.q02" />
+
+The time to cross a distance is L²/D, just as with heat. Vapour needs about 7 minutes for 10 cm of calm air. Sugar needs more than half a year for 10 cm of calm water.
+
+### What if the fluid moves?
+
+Then use a **mass transfer coefficient**, just like h:
+
+<Math tex={String.raw`j=h_m\,(c_s-c_\infty)`} display={true}/>
+
+Heat, matter and momentum are carried by the same eddies. So the formulas are the same. Only the names change:
+
+| Heat | Matter |
+| --- | --- |
+| Temperature T | Concentration c |
+| Diffusivity α | Diffusion coefficient D |
+| Pr = ν/α | **Schmidt number** Sc = ν/D |
+| Nu = hL/k | **Sherwood number** Sh = h_m·L/D |
+
+Take a correlation for Nu, write Sh and Sc instead, and it works. This is the **analogy**.
+
+<Ask id="E06-10.q03" />
+
+### How do you get h_m from h?
+
+The **Lewis number** Le = α/D compares both. For vapour in air it is close to 1. Then
+
+<Math tex={String.raw`h_m\approx\frac{h}{\rho c_p}`} display={true}/>
+
+If you know the heat transfer, you know the mass transfer. This saves a lot of tests.
+
+<Ask id="E06-10.q04" />
+
+### What happens when both act together?
+
+Evaporation needs heat: h_fg for each kilogram. The surface takes it from the air and gets **colder**. In the end both flows balance:
+
+<Math tex={String.raw`h\,(T_\infty-T_s)=h_m\,h_{fg}\,(c_s-c_\infty)`} display={true}/>
+
+The heat that comes in equals the heat for the evaporation. The surface then has the **wet-bulb temperature**. You met it with moist air. Now you know why it exists.
+
+<Explore id="E06-10" />
+
+<Ask id="E06-10.q05" />
+
+### Worked engineering example
+
+An indoor pool of 50 m² has water of 25 °C. The air also has 25 °C and a relative humidity of 50%. h = 10 W/(m²·K). How much water evaporates per hour? (Saturated vapour at 25 °C: 23 g/m³)
+
+1. **Mass transfer coefficient:** 10/(1.2 × 1005) = 0.0083 m/s.
+2. **Concentrations:** at the water 23 g/m³, in the air 0.5 × 23 = 11.5 g/m³.
+3. **Flux:** 0.0083 × 11.5 = 0.095 g/(m²·s).
+4. **Per hour:** 0.095 × 50 × 3600 = 17 200 g = **17 kg**.
+5. **Heat:** 0.000 095 × 2 440 000 = 233 W/m². For the pool: **11.6 kW**.
+
+**What do you see?** Air and water have the same temperature, so no heat passes by convection. Still the pool loses 11.6 kW! A cover saves almost all of it.
+
+**What else must you plan?** The vapour must leave the hall, or water will condense on the cold windows.
+
+For more, see [mass transfer](https://archive.nptel.ac.in/content/storage2/courses/112108149/pdf/M10/M10TeacherSlides.pdf) in the NPTEL course.

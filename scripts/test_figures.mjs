@@ -192,3 +192,23 @@ test('wall, coated wire, fin and cooling ball match independent values',()=>{
   let T=800;const M=20000;for(let i=0;i<M;i++)T-=(T-25)*100/(7800*480*.002)*t/M;const r=rows('E06-04',t);
   assert.ok(Math.abs(n(r['Temperature of the ball'])-T)<.7,t);assert.ok(Math.abs(n(r['It cools now by'])-(T-25)*100/(7800*480*.002))<.06)}
 });
+test('tube, radiator, shields, cooler, boiling curve and wet cloth match independent values',()=>{
+ const n=x=>Number(x.replace(/(\d)[ ,\u202f](?=\d{3}(\D|$))/g,'$1').split(' ')[0].replace('−','-').replace('%','').replace(',',''));
+ for(let x=4;x<=30;x+=2){
+  // Logarithms instead of powers; wall stress on the whole wall gives the pressure loss.
+  const r=rows('E06-05',x),V=x/10,re=V*.02/.66e-6,Nu=Math.exp(Math.log(.023)+.8*Math.log(re)+.4*Math.log(4.3)),tau=.316/Math.sqrt(Math.sqrt(re))/8*992*V*V;
+  assert.ok(Math.abs(n(r['h'])-Nu*.63/20)<=.051);assert.ok(Math.abs(n(r['Pressure loss in 10 m'])-tau*4*10/.02/1000)<=.051)}
+ for(let T=30;T<=90;T+=10){const r=rows('E06-06',T),a=T+273,b=293,qr=.9*5.67e-8*(a-b)*(a+b)*(a*a+b*b);assert.ok(Math.abs(n(r['Radiation from 1 m²'])-qr)<=.51);const Gr=9.81*(T-20)*.5**3/((a+b)/2)/17e-6/17e-6,h=.59*Math.sqrt(Math.sqrt(Gr*.71))*.054;assert.ok(Math.abs(n(r['h by natural convection'])-h)<=.051);assert.ok(Math.abs(n(r['Convection from 1 m²'])-h*(T-20))<=.51)}
+ for(let k=0;k<=4;k++){
+  // Walk from the hot plate to the cold one, gap by gap, and find the flux that ends at 400 K.
+  const e=[.8,...Array(k).fill(.05),.8];let lo=0,hi=3e4;for(let i=0;i<80;i++){const q=(lo+hi)/2;let E=5.67e-8*800**4;for(let j=0;j<=k;j++)E-=q*(1/e[j]+1/e[j+1]-1);E>5.67e-8*400**4?lo=q:hi=q}
+  const r=rows('E06-07',k);assert.ok(Math.abs(n(r['Heat through 1 m²'])-lo)<=.51,k);if(k)assert.ok(Math.abs(n(r['Hottest sheet'])-((800**4)-lo*20.25/5.67e-8)**.25)<=.51)}
+ for(let A=2;A<=40;A+=2){
+  // March through 4000 slices and adjust the outlet of the water until it enters with 20 degrees.
+  const N=4000,k=400*A/N;let lo=20,hi=100;for(let i=0;i<50;i++){const c=(lo+hi)/2;let h=100,w=c;for(let j=0;j<N;j++){const q=k*(h-w);h-=q/4000;w-=q/4180}w<20?lo=c:hi=c}
+  let h=100,w=lo;for(let j=0;j<N;j++){const q=k*(h-w);h-=q/4000;w-=q/4180}const r=rows('E06-08',A);assert.ok(Math.abs(n(r['Water leaves with'])-lo)<.6,A);assert.ok(Math.abs(n(r['Oil leaves with'])-h)<.6);
+  let hp=100,wp=20;for(let j=0;j<N;j++){const q=k*(hp-wp);hp-=q/4000;wp+=q/4180}assert.ok(Math.abs(Number(r['Effectiveness'].match(/flow (\d+)/)[1])-(100-hp)/.8)<.6)}
+ let last=0;for(let d=5;d<=300;d+=5){const q=n(rows('E06-09',d)['Heat flux']);if(d<=30||d>125)assert.ok(q>=last,d);else if(d<=120)assert.ok(q<last,d);last=q}assert.equal(n(rows('E06-09',30)['Heat flux']),1000);assert.equal(n(rows('E06-09',120)['Heat flux']),25);
+ // The common formula for a wet-bulb thermometer at 101.3 kPa.
+ for(let u=0;u<=100;u+=10){const T=n(rows('E06-10',u)['Temperature of the cloth']),es=t=>6.112*Math.exp(17.62*t/(243.12+t));assert.ok(Math.abs(es(T)-.000662*1013*(30-T)-u/100*es(30))<.9,u+' '+T)}
+});

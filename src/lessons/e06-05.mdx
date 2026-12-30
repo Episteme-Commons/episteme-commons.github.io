@@ -1,0 +1,81 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why does blowing on soup help?
+
+The air at the surface of the soup is hot already. It holds the heat back like a blanket. When you blow, you carry this layer away, and cold air comes close to the soup.
+
+This thin warm layer is the **thermal boundary layer**. Inside it, the temperature goes from that of the surface to that of the free stream. A pump, a fan or the wind drives the flow. This is **forced convection**.
+
+<Ask id="E06-05.q01" />
+
+### What is behind h?
+
+Right at the wall the fluid rests, so there it can only conduct. Roughly, h = k/δ: a **thin** layer gives a **large** h.
+
+Compare h with pure conduction through the fluid. This gives the **Nusselt number**:
+
+<Math tex={String.raw`Nu=\frac{hL}{k_{fluid}}`} display={true}/>
+
+It looks like the Biot number, but here k belongs to the **fluid**. Nu says how many times better the flow carries heat than the resting fluid would.
+
+A second number belongs to the fluid alone, the **Prandtl number**:
+
+<Math tex={String.raw`Pr=\frac{\nu}{\alpha}`} display={true}/>
+
+It compares how fast friction and heat spread. Air: 0.7. Water: about 7. Oil: more than 100. Liquid metal: about 0.01.
+
+<Ask id="E06-05.q02" />
+
+### How do you find h in practice?
+
+Dimensional analysis says: Nu = f(Re, Pr). Tests give the function. Such a formula is a **correlation**. Each one holds only for its shape and its range!
+
+| Case | Correlation |
+| --- | --- |
+| Plate, laminar, average | Nu = 0.664 Re^0.5 Pr^(1/3) |
+| Plate, turbulent, average | Nu = 0.037 Re^0.8 Pr^(1/3) |
+| Pipe, laminar, long, constant wall temperature | Nu = 3.66 |
+| Pipe, turbulent (Re above 10 000) | Nu = 0.023 Re^0.8 Pr^n |
+
+The last one is the formula of **Dittus and Boelter**, with n = 0.4 if the fluid gets heated and 0.3 if it gets cooled.
+
+<Ask id="E06-05.q03" />
+
+**A recipe:**
+
+1. Which shape is it? What is the characteristic length?
+2. Take the properties of the fluid at the right temperature. Often this is the average of surface and fluid.
+3. Calculate Re. Laminar or turbulent?
+4. Choose the correlation and check its range.
+5. h = Nu·k/L, then Q̇ = hAΔT.
+
+<Explore id="E06-05" />
+
+<Ask id="E06-05.q04" />
+
+### What happens along a pipe?
+
+The fluid gets warmer on its way. So the difference to the wall shrinks. With a constant wall temperature, it falls like an exponential:
+
+<Math tex={String.raw`\frac{T_w-T_{out}}{T_w-T_{in}}=\exp\!\left(-\frac{hA}{\dot m c_p}\right)`} display={true}/>
+
+This is the same law as for a cooling body. Only the way along the pipe takes the place of time.
+
+<Ask id="E06-05.q05" />
+
+### Worked engineering example
+
+Water with an average temperature of 40 °C flows with 1.5 m/s through a tube of 20 mm. The wall is warmer. Find h. (ν = 0.66·10⁻⁶ m²/s, k = 0.63 W/(m·K), Pr = 4.3)
+
+1. **Reynolds number:** 1.5 × 0.02/0.66·10⁻⁶ = 45 500. Turbulent.
+2. **Correlation:** the water gets heated, so n = 0.4.
+3. **Nusselt number:** 0.023 × 45 500^0.8 × 4.3^0.4 = 0.023 × 5320 × 1.79 = 220.
+4. **Coefficient:** h = 220 × 0.63/0.02 = **6900 W/(m²·K)**.
+
+**What if the pump runs twice as fast?** Nu grows with Re^0.8, so h grows by 2^0.8 = 1.74. But the pressure loss grows by almost 4, and the pump power by almost 8. More heat transfer has its price.
+
+**How exact is this?** Such correlations can easily be wrong by 20%. Plan with a reserve.
+
+For more, see the notes on [convection](https://www.mhtlab.uwaterloo.ca/courses/ece309_mechatronics/lectures/pdffiles/chapter6.pdf) of the University of Waterloo.
