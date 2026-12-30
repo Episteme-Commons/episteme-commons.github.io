@@ -1,0 +1,64 @@
+---
+minutes: 45
+goals:
+  - Use scaling laws in nature and technology.
+  - Estimate with scales and Fermi’s method.
+  - Discuss why nature needs no units.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Size matters
+
+<Ask id="F00-03.q56" />
+
+Area ~ L², volume ~ L³.
+
+| Quantity | ~ |
+|---|---|
+| Strength/weight | 1/L |
+| Heat loss/heat content | 1/L |
+| Falling speed | √L |
+| Steps per second | 1/√L |
+| Cooling time | L² |
+
+So a mouse eats all day, an elephant needs large ears, and a paper bridge that holds well tells little about a real one.
+
+<Diagram draw="plot" args={{f:'x*x / x*x*x',names:'area / volume',xmin:'0',xmax:'3',ymin:'0',ymax:'27',xl:'times as long',yl:'times as much'}} />
+
+### Laws do not know the metre
+
+<Ask id="F00-03.q57" />
+
+Units are our choice. So each law can be written with pure numbers. This one thought is the whole proof idea of Buckingham's theorem.
+
+ħ, G and c give a natural length of 1.6·10⁻³⁵ m. There, gravity and quantum physics should meet.
+
+### Scale analysis
+
+In the boundary layer, moving on (v/L) and spreading (ν/δ²) take the same time. So δ ~ √(νL/v).
+
+**Example.** Air, 1 m, 10 m/s: √(1.5·10⁻⁶) m = **1.2 mm**. The exact answer is 5 times this. Two lines give the law, and one test gives the number.
+
+### Guess like Fermi
+
+1. Split the question into factors.
+2. Guess each one within a power of ten.
+3. Multiply. Too high and too low partly cancel.
+4. Compare with something you know.
+
+A plant of 1000 MW throws away 2000 MW. With 10 K warmer water: 2000/(4.2·10) = 48 m³/s. This is a river. Now you know why plants have cooling towers.
+
+### Limits
+
+Radians have no unit, so units cannot tell Hz from rad/s, or torque from energy. Here, your own care is needed.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why are there no insects as large as a dog?
+2. How would you test a new propeller in a small tank?
+3. Estimate the power of a person climbing stairs.
+4. What can a formula with right units still get wrong?

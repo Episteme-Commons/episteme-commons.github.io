@@ -48,7 +48,7 @@ test('in-lesson question: names the slip, allows a retry, then new numbers',asyn
 });
 test('a topic: fail, get new questions, pass, retry misses, sit the exam',async({page})=>{
  await page.goto('/exam/');await expect(page.getByRole('heading',{name:'No completed topics yet'})).toBeVisible();
- await page.goto('/learn/f00-02/#oral');await page.getByRole('link',{name:'Take the closing set'}).click();
+ await page.goto('/learn/f00-02/');await page.locator('#lesson .level-card').getByRole('link',{name:'Take the check'}).click();
  await page.getByRole('button',{name:'Start'}).click();const first=(await record(page)).closings['F00-02'].active.items.map((i:any)=>i.id);
  await answer(page,'rrrrrrrwwb');
  await expect(page.locator('[data-result] h1')).toHaveText('7 out of 10');await expect(page.locator('[data-summary]')).toContainText('You need 8');
@@ -57,8 +57,8 @@ test('a topic: fail, get new questions, pass, retry misses, sit the exam',async(
  await page.getByRole('button',{name:'Take a new set'}).click();
  const second=(await record(page)).closings['F00-02'].active.items.map((i:any)=>i.id);expect(second.filter((x:string)=>first.includes(x))).toEqual([]);
  await answer(page,'rrrrrrrrrw');
- await expect(page.locator('[data-summary]')).toContainText('Topic completed');expect((await study(page)).completed).toEqual(['F00-02']);
- await expect(page.getByRole('link',{name:/^Next: Dimensions/})).toBeVisible();
+ await expect(page.locator('[data-summary]')).toContainText('Level 1 passed');expect((await study(page)).completed).toEqual(['F00-02']);
+ await expect(page.getByRole('link',{name:/^Next: Level 2/})).toBeVisible();
  // Missed questions wait until tomorrow, then clear after two right answers.
  await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('1 of 87 topics completed');
  await expect(page.locator('[data-retry-count]')).toHaveText('0 due · 4 later');await expect(page.locator('.journal-entry')).toHaveCount(3);
@@ -74,7 +74,7 @@ test('a topic: fail, get new questions, pass, retry misses, sit the exam',async(
  await box.getByRole('button',{name:'Continue'}).click();await expect(page.locator('[data-retry-empty]')).toHaveText('All missed questions are cleared.');
  // Exam from the one completed topic: 6 right, 3 wrong, 1 blank = 15.
  await page.getByRole('link',{name:'Final exam',exact:true}).first().click();
- await expect(page.locator('[data-topics] li')).toHaveText(['Measurement, units and uncertainty']);
+ await expect(page.locator('[data-topics] li')).toHaveText([/^Measurement, units and uncertainty.*level 1/]);
  await page.getByText('10 questions').click();await page.getByRole('button',{name:'Start the clock'}).click();
  await expect(page.locator('[data-time]')).toContainText(/^1[12]:\d\d left$/);
  for(const x of await page.locator('[data-palette] button').all()){await x.click();await expect(page.locator('[data-question] .q-option')).toHaveCount(4)}
@@ -120,7 +120,7 @@ test('closing set survives a reload; earlier studied marks are kept and can be r
  await expect(page.locator('.q-head')).toHaveText('Question 2 of 10');await expect(page.locator('[data-answered]')).toHaveText('1 of 10 answered');
  await page.getByRole('button',{name:'Submit'}).click();await page.getByRole('button',{name:'Submit now'}).click();
  await expect(page.locator('[data-summary]')).toContainText('stays completed');expect((await study(page)).completed).toEqual(['F00-02']);
- await page.goto('/learn/f00-02/#oral');await page.getByRole('button',{name:'Reopen topic'}).click();
+ await page.goto('/learn/f00-02/');await page.getByRole('button',{name:'Reopen topic'}).click();
  await expect(page.locator('[data-study-feedback]')).toContainText('Topic reopened');expect((await study(page)).completed).toEqual([]);
 });
 test('unreadable question record is kept and a set still works',async({page})=>{
@@ -138,7 +138,7 @@ test('keyboard only',async({page})=>{
 });
 test('without JavaScript the lesson questions and answers are readable',async({browser})=>{
  const page=await(await browser.newContext({javaScriptEnabled:false})).newPage();await page.goto('http://127.0.0.1:4173/learn/f00-02/');
- await expect(page.locator('.ask details')).toHaveCount(5);await page.locator('.ask summary').first().click();await expect(page.locator('.ask details p').first()).toBeVisible();
+ await expect(page.locator('.ask details')).toHaveCount(12);await page.locator('.ask summary').first().click();await expect(page.locator('.ask details p').first()).toBeVisible();
  for(const url of ['/exam/','/learn/f00-02/close/']){await page.goto('http://127.0.0.1:4173'+url);await expect(page.locator('main noscript .notice')).toBeVisible()}
 });
 for(const theme of ['light','dark'])for(const width of [375,1280])test('question pages are accessible '+theme+' '+width,async({page})=>{

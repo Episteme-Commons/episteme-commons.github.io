@@ -7,7 +7,7 @@
       "prerequisites": [],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 45,
+      "estimated_minutes": 185,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "science.observation",
@@ -20,7 +20,8 @@
       "source_ids": [
         "science-methods",
         "nist-design",
-        "si-temperature"
+        "si-temperature",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -76,7 +77,7 @@
         ],
         "limitations": [
           "AI-assisted source check and author self-check only; no human independent reviewer secured.",
-          "Worked example readings are synthetic and not proof of actual sensor behaviour.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Technical verification and publication acceptance remain pending; preview only."
         ]
       },
@@ -188,7 +189,7 @@
       ],
       "authoring_type": "B",
       "stage": "authored",
-      "estimated_minutes": 75,
+      "estimated_minutes": 215,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "measurement.quantity",
@@ -205,7 +206,8 @@
         "vim-2012",
         "si-9",
         "physics-units",
-        "science-methods"
+        "science-methods",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -262,7 +264,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Synthetic examples only. No uncertainty budget, calibration or real measurements; coverage factor alone is not a guarantee of probability.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; estimated learner effort and mastery remain unmeasured."
         ]
       },
@@ -380,7 +382,7 @@
       ],
       "authoring_type": "C",
       "stage": "authored",
-      "estimated_minutes": 90,
+      "estimated_minutes": 230,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "dimension.base",
@@ -395,7 +397,8 @@
       "source_ids": [
         "si-9",
         "physics-dimensions",
-        "vim-2012"
+        "vim-2012",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -451,7 +454,7 @@
         ],
         "limitations": [
           "AI-assisted source check and author self-check; no independent subject expert reviewer.",
-          "The laboratory checks selected expressions over four base dimensions, not arbitrary equations, numerical domains, unit conversions, quantity-kind compatibility or physical validity.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Technical verification of the full lesson and publication acceptance remain pending; preview only."
         ]
       },

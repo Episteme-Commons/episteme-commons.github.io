@@ -1,0 +1,51 @@
+---
+minutes: 50
+goals:
+  - Propagate uncertainties through formulas.
+  - Weigh results and read instrument classes.
+  - Handle constants with hidden units.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Which part decides?
+
+<Ask id="F00-02.q44" />
+
+<Diagram draw="plot" args={{f:'sqrt(1+x*x) / x',names:'total / I',xmin:'0',xmax:'5',ymin:'0',ymax:'6',xl:'uncertainty of I in %',yl:'uncertainty of P in %'}} />
+
+The largest part rules. Improve this one, and leave the others.
+
+### General rule
+
+<Math tex={String.raw`u_f^2=\left(\frac{\partial f}{\partial x}u_x\right)^2+\left(\frac{\partial f}{\partial y}u_y\right)^2`} display={true}/>
+
+- Sums and differences: add the squares of the **absolute** values.
+- Products and powers: add the squares of the **relative** values times their powers.
+
+**Example 1.** Δp = 100 − 90 kPa, each ± 1 kPa. u = 1.41 kPa. This is **14%** of 10 kPa. Do not subtract two large numbers.
+
+### What the sensor really feels
+
+<Ask id="F00-02.q45" />
+
+A sensor in hot gas radiates to cool walls, so it reads too low. A pressure hole with a burr reads wrong. The largest errors are often not in the data sheet.
+
+### Instruments
+
+- Class 1.0 with a range of 25 bar: ±0.25 bar **everywhere**. Use the upper half of the scale.
+- Digital step a: standard uncertainty a/√12.
+- Two results: weigh with 1/u².
+
+**Example 2.** 10.0 ± 0.1 and 10.4 ± 0.2. Weights 100 and 25. Mean 10 + 0.4·25/125 = **10.08**.
+
+### Hidden units
+
+h = 5.7 + 3.8·v holds only for v in m/s. For km/h, the factor is 3.8/3.6. Manning's 1/n becomes 1.49/n in feet.
+
+### Exam habits
+
+- Turn everything into SI first, and then calculate.
+- 1 bar = 10⁵ Pa, 1 L = 10⁻³ m³, 1 N/mm² = 1 MPa, 1 kWh = 3.6 MJ.
+- Pressure in gas laws is absolute, temperature is in K.

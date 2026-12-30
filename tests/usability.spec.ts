@@ -14,8 +14,7 @@ for(const width of [375,1280]){
   await expect(page.locator('[data-reading]')).toHaveText(['59 °C','51 °C']);
   await page.getByRole('button',{name:'Restore initial positions'}).click();
   await expect(page.locator('[data-reading]')).toHaveText(['60 °C','50 °C']);
-  await page.getByRole('link',{name:'Practice',exact:true}).click();
-  await expect(page.locator('[data-answer-draft]').first()).toBeInViewport();
+  await expect(page.locator('[data-answer-draft]').first()).toBeVisible();
   await page.locator('[data-answer-draft]').first().fill('Which sensor moved?');
   await page.goto('/');
   await page.locator('#continue-link').click();
@@ -49,14 +48,15 @@ test('review one card at a time by lesson, use journal jump and progress',async(
 });
 test('study steps keyboard access, disclosure, history and mobile accessibility',async({page})=>{
  await page.setViewportSize({width:375,height:812});await page.goto('/learn/f00-03/');
- await page.getByRole('link',{name:'Practice',exact:true}).press('Enter');
- await expect(page.locator('#exercises')).toBeVisible();
- for(const step of ['Practice','Recall','Interview']){
-  await page.getByRole('link',{name:step,exact:true}).click();
+ const tabs=page.locator('.step-nav');
+ await tabs.getByRole('link',{name:/Core/}).press('Enter');
+ await expect(page.locator('#level-2')).toBeVisible();await expect(page.locator('#lesson')).toBeHidden();
+ for(const [n,step] of [[2,/Core/],[3,/GATE and BARC/],[4,/Mastery/]] as const){
+  await tabs.getByRole('link',{name:step}).click();await expect(page.locator('#level-'+n)).toBeVisible();
   const report=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
   expect(report.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
  }
- await page.goBack();await expect(page.locator('#recall')).toBeVisible();
+ await page.goBack();await expect(page.locator('#level-3')).toBeVisible();
  await page.getByRole('link',{name:'Log a mistake'}).click();await expect(page.locator('#journal-lesson')).toHaveValue('F00-03');
 });
 test('an assumed sensor bias changes the inference while both readings stay fixed',async({page})=>{

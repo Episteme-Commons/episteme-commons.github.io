@@ -1,0 +1,54 @@
+---
+minutes: 45
+goals:
+  - Discuss what makes a claim scientific.
+  - Update a belief with evidence.
+  - Know the limits of data without a mechanism.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Can one test prove a theory wrong?
+
+<Ask id="F00-01.q56" />
+
+Popper: science is what can fail a test. Duhem: a test always checks the theory **and** all side assumptions. Both are right. Good scientists change the side assumptions first, but not for ever.
+
+| Puzzle | Rescue | Result |
+|---|---|---|
+| Orbit of Uranus | a new planet | Neptune, found in 1846 |
+| Orbit of Mercury | a new planet | never found; new theory of gravity |
+
+### Learning in steps
+
+<Ask id="F00-01.q57" />
+
+Odds after = odds before × how many times likelier the result is if the claim is true.
+
+**Example.** A claim with odds 1 : 99. A test result 19 times likelier if true. New odds 19 : 99, so **16%**. A good test does not make a wild claim likely. Two or three good tests can.
+
+<Diagram draw="plot" args={{f:'100*x/(1+x) / 100*x/(99+x)',names:'even / wild',xmin:'0',xmax:'40',ymin:'0',ymax:'105',xl:'times likelier',yl:'chance in %'}} />
+
+### Simple models
+
+Prefer the simple model not because nature is simple, but because it had more chances to fail.
+
+### Pictures that change
+
+Kuhn: most of the time, people solve puzzles inside one picture. When too many puzzles stay open and a better picture exists, it changes. The old laws often stay as a limit. Newton is still right for bridges.
+
+### Seeing is not doing
+
+Data alone show what goes together. "What happens if I change this?" needs a test on purpose, or a mechanism. This is the main gap of machine learning in engineering.
+
+Hume: the past does not force the future by logic. We trust laws because we know **why** they hold and where they end.
+
+### Interview questions
+
+Answer aloud first.
+
+1. What is the difference between a law and a theory?
+2. Your simulation fits the test within 1%. What have you shown?
+3. Tell about a time when your first explanation was wrong. How did you find out?
+4. What result would change your mind about your own thesis?

@@ -1,0 +1,55 @@
+---
+minutes: 50
+goals:
+  - Count and build numbers without units.
+  - Plan model tests with Fr and Re.
+  - Use scales to decide what may be neglected.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Buckingham
+
+<Ask id="F00-03.q44" />
+
+n quantities, k base dimensions: n − k numbers without units.
+
+**Recipe.** Choose k base quantities that contain all dimensions, for example ρ, v, d. Combine each other quantity with them.
+
+- µ: µ/(ρ·v·d) = 1/Re
+- Δp: Δp/(ρ·v²) = Eu
+- L: L/d
+
+So Eu = f(Re, L/d). Two numbers replace six quantities.
+
+### Models
+
+<Ask id="F00-03.q45" />
+
+| Law | Equal | Speed of the model 1 : n |
+|---|---|---|
+| Froude (waves) | v/√(gL) | v/√n |
+| Reynolds (friction) | vL/ν | v·n (same fluid) |
+
+**Example 1.** Ship 10 m/s, model 1 : 25. Froude: **2 m/s**. The forces grow with 25³ = 15 625.
+
+### Numbers tell what matters
+
+Bi = h·s/λ = 0.05: the wall has nearly one temperature. Re = 10⁶: friction matters only near the wall. ζ = c/(2√(km)) says all about the form of a swing.
+
+<Diagram draw="plot" args={{f:'exp(0-0.2*x)*cos(57.3*x) / exp(0-x)*cos(0*x)*(1+x)',names:'ζ = 0.2 / ζ = 1',xmin:'0',xmax:'12',ymin:'-0.6',ymax:'1',xl:'ω₀·t',yl:'y/y₀',fine:'1'}} />
+
+### Explosion in a photo
+
+R = (E·t²/ρ)<sup>1/5</sup>. **Example 2.** R = 140 m at 0.025 s: E = 1.2·140⁵/0.000625 = **1.0·10¹⁴ J**. Taylor found this from pictures in a magazine.
+
+### When it fails
+
+If you forget a quantity, you get a neat but wrong law. Sign: the data do not fall on one curve.
+
+### GATE habits
+
+- µ: M L⁻¹ T⁻¹. σ (surface tension): M T⁻². λ: M L T⁻³ Θ⁻¹.
+- ν, α, D: all L² T⁻¹. Their ratios are Pr, Sc, Le.
+- Count the dimensions that really appear: sometimes 2, not 3.

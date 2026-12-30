@@ -1,0 +1,57 @@
+---
+minutes: 45
+goals:
+  - Keep observation, hypothesis and prediction apart.
+  - Plan a fair test with controlled variables.
+  - Judge a difference against its scatter.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Swap and compare
+
+<Ask id="F00-01.q31" />
+
+One change, chosen on purpose, can split two explanations. Swapping the sensors splits "place" from "instrument".
+
+### Three kinds of sentences
+
+<Ask id="F00-01.q32" />
+
+| Kind | Example |
+|---|---|
+| Observation | The head is 21.4 m at 12 L/s. |
+| Hypothesis | The impeller is worn. |
+| Prediction | Then the head is too low at all flows. |
+
+### Good predictions take a risk
+
+<Ask id="F00-01.q33" />
+
+"It will get warmer" fits many ideas. "It takes 80 s" fits few. If a sharp prediction comes true, you have learned more.
+
+<Diagram draw="plot" args={{f:'0.2*x*x / 2*x',names:'square / line',xmin:'0',xmax:'30',ymin:'0',ymax:'180',xl:'thickness in mm',yl:'time in s'}} />
+
+Two rival laws agree at 10 mm. So test at 5 mm or 30 mm, **where they differ most**.
+
+### A fair test
+
+- **Independent variable:** you change it.
+- **Dependent variable:** you measure it.
+- **Controlled variables:** you hold them fixed.
+- **Confounder:** it changes together with your change and may fool you.
+
+**Example 1.** Fan off, motor hotter. But the room got warmer, too. Repeat the test with the fan on and off in a random order.
+
+### Scatter
+
+Readings scatter with s. Their mean scatters less: s/√n.
+
+**Example 2.** Ten readings with s = 1 K: the mean is good to 0.32 K. But an offset of the sensor stays.
+
+### Common mistakes
+
+- Writing the explanation into the log as if it were seen.
+- Changing two things at once.
+- Trying 20 settings and showing only the best one.

@@ -1,0 +1,53 @@
+---
+minutes: 45
+goals:
+  - Set up an uncertainty budget.
+  - Know how units are defined today.
+  - Discuss what a measured number can mean.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A budget
+
+<Ask id="F00-02.q56" />
+
+List each source, its size, and how strongly it acts. Then add the squares. The list shows where money helps.
+
+**Example.** 20 readings with s = 6 µm, calibration 2 µm. √(36/20 + 4) = **2.4 µm**. More readings hardly help: the calibration is the wall.
+
+<Diagram draw="plot" args={{f:'sqrt(36/x+4) / 2',names:'total / wall',xmin:'1',xmax:'40',ymin:'0',ymax:'7',xl:'number of readings',yl:'uncertainty in µm'}} />
+
+**Correlated errors.** The same gauge for two parts: the error adds fully in the sum and cancels in the difference.
+
+### What is a kilogram?
+
+<Ask id="F00-02.q57" />
+
+Today, all units rest on fixed constants: the second on a caesium line, the metre on c, the kilogram on h. Each lab can build them. No single object can get lost.
+
+### Units that cost a mission
+
+1999: one team sent a push in lbf·s, the other one read N·s. The Mars probe came too low and was lost. Send the unit with each number.
+
+### Numbers that the method makes
+
+Length exists without a ruler. "Hardness 200 HB" does not exist without the ball. Such values are defined by the test: name the method, or the number has no meaning.
+
+### Does a true value exist?
+
+For a shaft: "the diameter" is a model of a round shaft. A real one is slightly oval. For an electron, place and speed do not even have exact values at the same time.
+
+### When a number becomes a goal
+
+If people are paid by a number, they work for the number. This is Goodhart's law. It holds for factories, for papers, and for exam marks.
+
+### Interview questions
+
+Answer aloud first.
+
+1. How would you measure the temperature of a hot gas?
+2. Two labs disagree. What do you check, and in which order?
+3. What does "± 0.1 mm" mean on your drawing, and on your test report?
+4. When do more readings not help?

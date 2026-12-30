@@ -1,0 +1,54 @@
+---
+minutes: 45
+goals:
+  - Convert units without guessing.
+  - State a measurand completely.
+  - Combine two independent uncertainties.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Convert by replacing
+
+<Ask id="F00-02.q31" />
+
+Write the unit as a number times another unit, and multiply.
+
+**Example 1.** 72 km/h = 72 · 1000 m/(3600 s) = **20 m/s**.
+
+**Example 2.** 0.6 W/(m·K) with 1 W = 3.6 kJ/h: **2.16 kJ/(h·m·K)**.
+
+First ask: must the number grow or shrink? A smaller unit gives a larger number.
+
+**Temperature** has an offset: °C = (°F − 32)·5/9. For **differences**, there is no offset: 9 °F are 5 K.
+
+### Two uncertainties
+
+<Ask id="F00-02.q32" />
+
+<Math tex={String.raw`u=\sqrt{u_1^2+u_2^2}`} display={true}/>
+
+**Why squares?** Independent errors sometimes help and sometimes hurt each other. They act like steps at a right angle.
+
+For powers: d ± 1% gives d² ± 2% and d³ ± 3%.
+
+### Say what you measure
+
+<Ask id="F00-02.q33" />
+
+What, where, when, how, and in which state? "The wind speed" needs a height and a time of averaging.
+
+A thermometer shows its **own** temperature. In the sun, this is not the air temperature.
+
+| Word | Meaning |
+|---|---|
+| Resolution | smallest step you can see |
+| Repeatability | scatter of equal tests |
+| Accuracy | nearness to the true value |
+
+### Common mistakes
+
+- More digits than the uncertainty allows. 21.37 ± 1 mm is 21 mm.
+- Hoping that the mean removes an offset.
+- Deleting a reading because it does not fit.
