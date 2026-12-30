@@ -109,3 +109,14 @@ test('tank, helium, boiling water, expansion and lids match independent values',
  for(let e=0;e<=2;e+=.25){let W=0;const m=3000;for(let k=0;k<m;k++){const v=.1+.3*(k+.5)/m;W+=400*Math.pow(.1/v,e)*.3/m}assert.ok(Math.abs(n(rows('E04-04',e).Work)-W)<.06,String(e))}
  for(let Q=0;Q<=100;Q+=10){const r=rows('E04-05',Q),a=n(r['Rise with locked lid']),b=n(r['Rise with free piston']);assert.ok(Math.abs(a*.718-Q)<.4);assert.ok(Math.abs(b*1.005-Q)<.6);assert.ok(Math.abs(n(r['Work of the piston'])-.287*Q/1.005)<.06)}
 });
+test('hair dryer, engine, heat flow and turbine match independent values',()=>{
+ const n=x=>Number(x.split(' ')[0].replace('−','-').replace('%',''));
+ // The heating power must come out of the flow again: 1500 W = flow × c × rise. Speeds grow with the kelvin temperature.
+ for(let g=10;g<=40;g+=5){const r=rows('E04-06',g),d=n(r['Rise of temperature']);assert.ok(Math.abs(g*1.005*d-1500)<g*.6);assert.ok(Math.abs(n(r['Speed out'])-n(r['Speed in'])*(293.15+d)/293.15)<.13)}
+ for(let T=300;T<=1500;T+=100){const r=rows('E04-07',T),W=n(r.Work),L=n(r['Heat to the cold side']);assert.equal(W+L,1000);assert.ok(Math.abs(L/300-1000/T)<.002)}
+ for(let T=200;T<=600;T+=50){const r=rows('E04-08',T);assert.ok(Math.abs(n(r['Cold body'].replace('+',''))*T-600)<T*.006);assert.ok(Math.abs(n(r.Generated)-(600-T)/T)<.006)}
+ // End states from IAPWS-IF97: ideal 2179.9 kJ/kg with x 0.831; at 85 % 2366.4 kJ/kg, s 7.4669, x 0.909.
+ let r=rows('E04-09',100);assert.equal(r.Work,'1243 kJ/kg');assert.equal(r['Quality at the end'],'0.83');assert.equal(n(r['Entropy generated']),0);
+ r=rows('E04-09',85);assert.ok(Math.abs(n(r.Work)-1056.6)<1);assert.equal(r['Entropy generated'],'0.58 kJ/(kg·K)');assert.equal(r['Quality at the end'],'0.91');
+ for(let p=70;p<=100;p+=5)assert.ok(n(rows('E04-09',p)['Quality at the end'])<=1);
+});

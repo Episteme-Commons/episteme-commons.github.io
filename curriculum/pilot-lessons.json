@@ -8325,6 +8325,759 @@
           "edge.261"
         ]
       }
+    },
+    {
+      "id": "E04-06",
+      "title": "First law, control volumes",
+      "prerequisites": [
+        "E04-05"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "flow.steady",
+        "flow.mass-rate",
+        "flow.energy-balance",
+        "flow.devices"
+      ],
+      "revisited_concepts": [
+        "thermo.system",
+        "thermo.enthalpy",
+        "firstlaw.closed"
+      ],
+      "source_ids": [
+        "thermo-steady-flow",
+        "thermo-devices",
+        "thermo-system",
+        "thermo-tables",
+        "physics-first-law",
+        "thermo-first-law"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-06.mass",
+          "action": "Use the mass balance for steady flow.",
+          "level": "apply",
+          "evidence_task": "Find one mass flow and one speed.",
+          "concept_ids": [
+            "flow.steady",
+            "flow.mass-rate"
+          ]
+        },
+        {
+          "id": "E04-06.energy",
+          "action": "Write the energy balance with the right terms and units.",
+          "level": "apply",
+          "evidence_task": "Solve one balance with enthalpy, speed and heat loss.",
+          "concept_ids": [
+            "flow.energy-balance"
+          ]
+        },
+        {
+          "id": "E04-06.device",
+          "action": "Simplify the balance for common devices.",
+          "level": "explain",
+          "evidence_task": "Explain which terms remain for four devices.",
+          "concept_ids": [
+            "flow.devices",
+            "flow.energy-balance"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Y. Yan, Introduction to Engineering Thermodynamics, §5.1, §5.2 and §5.5; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Flows that change with time, except for one simple tank, and flow with chemical reactions are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does the air leave a hair dryer faster than it enters?",
+        "explanation_ref": "src/lessons/e04-06.mdx",
+        "visual_model": "Interactive hair dryer with a changing air flow.",
+        "equations_and_assumptions": "ṁ = ρcA. Q̇ − Ẇ = ṁ[Δh + Δ(½c²) + gΔz].",
+        "worked_example": "A turbine with 5 kg/s of steam gives 4940 kW.",
+        "exercises": [
+          {
+            "id": "e04-06.exercise.1",
+            "prompt": "Water flows at 1.5 m/s through a pipe with an inner diameter of 50 mm. It leaves through a nozzle of 15 mm. Find the mass flow and the speed of the jet.",
+            "hints": [
+              "The area grows with the square of the diameter.",
+              "cA stays constant."
+            ],
+            "solution": "A = π × 0.05²/4 = 0.00196 m². ṁ = 1000 × 1.5 × 0.00196 = 2.95 kg/s. Speed: 1.5 × (50/15)² = 16.7 m/s. Mastery: area, mass flow, the squared ratio and units.",
+            "outcome_ids": [
+              "E04-06.mass"
+            ]
+          },
+          {
+            "id": "e04-06.exercise.2",
+            "prompt": "Air enters a nozzle at 400 K and 30 m/s and leaves at 380 K. No heat is lost, c_p = 1.005 kJ/(kg·K). How fast does it leave?",
+            "hints": [
+              "What is Δh?",
+              "Change kJ into J."
+            ],
+            "solution": "Δh = 1.005 × 20 = 20.1 kJ/kg = 20 100 J/kg. c₂ = √(30² + 2 × 20 100) ≈ 203 m/s. Mastery: the balance, the change of units, the result and the remark that the inlet speed hardly matters.",
+            "outcome_ids": [
+              "E04-06.energy",
+              "E04-06.device"
+            ]
+          },
+          {
+            "id": "e04-06.exercise.3",
+            "prompt": "In a condenser, 10 kg/s of steam turns into water, and its enthalpy falls by 2200 kJ/kg. Cooling water (c = 4.18 kJ/(kg·K)) may warm up by 10 K at most. How much cooling water is needed? Which system did you choose, and why does no heat appear?",
+            "hints": [
+              "Put the boundary around the whole condenser.",
+              "Enthalpy lost = enthalpy gained."
+            ],
+            "solution": "10 × 2200 = 22 000 kW. Per kilogram, the water takes 41.8 kJ. So 526 kg/s are needed. With the boundary around the whole device, heat flows only inside, so Q̇ = 0. Mastery: the system, the balance, the value and its size: over 50 times the steam flow.",
+            "outcome_ids": [
+              "E04-06.device",
+              "E04-06.energy"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-06.recall.1",
+            "prompt": "What does steady flow mean?",
+            "answer": "Nothing changes with time at any fixed place.",
+            "outcome_ids": [
+              "E04-06.mass"
+            ]
+          },
+          {
+            "id": "e04-06.recall.2",
+            "prompt": "How do you find the mass flow from the speed?",
+            "answer": "ṁ = ρcA.",
+            "outcome_ids": [
+              "E04-06.mass"
+            ]
+          },
+          {
+            "id": "e04-06.recall.3",
+            "prompt": "Why does h appear and not u?",
+            "answer": "h also contains the flow work pv.",
+            "outcome_ids": [
+              "E04-06.energy"
+            ]
+          },
+          {
+            "id": "e04-06.recall.4",
+            "prompt": "What is the work of an adiabatic turbine per kilogram?",
+            "answer": "h₁ − h₂, if speed and height hardly change.",
+            "outcome_ids": [
+              "E04-06.device"
+            ]
+          },
+          {
+            "id": "e04-06.recall.5",
+            "prompt": "What stays constant in a throttle valve?",
+            "answer": "The enthalpy.",
+            "outcome_ids": [
+              "E04-06.device"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain what happens to the energy of the air in a hair dryer. Mastery: the control volume, electric work in, enthalpy and speed out, and which part is small.",
+        "limitations": "Steady flow with uniform values in each section.",
+        "connection_ids": [
+          "edge.262",
+          "edge.263",
+          "edge.264",
+          "edge.265",
+          "edge.266",
+          "edge.267",
+          "edge.268",
+          "edge.269",
+          "edge.270",
+          "edge.292"
+        ]
+      }
+    },
+    {
+      "id": "E04-07",
+      "title": "Second law and Carnot",
+      "prerequisites": [
+        "E04-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "secondlaw.heat-engine",
+        "secondlaw.heat-pump",
+        "secondlaw.statement",
+        "secondlaw.reversible",
+        "secondlaw.carnot"
+      ],
+      "revisited_concepts": [
+        "firstlaw.closed",
+        "thermo.temperature",
+        "thermo.process"
+      ],
+      "source_ids": [
+        "thermo-second-law",
+        "thermo-carnot",
+        "thermo-first-law",
+        "physics-first-law",
+        "physics-heat",
+        "thermo-state"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-07.engine",
+          "action": "Use the energy balance of heat engines.",
+          "level": "apply",
+          "evidence_task": "Find efficiency, work and lost heat of one engine.",
+          "concept_ids": [
+            "secondlaw.heat-engine"
+          ]
+        },
+        {
+          "id": "E04-07.limit",
+          "action": "Find and use the Carnot limit.",
+          "level": "critique",
+          "evidence_task": "Judge one claim about an engine with the limit.",
+          "concept_ids": [
+            "secondlaw.carnot",
+            "secondlaw.statement"
+          ]
+        },
+        {
+          "id": "E04-07.direction",
+          "action": "Explain the second law, reversibility and heat pumps.",
+          "level": "explain",
+          "evidence_task": "Explain why a heat pump can give more heat than it takes in work.",
+          "concept_ids": [
+            "secondlaw.statement",
+            "secondlaw.reversible",
+            "secondlaw.heat-pump"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Y. Yan, Introduction to Engineering Thermodynamics, §6.1 to §6.4; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The proof of the Carnot principles and the thermodynamic temperature scale are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why must a power station heat a river?",
+        "explanation_ref": "src/lessons/e04-07.mdx",
+        "visual_model": "Interactive heat engine with bands for heat and work.",
+        "equations_and_assumptions": "η = W/Q_H ≤ 1 − T_L/T_H, in kelvin. COP = wanted heat divided by work.",
+        "worked_example": "A heat pump gives 10 kW of heat for 2.86 kW of electric power.",
+        "exercises": [
+          {
+            "id": "e04-07.exercise.1",
+            "prompt": "A power station burns fuel that gives 2500 MW of heat. It has an efficiency of 38%. Its steam reaches 540 °C, and the river has 15 °C. Find the electric power, the lost heat and the Carnot limit. How close does the station come?",
+            "hints": [
+              "Use kelvin for the limit.",
+              "T_H = 813 K, T_L = 288 K."
+            ],
+            "solution": "Power: 950 MW. Lost heat: 1550 MW. Limit: 1 − 288/813 = 64.6%. The station reaches 59% of the limit. Mastery: both flows, kelvin, the limit and the comparison.",
+            "outcome_ids": [
+              "E04-07.engine",
+              "E04-07.limit"
+            ]
+          },
+          {
+            "id": "e04-07.exercise.2",
+            "prompt": "Someone sells a refrigerator: “It keeps 0 °C in a room of 30 °C. It takes 1000 W of heat out of the inside and needs only 100 W.” Is this possible? Would you buy it?",
+            "hints": [
+              "Find the best possible COP.",
+              "T_L/(T_H − T_L) with 273 K and 303 K."
+            ],
+            "solution": "Limit: 273/30 = 9.1. The claim is a COP of 10. This breaks the second law, so it is impossible. Real refrigerators reach about 2 to 4. Mastery: the claimed COP, the limit in kelvin and a clear judgement.",
+            "outcome_ids": [
+              "E04-07.limit",
+              "E04-07.direction"
+            ]
+          },
+          {
+            "id": "e04-07.exercise.3",
+            "prompt": "Name one source of irreversibility in each case and say how you could make it smaller: (a) a heat exchanger, (b) a car brake, (c) a throttle valve.",
+            "hints": [
+              "What cannot run backwards by itself?",
+              "Think of temperature differences and friction."
+            ],
+            "solution": "(a) Heat flow over a temperature difference; use a larger area, so that a smaller difference is enough. (b) Friction; use an electric brake that charges a battery. (c) Whirls and friction in the narrow gap; use a small turbine instead. Mastery: three right causes and three sensible ideas.",
+            "outcome_ids": [
+              "E04-07.direction"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-07.recall.1",
+            "prompt": "What is the thermal efficiency of an engine?",
+            "answer": "Net work divided by the heat taken in.",
+            "outcome_ids": [
+              "E04-07.engine"
+            ]
+          },
+          {
+            "id": "e04-07.recall.2",
+            "prompt": "Why can no cycle turn heat from one reservoir completely into work?",
+            "answer": "The second law forbids it: some heat must go to a colder place.",
+            "outcome_ids": [
+              "E04-07.direction"
+            ]
+          },
+          {
+            "id": "e04-07.recall.3",
+            "prompt": "What is the Carnot efficiency?",
+            "answer": "1 − T_L/T_H, in kelvin.",
+            "outcome_ids": [
+              "E04-07.limit"
+            ]
+          },
+          {
+            "id": "e04-07.recall.4",
+            "prompt": "What does a reversible process leave behind when it is undone?",
+            "answer": "No change anywhere.",
+            "outcome_ids": [
+              "E04-07.direction"
+            ]
+          },
+          {
+            "id": "e04-07.recall.5",
+            "prompt": "What is the COP of a heat pump?",
+            "answer": "The heat given to the warm side divided by the work.",
+            "outcome_ids": [
+              "E04-07.direction"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a friend why a heat pump is not a perpetual motion machine. Mastery: where the heat comes from, the energy balance, the need for work, and the limit by the temperatures.",
+        "limitations": "Machines that run in a cycle between two fixed temperatures.",
+        "connection_ids": [
+          "edge.271",
+          "edge.272",
+          "edge.273",
+          "edge.274",
+          "edge.275",
+          "edge.276",
+          "edge.277",
+          "edge.278",
+          "edge.279",
+          "edge.282",
+          "edge.286"
+        ]
+      }
+    },
+    {
+      "id": "E04-08",
+      "title": "Entropy",
+      "prerequisites": [
+        "E04-07",
+        "M03-05"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 75,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "entropy.entropy",
+        "entropy.generation",
+        "entropy.ts-diagram"
+      ],
+      "revisited_concepts": [
+        "secondlaw.reversible",
+        "secondlaw.carnot",
+        "integral.definite"
+      ],
+      "source_ids": [
+        "thermo-entropy",
+        "thermo-carnot",
+        "calculus-integral"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-08.change",
+          "action": "Calculate changes of entropy.",
+          "level": "apply",
+          "evidence_task": "Find the change for one melting body and one body that cools down.",
+          "concept_ids": [
+            "entropy.entropy"
+          ]
+        },
+        {
+          "id": "E04-08.generation",
+          "action": "Use the entropy balance to judge processes.",
+          "level": "critique",
+          "evidence_task": "Decide if one process is possible and what it wastes.",
+          "concept_ids": [
+            "entropy.generation"
+          ]
+        },
+        {
+          "id": "E04-08.diagram",
+          "action": "Read a T–s diagram.",
+          "level": "explain",
+          "evidence_task": "Explain areas and lines for one cycle.",
+          "concept_ids": [
+            "entropy.ts-diagram"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Y. Yan, Introduction to Engineering Thermodynamics, §6.5 to §6.7; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The statistical definition of entropy and the third law are mentioned only in passing or not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a hot drink never get hot again by itself?",
+        "explanation_ref": "src/lessons/e04-08.mdx",
+        "visual_model": "Interactive heat flow between two bodies, with bars for their entropy.",
+        "equations_and_assumptions": "ΔS = ∫δQ_rev/T. ΔS = ΣQ_k/T_k + S_gen with S_gen ≥ 0.",
+        "worked_example": "A steel part that is dropped into a lake generates 1.71 kJ/K and wastes 496 kJ of work.",
+        "exercises": [
+          {
+            "id": "e04-08.exercise.1",
+            "prompt": "0.5 kg of ice at 0 °C melts in a room of 20 °C. Melting takes 334 kJ/kg. Find the entropy changes of the ice and of the room, and the generated entropy.",
+            "hints": [
+              "Each side has its own temperature.",
+              "The room loses the heat."
+            ],
+            "solution": "Q = 167 kJ. Ice: 167/273 = +0.612 kJ/K. Room: −167/293 = −0.570 kJ/K. Generated: 0.042 kJ/K. It is positive, so the ice melts by itself. Mastery: heat, both signs, both temperatures in kelvin and the meaning of the sum.",
+            "outcome_ids": [
+              "E04-08.change",
+              "E04-08.generation"
+            ]
+          },
+          {
+            "id": "e04-08.exercise.2",
+            "prompt": "Air (c_p = 1.005, R = 0.287 kJ/(kg·K)) goes from 300 K and 100 kPa to 450 K and 500 kPa in an insulated compressor. Is this possible? Use ln 1.5 = 0.405 and ln 5 = 1.609.",
+            "hints": [
+              "Find Δs of the air.",
+              "Without heat, Δs equals the generated entropy."
+            ],
+            "solution": "Δs = 1.005 × 0.405 − 0.287 × 1.609 = 0.407 − 0.462 = −0.055 kJ/(kg·K). Generated entropy cannot be negative, so this is impossible without cooling. The air must get hotter than 475 K. Mastery: both terms, the sign, the conclusion and the word “insulated” in the reason.",
+            "outcome_ids": [
+              "E04-08.generation",
+              "E04-08.change"
+            ]
+          },
+          {
+            "id": "e04-08.exercise.3",
+            "prompt": "Sketch the Carnot cycle in a T–s diagram for T_H = 600 K, T_L = 300 K and a change of entropy of 2 kJ/K. Find both heats, the work and the efficiency from areas.",
+            "hints": [
+              "The cycle is a rectangle.",
+              "Heat is the area down to T = 0."
+            ],
+            "solution": "Q_H = 600 × 2 = 1200 kJ. Q_L = 300 × 2 = 600 kJ. Work: 600 kJ, the area of the rectangle. Efficiency: 50%, equal to 1 − 300/600. Mastery: a right sketch with directions, three areas and the check.",
+            "outcome_ids": [
+              "E04-08.diagram"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-08.recall.1",
+            "prompt": "How is a change of entropy defined?",
+            "answer": "The sum of δQ/T along a reversible path.",
+            "outcome_ids": [
+              "E04-08.change"
+            ]
+          },
+          {
+            "id": "e04-08.recall.2",
+            "prompt": "What is the entropy change of a body that takes up heat at constant T?",
+            "answer": "Q/T, with T in kelvin.",
+            "outcome_ids": [
+              "E04-08.change"
+            ]
+          },
+          {
+            "id": "e04-08.recall.3",
+            "prompt": "What can you say about generated entropy?",
+            "answer": "It is never negative, and zero only for a reversible process.",
+            "outcome_ids": [
+              "E04-08.generation"
+            ]
+          },
+          {
+            "id": "e04-08.recall.4",
+            "prompt": "When can the entropy of a body fall?",
+            "answer": "When it gives off heat.",
+            "outcome_ids": [
+              "E04-08.generation"
+            ]
+          },
+          {
+            "id": "e04-08.recall.5",
+            "prompt": "What is the area under a reversible process in a T–s diagram?",
+            "answer": "The heat.",
+            "outcome_ids": [
+              "E04-08.diagram"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why the energy of the world is constant, but we still speak of “wasting energy”. Mastery: first law, generated entropy, one example, and the work that could have been done.",
+        "limitations": "Bodies in equilibrium at the start and at the end.",
+        "connection_ids": [
+          "edge.279",
+          "edge.280",
+          "edge.281",
+          "edge.282",
+          "edge.283",
+          "edge.284",
+          "edge.285",
+          "edge.287"
+        ]
+      }
+    },
+    {
+      "id": "E04-09",
+      "title": "Isentropic processes and device efficiency",
+      "prerequisites": [
+        "E04-08"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "isentropic.process",
+        "isentropic.ideal-gas",
+        "isentropic.efficiency"
+      ],
+      "revisited_concepts": [
+        "flow.devices",
+        "entropy.generation",
+        "firstlaw.specific-heats"
+      ],
+      "source_ids": [
+        "thermo-specific-entropy",
+        "urieli-entropy",
+        "thermo-devices",
+        "thermo-entropy",
+        "thermo-first-law",
+        "physics-first-law"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-09.isentropic",
+          "action": "Find end states of isentropic processes.",
+          "level": "apply",
+          "evidence_task": "Find one end state for a gas and one for steam.",
+          "concept_ids": [
+            "isentropic.process",
+            "isentropic.ideal-gas"
+          ]
+        },
+        {
+          "id": "E04-09.efficiency",
+          "action": "Calculate and use the isentropic efficiency.",
+          "level": "apply",
+          "evidence_task": "Find the real work and end state of one machine.",
+          "concept_ids": [
+            "isentropic.efficiency"
+          ]
+        },
+        {
+          "id": "E04-09.device",
+          "action": "Compare real devices with ideal ones.",
+          "level": "critique",
+          "evidence_task": "Judge one compressor from measured temperatures and pressures.",
+          "concept_ids": [
+            "isentropic.efficiency",
+            "isentropic.process"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Y. Yan, Introduction to Engineering Thermodynamics, §6.7; I. Urieli, Engineering Thermodynamics, chapter 6a; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Specific heats that change with temperature and polytropic efficiency are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How do you know whether a turbine is a good one?",
+        "explanation_ref": "src/lessons/e04-09.mdx",
+        "visual_model": "Interactive expansion of steam in an h–s diagram.",
+        "equations_and_assumptions": "Adiabatic and reversible: s₂ = s₁. Ideal gas: pvᵏ = constant. η compares real and ideal work.",
+        "worked_example": "A compressor with a pressure ratio of 10 heats air from 300 K to 632 K.",
+        "exercises": [
+          {
+            "id": "e04-09.exercise.1",
+            "prompt": "Air at 300 K and 100 kPa is compressed isentropically to 1/8 of its volume. Find the temperature and the pressure. Use k = 1.4, 8^0.4 = 2.30 and 8^1.4 = 18.4.",
+            "hints": [
+              "Which formula has v and T?",
+              "T₂ = T₁(v₁/v₂)^(k−1)."
+            ],
+            "solution": "T₂ = 300 × 2.30 = 690 K. p₂ = 100 × 18.4 = 1840 kPa. Check: p₂/p₁ = 8 × 690/300 = 18.4. This is about what happens in a petrol engine. Mastery: both relations, kelvin and the check with the ideal-gas law.",
+            "outcome_ids": [
+              "E04-09.isentropic"
+            ]
+          },
+          {
+            "id": "e04-09.exercise.2",
+            "prompt": "Steam enters a turbine with h = 3214 kJ/kg and s = 6.77 kJ/(kg·K). It leaves at 20 kPa, where s_f = 0.83, s_g = 7.91, h_f = 251 and h_g = 2609 (kJ and kg). The isentropic efficiency is 85%. Find the work and the enthalpy at the outlet.",
+            "hints": [
+              "Find the quality for s₂ₛ = s₁.",
+              "Then multiply the ideal work by 0.85."
+            ],
+            "solution": "x = (6.77 − 0.83)/7.08 = 0.839. h₂ₛ = 251 + 0.839 × 2358 = 2229 kJ/kg. Ideal work: 985 kJ/kg. Real work: 837 kJ/kg. h₂ = 2377 kJ/kg. Mastery: quality, ideal state, real work and real outlet.",
+            "outcome_ids": [
+              "E04-09.efficiency",
+              "E04-09.isentropic"
+            ]
+          },
+          {
+            "id": "e04-09.exercise.3",
+            "prompt": "An air compressor raises the pressure from 100 to 600 kPa. You measure 290 K at the inlet and 530 K at the outlet. How good is it? Use 6^0.286 = 1.67. A colleague says that it loses 100 K as heat. What do you answer?",
+            "hints": [
+              "Find the perfect outlet temperature.",
+              "For an ideal gas, the c_p cancels."
+            ],
+            "solution": "T₂ₛ = 290 × 1.67 = 484 K. Efficiency: (484 − 290)/(530 − 290) = 81%. The air is hotter than in the perfect case, so nothing has been lost as heat. Friction has put extra work into the air. Mastery: ideal temperature, efficiency and a clear answer about heat.",
+            "outcome_ids": [
+              "E04-09.device",
+              "E04-09.efficiency"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-09.recall.1",
+            "prompt": "What does isentropic mean?",
+            "answer": "The entropy stays constant.",
+            "outcome_ids": [
+              "E04-09.isentropic"
+            ]
+          },
+          {
+            "id": "e04-09.recall.2",
+            "prompt": "When is an adiabatic process isentropic?",
+            "answer": "When it is also reversible.",
+            "outcome_ids": [
+              "E04-09.isentropic"
+            ]
+          },
+          {
+            "id": "e04-09.recall.3",
+            "prompt": "Which relation holds for an ideal gas with constant specific heats?",
+            "answer": "pvᵏ = constant, with k = c_p/c_v.",
+            "outcome_ids": [
+              "E04-09.isentropic"
+            ]
+          },
+          {
+            "id": "e04-09.recall.4",
+            "prompt": "How is the isentropic efficiency of a turbine defined?",
+            "answer": "Real work divided by the work of a perfect turbine.",
+            "outcome_ids": [
+              "E04-09.efficiency"
+            ]
+          },
+          {
+            "id": "e04-09.recall.5",
+            "prompt": "Why is the fraction for a compressor the other way round?",
+            "answer": "A real compressor needs more work than the perfect one.",
+            "outcome_ids": [
+              "E04-09.efficiency",
+              "E04-09.device"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain the difference between the isentropic efficiency of a turbine and the thermal efficiency of a power station. Mastery: what each one compares, typical values, and why the second one is much lower.",
+        "limitations": "Adiabatic devices in steady flow; ideal gases with constant specific heats.",
+        "connection_ids": [
+          "edge.286",
+          "edge.287",
+          "edge.288",
+          "edge.289",
+          "edge.290",
+          "edge.291",
+          "edge.292"
+        ]
+      }
     }
   ]
 }

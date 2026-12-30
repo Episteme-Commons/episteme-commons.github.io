@@ -39,7 +39,11 @@ const figures=[
  ['e04-02','0','-250','absolute zero'],
  ['e04-03','0.2','1.5','Boiling'],
  ['e04-04','1','0','This is the largest area'],
- ['e04-05','50','0','Both start with 1 kg']
+ ['e04-05','50','0','Both start with 1 kg'],
+ ['e04-06','20','40','Much air, but only warm'],
+ ['e04-07','900','600','gives only half'],
+ ['e04-08','400','300','counts twice as much'],
+ ['e04-09','85','100','The perfect turbine']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

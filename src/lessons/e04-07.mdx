@@ -1,0 +1,79 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What does the first law not tell you?
+
+A cup of coffee cools down. Energy flows from the cup into the room. The reverse, a cup that gets hot in a cold room by itself, would also keep the energy balance. But it never happens. The first law counts energy. It does not know a **direction**.
+
+The **second law** gives this direction.
+
+<Ask id="E04-07.q01" />
+
+### What is a heat engine?
+
+A heat engine runs in a **cycle**. It takes heat Q_H from something hot, gives the net work W, and gives the rest Q_L to something cold. The first law says W = Q_H − Q_L. Its **thermal efficiency** is
+
+<Math tex={String.raw`\eta=\frac{W}{Q_H}=1-\frac{Q_L}{Q_H}`} display={true}/>
+
+<Ask id="E04-07.q02" />
+
+Run the machine backwards, and you get a **refrigerator** or a **heat pump**. It uses work to move heat from cold to hot. Its **coefficient of performance** is what you want, divided by the work you pay for:
+
+<Math tex={String.raw`\mathrm{COP}_{\text{fridge}}=\frac{Q_L}{W}\qquad\mathrm{COP}_{\text{heat pump}}=\frac{Q_H}{W}`} display={true}/>
+
+This number can be larger than 1, because the machine does not make the heat. It only moves it.
+
+<Ask id="E04-07.q03" />
+
+### What does the second law say?
+
+Two famous sentences say the same thing:
+
+- **Clausius:** no machine that runs in a cycle can move heat from cold to hot without any other effect. It needs work.
+- **Kelvin and Planck:** no machine that runs in a cycle can take heat from one reservoir only and turn all of it into work. It must give some heat to a colder place.
+
+So the heat that a power station gives to a river is not bad engineering. A part of it is the price for running in a cycle.
+
+<Ask id="E04-07.q04" />
+
+### How good can an engine be?
+
+Every loss of direction makes an engine worse: friction, heat flow over a temperature difference, sudden expansion, mixing. A process without any of them is **reversible**. You could undo it without leaving a trace.
+
+Sadi Carnot thought of an engine with only reversible steps:
+
+1. The gas expands at the constant temperature T_H and takes in heat.
+2. It expands without heat flow and cools down to T_L.
+3. It is compressed at T_L and gives off heat.
+4. It is compressed without heat flow and warms up to T_H.
+
+**No engine** between the same two temperatures can beat it. For this engine, Q_L/Q_H = T_L/T_H, so the limit is
+
+<Math tex={String.raw`\eta_{\max}=1-\frac{T_L}{T_H}\qquad\text{(kelvin!)}`} display={true}/>
+
+<Explore id="E04-07" />
+
+<Ask id="E04-07.q05" />
+
+The limit does not depend on the gas, the size or the maker. Only temperatures count. This is why power stations want steam as hot as the steel of the pipes allows.
+
+For the reversed machine, the limits are
+
+<Math tex={String.raw`\mathrm{COP}_{\text{fridge}}=\frac{T_L}{T_H-T_L}\qquad\mathrm{COP}_{\text{heat pump}}=\frac{T_H}{T_H-T_L}`} display={true}/>
+
+### Worked engineering example
+
+A house needs 10 kW of heat at 21 °C. Outside it is −3 °C. Compare an electric heater, a real heat pump with a COP of 3.5, and a perfect one.
+
+1. **Electric heater:** 10 kW of electric power.
+2. **Real heat pump:** 10/3.5 = **2.86 kW**. The other 7.14 kW come from the cold air outside.
+3. **Perfect heat pump:** T_H = 294 K and T_L = 270 K. COP = 294/24 = 12.25, so 0.82 kW.
+
+**Is this good for the environment too?** A gas power station with an efficiency of 40% makes 0.4 kWh of electric energy from 1 kWh of gas. The heat pump turns this into 0.4 × 3.5 = **1.4 kWh** of heat. Burning the gas in the house gives less than 1 kWh.
+
+**What do you see?** The real machine is far below the limit. One reason is that its radiators must be hotter than the room, and its outer part must be colder than the air. So it really works over a much larger difference than 24 K.
+
+**Check:** 2.86 + 7.14 = 10 kW. ✓
+
+For more, read about [the second law](https://pressbooks.bccampus.ca/thermo1/chapter/6-3-the-second-law-kevin-planck-and-clausius-statements/) and [Carnot cycles](https://pressbooks.bccampus.ca/thermo1/chapter/6-4-carnot-cycles/) in Introduction to Engineering Thermodynamics.

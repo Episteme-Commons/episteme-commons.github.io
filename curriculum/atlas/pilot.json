@@ -673,6 +673,62 @@
       "locator": "Chapter 3 Summary; the first law of thermodynamics",
       "url": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-steady-flow",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "§5.2 Steady flow and transient flow",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/5-2-steady-flow-and-transient-flow/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-devices",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "§5.5 Mass and energy conservation in steady-flow devices",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/5-5-application-of-the-mass-and-energy-conservation-equations-in-steady-flow-devices/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-second-law",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "§6.3 The second law: Kelvin-Planck and Clausius statements",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/6-3-the-second-law-kevin-planck-and-clausius-statements/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-carnot",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "§6.4 Carnot cycles",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/6-4-carnot-cycles/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-entropy",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "§6.5 Entropy and entropy generation",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/6-5-entropy-and-entropy-generation/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-specific-entropy",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "§6.7 Determining the specific entropy of a state",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/6-7-determining-the-specific-entropy-of-a-state/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "urieli-entropy",
+      "author": "I. Urieli",
+      "title": "Engineering Thermodynamics: A Graphical Approach",
+      "locator": "Chapter 6a, Entropy and adiabatic efficiency",
+      "url": "https://people.ohio.edu/urieli/thermo/Intro/Chapt.1_6/Chapter6a.html",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -2463,6 +2519,156 @@
       "source_ids": [
         "thermo-first-law",
         "physics-first-law"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "flow.steady",
+      "title": "Steady flow in a control volume",
+      "lesson_id": "E04-06",
+      "definition": "Flow through a fixed region in which nothing changes with time at any place.",
+      "source_ids": [
+        "thermo-steady-flow"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "flow.mass-rate",
+      "title": "Mass flow rate",
+      "lesson_id": "E04-06",
+      "definition": "The mass per second through a section, ρcA; in steady flow, inflow equals outflow.",
+      "source_ids": [
+        "thermo-steady-flow"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "flow.energy-balance",
+      "title": "Energy balance for steady flow",
+      "lesson_id": "E04-06",
+      "definition": "Heat minus shaft work equals the mass flow times the change of h + ½c² + gz.",
+      "source_ids": [
+        "thermo-steady-flow"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "flow.devices",
+      "title": "Steady-flow devices",
+      "lesson_id": "E04-06",
+      "definition": "Turbines, compressors, nozzles, valves, mixers and heat exchangers, each with a short form of the energy balance.",
+      "source_ids": [
+        "thermo-devices"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "secondlaw.heat-engine",
+      "title": "Heat engine",
+      "lesson_id": "E04-07",
+      "definition": "A device that runs in a cycle, takes in heat from a hot place, gives net work and gives off heat to a cold place.",
+      "source_ids": [
+        "thermo-second-law"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "secondlaw.heat-pump",
+      "title": "Refrigerator and heat pump",
+      "lesson_id": "E04-07",
+      "definition": "A device that runs in a cycle and uses work to move heat from cold to hot.",
+      "source_ids": [
+        "thermo-second-law"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "secondlaw.statement",
+      "title": "Second law of thermodynamics",
+      "lesson_id": "E04-07",
+      "definition": "No cycle can turn heat from one reservoir completely into work, or move heat from cold to hot without work.",
+      "source_ids": [
+        "thermo-second-law"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "secondlaw.reversible",
+      "title": "Reversible process",
+      "lesson_id": "E04-07",
+      "definition": "An ideal process that can be undone without leaving a change anywhere.",
+      "source_ids": [
+        "thermo-carnot"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "secondlaw.carnot",
+      "title": "Carnot limit",
+      "lesson_id": "E04-07",
+      "definition": "The highest efficiency between two temperatures, 1 − T_L/T_H.",
+      "source_ids": [
+        "thermo-carnot"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "entropy.entropy",
+      "title": "Entropy",
+      "lesson_id": "E04-08",
+      "definition": "The property whose change is the sum of heat divided by temperature on a reversible path.",
+      "source_ids": [
+        "thermo-entropy"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "entropy.generation",
+      "title": "Entropy generation",
+      "lesson_id": "E04-08",
+      "definition": "The entropy that irreversible processes create; it is never negative.",
+      "source_ids": [
+        "thermo-entropy"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "entropy.ts-diagram",
+      "title": "T–s diagram",
+      "lesson_id": "E04-08",
+      "definition": "A diagram in which the area under a reversible process is the heat.",
+      "source_ids": [
+        "thermo-entropy"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "isentropic.process",
+      "title": "Isentropic process",
+      "lesson_id": "E04-09",
+      "definition": "A process with constant entropy, for example one that is adiabatic and reversible.",
+      "source_ids": [
+        "thermo-specific-entropy"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "isentropic.ideal-gas",
+      "title": "Isentropic relations of an ideal gas",
+      "lesson_id": "E04-09",
+      "definition": "pvᵏ = constant with k = cₚ/cᵥ, for constant specific heats.",
+      "source_ids": [
+        "thermo-specific-entropy"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "isentropic.efficiency",
+      "title": "Isentropic efficiency",
+      "lesson_id": "E04-09",
+      "definition": "The comparison of a real adiabatic device with a reversible one between the same inlet state and outlet pressure.",
+      "source_ids": [
+        "urieli-entropy"
       ],
       "scientific_status": "draft"
     }
@@ -5498,6 +5704,367 @@
       "source_ids": [
         "thermo-first-law",
         "physics-first-law"
+      ]
+    },
+    {
+      "id": "edge.262",
+      "from": "thermo.system",
+      "to": "flow.steady",
+      "type": "prerequisite_for",
+      "reason": "A control volume is a system with openings.",
+      "conditions": "Fixed region.",
+      "source_ids": [
+        "thermo-system",
+        "thermo-steady-flow"
+      ]
+    },
+    {
+      "id": "edge.263",
+      "from": "ode.steady-state",
+      "to": "flow.steady",
+      "type": "relates_to",
+      "reason": "In both cases the rates in and out are equal.",
+      "conditions": "Nothing changes with time.",
+      "source_ids": [
+        "thermo-steady-flow"
+      ]
+    },
+    {
+      "id": "edge.264",
+      "from": "matter.density",
+      "to": "flow.mass-rate",
+      "type": "relates_to",
+      "reason": "Mass flow is density times volume flow.",
+      "conditions": "Uniform speed in the section.",
+      "source_ids": [
+        "thermo-steady-flow"
+      ]
+    },
+    {
+      "id": "edge.265",
+      "from": "flow.steady",
+      "to": "flow.mass-rate",
+      "type": "prerequisite_for",
+      "reason": "Steady flow makes the mass flows in and out equal.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "thermo-steady-flow"
+      ]
+    },
+    {
+      "id": "edge.266",
+      "from": "firstlaw.closed",
+      "to": "flow.energy-balance",
+      "type": "prerequisite_for",
+      "reason": "It is the first law with energy that also travels with the mass.",
+      "conditions": "All flows are counted.",
+      "source_ids": [
+        "thermo-first-law",
+        "thermo-steady-flow"
+      ]
+    },
+    {
+      "id": "edge.267",
+      "from": "flow.mass-rate",
+      "to": "flow.energy-balance",
+      "type": "prerequisite_for",
+      "reason": "Each kilogram brings and takes energy.",
+      "conditions": "Steady flow.",
+      "source_ids": [
+        "thermo-steady-flow"
+      ]
+    },
+    {
+      "id": "edge.268",
+      "from": "thermo.enthalpy",
+      "to": "flow.energy-balance",
+      "type": "prerequisite_for",
+      "reason": "Enthalpy contains the flow work pv.",
+      "conditions": "Shaft work is counted separately.",
+      "source_ids": [
+        "thermo-tables",
+        "thermo-steady-flow"
+      ]
+    },
+    {
+      "id": "edge.269",
+      "from": "energy.kinetic",
+      "to": "flow.energy-balance",
+      "type": "prerequisite_for",
+      "reason": "Moving fluid carries ½c² per kilogram.",
+      "conditions": "Change J/kg into kJ/kg.",
+      "source_ids": [
+        "physics-work",
+        "thermo-steady-flow"
+      ]
+    },
+    {
+      "id": "edge.270",
+      "from": "flow.energy-balance",
+      "to": "flow.devices",
+      "type": "prerequisite_for",
+      "reason": "Each device needs only some terms of the balance.",
+      "conditions": "Check which terms are small.",
+      "source_ids": [
+        "thermo-steady-flow",
+        "thermo-devices"
+      ]
+    },
+    {
+      "id": "edge.271",
+      "from": "firstlaw.closed",
+      "to": "secondlaw.heat-engine",
+      "type": "prerequisite_for",
+      "reason": "In a cycle, the net work equals the net heat.",
+      "conditions": "Whole cycles.",
+      "source_ids": [
+        "thermo-first-law",
+        "thermo-second-law"
+      ]
+    },
+    {
+      "id": "edge.272",
+      "from": "thermo.process",
+      "to": "secondlaw.heat-engine",
+      "type": "prerequisite_for",
+      "reason": "An engine must return to its first state.",
+      "conditions": "Cycle.",
+      "source_ids": [
+        "thermo-state",
+        "thermo-second-law"
+      ]
+    },
+    {
+      "id": "edge.273",
+      "from": "secondlaw.heat-engine",
+      "to": "secondlaw.heat-pump",
+      "type": "prerequisite_for",
+      "reason": "A heat pump is a heat engine that runs backwards.",
+      "conditions": "Work goes in.",
+      "source_ids": [
+        "thermo-second-law"
+      ]
+    },
+    {
+      "id": "edge.274",
+      "from": "secondlaw.heat-engine",
+      "to": "secondlaw.statement",
+      "type": "prerequisite_for",
+      "reason": "One form of the law forbids an engine with only one reservoir.",
+      "conditions": "Cycles.",
+      "source_ids": [
+        "thermo-second-law"
+      ]
+    },
+    {
+      "id": "edge.275",
+      "from": "secondlaw.heat-pump",
+      "to": "secondlaw.statement",
+      "type": "prerequisite_for",
+      "reason": "The other form forbids moving heat from cold to hot without work.",
+      "conditions": "Cycles.",
+      "source_ids": [
+        "thermo-second-law"
+      ]
+    },
+    {
+      "id": "edge.276",
+      "from": "secondlaw.statement",
+      "to": "secondlaw.reversible",
+      "type": "prerequisite_for",
+      "reason": "The law shows which processes cannot be undone.",
+      "conditions": "System and surroundings together.",
+      "source_ids": [
+        "thermo-second-law",
+        "thermo-carnot"
+      ]
+    },
+    {
+      "id": "edge.277",
+      "from": "secondlaw.reversible",
+      "to": "secondlaw.carnot",
+      "type": "prerequisite_for",
+      "reason": "Only an engine with reversible steps reaches the limit.",
+      "conditions": "Two fixed temperatures.",
+      "source_ids": [
+        "thermo-carnot"
+      ]
+    },
+    {
+      "id": "edge.278",
+      "from": "thermo.temperature",
+      "to": "secondlaw.carnot",
+      "type": "prerequisite_for",
+      "reason": "The limit needs absolute temperatures.",
+      "conditions": "Kelvin.",
+      "source_ids": [
+        "physics-heat",
+        "thermo-carnot"
+      ]
+    },
+    {
+      "id": "edge.279",
+      "from": "secondlaw.carnot",
+      "to": "entropy.entropy",
+      "type": "prerequisite_for",
+      "reason": "For a reversible engine Q/T is equal on both sides. This leads to a new property.",
+      "conditions": "Reversible cycle.",
+      "source_ids": [
+        "thermo-carnot",
+        "thermo-entropy"
+      ]
+    },
+    {
+      "id": "edge.280",
+      "from": "integral.definite",
+      "to": "entropy.entropy",
+      "type": "prerequisite_for",
+      "reason": "The temperature can change, so small steps δQ/T are added.",
+      "conditions": "Reversible path.",
+      "source_ids": [
+        "calculus-integral",
+        "thermo-entropy"
+      ]
+    },
+    {
+      "id": "edge.281",
+      "from": "thermo.property",
+      "to": "entropy.entropy",
+      "type": "prerequisite_for",
+      "reason": "Entropy depends only on the state.",
+      "conditions": "Equilibrium at both ends.",
+      "source_ids": [
+        "thermo-state",
+        "thermo-entropy"
+      ]
+    },
+    {
+      "id": "edge.282",
+      "from": "secondlaw.statement",
+      "to": "entropy.generation",
+      "type": "prerequisite_for",
+      "reason": "The second law says that generated entropy is never negative.",
+      "conditions": "System and surroundings together.",
+      "source_ids": [
+        "thermo-second-law",
+        "thermo-entropy"
+      ]
+    },
+    {
+      "id": "edge.283",
+      "from": "entropy.entropy",
+      "to": "entropy.generation",
+      "type": "prerequisite_for",
+      "reason": "It is the part of the entropy change that heat does not explain.",
+      "conditions": "T is the temperature at the boundary.",
+      "source_ids": [
+        "thermo-entropy"
+      ]
+    },
+    {
+      "id": "edge.284",
+      "from": "entropy.entropy",
+      "to": "entropy.ts-diagram",
+      "type": "prerequisite_for",
+      "reason": "Entropy is one of the two axes.",
+      "conditions": "Areas have a meaning only for reversible processes.",
+      "source_ids": [
+        "thermo-entropy"
+      ]
+    },
+    {
+      "id": "edge.285",
+      "from": "transfer.boundary-work",
+      "to": "entropy.ts-diagram",
+      "type": "relates_to",
+      "reason": "Work is an area in a p–V diagram, heat is an area in a T–s diagram.",
+      "conditions": "Reversible processes.",
+      "source_ids": [
+        "thermo-work",
+        "thermo-entropy"
+      ]
+    },
+    {
+      "id": "edge.286",
+      "from": "secondlaw.reversible",
+      "to": "isentropic.process",
+      "type": "prerequisite_for",
+      "reason": "Without heat flow and losses, the entropy stays constant.",
+      "conditions": "Adiabatic and reversible.",
+      "source_ids": [
+        "thermo-carnot",
+        "thermo-specific-entropy"
+      ]
+    },
+    {
+      "id": "edge.287",
+      "from": "entropy.generation",
+      "to": "isentropic.process",
+      "type": "prerequisite_for",
+      "reason": "An adiabatic process is isentropic only if no entropy is generated.",
+      "conditions": "Adiabatic.",
+      "source_ids": [
+        "thermo-entropy",
+        "thermo-specific-entropy"
+      ]
+    },
+    {
+      "id": "edge.288",
+      "from": "isentropic.process",
+      "to": "isentropic.ideal-gas",
+      "type": "prerequisite_for",
+      "reason": "Setting Δs = 0 leads to pvᵏ = constant.",
+      "conditions": "Ideal gas with constant specific heats.",
+      "source_ids": [
+        "thermo-specific-entropy"
+      ]
+    },
+    {
+      "id": "edge.289",
+      "from": "firstlaw.specific-heats",
+      "to": "isentropic.ideal-gas",
+      "type": "prerequisite_for",
+      "reason": "k is the ratio of the two specific heats.",
+      "conditions": "Ideal gas.",
+      "source_ids": [
+        "physics-first-law",
+        "thermo-specific-entropy"
+      ]
+    },
+    {
+      "id": "edge.290",
+      "from": "transfer.polytropic",
+      "to": "isentropic.ideal-gas",
+      "type": "relates_to",
+      "reason": "It is the polytropic process with n = k.",
+      "conditions": "Ideal gas.",
+      "source_ids": [
+        "thermo-work",
+        "thermo-specific-entropy"
+      ]
+    },
+    {
+      "id": "edge.291",
+      "from": "isentropic.process",
+      "to": "isentropic.efficiency",
+      "type": "prerequisite_for",
+      "reason": "It is the ideal to compare with.",
+      "conditions": "Same inlet state and outlet pressure.",
+      "source_ids": [
+        "thermo-specific-entropy",
+        "urieli-entropy"
+      ]
+    },
+    {
+      "id": "edge.292",
+      "from": "flow.devices",
+      "to": "isentropic.efficiency",
+      "type": "prerequisite_for",
+      "reason": "It judges turbines, compressors, pumps and nozzles.",
+      "conditions": "Adiabatic devices.",
+      "source_ids": [
+        "thermo-devices",
+        "urieli-entropy"
       ]
     }
   ]

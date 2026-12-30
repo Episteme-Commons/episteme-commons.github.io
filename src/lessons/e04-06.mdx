@@ -1,0 +1,80 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why do we need a new balance?
+
+In a cylinder, you can follow the same gas from start to end. In a turbine, new steam rushes through every second. Following it would be hard. So you fix your eyes on a **region** instead: the **control volume**. Mass and energy flow in and out through its boundary.
+
+Most machines run in **steady flow**: at each fixed place, nothing changes with time. Then nothing can pile up inside.
+
+### How much mass flows?
+
+In one second, a flow at the speed c fills a length c of the pipe. So the volume per second is cA, and the mass per second is
+
+<Math tex={String.raw`\dot m=\rho\,c\,A=\frac{c\,A}{v}`} display={true}/>
+
+In steady flow, as much comes out as goes in:
+
+<Math tex={String.raw`\sum\dot m_{\text{in}}=\sum\dot m_{\text{out}}`} display={true}/>
+
+<Ask id="E04-06.q01" />
+
+<Ask id="E04-06.q02" />
+
+### Where does the enthalpy come from?
+
+A kilogram that enters brings its internal energy u. But the fluid behind it must also push it in. It pushes with the pressure p through the volume v. This **flow work** is pv per kilogram. So together, a kilogram brings
+
+<Math tex={String.raw`u+pv=h`} display={true}/>
+
+This is the real reason why engineers love enthalpy. The flow work is already inside, and W only counts the **shaft** and electric work.
+
+<Ask id="E04-06.q03" />
+
+### What is the energy balance?
+
+For one inlet and one outlet in steady flow:
+
+<Math tex={String.raw`\dot Q-\dot W=\dot m\left[(h_2-h_1)+\frac{c_2^2-c_1^2}{2}+g(z_2-z_1)\right]`} display={true}/>
+
+**Watch the units.** h is in kJ/kg, but c²/2 comes out in J/kg. Divide by 1000. You will see that speed and height often hardly matter: 45 m/s is only 1 kJ/kg, and so is a height of 100 m.
+
+<Ask id="E04-06.q04" />
+
+A hair dryer is a small control volume. Electric work goes in, warm air comes out. Turn the fan up and down.
+
+<Explore id="E04-06" />
+
+### Which terms can you cross out?
+
+| Device | Purpose | What is left |
+| --- | --- | --- |
+| Turbine | Gives work | w = h₁ − h₂ |
+| Compressor, pump | Raises pressure | work put in = h₂ − h₁ |
+| Nozzle | Makes speed | ½(c₂² − c₁²) = h₁ − h₂ |
+| Throttle valve | Lowers pressure | h₂ = h₁ |
+| Mixer | Joins flows | Σṁh in = Σṁh out |
+| Heat exchanger | Moves heat between two flows | ṁ(h₁ − h₂) of the hot flow = ṁ(h₂ − h₁) of the cold flow |
+
+All rows assume steady flow with hardly any heat loss. Do not learn the table by heart. Write the full balance and ask for each term: is it there?
+
+<Ask id="E04-06.q05" />
+
+**A pump is cheap.** An ideal machine in steady flow needs the work ∫v dp. Water has a tiny v, so pumping needs little work. Pressing a gas to the same pressure needs far more.
+
+### Worked engineering example
+
+A steam turbine takes 5 kg/s. The steam enters with h₁ = 3423 kJ/kg at 50 m/s. It leaves with h₂ = 2400 kJ/kg at 180 m/s. The housing loses 100 kW of heat. What power does the shaft give?
+
+1. **System:** the space inside the housing. Steady flow, one inlet and one outlet.
+2. **Enthalpy:** 5 × (3423 − 2400) = 5115 kW.
+3. **Speed:** 5 × (180² − 50²)/2000 = 75 kW. The steam takes this energy with it.
+4. **Heat:** −100 kW, because it leaves.
+5. **Power:** Ẇ = 5115 − 75 − 100 = **4940 kW**.
+
+**What do you see?** Speed and heat loss together change the result by only 3.4%. For a first estimate you may leave them out.
+
+**Check the units:** m²/s² = J/kg. So 180² − 50² = 29 900 m²/s², and half of it is about 15 kJ/kg. This is small compared with 1023 kJ/kg. ✓
+
+For more, read about [steady flow](https://pressbooks.bccampus.ca/thermo1/chapter/5-2-steady-flow-and-transient-flow/) and [steady-flow devices](https://pressbooks.bccampus.ca/thermo1/chapter/5-5-application-of-the-mass-and-energy-conservation-equations-in-steady-flow-devices/) in Introduction to Engineering Thermodynamics.
