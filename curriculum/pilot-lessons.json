@@ -15298,6 +15298,739 @@
           "edge.490"
         ]
       }
+    },
+    {
+      "id": "E07-03",
+      "title": "Gears and gear trains",
+      "prerequisites": [
+        "E07-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "gear.law",
+        "gear.involute",
+        "gear.module",
+        "gear.contact-ratio",
+        "gear.train",
+        "gear.planetary"
+      ],
+      "revisited_concepts": [
+        "mechanism.mobility"
+      ],
+      "source_ids": [
+        "tntech-gears",
+        "arizona-mechanisms",
+        "sommer-mobility"
+      ],
+      "outcomes": [
+        {
+          "id": "E07-03.ratio",
+          "action": "Find speeds and torques in a gear train.",
+          "level": "apply",
+          "evidence_task": "Find speed and torque behind two stages.",
+          "concept_ids": [
+            "gear.law",
+            "gear.train"
+          ]
+        },
+        {
+          "id": "E07-03.teeth",
+          "action": "Explain the tooth form, module, contact ratio and tooth forces.",
+          "level": "explain",
+          "evidence_task": "Explain why involute gears forgive a wrong distance.",
+          "concept_ids": [
+            "gear.involute",
+            "gear.module",
+            "gear.contact-ratio"
+          ]
+        },
+        {
+          "id": "E07-03.planet",
+          "action": "Calculate a planetary gear from the carrier.",
+          "level": "apply",
+          "evidence_task": "Find the ratio of one planetary gear.",
+          "concept_ids": [
+            "gear.planetary"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Tennessee Tech, ME 3610, Part III; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The strength of teeth against bending and wear, and the geometry of helical and bevel gears are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why is it so easy to ride uphill in a low gear?",
+        "explanation_ref": "src/lessons/e07-03.mdx",
+        "visual_model": "Interactive planetary gear with a changing sun.",
+        "equations_and_assumptions": "ω₁/ω₂ = z₂/z₁. m = d/z. Willis: (ω_s − ω_c)/(ω_r − ω_c) = −z_r/z_s.",
+        "worked_example": "A screwdriver with two planetary stages of 5:1 gives 5 N·m at 480 rev/min.",
+        "exercises": [
+          {
+            "id": "e07-03.exercise.1",
+            "prompt": "A motor (1500 rev/min, 10 N·m) drives gear A with 20 teeth. A meshes with B (60). C (25) sits on the axle of B and meshes with D (100). Find the speed and the torque at D without friction, and its direction.",
+            "hints": [
+              "Two stages.",
+              "60/20 = 3 and 100/25 = 4."
+            ],
+            "solution": "i = 12. Speed 125 rev/min, torque 120 N·m. Two outer pairs turn the direction twice, so D turns like A. Mastery: both ratios, speed, torque and direction.",
+            "outcome_ids": [
+              "E07-03.ratio"
+            ]
+          },
+          {
+            "id": "e07-03.exercise.2",
+            "prompt": "Two gears have a module of 4 mm, 20 and 55 teeth and a pressure angle of 20°. The small one gets 80 N·m. Find the centre distance and both parts of the tooth force. Is the small gear safe from undercut? Note: tan 20° = 0.364.",
+            "hints": [
+              "d = mz.",
+              "F_t = 2T/d."
+            ],
+            "solution": "a = 4 × 75/2 = 150 mm. d₁ = 80 mm, F_t = 160/0.08 = 2000 N, F_r = 728 N. 20 teeth are more than 17, so yes. Mastery: distance, both forces and the check.",
+            "outcome_ids": [
+              "E07-03.teeth"
+            ]
+          },
+          {
+            "id": "e07-03.exercise.3",
+            "prompt": "A planetary gear has a sun with 30 teeth and a ring with 90. (a) Ring fixed, sun 1000 rev/min: how fast is the carrier? (b) Sun fixed, ring 1000 rev/min: how fast is the carrier? How many teeth do the planets have?",
+            "hints": [
+              "Use the formula of Willis.",
+              "z_r/z_s = 3."
+            ],
+            "solution": "(a) 1000/(1 + 3) = 250 rev/min. (b) −ω_c/(1000 − ω_c) = −3 gives ω_c = 750 rev/min. Planets: (90 − 30)/2 = 30 teeth. Mastery: both cases and the planets.",
+            "outcome_ids": [
+              "E07-03.planet"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e07-03.recall.1",
+            "prompt": "How does the ratio follow from the teeth?",
+            "answer": "ω₁/ω₂ = z₂/z₁.",
+            "outcome_ids": [
+              "E07-03.ratio"
+            ]
+          },
+          {
+            "id": "e07-03.recall.2",
+            "prompt": "What does an idler change?",
+            "answer": "Only the direction.",
+            "outcome_ids": [
+              "E07-03.ratio"
+            ]
+          },
+          {
+            "id": "e07-03.recall.3",
+            "prompt": "What is the module?",
+            "answer": "Pitch diameter divided by the number of teeth.",
+            "outcome_ids": [
+              "E07-03.teeth"
+            ]
+          },
+          {
+            "id": "e07-03.recall.4",
+            "prompt": "Why do most gears have involute teeth?",
+            "answer": "The ratio stays constant, even with a small error of the distance.",
+            "outcome_ids": [
+              "E07-03.teeth"
+            ]
+          },
+          {
+            "id": "e07-03.recall.5",
+            "prompt": "What is the trick for planetary gears?",
+            "answer": "Look at them from the carrier.",
+            "outcome_ids": [
+              "E07-03.planet"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how a planetary gear gets its ratio. Mastery: sun, planets, carrier and ring, the view from the carrier, 1 + z_r/z_s, and what changes if another part is held.",
+        "limitations": "Standard teeth, no friction, rigid gears.",
+        "connection_ids": [
+          "edge.491",
+          "edge.492",
+          "edge.493",
+          "edge.494",
+          "edge.495",
+          "edge.496",
+          "edge.497",
+          "edge.498"
+        ]
+      }
+    },
+    {
+      "id": "E07-04",
+      "title": "Cams, followers and motion profiles",
+      "prerequisites": [
+        "E07-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 50,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "cam.program",
+        "cam.follower-motion",
+        "cam.jerk",
+        "cam.pressure-angle"
+      ],
+      "revisited_concepts": [
+        "motion.acceleration",
+        "mechanism.link-joint"
+      ],
+      "source_ids": [
+        "ksu-cams",
+        "physics-motion",
+        "arizona-mechanisms",
+        "sommer-mobility"
+      ],
+      "outcomes": [
+        {
+          "id": "E07-04.program",
+          "action": "Read and plan the program of a cam.",
+          "level": "explain",
+          "evidence_task": "Describe one full turn of a cam.",
+          "concept_ids": [
+            "cam.program"
+          ]
+        },
+        {
+          "id": "E07-04.motion",
+          "action": "Compare motion curves by speed, acceleration and jerk.",
+          "level": "critique",
+          "evidence_task": "Judge which curve fits one machine.",
+          "concept_ids": [
+            "cam.follower-motion",
+            "cam.jerk"
+          ]
+        },
+        {
+          "id": "E07-04.size",
+          "action": "Choose the size of a cam and its spring.",
+          "level": "apply",
+          "evidence_task": "Find the smallest cam for one lift.",
+          "concept_ids": [
+            "cam.pressure-angle"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "King Saud University, ME 363, cam handout; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Drawing the cam outline, cutter paths, polynomial curves and contact stress are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How does an engine know when to open a valve?",
+        "explanation_ref": "src/lessons/e07-04.mdx",
+        "visual_model": "Interactive cam with a changing size.",
+        "equations_and_assumptions": "tan α = (ds/dθ)/(r₀ + s). Cycloidal: v_max = 2hω/β, a_max = 2πhω²/β².",
+        "worked_example": "A lift of 20 mm in 90° at 600 rev/min needs 60 N for 0.3 kg.",
+        "exercises": [
+          {
+            "id": "e07-04.exercise.1",
+            "prompt": "A machine arm must rise by 30 mm in 0.2 s, wait 0.3 s, fall in 0.2 s and wait 0.3 s. Plan the cam: speed in rev/min and the four angles.",
+            "hints": [
+              "One turn is one cycle.",
+              "Angle = share of the time × 360°."
+            ],
+            "solution": "The cycle has 1.0 s, so 60 rev/min. Rise 72°, dwell 108°, return 72°, dwell 108°. Mastery: the speed, four angles and the sum of 360°.",
+            "outcome_ids": [
+              "E07-04.program"
+            ]
+          },
+          {
+            "id": "e07-04.exercise.2",
+            "prompt": "A packing machine runs at 40 rev/min with a heavy arm, an engine cam at 3000 rev/min with a light valve. Someone wants parabolic curves for both, because \"they have the smallest acceleration\". Judge this.",
+            "hints": [
+              "What jumps in the parabolic curve?",
+              "What do jumps do at high speed?"
+            ],
+            "solution": "At 40 rev/min it can work: the forces are small. At 3000 rev/min the jumps of the acceleration make the parts shake. Take a cycloidal or similar curve there, although its peak is 57% higher. Mastery: the right fact, the missing point and two different judgements.",
+            "outcome_ids": [
+              "E07-04.motion"
+            ]
+          },
+          {
+            "id": "e07-04.exercise.3",
+            "prompt": "A roller follower rises by 16 mm in 80° with a cycloidal curve. Find the slope in the middle and the smallest r₀ for α = 30° there. Note: 80° = 1.396 rad, tan 30° = 0.577.",
+            "hints": [
+              "ds/dθ = 2h/β in the middle.",
+              "s = 8 mm there."
+            ],
+            "solution": "ds/dθ = 22.9 mm. r₀ + 8 = 22.9/0.577 = 39.7, so r₀ = 32 mm. The steepest angle comes a little earlier, so take a bit more. Mastery: radians, slope, size and the remark.",
+            "outcome_ids": [
+              "E07-04.size"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e07-04.recall.1",
+            "prompt": "What is a dwell?",
+            "answer": "The follower stands still while the cam turns on.",
+            "outcome_ids": [
+              "E07-04.program"
+            ]
+          },
+          {
+            "id": "e07-04.recall.2",
+            "prompt": "What must a fast cam avoid?",
+            "answer": "Jumps in speed and acceleration.",
+            "outcome_ids": [
+              "E07-04.motion"
+            ]
+          },
+          {
+            "id": "e07-04.recall.3",
+            "prompt": "Which curve starts and ends with zero acceleration?",
+            "answer": "The cycloidal one.",
+            "outcome_ids": [
+              "E07-04.motion"
+            ]
+          },
+          {
+            "id": "e07-04.recall.4",
+            "prompt": "What is the pressure angle?",
+            "answer": "The angle between the push of the cam and the way of the follower.",
+            "outcome_ids": [
+              "E07-04.size"
+            ]
+          },
+          {
+            "id": "e07-04.recall.5",
+            "prompt": "How do you make the pressure angle smaller?",
+            "answer": "With a larger cam or a longer angle for the rise.",
+            "outcome_ids": [
+              "E07-04.size"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you choose a motion curve for a fast cam. Mastery: lift and angle, peak of the acceleration, jumps and jerk, and the force of the spring.",
+        "limitations": "Rigid parts, constant speed of the cam, contact is kept.",
+        "connection_ids": [
+          "edge.499",
+          "edge.500",
+          "edge.501",
+          "edge.502",
+          "edge.503"
+        ]
+      }
+    },
+    {
+      "id": "E07-05",
+      "title": "Balancing and flywheels",
+      "prerequisites": [
+        "E03-05",
+        "P02-05"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "balance.static",
+        "balance.dynamic",
+        "balance.reciprocating",
+        "balance.flywheel"
+      ],
+      "revisited_concepts": [
+        "rotation.moment-of-inertia",
+        "force.couple",
+        "vector.sum"
+      ],
+      "source_ids": [
+        "tikrit-balancing",
+        "nptel-flywheel",
+        "physics-torque",
+        "trig-vectors"
+      ],
+      "outcomes": [
+        {
+          "id": "E07-05.rotor",
+          "action": "Balance a disc and explain two planes for a long rotor.",
+          "level": "apply",
+          "evidence_task": "Find one balancing weight and its place.",
+          "concept_ids": [
+            "balance.static",
+            "balance.dynamic"
+          ]
+        },
+        {
+          "id": "E07-05.piston",
+          "action": "Explain the primary and secondary forces of pistons.",
+          "level": "explain",
+          "evidence_task": "Explain which forces remain in one engine.",
+          "concept_ids": [
+            "balance.reciprocating"
+          ]
+        },
+        {
+          "id": "E07-05.flywheel",
+          "action": "Find the size of a flywheel.",
+          "level": "apply",
+          "evidence_task": "Find the inertia for one press.",
+          "concept_ids": [
+            "balance.flywheel"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Tikrit University, balancing lecture; NPTEL, flywheels; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Balancing machines, V-engines, flexible rotors and the stress in a flywheel are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why do they stick small weights on a car wheel?",
+        "explanation_ref": "src/lessons/e07-05.mdx",
+        "visual_model": "Interactive disc with a movable balancing weight.",
+        "equations_and_assumptions": "Σm·r = 0 and Σm·r·l = 0. ΔE = Iω²C_s.",
+        "worked_example": "20 g and 15 g too much on a fan make 419 N at 3000 rev/min.",
+        "exercises": [
+          {
+            "id": "e07-05.exercise.1",
+            "prompt": "A disc has unbalances of 40 g at 50 mm at 0° and 30 g at 100 mm at 180°. Which weight at 80 mm balances it, and where? How large was the force at 200 rad/s before?",
+            "hints": [
+              "Both lie on one line.",
+              "2000 and 3000 g·mm."
+            ],
+            "solution": "They leave 1000 g·mm at 180°. So 12.5 g at 0°. Force: 0.001 kg·m × 200² = 40 N. Mastery: the difference, the weight, the place and the force.",
+            "outcome_ids": [
+              "E07-05.rotor"
+            ]
+          },
+          {
+            "id": "e07-05.exercise.2",
+            "prompt": "An engine with one cylinder shakes. A friend puts a weight on the crank that cancels the whole primary force. Explain what the engine does now. What would you do?",
+            "hints": [
+              "The weight turns.",
+              "Where does its force point at 90°?"
+            ],
+            "solution": "Up and down it is calm, apart from the secondary part. But now the full force shakes it sideways. Balance about half, or add a second shaft that turns the other way. Mastery: the new force, its direction and one better idea.",
+            "outcome_ids": [
+              "E07-05.piston"
+            ]
+          },
+          {
+            "id": "e07-05.exercise.3",
+            "prompt": "A motor of 1 kW drives a press. Each stroke takes 1.5 s and needs 1500 J, nearly all within 0.15 s. Find ΔE and the inertia for 40 rad/s and C_s = 0.1.",
+            "hints": [
+              "What does the motor give during the 0.15 s?",
+              "ΔE = 1500 − 150."
+            ],
+            "solution": "ΔE = 1350 J. I = 1350/(1600 × 0.1) = 8.4 kg·m². Mastery: the share of the motor, ΔE and I.",
+            "outcome_ids": [
+              "E07-05.flywheel"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e07-05.recall.1",
+            "prompt": "How large is the force of an unbalance?",
+            "answer": "m·r·ω².",
+            "outcome_ids": [
+              "E07-05.rotor"
+            ]
+          },
+          {
+            "id": "e07-05.recall.2",
+            "prompt": "What does dynamic balance need besides Σm·r = 0?",
+            "answer": "Σm·r·l = 0, so no couple.",
+            "outcome_ids": [
+              "E07-05.rotor"
+            ]
+          },
+          {
+            "id": "e07-05.recall.3",
+            "prompt": "How often do primary and secondary forces change per turn?",
+            "answer": "Once and twice.",
+            "outcome_ids": [
+              "E07-05.piston"
+            ]
+          },
+          {
+            "id": "e07-05.recall.4",
+            "prompt": "What is C_s?",
+            "answer": "The change of the speed divided by the mean speed.",
+            "outcome_ids": [
+              "E07-05.flywheel"
+            ]
+          },
+          {
+            "id": "e07-05.recall.5",
+            "prompt": "Why put a flywheel on a fast shaft?",
+            "answer": "ω stands squared, so it can be small.",
+            "outcome_ids": [
+              "E07-05.flywheel"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a car wheel gets weights on both sides. Mastery: m·r·ω², static balance, the couple, two planes, and why it matters more at high speed.",
+        "limitations": "Rigid rotor, small change of the speed, rod longer than three cranks.",
+        "connection_ids": [
+          "edge.504",
+          "edge.505",
+          "edge.506",
+          "edge.507",
+          "edge.508",
+          "edge.509",
+          "edge.510",
+          "edge.519"
+        ]
+      }
+    },
+    {
+      "id": "E07-06",
+      "title": "Mechanical vibration and isolation",
+      "prerequisites": [
+        "P02-06",
+        "M03-09"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "vibration.damping-ratio",
+        "vibration.decrement",
+        "vibration.magnification",
+        "vibration.transmissibility",
+        "vibration.critical-speed"
+      ],
+      "revisited_concepts": [
+        "ode.damping-cases",
+        "oscillation.resonance",
+        "oscillation.period"
+      ],
+      "source_ids": [
+        "calc3-second-order",
+        "fiu-forced-vibration",
+        "physics-oscillations"
+      ],
+      "outcomes": [
+        {
+          "id": "E07-06.free",
+          "action": "Find the natural frequency and the damping ratio.",
+          "level": "apply",
+          "evidence_task": "Find ζ from two measured peaks.",
+          "concept_ids": [
+            "vibration.damping-ratio",
+            "vibration.decrement"
+          ]
+        },
+        {
+          "id": "E07-06.forced",
+          "action": "Explain the answer of a machine to a shaking force.",
+          "level": "explain",
+          "evidence_task": "Explain the three ranges of the frequency ratio.",
+          "concept_ids": [
+            "vibration.magnification"
+          ]
+        },
+        {
+          "id": "E07-06.isolate",
+          "action": "Choose springs that isolate, and find a critical speed.",
+          "level": "apply",
+          "evidence_task": "Find the springs for one machine.",
+          "concept_ids": [
+            "vibration.transmissibility",
+            "vibration.critical-speed"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Florida International University, EML 4220, chapter 3; OpenStax University Physics Volume 1, chapter 15; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Several degrees of freedom, vibration absorbers and sudden loads are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a washing machine walk through the bathroom?",
+        "explanation_ref": "src/lessons/e07-06.mdx",
+        "visual_model": "Interactive curve of the transmissibility with a changing speed.",
+        "equations_and_assumptions": "ζ = b/(2√(km)), M = 1/√((1 − r²)² + (2ζr)²), isolation for r > √2.",
+        "worked_example": "A fan of 100 kg at 1200 rev/min needs springs with 144 kN/m in total.",
+        "exercises": [
+          {
+            "id": "e07-06.exercise.1",
+            "prompt": "A machine swings after a hit. The first peak has 8 mm, the peak 5 swings later 1 mm. The swings take 0.25 s each. Find δ, ζ and the natural frequency. Note: ln 8 = 2.08.",
+            "hints": [
+              "δ = (1/n)·ln(x₁/x₁₊ₙ).",
+              "ζ ≈ δ/2π."
+            ],
+            "solution": "δ = 2.08/5 = 0.416, ζ = 0.066, f = 4 Hz (ω = 25 rad/s; the damping changes it by only 0.2%). Mastery: δ over 5 swings, ζ and f.",
+            "outcome_ids": [
+              "E07-06.free"
+            ]
+          },
+          {
+            "id": "e07-06.exercise.2",
+            "prompt": "A pump has a natural frequency of 20 Hz and ζ = 0.1. Describe its answer to a constant shaking force at 2 Hz, 20 Hz and 100 Hz. What would twice the damping change at each of them?",
+            "hints": [
+              "r = 0.1, 1 and 5.",
+              "What decides in each range?"
+            ],
+            "solution": "2 Hz: M ≈ 1, the spring decides. 20 Hz: M = 5. 100 Hz: M ≈ 0.04, the mass decides. Twice the damping changes only the middle one, to 2.5. Mastery: three values with the reason.",
+            "outcome_ids": [
+              "E07-06.forced"
+            ]
+          },
+          {
+            "id": "e07-06.exercise.3",
+            "prompt": "A shaft with a disc sags by 0.1 mm. Find its critical speed in rev/min. The machine should run at 1500 or at 6000 rev/min. Is this safe? (Keep at least 20% away.) Note: √98 100 = 313.",
+            "hints": [
+              "ω = √(g/δ).",
+              "313 rad/s in rev/min."
+            ],
+            "solution": "313 × 60/2π = 2990 rev/min. Both are far enough away. At 6000 it must pass the critical speed quickly at the start. Mastery: ω, the conversion, both judgements and the remark.",
+            "outcome_ids": [
+              "E07-06.isolate"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e07-06.recall.1",
+            "prompt": "What is the damping ratio?",
+            "answer": "The damping divided by the critical damping.",
+            "outcome_ids": [
+              "E07-06.free"
+            ]
+          },
+          {
+            "id": "e07-06.recall.2",
+            "prompt": "How large is δ for weak damping?",
+            "answer": "About 2πζ.",
+            "outcome_ids": [
+              "E07-06.free"
+            ]
+          },
+          {
+            "id": "e07-06.recall.3",
+            "prompt": "How large is the magnification at resonance?",
+            "answer": "1/(2ζ).",
+            "outcome_ids": [
+              "E07-06.forced"
+            ]
+          },
+          {
+            "id": "e07-06.recall.4",
+            "prompt": "When do springs isolate?",
+            "answer": "For ω/ω_n above √2.",
+            "outcome_ids": [
+              "E07-06.isolate"
+            ]
+          },
+          {
+            "id": "e07-06.recall.5",
+            "prompt": "How do you find the critical speed from the sag?",
+            "answer": "ω = √(g/δ).",
+            "outcome_ids": [
+              "E07-06.isolate"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you stop a machine from shaking the floor. Mastery: natural frequency, r above √2, soft springs, the sag, and the passage through resonance.",
+        "limitations": "One mass, linear spring and damper, steady motion.",
+        "connection_ids": [
+          "edge.511",
+          "edge.512",
+          "edge.513",
+          "edge.514",
+          "edge.515",
+          "edge.516",
+          "edge.517",
+          "edge.518",
+          "edge.519"
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,90 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why do they stick small weights on a car wheel?
+
+A wheel is never perfectly even. A few grams too much on one side pull outwards, turn after turn. At high speed, the steering wheel shakes.
+
+A mass m at the distance r from the axle needs the force
+
+<Math tex={String.raw`F=mr\omega^2`} display={true}/>
+
+to stay on its circle. The axle must give this force, and its direction turns with the wheel. **Twice the speed gives four times the force.**
+
+<Ask id="E07-05.q01" />
+
+### How do you balance a disc?
+
+The forces are arrows. Their sum must be zero. ω² is the same for all masses, so you can leave it out:
+
+<Math tex={String.raw`\sum m\,\vec r=0`} display={true}/>
+
+This is **static balance**: the centre of mass lies on the axle. The test is easy. Put the wheel on a level axle. If it always stops with the same side down, it is out of balance.
+
+<Ask id="E07-05.q02" />
+
+<Explore id="E07-05" />
+
+### Is this enough for a long rotor?
+
+No. Take two equal masses on opposite sides, but at **different ends** of a long shaft. The forces cancel. But they form a **couple** that wants to tilt the shaft, and it turns with it. You notice it only when it runs.
+
+So a long rotor needs a second condition, with the distance l along the shaft:
+
+<Math tex={String.raw`\sum m\,\vec r=0\quad\text{and}\quad\sum m\,\vec r\,l=0`} display={true}/>
+
+This is **dynamic balance**. For it you need **two planes** for the weights. A thin disc needs only one.
+
+<Ask id="E07-05.q03" />
+
+### And a piston?
+
+A piston goes up and down. Its force has one direction, but it changes all the time. From the acceleration of the slider-crank you get two parts:
+
+<Math tex={String.raw`F\approx mr\omega^2\cos\theta+mr\omega^2\frac{\cos2\theta}n`} display={true}/>
+
+- The **primary force** changes once per turn.
+- The **secondary force** changes twice per turn and is smaller by the factor n = l/r.
+
+A weight on the crank turns. It can cancel the up and down part, but it creates a new force sideways. So a single cylinder is only **partly** balanced, often by about half.
+
+**Several cylinders help each other.** In a normal engine with four cylinders in line, the primary forces cancel. The secondary ones all add up: this is the hum at higher speed. With six in line, both cancel.
+
+<Ask id="E07-05.q04" />
+
+### What does a flywheel do?
+
+An engine pushes in bursts, but the machine needs an even torque. A **flywheel** stores the energy of the push and gives it back in between. It is a bank account for energy.
+
+The **coefficient of fluctuation** tells how much the speed changes:
+
+<Math tex={String.raw`C_s=\frac{\omega_\text{max}-\omega_\text{min}}{\omega_\text{mean}}\qquad\Delta E=I\omega^2C_s`} display={true}/>
+
+ΔE is the largest swing in energy during one cycle. You read it from the diagram of the torque against the angle: it is an **area** between the torque and its mean.
+
+- A generator needs about 0.003 or so, a pump 0.03 and a stone crusher 0.2 is fine.
+- **A fast flywheel can be small**, because ω stands squared. So put it on the fast shaft.
+
+**Do not mix up** a flywheel with a governor. The flywheel smooths the speed within one cycle. A governor changes the fuel when the load changes for longer.
+
+<Ask id="E07-05.q05" />
+
+### Worked engineering example
+
+**Part 1.** A fan disc carries 20 g too much at 150 mm on the right, and 15 g too much at 200 mm at the top. Which weight at 250 mm balances it, and where?
+
+1. **m·r:** right 3000 g·mm, top 3000 g·mm.
+2. **Sum:** √(3000² + 3000²) = 4243 g·mm, at 45° between right and top.
+3. **Weight:** 4243/250 = **17 g**, on the opposite side, at 225°.
+
+**Without it:** at 3000 rev/min, the force is 0.004243 × 314² = **419 N**. This is the weight of 43 kg, from a few grams!
+
+**Part 2.** A press takes 3 kJ out of its flywheel at each stroke. The mean speed is 300 rev/min, and C_s must stay below 0.05.
+
+1. ω = 31.4 rad/s, ω² = 987.
+2. I = ΔE/(ω²C_s) = 3000/(987 × 0.05) = **61 kg·m²**.
+
+At 600 rev/min, a quarter of it would do: 15 kg·m².
+
+For more, see the notes on [flywheels](https://archive.nptel.ac.in/content/storage2/courses/112101096/Mod%206/Lec1/6.1_5.html) of NPTEL.

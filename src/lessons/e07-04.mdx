@@ -1,0 +1,93 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How does an engine know when to open a valve?
+
+It has a shaft with egg-shaped discs. When the egg turns, its nose lifts the valve. Such a disc is a **cam**, and the part that it moves is the **follower**. The form of the disc is a stored program: every angle has its own lift.
+
+<Ask id="E07-04.q01" />
+
+### What does a program look like?
+
+Over one turn, the follower can do three things:
+
+- **rise** by the lift h, while the cam turns by the angle β,
+- **dwell**: it stands still, and the cam is a piece of a circle there,
+- **return**.
+
+You choose the start and the end. **The art is what happens in between.**
+
+### Why not simply go up at a constant speed?
+
+Then the follower must jump from zero to full speed in no time. The acceleration would be infinite. In reality you get a hard knock, noise and wear.
+
+So look at the **acceleration**, because the force is mass times acceleration. And look at its change, the **jerk**. A sudden change in the force makes the parts shake.
+
+<Ask id="E07-04.q02" />
+
+| Motion | Largest speed | Largest acceleration | Problem |
+| --- | --- | --- | --- |
+| constant speed | 1 | infinite | knock at both ends |
+| parabolic | 2 | 4 | sudden change at the ends and in the middle |
+| harmonic | 1.57 | 4.93 | sudden change at the ends, if a dwell follows |
+| cycloidal | 2 | 6.28 | none, it starts and ends at zero |
+
+Multiply the speeds by hω/β and the accelerations by hω²/β², with β in radians.
+
+**Read the table with care.** The parabolic motion has the smallest peak, but the cycloidal one runs more smoothly at high speed. **The size of the peak is not everything. Jumps matter as well.**
+
+<Ask id="E07-04.q03" />
+
+The basic rule for fast cams: speed and acceleration must have **no jumps** over the whole turn, and the jerk must stay finite.
+
+<Math tex={String.raw`s=h\left(\frac\theta\beta-\frac1{2\pi}\sin\frac{2\pi\theta}\beta\right)\qquad\text{(cycloidal)}`} display={true}/>
+
+### Which way does the cam push?
+
+The cam pushes at a right angle to its surface. The follower can move only in its guide. The angle between the two is the **pressure angle** α. A large α means that the follower is pushed sideways. It bends and jams in its guide.
+
+For a follower with a roller that runs in line with the axle:
+
+<Math tex={String.raw`\tan\alpha=\frac{ds/d\theta}{r_0+s}`} display={true}/>
+
+r₀ is the smallest distance of the roller centre from the axle. Usually, α should stay below about 30°.
+
+What helps?
+
+- **A larger cam.** The same lift is then spread over a longer way.
+- **More angle** β for the rise.
+- Moving the guide a little to the side. This helps the rise.
+
+<Explore id="E07-04" />
+
+<Ask id="E07-04.q04" />
+
+### What holds the follower on the cam?
+
+A spring, or a groove with two sides. The dangerous moment is the second half of the rise. The follower slows down there, and its inertia wants to **lift it off**. The spring must give more than m·a. The need grows with ω², so at too high a speed the valves of an engine begin to **float**.
+
+<Ask id="E07-04.q05" />
+
+### Which followers are there?
+
+- **Knife edge:** simple, but wears fast.
+- **Roller:** little friction. The usual choice.
+- **Flat face:** no pressure angle problem, but the cam must not be hollow anywhere.
+
+### Worked engineering example
+
+A cam at 600 rev/min lifts a follower of 0.3 kg by 20 mm within 90°. Compare harmonic and cycloidal motion. Which r₀ keeps α below 30° in the middle of a cycloidal rise?
+
+1. **Angles in radians:** β = π/2 = 1.571. ω = 62.8 rad/s.
+2. **Units:** hω/β = 0.02 × 62.8/1.571 = 0.8 m/s. hω²/β² = 0.02 × (62.8/1.571)² = 32 m/s².
+3. **Harmonic:** 4.93 × 32 = 158 m/s², so 47 N.
+4. **Cycloidal:** 6.28 × 32 = 201 m/s², so **60 N**. The spring must give more than this.
+5. **Middle of the rise:** ds/dθ = 2h/β = 25.5 mm, s = 10 mm.
+6. **Size:** r₀ + 10 ≥ 25.5/tan 30° = 44 mm, so **r₀ ≥ 34 mm**.
+
+The steepest angle lies a little before the middle, so take some more, about 36 mm.
+
+**What if the machine runs at 1200 rev/min?** All forces get four times as large: 240 N.
+
+For more, see the [handout on cams](https://faculty.ksu.edu.sa/sites/default/files/me_363_cam_handout.pdf) of King Saud University.

@@ -807,6 +807,40 @@ function pistonCrank(d){
  return {svg,label:'A piston in a cylinder, driven by a crank with a rod. A curve shows the speed of the piston over one turn.',rows:[['Way from the top',num(m.x*1000,1)+' mm'],['Speed',num(Math.abs(m.v)<.005?0:m.v,1)+' m/s'],['Acceleration',num(m.a,0)+' m/s²']],text:d===0||d===360?'Top: the piston stands still, but its acceleration is at its largest.':d===180?'Bottom: it stands still again, with half the acceleration of the top.':Math.abs(m.v)>16?'Close to its greatest speed: hardly any acceleration here.':m.v*m.a>0?'The piston gets faster.':'The piston gets slower.'};
 }
 
+function planetGear(zs){
+ const zr=72,zp=(zr-zs)/2,i=1+zr/zs,cx=230,cy=138,k=1.55,rr=zr*k,rs=zs*k,rp=zp*k,rc=rs+rp;let svg='';
+ const teeth=(x,y,r,z,o)=>{let d='';for(let j=0;j<z;j++){const a=(j+o)*2*Math.PI/z;d+=`M${(x+(r-3)*Math.cos(a)).toFixed(1)} ${(y+(r-3)*Math.sin(a)).toFixed(1)}L${(x+(r+3)*Math.cos(a)).toFixed(1)} ${(y+(r+3)*Math.sin(a)).toFixed(1)}`}return `<path d="${d}" stroke="var(--ink)" stroke-width="2.5"/>`};
+ svg+=`<circle cx="${cx}" cy="${cy}" r="${rr+9}" fill="var(--muted)" fill-opacity=".35" stroke="var(--ink)" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${rr}" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`+teeth(cx,cy,rr,zr,.5);
+ for(let j=0;j<3;j++){const a=-Math.PI/2+j*2*Math.PI/3,x=cx+rc*Math.cos(a),y=cy+rc*Math.sin(a);svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rp.toFixed(1)}" fill="var(--accent)" fill-opacity=".35" stroke="var(--ink)" stroke-width="2"/>`+teeth(x,y,rp,zp,0)}
+ for(let j=0;j<3;j++){const a=-Math.PI/2+j*2*Math.PI/3,b=a+2*Math.PI/3;svg+=line(cx+rc*Math.cos(a),cy+rc*Math.sin(a),cx+rc*Math.cos(b),cy+rc*Math.sin(b),'var(--ink)',5)}
+ svg+=`<circle cx="${cx}" cy="${cy}" r="${rs.toFixed(1)}" fill="var(--warm)" stroke="var(--ink)" stroke-width="2"/>`+teeth(cx,cy,rs,zs,0)+text(4,30,'ring: fixed','start')+text(4,130,'red: sun','start')+text(4,150,'blue: planets','start')+text(4,170,'triangle:','start')+text(4,186,'carrier','start');
+ return {svg,label:'A small sun gear in the middle, three planets around it on a carrier, and a fixed ring with inner teeth.',rows:[['Teeth of a planet',String(zp)],['Ratio, sun to carrier',num(i,2)+' : 1'],['Carrier at 3000 rev/min of the sun',num(3000/i,0)+' rev/min']],text:zs===12?'A tiny sun gives the largest ratio.':zs<30?'A larger sun: the ratio falls.':'With a large sun, the ratio comes close to 3, and the planets get small.'};
+}
+
+function camSize(r0){
+ const h=20,B=Math.PI/2,lift=d=>{const f=x=>h*(x-Math.sin(2*Math.PI*x)/2/Math.PI);return d<=90?f(d/90):d<=180?h:d<=270?f((270-d)/90):0},al=d=>Math.atan(h/B*(1-Math.cos(4*d*Math.PI/180))/(r0+lift(d)))*180/Math.PI;let top=0,at=0;for(let d=0;d<=90;d+=.1)if(al(d)>top){top=al(d);at=d}
+ const cx=105,cy=170,q=[];for(let d=0;d<360;d+=3){const r=r0+lift(d)-8,a=(at-d-90)*Math.PI/180;q.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}
+ const ry=cy-r0-lift(at),X=d=>245+d*2.05,Y=a=>215-a*2.6,p=[];for(let d=0;d<=90;d+=2)p.push([X(d),Y(al(d))]);
+ let svg=`<path d="${path(q)}Z" fill="var(--accent)" fill-opacity=".35" stroke="var(--ink)" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="5" fill="var(--ink)"/>`+line(cx,ry,cx,ry-50,'var(--ink)',7)+`<circle cx="${cx}" cy="${ry.toFixed(1)}" r="8" fill="var(--warm)" stroke="var(--ink)" stroke-width="3"/>`+text(cx+16,ry-28,'follower','start');
+ svg+=line(245,215,440,215,'var(--ink)',2.5)+line(245,215,245,45,'var(--ink)',2.5)+line(245,Y(30),440,Y(30),'var(--muted)',2,'stroke-dasharray="6 5"')+`<path d="${path(p)}" fill="none" stroke="var(--warm)" stroke-width="4"/><circle cx="${X(at).toFixed(1)}" cy="${Y(top).toFixed(1)}" r="7" fill="var(--warm)"/>`+text(250,36,'pressure angle','start')+text(436,Y(30)-8,'30°','end')+text(342,240,'rise: 0 to 90°');
+ return {svg,label:'A cam with a roller follower, and a curve of the pressure angle during the rise with a limit at 30 degrees.',rows:[['Lift','20 mm in 90°'],['Largest pressure angle',num(top,1)+'°'],['It comes at a cam angle of',num(at,0)+'°']],text:top>45?'Far too small: the cam pushes more to the side than up.':top>30?'Too small: the follower can jam in its guide.':'The angle stays below 30°. The price is a larger cam.'};
+}
+
+function balanceDisc(d){
+ const t=d*Math.PI/180,W=20*Math.SQRT2,x=20+W*Math.cos(t),y=20+W*Math.sin(t),s=Math.hypot(x,y),f=s<1e-6?0:s,F=f/1000*.1*(1000*Math.PI/30)**2,cx=150,cy=138,R=92;
+ const at=(m,a,c)=>`<circle cx="${(cx+R*Math.cos(a)).toFixed(1)}" cy="${(cy-R*Math.sin(a)).toFixed(1)}" r="${(5+m*.32).toFixed(1)}" fill="${c}" stroke="var(--ink)" stroke-width="3"/>`;
+ let svg=`<circle cx="${cx}" cy="${cy}" r="112" fill="var(--accent)" fill-opacity=".18" stroke="var(--ink)" stroke-width="4"/>`+at(20,0,'var(--muted)')+at(20,Math.PI/2,'var(--muted)')+at(W,t,'var(--accent)');
+ if(f>.5)svg+=arrow(cx,cy,cx+x/s*(14+f*1.5),cy-y/s*(14+f*1.5),'var(--warm)',6);svg+=`<circle cx="${cx}" cy="${cy}" r="7" fill="var(--ink)"/>`+text(290,70,'grey: 20 g too much','start')+text(290,96,'blue: your 28 g','start')+text(290,122,'red: what remains','start');
+ return {svg,label:'A disc with two heavy spots, one on the right and one at the top. A third weight can be moved around the rim. An arrow shows the remaining unbalance.',rows:[['Remaining m·r',num(f*100,0)+' g·mm'],['Force at 1000 rev/min',num(F,1)+' N'],['At 3000 rev/min',num(F*9,0)+' N']],text:f===0?'Balanced: all three arrows cancel.':f<16?'Close. The rest is small, but it grows with the square of the speed.':f>45?'Worse than before: your weight helps the heavy spots.':'Still out of balance. Move the weight opposite the arrow.'};
+}
+
+function isolator(v){
+ const r=v/10,z=.1,N=q=>(1-q*q)**2+(2*z*q)**2,Tr=q=>Math.sqrt((1+(2*z*q)**2)/N(q)),Mg=q=>1/Math.sqrt(N(q)),X=q=>190+q*62,Y=t=>215-Math.min(t,5.3)*30,p=[];for(let q=0;q<=4.001;q+=.04)p.push([X(q),Y(Tr(q))]);const T=Tr(r);
+ let svg=line(190,215,442,215,'var(--ink)',2.5)+line(190,215,190,45,'var(--ink)',2.5)+line(190,Y(1),442,Y(1),'var(--muted)',2,'stroke-dasharray="6 5"')+`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="${X(r).toFixed(1)}" cy="${Y(T).toFixed(1)}" r="7" fill="var(--warm)"/>`+text(198,40,'force on the floor','start')+text(438,Y(1)-8,'as without springs','end')+text(X(1),234,'1')+text(X(2),234,'2')+text(X(3),234,'3')+text(316,260,'speed / natural frequency');
+ svg+=`<rect x="40" y="70" width="100" height="60" fill="var(--muted)" fill-opacity=".4" stroke="var(--ink)" stroke-width="4"/><circle cx="90" cy="100" r="18" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="98" cy="92" r="5" fill="var(--warm)"/>`;for(const x of [58,122]){const s=[];for(let j=0;j<=8;j++)s.push([x+(j===0||j===8?0:j%2?8:-8),130+j*6.5]);svg+=`<path d="${path(s)}" fill="none" stroke="var(--accent)" stroke-width="4"/>`}svg+=line(20,184,160,184,'var(--ink)',5)+arrow(90,190,90,196+Math.min(T,5)*11,'var(--warm)',6);
+ return {svg,label:'A machine on springs and a curve of the force on the floor. The curve has a high peak at the natural frequency and falls below one at higher speed.',rows:[['Force on the floor',num(T,2)+' × the shaking force'],['Magnification',num(Mg(r),2)],['Damping ratio','0.1']],text:r<.5?'Slow: the springs pass on the whole force.':r<.8?'The springs already make it worse.':r<1.3?'Near resonance the springs make it much worse.':r<1.4?'Still worse than without springs.':r<1.5?'The limit at √2: the springs neither help nor harm.':'Now the springs isolate. Softer springs move you further to the right.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -885,6 +919,10 @@ export const figures={
  'M03-09':{title:'Set the damper',control:'Damping b',min:0,max:8,step:.5,start:1,unit:'N·s/m',draw:damper},
  'P02-06':{title:'Fit waves on a guitar string',control:'Number of half waves',min:1,max:6,step:1,start:1,unit:'',draw:stringModes},
  'E07-01':{title:'Make the crank longer',control:'Length of the crank',min:20,max:65,step:5,start:20,unit:'mm',draw:fourBar},
- 'E07-02':{title:'Turn an engine at 3000 rev/min',control:'Crank angle from the top',min:0,max:360,step:15,start:45,unit:'°',draw:pistonCrank}
+ 'E07-02':{title:'Turn an engine at 3000 rev/min',control:'Crank angle from the top',min:0,max:360,step:15,start:45,unit:'°',draw:pistonCrank},
+ 'E07-03':{title:'Change the sun of a planetary gear',control:'Teeth of the sun',min:12,max:36,step:6,start:24,unit:'',draw:planetGear},
+ 'E07-04':{title:'Make a cam larger',control:'Smallest radius r₀',min:20,max:60,step:5,start:25,unit:'mm',draw:camSize},
+ 'E07-05':{title:'Balance a disc',control:'Place of your weight',min:0,max:345,step:15,start:120,unit:'°',draw:balanceDisc},
+ 'E07-06':{title:'Speed up a machine on springs',control:'Speed / natural frequency (tenths)',min:0,max:40,step:1,start:5,unit:'',draw:isolator}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

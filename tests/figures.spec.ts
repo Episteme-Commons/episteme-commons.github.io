@@ -77,7 +77,11 @@ const figures=[
  ['m03-09','1','4','the fastest return without swinging'],
  ['p02-06','1','3','a shorter wave and a higher tone'],
  ['e07-01','20','60','the motor jams before a full turn'],
- ['e07-02','45','0','its acceleration is at its largest']
+ ['e07-02','45','0','its acceleration is at its largest'],
+ ['e07-03','24','36','the planets get small'],
+ ['e07-04','25','50','The price is a larger cam'],
+ ['e07-05','120','225','all three arrows cancel'],
+ ['e07-06','5','30','Now the springs isolate']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

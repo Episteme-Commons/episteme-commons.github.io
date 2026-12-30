@@ -1,0 +1,88 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why is it so easy to ride uphill in a low gear?
+
+A motor turns fast and has little torque. A wheel needs the opposite. Gears change one into the other: **less speed, more torque**. The power stays the same, apart from some friction.
+
+<Ask id="E07-03.q01" />
+
+### What must a pair of teeth do?
+
+Two gears act like two smooth wheels that roll on each other without slipping. These wheels are the **pitch circles**. Both rims have the same speed, so
+
+<Math tex={String.raw`\frac{\omega_1}{\omega_2}=\frac{d_2}{d_1}=\frac{z_2}{z_1}`} display={true}/>
+
+z is the number of teeth. The ratio must stay the same **at every moment**, not only on average. Otherwise the gears shake. This is the **law of gearing**.
+
+Most teeth have the form of an **involute**: the curve that the end of a string draws when you unwind it from a circle. Two involutes always push along one straight line. So the ratio stays constant, **even if the axles are a little too far apart**.
+
+<Ask id="E07-03.q02" />
+
+### Which numbers describe a gear?
+
+- **Module** m = d/z, in millimetres. It is the size of the teeth. **Only gears with the same module fit together.**
+- **Pressure angle** φ, usually 20°. It is the direction in which the teeth push.
+- **Centre distance** a = m(z₁ + z₂)/2 for two outer gears.
+
+The force on a tooth has two parts. The part along the rim does the work, the other one only pushes the axles apart:
+
+<Math tex={String.raw`F_t=\frac{2T}{d}\qquad F_r=F_t\tan\varphi`} display={true}/>
+
+<Ask id="E07-03.q03" />
+
+**Contact ratio.** Before one pair of teeth lets go, the next pair must already touch. On average, at least 1.2 pairs should be in contact.
+
+**Too few teeth?** Then the tip of the large gear digs into the foot of the small one. This is **interference**. A cutter with straight teeth takes this material away and makes the tooth weak (**undercut**). For φ = 20° and normal teeth, you are safe with about 17 teeth.
+
+### What do several gears do?
+
+- **Simple train:** one gear on each axle. The gears in between are **idlers**. They change the direction, but not the ratio.
+- **Compound train:** two gears sit on one axle. The ratios multiply. This gives large ratios in little space.
+
+<Math tex={String.raw`i=\frac{\omega_\text{in}}{\omega_\text{out}}=\frac{\text{product of driven teeth}}{\text{product of driving teeth}}`} display={true}/>
+
+One pair should not go far above 10:1. Better take two stages.
+
+<Ask id="E07-03.q04" />
+
+### How does a planetary gear work?
+
+Here some axles move. The **planets** sit on a **carrier** and run around the **sun**, inside a **ring** with teeth on its inner side.
+
+The trick: sit on the carrier. Seen from there, all axles stand still, and the normal rule holds. This gives the **formula of Willis**:
+
+<Math tex={String.raw`\frac{\omega_s-\omega_c}{\omega_r-\omega_c}=-\frac{z_r}{z_s}`} display={true}/>
+
+The minus sign says that sun and ring turn in opposite directions, seen from the carrier. If you hold the ring, ω_r = 0 and you get
+
+<Math tex={String.raw`\frac{\omega_s}{\omega_c}=1+\frac{z_r}{z_s}`} display={true}/>
+
+<Explore id="E07-03" />
+
+<Ask id="E07-03.q05" />
+
+Several planets share the load. That is why such a gear is small and strong. You find it in wheel hubs, screwdrivers and automatic gearboxes.
+
+### Which other gears are there?
+
+| Type | Good for |
+| --- | --- |
+| **Helical** | quiet running; but it pushes along the axle |
+| **Bevel** | axles that cross |
+| **Worm** | a large ratio in one step; it slides, so it gets warm and loses power. Many cannot be driven backwards. |
+
+### Worked engineering example
+
+A screwdriver motor gives 0.2 N·m at 12 000 rev/min. A planetary stage has a sun with 12 teeth and a fixed ring with 48. Two such stages follow each other. Find the speed and the torque at the bit. The planets must fit: how many teeth do they have? Ignore friction.
+
+1. **One stage:** 1 + 48/12 = 5.
+2. **Two stages:** 5 × 5 = 25.
+3. **Speed:** 12 000/25 = **480 rev/min**.
+4. **Torque:** the power stays the same, so 0.2 × 25 = **5 N·m**.
+5. **Planets:** the ring must hold the sun and two planets: 48 = 12 + 2z, so z = **18**.
+
+**Check:** the power before is 0.2 × 1257 rad/s = 251 W. After: 5 × 50.3 rad/s = 251 W. Good.
+
+For more, see the [notes on gears](https://sites.tntech.edu/scanfield/wp-content/uploads/sites/59/2017/01/ME3610_Part-III-Gears.pdf) of Tennessee Tech.
