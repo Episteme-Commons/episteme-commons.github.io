@@ -1,0 +1,68 @@
+---
+minutes: 60
+goals:
+  - Build a control chart from data and read both signals.
+  - Find Cp, Cpk and the share of bad parts.
+  - Find how likely a lot passes a sampling plan.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A chart for measured values
+
+You rarely know σ. So take it from the samples. The **range** R is the largest minus the smallest value of one sample. The mean of all ranges is R̄.
+
+<Math tex={String.raw`\text{means: }\bar{\bar x}\pm A_2\bar R\qquad\text{ranges: }D_3\bar R\ \text{to}\ D_4\bar R`} display={true}/>
+
+| n | A₂ | D₃ | D₄ | d₂ |
+| --- | --- | --- | --- | --- |
+| 2 | 1.880 | 0 | 3.267 | 1.128 |
+| 3 | 1.023 | 0 | 2.575 | 1.693 |
+| 4 | 0.729 | 0 | 2.282 | 2.059 |
+| 5 | 0.577 | 0 | 2.115 | 2.326 |
+
+The factors come from the normal law: σ = R̄/d₂, and A₂ = 3/(d₂·√n).
+
+**Example 1.** Samples of 5, grand mean 40.00 mm, R̄ = 0.50 mm. Limits for the means: 40 ± 0.577 × 0.5 = 39.71 and 40.29 mm. Upper limit for the ranges: 2.115 × 0.5 = 1.06 mm.
+
+<Ask id="E08-08.q31" />
+
+<Diagram draw="chart" args={{v:'10.2 9.7 10.4 9.9 10.1 10.6 10.3 10.7 10.2 10.5 10.4 10.6 10.3',cl:'10',ucl:'11',lcl:'9',on:'1',xl:'sample',yl:'mean in mm'}} caption="No point is outside. But from sample 5 on, all points lie above the centre. Sample 12 is the eighth one: alarm." />
+
+**Read the range chart first.** If the ranges are not steady, the limits for the means are wrong, too.
+
+### Charts for counts
+
+| You count | Example | Law | Limits |
+| --- | --- | --- | --- |
+| bad parts among n (p chart) | 6 of 100 | binomial | p ± 3√(p(1 − p)/n) |
+| faults per piece (c chart) | 9 pores | Poisson | c ± 3√c |
+
+**Example 2.** On average 9 pores per casting: 9 ± 3 × 3, so 0 to 18. A lower limit below 0 becomes 0.
+
+### Capability in numbers
+
+**Example 3.** Tolerance 24.8 to 25.2 mm, mean 25.08 mm, σ = 0.04 mm.
+
+1. Cp = 0.4/0.24 = 1.67.
+2. Nearest limit: 25.2 − 25.08 = 0.12 mm = 3σ. Cpk = 1.0.
+3. Bad parts: 0.135% above the limit, almost none below.
+
+<Ask id="E08-08.q32" />
+
+<Diagram draw="bell" args={{m:'25.08',s:'0.04',lo:'24.8',hi:'25.2',side:'out',show:'1',xl:'diameter in mm'}} caption="The process is narrow enough, but it stands too far to the right. Move it by 0.08 mm." />
+
+| Cp = Cpk | 0.67 | 1.00 | 1.33 | 1.67 |
+| --- | --- | --- | --- | --- |
+| bad parts per million | 45 500 | 2700 | 64 | 0.6 |
+
+### How good is a sampling plan?
+
+A plan (n, c): test n parts, accept with up to c bad ones. Draw the chance to accept against the share p of bad parts. This is the **operating characteristic** (OC curve).
+
+**Example 4.** n = 50, c = 1, p = 2%. Mean number: 1. By Poisson, P = e<sup>−1</sup>(1 + 1) = 74%.
+
+<Ask id="E08-08.q33" />
+
+<Diagram draw="plot" args={{f:'100*(1-x/100)^20.0 / 100*(1-x/100)^80.0',names:'20 tested / 80 tested',xmin:'0',xmax:'16',ymin:'0',ymax:'100',xl:'bad parts in the lot, in %',yl:'accepted, in %'}} caption="Both plans allow no bad part. The larger sample separates good from bad lots much better." />

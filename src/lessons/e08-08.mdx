@@ -1,0 +1,67 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Is this only chance?
+
+No two parts are equal. The question is: does the process scatter **as always**, or has something changed?
+
+<Ask id="E08-08.q01" />
+
+- **Usual scatter:** many small causes. Nobody can switch them off quickly. Leave the machine alone.
+- **Special cause:** a broken tool, a new material, a wrong setting. Find it and remove it.
+
+A **control chart** helps you to decide. Take a small sample each hour. Draw its mean. The limits lie three standard errors from the centre:
+
+<Math tex={String.raw`\text{limits}=\mu\pm 3\,\frac{\sigma}{\sqrt n}`} display={true}/>
+
+<Ask id="E08-08.q02" />
+
+Two signals tell you to act:
+
+1. **One point outside** the limits. Chance does this only about 3 times in 1000.
+2. **Eight points in a row on one side** of the centre. The mean has moved.
+
+### Is the process good enough?
+
+"In control" only means: it is steady. A steady process can steadily make bad parts. So compare it with the **tolerance**, that is, with what the customer allows.
+
+<Ask id="E08-08.q03" />
+
+Almost all parts of a bell curve lie within ±3σ. So a process is about 6σ wide:
+
+<Math tex={String.raw`C_p=\frac{\text{tolerance}}{6\sigma}`} display={true}/>
+
+<Ask id="E08-08.q04" />
+
+Cp does not see where the mean is. **Cpk** does. It takes the distance to the **nearest** limit:
+
+<Math tex={String.raw`C_{pk}=\frac{\text{distance to the nearest limit}}{3\sigma}`} display={true}/>
+
+<Explore id="E08-08" />
+
+Many firms want at least 1.33. If Cpk is much smaller than Cp, just move the mean. This is cheap.
+
+### May this delivery come in?
+
+You cannot test all parts, above all if the test destroys them. Take a random sample. A **sampling plan** says: test n parts, accept with up to c bad ones.
+
+<Ask id="E08-08.q05" />
+
+By bad luck, a good lot can be sent back (**producer's risk**) or a bad lot can pass (**consumer's risk**).
+
+But testing does not make quality. Better: find the causes. A **Pareto diagram** sorts them by size. Start with the highest bar.
+
+### Worked engineering example
+
+A shaft must have 20 ± 0.3 mm. The process has the mean 20.1 mm and σ = 0.08 mm.
+
+1. **Tolerance:** 20.3 − 19.7 = 0.6 mm.
+2. **Cp** = 0.6/(6 × 0.08) = **1.25**.
+3. **Nearest limit:** 20.3. The distance is 0.2 mm.
+4. **Cpk** = 0.2/(3 × 0.08) = **0.83**. This is bad.
+5. **Cure:** move the mean to 20.0 mm. Then Cpk = Cp = 1.25.
+
+**Control limits** for the means of 4 shafts, after the move: 20.0 ± 3 × 0.08/√4 = 20.0 ± 0.12 mm. Do not mix them up with the tolerance of ±0.3 mm!
+
+For more, read the NIST pages on [control charts](https://itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm) and [process capability](https://itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm).

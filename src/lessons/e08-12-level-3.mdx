@@ -1,0 +1,76 @@
+---
+minutes: 65
+goals:
+  - Solve k out of n, cold reserve and mixed systems.
+  - Use a changing failure rate and the Weibull law.
+  - Find costs, risks and the best interval of maintenance.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### k out of n
+
+At least k of n equal parts must work. Use the binomial law.
+
+**Example 1.** 2 of 3 with R = 0.9: 3 × 0.9² × 0.1 + 0.9³ = 0.243 + 0.729 = **0.972**.
+
+<Ask id="E08-12.q44" />
+
+### Warm or cold reserve?
+
+Both parts have the constant rate λ.
+
+| System | R(t) | Mean life |
+| --- | --- | --- |
+| one part | e<sup>−λt</sup> | 1/λ |
+| two in a row | e<sup>−2λt</sup> | 0.5/λ |
+| two side by side, both run | 2e<sup>−λt</sup> − e<sup>−2λt</sup> | 1.5/λ |
+| cold reserve, perfect switch | e<sup>−λt</sup>(1 + λt) | 2/λ |
+
+Why 1.5? Two parts run, so the first failure comes after 1/(2λ). Then one part runs for another 1/λ.
+
+<Diagram draw="plot" args={{f:'exp(0-x) / 2*exp(0-x)-exp(0-2*x) / exp(0-x)*(1+x)',names:'one / side by side / cold reserve',xmin:'0',xmax:'4',ymin:'0',ymax:'1',xl:'time in mean lives of one part',yl:'reliability'}} caption="A reserve helps most for short times. Later, all three curves come close together." />
+
+### Reserve for parts or for the whole?
+
+Two parts A and B in a row, all with 0.9.
+
+- **Double the whole row:** 1 − (1 − 0.81)² = 0.964.
+- **Double each part:** (1 − 0.1²)² = 0.980.
+
+A reserve near the parts is better, if switching is perfect.
+
+### A failure rate that changes
+
+The failure rate h(t) is the chance to fail in the next short time, **for a part that still works**.
+
+<Math tex={String.raw`R(t)=\exp\!\left(-\int_0^t h\,dt\right)`} display={true}/>
+
+**Weibull law:** R = exp(−(t/η)<sup>β</sup>).
+
+| β | Failure rate | Type |
+| --- | --- | --- |
+| below 1 | falls | early failures |
+| 1 | constant | chance |
+| above 1 | grows | wear |
+
+At t = η, R is always 37%, for each β.
+
+**Example 2.** η = 2000 h, β = 2. A part has survived 1000 h. How likely does it survive 500 h more? R(1500)/R(1000) = e<sup>−0.5625</sup>/e<sup>−0.25</sup> = e<sup>−0.3125</sup> = 73%. A new part: e<sup>−0.0625</sup> = 94%. So replacement helps here.
+
+<Ask id="E08-12.q45" />
+
+### When to act, in money
+
+**Example 3.** A planned change costs 200 €, a sudden failure 1500 €. 10% fail before the planned change. Mean cost per change: 0.9 × 200 + 0.1 × 1500 = 330 €.
+
+A shorter interval has fewer failures, but more changes. The best interval lies between both.
+
+**Checks for a hidden fault:** each check costs C. A hidden fault costs c per hour, and faults come with the rate λ. The cost per hour is C/T + λ·c·T/2. The lowest point is
+
+<Math tex={String.raw`T=\sqrt{\frac{2C}{\lambda c}}`} display={true}/>
+
+This is the same formula as for the best order quantity.
+
+**FMEA:** list each possible failure. Risk number = severity × occurrence × detection. Start with the largest number, but always look at a high severity as well.

@@ -21,6 +21,8 @@ const prev=pilotLessons[index-1],next=pilotLessons[index+1];
 const edges=relationships.filter(e=>lesson.introduced_concepts.includes(e.from)||lesson.introduced_concepts.includes(e.to));
 const reviewRecord=JSON.stringify(lesson.review).match(/docs\/([\w-]+\.md)/)?.[1]??(lesson.id==='F00-03'?'G5_F00-03_REVIEW.md':lesson.id==='F00-01'?'G4_F00-01_REVIEW.md':'G6_PILOT_REVIEW.md');
 const videos={
+ 'E08-08':['H6St9mCKWuA','Process capability: Cp, Cpk, Pp and Ppk','CQE Academy'],
+ 'E08-10':['M4K6HYLHREQ','Linear programming','patrickJMT'],
  'M04-07':['0oc49DyA3hU','Hypothesis testing and the null hypothesis, clearly explained','StatQuest with Josh Starmer'],
  'M04-08':['nk2CQITm_eo','Linear regression, clearly explained','StatQuest with Josh Starmer'],
  'M04-04':['HZGCoVF3YvM','Bayes theorem, the geometry of changing beliefs','3Blue1Brown'],

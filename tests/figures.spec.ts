@@ -102,7 +102,10 @@ const figures=[
  ['m04-05','10','30','The highest bar stands at 3'],
  ['m04-06','1','16','narrower only slowly'],
  ['m04-07','9','36','The promise lies outside'],
- ['m04-08','0.3','1.1','This is the best line']
+ ['m04-08','0.3','1.1','This is the best line'],
+ ['e08-08','0.05','0.2','one limit is too near'],
+ ['e08-10','90','180','touches only one corner'],
+ ['e08-12','1','3','the reserve gets better']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

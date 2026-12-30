@@ -4,6 +4,7 @@ import {barPlan,pistonPlan,planetPlan,camAt,rotorPlan,shakeAt} from '../src/lib/
 import {fitPlan,mouldPlan,rollPlan,diePlan,pressPlan,cupPlan,chipPlan,forcePlan,lathePlan} from '../src/lib/make.mjs';
 import {rowsPlan,timesPlan,spinPlan as eigenPlan} from '../src/lib/matrix.mjs';
 import {below,twoPlan,barsPlan,bellPlan,areaPlan,testPlan,manyPlan,cloudPlan} from '../src/lib/chance.mjs';
+import {chartPlan,regionPlan,netPlan,tablePlan,blocksPlan,updownPlan} from '../src/lib/ops.mjs';
 import {seamPlan,spotPlan,erodePlan,printPlan,sinePlan,roughPlan,wiresPlan,stockPlan,jobsPlan,linePlan,cashPlan} from '../src/lib/shop.mjs';
 import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/lib/parts.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
@@ -444,4 +445,24 @@ test('The range of a mean and the best line match independent counts',()=>{
  for(let k=4;k<=100;k++){const r=rows('M04-07',k);let v=0;for(let i=0;i<k;i++)v+=100/k/k;assert.ok(Math.abs(n(r['Half-width'])-1.96*Math.sqrt(v))<.0051);assert.ok(Math.abs(n(r.From)+n(r.To)-408)<.011)}
  // The five points again, with the line written as height at 0 plus slope.
  const P=[[1,2],[2,3],[3,5],[4,6],[5,6]],S=b=>P.reduce((t,[x,y])=>t+(y-(4.4-3*b)-b*x)**2,0);for(let b=0;b<=20;b++){assert.ok(Math.abs(n(rows('M04-08',b/10)['Sum of all squares'])-S(b/10))<.0051);assert.ok(S(b/10)>=S(1.1)-1e-12)}
+});
+test('Moved process, best plan and spare pumps match independent counts',()=>{
+ const n=x=>Number(x.replace('−','-').split(' ')[0]);
+ for(let i=0;i<=8;i++){const m=i*.05,r=rows('E08-08',m);let good=0;const N=40000,phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);for(let k=0;k<N;k++)good+=phi((-.4+(k+.5)*.8/N-m)/.1)*.8/N/.1;assert.ok(Math.abs(n(r['Bad parts per million'])-1e6*(1-good))<1.5);assert.ok(Math.abs(n(r.Cpk)-(.4-m)/.3)<.0051)}
+ // Try every plan with whole numbers.
+ let best=0;for(let x=0;x<=80;x++)for(let y=0;y<=100;y++)if(2*x+y<=100&&x+y<=80)best=Math.max(best,3*x+2*y);assert.equal(best,180);assert.equal(rows('E08-10',190)['Plans with this profit'],'none');assert.match(rows('E08-10',180)['Plans with this profit'],/20 chairs, 60 tables/);
+ // Go through all states of the pumps.
+ for(let k=1;k<=6;k++){let all=0,one=0;for(let s=0;s<2**k;s++){let p=1,w=0;for(let i=0;i<k;i++){const on=s>>i&1;p*=on?.8:.2;w+=on}if(w===k)all+=p;if(w)one+=p}const r=rows('E08-12',k);assert.ok(Math.abs(n(r['All must work'])-100*all)<.051);assert.ok(Math.abs(n(r['One is enough'])-100*one)<.00051)}
+});
+test('operations figures: limits, best plans, networks, tables and blocks agree with direct search',()=>{
+ const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`);
+ assert.equal(chartPlan({v:'10 10.4 9.8 11.2 10',cl:10,ucl:11,lcl:9}).first,3);assert.equal(chartPlan({v:'9.9 10.1 10.2 10.1 10.3 10.4 10.1 10.2 10.3 9.9',cl:10,ucl:11,lcl:9}).first,8);assert.equal(chartPlan({v:'10.1 9.9 10.2',cl:10,ucl:11,lcl:9}).first,-1);
+ // Search a fine grid of plans.
+ for(const [rows,obj,least] of [['2 1 100 / 1 1 80 / 1 0 40','3 2',0],['1 2 14 / 3 1 15','4 3',0],['1 1 10 > / 1 3 18 >','2 3',1]]){const p=regionPlan({rows,obj,xmax:80,ymax:100,least}),[f,g]=obj.split(' ').map(Number);let b=least?1e9:0;for(let x=0;x<=80;x+=.1)for(let y=0;y<=100;y+=.1)if(p.R.every(([q,r,c])=>q*x+r*y<=c+1e-6))b=least?Math.min(b,f*x+g*y):Math.max(b,f*x+g*y);near(p.z,b,.02)}
+ // The longest of all paths, by trying each one.
+ {const acts='A 3 - / B 4 A / C 2 A / D 5 B / E 6 B,C / F 2 D,E',p=netPlan({acts}),long=k=>p.M[k].d+Math.max(0,...p.M[k].pre.map(long));near(p.end,Math.max(...p.A.map(x=>long(x.k))));assert.deepEqual(p.crit,['A','B','E','F']);near(p.M.D.float,1);near(p.M.C.float,2);near(p.M.C.free,2)}
+ near(tablePlan({m:'4 2 8 / 5 3 6 / 7 4 1',ship:'1 1 25 / 1 2 5 / 2 2 40 / 3 3 20'}).cost,250);
+ // All states of four blocks.
+ {const r=[.9,.8,.7,.95];let s=0;for(let m=0;m<16;m++){const w=r.map((_,i)=>m>>i&1);if(w[0]&&(w[1]||w[2])&&w[3])s+=r.reduce((p,x,i)=>p*(w[i]?x:1-x),1)}near(blocksPlan({b:'A 0.9 / B 0.8 + C 0.7 / D 0.95'}).all,s)}
+ {const p=updownPlan({t:'400 20 300 40 500 30'});near(p.mtbf,400);near(p.mttr,30);near(p.avail,1200/1290)}
 });

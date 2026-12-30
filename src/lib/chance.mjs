@@ -58,20 +58,21 @@ const chancesScene=a=>{const p=barsPlan(a),steps=[];
  if(a.sd)steps.push({say:`Mean of the squared distances from ${say(p.m,4)}: ${say(p.v,4)}. Its root is the standard deviation, ${say(p.sd,3)}.`,draw:u=>chances(a,{spread:u}).svg});
  return {size:[372,222],label:chances(a).label,follow:'Let the bars grow',load:u=>chances(a,{grow:u}).svg,steps:steps.length?steps:[{say:a.go??'All bars together make 1.',draw:u=>chances(a,{grow:u}).svg}]}};
 
-// ---- A bell curve. m, s: mean and standard deviation; lo, hi: limits; n: the mean of n values, a narrower curve.
+// ---- A bell curve. m, s: mean and standard deviation; lo, hi: limits; n: the mean of n values, a narrower curve. side=out colours both ends outside the limits.
 export const bellPlan=({m,s,lo,hi,n:N})=>{const M=num(m),S=num(s),se=S/Math.sqrt(num(N??1)),zl=lo===undefined?-Infinity:(num(lo)-M)/se,zh=hi===undefined?Infinity:(num(hi)-M)/se;return {M,S,se,zl,zh,share:below(zh)-below(zl)}};
 function bell(a,{fill=1,nar=1,cut}={}){
- const p=bellPlan(a),N=a.n!==undefined,s=N?lerp(p.S,p.se,nar):p.S,W=N?3.3*p.S:3.6*p.S,X=x=>180+(x-p.M)/W*150,top=N?Math.min(118,60*p.S/s):112,Y=(x,sd,h)=>164-h*hill(x,p.M,sd),curve=(sd,h,c,w,e)=>pathOf(Array.from({length:121},(_,i)=>{const x=p.M+W*(i/60-1);return [X(x),Y(x,sd,h)]}),c,w,e);let o='';
+ const p=bellPlan(a),N=a.n!==undefined,s=N?lerp(p.S,p.se,nar):p.S,out=a.side==='out',W=N?3.3*p.S:Math.max(3.6*p.S,...(out?[a.lo,a.hi].map(v=>1.08*Math.abs(num(v)-p.M)):[])),X=x=>180+(x-p.M)/W*150,top=N?Math.min(118,60*p.S/s):112,Y=(x,sd,h)=>164-h*hill(x,p.M,sd),curve=(sd,h,c,w,e)=>pathOf(Array.from({length:121},(_,i)=>{const x=p.M+W*(i/60-1);return [X(x),Y(x,sd,h)]}),c,w,e);let o='';
  const lo=cut!==undefined&&a.side!=='right'?-W:Math.max(-W,p.zl===-Infinity?-W:num(a.lo)-p.M),hi=cut!==undefined?(a.side==='right'?W:cut-p.M):Math.min(W,p.zh===Infinity?W:num(a.hi)-p.M),from=cut!==undefined&&a.side==='right'?cut-p.M:lo;
- if(fill>0&&hi>from){const e=lerp(from,hi,fill);o+=`<path d="M${n(X(p.M+from))} 164${Array.from({length:61},(_,i)=>{const x=p.M+lerp(from,e,i/60);return `L${n(X(x))} ${n(Y(x,s,top))}`}).join('')}L${n(X(p.M+e))} 164Z" fill="${WARM}" fill-opacity=".5"/>`}
+ const paint=(from,e)=>{o+=`<path d="M${n(X(p.M+from))} 164${Array.from({length:61},(_,i)=>{const x=p.M+lerp(from,e,i/60);return `L${n(X(x))} ${n(Y(x,s,top))}`}).join('')}L${n(X(p.M+e))} 164Z" fill="${WARM}" fill-opacity=".5"/>`};
+ if(out&&fill>0){paint(-W,lerp(-W,num(a.lo)-p.M,fill));paint(lerp(W,num(a.hi)-p.M,fill),W)}else if(fill>0&&hi>from)paint(from,lerp(from,hi,fill));
  if(N)o+=curve(p.S,60,MUTED,2,dash);o+=curve(s,top,BLUE,3)+line(26,164,334,164,INK,2.5);
  const lab=(x,c=INK)=>line(X(x),160,X(x),169,c,2)+text(X(x),183,say(x,6),'middle',c);const L=[a.lo,a.hi].filter(v=>v!==undefined).map(num).filter(v=>Math.abs(v-p.M)<=W);
- for(const x of [p.M,...(N?[]:[p.M-2*p.S,p.M-p.S,p.M+p.S,p.M+2*p.S])])if(!L.some(l=>Math.abs(X(l)-X(x))<44))o+=lab(x);else if(x===p.M&&!L.includes(x))o+=line(X(x),164-top-4,X(x),164,MUTED,1.5,dash)+text(X(x),164-top-10,say(x,6));for(const l of L)o+=line(X(l),Math.min(Y(l,s,top),150)-8,X(l),164,WARM,2)+lab(l,WARM);
+ for(const x of [p.M,...(N||out?[]:[p.M-2*p.S,p.M-p.S,p.M+p.S,p.M+2*p.S])])if(!L.some(l=>Math.abs(X(l)-X(x))<44))o+=lab(x);else if(x===p.M&&!L.includes(x))o+=line(X(x),164-top-4,X(x),164,MUTED,1.5,dash)+text(X(x),164-top-10,say(x,6));for(const l of L)o+=line(X(l),Math.min(Y(l,s,top),150)-8,X(l),164,WARM,2)+lab(l,WARM);
  return {svg:o+text(334,204,a.xl??'value','end'),size:[360,212],label:'A bell curve. The coloured area is a chance',X,back:x=>p.M+(x-180)/150*W};
 }
 const bellScene=a=>{const p=bellPlan(a),steps=[],z=[['lower',p.zl,a.lo],['upper',p.zh,a.hi]].filter(t=>Number.isFinite(t[1]));
  if(a.n!==undefined)steps.push({say:`The mean of ${a.n} values scatters less: ${say(p.S,4)}/√${a.n} = ${say(p.se,3)}. The curve gets narrow.`,draw:u=>bell(a,{fill:0,nar:u}).svg});
- if(z.length){steps.push({say:z.map(([,v,x])=>`${say(num(x),6)} lies ${say(Math.abs(v),3)} standard deviations ${v<0?'below':'above'} the mean, so z = ${say(v,3)}.`).join(' '),draw:u=>bell(a,{fill:0}).svg+(u>0?'':'')});steps.push({say:a.go??`The coloured area is ${pc(p.share)} of the whole.`,draw:u=>bell(a,{fill:u}).svg})}
+ if(z.length){steps.push({say:z.map(([,v,x])=>`${say(num(x),6)} lies ${say(Math.abs(v),3)} standard deviations ${v<0?'below':'above'} the mean, so z = ${say(v,3)}.`).join(' '),draw:u=>bell(a,{fill:0}).svg+(u>0?'':'')});steps.push({say:a.go??`The coloured area is ${pc(a.side==='out'?1-p.share:p.share)} of the whole.`,draw:u=>bell(a,{fill:u}).svg})}
  return {size:[360,212],label:bell(a).label,steps:steps.length?steps:[{say:a.go??'Most values lie near the middle.',draw:u=>bell(a,{fill:u}).svg}]}};
 
 // ---- Any density y = f(x) with the area between lo and hi.

@@ -1,5 +1,6 @@
 // Interactive lesson figures. Each draw() returns the picture and its caption,
 // so the server can render the starting state and the browser can redraw it.
+import {below} from './questions.mjs';
 const num=(x,d=2)=>String(Number(x.toFixed(d))).replace('-','−');
 const line=(x1,y1,x2,y2,c='var(--line)',w=1,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
 const text=(x,y,t,anchor='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" ${extra}>${t}</text>`;
@@ -994,6 +995,27 @@ function bestLine(s){
  return {svg,label:'Five points, a line, and a square at each point.',rows:[['Sum of all squares',num(sum,2)],['Line','y = '+num(4.4-3*s,2)+' + '+num(s,1)+'·x']],text:Math.abs(s-1.1)<.01?'This is the best line. No other slope has smaller squares.':s<1.1?'The line is too flat. Make it steeper.':'The line is too steep. Make it flatter.'};
 }
 
+function shiftedProcess(m){
+ const X=v=>230+v*340,s=.1,cpk=(.4-m)/.3,bad=1-below((.4-m)/s)+below((-.4-m)/s),Y=v=>200-130*Math.exp(-((v-m)**2)/2/s/s),P=[];for(let i=-60;i<=60;i++){const v=m+i*.0066;if(X(v)>20&&X(v)<440)P.push([X(v),Y(v)])}
+ const T=[];for(let i=0;i<=30;i++){const v=.4+i*.0075;T.push([X(v),Y(v)])}
+ let svg=`<path d="${path([[X(.4),200],...T,[X(.625),200]])}Z" fill="var(--warm)" fill-opacity=".45"/>`+line(20,200,440,200,'var(--ink)',3)+`<path d="${path(P)}" fill="none" stroke="var(--accent)" stroke-width="5"/>`;
+ for(const v of [-.4,.4])svg+=line(X(v),44,X(v),200,'var(--warm)',4)+text(X(v),32,(v<0?'−':'+')+'0.4 mm')+text(X(v),222,'limit');svg+=line(X(0),190,X(0),208,'var(--ink)',2)+text(X(0),222,'middle');
+ return {svg,label:'A bell curve between two tolerance limits.',rows:[['Cp','1.33'],['Cpk',num(cpk,2)],['Bad parts per million',num(bad*1e6,0)]],text:m===0?'The process stands in the middle. Cp and Cpk are equal.':cpk>=1?'The mean has moved. Cp is still 1.33, but Cpk falls.':cpk>0?'Now one limit is too near. More than 1 of 1000 parts is bad.':'One half of all parts is bad, although the scatter is still small.'};
+}
+
+function bestPlan(z){
+ const X=v=>70+v*3.6,Y=v=>205-v*1.75,ok=z<=180;let svg=`<path d="${path([[X(0),Y(0)],[X(50),Y(0)],[X(20),Y(60)],[X(0),Y(80)]])}Z" fill="var(--accent)" fill-opacity=".2"/>`+line(X(0),Y(0),X(100),Y(0),'var(--ink)',3)+line(X(0),Y(0),X(0),Y(104),'var(--ink)',3)+line(X(50),Y(0),X(0),Y(100),'var(--accent)',3)+line(X(80),Y(0),X(0),Y(80),'var(--accent)',3);
+ if(z>0)svg+=line(X(z/3).toFixed(1),Y(0),X(0),Y(z/2).toFixed(1),'var(--warm)',5,'stroke-dasharray="8 5"');if(z===180)svg+=`<circle cx="${X(20)}" cy="${Y(60)}" r="9" fill="var(--warm)"/>`;
+ for(const v of [20,40,60,80])svg+=text(X(v),226,String(v))+text(62,Y(v)+6,String(v),'end');svg+=text(X(100),246,'chairs','end')+text(X(0)+8,22,'tables','start');
+ return {svg,label:'Allowed plans for chairs and tables, and a line on which the profit is the same.',rows:[['Profit',num(z,0)+' €'],['Plans with this profit',ok?z===180?'one: 20 chairs, 60 tables':'many':'none']],text:z<180?'The line still crosses the allowed plans. You can earn more.':z===180?'The line touches only one corner. This is the best plan.':'The line has left the region. This profit is not possible.'};
+}
+
+function spareParts(n){
+ const row=.8**n,side=1-.2**n;let svg='';for(const [i,[t,v,c]] of [['all must work',row,'--warm'],['one is enough',side,'--accent']].entries()){const y=62+i*84;svg+=text(30,y-10,t,'start')+`<rect x="30" y="${y}" width="340" height="34" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="30" y="${y}" width="${(340*v).toFixed(1)}" height="34" fill="var(${c})" fill-opacity=".6"/>`+text(382,y+23,num(v*100,v>.99?2:1)+' %','start')}
+ for(let k=0;k<n;k++)svg+=`<rect x="${30+k*40}" y="206" width="30" height="24" rx="4" fill="var(--accent)" fill-opacity=".25" stroke="var(--ink)" stroke-width="2"/>`;
+ return {svg,label:'Two bars: a system that needs all pumps, and one that needs only one pump.',rows:[['All must work',num(row*100,1)+' %'],['One is enough',num(side*100,3)+' %']],text:n===1?'One pump: both systems are the same.':n<5?'The same pumps, but the row gets worse and the reserve gets better.':'On paper, more reserves look perfect. A shared cable or a shared mistake still stops them all.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1097,6 +1119,9 @@ export const figures={
  'M04-05':{title:'Bad parts in a box of 10',control:'Chance of a bad part',min:2,max:50,step:2,start:10,unit:' %',draw:badParts},
  'M04-06':{title:'The mean of many values',control:'Number of values',min:1,max:50,step:1,start:1,unit:'',draw:narrowMean},
  'M04-07':{title:'What does a mean of 204 N tell you?',control:'Number of tested springs',min:4,max:100,step:1,start:9,unit:'',draw:meanRange},
- 'M04-08':{title:'Find the best line',control:'Slope of the line',min:0,max:2,step:.1,start:.3,unit:'',draw:bestLine}
+ 'M04-08':{title:'Find the best line',control:'Slope of the line',min:0,max:2,step:.1,start:.3,unit:'',draw:bestLine},
+ 'E08-08':{title:'The mean moves away',control:'Distance of the mean from the middle',min:0,max:.4,step:.05,start:.05,unit:'mm',draw:shiftedProcess},
+ 'E08-10':{title:'How much can you earn?',control:'Profit you want',min:0,max:240,step:10,start:90,unit:'€',draw:bestPlan},
+ 'E08-12':{title:'More pumps: better or worse?',control:'Number of pumps, each one works with 80%',min:1,max:6,step:1,start:1,unit:'',draw:spareParts}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

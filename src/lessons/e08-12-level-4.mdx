@@ -1,0 +1,74 @@
+---
+minutes: 55
+goals:
+  - See when a reserve is worth nothing.
+  - Say what an MTBF means and what it does not.
+  - Learn from failures without fooling yourself.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Common causes
+
+Two pumps with q = 0.001 each: both fail with one in a million, on paper. In real life, some failures hit both: flood, fire, wrong oil, the same mistake in service.
+
+Let β be the share of failures with a common cause:
+
+<Math tex={String.raw`q_{\text{both}}\approx q^2+\beta q`} display={true}/>
+
+**Example.** β = 5%: 0.000001 + 0.00005. The common cause is **50 times** as large as the rest. A third equal pump changes almost nothing.
+
+<Ask id="E08-12.q56" />
+
+What helps: different places (**separation**), different types (**diversity**), different power supplies, different people for the service. This is why nuclear plants have pumps with electric motors and others with steam or diesel drive.
+
+### Hidden failures
+
+A valve that waits for years can be broken without a sign. If it is tested each T hours, it is broken for half of an interval on average:
+
+<Math tex={String.raw`q\approx\frac{\lambda T}{2}`} display={true}/>
+
+Test more often? Each test also wears the valve, and a test can leave it in the wrong position. So there is a best interval.
+
+<Ask id="E08-12.q57" />
+
+### Two ways to fail
+
+A safety system can fail to act, or act without a reason.
+
+| Vote | Misses a real alarm | False alarm |
+| --- | --- | --- |
+| 1 of 2 | q² | 2q |
+| 2 of 2 | 2q | q² |
+| 2 of 3 | 3q² | 3q² |
+
+"2 of 3" is good on both sides. And you can test one channel while the others watch.
+
+### What an MTBF does not say
+
+- It is **not** the life. An MTBF of 100 years can come from 1000 parts that ran for a month each.
+- The exponential law has **no memory**. Real parts wear.
+- Only 37% reach the mean life if the rate is constant.
+- Two suppliers may count different things as "a failure". Ask for the conditions: temperature, load, on and off.
+
+**A falling rate can be a mixture.** Some parts are weak from the start. They die first, and the rest looks better and better. No single part has improved.
+
+### Learn from failures
+
+1. **Survivors mislead.** You see only what came back. Ask what is missing.
+2. **Quiet time is weak proof.** A fault with a mean time of 24 months stays away for 6 months with 78%, also without a repair.
+3. **"Human error" is a start, not an end.** Why was the mistake easy to make?
+4. **Barriers must be independent.** Two signatures of people who trust each other are one barrier.
+
+**How do you improve?** Change the design first. If this is not possible, add a guard. Then an alarm. Then a rule. The last ones are the weakest.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Two diesel engines have 0.98 each. Is the emergency power 0.9996 reliable?
+2. When does replacing an old part make a plant less reliable?
+3. Explain "2 of 3" with the two kinds of failure.
+4. A supplier promises an MTBF of 50 000 h. What do you ask?
+5. How would you choose the test interval of a safety valve?

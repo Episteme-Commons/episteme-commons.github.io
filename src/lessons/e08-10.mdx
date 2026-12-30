@@ -1,0 +1,67 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What is the best plan?
+
+You make chairs and tables. You do not have enough wood and time for everything. What do you make?
+
+Write down three things:
+
+- **Unknowns:** x chairs and y tables.
+- **Limits:** what you have.
+- **Goal:** what should be as large (or as small) as possible.
+
+<Ask id="E08-10.q01" />
+
+Example: a chair needs 2 h, a table 1 h, and you have 100 h. A chair needs 1 board, a table 1 board, and you have 80 boards. A chair brings 3 €, a table 2 €.
+
+<Math tex={String.raw`2x+y\le 100,\qquad x+y\le 80,\qquad \text{profit}=3x+2y`} display={true}/>
+
+<Ask id="E08-10.q02" />
+
+Each limit is a line. Inside all lines lie the allowed plans. Now draw the line of all plans with the same profit, and push it outwards.
+
+<Explore id="E08-10" />
+
+The line leaves the region at a **corner**. So you only need to compare the corners. This is a **linear program**.
+
+### How long does a project take?
+
+Some activities can run at the same time. Others must wait.
+
+<Ask id="E08-10.q03" />
+
+Draw each activity as a box, and an arrow to each one that must wait for it. The **longest path** decides. It is the **critical path**.
+
+<Ask id="E08-10.q04" />
+
+Activities beside it have **float**: they can wait a little. If you want to be faster, work on the critical path. All other hurry is useless.
+
+### Who does what?
+
+Jobs, trucks and machines must be shared out. A table shows the cost of each pair.
+
+<Ask id="E08-10.q05" />
+
+Do not simply take the smallest number first. It can force a very expensive pair at the end. Always compare the **sums**.
+
+And if customers wait in a line? If they come with the rate λ and one server can serve μ per hour, the server is busy for the share
+
+<Math tex={String.raw`\rho=\frac{\lambda}{\mu}`} display={true}/>
+
+Even with ρ below 1, there is a queue, since people come by chance. Near ρ = 1, it gets very long.
+
+### Worked engineering example
+
+A small project: A (3 days), then B (4) and C (2) at the same time. D (5) follows B. E (6) needs B and C. F (2) needs D and E.
+
+1. **Forward:** A ends on day 3. B ends on 7, C on 5.
+2. D: 7 to 12. E waits for B: 7 to **13**.
+3. F waits for E: 13 to **15**. The project takes **15 days**.
+4. **Critical path:** A, B, E, F. 3 + 4 + 6 + 2 = 15.
+5. **Float:** D could end on day 13, so it has 1 day. C could end on day 7, so it has 2 days.
+
+**What if** you make E 3 days shorter? Then D is the longest: 3 + 4 + 5 + 2 = 14. You gain only **1 day**, not 3, since another path is critical now.
+
+For more, read [section 3.1 of Applied Finite Mathematics](https://math.libretexts.org/Bookshelves/Applied_Mathematics/Applied_Finite_Mathematics_(Sekhon_and_Bloom)/03:_Linear_Programming_-_A_Geometric_Approach/3.01:_Maximization_Applications) and the chapter on [critical path and float](https://biz.libretexts.org/Bookshelves/Management/Project_Management_from_Simple_to_Complex/08%3A_Project_Time_Management/8.03%3A_Critical_Path_and_Float).

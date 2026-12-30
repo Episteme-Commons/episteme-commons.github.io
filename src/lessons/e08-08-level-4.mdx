@@ -1,0 +1,74 @@
+---
+minutes: 50
+goals:
+  - See when acting makes a process worse.
+  - Question Cpk, six sigma and the gauge.
+  - Decide when to test at all, and find real causes.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The cost of helping too much
+
+A steady process has the error e in each part. A worker corrects each error at once. The next part gets its own new error **minus** the last one:
+
+<Math tex={String.raw`\sigma_{\text{new}}^2=\sigma^2+\sigma^2=2\sigma^2`} display={true}/>
+
+The scatter grows by 41%. This is why a chart has a zone in which you do **nothing**.
+
+<Ask id="E08-08.q58" />
+
+An automatic controller has the same problem. If it answers each noise with full force, it makes the process restless. It must know which part of a deviation will stay.
+
+### What a control chart assumes
+
+- **Independent samples.** A slow furnace gives values that follow each other. The range inside a sample is then too small, and the limits are too narrow.
+- **Rational samples.** Inside a sample, there should be only the scatter that you accept as normal. Do not mix machines in one sample.
+- **Few signals.** Ten charts give ten times as many false alarms.
+
+### What Cpk hides
+
+1. **It is an estimate.** With 20 parts, s has an error of about 16%. Give an interval.
+2. **It needs a normal curve.** Roundness or surface roughness cannot go below 0, and their curve is skew.
+3. **It needs a steady process.** Otherwise the number describes the past only.
+4. **It holds the gauge.** Measured variance = process + gauge.
+
+**Example.** Measured σ = 5 µm, the gauge has 4 µm. True process: √(25 − 16) = 3 µm. More than half of the variance came from the gauge!
+
+**"Six sigma"** promises 3.4 bad parts per million. A normal curve gives this at 4.5σ, not at 6σ. The difference is an agreed long-term drift of 1.5σ. It is a rule of thumb, not a law.
+
+<Ask id="E08-08.q59" />
+
+### Is "inside the limits" good enough?
+
+A part at 19.99 is "good", one at 20.01 is "bad". But they work the same. Taguchi says: the loss grows with the square of the distance from the target.
+
+<Math tex={String.raw`\text{mean loss}=k\left[\sigma^2+(\mu-T)^2\right]`} display={true}/>
+
+So a narrow process in the middle is better than one that fills the tolerance, even if no part is outside.
+
+### Test all or test none?
+
+Testing a part costs k₁. A bad part that slips through costs k₂. The share of bad parts is p, steady and known.
+
+- p > k₁/k₂: test **all**.
+- p &lt; k₁/k₂: test **none**.
+
+A sample between both is never the cheapest one here. Samples are for lots that you do **not** know yet, and for tests that destroy the part.
+
+### From sign to cause
+
+A bearing failed. Why? No oil. Why? The filter was blocked. Why? Nobody changed it. Why? It is not in the plan. **Change the plan**, not only the bearing.
+
+The best repair makes the mistake impossible. The next best shows it at once. A warning sign is the weakest one.
+
+### Interview questions
+
+Answer aloud first.
+
+1. A machine is in control but makes 5% bad parts. Whose job is it to change this?
+2. Why can adjusting after each part double the variance?
+3. Cp = 2, Cpk = 0.5. Draw the process and name the cure.
+4. How would you check a gauge before a capability study?
+5. When is a sampling test useless, and when can you not avoid it?

@@ -1,0 +1,77 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Will the whole system work?
+
+**Reliability** R is the probability that something works for a given time. How do you get from the parts to the system?
+
+<Ask id="E08-12.q01" />
+
+**In a row (series):** all must work. Multiply.
+
+<Math tex={String.raw`R=R_1\cdot R_2\cdot R_3\cdots`} display={true}/>
+
+<Ask id="E08-12.q02" />
+
+The result is always worse than the worst part. A machine with 1000 parts needs very good parts!
+
+**Side by side (parallel):** one is enough. Multiply the **failures**.
+
+<Math tex={String.raw`R=1-(1-R_1)(1-R_2)\cdots`} display={true}/>
+
+<Ask id="E08-12.q03" />
+
+<Explore id="E08-12" />
+
+**Careful:** this holds only if the parts fail independently. Two pumps on one cable are no real reserve.
+
+### How long will it run?
+
+Many products have a failure rate like a **bathtub**:
+
+| Time | Failure rate | Reason |
+| --- | --- | --- |
+| start | high, falls | hidden faults |
+| middle | low, constant | bad luck |
+| end | grows | wear |
+
+For a machine that you repair, two means are important:
+
+- **MTBF:** mean running time between failures.
+- **MTTR:** mean time to repair.
+
+<Ask id="E08-12.q04" />
+
+The **availability** is the share of time in which the machine is ready:
+
+<Math tex={String.raw`A=\frac{\text{MTBF}}{\text{MTBF}+\text{MTTR}}`} display={true}/>
+
+So you can also win with fast repairs: spare parts on the shelf, good access, trained people.
+
+### When do you act?
+
+<Ask id="E08-12.q05" />
+
+| Strategy | Good for |
+| --- | --- |
+| Wait until it fails | cheap parts, harmless failures |
+| Replace at a fixed age | parts that wear out evenly |
+| Watch its condition | expensive or dangerous parts that give a warning |
+
+If the failure rate is constant, early replacement does **not** help. A new part fails just as often.
+
+And after each failure: ask "why?" until you find the first cause. Then change the process, so that it cannot happen again.
+
+### Worked engineering example
+
+A cooling loop needs a power supply (0.98), one of two pumps (0.9 each), and a valve (0.99) for one year. Does it reach 0.95?
+
+1. **Pumps side by side:** 1 − 0.1 × 0.1 = 0.99.
+2. **Row:** 0.98 × 0.99 × 0.99 = **0.960**. Yes, just.
+3. **Weakest stage:** the power supply. With a second one: 1 − 0.02² = 0.9996.
+4. **New result:** 0.9996 × 0.99 × 0.99 = **0.980**. Half of the failures are gone.
+
+**Availability:** a pump runs 900 h between failures, and a repair takes 100 h. A = 900/1000 = 0.9. If a spare pump on the shelf cuts the repair to 20 h, A = 900/920 = 0.978.
+
+For more, read [chapter 8 of the NIST handbook](https://itl.nist.gov/div898/handbook/toolaids/pff/apr.pdf).
