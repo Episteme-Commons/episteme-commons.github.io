@@ -4,6 +4,7 @@ import {pen,esc} from './pen.mjs';
 import {flowDraws} from './flow.mjs';
 import {heatDraws} from './heat.mjs';
 import {mechDraws} from './mech.mjs';
+import {partsDraws} from './parts.mjs';
 import {moveDraws} from './move.mjs';
 import {mathsDraws} from './maths.mjs';
 const {line,arrow,both,curl,twist,box,text,pathOf,n,head,minus,bare,INK,BLUE,WARM,MUTED,dash}=pen;
@@ -436,7 +437,7 @@ const draws={
   const f=Math.min(1,100/((Math.max(...v)-Math.min(...v))*k/2));
   return {svg:`<g transform="translate(${n(180*(1-f))} ${n(120*(1-f))}) scale(${n(f*100)/100})">`+R(v[0],v[2],WARM,3)+R(v[0],v[1],BLUE,2.5)+R(v[1],v[2],BLUE,2.5)+'</g>'+line(20,y,340,y,MUTED,1.5)+text(345,y-8,'σ','end',MUTED)+[[a,la],[b,lb],[c,lc]].map(([q,l])=>{const x=180+(X(+q)-180)*f,i=+q===Math.max(...v)?1:+q===Math.min(...v)?-1:0;return `<circle cx="${n(x)}" cy="${y}" r="4" fill="${INK}"/>`+text(x+(i||1)*7,y+(i?20:-9),l,i<0?'end':'start')}).join(''),size:[360,245],label:'Three Mohr circles'}}
 };
-Object.assign(draws,flowDraws,heatDraws,mechDraws,moveDraws,mathsDraws);
+Object.assign(draws,flowDraws,heatDraws,mechDraws,partsDraws,moveDraws,mathsDraws);
 export const plainDraw=(draw,args)=>draws[draw](args);
 export const drawingNames=Object.keys(draws);
 export function drawing({draw,args={}}){
@@ -445,7 +446,7 @@ export function drawing({draw,args={}}){
  const read=new Set(),d=draws[draw](new Proxy(plain,{get:(o,k)=>{read.add(k);return o[k]}})),lost=Object.keys(args).find(k=>!read.has(k));
  if(lost)throw new Error(`Drawing ${draw} has no option ${lost}`);
  // Drawings that are described by lists of positions name the texts that they show.
- const labels=[...Object.keys(mathsDraws),'plot','film','gate','hull','patch','pipe','jet','steps','beam','vm','section','shaft','parallel','truss','slope','rig','slide'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge','kind','turn','r','rc','ra','rp','t','k','lo','hi','re','eta','x','on','show','from','go','full','h','left','right','unit','ask','iso','ideal','tmin','tmax','smin','smax','cold','hot','Ca','Cb','vmax','pmax','ticks','p','v','in','out','name','W','Q','hot','cold','H','L','QH','QL'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
+ const labels=[...Object.keys(mathsDraws),...Object.keys(partsDraws),'plot','film','gate','hull','patch','pipe','jet','steps','beam','vm','section','shaft','parallel','truss','slope','rig','slide'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge','kind','turn','r','rc','ra','rp','t','k','lo','hi','re','eta','x','on','show','from','go','full','h','left','right','unit','ask','iso','ideal','tmin','tmax','smin','smax','cold','hot','Ca','Cb','vmax','pmax','ticks','p','v','in','out','name','W','Q','hot','cold','H','L','QH','QL'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
  const label=d.label+(labels.length?'. Labels: '+labels.join(', ')+'.':'.');
  return `<svg viewBox="0 0 ${d.size[0]} ${d.size[1]}" role="img" aria-label="${esc(label)}" class="drawing" style="max-width:${d.size[0]*1.15}px">${d.svg}</svg>`;
 }

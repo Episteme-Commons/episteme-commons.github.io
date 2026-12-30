@@ -1,0 +1,96 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why did the first jet airliners break apart?
+
+In 1954, two Comet airliners broke up in the air. The stress in the skin was far below the strength of the metal. But the cabin was pumped up and let down again on every flight, and the stress was much higher at the corners of the openings. **A load that is harmless once can be deadly the thousandth time.**
+
+A designer therefore asks two questions. Does the part survive the largest load once? And does it survive the small loads for ever?
+
+### Will it hold once?
+
+Compare the strength with the stress. Their ratio is the **safety factor**:
+
+<Math tex={String.raw`n=\frac{\text{strength}}{\text{stress}}`} display={true}/>
+
+- **Ductile parts** fail when they yield. Use the yield strength S_y and the stress of von Mises.
+- **Brittle parts** fail when they break. Use the ultimate strength S_ut and the largest tensile stress.
+
+A hole, a groove or a sharp step squeezes the flow of force. The stress there is higher by the **stress concentration factor** K_t:
+
+<Math tex={String.raw`\sigma_\text{max}=K_t\,\sigma_\text{nominal}`} display={true}/>
+
+For one steady load, a ductile part forgives this. The hot spot yields a little and passes the load on. A brittle part cannot do that, so K_t counts in full.
+
+<Ask id="E07-07.q01" />
+
+### How much can it bear for ever?
+
+Bend a polished steel rod to and fro, with the same stress in both directions. For most steels there is a stress below which it does not break, however long you wait: the **endurance limit**. A good first guess is
+
+<Math tex={String.raw`S_e'\approx 0.5\,S_{ut}`} display={true}/>
+
+up to S_ut = 1400 MPa. Aluminium has no such limit. For it, you use the strength at a given number of cycles.
+
+<Ask id="E07-07.q02" />
+
+But your part is not a polished rod. Each difference costs strength, so you multiply with factors below 1:
+
+<Math tex={String.raw`S_e=k_a\,k_b\,k_c\,k_d\,k_e\,S_e'`} display={true}/>
+
+- **k_a, surface:** each scratch is a place where a crack can start. A machined surface gives about 0.8, a forged one far less.
+- **k_b, size:** a thick part has more places for a weak spot.
+- **k_c, load:** 1 for bending, about 0.58 for torsion.
+- **k_d, temperature,** and **k_e, reliability:** the data are mean values. If 99% of the parts must survive, take less.
+
+### Does a notch count in full?
+
+Not quite. Small notches hurt less than K_t says. The **notch sensitivity** q goes from 0 (no effect) to 1 (full effect):
+
+<Math tex={String.raw`K_f=1+q\,(K_t-1)`} display={true}/>
+
+In fatigue, K_f counts **for ductile parts too**. A crack needs only one tiny hot spot.
+
+<Ask id="E07-07.q03" />
+
+### What if there is also a steady load?
+
+Most loads go up and down around a mean value:
+
+<Math tex={String.raw`\sigma_m=\frac{\sigma_\text{max}+\sigma_\text{min}}2\qquad\sigma_a=\frac{\sigma_\text{max}-\sigma_\text{min}}2`} display={true}/>
+
+A steady pull holds the crack open, so the part bears less amplitude. The **Goodman line** joins the two extremes: S_e without a steady load, S_ut without a changing one.
+
+<Math tex={String.raw`\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_{ut}}=\frac1n`} display={true}/>
+
+- The **Soderberg line** uses S_y in place of S_ut. It is the most careful one.
+- The **Gerber curve** is a parabola through the test points. It is the least careful one.
+- A steady **pressure** does no harm. It presses the crack shut. This is why springs and gears are shot-peened: small balls leave a skin under pressure.
+
+<Ask id="E07-07.q04" />
+
+<Explore id="E07-07" />
+
+**Always check yielding as well.** On the first cycle, σ_m + σ_a must stay below S_y.
+
+### And if it need not last for ever?
+
+Between about 10³ and 10⁶ cycles, the strength of steel falls from about 0.9 S_ut to S_e. On paper with two log scales, this is a straight line, S = a·Nᵇ. Then **Miner's rule** adds the shares of the life that each load uses.
+
+<Ask id="E07-07.q05" />
+
+### Worked engineering example
+
+A machined steel shaft turns under a steady bending load. S_ut = 600 MPa and S_y = 400 MPa. At a step, the nominal bending stress is 60 MPa, K_t = 1.8 and q = 0.8. The factors are 0.8 (surface), 0.85 (size) and 0.9 (reliability).
+
+1. **Endurance limit:** 0.8 × 0.85 × 0.9 × 300 = **184 MPa**.
+2. **Notch:** K_f = 1 + 0.8 × 0.8 = 1.64.
+3. **Amplitude:** the shaft turns, so each point is pulled and pressed in turn. σ_a = 1.64 × 60 = 98 MPa, σ_m = 0.
+4. **Safety:** 184/98 = **1.9**.
+
+**Now a steady pull of 120 MPa comes on top.** Goodman: 98/184 + 120/600 = 0.73, so n = **1.4**. Yielding: 400/(98 + 120) = 1.8. So fatigue decides.
+
+**How do you get more?** A rounder step costs nothing. With K_t = 1.4, K_f is 1.32 and n rises from 1.4 to 1.6. A stronger steel helps less than you hope: it is more sensitive to notches and to scratches.
+
+For more, see the notes on [fatigue design](https://archive.nptel.ac.in/content/storage2/courses/112106137/pdf/1_8.pdf) of NPTEL.

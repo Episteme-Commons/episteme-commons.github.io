@@ -16122,6 +16122,755 @@
           "edge.519"
         ]
       }
+    },
+    {
+      "id": "E07-07",
+      "title": "Design for static and fatigue loading",
+      "prerequisites": [
+        "E03-11",
+        "E03-12"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 265,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "design.stress-concentration",
+        "fatigue.endurance-limit",
+        "fatigue.notch-factor",
+        "fatigue.goodman"
+      ],
+      "revisited_concepts": [
+        "failure.yield-criterion",
+        "failure.fatigue"
+      ],
+      "source_ids": [
+        "purdue-machine-design",
+        "nptel-fatigue-design",
+        "stanford-fatigue",
+        "materials-yield",
+        "materials-fatigue",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E07-07.static",
+          "action": "Find a safety factor and know when K_t counts.",
+          "level": "apply",
+          "evidence_task": "Find the safety factor of one brittle part.",
+          "concept_ids": [
+            "design.stress-concentration"
+          ]
+        },
+        {
+          "id": "E07-07.limit",
+          "action": "Find the endurance limit of a real part.",
+          "level": "apply",
+          "evidence_task": "Correct the value of a polished rod.",
+          "concept_ids": [
+            "fatigue.endurance-limit",
+            "fatigue.notch-factor"
+          ]
+        },
+        {
+          "id": "E07-07.mean",
+          "action": "Check a part with a steady and a changing load.",
+          "level": "apply",
+          "evidence_task": "Use the Goodman line for one part.",
+          "concept_ids": [
+            "fatigue.goodman"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "NPTEL, Machine Design II; Stanford ME 111; Purdue ME 354; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why did the first jet airliners break apart?",
+        "explanation_ref": "src/lessons/e07-07.mdx",
+        "visual_model": "Interactive Goodman diagram with a changing mean stress.",
+        "equations_and_assumptions": "S_e = k_a k_b k_c k_d k_e · 0.5 S_ut. K_f = 1 + q(K_t − 1). σ_a/S_e + σ_m/S_ut = 1/n.",
+        "worked_example": "A stepped shaft has n = 1.9 in bending and 1.4 with a steady pull on top.",
+        "exercises": [
+          {
+            "id": "e07-07.exercise.1",
+            "prompt": "A plate of grey cast iron breaks at 200 MPa. A hole gives K_t = 2.5, and the nominal stress is 40 MPa. Find the safety factor. What changes for a plate of soft steel with a yield strength of 200 MPa under the same steady load?",
+            "hints": [
+              "Cast iron is brittle.",
+              "Largest stress = 100 MPa."
+            ],
+            "solution": "Cast iron: 200/100 = 2. Soft steel: K_t is left out for one steady load, so 200/40 = 5. Mastery: both factors and the reason why the steel forgives.",
+            "outcome_ids": [
+              "E07-07.static"
+            ]
+          },
+          {
+            "id": "e07-07.exercise.2",
+            "prompt": "A forged part of steel has S_ut = 800 MPa. The factors are 0.5 (surface), 0.8 (size) and 0.9 (reliability). K_t = 2.2 and q = 0.75. Which nominal amplitude is possible with n = 1.5? What brings more: a machined surface with 0.75, or a better radius with K_t = 1.6?",
+            "hints": [
+              "Find S_e first.",
+              "K_f = 1.9."
+            ],
+            "solution": "S_e = 0.36 × 400 = 144 MPa. Amplitude 144/(1.9 × 1.5) = 50.5 MPa. Machined: 1.5 times as much, 75.8 MPa. Radius: K_f = 1.45 gives 66 MPa. The surface brings more here. Mastery: S_e, K_f, amplitude and the comparison.",
+            "outcome_ids": [
+              "E07-07.limit"
+            ]
+          },
+          {
+            "id": "e07-07.exercise.3",
+            "prompt": "A bar feels a pull between 40 and 200 MPa. S_e = 200, S_ut = 600 and S_y = 350 MPa. Find the safety factors for fatigue (Goodman and Soderberg) and for yielding.",
+            "hints": [
+              "σ_a = 80, σ_m = 120 MPa.",
+              "Goodman uses S_ut, Soderberg S_y."
+            ],
+            "solution": "Goodman: 0.4 + 0.2 = 0.6, n = 1.67. Soderberg: 0.4 + 0.343, n = 1.35. Yielding: 350/200 = 1.75. Mastery: both stresses, three factors and which one decides.",
+            "outcome_ids": [
+              "E07-07.mean"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e07-07.recall.1",
+            "prompt": "When may you leave out K_t?",
+            "answer": "For a ductile part under one steady load.",
+            "outcome_ids": [
+              "E07-07.static"
+            ]
+          },
+          {
+            "id": "e07-07.recall.2",
+            "prompt": "How large is the endurance limit of polished steel?",
+            "answer": "About half of the ultimate strength, up to 1400 MPa.",
+            "outcome_ids": [
+              "E07-07.limit"
+            ]
+          },
+          {
+            "id": "e07-07.recall.3",
+            "prompt": "How do you find K_f?",
+            "answer": "1 + q(K_t − 1).",
+            "outcome_ids": [
+              "E07-07.limit"
+            ]
+          },
+          {
+            "id": "e07-07.recall.4",
+            "prompt": "What does the Goodman line join?",
+            "answer": "S_e on the axis of the amplitude and S_ut on the axis of the mean stress.",
+            "outcome_ids": [
+              "E07-07.mean"
+            ]
+          },
+          {
+            "id": "e07-07.recall.5",
+            "prompt": "Which second check always belongs to Goodman?",
+            "answer": "Yielding: σ_m + σ_a below S_y.",
+            "outcome_ids": [
+              "E07-07.mean"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you check a shaft with a step for fatigue. Mastery: amplitude and mean, notch, factors for the endurance limit, the Goodman line, and yielding.",
+        "limitations": "Steel, many cycles, stress in one direction, constant amplitude.",
+        "connection_ids": [
+          "edge.520",
+          "edge.521",
+          "edge.522",
+          "edge.523",
+          "edge.524",
+          "edge.525",
+          "edge.528",
+          "edge.542"
+        ]
+      }
+    },
+    {
+      "id": "E07-08",
+      "title": "Shafts, keys and couplings",
+      "prerequisites": [
+        "E07-07",
+        "E03-10"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 255,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "shaft.equivalent-torque",
+        "shaft.key",
+        "shaft.coupling",
+        "shaft.universal-joint"
+      ],
+      "revisited_concepts": [
+        "torsion.shear-stress",
+        "stress.principal"
+      ],
+      "source_ids": [
+        "rgpv-shafts",
+        "purdue-machine-design",
+        "strength-torsion",
+        "strength-transformation",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E07-08.shaft",
+          "action": "Find the diameter of a shaft under bending and torque.",
+          "level": "apply",
+          "evidence_task": "Find the diameter of one gear shaft.",
+          "concept_ids": [
+            "shaft.equivalent-torque"
+          ]
+        },
+        {
+          "id": "E07-08.key",
+          "action": "Check a key for shear and crushing.",
+          "level": "apply",
+          "evidence_task": "Find the length of one key.",
+          "concept_ids": [
+            "shaft.key"
+          ]
+        },
+        {
+          "id": "E07-08.coupling",
+          "action": "Choose a coupling for two shafts.",
+          "level": "critique",
+          "evidence_task": "Judge couplings for three machines.",
+          "concept_ids": [
+            "shaft.coupling",
+            "shaft.universal-joint"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "RGPV, ME 602, unit II; Purdue ME 354; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why is a shaft never just a round bar?",
+        "explanation_ref": "src/lessons/e07-08.mdx",
+        "visual_model": "Interactive shaft with a changing diameter.",
+        "equations_and_assumptions": "T = 9550P/n. T_e = √(M² + T²), τ = 16T_e/(πd³). Key: F = 2T/d.",
+        "worked_example": "10 kW at 191 rev/min need a shaft of 45 mm and a key of 50 mm.",
+        "exercises": [
+          {
+            "id": "e07-08.exercise.1",
+            "prompt": "A shaft carries 15 kW at 955 rev/min and a bending moment of 200 N·m. Find the torque, the equivalent torque and the diameter for 50 MPa.",
+            "hints": [
+              "T = 9550P/n.",
+              "T_e = √(M² + T²)."
+            ],
+            "solution": "T = 150 N·m, T_e = 250 N·m. d³ = 16 × 250 000/(π × 50) = 25 465 mm³, d = 29.4 mm, take 30 mm. Mastery: three steps, units and a sensible size.",
+            "outcome_ids": [
+              "E07-08.shaft"
+            ]
+          },
+          {
+            "id": "e07-08.exercise.2",
+            "prompt": "A shaft of 50 mm carries 600 N·m. The key is 14 mm wide and 9 mm high. Allow 60 MPa in shear and 120 MPa in crushing. Find the length. Is one key enough?",
+            "hints": [
+              "F = 2T/d.",
+              "Crushing counts half of the height."
+            ],
+            "solution": "F = 24 kN. Shear: 28.6 mm. Crushing: 24 000/(4.5 × 120) = 44.4 mm, take 45 mm. This is below 1.5 × 50 = 75 mm, so one is enough. Mastery: the force, both lengths, the choice and the check.",
+            "outcome_ids": [
+              "E07-08.key"
+            ]
+          },
+          {
+            "id": "e07-08.exercise.3",
+            "prompt": "Choose a coupling for: (a) two halves of a long shaft in one stiff bearing block, (b) a motor and a pump on two separate frames, (c) a truck gearbox and an axle that moves up and down. Give a reason and one risk each.",
+            "hints": [
+              "How well are the shafts in line?",
+              "Think of small errors and of large angles."
+            ],
+            "solution": "(a) Flange: in line, large torque; an error would bend the shafts. (b) Flexible with rubber: small errors and shocks; the rubber ages. (c) Two universal joints with a sliding part: large angle; the speed is uneven if the angles differ. Mastery: three choices, each with reason and risk.",
+            "outcome_ids": [
+              "E07-08.coupling"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e07-08.recall.1",
+            "prompt": "How do bending and torque join in one number?",
+            "answer": "T_e = √(M² + T²).",
+            "outcome_ids": [
+              "E07-08.shaft"
+            ]
+          },
+          {
+            "id": "e07-08.recall.2",
+            "prompt": "Why is the bending of a turning shaft dangerous?",
+            "answer": "Each point is pulled and pressed once per turn, so it is fatigue.",
+            "outcome_ids": [
+              "E07-08.shaft"
+            ]
+          },
+          {
+            "id": "e07-08.recall.3",
+            "prompt": "How large is the force on a key?",
+            "answer": "2T/d.",
+            "outcome_ids": [
+              "E07-08.key"
+            ]
+          },
+          {
+            "id": "e07-08.recall.4",
+            "prompt": "In which two ways does a key fail?",
+            "answer": "Shear and crushing.",
+            "outcome_ids": [
+              "E07-08.key"
+            ]
+          },
+          {
+            "id": "e07-08.recall.5",
+            "prompt": "When do you need a flexible coupling?",
+            "answer": "When the shafts are not exactly in line or the load has shocks.",
+            "outcome_ids": [
+              "E07-08.coupling"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you design a shaft for one gear. Mastery: torque from the power, bending from the tooth force, the equivalent torque, fatigue and notches, stiffness, and the key.",
+        "limitations": "Solid round shaft, steel, steady power.",
+        "connection_ids": [
+          "edge.526",
+          "edge.527",
+          "edge.528",
+          "edge.529",
+          "edge.530",
+          "edge.531",
+          "edge.532"
+        ]
+      }
+    },
+    {
+      "id": "E07-09",
+      "title": "Bearings, lubrication and springs",
+      "prerequisites": [
+        "E07-07",
+        "E05-08"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 260,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "bearing.rating-life",
+        "bearing.hydrodynamic-film",
+        "bearing.stribeck-curve",
+        "bearing.petroff",
+        "spring.helical",
+        "spring.index"
+      ],
+      "revisited_concepts": [
+        "failure.fatigue",
+        "viscous.laminar",
+        "torsion.shear-stress"
+      ],
+      "source_ids": [
+        "city-bearings",
+        "iitkgp-journal-bearings",
+        "vssut-machine-design",
+        "dan-springs",
+        "materials-fatigue",
+        "physics-viscosity",
+        "wassgren-losses",
+        "strength-torsion",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E07-09.rolling",
+          "action": "Find the life of a rolling bearing.",
+          "level": "apply",
+          "evidence_task": "Find the life in hours for one load.",
+          "concept_ids": [
+            "bearing.rating-life"
+          ]
+        },
+        {
+          "id": "E07-09.film",
+          "action": "Explain how an oil film carries a shaft.",
+          "level": "explain",
+          "evidence_task": "Explain the three states of lubrication.",
+          "concept_ids": [
+            "bearing.hydrodynamic-film",
+            "bearing.stribeck-curve",
+            "bearing.petroff"
+          ]
+        },
+        {
+          "id": "E07-09.spring",
+          "action": "Find the stiffness and the stress of a spring.",
+          "level": "apply",
+          "evidence_task": "Find sag and stress of one spring.",
+          "concept_ids": [
+            "spring.helical",
+            "spring.index"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "City, University of London, ME 1110; IIT Kharagpur, chapter 7; DANotes, springs; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can a shaft turn for years without wear?",
+        "explanation_ref": "src/lessons/e07-09.mdx",
+        "visual_model": "Interactive life curve of a ball bearing.",
+        "equations_and_assumptions": "L₁₀ = (C/P)^a. f = 2π²(μN/P)(r/c). k = Gd⁴/(8D³n_a), τ = K·8FD/(πd³).",
+        "worked_example": "A bearing with C = 30 kN lasts 2100 h at P = 5.24 kN and 1500 rev/min.",
+        "exercises": [
+          {
+            "id": "e07-09.exercise.1",
+            "prompt": "A ball bearing with C = 20 kN carries 4 kN at 1000 rev/min. Find the life in hours. What load would give eight times this life? What would a roller bearing with the same C and load reach? Note: 5^(10/3) = 214.",
+            "hints": [
+              "L = (C/P)³.",
+              "Eight is 2³."
+            ],
+            "solution": "L = 125 million turns = 2083 h. Half the load, 2 kN, gives eight times the life. Rollers: 214 million = 3560 h. Mastery: the life, the conversion to hours, and both answers.",
+            "outcome_ids": [
+              "E07-09.rolling"
+            ]
+          },
+          {
+            "id": "e07-09.exercise.2",
+            "prompt": "A turbine shaft starts from rest on journal bearings. Describe the friction from the start to full speed. Why do large machines pump oil under the shaft before the start?",
+            "hints": [
+              "Three states.",
+              "When do the metals touch?"
+            ],
+            "solution": "Boundary: metal contact, high friction. Mixed: the film carries a part, friction falls. Full film: no contact, friction rises slowly with speed. The pump lifts the shaft, so there is no contact at the start. Mastery: three states in order, the reason of each, and the pump.",
+            "outcome_ids": [
+              "E07-09.film"
+            ]
+          },
+          {
+            "id": "e07-09.exercise.3",
+            "prompt": "A spring has d = 5 mm, D = 40 mm, 8 active coils and G = 80 GPa. Find the stiffness, the sag under 200 N and the stress with K = 1.18.",
+            "hints": [
+              "Use N and mm: G = 80 000 N/mm².",
+              "8 × 40³ × 8 = 4 096 000."
+            ],
+            "solution": "k = 80 000 × 625/4 096 000 = 12.2 N/mm. Sag 16.4 mm. τ = 1.18 × 8 × 200 × 40/(π × 125) = 192 MPa. Mastery: units, stiffness, sag and stress.",
+            "outcome_ids": [
+              "E07-09.spring"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e07-09.recall.1",
+            "prompt": "What is the exponent of the life formula for balls?",
+            "answer": "3. For rollers, it is 10/3.",
+            "outcome_ids": [
+              "E07-09.rolling"
+            ]
+          },
+          {
+            "id": "e07-09.recall.2",
+            "prompt": "Why is one bearing of a shaft free to slide?",
+            "answer": "The warm shaft gets longer.",
+            "outcome_ids": [
+              "E07-09.rolling"
+            ]
+          },
+          {
+            "id": "e07-09.recall.3",
+            "prompt": "What builds the pressure in a journal bearing?",
+            "answer": "Oil that is dragged into a wedge.",
+            "outcome_ids": [
+              "E07-09.film"
+            ]
+          },
+          {
+            "id": "e07-09.recall.4",
+            "prompt": "Which number decides about the state of lubrication?",
+            "answer": "Viscosity times speed, divided by the pressure on the bearing.",
+            "outcome_ids": [
+              "E07-09.film"
+            ]
+          },
+          {
+            "id": "e07-09.recall.5",
+            "prompt": "How does the stiffness of a spring depend on the wire?",
+            "answer": "With the fourth power of its diameter.",
+            "outcome_ids": [
+              "E07-09.spring"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how you choose between a rolling and a journal bearing. Mastery: limited life, start and stop, speed, oil supply, noise, and one example each.",
+        "limitations": "Clean oil, constant load and speed, elastic spring.",
+        "connection_ids": [
+          "edge.533",
+          "edge.534",
+          "edge.535",
+          "edge.536",
+          "edge.537",
+          "edge.538",
+          "edge.539",
+          "edge.540"
+        ]
+      }
+    },
+    {
+      "id": "E07-10",
+      "title": "Fasteners, joints, brakes and clutches",
+      "prerequisites": [
+        "E07-07",
+        "E03-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 270,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "joint.preload",
+        "joint.stiffness-share",
+        "joint.shear-joint",
+        "friction.disc-clutch",
+        "friction.band-brake",
+        "friction.brake-energy"
+      ],
+      "revisited_concepts": [
+        "friction.coefficient",
+        "friction.static"
+      ],
+      "source_ids": [
+        "dan-bolted-joints",
+        "koc-fasteners",
+        "vssut-machine-design",
+        "nptel-brakes",
+        "mechanics-map-friction",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "E07-10.bolt",
+          "action": "Explain and calculate a joint with preload.",
+          "level": "apply",
+          "evidence_task": "Find the force in one bolt.",
+          "concept_ids": [
+            "joint.preload",
+            "joint.stiffness-share"
+          ]
+        },
+        {
+          "id": "E07-10.joint",
+          "action": "Find the weakest way to fail of a joint.",
+          "level": "apply",
+          "evidence_task": "Find the efficiency of one riveted joint.",
+          "concept_ids": [
+            "joint.shear-joint"
+          ]
+        },
+        {
+          "id": "E07-10.brake",
+          "action": "Calculate the torque of clutches and brakes, and their heat.",
+          "level": "apply",
+          "evidence_task": "Find torque and heat for one brake.",
+          "concept_ids": [
+            "friction.disc-clutch",
+            "friction.band-brake",
+            "friction.brake-energy"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "DANotes, bolted joints; Koç University, chapter 14; NPTEL, brakes; VSSUT, clutches; original examples and exercises; see docs/MACHINES_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why must you tighten a bolt so hard?",
+        "explanation_ref": "src/lessons/e07-10.mdx",
+        "visual_model": "Interactive bolted joint with a growing outer force.",
+        "equations_and_assumptions": "F_b = F_i + CP, P_sep = F_i/(1 − C). T = zμF·r_mean. T₁/T₂ = e^(μθ).",
+        "worked_example": "A lid bolt feels 1 kN of a change of 3.9 kN.",
+        "exercises": [
+          {
+            "id": "e07-10.exercise.1",
+            "prompt": "A bolt has a preload of 30 kN. The parts are four times as stiff as the bolt. An outer force changes between 0 and 20 kN. Find C, the change in the bolt, and the force at which the joint opens. What would the bolt feel without any preload?",
+            "hints": [
+              "C = k_b/(k_b + k_m).",
+              "C = 0.2."
+            ],
+            "solution": "C = 0.2. The bolt changes from 30 to 34 kN, so by 4 kN. It opens at 30/0.8 = 37.5 kN. Without preload, it feels the full 20 kN. Mastery: C, the change, the opening and the comparison.",
+            "outcome_ids": [
+              "E07-10.bolt"
+            ]
+          },
+          {
+            "id": "e07-10.exercise.2",
+            "prompt": "A riveted joint has rivets of 20 mm, a pitch of 60 mm and plates of 10 mm. Allowed: 100 MPa shear, 120 MPa pull, 200 MPa crushing. Find the force per pitch and the efficiency. Note: π/4 × 20² = 314 mm².",
+            "hints": [
+              "Three ways to fail.",
+              "The full plate carries 60 × 10 × 120."
+            ],
+            "solution": "Shear 31.4 kN, tearing 40 × 10 × 120 = 48 kN, crushing 40 kN. Shear decides: 31.4 kN. Full plate 72 kN, efficiency 44%. Two rows of rivets would help. Mastery: three forces, the weakest, the efficiency.",
+            "outcome_ids": [
+              "E07-10.joint"
+            ]
+          },
+          {
+            "id": "e07-10.exercise.3",
+            "prompt": "A band brake has a drum with r = 0.25 m, μθ = 1.1 (e^1.1 = 3.0) and a pull of 1500 N on the tight side. Find the torque. The drum has 24 kJ. How many turns does it need to stop, and how much hotter does a rim of 12 kg get (500 J/(kg·K))?",
+            "hints": [
+              "T₂ = T₁/3.",
+              "Work = torque × angle."
+            ],
+            "solution": "T₂ = 500 N, T = 1000 × 0.25 = 250 N·m. Angle = 24 000/250 = 96 rad = 15.3 turns. ΔT = 24 000/6000 = 4 K. Mastery: both pulls, torque, turns and temperature.",
+            "outcome_ids": [
+              "E07-10.brake"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e07-10.recall.1",
+            "prompt": "What does the preload do?",
+            "answer": "It keeps the parts pressed together, so the bolt feels little of a changing force.",
+            "outcome_ids": [
+              "E07-10.bolt"
+            ]
+          },
+          {
+            "id": "e07-10.recall.2",
+            "prompt": "When does a bolted joint separate?",
+            "answer": "At P = F_i/(1 − C).",
+            "outcome_ids": [
+              "E07-10.bolt"
+            ]
+          },
+          {
+            "id": "e07-10.recall.3",
+            "prompt": "How can a riveted joint fail?",
+            "answer": "Shear of the rivet, tearing of the plate, crushing of the hole.",
+            "outcome_ids": [
+              "E07-10.joint"
+            ]
+          },
+          {
+            "id": "e07-10.recall.4",
+            "prompt": "What is the torque of a worn disc clutch?",
+            "answer": "Faces × μ × force × mean radius.",
+            "outcome_ids": [
+              "E07-10.brake"
+            ]
+          },
+          {
+            "id": "e07-10.recall.5",
+            "prompt": "How does the pull in a band grow?",
+            "answer": "By the factor e^(μθ).",
+            "outcome_ids": [
+              "E07-10.brake"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a tight bolt lives longer. Mastery: bolt and parts as springs, preload, the share C, the amplitude, and separation.",
+        "limitations": "Elastic parts, dry friction with constant μ, no slip in the bolted joint.",
+        "connection_ids": [
+          "edge.540",
+          "edge.541",
+          "edge.542",
+          "edge.543",
+          "edge.544",
+          "edge.545",
+          "edge.546"
+        ]
+      }
     }
   ]
 }

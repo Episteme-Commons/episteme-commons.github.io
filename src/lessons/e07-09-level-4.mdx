@@ -1,0 +1,61 @@
+---
+minutes: 55
+goals:
+  - Diagnose damaged bearings.
+  - Explain lubrication at extreme pressure and with water.
+  - Judge springs under changing load.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What a damaged bearing tells you
+
+| Picture | Cause |
+| --- | --- |
+| small pits in the load zone | normal fatigue, or too much load |
+| dents at the spacing of the balls | overload at rest, or shaking at rest |
+| fine stripes like a washboard | electric current |
+| dull grey surface | dirt or a film that is too thin |
+| blue colour | heat, no oil |
+| pits only on one edge | the shaft is not in line |
+
+So do not only change the bearing. Ask why it died. Most bearings do not reach their fatigue life: dirt, bad mounting and bad grease kill them first.
+
+<Ask id="E07-09.q56" />
+
+### Three kinds of films
+
+- **Journal bearing:** the metal stays stiff, the pressure is some MPa, the film 10 to 50 µm.
+- **Balls and gear teeth:** the pressure is above 1 GPa. The oil gets nearly solid, the metal bends, the film is below 1 µm. This is **elastohydrodynamic** lubrication.
+- **Hydrostatic:** a pump makes the pressure. It carries at rest too, but it needs power all the time.
+
+### When the film pushes sideways
+
+In a journal bearing, the shaft does not sink straight down. It moves to the side as well. So the film gives a force at right angles to the motion, and this can feed a swing: **oil whirl** at a bit less than half of the speed. When the whirl meets the first natural frequency, it stays there and gets violent: **oil whip**.
+
+<Diagram draw="journal" args={{e:'0.25',on:1}} />
+
+A light load is dangerous here, since the shaft lies near the centre. Cures: more load per area, grooves, tilting pads.
+
+<Ask id="E07-09.q57" />
+
+### Water, gas and magnets
+
+A reactor pump may use its own water, a small gas turbine air, a fast compressor magnets. Each has a film that is thinner or stiffer to control. All three need "catch" surfaces for the start, the stop and the failure of the supply. The question is always the same: **what carries the shaft when the film is gone?**
+
+### Springs that work a million times
+
+- Shot-peening leaves a pressed skin.
+- **Setting** twists the surface against the load.
+- A coil spring has its own waves. If the natural frequency lies near a multiple of the working speed, the coils hit each other. Two springs inside each other, or uneven coils, help.
+- Hot springs slowly lose force: **relaxation**.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does the life of a bearing go with the third power of the load?
+2. Sketch the Stribeck curve and show where an engine bearing works at the start and at full speed.
+3. A bearing runs hot after you filled it with fresh grease. Why?
+4. Ball bearing or journal bearing for a turbine of 500 MW? Give reasons.

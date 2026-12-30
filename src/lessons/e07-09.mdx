@@ -1,0 +1,91 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How can a shaft turn for years without wear?
+
+Rub your hands together: they get warm. A shaft in a dry hole would soon be red hot. There are two ways out. **Roll** instead of slide, or let the shaft **float on oil**.
+
+### How long does a rolling bearing last?
+
+Balls or rollers run between two rings. Each point of the ring is pressed again and again, so it dies of **fatigue**: small pieces break out of the surface. Equal bearings do not live equally long. So the maker gives a life that **90% of them reach**, called L₁₀:
+
+<Math tex={String.raw`L_{10}=\left(\frac CP\right)^a\ \text{million turns}`} display={true}/>
+
+- **C** is the load that gives a life of one million turns. You find it in the catalogue.
+- **P** is your load.
+- **a** is 3 for balls and 10/3 for rollers.
+
+**Twice the load leaves one eighth of the life.** This holds for ball bearings.
+
+<Ask id="E07-09.q01" />
+
+<Explore id="E07-09" />
+
+If the shaft also pushes along its axis, use an equivalent load, with X and Y from the catalogue:
+
+<Math tex={String.raw`P=X F_r+Y F_a`} display={true}/>
+
+**Which type?** Balls have low friction and take some axial load. Rollers touch along a line and carry more. Tapered rollers take large loads across and along the shaft at once. And one rule for each shaft: **one bearing holds it, the other lets it slide**. A warm shaft gets longer and would otherwise press the bearings apart.
+
+<Ask id="E07-09.q02" />
+
+### How does a shaft float on oil?
+
+In a **journal bearing**, the shaft lies in a sleeve that is a little larger. When it turns, it drags oil into the narrow gap below. The gap is a **wedge**. The oil cannot escape fast enough, so its pressure rises and lifts the shaft. No pump is needed for this, only speed.
+
+There are three states:
+
+- **Boundary:** the shaft hardly turns. Metal touches metal, with only a skin of oil molecules between.
+- **Mixed:** the oil carries a part of the load. The friction falls.
+- **Full film:** nothing touches. The friction is only the shear of the oil, and it rises slowly with the speed.
+
+What decides is the number **μN/P**: viscosity times speed, divided by the pressure on the bearing, P = W/(l·d). Draw the friction against it, and you get the **Stribeck curve** with its valley.
+
+<Ask id="E07-09.q03" />
+
+**Most wear happens at the start and the stop.** Then there is no film.
+
+For a full film with a light load, **Petroff's law** gives the friction, with the radial clearance c:
+
+<Math tex={String.raw`f=2\pi^2\,\frac{\mu N}P\,\frac rc`} display={true}/>
+
+It is strange at first: a **larger** load gives a smaller coefficient f. The friction force of the oil film stays the same, so its share of the load falls.
+
+**Why is the right side of the valley safe?** Say the oil gets warmer. It gets thinner, the friction falls, and the bearing cools down again. On the left side, warm oil means more contact, more heat, and in the end a seized shaft.
+
+### And springs?
+
+A **helical spring** looks as if it is pressed. In fact, its wire is **twisted**. With the wire diameter d, the coil diameter D and n_a active coils:
+
+<Math tex={String.raw`k=\frac{G\,d^4}{8\,D^3 n_a}\qquad\tau=K\,\frac{8FD}{\pi d^3}`} display={true}/>
+
+The **spring index** C = D/d says how tight the coils are. Good values are 5 to 10. The factor K covers the direct shear and the curve of the wire, which put more stress on the **inner side**. Wahl's formula is common:
+
+<Math tex={String.raw`K=\frac{4C-1}{4C-4}+\frac{0.615}C`} display={true}/>
+
+<Ask id="E07-09.q04" />
+
+- **Cut a spring in half, and each half is twice as stiff.** It has half the coils.
+- **Side by side,** stiffnesses add. **One after the other,** the sags add, so 1/k = 1/k₁ + 1/k₂.
+- A long, thin spring **buckles**. Guide it with a rod.
+
+<Ask id="E07-09.q05" />
+
+### Worked engineering example
+
+**Part 1.** A ball bearing has C = 30 kN. It carries 4 kN across and 2 kN along the shaft. X = 0.56 and Y = 1.5. The shaft makes 1500 rev/min.
+
+1. P = 0.56 × 4 + 1.5 × 2 = **5.24 kN**.
+2. L₁₀ = (30/5.24)³ = 188 million turns.
+3. In hours: 188 × 10⁶/(1500 × 60) = **2100 h**.
+
+The machine needs 10 000 h, or 900 million turns. So C = 5.24 × 900^(1/3) = **51 kN**. Nearly five times the life needs only 1.7 times the load rating.
+
+**Part 2.** A spring has d = 4 mm, D = 32 mm, 10 active coils and G = 79 GPa. The force is 150 N.
+
+1. k = 79 000 × 4⁴/(8 × 32³ × 10) = **7.7 N/mm**, so it sags by 19 mm.
+2. C = 8, K = 31/28 + 0.615/8 = 1.18.
+3. τ = 1.18 × 8 × 150 × 32/(π × 4³) = **226 MPa**.
+
+For more, see [spring notes](https://www-mdp.eng.cam.ac.uk/web/library/enginfo/textbooks_dvd_only/DAN/springs/intro/intro.html) on a page of the University of Cambridge.

@@ -1,0 +1,66 @@
+---
+minutes: 80
+goals:
+  - Handle changing loads and other reliabilities.
+  - Use the Sommerfeld number and the heat of a film.
+  - Design a spring backwards, also for a falling mass.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Loads that change
+
+Miner's rule for a bearing: each part of the turns counts with P³. The steady load with the same harm is
+
+<Math tex={String.raw`P_{eq}=\left(\sum q_i P_i^3\right)^{1/3}`} display={true}/>
+
+The shares q<sub>i</sub> are shares of the **turns**, not of the time. At different speeds, first change time into turns.
+
+**Example 1.** 1 hour at 1000 rev/min with 10 kN, 3 hours at 500 rev/min with 4 kN. Turns: 60 000 and 90 000, so 0.4 and 0.6. P = (0.4 × 1000 + 0.6 × 64)<sup>1/3</sup> = **7.6 kN**.
+
+<Diagram draw="plot" args={{f:'450/(x*x*x)',names:'life',xmin:2,xmax:8,ymax:60,xl:'load P in kN',yl:'life in 1000 h'}} caption="Half of the load gives eight times the life." />
+
+<Ask id="E07-09.q44" />
+
+### More than 90%
+
+L<sub>10</sub> allows one failure in ten. For 95%, multiply the life by 0.62. For 99%, by 0.21 (older tables) or 0.25. A machine with several bearings needs more from each: chances **multiply**.
+
+The lives spread widely (Weibull, slope 1.5 or less). The middle bearing lives about four to five times as long as L<sub>10</sub>.
+
+### The film and its heat
+
+Friction power: H = f·W·v with v = π·d·N. This heat warms the oil, the oil gets thinner, S falls. So one guesses a temperature, finds S and f, calculates the heat, and repeats until the guess fits.
+
+**Example 2.** W = 8 kN, f = 0.005, d = 80 mm, N = 25 per second. v = 6.28 m/s. H = 40 × 6.28 = **251 W**.
+
+The torque of a shaft in the centre follows from the film law τ = μ·v/c on the area π·d·l:
+
+<Math tex={String.raw`T=\frac{4\pi^2\mu N r^3 l}{c}`} display={true}/>
+
+### Springs, backwards
+
+1. Choose C = D/d between 6 and 10.
+2. From τ, find d. From k, find n.
+3. Check the length when all coils touch, and buckling (free length above about 4·D).
+4. Check the natural frequency if it works fast.
+
+<Ask id="E07-09.q45" />
+
+**A mass that falls** on a spring: its energy m·g·(h + x) goes into ½·k·x². With the sag at rest δ = m·g/k:
+
+<Math tex={String.raw`x=\delta+\sqrt{\delta^2+2\delta h}`} display={true}/>
+
+For h = 0 this gives 2δ: a load that is put on suddenly acts twice.
+
+**Example 3.** δ = 2 mm, h = 75 mm. x = 2 + √(4 + 300) = **19.4 mm**. The force is almost ten times the weight.
+
+### Exam traps
+
+- L<sub>10</sub> in **million** turns. An hour has 60·n turns.
+- μN/P needs N in **turns per second**.
+- c is the radial clearance, half of the diametral one.
+- P in a bearing number is a pressure W/(l·d), P in a life formula is a force.
+- Same force: 1/k adds. Same way: k adds.
+- With both D and d twice as large, k doubles.

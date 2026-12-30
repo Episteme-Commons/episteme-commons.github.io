@@ -1,0 +1,70 @@
+---
+minutes: 55
+goals:
+  - Combine stresses and find n by von Mises and Tresca.
+  - Correct the endurance limit of a real part.
+  - Use Goodman and Soderberg for a changing load.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Several stresses, one number
+
+A yield strength comes from a simple pull. Your part has bending **and** torsion. So turn all stresses into one that does the same harm.
+
+<Math tex={String.raw`\sigma_v=\sqrt{\sigma^2+3\tau^2}\qquad n=\frac{S_y}{\sigma_v}`} display={true}/>
+
+This is **von Mises**. **Tresca** looks at the largest shear stress: n = S<sub>y</sub>/(σ₁ − σ₃). Include zero as a principal stress. Tresca is simpler and never less careful.
+
+| Material | Compare |
+| --- | --- |
+| ductile, steady load | σ<sub>v</sub> or σ₁ − σ₃ with S<sub>y</sub>, no K<sub>t</sub> |
+| brittle, steady load | K<sub>t</sub>·σ₁ with S<sub>ut</sub> |
+| any, changing load | K<sub>f</sub>·σ<sub>a</sub> with S<sub>e</sub> |
+
+<Ask id="E07-07.q31" />
+
+**Example 1.** σ = 80 MPa, τ = 50 MPa, S<sub>y</sub> = 300 MPa. σ<sub>v</sub> = √(6400 + 7500) = 118 MPa. n = **2.5**. Tresca: √(80² + 4 × 50²) = 128 MPa, n = 2.3.
+
+### From the polished rod to your part
+
+The test rod is small, polished and bent. Your part is not. Multiply the factors one after the other:
+
+<Math tex={String.raw`S_e=k_a\,k_b\,k_c\,k_d\,k_e\cdot 0.5\,S_{ut}`} display={true}/>
+
+Where do the factors come from? From many tests, put into short formulas:
+
+- **Surface**, machined: k<sub>a</sub> = 4.51·S<sub>ut</sub><sup>−0.265</sup>. Strong steel suffers more from scratches.
+- **Size**, turning rod of 3 to 51 mm: k<sub>b</sub> = 1.24·d<sup>−0.107</sup>.
+- **Reliability**: 0.90 for 90%, 0.81 for 99%, 0.75 for 99.9%.
+
+<Ask id="E07-07.q32" />
+
+**Example 2.** S<sub>ut</sub> = 600 MPa, d = 30 mm, machined, 99%. k<sub>a</sub> = 0.83, k<sub>b</sub> = 0.86. S<sub>e</sub> = 0.83 × 0.86 × 0.81 × 300 = **173 MPa**. Little more than half of the first guess is left.
+
+### The notch in fatigue
+
+K<sub>f</sub> = 1 + q·(K<sub>t</sub> − 1). Look up K<sub>t</sub> for the shape and q for the material and the radius. Use K<sub>f</sub> on the **amplitude**. For a ductile part, you may leave the mean stress without it.
+
+### Mean stress and amplitude
+
+<Diagram draw="cycle" args={{top:'180 MPa',low:'20 MPa',mean:'mean 100',hi:180,lo:20}} />
+
+σ<sub>m</sub> = (180 + 20)/2 = 100 MPa. σ<sub>a</sub> = (180 − 20)/2 = 80 MPa. Think of each as a **share** of its own limit:
+
+<Math tex={String.raw`\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_{ut}}=\frac1n`} display={true}/>
+
+<Diagram draw="plot" args={{f:'200*(1-x/600) / 200*(1-x/400)',names:'Goodman / Soderberg',xmax:600,ymax:240,xl:'mean stress in MPa',yl:'amplitude in MPa'}} caption="The Goodman line ends at the ultimate strength. The Soderberg line ends at the yield strength. It is steeper and more careful." />
+
+**Example 3.** S<sub>e</sub> = 200, S<sub>ut</sub> = 600 MPa. 80/200 + 100/600 = 0.567, so n = **1.76**. Soderberg with S<sub>y</sub> = 400: 0.4 + 0.25 = 0.65, n = 1.54.
+
+<Ask id="E07-07.q33" />
+
+### A plan for each part
+
+1. Find the critical place: high stress, notch, rough surface.
+2. Find σ and τ there, each with its highest and lowest value.
+3. Split into mean and amplitude. Put K<sub>f</sub> on the amplitude.
+4. Find S<sub>e</sub> with all factors.
+5. Goodman, then yielding on the first cycle. The smaller n counts.

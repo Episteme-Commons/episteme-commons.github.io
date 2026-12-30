@@ -1,0 +1,66 @@
+---
+minutes: 80
+goals:
+  - Size shafts with loads in two planes, fatigue and a twist limit.
+  - Design a key as a fuse.
+  - Calculate friction flanges, joints and swinging couplings.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Loads in two planes
+
+A gear pushes a shaft sideways **and** down. Draw one bending diagram for each plane. At each place, M = √(M<sub>v</sub>² + M<sub>h</sub>²). A round shaft has no weak direction, so only the size of M counts.
+
+**Example 1.** A pulley (r = 150 mm) hangs in the middle of 500 mm. The belt pulls down with 4 kN and 1.5 kN. M = 5500 × 0.5/4 = 688 N·m. T = 2500 × 0.15 = 375 N·m. T<sub>e</sub> = **783 N·m**.
+
+### Stiffness can decide
+
+<Math tex={String.raw`\frac{\varphi}{L}=\frac{T}{G I_p}\qquad I_p=\frac{\pi d^4}{32}`} display={true}/>
+
+Stress goes with 1/d³, twist with 1/d⁴. For slow, long shafts, the twist often decides. A common limit is 0.25° to 1° per metre. A stronger steel does not help, since G stays the same.
+
+<Ask id="E07-08.q44" />
+
+### Fatigue: the full formula
+
+A turning shaft with steady loads has a bending amplitude and a mean torque. Von Mises and Goodman together give
+
+<Math tex={String.raw`d^3=\frac{16 n}{\pi}\left(\frac{2K_f M}{S_e}+\frac{\sqrt3\,K_{fs}T}{S_{ut}}\right)`} display={true}/>
+
+**Example 2.** n = 2, K<sub>f</sub> = 1.7, K<sub>fs</sub> = 1.4, M = 400 N·m, T = 600 N·m, S<sub>e</sub> = 180, S<sub>ut</sub> = 700 MPa. Bending: 2 × 1.7 × 400 000/180 = 7556 mm³. Torque: 1.732 × 1.4 × 600 000/700 = 2078 mm³. d³ = 10.19 × 9634. d = **46 mm**.
+
+S<sub>e</sub> depends on d by the size factor. So guess d, calculate, and repeat once.
+
+### The key as a fuse
+
+A key of the same steel with w = d/4 is as strong as the shaft at l = 1.57·d:
+
+<Math tex={String.raw`\frac{\pi d^3}{16}\tau=\frac d4\, l\,\tau\,\frac d2\ \Rightarrow\ l=\frac{\pi}{2}d`} display={true}/>
+
+A shorter key, or one of softer steel, fails first. This is what you want.
+
+<Ask id="E07-08.q45" />
+
+For a square key, crushing and shear are equally strong when σ<sub>c</sub> = 2τ.
+
+### Flanges that hold by friction
+
+Tight bolts press the flanges. T = z·μ·F<sub>i</sub>·r. The bolts feel no shear, only their preload. Good joints work in this way.
+
+### Couplings that swing
+
+Two wheels on a soft coupling can swing against each other:
+
+<Math tex={String.raw`\omega^2=k\,\frac{J_1+J_2}{J_1J_2}`} display={true}/>
+
+**Example 3.** k = 50 kN·m/rad, J₁ = 1, J₂ = 4 kg·m². ω² = 50 000 × 5/4 = 62 500, ω = 250 rad/s, f = **40 Hz**. A four-stroke engine with four cylinders fires twice per turn. At 1200 rev/min this is 40 Hz: resonance.
+
+### Exam traps
+
+- The arm at a key is d/2, so F = **2T/d**.
+- Only **half** of the key height bears.
+- Belt: T₁ + T₂ bends, T₁ − T₂ turns.
+- T<sub>e</sub> goes with 16 and shear, M<sub>e</sub> with 32 and normal stress.
+- The universal joint changes its speed **twice** per turn.

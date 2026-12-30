@@ -841,6 +841,38 @@ function isolator(v){
  return {svg,label:'A machine on springs and a curve of the force on the floor. The curve has a high peak at the natural frequency and falls below one at higher speed.',rows:[['Force on the floor',num(T,2)+' × the shaking force'],['Magnification',num(Mg(r),2)],['Damping ratio','0.1']],text:r<.5?'Slow: the springs pass on the whole force.':r<.8?'The springs already make it worse.':r<1.3?'Near resonance the springs make it much worse.':r<1.4?'Still worse than without springs.':r<1.5?'The limit at √2: the springs neither help nor harm.':'Now the springs isolate. Softer springs move you further to the right.'};
 }
 
+function goodmanLine(m){
+ const a=80,Se=200,Su=600,Sy=400,f=1/(a/Se+m/Su),y=Sy/(a+m),X=s=>50+s*.6,Y=s=>225-s*.45;
+ let svg=line(50,225,430,225,'var(--ink)',2.5)+line(50,225,50,30,'var(--ink)',2.5)+line(X(0),Y(Sy),X(Sy),Y(0),'var(--muted)',2.5,'stroke-dasharray="6 5"')+line(X(0),Y(Se),X(Su),Y(0),'var(--accent)',4)+line(50,225,X(m),Y(a),'var(--ink)',1.5)+`<circle cx="${X(m).toFixed(1)}" cy="${Y(a)}" r="8" fill="var(--warm)"/>`;
+ svg+=text(110,38,'dashed: yielding on the first cycle','start')+text(110,58,'blue: Goodman line','start')+text(110,78,'red: your part','start')+text(430,248,'mean stress','end')+text(44,24,'amplitude','start');
+ return {svg,label:'A diagram with the mean stress to the right and the amplitude upwards. A straight Goodman line, a dashed line for yielding and a point for the part.',rows:[['Amplitude','80 MPa'],['Safety against fatigue',num(f,2)],['Safety against yielding',num(y,2)]],text:f<1?'Outside both lines: this part fails.':m>320?'It yields on the first cycle.':m===320?'Just at the limit of yielding.':m===240?'Here, both factors are equal.':m>240?'Now yielding decides.':m===0?'No mean stress: only the amplitude counts.':'Fatigue decides here. More mean stress leaves less safety.'};
+}
+
+function shaftSize(d){
+ const Te=500,tau=16*Te/(Math.PI*(d/1000)**3)/1e6,J=Math.PI*(d/1000)**4/32,tw=400/(80e9*J)*180/Math.PI,mass=7850*Math.PI*(d/1000)**2/4,r=d*.75,lim=40;
+ const h=Math.min(tau,190),X=290,Y=t=>215-t*.85,cx=120,cy=130;
+ let svg=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--accent)" fill-opacity=".35" stroke="var(--ink)" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="4" fill="var(--ink)"/>`+line(cx-r,cy+r+16,cx+r,cy+r+16,'var(--ink)',2)+line(cx-r,cy+r+10,cx-r,cy+r+22,'var(--ink)',2)+line(cx+r,cy+r+10,cx+r,cy+r+22,'var(--ink)',2)+text(cx,cy+r+40,d+' mm');
+ svg+=line(X-20,215,X+130,215,'var(--ink)',2.5)+`<rect x="${X+15}" y="${Y(h).toFixed(1)}" width="55" height="${(215-Y(h)).toFixed(1)}" fill="${tau>lim?'var(--warm)':'var(--accent)'}" stroke="var(--ink)" stroke-width="3"/>`+line(X-20,Y(lim),X+130,Y(lim),'var(--ink)',2,'stroke-dasharray="6 5"')+text(X+128,Y(lim)-8,'allowed','end')+text(X+42,238,'shear stress');
+ return {svg,label:'The round section of a shaft and a bar for its largest shear stress next to a limit of 40 megapascals.',rows:[['Shear stress',num(tau,1)+' MPa'],['Twist per metre',num(tw,2)+'°'],['Mass per metre',num(mass,1)+' kg']],text:tau>2*lim?'Far too thin.':tau>lim?'Still too thin: more than 40 MPa.':d===40?'Just thick enough.':'Safe. It is also much stiffer, but heavier.'};
+}
+
+function bearingLife(P){
+ const C=30,L=(C/P)**3,hours=L*1e6/(1500*60),X=p=>215+(p-2)*16,Y=l=>215-Math.log10(l)*48,p=[];for(let q=2;q<=15;q+=.25)p.push([X(q),Y((C/q)**3)]);
+ let svg=`<circle cx="100" cy="145" r="72" fill="var(--muted)" fill-opacity=".35" stroke="var(--ink)" stroke-width="4"/><circle cx="100" cy="145" r="56" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/><circle cx="100" cy="145" r="34" fill="var(--muted)" fill-opacity=".35" stroke="var(--ink)" stroke-width="3"/><circle cx="100" cy="145" r="22" fill="var(--accent)" fill-opacity=".45" stroke="var(--ink)" stroke-width="3"/>`;
+ for(let j=0;j<9;j++){const a=Math.PI/2+j*2*Math.PI/9;svg+=`<circle cx="${(100+45*Math.cos(a)).toFixed(1)}" cy="${(145+45*Math.sin(a)).toFixed(1)}" r="10" fill="${j===0?'var(--warm)':'var(--paper)'}" stroke="var(--ink)" stroke-width="2.5"/>`}
+ svg+=arrow(100,62-P*3,100,120,'var(--warm)',6)+text(116,40,'load','start');
+ svg+=line(205,215,440,215,'var(--ink)',2.5)+line(205,215,205,45,'var(--ink)',2.5)+`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="${X(P).toFixed(1)}" cy="${Y(L).toFixed(1)}" r="7" fill="var(--warm)"/>`+text(214,38,'life (log scale)','start')+text(436,238,'load 2 to 15 kN','end');
+ return {svg,label:'A ball bearing with a load on its shaft, and a curve of its life that falls steeply with the load.',rows:[['C/P',num(C/P,2)],['Life L₁₀',num(L,0)+' million turns'],['At 1500 rev/min',num(hours,0)+' h']],text:P===2?'A light load: this lasts for years.':hours>8760?'More than a year, day and night.':hours>1000?'Less than a year, day and night. Double the load and only one eighth is left.':'Only for machines that rarely run. Take a larger bearing.'};
+}
+
+function boltJoint(P){
+ const Fi=30,C=.2,sep=Fi/(1-C),open=P>sep,b=open?P:Fi+C*P,m=open?0:Fi-(1-C)*P,X=p=>215+p*3.6,Y=f=>215-f*2.8,gap=open?10:0;
+ let svg=`<rect x="25" y="${100-gap}" width="150" height="38" fill="var(--accent)" fill-opacity=".35" stroke="var(--ink)" stroke-width="3"/><rect x="25" y="138" width="150" height="38" fill="var(--accent)" fill-opacity=".35" stroke="var(--ink)" stroke-width="3"/><rect x="90" y="${84-gap}" width="20" height="${108+gap}" fill="var(--warm)" stroke="var(--ink)" stroke-width="3"/><rect x="74" y="${82-gap}" width="52" height="18" fill="var(--warm)" stroke="var(--ink)" stroke-width="3"/><rect x="74" y="176" width="52" height="18" fill="var(--warm)" stroke="var(--ink)" stroke-width="3"/>`;
+ if(P>0)svg+=arrow(45,96-gap,45,84-gap-P*.6,'var(--ink)',5)+arrow(155,180,155,192+P*.6,'var(--ink)',5);
+ svg+=line(215,215,440,215,'var(--ink)',2.5)+line(215,215,215,40,'var(--ink)',2.5)+line(X(0),Y(Fi),X(sep),Y(sep),'var(--warm)',4)+line(X(sep),Y(sep),X(60),Y(60),'var(--warm)',4)+line(X(0),Y(Fi),X(sep),Y(0),'var(--accent)',4)+`<circle cx="${X(P).toFixed(1)}" cy="${Y(b).toFixed(1)}" r="7" fill="var(--warm)" stroke="var(--ink)" stroke-width="2"/><circle cx="${X(P).toFixed(1)}" cy="${Y(m).toFixed(1)}" r="7" fill="var(--accent)" stroke="var(--ink)" stroke-width="2"/>`+text(224,46,'red: bolt','start')+text(224,66,'blue: between the parts','start')+text(436,238,'outer force 0 to 60 kN','end');
+ return {svg,label:'Two plates held by a bolt while an outer force pulls them apart. A diagram shows the force in the bolt and the force between the plates.',rows:[['Force in the bolt',num(b,1)+' kN'],['Force between the parts',num(m,1)+' kN'],['The joint opens at',num(sep,1)+' kN']],text:P===0?'Only the preload acts.':open?'The joint is open. Now the bolt carries the whole force.':P>=30?'Close to the limit: the parts hardly press on each other.':'The bolt feels only a fifth of the outer force.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -923,6 +955,10 @@ export const figures={
  'E07-03':{title:'Change the sun of a planetary gear',control:'Teeth of the sun',min:12,max:36,step:6,start:24,unit:'',draw:planetGear},
  'E07-04':{title:'Make a cam larger',control:'Smallest radius r₀',min:20,max:60,step:5,start:25,unit:'mm',draw:camSize},
  'E07-05':{title:'Balance a disc',control:'Place of your weight',min:0,max:345,step:15,start:120,unit:'°',draw:balanceDisc},
- 'E07-06':{title:'Speed up a machine on springs',control:'Speed / natural frequency (tenths)',min:0,max:40,step:1,start:5,unit:'',draw:isolator}
+ 'E07-06':{title:'Speed up a machine on springs',control:'Speed / natural frequency (tenths)',min:0,max:40,step:1,start:5,unit:'',draw:isolator},
+ 'E07-07':{title:'Add a steady pull',control:'Mean stress σₘ',min:0,max:400,step:20,start:120,unit:'MPa',draw:goodmanLine},
+ 'E07-08':{title:'Make a shaft thicker',control:'Diameter',min:20,max:60,step:5,start:30,unit:'mm',draw:shaftSize},
+ 'E07-09':{title:'Load a ball bearing',control:'Load P',min:2,max:15,step:1,start:5,unit:'kN',draw:bearingLife},
+ 'E07-10':{title:'Pull at a bolted joint',control:'Outer force P',min:0,max:60,step:5,start:15,unit:'kN',draw:boltJoint}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

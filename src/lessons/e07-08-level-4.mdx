@@ -1,0 +1,64 @@
+---
+minutes: 55
+goals:
+  - Read a broken shaft and name the cause.
+  - Choose joints for changing torque.
+  - Judge fast and hot shafts.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Reading a broken shaft
+
+Two zones tell the story:
+
+- **Smooth, with rings like a shell:** the slow fatigue crack. The rings point back to the start.
+- **Rough:** the final break. A large rough zone means a high load.
+
+One start means bending in one direction. Two starts on opposite sides mean bending to and fro. Many small starts around the edge mean a high load on a sharp notch. A break at 45° like a screw means torsion with a brittle metal.
+
+<Ask id="E07-08.q56" />
+
+### Take metal away and get a stronger part
+
+Force flows like water. A sharp step makes it turn hard. A relief groove beside the step, a large radius, or a thicker seat with a soft end lets it turn gently. The part gets lighter and lives longer.
+
+The edge of a shrunk hub is a hidden notch. The shaft bends, the hub does not follow, and both rub by some thousandths of a millimetre. This **fretting** makes red dust and starts cracks. A slightly thicker seat for the hub helps.
+
+### Which joint for which torque?
+
+| Joint | Strong point | Weak point |
+| --- | --- | --- |
+| flat key | cheap, easy to open | play, notch |
+| splines | high torque, can slide | price |
+| shrink fit | no play, no slot | hard to open, fretting |
+| clamping ring | no play, easy to set | room, price |
+| shear pin | protects the machine | stops it |
+
+If the torque changes direction, avoid play. If the machine can jam, build in a fuse.
+
+### Fast shafts
+
+<Diagram draw="shake" args={{r:'1.7',z:'0.08'}} />
+
+A shaft above its critical speed runs calmly, since it turns about its centre of mass. The danger is the way up and down. In a journal bearing, the oil also moves round, at a bit less than half of the shaft speed, and can push the shaft along: **oil whirl**. Tilting pads stop this.
+
+### Angles and speed
+
+The torque from an uneven joint grows with ω² and with sin²β. At low speed, a farm machine can work at 30°. A car wheel needs a joint with constant speed: its balls always lie in the plane that halves the angle.
+
+<Ask id="E07-08.q57" />
+
+### Heat moves everything
+
+Steel grows by 12 µm per metre and kelvin. A pump foot of 0.5 m that gets 50 K warmer rises by 0.3 mm. This is ten times the allowed error of a fast coupling. So align for the **hot** state, and measure again after one day of work.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why is a stronger steel no cure for a shaft that bends too much?
+2. Where would you place the slot of a key, and where never?
+3. How do you check a shaft that must run for 40 years without a stop?
+4. Your coupling breaks each month. Which three measurements do you ask for?
