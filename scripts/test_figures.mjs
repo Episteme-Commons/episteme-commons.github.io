@@ -7,6 +7,7 @@ import {below,twoPlan,barsPlan,bellPlan,areaPlan,testPlan,manyPlan,cloudPlan} fr
 import {chartPlan,regionPlan,netPlan,tablePlan,blocksPlan,updownPlan} from '../src/lib/ops.mjs';
 import {seamPlan,spotPlan,erodePlan,printPlan,sinePlan,roughPlan,wiresPlan,stockPlan,jobsPlan,linePlan,cashPlan} from '../src/lib/shop.mjs';
 import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/lib/parts.mjs';
+import {loopPlan as circuitPlan,tankPlan,onoffPlan,springPlan} from '../src/lib/ctrl.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
 import {nozzlePlan} from '../src/lib/flow.mjs';
 // The four interactive lesson figures: known values and every slider position.
@@ -465,4 +466,21 @@ test('operations figures: limits, best plans, networks, tables and blocks agree 
  // All states of four blocks.
  {const r=[.9,.8,.7,.95];let s=0;for(let m=0;m<16;m++){const w=r.map((_,i)=>m>>i&1);if(w[0]&&(w[1]||w[2])&&w[3])s+=r.reduce((p,x,i)=>p*(w[i]?x:1-x),1)}near(blocksPlan({b:'A 0.9 / B 0.8 + C 0.7 / D 0.95'}).all,s)}
  {const p=updownPlan({t:'400 20 300 40 500 30'});near(p.mtbf,400);near(p.mttr,30);near(p.avail,1200/1290)}
+});
+test('Light ball, late shower and wide tank match small steps in time',()=>{
+ const n=x=>Number(x.replace('−','-').split(' ')[0]);
+ for(let h=1;h<=10;h++){let v=0,y=0,t=0;const dt=1e-5;while(y<h){v+=9.81*(1-v*v/8.6/8.6)*dt;y+=v*dt;t+=dt}const r=rows('F00-04',h);assert.ok(Math.abs(n(r['With air'])-t)<.006);let y2=0,v2=0,t2=0;while(y2<h){v2+=9.81*dt;y2+=v2*dt;t2+=dt}assert.ok(Math.abs(n(r['Model without air'])-t2)<.006)}
+ // Closed form for real roots of z² − z + k.
+ {const k=.2,s=Math.sqrt(1-4*k),a=(1+s)/2,b=(1-s)/2,e=m=>-23*((1-b)*a**m-(1-a)*b**m)/(a-b),i=[...Array(24).keys()].find(m=>Math.abs(e(m))<=1);assert.ok(Math.abs(n(rows('C09-01',k)['Near the goal after'])-i-1)<=1,`${i}`)}
+ assert.match(rows('C09-01',1.05)['Hottest water'],/grows/);assert.match(rows('C09-01',.95)['Hottest water'],/°C/);
+ for(const A of [1,2.5,5]){let h=0;const dt=.001;for(let i=0;i<100/dt;i++)h+=(.03-h/50)/A*dt;const r=rows('C09-02',A);assert.ok(Math.abs(n(r['Level after 100 s'])-h)<.006);assert.equal(n(r['Time constant τ']),50*A);assert.equal(r['Final level'],'1.5 m')}
+});
+test('control figures: loop, tank, thermostat and spring agree with direct steps',()=>{
+ const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`);
+ // Walk round the loop with a small step until nothing changes.
+ for(const [r,c,p,d,h] of [[10,4,2,0,1],[60,5,.4,-3,.5],[1,20,1,2,1]]){let y=0;for(let i=0;i<20000;i++)y+=.005*(p*(c*(r-h*y)+d)-y);const q=circuitPlan({r,c,p,d,h});near(q.y,y,1e-7);near(q.e,r-h*y,1e-6)}
+ near(circuitPlan({r:10,c:.5,p:1.5,d:0,open:'1'}).y,7.5);
+ {let h=.4;const dt=1e-3;for(let i=0;i<120/dt;i++)h+=(.03-h/50)/2*dt;near(tankPlan({A:2,q:.03,R:50,h0:.4}).at(120),h,1e-4)}
+ {const p=onoffPlan({lo:19,hi:21,To:5,max:35,tau:60});let T=19,t=0;const dt=1e-3;while(T<21){T+=(35-T)/60*dt;t+=dt}near(p.up,t,1e-3);t=0;while(T>19){T+=(5-T)/60*dt;t+=dt}near(p.down,t,1e-3);near(p.duty,p.up/p.period)}
+ {const p=springPlan({m:2,k:200,c:8,F:20}),P=p.path(3),s=p.z*p.w,w=Math.sqrt(p.w**2-s*s);for(const i of [40,133,400]){const t=3*i/400;near(P[i],.1*(1-Math.exp(-s*t)*(Math.cos(w*t)+s/w*Math.sin(w*t))),1e-6)}}
 });

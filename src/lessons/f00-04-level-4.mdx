@@ -1,0 +1,85 @@
+---
+minutes: 55
+goals:
+  - Weigh a better fit against more numbers, and separate verification from validation.
+  - Find hidden assumptions and the error of a small term that was left out.
+  - Discuss falsification with real cases from history.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Verification and validation
+
+| Question | Name | How |
+| --- | --- | --- |
+| Do I solve the equations right? | verification | known solutions, finer grid |
+| Do I solve the right equations? | validation | an independent test |
+
+A beautiful picture is neither.
+
+<Ask id="F00-04.q60" />
+
+### What does one more number cost?
+
+A larger model always fits the old points better. Two ideas tell you when to stop.
+
+**1. Two kinds of error.** A small model has a fixed error, since it is too simple. A large model has scatter, since each fitted number is uncertain:
+
+<Math tex={String.raw`\text{error}^2=\text{bias}^2+\sigma^2\,\frac{k}{n}`} display={true}/>
+
+**2. A fine for each number.** The AIC rule prefers the larger model only if n·ln(S₁/S₂) is larger than 2Δk.
+
+<Diagram draw="plot" args={{f:'2*exp(0-x/2) / x*0.12 / 2*exp(0-x/2)+x*0.12',names:'too simple / scatter / both',xmax:'12',ymax:'2.2',xl:'fitted numbers in the model',yl:'squared error on new points'}} caption="The best model is neither the smallest nor the largest one." />
+
+**Example 1.** 30 points. Two more numbers lower the sum of squares from 50 to 45. Gain: 30 × ln(50/45) − 4 = 3.16 − 4 = **−0.84**. Keep the smaller model.
+
+### Leave out a small term, but with care
+
+Solve εx² + x = 1 with a small ε. Without the first term, x = 1. Better: x ≈ 1 − ε. The error is about as large as ε itself.
+
+But look at εx² − x + 1 = 0 with the **large** solution x ≈ 1/ε. Without the first term, this solution is gone. A small number in front of the highest power can change everything. The same happens near a wall in a flow: the friction is small, but without it there is no boundary layer.
+
+### Hidden assumptions
+
+The dangerous ones are not on your list. Ask:
+
+- **Same as before?** Floods of the last 30 years for the next 100 years.
+- **Independent?** Ten parts from one tool have the same error.
+- **Average enough?** A river that is 1 m deep on average can drown you.
+- **Who is missing?** You see only the machines that came back.
+
+### Popper, and what came after him
+
+**Popper:** no number of good results proves "always". So look for hard tests that could show you are wrong. A theory that forbids much says much.
+
+**Duhem and Quine:** a test never checks one claim alone. It checks the theory **and** all helpers. So a failed test says only: somewhere here is a mistake.
+
+**Two planets show both sides.**
+
+- *Uranus* left its path. People kept Newton's law and predicted a new planet. It could be searched for, and Neptune was found in 1846.
+- *Mercury* also had a small error. Again a planet was predicted, "Vulcan". It was never found. In 1915, general relativity explained the error.
+
+At first, nobody could know which case was which. The repair was good science both times, because it could fail.
+
+**Kuhn:** in daily work, scientists do not throw away a theory after one failure. They collect open problems. A change comes when there are many, and when something better exists.
+
+### Beliefs in numbers
+
+Start with the odds, and multiply by the ratio of the chances.
+
+<Ask id="F00-04.q61" />
+
+**Example 2.** You believe with 10%, so 1:9. The result has the chance 0.9 with the theory and 0.05 without it: ratio 18. New odds 18:9 = 2:1, so **67%**.
+
+One good test does not make you sure. Several hard tests do.
+
+### Interview questions
+
+Answer aloud first.
+
+1. *When is a model good enough?* When a better one would not change the decision.
+2. *Your simulation and the test differ by 15%. What now?* Uncertainty of both, then the grid, then loads and supports, then material, and last the equations.
+3. *Can you prove a theory?* No. It can pass hard tests, and it has a range in which it was tested.
+4. *Is "falsifiable" enough for good science?* No. "The moon is made of cheese" is falsifiable, and false. It is a first condition only.
+5. *Why do you not simply use the most exact model?* It needs inputs that nobody knows, it hides the main effect, and it costs time.

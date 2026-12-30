@@ -1,0 +1,76 @@
+---
+minutes: 55
+goals:
+  - Combine boxes in a row, side by side and in a loop.
+  - Find output, error and the effect of a disturbance.
+  - Say what feedback repairs and what it cannot repair.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Signals and boxes
+
+A **signal** is a value that changes over time. A **box** turns one signal into another. Its **gain** says how many times larger the output is.
+
+| Boxes | Together |
+| --- | --- |
+| in a row, G₁ then G₂ | G₁·G₂ |
+| side by side, then added | G₁ + G₂ |
+| in a loop with the way back H | G/(1 + GH) |
+
+A gain can have a unit: volts per degree, rpm per volt.
+
+<Ask id="C09-01.q31" />
+
+To test a box, give it a **step**: the input jumps once and stays. What follows is the **step response**. It shows the delay, the speed and the swings.
+
+### The most important formula
+
+Go once around the loop. The output is y = C·P·(r − y). Solve for y:
+
+<Math tex={String.raw`y=\frac{L}{1+L}\,r,\qquad e=\frac{1}{1+L}\,r,\qquad L=C\cdot P`} display={true}/>
+
+L is the **loop gain**. It is what a signal is multiplied by in one round.
+
+<Diagram draw="circuit" args={{r:'10',c:'4',p:'2',names:'controller / process',show:'1'}} caption="L = 4 × 2 = 8. The output is 8/9 of the goal, and 1/9 stays as an error." />
+
+**Example 1.** r = 30, C = 5, P = 1. L = 5: y = 25, e = 5. Check: 5 × 5 × 1 = 25. ✓.
+
+<Ask id="C09-01.q32" />
+
+### With a disturbance
+
+A disturbance d enters before the process. Without control, it moves the output by P·d. With the loop:
+
+<Math tex={String.raw`y=\frac{L}{1+L}\,r+\frac{P}{1+L}\,d`} display={true}/>
+
+So the loop makes the effect **1 + L times smaller**.
+
+**Example 2.** r = 30, C = 5, P = 1, d = −6. y = 25 − 6/6 = **24**. Without a loop, the output would have lost 6.
+
+### The process wears out
+
+In an open loop, 20% less gain means 20% less output. In a closed loop, L/(1 + L) hardly changes if L is large.
+
+<Ask id="C09-01.q33" />
+
+### What feedback cannot repair
+
+The loop knows the world only through its sensor. If the sensor shows 2% too much, the output will be about 2% too low, and the loop is happy.
+
+If the sensor shows only a part H of the output, a strong loop gives y ≈ r/H.
+
+### On and off
+
+The cheapest controller has only two states. It turns on below one limit and off above another one.
+
+<Diagram draw="onoff" args={{lo:'19',hi:'21',To:'5',max:'35',tau:'60',xl:'time in min',yl:'temperature in °C'}} caption="A room with a thermostat. The gap of 2 °C keeps the switch from clicking all the time." />
+
+The room cools towards the outside temperature T₀ with its time constant τ. From the upper limit to the lower limit it needs
+
+<Math tex={String.raw`t_\text{off}=\tau\,\ln\frac{T_\text{hi}-T_0}{T_\text{lo}-T_0}`} display={true}/>
+
+**Example 3.** τ = 90 min, outside 1 °C, limits 19 and 21 °C: 90 × ln(20/18) = **9.5 min**.
+
+A smaller gap holds the temperature better, but the switch works more often and wears out.

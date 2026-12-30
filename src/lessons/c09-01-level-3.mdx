@@ -1,0 +1,72 @@
+---
+minutes: 60
+goals:
+  - Reduce loops within loops and work with real amplifiers.
+  - Calculate with sensitivity, sensor errors and moving goals.
+  - Choose between feedforward, cascade and more gain, and respect the delay.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Loops within loops
+
+Always start with the innermost loop. Replace it by one box, G/(1 + GH). Then go outwards.
+
+**Example 1.** Inner box 8 with the way back 0.5: 8/(1 + 4) = 1.6. Then a box with 5: 8. Outer loop with 1: 8/9 = **0.89**.
+
+If the way back is **added**, the formula is G/(1 − GH). This is positive feedback. At GH = 1, the output grows without limit.
+
+### Sensitivity
+
+How much does the output change if the process changes a little?
+
+<Math tex={String.raw`\frac{\Delta y}{y}=S\,\frac{\Delta P}{P},\qquad S=\frac{1}{1+L}`} display={true}/>
+
+<Ask id="C09-01.q46" />
+
+The same S tells how much of a disturbance is left. So one number describes two good things.
+
+**But errors of the sensor get through** with T = L/(1 + L), nearly fully.
+
+**Example 2.** L = 24. A process change of 5% moves the output by 0.2%. A sensor error of 5% moves it by 4.8%.
+
+An amplifier with a huge but unsteady gain A and a way back H gives A/(1 + AH) ≈ 1/H. Two good resistors make a bad amplifier exact. Harold Black had this idea in 1927, and it made long telephone lines possible.
+
+### Feedback changes the speed
+
+A process with the gain P and the time constant τ: τ·y′ + y = P·u. With u = C·(r − y):
+
+<Math tex={String.raw`\tau\,y'+(1+L)\,y=L\,r\quad\Rightarrow\quad \tau_\text{loop}=\frac{\tau}{1+L}`} display={true}/>
+
+<Ask id="C09-01.q47" />
+
+It gets faster since the controller pushes hard as long as the error is large. At the start, u is C·r, much more than at rest. If the actuator cannot give this, the loop stays slow.
+
+<Diagram draw="plot" args={{f:'1-exp(0-x) / 0.8*(1-exp(0-5*x))',names:'open loop / closed loop, L = 4',xmax:'4',ymax:'1.2',xl:'time in time constants',yl:'output (goal 1)'}} caption="The closed loop is five times faster. But it stops at 0.8, since a simple gain leaves an error." />
+
+### The goal moves
+
+A robot moves with y′ = K·e. If the point runs away with the speed v, the robot needs the same speed. So an error of **v/K** stays. The robot stays behind, but no longer falls back.
+
+### On average, a switch is a dimmer
+
+A heater of 2 kW must give 0.5 kW on average. Then it is on for 25% of the time. If the switching is fast compared with the process, nobody feels it. Modern motor drives work in this way.
+
+### Feedforward and cascade
+
+- **Feedforward** measures the disturbance and acts at once. Its error is the error of the model.
+- **Feedback** repairs what is left, and also what nobody measured.
+- **Cascade:** a fast inner loop holds a helper signal, for example the steam flow. The slow outer loop tells it the goal.
+
+**Example 3.** A disturbance of 10 °C. Feedforward takes away 70%, so 3 °C are left. A loop with L = 5 makes this 0.5 °C. Feedback alone would leave 1.7 °C.
+
+### The delay sets the limit
+
+With y′ = K·e and a sensor that is late by θ, the loop swings for ever at
+
+<Math tex={String.raw`K\,\theta=\frac{\pi}{2}`} display={true}/>
+
+Why? At this limit, the output swings as a sine wave with the angular speed K. The delay shifts it by a quarter turn. The correction then comes exactly so late that it feeds the swing.
+
+So before you tune, ask: how long is the delay, compared with the time constant? If the delay is longer, feedback is weak. Then use feedforward, or move the sensor.

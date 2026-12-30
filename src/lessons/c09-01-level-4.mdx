@@ -1,0 +1,81 @@
+---
+minutes: 60
+goals:
+  - Explain positive feedback, integral action and the place of the sensor.
+  - Work with S + T = 1, with windup and with loops in a computer.
+  - Know the limits of control, and design for safety and money.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### You cannot have everything
+
+Disturbances get through with S = 1/(1 + L). Sensor errors get through with T = L/(1 + L). Add both:
+
+<Math tex={String.raw`S+T=1`} display={true}/>
+
+This holds at each frequency, for each controller. So one chooses: at **low** frequencies a large L, since disturbances are slow. At **high** frequencies a small L, since noise is fast.
+
+<Ask id="C09-01.q60" />
+
+### The waterbed
+
+Can we at least make S small everywhere? No. If L falls fast enough at high frequencies, and the open loop is stable, then Bode found:
+
+<Math tex={String.raw`\int_0^\infty \ln|S|\,d\omega=0`} display={true}/>
+
+What you win at low frequencies, you pay at higher ones. There the loop makes disturbances **larger**. Good design spreads the cost over a wide range, so that the rise is small.
+
+**Example 1.** 4 times smaller from 0 to 1 rad/s. The cost is spread from 1 to 11 rad/s: ln|S| = ln 4/10 = 0.139, so |S| = **1.15**. If it is spread only to 3 rad/s, |S| = 2.
+
+<Ask id="C09-01.q61" />
+
+### Integral action and windup
+
+A simple gain needs an error to push. An **integrator** adds the error over time. It stands still only if the error is zero. So it finds the right push alone.
+
+But what if the valve is already fully open? The error stays, and the integrator goes on counting. When the temperature is finally right, the integrator is far too high and must first run empty. The output shoots over. This is **windup**. The cure: stop counting while the actuator is at its limit.
+
+### Loops in a computer
+
+A computer measures, thinks and acts in steps:
+
+<Math tex={String.raw`y_{n+1}=y_n+K\,(r-y_n)\quad\Rightarrow\quad e_{n+1}=(1-K)\,e_n`} display={true}/>
+
+| K | Behaviour |
+| --- | --- |
+| 0 to 1 | calm |
+| exactly 1 | there in one step |
+| 1 to 2 | swings, but dies out |
+| above 2 | grows |
+
+If the measurement is one step late, the limit falls from 2 to **1**, and swings begin at 0.25. A delay always costs gain.
+
+### Positive feedback
+
+y/r = G/(1 − GH). Each round makes the signal larger. This is bad for holding a goal, but useful for quick decisions: a light switch that snaps, a trigger, an avalanche. In nature, melting ice shows dark water, which takes up more sun, which melts more ice.
+
+### Feedback without a computer
+
+In many power reactors, hot fuel takes away more neutrons. More power means less reactivity. This **negative temperature coefficient** is a loop made by physics. It works without sensors and without electricity. Engineers trust such loops most.
+
+### Why better control earns money
+
+A limit must not be crossed. So the goal stays 3σ away from it. Less scatter means that the goal can move closer to the limit.
+
+<Diagram draw="bell" args={{m:'94',s:'2',lo:'100',side:'right',xl:'temperature in °C',show:'1'}} caption="With σ = 2 °C the goal can stand at 94 °C. With σ = 4 °C it had to be 88 °C." />
+
+### A loop trusts its sensor blindly
+
+A broken wire reads 0 °C, and the heater goes to full power. So protection needs its **own** sensor and its own switch. Control and protection must not share one point of failure.
+
+### Interview questions
+
+Answer aloud first.
+
+1. *What does feedback cost?* A sensor, noise in the actuator, and the danger of swings.
+2. *Why not a very large gain?* Delay, noise, limits of the actuator, and parts of the process that the model does not know.
+3. *Feedforward or feedback?* Both: feedforward for what you can measure early, feedback for the rest.
+4. *What is the first thing you look at in a bad loop?* The sensor: place, delay and noise. Then the valve. The controller comes last.
+5. *What does S + T = 1 mean in one sentence?* You cannot ignore the sensor and follow it at the same time.

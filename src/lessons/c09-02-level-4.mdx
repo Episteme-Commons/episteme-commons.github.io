@@ -1,0 +1,91 @@
+---
+minutes: 60
+goals:
+  - See the same model in machines, circuits and reactors.
+  - Work with joined stores and with loops around a store.
+  - Make a large model small, and say what it can no longer do.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### One language for all systems
+
+In each field there is a push and a flow.
+
+| | Push | Flow | Loses | Stores the flow | Stores the push |
+| --- | --- | --- | --- | --- | --- |
+| electricity | voltage | current | resistor | capacitor | coil |
+| motion | force | speed | damper | spring | mass |
+| water | pressure | flow | narrow pipe | tank | moving water |
+| heat | temperature | heat flow | wall | hot body | none |
+
+Push × flow is power, except for heat. Heat has only one kind of store. That is why a heated body alone never swings.
+
+### Stores that push back
+
+Two tanks are joined at the floor. Now the second level acts on the first one:
+
+<Math tex={String.raw`\tau\,h_1'=h_2-h_1+\dots,\qquad \tau\,h_2'=h_1-2h_2`} display={true}/>
+
+The time constants are no longer τ and τ, but **τ/0.382 = 2.62τ** and **τ/2.618 = 0.38τ**. These numbers come from s² + 3s + 1 = 0.
+
+<Ask id="C09-02.q60" />
+
+So you may not simply put two boxes in a row if the second one loads the first. This is a classic mistake with electric filters, too.
+
+### Things that fall over
+
+A stick on your hand: gravity does not pull it back, but further away.
+
+<Math tex={String.raw`\ddot\theta=\frac{3g}{2L}\,\theta\quad\Rightarrow\quad \theta\sim e^{t/T},\qquad T=\sqrt{\frac{2L}{3g}}`} display={true}/>
+
+An unstable system gives you a deadline. The delay of your loop must be clearly shorter than T.
+
+<Ask id="C09-02.q61" />
+
+### Why a reactor can be controlled
+
+The number of neutrons follows P′ = (ρ/l)·P. Prompt neutrons live only about l = 0.0001 s. With ρ = 0.001, the power would grow by e each 0.1 s. No machine could follow.
+
+But about 0.65% of the neutrons come late, after some seconds. They lift the mean life to about 0.085 s. Now the same ρ gives **85 s**. This holds only while ρ is much smaller than 0.0065. Above it, the prompt neutrons alone keep the reaction growing.
+
+**After the shutdown,** the balance does not end. Decay heat still gives about 6 to 7% at first, and it falls slowly. In − out must stay below zero for days.
+
+### A loop around a store
+
+Add an inflow K·(r − h) to a tank: A·h′ = K(r − h) − h/R. The controller works like a second outlet:
+
+<Math tex={String.raw`\tau=\frac{A}{K+1/R}`} display={true}/>
+
+**Example 1.** A = 4 m², R = 100 s/m², K = 0.03 m²/s: τ = 4/0.04 = **100 s**, and not 400 s.
+
+### Make a large model small
+
+Write down all time constants. Then look at the time that interests you.
+
+- Much **faster** stores: always in balance. Replace the equation by in = out.
+- Much **slower** stores: take the level as constant.
+- Only the rest needs equations.
+
+If you keep a very fast part, the simulation is **stiff**: a simple method needs tiny steps for something that you do not even want to see.
+
+<Diagram draw="plot" args={{f:'1-exp(0-x/4) / 1-exp(0-x/4)*1.0526+0.0526*exp(0-x/0.2)',names:'one store / with fast sensor',xmax:'16',ymax:'1.15',xl:'time',yl:'output'}} caption="The second curve has an extra store that is 20 times faster. You hardly see it." />
+
+### What a linear model can never do
+
+- Get empty in a finite time. A real tank with a hole does: t = 2A√h/b.
+- Swing for ever with a fixed size, such as a squeaking brake.
+- Behave differently for small and for large steps.
+
+If you see one of these, look for a bent curve or a limit.
+
+### Interview questions
+
+Answer aloud first.
+
+1. *How do you model a machine that you have never seen?* Boundary, stores, in and out, steady state, time constants, then a test with a step.
+2. *Why does a motor have a final speed without friction?* Its own voltage grows until no current is left.
+3. *Your model is too slow in the first second only. Why?* A fast part or a direct way is missing.
+4. *What does a gear do with inertia?* It divides it by n². So a large load can be easy for a small motor.
+5. *When do you stop to refine a model?* When the next detail changes less than the uncertainty of the inputs.

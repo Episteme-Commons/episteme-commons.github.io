@@ -105,7 +105,10 @@ const figures=[
  ['m04-08','0.3','1.1','This is the best line'],
  ['e08-08','0.05','0.2','one limit is too near'],
  ['e08-10','90','180','touches only one corner'],
- ['e08-12','1','3','the reserve gets better']
+ ['e08-12','1','3','the reserve gets better'],
+ ['f00-04','1','10','does not hold any more'],
+ ['c09-01','0.1','1.1','The loop is unstable'],
+ ['c09-02','1','5','A wide tank is slow']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

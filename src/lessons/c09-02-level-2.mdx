@@ -1,0 +1,81 @@
+---
+minutes: 55
+goals:
+  - Write the balance for water, heat, charge, salt and motion.
+  - Find the value at any time and the time for any value.
+  - Say when a simple linear model is good enough.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The recipe
+
+1. Draw a **boundary**.
+2. Name what is **stored**, and the level that shows it.
+3. Write: change = in − out.
+4. Express in and out by the level.
+
+| Store | Balance | Time constant |
+| --- | --- | --- |
+| water, floor A | A·h′ = q − h/R | A·R |
+| heat, C in J/K | C·T′ = P − (T − T₀)/R | C·R |
+| charge, C in F | C·u′ = (U − u)/R | C·R |
+| motion, m in kg | m·v′ = F − c·v | m/c |
+
+It is always the same equation. If you know one, you know all.
+
+**Example 1.** A cart of 50 kg, push 100 N, drag 20 N per m/s. At v = 2 m/s: 50·v′ = 100 − 40, so v′ = **1.2 m/s²**. Final speed: 100/20 = 5 m/s. τ = 50/20 = 2.5 s.
+
+<Ask id="C09-02.q31" />
+
+### The value at any time
+
+For a constant input, the level goes from its first value x₀ to its final value x<sub>∞</sub>:
+
+<Math tex={String.raw`x(t)=x_\infty+(x_0-x_\infty)\,e^{-t/\tau}`} display={true}/>
+
+Read it like this: **what is missing shrinks** by the factor e<sup>−t/τ</sup>.
+
+| Time | Done |
+| --- | --- |
+| τ | 63.2% |
+| 2τ | 86.5% |
+| 3τ | 95.0% |
+| 5τ | 99.3% |
+
+<Diagram draw="tank" args={{A:'2',q:'0.03',R:'50',hmax:'2',tmax:'400',qn:'0.03 m³/s',tl:'400 s',show:'1',u:'1'}} caption="The level goes fast at first and then creeps to 1.5 m." />
+
+<Ask id="C09-02.q32" />
+
+### The time for any value
+
+Turn the formula round:
+
+<Math tex={String.raw`t=\tau\,\ln\frac{\text{missing at the start}}{\text{missing at the end}}`} display={true}/>
+
+**Example 2.** A thermometer goes from 20 °C into air of 80 °C, τ = 15 s. When does it show 74 °C? Missing at the start 60 °C, at the end 6 °C: t = 15 × ln 10 = **34.5 s**.
+
+So wait about five time constants before you read a thermometer.
+
+### What changes what?
+
+| You double … | Final value | Time constant |
+| --- | --- | --- |
+| the input | doubles | same |
+| the store (A, C, m) | same | doubles |
+| the resistance R | doubles | doubles |
+
+### Is one straight line enough?
+
+A model is **linear** if twice the input gives twice the output. Many real things are bent: the flow through a valve grows with the **root** of the pressure.
+
+<Ask id="C09-02.q33" />
+
+Three questions before you use the simple model:
+
+- **Is it bent?** Then stay near the working point.
+- **Is there a limit?** Walls, a full valve, a motor at full power.
+- **Is a second store hidden?** One store cannot swing. If the real thing swings, look for a second one.
+
+A fast sensor with 2 s on a tank with 100 s may be taken as immediate.

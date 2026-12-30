@@ -1,0 +1,70 @@
+---
+minutes: 50
+goals:
+  - Fit a simple model and measure how far it misses.
+  - Compare the size of what you leave out with what you keep.
+  - Judge a test with uncertainties and with luck.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two ways to get a model
+
+- **From a law:** you know why. F = m·a holds also where you did not measure.
+- **From data:** you know only that it fits. It holds between the points.
+
+Most models in engineering mix both: the form comes from a law, and one or two numbers come from a test.
+
+### Fit one number
+
+A model y = k·x misses each point a little. The usual rule is: make the **sum of the squares** as small as possible. For a line through zero, this gives
+
+<Math tex={String.raw`k=\frac{\sum xy}{\sum x^2}`} display={true}/>
+
+Why squares? Plus and minus cannot cancel out, and one large miss counts more than many small ones.
+
+<Ask id="F00-04.q31" />
+
+**Example 1.** x = 1, 2, 4 and y = 3, 5, 12. Σxy = 3 + 10 + 48 = 61, Σx² = 21, so k = **2.90**. Measured minus model gives 0.10, −0.81 and 0.38. Root mean square: √((0.01 + 0.66 + 0.14)/3) = **0.52**.
+
+**More numbers fit better, but do not know more.** With ten numbers you can hit ten points exactly, even if they are noise. This is **overfitting**. So keep some points back, and test the model on them.
+
+### How large is what you leave out?
+
+Do not guess. Put a number on the small effect and divide by the large one.
+
+| Model | Leaves out | Look at |
+| --- | --- | --- |
+| falling without air | drag | drag/weight |
+| one temperature for a body | differences inside | Bi = hL/k, below 0.1 |
+| constant density of air | pressure changes density | ½·Ma² |
+| sin θ ≈ θ | the bend of the curve | about θ²/6 |
+
+<Ask id="F00-04.q32" />
+
+<Diagram draw="plot" args={{f:'x*pi/180 / sin(x)',names:'θ / sin θ',xmax:'90',ymax:'1.6',xl:'angle in degrees',yl:'value',mark:'14 0.244 1%'}} caption="Up to 14°, the simple model is within 1%. Then the curves part." />
+
+**Example 2.** Air flows with 50 m/s. Ma = 50/340 = 0.147, and ½ × 0.147² = 1.1%. Constant density is fine.
+
+The inputs set a limit, too. If they are known to 5%, a model that is better than 1% is wasted work. And do not write eight digits.
+
+### Does the difference mean something?
+
+The model says 12.0 ± 0.3. The test says 12.8 ± 0.4. Compare the difference with the **joint uncertainty** √(0.3² + 0.4²) = 0.5. Here it is 1.6 of them. This can be chance.
+
+<Ask id="F00-04.q33" />
+
+- Below 2: no conflict.
+- 2 to 3: look closer and measure again.
+- Above 3: something is wrong. The model, the sensor or an assumption.
+
+### What makes a hard test?
+
+1. The prediction is written down **before** the test.
+2. A wrong model would probably fail.
+3. The models that you compare say **different** things there.
+
+If a wrong model passes one test by luck with 20%, it passes three separate tests with only 0.2³ = 0.8%.
+
+**A theory failed. May you repair it?** Yes, if the repair makes a new prediction that can fail, too. "Except on Tuesdays" is no repair. It only hides the hole.
