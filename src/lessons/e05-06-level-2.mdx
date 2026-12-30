@@ -1,0 +1,59 @@
+---
+minutes: 60
+goals:
+  - Say when Bernoulli holds, and why.
+  - Find speeds from pressures and heights.
+  - Use heads with pumps, turbines and losses.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where the equation comes from
+
+A small piece of fluid moves along its path. Pressure pushes from behind and from the front, and weight pulls. The work of both becomes kinetic energy:
+
+<Math tex={String.raw`p+\tfrac12\rho V^2+\rho gz=\text{constant}`} display={true}/>
+
+Divide by ρ·g, and each term is a height in metres: pressure head, velocity head, height.
+
+**Conditions:** steady, no friction, constant density, no machine in between, along one streamline.
+
+**Why is the pressure low where the water is fast?** Water speeds up only if the pressure behind it is higher than in front of it. So the pressure falls on the way to the fast place.
+
+<Diagram draw="pipe" args={{parts:'100 5 / 58 4 / 100 5',names:'slow, high p / fast, low p / slow'}} />
+
+<Ask id="E05-06.q31" />
+
+### Four standard cases
+
+| Case | Result |
+| --- | --- |
+| hole in a tank | V = √(2gh) |
+| Pitot tube in a stream | V = √(2Δp/ρ) |
+| level pipe that narrows | p₁ − p₂ = ½ρ(V₂² − V₁²) |
+| point where the flow stops | p = p₀ + ½ρV² |
+
+**How to choose the two points:** one where you know everything (surface of a wide tank: p = air, V = 0), the other where you look for something.
+
+**Example 1.** A hole 2 m below the surface: V = √(19.62 × 2) = **6.3 m/s**.
+
+<Ask id="E05-06.q32" />
+
+### Add pumps, turbines and losses
+
+<Math tex={String.raw`\frac{p_1}{\rho g}+\frac{V_1^2}{2g}+z_1+h_p=\frac{p_2}{\rho g}+\frac{V_2^2}{2g}+z_2+h_t+h_{loss}`} display={true}/>
+
+Power of the water: P = ρ·g·Q·H. A pump needs P/η from its motor. A turbine gives η·P.
+
+**Example 2.** 20 l/s, 30 m up, 4 m loss: H = 34 m, P = 9.81 × 0.02 × 34 = **6.7 kW**.
+
+Losses draw a falling line along the pipe:
+
+<Diagram draw="plot" args={{f:'12-12*x/80',names:'head',xmax:'80',ymax:'12',xl:'distance in m',yl:'head in m'}} />
+
+<Ask id="E05-06.q33" />
+
+### Which way does it flow?
+
+Towards the smaller **total** head. Not always downwards, and not always towards the smaller pressure.

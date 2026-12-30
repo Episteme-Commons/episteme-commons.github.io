@@ -1,0 +1,52 @@
+---
+minutes: 45
+goals:
+  - Handle groups that cannot all be equal.
+  - Estimate unknown quantities from units.
+  - Plan a model test and its limits.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### When the groups fight
+
+A ship model would need the same Re and Fr. In water, this is impossible. So decide which effect rules, and correct the other one.
+
+<Ask id="E05-07.q56" />
+
+Other tricks: pressure tunnels (large ρ), very cold nitrogen (small ν), stretched depth in river models, full height with a small area in test loops for passive cooling of reactors.
+
+**Every new effect brings its group.** Cavitation: (p − p_v)/(½ρV²). Bubbles and drops: We. Natural flow by heat: Richardson number gβΔT·L/V².
+
+### Estimate with units alone
+
+**Example 1: the size of a blast.** R can depend only on E, t and ρ. One group: R⁵ρ/(E·t²). Tests show that it is about 1. So E ≈ ρR⁵/t². A few photos with a time and a scale gave away the energy of a bomb.
+
+**Example 2: walking speed.** Legs swing like a pendulum. Fr = V²/(gL) ≈ 1 is the limit: with L = 0.9 m, V = √(9.81 × 0.9) = **3 m/s**. Faster than this, you must run.
+
+### Size matters
+
+Weight goes with L³, area with L². So stress goes with L. Large animals need thick legs, large machines need strong frames.
+
+<Diagram draw="plot" args={{f:'x*x*x / x*x / x',names:'weight / area / stress',xmin:'1',xmax:'3',ymax:'27',xl:'times larger',yl:'factor'}} />
+
+**Low Re:** no inertia. Bacteria stop at once. A motion that repeats itself backwards gives nothing.
+
+<Ask id="E05-07.q57" />
+
+### Plan a test
+
+1. Which effects could appear? One group for each.
+2. Which are large or small? Leave out what is below 1%.
+3. Can the rest be equal? If not, which correction is known?
+4. Test two model sizes. If both give the same coefficients, trust the result.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why can you not test a small ship at the right Re and Fr?
+2. What do you gain from the Pi theorem, and what can it not tell you?
+3. What does a Reynolds number of 0.01 mean for a swimmer?
+4. How would you test the cooling of a reactor without a reactor?

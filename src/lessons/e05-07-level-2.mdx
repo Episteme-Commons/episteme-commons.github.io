@@ -1,0 +1,55 @@
+---
+minutes: 60
+goals:
+  - Find the groups of a problem with the Pi theorem.
+  - Say what Re, Fr, We, Ma and Euler number compare.
+  - Scale speeds and forces from a model.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why groups?
+
+Nature does not know metres. A true law must also hold in feet. So it can be written with numbers that have no units. This saves tests: in place of six quantities, you vary two groups.
+
+<Diagram draw="plot" args={{f:'0.47-0.27/(1+exp(-14*(x-5.5)))',names:'C_D',xmin:'3',xmax:'7',ymax:'0.6',xl:'log₁₀ of Re',yl:'C_D'}} />
+
+This one curve holds for each smooth sphere in each fluid.
+
+<Ask id="E05-07.q31" />
+
+### The recipe
+
+1. List all quantities: n.
+2. Count the basic units: usually k = 3 (kg, m, s).
+3. There are n − k groups.
+4. Choose 3 repeating quantities, usually ρ, V, d.
+5. Join each other quantity with them so that all units cancel.
+
+**Example 1.** Drag F depends on V, d, ρ, μ. n = 5, so 2 groups. F has kg·m/s², and ρV²d² has the same. So F/(ρV²d²). And μ/(ρVd), which is 1/Re. Result: **F/(ρV²d²) = f(Re)**.
+
+<Ask id="E05-07.q32" />
+
+### What the groups compare
+
+| Group | Formula | Compares inertia with |
+| --- | --- | --- |
+| Reynolds | ρVL/μ | friction |
+| Froude | V/√(gL) | weight, waves |
+| Weber | ρV²L/σ | surface tension |
+| Mach | V/c | compression |
+| Euler | Δp/(ρV²) | pressure |
+
+A large value means: the partner can be left out.
+
+### Models
+
+The model must have the same shape, and the important group must be equal. Then the coefficients are equal, too.
+
+**Under water, in air, in pipes:** same Re. The small model needs a higher speed.
+**With waves:** same Fr. V_model = V/√scale. The small model is slower.
+
+**Example 2.** A ship with 8 m/s, scale 1:16. V = 8/4 = **2 m/s**.
+
+<Ask id="E05-07.q33" />

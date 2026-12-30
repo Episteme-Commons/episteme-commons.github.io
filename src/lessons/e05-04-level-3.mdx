@@ -1,0 +1,64 @@
+---
+minutes: 75
+goals:
+  - Solve filling and emptying as a differential equation.
+  - Use a control volume with flow through its side.
+  - Find a missing velocity component.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Tanks whose outflow changes
+
+Write the balance, separate the variables, integrate. Three cases return again and again.
+
+**Mixing:** a full tank with volume V, and Q flows through it. The share of the old liquid is e^(−Qt/V).
+
+<Diagram draw="plot" args={{f:'100*exp(-0.01*x)',names:'old liquid in %',xmax:'300',ymax:'100',xl:'time in s',yl:'share in %'}} />
+
+<Ask id="E05-04.q44" />
+
+**Emptying through a hole:** the speed is √(2gh). So
+
+<Math tex={String.raw`t=\frac{A}{C_dA_2}\sqrt{\frac{2h}{g}}`} display={true}/>
+
+This is twice the time at the first speed.
+
+**Example 1.** A = 2 m², hole 0.001 m², C_d = 0.6, h = 1 m. t = 3333 × 0.4515 = **1505 s**, or 25 min.
+
+**A tank with sloping walls:** use the area of the surface at this moment: A(h)·dh/dt = Q. Do not use the volume divided by the height.
+
+**A vacuum pump** takes the same volume each second, but less and less mass: p = p₀·e^(−St/V).
+
+### Flow through the side
+
+Draw the box, give each side its flow, and set the sum to zero.
+
+**The box over a plate.** Air comes in with U over the height δ. At the end, the profile is slower. So less air leaves there, and the rest must leave through the top. For a straight profile, the end has U·δ/2, and the top the other half.
+
+**The gap that closes.** Two discs come together with V. The oil π·R²·V leaves through the edge 2π·R·h. So u = V·R/(2h).
+
+**Porous walls:** what comes in through the wall adds to the mean speed.
+
+<Ask id="E05-04.q45" />
+
+### Profiles with a power law
+
+Turbulent flow in a pipe follows roughly u = U·(y/R)^(1/n). The integral over the rings gives
+
+<Math tex={String.raw`\frac VU=\frac{2n^2}{(n+1)(2n+1)}`} display={true}/>
+
+For n = 7, this is 0.82.
+
+### Continuity at a point
+
+In plane flow of constant density, ∂u/∂x + ∂v/∂y = 0. **Example 2.** u = 3xy² and v = 0 at y = 0. ∂v/∂y = −3y², so **v = −y³**.
+
+For a moving boundary, the flow through it is ρ·A·(V − V_boundary).
+
+### Exam traps
+
+- In gas flow with heating, the area can stay the same and the speed still grows.
+- V/Q is a time. After three times this time, 95% of the old liquid is gone.
+- "Neglect the change of the level" means that the tank is much wider than the hole.
