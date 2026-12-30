@@ -174,3 +174,21 @@ test('dye line, pipe loss, wing, choked nozzle and pump match independent values
  for(let p=10;p<=100;p+=5){const r=rows('E05-11',p);assert.ok(Math.abs(n(r['Mass flow'])-100*(p<=50?1:flow(p/100)/best))<=.51,p);if(p<=50)assert.equal(n(r['Mach number in the throat']),1)}
  for(let s=65;s<=100;s+=5){const r=rows('E05-12',s),Q=n(r['Volume flow']),H=n(r['Head']);assert.ok(Math.abs(40*(s/100)**2-.1*Q*Q-H)<.2);assert.ok(Math.abs(15+.15*Q*Q-H)<.25);assert.ok(Math.abs(n(r['Power into the water'])-9.81*Q*H/1000)<.04)}
 });
+test('wall, coated wire, fin and cooling ball match independent values',()=>{
+ const n=x=>Number(x.split(' ')[0].replace('−','-').replace('%',''));
+ for(let d=0;d<=200;d+=20){
+  // Find the inner surface temperature at which the room gives as much heat as the wall lets pass.
+  let lo=0,hi=20;for(let i=0;i<60;i++){const t=(lo+hi)/2;(8*(20-t)>t/(.2/.8+d/40+1/25))?lo=t:hi=t}const r=rows('E06-01',d);
+  assert.ok(Math.abs(n(r['Inner surface of the wall'])-lo)<=.051);assert.ok(Math.abs(n(r['Heat loss through 1 m²'])-8*(20-lo))<=.051);assert.ok(Math.abs(n(r['Resistance of 1 m²'])*8*(20-lo)-20)<.3)}
+ const loss=[];for(let t=0;t<=20;t++){
+  // Add the resistances of 2000 thin shells instead of using the logarithm.
+  let R=0;for(let i=0;i<2000;i++)R+=t/2000/(2*Math.PI*.1*(2+t*(i+.5)/2000));const r2=(2+t)/1000,q=50/(R+1/(10*2*Math.PI*r2)),r=rows('E06-02',t);assert.ok(Math.abs(n(r['Heat loss per metre'])-q)<=.051);loss.push(q)}
+ assert.equal(loss.indexOf(Math.max(...loss)),8);
+ for(let L=10;L<=100;L+=10){
+  // Solve the fin balance on 2000 slices from the tip to the base and scale it to 60 K at the base.
+  const N=20000,dx=L/1000/N,m2=2*50/(50*.001);let a=1,g=0,sum=0;for(let i=0;i<N;i++){g+=m2*a*dx;a+=g*dx;sum+=a*dx}
+  const r=rows('E06-03',L),q=2*50*60*sum/a;assert.ok(Math.abs(n(r['Heat of a fin 1 m wide'])-q)<.6,L);assert.ok(Math.abs(n(r['Efficiency of the fin'])-100*sum/a/(L/1000))<.6)}
+ for(let t=0;t<=300;t+=25){
+  let T=800;const M=20000;for(let i=0;i<M;i++)T-=(T-25)*100/(7800*480*.002)*t/M;const r=rows('E06-04',t);
+  assert.ok(Math.abs(n(r['Temperature of the ball'])-T)<.7,t);assert.ok(Math.abs(n(r['It cools now by'])-(T-25)*100/(7800*480*.002))<.06)}
+});

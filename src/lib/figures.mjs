@@ -683,6 +683,37 @@ function pumpCurve(n){
  return {svg,label:'A falling pump curve and a rising pipe curve cross at the operating point. A slower motor moves the pump curve down.',rows:[['Volume flow',num(Q,1)+' l/s'],['Head',num(H,1)+' m'],['Power into the water',num(P/1000)+' kW']],text:n===100?'Full speed: both curves meet at 10 l/s and 30 m.':n===65?'The pump can hardly lift the water by 15 m. Slightly slower, and nothing would flow.':'A slower motor gives less flow and needs much less power.'};
 }
 
+function wallLayers(mm){
+ const R=[.125,.25,mm/1000/.04,.04],sum=R.reduce((a,b)=>a+b),q=20/sum,w=mm*.65,Y=t=>210-t*7,x0=130,x1=230,x2=x1+w,T1=20-q*R[0],T2=T1-q*R[1],T3=T2-q*R[2];
+ let svg=`<rect x="${x0}" y="50" width="100" height="180" fill="var(--warm)" fill-opacity=".3" stroke="var(--ink)" stroke-width="3"/>`+(mm?`<rect x="${x1}" y="50" width="${w}" height="180" fill="var(--muted)" fill-opacity=".3" stroke="var(--ink)" stroke-width="3"/>`:'');
+ svg+=`<path d="${path([[20,Y(20)],[90,Y(20)],[x0,Y(T1)],[x1,Y(T2)],[x2,Y(T3)],[x2+30,Y(0)],[445,Y(0)]])}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round"/>`;
+ svg+=text(24,Y(20)-12,'20 °C','start')+text(444,Y(0)-12,'0 °C','end')+text(180,250,'brick')+(mm>=60?text(x1+w/2,250,'glass wool'):'')+text(60,250,'inside')+text(x2+(445-x2)/2,250,'outside')+text(180,38,'line: temperature');
+ return {svg,label:'A brick wall with a layer of glass wool on its outer side. A line shows the temperature. It falls most in the glass wool.',rows:[['Resistance of 1 m²',num(sum)+' m²·K/W'],['Heat loss through 1 m²',num(q,1)+' W'],['Inner surface of the wall',num(T1,1)+' °C']],text:mm===0?'Without glass wool, the inner surface is cold and the loss is large.':mm<=60?'A thin layer already saves most of the heat.':'Each new layer still helps, but it saves less than the one before.'};
+}
+
+function wireCoat(t){
+ const r1=2,r2=r1+t,k=.1,h=10,q=x=>50/(Math.log(x/r1)/(2*Math.PI*k)+1/(h*2*Math.PI*x/1000)),X=x=>215+x*10.6,Y=v=>220-v*8.6,p=[];for(let i=0;i<=20;i+=.5)p.push([X(i),Y(q(r1+i))]);
+ let svg=`<circle cx="100" cy="125" r="${r2*3.6}" fill="var(--muted)" fill-opacity=".35" stroke="var(--ink)" stroke-width="2.5"/><circle cx="100" cy="125" r="${r1*3.6}" fill="var(--warm)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ svg+=line(215,220,440,220,'var(--ink)',2.5)+line(215,220,215,40,'var(--ink)',2.5)+`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="4"/>`+line(X(8),220,X(8),Y(q(10)).toFixed(1),'var(--muted)',2,'stroke-dasharray="5 4"')+`<circle cx="${X(t)}" cy="${Y(q(r2)).toFixed(1)}" r="8" fill="var(--warm)"/>`+text(225,36,'heat loss per metre','start')+text(325,258,'thickness of the coat')+text(215,240,'0')+text(X(8),240,'8')+text(427,240,'20 mm')+text(100,240,'wire and coat');
+ return {svg,label:'A wire with a plastic coat, seen from its end, and a curve of the heat loss. The curve first rises, then falls slowly.',rows:[['Outer radius',r2+' mm'],['Heat loss per metre',num(q(r2),1)+' W'],['Compared with the bare wire',num(100*q(r2)/q(r1),0)+'%']],text:t===0?'The bare wire has little surface for the air.':t<8?'More coat, more loss: the larger surface wins.':t===8?'The critical radius of 10 mm: here the wire loses most heat.':'Now the coat holds back more than the larger surface gives away.'};
+}
+
+function finLength(L){
+ const m=Math.sqrt(2*50/(50*.001)),x=m*L/1000,e=Math.tanh(x)/x,q=e*50*2*L/1000*60,S=3.6,n=20;let svg=`<rect x="24" y="40" width="36" height="110" fill="var(--warm)" stroke="var(--ink)" stroke-width="3"/>`;
+ for(let i=0;i<n;i++){const s=(i+.5)/n;svg+=`<rect x="${(60+s*L*S-L*S/n/2).toFixed(1)}" y="86" width="${(L*S/n+.6).toFixed(1)}" height="18" fill="var(--warm)" fill-opacity="${(Math.cosh(x*(1-s))/Math.cosh(x)).toFixed(3)}"/>`}
+ svg+=`<rect x="60" y="86" width="${L*S}" height="18" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+ const p=[];for(let i=0;i<=40;i++)p.push([60+i/40*L*S,240-70*Math.cosh(x*(1-i/40))/Math.cosh(x)]);
+ svg+=line(60,240,430,240,'var(--ink)',2.5)+line(60,240,60,162,'var(--ink)',2.5)+`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="4"/>`+text(76,172,'temperature above the air','start')+text(42,30,'80 °C')+text(300,60,'air, 20 °C')+text(430,262,'along the fin','end');
+ return {svg,label:'A thin steel fin on a hot wall. Its colour and a curve below show that it gets colder towards its tip.',rows:[['mL',num(x)],['Efficiency of the fin',num(100*e,0)+'%'],['Heat of a fin 1 m wide',num(q,0)+' W']],text:x<1?'Short: the whole fin stays warm.':x<2.5?'The tip is clearly colder, but it still helps.':'Too long: the outer part has almost the temperature of the air.'};
+}
+
+function coolBall(t){
+ const tau=74.88,f=s=>Math.exp(-s/tau),T=25+775*f(t),X=s=>150+s*.95,Y=v=>220-v*.22,p=[];for(let s=0;s<=300;s+=5)p.push([X(s),Y(25+775*f(s))]);
+ let svg=`<circle cx="70" cy="120" r="34" fill="var(--muted)" fill-opacity=".3"/><circle cx="70" cy="120" r="34" fill="var(--warm)" fill-opacity="${(f(t)*.95).toFixed(3)}" stroke="var(--ink)" stroke-width="3.5"/>`+text(70,184,num(T,0)+' °C');
+ svg+=line(150,220,440,220,'var(--ink)',2.5)+line(150,220,150,36,'var(--ink)',2.5)+line(150,Y(25),440,Y(25),'var(--muted)',2,'stroke-dasharray="5 4"')+`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="4"/>`+line(X(t),220,X(t),Y(T).toFixed(1),'var(--warm)',2)+`<circle cx="${X(t)}" cy="${Y(T).toFixed(1)}" r="7" fill="var(--warm)"/>`+text(160,38,'temperature','start')+text(434,Y(25)-24,'air, 25 °C','end')+text(150,242,'0')+text(430,242,'300 s')+text(295,262,'time');
+ return {svg,label:'A glowing steel ball and its falling temperature curve. The curve is steep at first and then gets flat.',rows:[['Temperature of the ball',num(T,0)+' °C'],['Left of the difference',num(100*f(t),0)+'%'],['It cools now by',num(775*f(t)/tau,1)+' K per second']],text:t===0?'At the start the difference is largest, so the ball cools fastest.':t===75?'One time constant: 37% of the difference is left.':t===150?'Two time constants: about one seventh is left.':t===225?'Three time constants: 5% is left.':t>225?'Almost as cold as the air. The last degrees take very long.':'The smaller the difference, the slower the ball cools.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -746,6 +777,10 @@ export const figures={
  'E05-09':{title:'Choose a pipe for 15 l/s',control:'Inner diameter',min:60,max:160,step:10,start:80,unit:'mm',draw:pipeLoss},
  'E05-10':{title:'Tilt a wing',control:'Angle of attack',min:0,max:20,step:2,start:6,unit:'°',draw:wing},
  'E05-11':{title:'Lower the pressure in the room',control:'Room pressure, share of the tank pressure',min:10,max:100,step:5,start:80,unit:'%',draw:choke},
- 'E05-12':{title:'Slow down a pump',control:'Speed of the motor',min:65,max:100,step:5,start:90,unit:'%',draw:pumpCurve}
+ 'E05-12':{title:'Slow down a pump',control:'Speed of the motor',min:65,max:100,step:5,start:90,unit:'%',draw:pumpCurve},
+ 'E06-01':{title:'Insulate a wall',control:'Thickness of the glass wool',min:0,max:200,step:20,start:40,unit:'mm',draw:wallLayers},
+ 'E06-02':{title:'Coat a hot wire',control:'Thickness of the coat',min:0,max:20,step:1,start:2,unit:'mm',draw:wireCoat},
+ 'E06-03':{title:'Make a fin longer',control:'Length of the fin',min:10,max:100,step:10,start:30,unit:'mm',draw:finLength},
+ 'E06-04':{title:'Watch a ball cool',control:'Time',min:0,max:300,step:25,start:50,unit:'s',draw:coolBall}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

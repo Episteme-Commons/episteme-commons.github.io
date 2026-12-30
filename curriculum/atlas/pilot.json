@@ -985,6 +985,62 @@
       "locator": "Pumps, characteristic curves, affinity, specific speed and cavitation",
       "url": "https://www.hds.bme.hu/letoltesek/targyak/BMEGEVGBX01_ENG/fluid_machinery_lecture_notes.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "lienhard-heat",
+      "author": "J. H. Lienhard IV and J. H. Lienhard V",
+      "title": "A Heat Transfer Textbook",
+      "locator": "§1.3, Modes of heat transfer; §2.3, Thermal resistance (free edition)",
+      "url": "https://ahtt.mit.edu/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "rodgers-heat",
+      "author": "T. Rodgers",
+      "title": "Heat Transfer, lecture notes, University of Manchester",
+      "locator": "Chapters 2, 3 and 5: resistances, conduction, critical radius, transient heating",
+      "url": "https://personalpages.manchester.ac.uk/staff/tom.rodgers/documents/HT_Notes.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-sources",
+      "author": "MIT 16.Unified",
+      "title": "Thermodynamics and Propulsion notes",
+      "locator": "§18.1, Temperature Distributions in the Presence of Heat Sources",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node127.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-fin",
+      "author": "MIT 16.Unified",
+      "title": "Thermodynamics and Propulsion notes",
+      "locator": "§18.2, Heat Transfer From a Fin",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node128.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-transient",
+      "author": "MIT 16.Unified",
+      "title": "Thermodynamics and Propulsion notes",
+      "locator": "§18.3, Transient Heat Transfer",
+      "url": "https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node129.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nptel-two-dim",
+      "author": "NPTEL",
+      "title": "Heat transfer course slides, module 4",
+      "locator": "Multi-Dimensional Steady State Heat Conduction",
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/112108149/pdf/M4/M4TeacherSlides.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "famu-spatial",
+      "author": "F. S. Alvi",
+      "title": "EML 3016 lecture notes, FAMU-FSU College of Engineering",
+      "locator": "Transient conduction: spatial effects",
+      "url": "https://web1.eng.famu.fsu.edu/~alvi/EML3016/Lecture-notes-new/spatial%20effects/spatial%20effects.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -3647,6 +3703,175 @@
       "definition": "The head above the vapour pressure at the inlet of a pump.",
       "source_ids": [
         "hos-machines"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "heat.conduction",
+      "title": "Heat conduction",
+      "lesson_id": "E06-01",
+      "definition": "Heat flow through a material that stays in place: Q̇ = kAΔT/L for a flat wall.",
+      "source_ids": [
+        "lienhard-heat",
+        "rodgers-heat"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "heat.convection",
+      "title": "Heat convection",
+      "lesson_id": "E06-01",
+      "definition": "Heat flow between a surface and a moving fluid: Q̇ = hA(T_s − T_∞).",
+      "source_ids": [
+        "lienhard-heat",
+        "rodgers-heat"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "heat.radiation",
+      "title": "Thermal radiation",
+      "lesson_id": "E06-01",
+      "definition": "Energy that a surface sends out as electromagnetic waves because of its temperature.",
+      "source_ids": [
+        "lienhard-heat",
+        "rodgers-heat"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "heat.thermal-resistance",
+      "title": "Thermal resistance",
+      "lesson_id": "E06-01",
+      "definition": "The temperature difference divided by the steady heat flow.",
+      "source_ids": [
+        "lienhard-heat",
+        "rodgers-heat"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "conduction.heat-equation",
+      "title": "Heat equation in one direction",
+      "lesson_id": "E06-02",
+      "definition": "The balance of a thin slice; in a steady state k·d²T/dx² + q̇ = 0.",
+      "source_ids": [
+        "lienhard-heat",
+        "mit-sources"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "conduction.cylinder",
+      "title": "Conduction through a pipe wall",
+      "lesson_id": "E06-02",
+      "definition": "The resistance is ln(r₂/r₁)/(2πkL).",
+      "source_ids": [
+        "lienhard-heat",
+        "rodgers-heat"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "conduction.critical-radius",
+      "title": "Critical radius of insulation",
+      "lesson_id": "E06-02",
+      "definition": "The outer radius k/h at which an insulated pipe or wire loses most heat.",
+      "source_ids": [
+        "lienhard-heat",
+        "rodgers-heat"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "conduction.heat-source",
+      "title": "Heat source in a solid",
+      "lesson_id": "E06-02",
+      "definition": "Heat that is made inside a solid, for example by an electric current.",
+      "source_ids": [
+        "mit-sources"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fin.fin",
+      "title": "Fin",
+      "lesson_id": "E06-03",
+      "definition": "A thin rib that enlarges a surface to give off more heat.",
+      "source_ids": [
+        "mit-fin"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fin.efficiency",
+      "title": "Fin efficiency",
+      "lesson_id": "E06-03",
+      "definition": "The heat of a fin divided by the heat of an equal fin that has the base temperature everywhere.",
+      "source_ids": [
+        "mit-fin"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "conduction.shape-factor",
+      "title": "Conduction shape factor",
+      "lesson_id": "E06-03",
+      "definition": "The length S in Q̇ = Sk(T₁ − T₂) for heat flow in two or three directions.",
+      "source_ids": [
+        "nptel-two-dim"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "conduction.grid",
+      "title": "Grid method for conduction",
+      "lesson_id": "E06-03",
+      "definition": "A body is replaced by points; without sources, each is the average of its neighbours in a square grid.",
+      "source_ids": [
+        "nptel-two-dim"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "transient.biot-number",
+      "title": "Biot number",
+      "lesson_id": "E06-04",
+      "definition": "The ratio hL/k of the resistance inside a body to the one at its surface.",
+      "source_ids": [
+        "lienhard-heat",
+        "mit-transient"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "transient.lumped-capacitance",
+      "title": "Lumped capacitance",
+      "lesson_id": "E06-04",
+      "definition": "A body with a small Biot number is treated as if it had one temperature.",
+      "source_ids": [
+        "lienhard-heat",
+        "mit-transient"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "transient.diffusivity",
+      "title": "Thermal diffusivity",
+      "lesson_id": "E06-04",
+      "definition": "α = k/(ρc): how fast changes of temperature move through a material.",
+      "source_ids": [
+        "lienhard-heat"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "transient.fourier-number",
+      "title": "Fourier number",
+      "lesson_id": "E06-04",
+      "definition": "αt/L²: the time compared with the time that heat needs to cross a body.",
+      "source_ids": [
+        "famu-spatial"
       ],
       "scientific_status": "draft"
     }
@@ -8347,6 +8572,286 @@
       "conditions": "Inlet of a pump.",
       "source_ids": [
         "hos-machines"
+      ]
+    },
+    {
+      "id": "edge.409",
+      "from": "transfer.heat",
+      "to": "heat.conduction",
+      "type": "prerequisite_for",
+      "reason": "Conduction is one way in which heat passes.",
+      "conditions": "Temperature difference.",
+      "source_ids": [
+        "lienhard-heat"
+      ]
+    },
+    {
+      "id": "edge.410",
+      "from": "derivative.derivative",
+      "to": "heat.conduction",
+      "type": "prerequisite_for",
+      "reason": "The heat flux follows the slope of the temperature.",
+      "conditions": "Fourier’s law.",
+      "source_ids": [
+        "lienhard-heat"
+      ]
+    },
+    {
+      "id": "edge.411",
+      "from": "heat.conduction",
+      "to": "heat.convection",
+      "type": "distinguishes_from",
+      "reason": "In convection, a moving fluid takes the heat along.",
+      "conditions": "At the wall itself, the fluid only conducts.",
+      "source_ids": [
+        "lienhard-heat"
+      ]
+    },
+    {
+      "id": "edge.412",
+      "from": "heat.radiation",
+      "to": "heat.conduction",
+      "type": "distinguishes_from",
+      "reason": "Radiation needs no material between the bodies.",
+      "conditions": "Transparent gap or vacuum.",
+      "source_ids": [
+        "lienhard-heat"
+      ]
+    },
+    {
+      "id": "edge.413",
+      "from": "heat.conduction",
+      "to": "heat.thermal-resistance",
+      "type": "prerequisite_for",
+      "reason": "A flat wall has the resistance L/(kA).",
+      "conditions": "Steady state.",
+      "source_ids": [
+        "lienhard-heat",
+        "rodgers-heat"
+      ]
+    },
+    {
+      "id": "edge.414",
+      "from": "heat.convection",
+      "to": "heat.thermal-resistance",
+      "type": "prerequisite_for",
+      "reason": "A surface in a fluid has the resistance 1/(hA).",
+      "conditions": "Steady state.",
+      "source_ids": [
+        "lienhard-heat",
+        "rodgers-heat"
+      ]
+    },
+    {
+      "id": "edge.415",
+      "from": "heat.conduction",
+      "to": "conduction.heat-equation",
+      "type": "prerequisite_for",
+      "reason": "It is the balance of a slice with Fourier’s law on both sides.",
+      "conditions": "Constant conductivity.",
+      "source_ids": [
+        "mit-sources"
+      ]
+    },
+    {
+      "id": "edge.416",
+      "from": "conduction.heat-source",
+      "to": "conduction.heat-equation",
+      "type": "relates_to",
+      "reason": "The source adds a constant to the balance.",
+      "conditions": "Even source.",
+      "source_ids": [
+        "mit-sources"
+      ]
+    },
+    {
+      "id": "edge.417",
+      "from": "heat.thermal-resistance",
+      "to": "conduction.cylinder",
+      "type": "prerequisite_for",
+      "reason": "The same idea holds for a pipe wall with a growing area.",
+      "conditions": "Steady state.",
+      "source_ids": [
+        "lienhard-heat",
+        "rodgers-heat"
+      ]
+    },
+    {
+      "id": "edge.418",
+      "from": "integral.definite",
+      "to": "conduction.cylinder",
+      "type": "prerequisite_for",
+      "reason": "The integral of 1/r gives the logarithm.",
+      "conditions": "Constant conductivity.",
+      "source_ids": [
+        "rodgers-heat"
+      ]
+    },
+    {
+      "id": "edge.419",
+      "from": "conduction.cylinder",
+      "to": "conduction.critical-radius",
+      "type": "prerequisite_for",
+      "reason": "More insulation raises one resistance and lowers the other.",
+      "conditions": "Pipe or wire in a fluid.",
+      "source_ids": [
+        "lienhard-heat",
+        "rodgers-heat"
+      ]
+    },
+    {
+      "id": "edge.420",
+      "from": "derivative.optimisation",
+      "to": "conduction.critical-radius",
+      "type": "relates_to",
+      "reason": "The sum of both resistances has a minimum there.",
+      "conditions": "Constant h.",
+      "source_ids": [
+        "rodgers-heat"
+      ]
+    },
+    {
+      "id": "edge.421",
+      "from": "heat.convection",
+      "to": "fin.fin",
+      "type": "prerequisite_for",
+      "reason": "The sides of a fin give off heat to the fluid.",
+      "conditions": "Constant h.",
+      "source_ids": [
+        "mit-fin"
+      ]
+    },
+    {
+      "id": "edge.422",
+      "from": "heat.conduction",
+      "to": "fin.fin",
+      "type": "prerequisite_for",
+      "reason": "The heat must first travel along the fin.",
+      "conditions": "Thin fin.",
+      "source_ids": [
+        "mit-fin"
+      ]
+    },
+    {
+      "id": "edge.423",
+      "from": "fin.fin",
+      "to": "fin.efficiency",
+      "type": "prerequisite_for",
+      "reason": "It compares a real fin with a perfect one.",
+      "conditions": "No heat loss at the tip.",
+      "source_ids": [
+        "mit-fin"
+      ]
+    },
+    {
+      "id": "edge.424",
+      "from": "heat.thermal-resistance",
+      "to": "conduction.shape-factor",
+      "type": "prerequisite_for",
+      "reason": "The resistance of such a body is 1/(Sk).",
+      "conditions": "Two surfaces of constant temperature.",
+      "source_ids": [
+        "nptel-two-dim"
+      ]
+    },
+    {
+      "id": "edge.425",
+      "from": "conduction.heat-equation",
+      "to": "conduction.grid",
+      "type": "prerequisite_for",
+      "reason": "The grid replaces the derivatives by differences.",
+      "conditions": "Steady state, no source.",
+      "source_ids": [
+        "nptel-two-dim"
+      ]
+    },
+    {
+      "id": "edge.426",
+      "from": "field.gradient",
+      "to": "conduction.shape-factor",
+      "type": "relates_to",
+      "reason": "Heat flows along the steepest fall of the temperature.",
+      "conditions": "Constant conductivity.",
+      "source_ids": [
+        "nptel-two-dim"
+      ]
+    },
+    {
+      "id": "edge.427",
+      "from": "heat.thermal-resistance",
+      "to": "transient.biot-number",
+      "type": "prerequisite_for",
+      "reason": "It compares two resistances.",
+      "conditions": "Solid body in a fluid.",
+      "source_ids": [
+        "mit-transient"
+      ]
+    },
+    {
+      "id": "edge.428",
+      "from": "transient.biot-number",
+      "to": "transient.lumped-capacitance",
+      "type": "prerequisite_for",
+      "reason": "A small value allows one temperature for the whole body.",
+      "conditions": "Below about 0.1.",
+      "source_ids": [
+        "lienhard-heat",
+        "mit-transient"
+      ]
+    },
+    {
+      "id": "edge.429",
+      "from": "ode.separation",
+      "to": "transient.lumped-capacitance",
+      "type": "prerequisite_for",
+      "reason": "The balance is a differential equation that you can separate.",
+      "conditions": "Constant h and constant fluid temperature.",
+      "source_ids": [
+        "mit-transient"
+      ]
+    },
+    {
+      "id": "edge.430",
+      "from": "firstlaw.specific-heats",
+      "to": "transient.lumped-capacitance",
+      "type": "prerequisite_for",
+      "reason": "The body stores heat in proportion to its mass and specific heat.",
+      "conditions": "Constant specific heat.",
+      "source_ids": [
+        "mit-transient"
+      ]
+    },
+    {
+      "id": "edge.431",
+      "from": "heat.conduction",
+      "to": "transient.diffusivity",
+      "type": "prerequisite_for",
+      "reason": "It divides the conductivity by the heat store per volume.",
+      "conditions": "Solid at rest.",
+      "source_ids": [
+        "lienhard-heat"
+      ]
+    },
+    {
+      "id": "edge.432",
+      "from": "transient.diffusivity",
+      "to": "transient.fourier-number",
+      "type": "prerequisite_for",
+      "reason": "It sets the time that heat needs.",
+      "conditions": "One characteristic length.",
+      "source_ids": [
+        "famu-spatial"
+      ]
+    },
+    {
+      "id": "edge.433",
+      "from": "transient.biot-number",
+      "to": "fin.efficiency",
+      "type": "relates_to",
+      "reason": "The simple fin formula needs a small Biot number across the thickness.",
+      "conditions": "Thin fin.",
+      "source_ids": [
+        "mit-fin"
       ]
     }
   ]

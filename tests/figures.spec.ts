@@ -62,7 +62,11 @@ const figures=[
  ['e05-09','80','60','works mostly against friction'],
  ['e05-10','6','18','the flow has left the upper side'],
  ['e05-11','80','40','the room no longer matters'],
- ['e05-12','90','100','both curves meet at 10 l/s and 30 m']
+ ['e05-12','90','100','both curves meet at 10 l/s and 30 m'],
+ ['e06-01','40','0','the inner surface is cold'],
+ ['e06-02','2','8','here the wire loses most heat'],
+ ['e06-03','30','80','almost the temperature of the air'],
+ ['e06-04','50','75','37% of the difference is left']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');
