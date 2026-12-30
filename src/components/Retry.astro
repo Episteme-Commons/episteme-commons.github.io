@@ -9,7 +9,7 @@ import {topics} from '../lib/topics';
 </section>
 <script>
  import {readRecord,writeRecord,noteResult,findQuestion,lessonOf,drawItem,view,mark,parseNumber,journalMisses,journalEntry} from '../lib/questions.mjs';
- import {drawQuestion,showMarked,loadBanks,getStorage} from '../lib/question-view';
+ import {drawQuestion,showMarked,answerField,unanswered,loadBanks,getStorage} from '../lib/question-view';
  import {today,dayLabel,writeStudy} from '../lib/study.mjs';
  const root=document.querySelector<HTMLElement>('[data-retry]')!,topics=JSON.parse(root.dataset.retry!) as any[];
  const $=(s:string)=>root.querySelector<HTMLElement>('[data-retry-'+s+']')!;
@@ -29,17 +29,17 @@ import {topics} from '../lib/topics';
   // Drawn again, so a number question returns with new numbers.
   const v:any=view(q,drawItem(q));let answer:any=null;const box=drawQuestion(v,'retry',null,a=>{answer=a;$('note').textContent=''});
   const check=button('Check',()=>{
-   if(answer===null){$('note').textContent=v.kind==='number'?'Type a number first.':'Choose an answer first.';return}
+   if(answer===null){$('note').textContent=unanswered(v);return}
    if(v.kind==='number'&&parseNumber(answer)===null){$('note').textContent='Enter a number only. The unit is already given.';return}
    const m=mark(v,answer),right=m.result==='right',r:any=writeRecord(storage,(s:any)=>({...s,missed:noteResult(s.missed,id,right,today())}));
    if(!right)writeStudy(storage,(s:any)=>journalMisses(s,[journalEntry(v,answer,today())]));
-   showMarked(box,v,answer,m);const kept=r.state.missed.find((x:any)=>x.id===id);
+   showMarked(box,v,answer,m,true);const kept=r.state.missed.find((x:any)=>x.id===id);
    $('note').textContent=!r.ok?'This result could not be saved.':!right?'It comes back tomorrow.':kept?'Right. It comes back once more on '+dayLabel(kept.due)+'.':'Right again. This question is cleared.';
    const go=button('Continue',()=>next(true));$('actions').replaceChildren(go);go.focus({preventScroll:true});
   });
   box.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target as HTMLElement).matches('input')){e.preventDefault();check.click()}});
   $('question').replaceChildren(box);$('note').textContent='';$('actions').replaceChildren(check);
-  if(focus)box.querySelector('input')!.focus({preventScroll:true});
+  if(focus)answerField(box).focus({preventScroll:true});
  }
  next();
 </script>

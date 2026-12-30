@@ -40,3 +40,13 @@ Compared by the author with these questions of the official papers: 2022 ME-2 Q1
 - The wording and answers of the other choice questions were checked only by reading them.
 - Nobody has measured how hard the questions are, or whether 25 per topic is enough for repeated exams.
 - Results stay in one browser. There is no sync between devices.
+
+## Moving figures and answers given on a figure
+
+- `src/lib/motion.mjs` draws every movement from the numbers of the question. `src/lib/beam.mjs` solves the beams. No figure is a recording.
+- Before the answer, a figure may only show how the part moves under its load. The movement is drawn larger than it is, and it shows no value that the question asks for.
+- After the answer, the solution runs in steps. Each step has one sentence. The reader can play, pause, go back and go on.
+- `act` in a bank lets the reader answer on the figure: `turn` an element, `place` a mark or `sketch` a line. Every handle also has a slider, so the keyboard is enough. `tolerance` says how near the answer has to be.
+- An exam keeps its figures still. There, an answer on a figure becomes four choices, and sketches are left out.
+- With "reduce motion" on, nothing plays by itself, and each step shows its final state.
+- Tests draw every scene for every number set at the start, the middle and the end. They compare the sketch answers with the beam solver and with a separate solution in Python.

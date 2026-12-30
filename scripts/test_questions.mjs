@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as Q from '../src/lib/questions.mjs';
 import {drawing,drawingNames} from '../src/lib/diagrams.mjs';
+import {solveBeam} from '../src/lib/beam.mjs';
+import {scene,sceneNames,acting,readBeam} from '../src/lib/motion.mjs';
 import {emptyStudy,addNote,validateStudy} from '../src/lib/study.mjs';
 const dir=new URL('../curriculum/questions/',import.meta.url);
 const banks=fs.readdirSync(dir).map(f=>JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')));
@@ -24,8 +26,9 @@ test('every question renders for every combination of its numbers, both ways',()
   const rows=Object.values(q.vars??{}).reduce((a,v)=>a.flatMap(r=>v.map((_,i)=>[...r,i])),[[]]);
   for(const vars of rows)for(const asChoice of [false,true]){
    const v=Q.view(q,{id:q.id,vars,order:[3,1,0,2]},asChoice);n++;
-   assert.doesNotMatch([v.prompt,v.working,...(v.options??v.mistakes).map(o=>(o.text??'')+o.why)].join(),/[{}]|NaN/,q.id);
+   assert.doesNotMatch([v.prompt,v.working,...(v.options??v.mistakes??[]).map(o=>(o.text??'')+o.why)].join(),/[{}]|NaN/,q.id);
    if(q.figure){const svg=drawing(v.figure);assert.ok(drawingNames.includes(v.figure.draw));assert.doesNotMatch(svg,/NaN|undefined|[{}]/,q.id);assert.match(svg,/aria-label="[^"]{15,}"/)}
+   if(v.kind==='sketch'){assert.equal(Q.mark(v,v.answer.join(';')).result,'right',q.id);assert.equal(Q.mark(v,v.answer.map(()=>0).join(';')).result,'wrong',q.id);assert.match(Q.rightText(v),/ at .* m/);assert.equal(Q.mark(v,null).result,'blank');continue}
    if(v.kind==='choice'){
     assert.equal(v.options.length,4);assert.equal(new Set(v.options.map(o=>o.text)).size,4,q.id+vars);assert.equal(v.options.filter(o=>o.right).length,1);
     v.options.forEach((o,i)=>assert.equal(Q.mark(v,i).result,o.right?'right':'wrong'));
@@ -37,6 +40,41 @@ test('every question renders for every combination of its numbers, both ways',()
   }
  }
  assert.ok(n>500);
+});
+test('moving figures and solutions in pictures draw every number set, from start to end',()=>{
+ const clean=(svg,id)=>assert.doesNotMatch(svg,/NaN|undefined|Infinity|[{}]/,id);let acts=0,solutions=0;
+ for(const q of all){
+  const rows=Object.values(q.vars??{}).reduce((a,v)=>a.flatMap(r=>v.map((_,i)=>[...r,i])),[[]]);
+  for(const vars of rows){
+   const v=Q.view(q,{id:q.id,vars,order:[3,1,0,2]});
+   if(q.after)assert.ok(sceneNames.includes(q.after.draw),q.id);
+   const before=scene(v.figure),after=scene(v.after);
+   if(before?.load)for(const u of [0,.3,1])clean(before.load(u),q.id);
+   if(q.after)assert.ok(after?.steps?.length,q.id);
+   for(const s of after?.steps??[]){solutions++;assert.ok(s.say.length>10,q.id);clean(s.say,q.id);for(const u of [0,.5,1])clean(s.draw(u),q.id)}
+   if(v.act){acts++;for(const x of [null,v.kind==='sketch'?v.answer:v.answer])clean(acting(v.figure,v.act,x).svg,q.id)}
+  }
+ }
+ assert.ok(acts>10);assert.ok(solutions>100);
+});
+test('an exam keeps figures still and asks for no sketch',()=>{
+ for(const q of all.filter(q=>q.act&&q.type==='number')){const v=Q.view(q,{id:q.id,vars:[0],order:[0,1,2,3]},true);assert.equal(v.kind,'choice');assert.equal(v.act,undefined);assert.equal(v.plain,true)}
+ const bank=banks.find(b=>b.questions.some(q=>q.type==='sketch'));
+ for(let s=1;s<30;s++)assert.ok(Q.drawExam([bank],100,{},seeded(s),{[bank.lesson]:4}).every(i=>Q.findQuestion(banks,i.id).type!=='sketch'));
+});
+test('beam solver against hand results, and sketch answers against the solver',()=>{
+ const near=(a,b)=>assert.ok(Math.abs(a-b)<.01*Math.max(1,Math.abs(b)),a+' is not '+b),top=f=>Math.max(...f.map(p=>p[1])),low=f=>Math.min(...f.map(p=>p[1]));
+ for(const [beam,hi,lo] of [
+  [{L:4,supports:[['hinge',0],['roller',4]],P:[[2,10]]},10,0],
+  [{L:4,supports:[['hinge',0],['roller',4]],q:[[0,4,3,3]]},6,0],
+  [{L:3,supports:[['wall',0]],P:[[3,2]]},0,-6],
+  [{L:4,supports:[['wall',0],['roller',4]],q:[[0,4,2,2]]},9*2*16/128,-4],
+  [{L:6,supports:[['wall',0],['wall',6]],P:[[3,8]]},6,-6]]){const b=solveBeam(beam);near(top(b.M),hi);near(low(b.M),lo)}
+ for(const q of all.filter(q=>q.act&&q.figure.draw==='beam'))for(let i=0;i<3;i++){
+  const v=Q.view(q,{id:q.id,vars:[i],order:[0,1,2,3]}),b=solveBeam(readBeam(v.figure.args).model),line=q.type==='sketch'?b[q.act.shows]:null,at=x=>line.filter(p=>Math.abs(p[0]-x)<1e-6).map(p=>p[1]);
+  if(line)v.act.points.forEach((p,k)=>assert.ok(at(p.x).some(y=>Math.abs(y-v.answer[k])<1e-3),q.id+' '+at(p.x)+' '+v.answer[k]));
+  else{const peak=b.M.reduce((a,p)=>p[1]>a[1]?p:a);if(/largest/.test(q.prompt))near(peak[0],v.answer)}
+ }
 });
 test('closing set: 10 different questions, all goals, retake shares none',()=>{
  for(const bank of banks)for(let s=1;s<40;s++){
@@ -115,7 +153,7 @@ test('damaged or blocked storage is never overwritten',()=>{
 test('journal keeps one entry per question and leaves other notes alone',()=>{
  const own={id:'n1',lesson:'F00-02',date:1,error:'mine',correction:'mine'};
  for(const q of all){
-  const v=Q.view(q,Q.drawItem(q)),bad=v.kind==='number'?'99999':v.options.findIndex(o=>!o.right),e=Q.journalEntry(v,bad,21000);
+  const v=Q.view(q,Q.drawItem(q)),bad=v.kind==='number'?'99999':v.kind==='sketch'?v.answer.map(()=>1).join(';'):v.options.findIndex(o=>!o.right),e=Q.journalEntry(v,bad,21000);
   let s=Q.journalMisses(addNote(emptyStudy(),own),[e]);s=Q.journalMisses(s,[{...e,date:21005}]);
   assert.equal(s.journal.length,2);assert.equal(s.journal[0].date,21005);assert.ok(validateStudy(s),q.id);
  }
