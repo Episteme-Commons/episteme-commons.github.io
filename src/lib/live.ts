@@ -24,12 +24,12 @@ export function addLoad(host:HTMLElement,v:View){
 // The answer is set by dragging on the figure or with the sliders below it.
 export function addAct(host:HTMLElement,v:View,answer:Answer,change:(a:Answer)=>void){
  const act=v.act,many=act.kind==='sketch',points:any[]=many?act.points:[act],min=act.min,max=act.kind==='place'?Math.min(act.max,Number(v.figure.args.L)):act.max;
- const values:number[]=answer===null?points.map(()=>many?0:act.kind==='turn'?0:(min+max)/2):String(answer).split(';').map(Number);
+ const values:number[]=answer===null?points.map(()=>many?0:act.kind==='place'?(min+max)/2:0):String(answer).split(';').map(Number);
  const draw=()=>acting(v.figure,act,many?values:values[0]) as any,first=draw();
  host.innerHTML=frame(first.svg,first.size,first.label);const svg=host.querySelector('svg')!;svg.classList.add('q-act');
  const rows=el('div','q-sliders'),inputs=points.map((p,i)=>{
   const row=el('label'),input=el('input') as HTMLInputElement,out=el('span','q-value');
-  row.append(el('span','',many?(act.shows==='V'?'Shear':'Moment')+' at '+say(p.x)+' m':act.kind==='turn'?'Angle':'Place'),input,out);
+  row.append(el('span','',many?(act.shows==='V'?'Shear':'Moment')+' at '+say(p.x)+' m':act.kind==='place'?'Place':'Angle'),input,out);
   input.type='range';input.min=String(min);input.max=String(max);input.step=String(act.step);input.value=String(values[i]);rows.append(row);
   input.addEventListener('input',()=>set(i,Number(input.value)));return {input,out};
  });

@@ -253,7 +253,40 @@ function plastic({M}){
   {say:'With more moment, the outer layers yield. They cannot take more stress, so the inner layers must help.',draw:u=>base+zone(1-.5*u)+block(1-.5*u)},
   {say:`In the end, the whole section yields: 1.5 times the first moment, ${say(1.5*m.x)} ${m.unit}.`,draw:u=>base+zone(.5-.49*u)+block(.5-.49*u)}]};
 }
-const scenes={truss,lap,punch,scarf,taper,fan,curve,shearing,twist,plastic,bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
+// Forces on a block that rests on a slope: what friction must supply, and what it can supply.
+function slope(args){
+ const still=plainDraw('slope',{...args,mu:undefined}),th=parseFloat(args.angle)*rad,W=amount(args.W),mu=Number(args.mu),P=amount(args.P)?.x??0,H=amount(args.H)?.x??0;if(!W||!(mu>=0)||!th||(args.P!==undefined&&!amount(args.P))||(args.H!==undefined&&!amount(args.H)))return null;
+ const c=Math.cos(th),d=Math.sin(th),N=W.x*c+H*d,need=W.x*d-P-H*c,can=mu*N,u0=128,h=+(args.high??40),at=(u,v)=>[70+u*c-v*d,212-u*d-v*c],q=at(u0,h/2),k=62/W.x,show=v=>say(v)+' '+W.unit,foot=at(u0,0),big=Math.max(Math.abs(need),can,1e-9);
+ const split=u=>still.svg+arrow(...q,q[0]-62*d*c*u-.01,q[1]+62*d*d*u,BLUE)+(u>.2?arrow(...q,q[0]+62*c*d*u,q[1]+62*c*c*u,MUTED):'');
+ const bars=u=>text(16,24,'needs','start')+text(16,46,'can give','start')+`<rect x="84" y="13" width="${n(150*Math.abs(need)/big*u)}" height="13" fill="${WARM}"/><rect x="84" y="35" width="${n(150*can/big*u)}" height="13" fill="${BLUE}"/>`;
+ return {size:still.size,label:still.label,steps:[
+  {say:`Split the weight. Along the slope: ${show(W.x*d)}. Across it: ${show(W.x*c)}.`,draw:split},
+  {say:`The slope presses back with N = ${show(N)}, so friction can give up to μN = ${show(can)}.`,draw:u=>split(1)+(u>.2?arrow(foot[0]+44*u*d,foot[1]+44*u*c,...foot):'')+(u>.3?text(foot[0]+44*d+8,foot[1]+44*c+4,'N','start',BLUE):'')},
+  {say:Math.abs(Math.abs(need)-can)<2e-3*big?`For rest, friction must give ${show(Math.abs(need))}. This is just the limit.`:`For rest, friction would have to give ${show(Math.abs(need))}. ${Math.abs(need)<can?'This is less than the limit, so the block stays.':'This is more than the limit, so the block slides.'}`,draw:u=>split(1)+bars(u)}]};
+}
+// The push grows, and the force from the floor moves to the edge.
+function push(args){
+ const still=plainDraw('push',args);if(args.angle!==undefined)return null;
+ return {size:still.size,label:still.label,follow:'Push harder',load:u=>still.svg+arrow(174+40*u,238,174+40*u,200)+(u>.12?arrow(218,190,218-46*u,190):'')};
+}
+// The pull changes along the rope. Every piece adds a share of the pull that is already there.
+function belt(args){
+ const still=plainDraw('belt',args),mu=Number(args.mu),wrap=Number(args.wrap??180);if(!(mu>0))return null;
+ const a=wrap*rad,all=Math.exp(mu*a),at=(t,r)=>[180+r*Math.cos(t),110-r*Math.sin(t)],shape=(u,f)=>{const o=[];for(let i=0;i<=60;i++){const t=a*(1-u*i/60);o.push(at(t,62+42*f(t)))}return pathOf([...o,at(a*(1-u),60)],WARM,2.5)},f=t=>Math.exp(-mu*t);
+ return {size:still.size,label:still.label,steps:[
+  {say:'Take a small piece of the rope. It presses on the drum, and friction adds a small share to the pull.',draw:u=>still.svg+pathOf(Array.from({length:9},(_,i)=>at(a*.5+(i-4)*.06,58)),WARM,8)+(u>.3?arrow(...at(a*.5,58+34*u),...at(a*.5,62)):'')},
+  {say:'Each further piece adds a share of a larger pull. So the pull grows faster and faster along the rope.',draw:u=>still.svg+shape(Math.max(.02,u),f)},
+  {say:`Over ${wrap}° with μ = ${args.mu}, the ratio of the pulls is e^(μθ) = ${say(all)}.`.replace('e^(μθ)','exp(μθ)'),draw:()=>still.svg+shape(1,f)}]};
+}
+function drive(args){
+ const still=plainDraw('drive',args);
+ return {size:still.size,label:still.label,follow:'Drive the wedge',load:u=>{const g=34*u,y=g*.2105;return still.svg+outline([[110-g,190],[300-g,190],[300-g,150],[110-g,190]])+outline([[150,181.6-y],[230,164.7-y],[230,70-y],[150,70-y],[150,181.6-y]])}};
+}
+function ladder(args){
+ const still=plainDraw('ladder',args);
+ return {size:still.size,label:still.label,follow:'Let it slip',load:u=>{const x=110-34*u,y=200-Math.sqrt(40000-(230-x)**2);return still.svg+line(x,200,230,y,WARM,3,dash)}};
+}
+const scenes={slope,push,belt,drive,ladder,truss,lap,punch,scarf,taper,fan,curve,shearing,twist,plastic,bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
 export const sceneNames=Object.keys(scenes);
 export function scene(figure){return figure&&Object.hasOwn(scenes,figure.draw)?scenes[figure.draw](figure.args??{}):null}
 // ---- Answers that are given on the figure
@@ -263,6 +296,7 @@ export function acting(figure,act,value){
   const still=plainDraw('element',figure.args),v=value??0,p=(a,r)=>[180+r*Math.cos(a*rad),125-r*Math.sin(a*rad)],c=[45,135,225,315,45].map(a=>p(a+v,46*Math.SQRT2)),[nx,ny]=p(v,84);
   return {size:still.size,label:still.label,svg:`<g opacity=".45">${still.svg}</g>`+pathOf(c,INK,3)+line(180,125,nx,ny,INK,2)+dot(nx,ny,INK,9)+(v?text(...p(v/2,108),say(v)+'°'):''),at:(x,y)=>Math.atan2(125-y,x-180)/rad};
  }
+ if(act.kind==='tilt'){const v=value??0,still=plainDraw('slope',{...figure.args,angle:say(v)+'°'}),a=v*rad;return {size:still.size,label:still.label,svg:still.svg+dot(70+250*Math.cos(a),212-250*Math.sin(a),INK,9),at:(x,y)=>Math.atan2(212-y,x-70)/rad}}
  const still=plainDraw('beam',figure.args),L=Number(figure.args.L),X=v=>50+v*280/L;
  if(act.kind==='place'){const v=value??L/2;return {size:still.size,label:still.label,svg:still.svg+line(X(v),40,X(v),150,INK,3)+dot(X(v),40,INK,9)+text(X(v)+(v>L*.8?-12:12),36,say(v)+' m',v>L*.8?'end':'start'),at:x=>(x-50)*L/280}}
  const y0=195+110*act.max/(act.max-act.min),k=110/(act.max-act.min),Y=v=>y0-v*k,pts=act.points.map((q,i)=>[q.x,value?.[i]??0]);

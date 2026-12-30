@@ -1,0 +1,79 @@
+---
+minutes: 85
+goals:
+  - Cut a truss and find one bar force in one line.
+  - See which bars carry nothing.
+  - Take frames and machines apart at their hinges.
+  - Find forces in mechanisms with virtual work.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Cut the truss
+
+You often need only one bar. Do not walk through all joints. **Cut the truss into two parts** through at most three unknown bars. Then choose the equation that contains only your bar:
+
+- Two of the cut bars meet at a point? Take moments about it. Only the third bar is left.
+- Two of the cut bars are level? Balance the upright forces. Only the slanted bar is left.
+
+**Example 1.** Find EF and EC for 30 kN at B.
+
+<Diagram draw="truss" args={{nodes:'0 0 / 3 0 / 6 0 / 9 0 / 3 4 / 6 4',bars:'0-1,1-2,2-3,0-4,1-4,4-5,4-2,2-5,5-3',sup:'0:hinge,3:roller',P:'1:down:30 kN',dim:'0-1:3 m,1-2:3 m,2-3:3 m',tall:'4-1:4 m',mark:'4-5:,4-2:'}} />
+
+1. D = 10 kN. Cut through EF, EC and BC. Keep the right part.
+2. EC and BC meet at C. Moments about C: 10 × 3 = F(EF) × 4. So EF carries **7.5 kN**, pressed.
+3. Upright: only EC is slanted. F(EC) × 4/5 = 10 kN. So EC carries **12.5 kN**. The support pushes the right part up, so EC must push it down: it is pressed.
+
+Three lines instead of seven steps.
+
+<Ask id="E03-02.q44" />
+
+### Bars that carry nothing
+
+Look for them first. They make the rest short.
+
+1. Two bars meet at a joint without a load, not in one line: **both** carry nothing.
+2. Three bars meet at a joint without a load, two of them in one line: the **third** carries nothing.
+
+<Ask id="E03-02.q45" />
+
+### Frames and machines
+
+In a frame, some parts have more than two forces, so they also bend. **Take the frame apart at the hinges.** On each part, draw the hinge force. On the other part, draw it in the opposite direction. A plane hinge passes two force parts, but no moment.
+
+**Example 2.** An arch has three hinges. It spans 12 m, is 3 m high and carries 5 kN/m along its span.
+
+1. Whole arch: 30 kN upright at each foot.
+2. Left half, moments about the top hinge: 30 × 6 − 5 × 6 × 3 = H × 3.
+3. H = 90/3 = **30 kN**. The feet push outwards with this force.
+
+The formula is H = qL²/(8h). A flat arch needs strong feet. The top hinge gives the extra equation: without it, balance would not be enough.
+
+### Balls and boxes
+
+For smooth balls that touch, the force between them goes **through both centres**. Draw the triangle of the centres first. It gives the angle.
+
+<Ask id="E03-02.q46" />
+
+**Tipping.** At the start of tipping, the body stands only on one edge. All other support forces are zero. Take moments about this edge.
+
+### Virtual work
+
+Some machines have many hinges and only one possible movement. Then a trick saves all hinge forces. Imagine a tiny movement. **In balance, the work of all forces together is zero.**
+
+**Example 3.** A crossed-bar lift carries W. The bars have the length L and slope at θ. A level force F holds the feet.
+
+1. Height: y = L sin θ. Distance of the feet: x = L cos θ.
+2. Raise θ by dθ. The load moves up by L cos θ·dθ. The feet move together by L sin θ·dθ.
+3. F × L sin θ = W × L cos θ, so **F = W/tan θ**.
+
+At 45°, F equals the load. At 10°, it is 5.7 times the load. This is why a flat lift starts so slowly. The hinges, the supports and the cross in the middle did not appear at all.
+
+### Traps that cost marks
+
+- Lami’s rule needs exactly three forces that meet at one point.
+- A cut through four unknown bars gives too many unknowns. Look for another cut or for a joint that helps.
+- The same rope over a smooth pulley has the same pull everywhere. The two sides of a **driven** pulley do not.
+- A right number of supports is not enough. Three lines through one point, or three parallel ones, let the body move.
+- Give the kind of force: pull or push. A bar that is pressed can also buckle.

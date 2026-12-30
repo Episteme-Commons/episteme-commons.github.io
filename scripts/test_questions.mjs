@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import * as Q from '../src/lib/questions.mjs';
 import {drawing,drawingNames} from '../src/lib/diagrams.mjs';
 import {solveBeam} from '../src/lib/beam.mjs';
-import {scene,sceneNames,acting,readBeam} from '../src/lib/motion.mjs';
+import {solveTruss} from '../src/lib/truss.mjs';
+import {scene,sceneNames,acting,readBeam,readTruss} from '../src/lib/motion.mjs';
 import {emptyStudy,addNote,validateStudy} from '../src/lib/study.mjs';
 const dir=new URL('../curriculum/questions/',import.meta.url);
 const banks=fs.readdirSync(dir).map(f=>JSON.parse(fs.readFileSync(new URL(f,dir),'utf8')));
@@ -75,6 +76,19 @@ test('beam solver against hand results, and sketch answers against the solver',(
   if(line)v.act.points.forEach((p,k)=>assert.ok(at(p.x).some(y=>Math.abs(y-v.answer[k])<1e-3),q.id+' '+at(p.x)+' '+v.answer[k]));
   else{const peak=b.M.reduce((a,p)=>p[1]>a[1]?p:a);if(/largest/.test(q.prompt))near(peak[0],v.answer)}
  }
+});
+test('truss solver: balance of every joint, known bar forces, and the answers of the bank',()=>{
+ const near=(a,b,m)=>assert.ok(Math.abs(a-b)<1e-6*Math.max(1,Math.abs(b)),m+' '+a+' is not '+b);let n=0;
+ for(const q of all.filter(q=>q.figure?.draw==='truss')){
+  const v=Q.view(q,{id:q.id,vars:Object.keys(q.vars??{}).map(()=>1),order:[0,1,2,3]}),{model}=readTruss(v.figure.args),r=solveTruss(model),sum=model.nodes.map(()=>[0,0]);n++;
+  for(const [i,x,y] of model.loads){sum[i][0]+=x;sum[i][1]+=y}
+  for(const s of r.reactions){sum[s.at][0]+=s.force*s.d[0];sum[s.at][1]+=s.force*s.d[1]}
+  model.bars.forEach(([i,j],k)=>{const d=[0,1].map(c=>model.nodes[j][c]-model.nodes[i][c]),l=Math.hypot(...d);for(const c of [0,1]){sum[i][c]+=r.force[k]*d[c]/l;sum[j][c]-=r.force[k]*d[c]/l}});
+  for(const p of sum.flat())near(p,0,q.id);
+  if(q.type==='number')assert.ok(r.force.some(f=>Math.abs(Math.abs(f)-v.answer)<5e-4*v.answer),q.id+' '+v.answer+' '+r.force);
+ }
+ assert.ok(n>5);
+ assert.throws(()=>solveTruss({nodes:[[0,0],[1,0],[1,1],[0,1]],bars:[[0,1],[1,2],[2,3],[3,0]],sup:[[0,'hinge'],[1,'roller']],loads:[]}));
 });
 test('closing set: 10 different questions, all goals, retake shares none',()=>{
  for(const bank of banks)for(let s=1;s<40;s++){

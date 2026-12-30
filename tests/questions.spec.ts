@@ -193,3 +193,7 @@ for(const theme of ['light','dark'])for(const width of [375,1280])test('answers 
  await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:theme as any,reducedMotion:'reduce'});await page.goto('/learn/e03-08/#level-3');
  const ask=live(page,'E03-08.q71');await ask.getByRole('slider').first().fill('5');await ask.getByRole('button',{name:'Check'}).click();await ask.getByRole('button',{name:'Show the answer'}).click();await expect(ask.locator('.q-solution')).toBeVisible();await clean(page);
 });
+test('tilt the board to the friction angle',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/learn/e03-03/#level-2');const ask=live(page,'E03-03.q31'),mu=Number((await ask.locator('.q-prompt').innerText()).match(/0\.\d+/)![0]),angle=Math.round(Math.atan(mu)*180/Math.PI);
+ await ask.getByRole('slider',{name:'Angle'}).fill(String(angle));await ask.getByRole('button',{name:'Check'}).click();await expect(ask.locator('.q-answer')).toContainText('Answer: '+angle+'°');await clean(page);
+});

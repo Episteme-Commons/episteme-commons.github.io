@@ -1,0 +1,79 @@
+---
+minutes: 85
+goals:
+  - Balance forces at a point with angles, and use Lami’s rule.
+  - Replace spread loads and couples when you look for support forces.
+  - Find bar forces in a truss joint by joint.
+  - Count unknowns and equations of a truss.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A point with angled forces
+
+A point gives two equations: all parts to the side cancel, and all upright parts cancel. **Choose the directions well.** If two unknown ropes meet at 90°, project along each rope. Then each equation holds only one unknown.
+
+<Ask id="E03-02.q31" />
+
+With exactly **three** forces, there is a short way. Join the three arrows tip to tail. Balance means that they close to a triangle. The sine rule of this triangle is **Lami’s rule**:
+
+<Math tex={String.raw`\frac{F_1}{\sin\alpha_1}=\frac{F_2}{\sin\alpha_2}=\frac{F_3}{\sin\alpha_3}`} display={true}/>
+
+Here α₁ is the angle between the **other two** forces. This is the usual mistake: the angle belongs to the pair that you do not ask for.
+
+**Example 1.** Rope 3 carries 200 N straight down. Rope 1 goes up at 30° to the level line, rope 2 up at 45° on the other side. The angle between ropes 1 and 2 is 180° − 75° = 105°. Between 2 and 3 it is 135°, between 1 and 3 it is 120°.
+
+1. F₁ = 200 × sin 135°/sin 105° = **146 N**.
+2. F₂ = 200 × sin 120°/sin 105° = **179 N**.
+3. Check upright: 146 × sin 30° + 179 × sin 45° = 73 + 127 = 200. ✓
+
+### Spread loads and couples
+
+For the support forces, replace a spread load by one force. Its size is the **area** of the load picture. It acts at the **centroid** of this area: in the middle of a rectangle, at one third from the tall side of a triangle.
+
+<Diagram draw="beam" args={{L:6,sup:'hinge:0,roller:6',tri:'0-6:w',dim:'0-4:2L/3,4-6:L/3'}} caption="The whole load wL/2 acts at two thirds of the length." />
+
+<Ask id="E03-02.q32" />
+
+**Why may you do this?** The support forces only need the total force and the total moment of the load. The single force gives both. But if you cut the beam **inside** the load, each half sees only its own part. Then replace only this part.
+
+A **couple** is a pure turning effect. It has no net force and the same moment about every point. So you may move it along the beam, and the support forces stay the same. They answer with a couple of their own.
+
+### Trusses
+
+A truss is built from straight bars. We assume that the joints are hinges and that loads act only at the joints. Then **every bar carries only a pull or a push along its line**. Real joints are welded or bolted, but for slender bars the error is small.
+
+**Joint by joint.** Free the whole truss and find the support forces. Then free a joint with at most two unknown bars. Draw every unknown force as a pull, away from the joint. A negative result is a push.
+
+**Example 2.** The truss carries 30 kN at B.
+
+<Diagram draw="truss" args={{nodes:'0 0 / 3 0 / 6 0 / 9 0 / 3 4 / 6 4',bars:'0-1,1-2,2-3,0-4,1-4,4-5,4-2,2-5,5-3',sup:'0:hinge,3:roller',P:'1:down:30 kN',dim:'0-1:3 m,1-2:3 m,2-3:3 m',tall:'4-1:4 m'}} />
+
+1. Moments about A: D × 9 = 30 × 3, so D = 10 kN and A = 20 kN.
+2. Joint A, upright: 20 + F(AE) × 4/5 = 0, so F(AE) = −25 kN. This is a push.
+3. Joint A, to the side: F(AB) − 25 × 3/5 = 0, so F(AB) = 15 kN, a pull.
+4. Joint B, to the side: F(BC) = 15 kN. Upright: F(BE) = 30 kN.
+5. Joint E, upright: 25 × 4/5 − 30 − F(EC) × 4/5 = 0, so F(EC) = −12.5 kN.
+6. Joint E, to the side: F(EF) + 25 × 3/5 − 12.5 × 3/5 = 0, so F(EF) = −7.5 kN.
+7. The last joint is your check. At D: 10 kN from the support needs F(FD) = −12.5 kN and F(CD) = 7.5 kN. ✓
+
+**Make sense of it.** The truss works like a high beam. The upper bars are pressed, the lower ones are pulled.
+
+### Is the truss just stiff enough?
+
+A truss with j joints gives 2j equations. The unknowns are b bar forces and r support forces.
+
+<Math tex={String.raw`b+r=2j`} display={true}/>
+
+- Fewer unknowns: the truss can move. It is a mechanism.
+- Equal: balance gives all forces, if the bars also sit in the right places.
+- More: at least one bar or support is spare. You must also ask how much the bars stretch.
+
+**Why 2j − 3?** Start with one triangle: 3 joints, 3 bars. Every new joint needs two new bars. So b = 3 + 2(j − 3) = 2j − 3.
+
+<Ask id="E03-02.q33" />
+
+A square of four bars has b = 4 and j = 4. It needs 5 bars. That is why you see a diagonal in every scaffold.
+
+For more, read Roylance’s notes on [mechanics of materials](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/), which start with trusses.

@@ -1,0 +1,73 @@
+---
+minutes: 80
+goals:
+  - Judge from energy whether a balance is stable.
+  - Explain when balance alone is not enough, and why.
+  - Count supports in space and place them well.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Balance is not yet safety
+
+A ball rests in a bowl and also on top of a hill. In both places, all forces cancel. Only the bowl brings it back after a push. **Balance is the first question, stability the second.**
+
+For weight and springs, use the potential energy U. If x describes the position:
+
+<Math tex={String.raw`\text{balance: }\frac{dU}{dx}=0\qquad\text{stable: }\frac{d^2U}{dx^2}>0`} display={true}/>
+
+**Why?** The force is −dU/dx. At a minimum, every small step raises U, so the force points back.
+
+<Ask id="E03-02.q58" />
+
+**Example 1: a block on a round top.** A block of height h lies on a fixed, rough cylinder of radius R. Tilt it by a small angle θ. The point of contact moves to the side by Rθ. The centre of the block moves over the contact by only (h/2)θ. The weight turns the block back while Rθ > (h/2)θ.
+
+So it is stable for **h < 2R**. The material and the weight do not matter.
+
+<Ask id="E03-02.q59" />
+
+**Example 2: the first model of buckling.** A rigid bar of length L stands on a hinge. A spring k holds the top. The energy for a small tilt is
+
+<Math tex={String.raw`U=\tfrac12k(L\theta)^2-PL\tfrac{\theta^2}{2}`} display={true}/>
+
+The first part is the spring, the second the sinking load. The sum changes its sign at **P = kL**. Below this load, the upright bar is stable. Above it, a tiny push is enough. Euler’s column is the same idea with a bending beam instead of the spring.
+
+This also shows a limit of our method. We usually write the balance for the shape **before** loading. In a slender column, the small movement itself makes the moment. Then you must use the moved shape.
+
+### When balance is not enough
+
+A table with four legs, a beam on three supports, a truss with a spare bar: here, infinitely many sets of forces are in balance. **The deformation chooses one of them.** You need a second kind of equation: the parts must still fit together.
+
+This has a price and a gain:
+
+- Heat, a sinking support or a bar that is too short cause forces without any load.
+- If one part fails, the others take over. A bridge with a second path for the load does not fall at once.
+
+A truss with just enough bars is the opposite: warm one bar, and the shape changes a little, without any force.
+
+### Bodies in space
+
+A rigid body in space can shift in three directions and turn about three axes. So there are **six** equations. Six supports must be placed so that none is wasted:
+
+- Six parallel supports stop only one shift and two turns.
+- If the lines of all supports cross one common line, the body can turn about it.
+
+A good way to hold a workpiece is **3-2-1**: three points on the largest face, two on a side, one on the end. No support is spare, so the part always lies in the same place. Instruments stand on three feet for the same reason.
+
+### Virtual work, seen again
+
+Virtual work is more than a trick. For **every** small movement that the supports allow, balance means that the forces do no work in total. You can choose the movement so that it shows only the force you want. Remove one support, put its force there and move the point.
+
+This idea is the base of energy methods, of influence lines and of the finite element method. A computer model does not ask for forces that cancel at every point. It asks that the work is zero for a set of chosen movements.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Why does a three-legged stool never wobble?** Three points always lie in one plane, and three upright forces follow from three equations. With four legs, one is spare. If its length is wrong, it carries nothing.
+2. **You double the span of a truss and keep its height. What happens to the bar forces?** For the same load in the middle, the moment doubles. The upper and lower bars carry twice as much. The upright parts of the slanted bars stay the same, but these bars are flatter, so their forces grow too.
+3. **Where would you place a hinge in a long bridge?** Near a point where the moment is zero under the main load. There it changes little. It lets the bridge follow heat and sinking piers. But it removes a spare path for the load.
+4. **A calculation says that a truss with b + r = 2j has no solution. How can this be?** The numbers fit, but the bars sit in the wrong places. One part has too many bars and another too few, or the supports meet in one point. The table of equations has a determinant of zero.
+5. **Does balance hold in an accelerating lift?** Not in this form. The forces add up to m·a. You can still use the methods of this topic if you add a force −m·a at the centre of mass. This is d’Alembert’s idea.
