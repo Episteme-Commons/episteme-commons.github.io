@@ -7963,7 +7963,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 75,
+      "estimated_minutes": 150,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "stress.principal",
@@ -7981,7 +7981,9 @@
         "materials-fatigue",
         "physics-stress",
         "physics-equilibrium-summary",
-        "strength-torsion"
+        "strength-torsion",
+        "stanford-fatigue",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -8023,7 +8025,7 @@
             "checker": "Claude (AI-assisted author/source check)",
             "date": "2026-12-30",
             "result": "pass",
-            "evidence": "Strength of Materials, chapter 12 (LibreTexts); Roylance, Mechanics of Materials, §6.1 and §6.5; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+            "evidence": "Strength of Materials, chapter 12 (LibreTexts); Roylance, Mechanics of Materials, §6.1 and §6.5; Stanford ME 111, lecture 26; scope from the GATE 2027 syllabus; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
           },
           {
             "kind": "solution",
@@ -8035,7 +8037,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Stress in three dimensions in full, fracture mechanics and design codes are not covered. The shaft formulas with 3τ² and 4τ² were derived from the circle and checked by numbers.",
+          "The rotation of a full three-dimensional stress, fracture mechanics and design codes are not covered. The part at GATE level was compared with past papers by its author only. The Soderberg and Gerber rules and the formula for the shape energy are given in their standard form. The shaft formulas with 3τ² and 4τ² were derived from the circle and checked by numbers.",
           "Preview only; study time and learning have not been measured."
         ]
       },

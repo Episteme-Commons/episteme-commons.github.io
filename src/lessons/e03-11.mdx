@@ -73,4 +73,153 @@ A solid shaft with a diameter of 30 mm carries a bending moment of 150 N·m and 
 
 **Is this enough?** Not yet. The shaft turns, so each point is stretched and pressed once per revolution. At 1500 revolutions per minute, it reaches a million cycles in 11 hours. So compare the bending amplitude of 57 MPa with the endurance limit, and include the effect of notches.
 
-For more, read [Stress Transformation](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/12:_Stress_Transformation) and the page on [fatigue](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06:_Yield_and_Fracture/6.05:_Fatigue).
+## The same topic at GATE level
+
+You now know the ideas. An exam asks for more: it hides the state of stress in a machine part, joins two or three ideas, and expects you to know the standard results. This part derives them.
+
+### Where does the formula for the turned cut come from?
+
+Cut a small wedge out of the plate. The slanted face has the area A, and its normal is turned by θ from the x-axis. The two straight faces then have the areas A cos θ and A sin θ. **Forces must balance, not stresses.** So multiply each stress by its area, and add the parts along the normal:
+
+<Math tex={String.raw`\sigma A=(\sigma_xA\cos\theta)\cos\theta+(\sigma_yA\sin\theta)\sin\theta+2\,(\tau_{xy}A\cos\theta)\sin\theta`} display={true}/>
+
+Divide by A, and use cos²θ = (1 + cos 2θ)/2, sin²θ = (1 − cos 2θ)/2 and 2 sin θ cos θ = sin 2θ. You get the formula from above. The balance along the cut gives the shear stress:
+
+<Math tex={String.raw`\tau=-\frac{\sigma_x-\sigma_y}2\sin2\theta+\tau_{xy}\cos2\theta`} display={true}/>
+
+**Why is there no shear stress on a principal plane?** Take the derivative of σ. You find dσ/dθ = 2τ. Where σ is largest or smallest, its slope is zero, and so is τ. It is not a lucky accident. The angle follows from τ = 0:
+
+<Math tex={String.raw`\tan2\theta_p=\frac{2\tau_{xy}}{\sigma_x-\sigma_y}`} display={true}/>
+
+This formula gives two angles, 90° apart. Put one of them into σ(θ) to see whether it belongs to σ₁ or σ₂.
+
+**One more fact:** σx + σy stays the same for every cut. Use it to check each result.
+
+### Which shear stress is really the largest?
+
+The radius R is the largest shear stress for cuts **at a right angle to the plate**. But a cut can also be tilted out of the plane. A point has **three** principal stresses, and at a free surface the third one is zero. So sort all three:
+
+<Math tex={String.raw`\tau_\text{max}=\frac{\sigma_\text{max}-\sigma_\text{min}}2`} display={true}/>
+
+- If σ₁ and σ₂ have **opposite signs**, zero lies between them. Then <Math tex={String.raw`\tau_\text{max}`} /> = R.
+- If both have the **same sign**, zero is an end of the list. Then <Math tex={String.raw`\tau_\text{max}`} /> = σ₁/2, and this is more than R.
+
+This is one of the most common traps.
+
+<Ask id="E03-11.q31" />
+
+### What if you measure strain instead of stress?
+
+Strains turn like stresses, with **γ/2 in place of τ**. A strain gauge measures only a stretch, not a shear. So you glue three of them in three directions, a **rosette**. For 0°, 45° and 90°:
+
+<Math tex={String.raw`\gamma_{xy}=2\varepsilon_{45}-\varepsilon_0-\varepsilon_{90}`} display={true}/>
+
+Then draw the circle for ε and γ/2, and find ε₁ and ε₂. Hooke's law for a plate with two stresses brings you back to stress:
+
+<Math tex={String.raw`\sigma_1=\frac{E}{1-\nu^2}(\varepsilon_1+\nu\varepsilon_2)\qquad\varepsilon_z=-\frac\nu E(\sigma_x+\sigma_y)`} display={true}/>
+
+**σ = Eε is wrong here.** It holds only if you pull in one direction. The plate also gets thinner, although nothing presses on it.
+
+### A favourite: the thin-walled vessel
+
+Cut a closed cylinder with the diameter d, the wall t and the gauge pressure p.
+
+- **Along its length L:** the pressure pushes on the area d·L. Two walls hold it, 2·t·L. This gives the **hoop stress**.
+- **Across:** the pressure pushes on πd²/4. The ring πdt holds it. This gives the **axial stress**.
+
+<Math tex={String.raw`\sigma_h=\frac{pd}{2t}\qquad\sigma_a=\frac{pd}{4t}`} display={true}/>
+
+Both are principal stresses, because there is no twist. The hoop stress is twice as large, so a hot sausage splits along its length. In a sphere, every direction carries pd/(4t). The formulas hold if d/t is above about 20.
+
+Now use the last section. Within the wall, the largest shear stress is (<Math tex={String.raw`\sigma_h`} /> − <Math tex={String.raw`\sigma_a`} />)/2 = pd/(8t). But the absolute maximum is (<Math tex={String.raw`\sigma_h`} /> − 0)/2 = **pd/(4t)**.
+
+### Where do Tresca and von Mises come from?
+
+**Tresca** compares the largest shear stress with the one in a tension test at yield. There, <Math tex={String.raw`\sigma_1=S_y`} /> and the others are zero, so <Math tex={String.raw`\tau=S_y/2`} />. The rule is <Math tex={String.raw`\sigma_\text{max}-\sigma_\text{min}=S_y`} />.
+
+**Von Mises** looks at energy. The elastic energy in a small cube has two parts. One changes its **volume**, the other its **shape**. Metals do not yield under equal pressure from all sides, so only the part for the shape counts:
+
+<Math tex={String.raw`u_d=\frac{1+\nu}{6E}\left[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2\right]`} display={true}/>
+
+In a tension test at yield, the bracket is <Math tex={String.raw`2S_y^2`} />. Set both equal, and the elastic constants cancel. For a plate, the third stress is zero:
+
+<Math tex={String.raw`\sigma'=\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}=\sqrt{\sigma_x^2-\sigma_x\sigma_y+\sigma_y^2+3\tau_{xy}^2}`} display={true}/>
+
+The second form saves time: you do not need the principal stresses at all. For a shaft, σy = 0, and you get √(σ² + 3τ²).
+
+| Theory | Failure when | Shear stress at yield |
+| --- | --- | --- |
+| Largest normal stress | <Math tex={String.raw`\sigma_1=S_{ut}`} /> | (1.0 S) |
+| Largest shear stress (Tresca) | <Math tex={String.raw`\sigma_\text{max}-\sigma_\text{min}=S_y`} /> | <Math tex={String.raw`0.5\,S_y`} /> |
+| Distortion energy (von Mises) | <Math tex={String.raw`\sigma'=S_y`} /> | <Math tex={String.raw`0.577\,S_y`} /> |
+
+Use the first one for brittle parts. Tresca is the careful choice for ductile parts, and von Mises fits their tests best.
+
+In a diagram of σ₁ against σ₂, Tresca is a hexagon inside the ellipse of von Mises. They touch at six points. The gap is largest in pure shear: 15.5%.
+
+<Ask id="E03-11.q32" />
+
+### How do you size a shaft in one step?
+
+Put σ = 32M/(πd³) and τ = 16T/(πd³) into both rules, with a safety factor n:
+
+<Math tex={String.raw`\text{Tresca: }\ d^3=\frac{32\,n}{\pi S_y}\sqrt{M^2+T^2}\qquad\text{von Mises: }\ d^3=\frac{32\,n}{\pi S_y}\sqrt{M^2+\tfrac34T^2}`} display={true}/>
+
+These are the **equivalent torque** <Math tex={String.raw`T_e`} /> = √(M² + T²) and its relative for von Mises.
+
+### How do you check fatigue with a mean stress?
+
+Split the stress into an amplitude and a mean value:
+
+<Math tex={String.raw`\sigma_a=\frac{\sigma_\text{max}-\sigma_\text{min}}2\qquad\sigma_m=\frac{\sigma_\text{max}+\sigma_\text{min}}2`} display={true}/>
+
+A steady pull leaves less room for the amplitude. Three rules join the endurance limit <Math tex={String.raw`S_e`} /> with the static strength:
+
+<Math tex={String.raw`\text{Goodman: }\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_{ut}}=\frac1n\qquad\text{Soderberg: }\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_y}=\frac1n`} display={true}/>
+
+<Math tex={String.raw`\text{Gerber: }\frac{n\,\sigma_a}{S_e}+\left(\frac{n\,\sigma_m}{S_{ut}}\right)^2=1`} display={true}/>
+
+Soderberg is the most careful one, then Goodman, then Gerber. <Math tex={String.raw`S_e`} /> is the value of the real part, after all factors for surface, size, load and reliability. In a ductile part, the notch factor <Math tex={String.raw`K_f`} /> belongs to the **amplitude** only.
+
+**Bending and torque together:** find σ' of von Mises once for the amplitudes and once for the mean values. Then use Goodman with these two. In a turning shaft, a steady bending load gives an **amplitude**, and a steady torque gives a **mean value**.
+
+**Limited life:** between 10³ and 10⁶ cycles, the S-N line is straight on log-log paper, S = a·Nᵇ. For steel, it often starts near <Math tex={String.raw`0.9\,S_{ut}`} /> and ends at <Math tex={String.raw`S_e`} />.
+
+<Ask id="E03-11.q33" />
+
+### Three problems at GATE level
+
+**Problem 1: from belt to diameter.** A pulley with a radius of 150 mm sits 200 mm beyond the last bearing. The belt pulls with 900 N and 300 N, both downwards. The steel yields at 320 MPa. Find the diameter by Tresca with n = 4.
+
+1. Torque: (900 − 300) × 0.15 = **90 N·m**. The **difference** of the pulls twists.
+2. Bending: (900 + 300) × 0.2 = **240 N·m**. The **sum** of the pulls bends.
+3. <Math tex={String.raw`T_e`} /> = √(240² + 90²) = 256.3 N·m.
+4. d³ = 32 × 4 × 256 300/(π × 320) = 32 640 mm³, so d = **32.0 mm**.
+5. Von Mises would give √(240² + 0.75 × 90²) = 252.3 N·m and d = 31.8 mm. Bending rules here, so the theories nearly agree.
+
+**Problem 2: weld on a tank.** A closed tank has d = 1.5 m, t = 10 mm and p = 1.2 MPa. Its weld runs as a helix, and the normal of the weld is 35° away from the hoop direction. Find the stresses on the weld, the absolute largest shear stress and the hoop strain (E = 200 GPa, ν = 0.3).
+
+1. Hoop: 1.2 × 1500/20 = 90 MPa. Axial: 45 MPa.
+2. C = 67.5 and R = 22.5 MPa. Turn by 2 × 35° = 70° on the circle.
+3. σ = 67.5 + 22.5 cos 70° = **75.2 MPa**, τ = 22.5 sin 70° = **21.1 MPa**.
+4. Largest shear stress: 90/2 = **45 MPa**, not 22.5 MPa.
+5. Hoop strain: (90 − 0.3 × 45)/200 000 = **383 µ**. With σ = Eε you would get 450 µ, 18% too much.
+
+**Problem 3: a shaft with a changing torque.** A shaft with d = 45 mm turns under a steady bending moment of 400 N·m. The torque changes between 100 and 500 N·m. <Math tex={String.raw`K_f`} /> = 1.6 for bending and 1.3 for torsion, both for the amplitudes. <Math tex={String.raw`S_e`} /> = 190 MPa and <Math tex={String.raw`S_{ut}`} /> = 620 MPa. Find n by Goodman.
+
+1. Torque: mean value 300 N·m, amplitude 200 N·m. Bending: amplitude 400 N·m, mean value zero.
+2. Bending stress: 32 × 400 000/(π × 45³) = 44.7 MPa. With <Math tex={String.raw`K_f`} />: <Math tex={String.raw`\sigma_a`} /> = 71.5 MPa.
+3. Torsion: <Math tex={String.raw`\tau_a`} /> = 1.3 × 16 × 200 000/(π × 45³) = 14.5 MPa and <Math tex={String.raw`\tau_m`} /> = 16.8 MPa.
+4. Von Mises: <Math tex={String.raw`\sigma_a'`} /> = √(71.5² + 3 × 14.5²) = 75.8 MPa and <Math tex={String.raw`\sigma_m'`} /> = √3 × 16.8 = 29.0 MPa.
+5. 1/n = 75.8/190 + 29.0/620 = 0.446, so n = **2.2**.
+6. Yielding at the peak: √(44.7² + 3 × 27.9²) = 65.9 MPa. This is far below the yield stress of such a steel, so fatigue decides.
+
+### How do you start such a problem?
+
+1. Draw the part and cut it at the **worst section**. Find M, T and the axial force there.
+2. Pick the **worst point** and write down σx, σy and τ.
+3. Ask what is steady and what changes.
+4. Ask which theory is given, and whether the third principal stress of zero matters.
+5. Estimate the result first. A safety factor of 40 or a shaft of 3 mm tells you that a unit is wrong.
+
+For more, read [Stress Transformation](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/12:_Stress_Transformation) and the page on [fatigue](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06:_Yield_and_Fracture/6.05:_Fatigue). The mean stress rules follow [Stanford’s notes on fatigue](https://web.stanford.edu/class/me111/handouts/lecture_26.pdf). The scope follows the official [GATE 2027 syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf).

@@ -2,9 +2,11 @@
 import katex from 'katex';
 const {tex, display=false} = Astro.props;
 const rendered=katex.renderToString(tex,{displayMode:display,output:'htmlAndMathml',throwOnError:true,trust:false});
+// A div would end the paragraph around an inline formula.
+const Tag=display?'div':'span';
 ---
-<div class:list={['math-expression',{'display-math':display}]} tabindex={display?0:undefined} role={display?'group':undefined} aria-label={display?'Displayed equation; scroll horizontally if needed':undefined} set:html={rendered} />
+<Tag class:list={['math-expression',{'display-math':display}]} tabindex={display?0:undefined} role={display?'group':undefined} aria-label={display?'Displayed equation; scroll horizontally if needed':undefined} set:html={rendered} />
 <style>
-.math-expression {display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
-.display-math {display:block;padding:.6rem 0}
+.math-expression {display:inline}
+.display-math {display:block;max-width:100%;overflow-x:auto;padding:.6rem 0}
 </style>

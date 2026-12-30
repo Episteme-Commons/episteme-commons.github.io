@@ -1183,7 +1183,103 @@ SOLUTIONS = {
     'P02-08.q24': lambda a: line_root(lambda b: b / 10 - a),
     'P02-08.q25': lambda a: line_root(lambda t: t + 20 - a),
     'P02-08.q26': lambda a: line_root(lambda x: 1000 * x / 100 - a),
+    # Harder tier, E03-11.
+    'E03-11.q31': lambda a: spread([[a,0,0],[0,40,0],[0,0,0]])/2,
+    'E03-11.q32': lambda a: search(lambda t: mises([[0,t,0],[t,0,0],[0,0,0]]), a),
+    'E03-11.q33': lambda a: search(lambda k: k*a/2/200 + k*a/2/600, 1),
+    'E03-11.q34': lambda a: cut([[50*a,0,0],[0,25*a,0],[0,0,0]],30)[0],
+    'E03-11.q35': lambda a: spread([[12*a,4*a,0],[4*a,6*a,0],[0,0,0]])/2,
+    'E03-11.q36': lambda a: search(lambda t: top([[90,t,0],[t,-30,0],[0,0,0]]), a),
+    'E03-11.q37': lambda a: max(rosette(400, a, -200, t/1000) for t in range(180001)),
+    'E03-11.q38': lambda a: search(lambda p: gauge45(50*p, 25*p, 200000, .3)*1e6, a),
+    'E03-11.q39': lambda a: hooke_solve(a, -100, 210000, .3)[0],
+    'E03-11.q41': lambda a: circle_top((9*a,3*a),(2*a,4*a)),
+    'E03-11.q42': lambda a: search(lambda d: 1e3/shaft_shear(d, 500e3, 192e3), 1e3/float(a), 5, 200),
+    'E03-11.q43': lambda a: search(lambda x: mises([[2*x,x,0],[x,-x,0],[0,0,0]]), float(a)/1.5),
+    'E03-11.q44': lambda a: search(lambda p: mises([[40*p,0,0],[0,20*p,0],[0,0,0]]), float(a)/2),
+    'E03-11.q45': lambda a: search(lambda T: spread([[80000/(math.pi*400), 16e3*T/(math.pi*64000),0],[16e3*T/(math.pi*64000),0,0],[0,0,0]]), float(a)/2, 0, 1e5),
+    'E03-11.q48': lambda a: 350/mises([[2400e3*30/tube_i(60,30), float(a)*1e3*30/(2*tube_i(60,30)),0],[float(a)*1e3*30/(2*tube_i(60,30)),0,0],[0,0,0]]),
+    'E03-11.q50': lambda a: 180/(1.6*float(a)*1e3*20/(tube_i(40,0))),
+    'E03-11.q51': lambda a: search(lambda k: k*1.5*(2*float(a)-40)/2/200 + k*(2*float(a)+40)/2/600, 1),
+    'E03-11.q52': lambda a: search(lambda x: x/2/(float(a)/2) + x/2/float(a), .5),
+    'E03-11.q53': lambda a: 10**(math.log10(540) + (float(a)-3)*(math.log10(270)-math.log10(540))/3),
+    'E03-11.q54': lambda a: 1/sum([float(a)*1e-5, 3000*5e-7]),
+    'E03-11.q55': lambda a: 1/(500e3*25/tube_i(50,0)/160 + mises([[0,float(a)*1e3*25/(2*tube_i(50,0)),0],[float(a)*1e3*25/(2*tube_i(50,0)),0,0],[0,0,0]])/640),
+    'E03-11.q57': lambda a: search(lambda x: (x-float(a)*x)/2/200 + (x+float(a)*x)/2/800, 1),
 }
+# ---- Harder tier. General methods instead of the short formulas: eigenvalues of the
+# full stress tensor, a numeric search, and rotation of a cut.
+def principal(s):
+    """Eigenvalues of a symmetric 3×3 tensor by Jacobi rotations, largest first."""
+    a = [[float(x) for x in row] for row in s]
+    for _ in range(60):
+        p, q = max(((0, 1), (0, 2), (1, 2)), key=lambda k: abs(a[k[0]][k[1]]))
+        if abs(a[p][q]) < 1e-13: break
+        t = math.atan2(2 * a[p][q], a[q][q] - a[p][p]) / 2
+        r = [[float(i == j) for j in range(3)] for i in range(3)]
+        r[p][p] = r[q][q] = math.cos(t); r[p][q] = math.sin(t); r[q][p] = -math.sin(t)
+        half = [[sum(r[k][i] * a[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+        a = [[sum(half[i][k] * r[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    return sorted((a[i][i] for i in range(3)), reverse=True)
+
+def spread(s):
+    x = principal(s); return x[0] - x[2]
+
+def top(s): return principal(s)[0]
+
+def mises(s):
+    """From the deviator: the root of 3/2 of the sum of all its squared terms."""
+    m = sum(float(s[i][i]) for i in range(3)) / 3
+    return math.sqrt(1.5 * sum((float(s[i][j]) - m * (i == j))**2 for i in range(3) for j in range(3)))
+
+def cut(s, degrees):
+    """Normal and shear stress on a cut in the plane, from the traction vector."""
+    n = (math.cos(math.radians(degrees)), math.sin(math.radians(degrees)), 0)
+    t = [sum(float(s[i][j]) * n[j] for j in range(3)) for i in range(3)]
+    normal = sum(x * y for x, y in zip(t, n))
+    return normal, math.sqrt(max(0, sum(x * x for x in t) - normal**2))
+
+def search(f, goal, low=0.0, high=1e4):
+    """Where a growing function reaches the goal."""
+    goal = float(goal)
+    for _ in range(200):
+        mid = (low + high) / 2
+        if f(mid) < goal: low = mid
+        else: high = mid
+    return low
+
+def rosette(e0, e45, e90, degrees):
+    """Strain in any direction, from the tensor that fits the three gauges."""
+    shear = float(e45) - (float(e0) + float(e90)) / 2
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    return float(e0) * c * c + float(e90) * s * s + 2 * shear * c * s
+
+def gauge45(sx, sy, e, nu):
+    x, y = (float(sx) - nu * float(sy)) / e, (float(sy) - nu * float(sx)) / e
+    return rosette(x, (x + y) / 2, y, 45)
+
+def hooke_solve(ex, ey, e, nu):
+    """Stresses from strains by repeated correction."""
+    x = y = 0.0
+    for _ in range(200): x, y = e * float(ex) * 1e-6 + nu * y, e * float(ey) * 1e-6 + nu * x
+    return x, y
+
+def circle_top(p, q):
+    (x1, y1), (x2, y2) = p, q
+    c = search(lambda c: float(y2)**2 - float(y1)**2 + (float(x2) - c)**2 - (float(x1) - c)**2, 0, -1e3, 1e3)
+    return c + math.hypot(float(x1) - c, float(y1))
+
+def tube_i(outer, inner, n=4000):
+    """Second moment of area of a round section about a diameter, from strips of Simpson's rule in the angle."""
+    ring = lambda r: math.pi * r**3
+    a, b = inner / 2, outer / 2; h = (b - a) / n
+    return h / 3 * sum((1 if i in (0, n) else 4 if i % 2 else 2) * ring(a + i * h) for i in range(n + 1))
+
+def shaft_shear(d, m, t):
+    i = tube_i(d, 0, 20)
+    s, q = m * d / 2 / i, t * d / 2 / (2 * i)
+    return spread([[s, q, 0], [q, 0, 0], [0, 0, 0]]) / 2
+
 # (M, L, T, Θ) exponents worked out from definitions.
 def mul(*xs): return tuple(sum(c) for c in zip(*xs))
 def inv(x): return tuple(-c for c in x)
@@ -1207,10 +1303,10 @@ def exponents(text):
     return tuple(out.values())
 
 def compute(expression, values):
-    if not re.fullmatch(r'[\d.a-d+\-*/^() ]+', expression):
+    if not re.fullmatch(r'(?:sqrt|pi|[\d.a-d+\-*/^() ])+', expression):
         raise ValueError(expression)
     code = re.sub(r'(\d+(?:\.\d+)?)', r"F('\1')", expression).replace('^', '**')
-    return eval(code, {'__builtins__': {}, 'F': F}, values)
+    return eval(code, {'__builtins__': {}, 'F': F, 'sqrt': math.sqrt, 'pi': math.pi}, values)
 
 def combinations(q):
     names = list(q['vars'])
@@ -1223,9 +1319,17 @@ class QuestionBanks(unittest.TestCase):
         for bank in BANKS:
             lesson = LESSONS[bank['lesson']]
             qs = bank['questions']
-            self.assertEqual(len(qs), 30)
-            self.assertEqual([q['id'] for q in qs], [f"{lesson['id']}.q{i:02d}" for i in range(1, 31)])
-            self.assertEqual(sum(q['quick'] for q in qs), 5)
+            base = [q for q in qs if q.get('level') != 'gate']
+            gate = [q for q in qs if q.get('level') == 'gate']
+            self.assertEqual(len(base), 30)
+            self.assertEqual([q['id'] for q in qs], [f"{lesson['id']}.q{i:02d}" for i in range(1, len(qs) + 1)])
+            self.assertEqual(sum(q['quick'] for q in base), 5)
+            if gate:
+                # The harder tier: enough for three closing sets of seven, evenly over the goals.
+                self.assertGreaterEqual(sum(not q['quick'] for q in gate), 21)
+                self.assertEqual(sum(q['quick'] for q in gate), 3)
+                self.assertGreaterEqual(min(Counter(q['outcome'] for q in gate if not q['quick']).values()), 7)
+                self.assertTrue(all(len(q['working']) > 60 for q in gate))
             goals = {o['id'] for o in lesson['outcomes']}
             pool = Counter(q['outcome'] for q in qs if not q['quick'])
             self.assertEqual(set(pool), goals)
@@ -1243,7 +1347,11 @@ class QuestionBanks(unittest.TestCase):
         self.assertEqual(set(numeric), set(SOLUTIONS))
         for qid, q in numeric.items():
             for values in combinations(q):
-                self.assertEqual(compute(q['answer'], values), SOLUTIONS[qid](**values), (qid, values))
+                found, again = compute(q['answer'], values), SOLUTIONS[qid](**values)
+                if q.get('level') == 'gate':
+                    self.assertTrue(math.isclose(found, again, rel_tol=1e-6), (qid, values, found, again))
+                else:
+                    self.assertEqual(found, again, (qid, values))
 
     def test_wrong_choices_are_distinct_and_wrong(self):
         for q in QUESTIONS:
