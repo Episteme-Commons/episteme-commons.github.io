@@ -15,16 +15,22 @@ Status: preview. No subject expert has reviewed the questions.
 
 The questions are original and were written with AI help. The choice of 8 out of 10, the intervals and the bank size are design decisions, not findings from research.
 
-## Harder tier (sample: E03-11)
+## Levels (first topic: E03-11)
 
-Questions with `"level": "gate"` are written for the level of the GATE Mechanical paper: 3 one-mark questions inside the lesson and 24 for closing sets and exams. Where a bank has this tier, seven of ten questions in a closing set and about 70% in an exam come from it.
+A topic is taught in up to four levels: 1 Foundations, 2 Core, 3 GATE and BARC, 4 Mastery. Each one has its own article (`src/lessons/<id>-level-<n>.mdx`), its own questions (`"level": 2`, `3` or `4`; no entry means level 1) and its own check.
+
+- **Checks:** level 1 keeps the closing set of ten with eight right. Levels 2 to 4 ask five questions, because each needs several steps. Four right passes.
+- **Skipping ahead:** any check can be taken first. Passing one also counts for the levels below it and completes the topic. A topic completed before it had levels counts as level 1.
+- **Final exam:** it draws from the levels passed in each topic. With level 3 passed, about 60% of the questions of that topic are at level 3, 30% at level 2 and 10% at level 1. With level 4 passed, the shares are 10, 20, 50 and 20%.
+- **Drawings:** a question can name a drawing from `src/lib/diagrams.mjs`. The labels take the numbers of the question.
+- Topics without levels work as before.
 
 Compared by the author with these questions of the official papers: 2022 ME-2 Q18, Q50 and Q53; 2023 Q26; 2024 Q56 and Q57; 2025 Q22 and Q43; 2026 Q34, Q51 and Q52. No question is copied. The comparison looked at the number of steps, the ideas that must be joined, and the theory that is assumed. Nobody has measured the difficulty with learners. GATE gives about 2.8 minutes for a question on average. The exam here keeps the 72 seconds of the BARC exam.
 
 ## What was checked
 
 - Every number question was solved again in Python by a separately written formula, for every combination of its values (`scripts/test_questions.py`).
-- Number questions of the harder tier were solved again with general methods: eigenvalues of the full stress tensor, a numeric search, a cut through the traction vector, and numeric second moments of area.
+- Number questions of levels 2 to 4 were solved again with general methods: eigenvalues of the full stress tensor, a numeric search, a cut through the traction vector, and numeric second moments of area.
 - Eight questions on dimensions were recomputed from base exponents.
 - Wrong choices differ from the right answer and from each other for every combination.
 - Drawing, marking, timing, storage and the retry queue have tests (`scripts/test_questions.mjs`), and the whole cycle runs in a browser (`tests/questions.spec.ts`).

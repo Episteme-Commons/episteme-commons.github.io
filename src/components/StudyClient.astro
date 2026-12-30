@@ -1,6 +1,6 @@
 <script>
  import {readStudy,writeStudy,rateRecall,markComplete,today,dayLabel,addNote,removeNote} from '../lib/study.mjs';
- import {readRecord,closingOf} from '../lib/questions.mjs';
+ import {readRecord,closingOf,checkKey,checkOf,reachOf} from '../lib/questions.mjs';
  const warning=document.querySelector<HTMLElement>('[data-study-warning]');
  // Access localStorage inside a try/catch: some privacy modes block even the getter.
  let storage:Storage|undefined;try{storage=window.localStorage}catch{}
@@ -35,6 +35,18 @@
    if(status)status.textContent=!ok?'Storage unavailable — use the paper version.':!review?'Not reviewed yet':review.due<=now?'Due for recall · '+dayLabel(review.due):'Next review · '+dayLabel(review.due);
    if(dashboard)c.hidden=Boolean(ok&&review&&review.due>now&&!showScheduled?.checked);
   }
+  // Levels: the tabs, the card at the end of each level and the list on the study desk.
+  const record=readRecord(backend).state;
+  for(const el of document.querySelectorAll<HTMLElement>('[data-tab-level]')){
+   const passed=Number(el.dataset.tabLevel)<=reachOf(record,state.completed,el.dataset.topic!);
+   el.classList.toggle('passed',passed);el.textContent=passed?'✓':el.dataset.tabLevel!;if(passed){el.setAttribute('role','img');el.setAttribute('aria-label','Level '+el.dataset.tabLevel+', passed')}else{el.removeAttribute('role');el.removeAttribute('aria-label')}
+  }
+  for(const el of document.querySelectorAll<HTMLElement>('[data-level-status]')){
+   const n=Number(el.dataset.level),c=closingOf(record,checkKey(el.dataset.topic!,n)),passed=n<=reachOf(record,state.completed,el.dataset.topic!);
+   el.textContent=passed?(c.passedAt!==null?'Passed. Best result: '+c.best+' out of '+checkOf(n).size+'.':n===1&&reachOf(record,state.completed,el.dataset.topic!)===1?'You completed this topic before it had levels. That still counts.':'Passed through a higher level.'):c.tries?'Best result so far: '+c.best+' out of '+checkOf(n).size+'.':'';
+   el.hidden=!el.textContent;
+  }
+  if(reopen)reopen.hidden=!ok||!state.completed.includes(reopen.dataset.reopen!);
   if(reopen&&topicStatus){
    const id=reopen.dataset.reopen!,done=state.completed.includes(id),c=closingOf(readRecord(backend).state,id);
    reopen.hidden=!ok||!done;topicStatus.hidden=!done;
@@ -42,7 +54,7 @@
   }
   for(const row of document.querySelectorAll<HTMLElement>('[data-progress-id]')){
    const done=state.completed.includes(row.dataset.progressId!);
-   const flag=row.querySelector('[data-progress-status]');if(flag)flag.textContent=done?'Completed':'Not completed';
+   const flag=row.querySelector('[data-progress-status]');const levels=Number((row as HTMLElement).dataset.levels??1);if(flag)flag.textContent=levels>1&&done?'Level '+reachOf(record,state.completed,row.dataset.progressId!)+' of '+levels:done?'Completed':'Not completed';
   }
   if(dashboard){
    const total=lessonIds.length, count=lessonIds.filter(id=>state.completed.includes(id)).length;

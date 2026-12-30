@@ -7963,7 +7963,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 150,
+      "estimated_minutes": 345,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "stress.principal",
@@ -7983,7 +7983,10 @@
         "physics-equilibrium-summary",
         "strength-torsion",
         "stanford-fatigue",
-        "gate-2027-me-syllabus"
+        "gate-2027-me-syllabus",
+        "mit-fracture",
+        "aisc-fatigue-primer",
+        "nrc-leak-before-break"
       ],
       "outcomes": [
         {
@@ -8037,7 +8040,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The rotation of a full three-dimensional stress, fracture mechanics and design codes are not covered. The part at GATE level was compared with past papers by its author only. The Soderberg and Gerber rules and the formula for the shape energy are given in their standard form. The shaft formulas with 3τ² and 4τ² were derived from the circle and checked by numbers.",
+          "The four levels were compared with past GATE papers by their author only. Level 4 introduces cracks and stress in three dimensions as an overview; it is not a course in fracture mechanics or a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

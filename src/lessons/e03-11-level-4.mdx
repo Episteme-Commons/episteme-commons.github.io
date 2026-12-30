@@ -1,0 +1,164 @@
+---
+minutes: 90
+goals:
+  - Build the topic from two ideas, balance and turning, without a formula sheet.
+  - Say what each rule assumes, and show a case where it fails.
+  - Connect stress to matrices, materials, cracks and nuclear engineering.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### One idea behind all formulas
+
+What is stress, really? It is a **machine that turns directions into forces**. You give it the direction n of a cut. It gives back the force per area on that cut, the traction t. The balance of a tiny corner piece shows that this machine is linear, so it is a matrix:
+
+<Math tex={String.raw`\mathbf t=\boldsymbol\sigma\,\mathbf n\qquad\boldsymbol\sigma=\begin{pmatrix}\sigma_x&\tau_{xy}&\tau_{xz}\\\tau_{xy}&\sigma_y&\tau_{yz}\\\tau_{xz}&\tau_{yz}&\sigma_z\end{pmatrix}`} display={true}/>
+
+Now everything from the earlier levels follows:
+
+- **Why symmetric?** The moments on a small cube must balance.
+- **What is a principal plane?** One where the force is straight along n, with no shear: σn = λn. That is the **eigenvalue problem** of a matrix. The principal stresses are its eigenvalues.
+- **Why are principal directions at right angles, and why are there always three?** A symmetric real matrix always has such eigenvectors. Mathematics gives this for free.
+- **Why does σx + σy not change?** The sum of the diagonal, the trace, is the sum of the eigenvalues in every frame.
+
+You can check this with the wedge of level 2. Take n = (cos θ, sin θ), and calculate n · σn. You get σ(θ) in one line.
+
+<Ask id="E03-11.q69" />
+
+### Split the stress in two
+
+Any state is an equal part from all sides plus a rest:
+
+<Math tex={String.raw`\boldsymbol\sigma=\sigma_\text{mean}\,\mathbf I+\mathbf s\qquad\sigma_\text{mean}=\tfrac13(\sigma_x+\sigma_y+\sigma_z)`} display={true}/>
+
+The first part changes only the volume. The rest **s**, the deviator, changes only the shape. Von Mises is nothing but the **size** of s:
+
+<Math tex={String.raw`\sigma'=\sqrt{\tfrac32\,\textstyle\sum_{i,j}s_{ij}^2}`} display={true}/>
+
+So von Mises **cannot** see pressure. That is not a detail of the formula. It is its physical claim: dislocations move by shear, and equal pressure does not push them.
+
+**Example 1.** All normal stresses are zero, and all three shear stresses are 40 MPa. How dangerous is this?
+
+1. Try n = (1, 1, 1)/√3. Each row gives (0 + 40 + 40)/√3, so the traction is 80 n. One principal stress is **80 MPa**.
+2. The trace is zero, and the state looks the same around this axis. The others are **−40 MPa** each.
+3. Von Mises: 80 + 40 = **120 MPa**, three times the shear stress. Tresca gives the same.
+4. The insight: this is a simple pull of 120 MPa along the diagonal, plus a pressure of 40 MPa from all sides. No formula for a plate shows you that.
+
+### Where do the rules break?
+
+A rule is only as good as its assumptions. For each one, know a case where it fails.
+
+| Rule | It assumes | It fails for |
+| --- | --- | --- |
+| Von Mises, Tresca | same strength in all directions, no effect of pressure | rolled sheet, cast iron, concrete, soil |
+| pd/(2t) | thin wall | gun barrels, where the inside carries more |
+| Miner | the order of loads does not matter | one overload, which can slow a crack |
+| Endurance limit | clean air, constant loads | salt water, aluminium, rare overloads |
+| Yield checks | no large crack | thick, cold or irradiated steel |
+
+**Mohr-Coulomb** repairs the first line. It lets the limit depend on the normal stress on the plane. In the plane of Mohr’s circles, the limit is a sloping line instead of a level one.
+
+### What if there is already a crack?
+
+At a sharp crack tip, elastic theory gives an endless stress. So comparing σ with a strength is meaningless. The answer of Griffith and Irwin was a new measure for the whole field at the tip:
+
+<Math tex={String.raw`K=Y\sigma\sqrt{\pi a}`} display={true}/>
+
+The crack runs when K reaches the **fracture toughness** <Math tex={String.raw`K_{Ic}`} /> of the material. Y holds the shape. For a wide plate with a crack of the length 2a in its middle, Y = 1.
+
+<Diagram draw="crack" args={{s:'σ',a:'2a'}} />
+
+<Ask id="E03-11.q70" />
+
+**Example 2: leak or burst?** The wall of a pressure vessel is 12 mm thick and carries a hoop stress of 150 MPa. A crack along the axis slowly grows through the wall. Take Y = 1.
+
+1. New steel, <Math tex={String.raw`K_{Ic}`} /> = 100 MPa·√m: the critical half length is a = (100/150)²/π = 0.141 m = **141 mm**.
+2. A crack that has just gone through the wall is a few wall thicknesses long. It is far below 141 mm. So the vessel **leaks** first, and you notice it in time. Engineers call this [leak before break](https://www.nrc.gov/reading-rm/basic-ref/glossary/leak-before-break.html).
+3. After years of neutrons and at low temperature, <Math tex={String.raw`K_{Ic}`} /> may fall. With 30 MPa·√m: a = (30/150)²/π = **12.7 mm**. Now the vessel can burst without a warning.
+4. The yield stress did not show this danger. It even **rose** with the radiation.
+
+This is a central idea for reactor vessels. It explains why they are heated before the pressure rises, and why test samples of the same steel hang inside them.
+
+### Fatigue is crack growth
+
+In each cycle, a crack grows a little. Paris found a simple rule for the middle part of its life:
+
+<Math tex={String.raw`\frac{da}{dN}=C\,(\Delta K)^m`} display={true}/>
+
+For many steels, m is near 3. ΔK is proportional to the stress range, so half the range gives 2³ = 8 times the life. This is also the slope of the S-N lines for **welds**. Welds contain small cracks from the start, so their whole life is crack growth. A smooth bar needs most of its life to start a crack.
+
+Now the two pictures join. The S-N curve belongs to clean parts. The Paris rule belongs to parts with a crack that you can find and measure. Aircraft and reactors use the second one to plan inspections.
+
+### Links to other subjects
+
+- **Mathematics:** the same matrix problem gives natural frequencies, principal axes of inertia and the directions of largest variance in data.
+- **Mechanics:** Mohr’s circle works for every symmetric matrix of this kind, also for strain and for second moments of area.
+- **Fluids:** a fluid at rest has only the equal part, the pressure. Motion adds the rest, and viscosity links it to the flow.
+- **Materials:** grain size and dislocations set the yield stress. Neutrons add obstacles.
+- **Heat transfer:** a hot inner wall wants to grow, and the cold outer wall holds it. This gives thermal stress without any load.
+
+### Eight interview questions
+
+Answer each one aloud for two minutes. Then open the points and compare. They are points, not a script.
+
+<details>
+<summary>1. Explain Mohr’s circle to someone who knows only forces.</summary>
+
+Same force, different cut. The force splits into a part across and a part along the cut. Turn the cut, and both parts change like sine and cosine of twice the angle. So they draw a circle. Finish with a brittle shaft that breaks at 45°.
+
+</details>
+<details>
+<summary>2. Why does twice the angle appear?</summary>
+
+The cut enters two times: once for the size of the face and once for the direction of the force. A turn by 180° gives the same plane again, so the circle must close after 180° in the part.
+
+</details>
+<details>
+<summary>3. A colleague uses von Mises for a concrete wall. What do you say?</summary>
+
+Von Mises gives the same limit for pulling and pressing and ignores pressure. Concrete bears about ten times more pressing. Use a rule with the normal stress, such as Mohr-Coulomb, and put steel where the wall is pulled.
+
+</details>
+<details>
+<summary>4. Can a part yield if all three principal stresses are large and positive?</summary>
+
+Only their differences count. With three equal pulls, no shear stress exists, so no yielding. But the part can **break** without warning. This is why the middle of a thick notched plate acts brittle.
+
+</details>
+<details>
+<summary>5. Your finite element model shows 900 MPa at a sharp corner, and the steel yields at 300 MPa. Is the part unsafe?</summary>
+
+Not known yet. At a perfectly sharp corner, the elastic stress grows without limit as the mesh gets finer. Model the real radius. For a steady load on ductile steel, a small yielded zone may be fine. For repeated loads, use the amplitude with a notch factor. Mention mesh refinement as a test.
+
+</details>
+<details>
+<summary>6. How would you prove that a pipe leaks before it breaks?</summary>
+
+Name the worst crack that inspection can miss. Let it grow with the load cycles of the plant. Show that it goes through the wall while its length is far below the critical one. Show that the leak is large enough to detect in time. Then ask what could spoil the argument: ageing, water hammer or corrosion.
+
+</details>
+<details>
+<summary>7. Does an endurance limit really exist?</summary>
+
+Tests to 10⁶ or 10⁷ cycles show a level line for many steels. Tests far beyond that still find failures in some high-strength steels, often from inner particles. Corrosion and overloads also remove the limit. So it is a useful model with a range, not a law of nature.
+
+</details>
+<details>
+<summary>8. Which experiment decides between Tresca and von Mises?</summary>
+
+Test where they differ most: pure shear against simple pull. Load thin tubes with torque and an axial force. Tresca predicts yield at 0.50 and von Mises at 0.577 of the tensile yield stress. Taylor and Quinney did this in 1931, and most ductile metals lie close to von Mises. Discuss how you define the start of yielding.
+
+</details>
+
+### Derive it from scratch
+
+Take an empty page and no notes. You own this topic when you can do these four in 30 minutes:
+
+1. Start with a wedge, and arrive at Mohr’s circle.
+2. Start with shape energy, and arrive at √(σ² + 3τ²).
+3. Start with a cut vessel, and arrive at <Math tex={String.raw`\tau_\text{max}`} /> = pd/(4t).
+4. Start with K = σ√(πa), and arrive at the size of the largest harmless crack.
+
+For more, read Roylance’s [introduction to fracture mechanics](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/e5bca953e1dbd0cd0376f0f77033dc0d_MIT3_11F99_frac.pdf) and Fisher’s [fatigue primer](https://www.aisc.org/globalassets/nsba/technical-documents/a-fatigure-primer-for-structural-engineers.pdf) on welds.

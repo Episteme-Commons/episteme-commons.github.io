@@ -1217,6 +1217,30 @@
       "locator": "Section 2, applied mechanics and design",
       "url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-fracture",
+      "author": "D. Roylance, MIT OpenCourseWare",
+      "title": "Introduction to Fracture Mechanics",
+      "locator": "Course 3.11, fracture module",
+      "url": "https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/e5bca953e1dbd0cd0376f0f77033dc0d_MIT3_11F99_frac.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "aisc-fatigue-primer",
+      "author": "J. W. Fisher and others",
+      "title": "A Fatigue Primer for Structural Engineers",
+      "locator": "Welded details and crack growth",
+      "url": "https://www.aisc.org/globalassets/nsba/technical-documents/a-fatigure-primer-for-structural-engineers.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nrc-leak-before-break",
+      "author": "U.S. Nuclear Regulatory Commission",
+      "title": "Glossary",
+      "locator": "Leak-before-break",
+      "url": "https://www.nrc.gov/reading-rm/basic-ref/glossary/leak-before-break.html",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [

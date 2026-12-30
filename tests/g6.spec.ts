@@ -12,15 +12,15 @@ test('all authored lessons can be completed in sequence and remain after reload'
   await expect(page.getByText('Lesson preview',{exact:true})).toBeVisible();
   await expect(page.locator('[data-exercise]')).toHaveCount(3);
   await expect(page.locator('[data-recall]')).toHaveCount(5);
-  await page.getByRole('link',{name:'Practice',exact:true}).click();
+  const id=path.split('/')[2].toUpperCase(),bank=JSON.parse(fs.readFileSync('curriculum/questions/'+id.toLowerCase()+'.json','utf8')),levels=bank.questions.some((q:any)=>q.level);
+  if(!levels)await page.getByRole('link',{name:'Practice',exact:true}).click();
   await expect(page.locator('[data-answer-draft]').first()).toBeVisible();
-  await page.getByRole('link',{name:'Recall',exact:true}).click();
+  if(!levels)await page.getByRole('link',{name:'Recall',exact:true}).click();
   await expect(page.locator('[data-recall]').first()).toBeVisible();
-  await page.getByRole('link',{name:'Interview',exact:true}).click();
+  if(!levels)await page.getByRole('link',{name:'Interview',exact:true}).click();
   // Completing a lesson now means passing its closing set of ten questions.
-  await page.getByRole('link',{name:'Take the closing set'}).click();
+  await (levels?page.locator('#lesson .level-card').getByRole('link',{name:'Take the check'}):page.getByRole('link',{name:'Take the closing set'})).click();
   await page.getByRole('button',{name:'Start'}).click();
-  const id=path.split('/')[2].toUpperCase(),bank=JSON.parse(fs.readFileSync('curriculum/questions/'+id.toLowerCase()+'.json','utf8'));
   const items=await page.evaluate(id=>JSON.parse(localStorage.getItem('episteme.questions.v1')!).closings[id].active.items,id);
   for(const item of items){
    const v:any=view(bank.questions.find((q:any)=>q.id===item.id),item);
@@ -30,8 +30,10 @@ test('all authored lessons can be completed in sequence and remain after reload'
   }
   await page.getByRole('button',{name:'Submit now'}).click();
   await expect(page.locator('[data-result] h1')).toHaveText('10 out of 10');
-  await expect(page.locator('[data-summary]')).toContainText('Topic completed');
-  if(i<lessonPaths.length-1)await page.getByRole('link',{name:/^Next: /}).click();
+  await expect(page.locator('[data-summary]')).toContainText(levels?'Level 1 passed':'Topic completed');
+  // With levels, the next step is level 2, so the walk goes on by address.
+  if(levels&&i<lessonPaths.length-1)await page.goto(lessonPaths[i+1]);
+  else if(i<lessonPaths.length-1)await page.getByRole('link',{name:/^Next: /}).click();
  }
  await page.goto('/study/');
  await expect(page.locator('[data-study-count]')).toHaveText('87 of 87 topics completed');

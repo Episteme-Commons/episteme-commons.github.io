@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Runner from './Runner.astro';
+import {bankOf} from '../lib/banks';
+import {closeHref} from '../lib/topics';
+import {checkOf,levelsIn,levelName,levelOf} from '../lib/questions.mjs';
+// One page for the closing set of a topic and for the check of each level.
+const {topic,next,level}=Astro.props as {topic:any;next:any;level:number};
+const bank=bankOf(topic.id)!,levels=levelsIn(bank),many=levels.length>1,{size,pass}=checkOf(level);
+const pool=bank.questions.filter(q=>!q.quick&&levelOf(q)===level).length;
+const name=many?`Level ${level}, ${levelName(level)}`:'Closing set',up=levels.includes(level+1)?level+1:0;
+const onward=up?{title:`Level ${up}, ${levelName(up)}`,href:topic.href+'#level-'+up}:next;
+---
+<Base title={(many?'Check: ':'Closing set: ')+topic.title+(many?', level '+level:'')} description={`${size} random questions on ${topic.title}.`}>
+ <nav class="breadcrumb top" aria-label="Breadcrumb"><a href={topic.href+(level>1?'#level-'+level:'')}>{topic.title}</a><span aria-hidden="true">/</span><span>{name}</span></nav>
+ <Runner kind="close" topics={[topic]} next={onward} level={level} levels={levels.length}>
+  <h1>{many?'Check level '+level+': '+levelName(level):'Close this topic'}</h1>
+  <p class="lead">{size} questions on {topic.title.replace(/^./,(c:string)=>c.toLowerCase())}, drawn at random from {pool}. There is no time limit. Get {pass} right to {many?'pass this level':'complete the topic'}.</p>
+  {level>1&&<p>These questions need several steps. Keep paper and a calculator ready. You can take this check first. If you pass, the levels below count as passed, too.</p>}
+  <p data-standing hidden></p>
+  <p>A wrong answer costs nothing here. It goes to your error journal, and the question comes back later on your study desk.</p>
+  {many&&<p class="small">Other checks: {levels.filter((n:number)=>n!==level).map((n:number,i:number)=><>{i>0&&' · '}<a href={closeHref(topic.id,n)}>Level {n}</a></>)}</p>}
+  <p class="notice">Preview. Answers to number questions were recalculated by script. No subject expert has reviewed these questions.</p>
+  <button type="button" class="button primary" data-begin disabled>Start</button>
+  <noscript><p class="notice">Closing sets need JavaScript, because each one is drawn at random. The exercises and recall questions in the lesson work without it.</p></noscript>
+ </Runner>
+</Base>
+<style>.top{padding-top:1.6rem}</style>

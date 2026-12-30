@@ -1206,6 +1206,24 @@ SOLUTIONS = {
     'E03-11.q54': lambda a: 1/sum([float(a)*1e-5, 3000*5e-7]),
     'E03-11.q55': lambda a: 1/(500e3*25/tube_i(50,0)/160 + mises([[0,float(a)*1e3*25/(2*tube_i(50,0)),0],[float(a)*1e3*25/(2*tube_i(50,0)),0,0],[0,0,0]])/640),
     'E03-11.q57': lambda a: search(lambda x: (x-float(a)*x)/2/200 + (x+float(a)*x)/2/800, 1),
+    'E03-11.q58': lambda a: cut([[a,30,0],[30,20,0],[0,0,0]],30)[0],
+    'E03-11.q59': lambda a: 300/spread([[a,0,0],[0,-40,0],[0,0,0]]),
+    'E03-11.q60': lambda a: search(lambda k: k*(float(a)-20)/2/200 + k*(float(a)+20)/2/350, 1),
+    'E03-11.q61': lambda a: search(lambda k: (k-1)/(float(a)-1), .8, 1, 10),
+    'E03-11.q62': lambda a: 2*rosette(a,150,100,45)-2*rosette(a,150,100,0)/2-rosette(a,150,100,90),
+    'E03-11.q63': lambda a: search(lambda t: shaft_shear(50, 0, t), shaft_shear(50, 3*float(a), 4*float(a))),
+    'E03-11.q65': lambda a: search(lambda e: hooke_solve(e, 0, 200000, .3)[0], a),
+    'E03-11.q66': lambda a: 300/search(lambda x: hooke_solve(x/200000*1e6, (-60-.3*float(a))/200000*1e6, 200000, .3)[0], a, -1e3, 1e3),
+    'E03-11.q67': lambda a: 300/math.sqrt(sum(p*q for p, q in ((float(a), float(a)+18), (-60, -60-.3*float(a))))),
+    'E03-11.q68': lambda a: search(lambda p: (lambda m: m/2/180+m/2/540)(mises([[float(a)*p/2,0,0],[0,float(a)*p/4,0],[0,0,0]])), .5),
+    'E03-11.q69': lambda a: search(lambda x: sum(principal([[80,0,0],[0,-20,0],[0,0,x]])), a),
+    'E03-11.q70': lambda a: search(lambda x: x*math.sqrt(4), a),
+    'E03-11.q71': lambda a: spread([[80,40,0],[40,20,0],[0,0,a]])/2,
+    'E03-11.q72': lambda a: search(lambda x: 3*x+3*(float(a)+90)/3, 3*float(a)),
+    'E03-11.q75': lambda a: search(lambda x: 200*math.sqrt(math.pi*x/1000), a),
+    'E03-11.q76': lambda a: search(lambda x: mises([[x,0,0],[0,0,0],[0,0,x/2]]), a),
+    'E03-11.q79': lambda a: sum(1/(float(a)/100*math.sqrt(x))**3 for x in range(1,50))/sum(1/math.sqrt(x)**3 for x in range(1,50)),
+    'E03-11.q80': lambda a: search(lambda x: 100*math.sqrt(math.pi*x/1000), a, 0, 100),
 }
 # ---- Harder tier. General methods instead of the short formulas: eigenvalues of the
 # full stress tensor, a numeric search, and rotation of a cut.
@@ -1319,17 +1337,18 @@ class QuestionBanks(unittest.TestCase):
         for bank in BANKS:
             lesson = LESSONS[bank['lesson']]
             qs = bank['questions']
-            base = [q for q in qs if q.get('level') != 'gate']
-            gate = [q for q in qs if q.get('level') == 'gate']
-            self.assertEqual(len(base), 30)
+            levels = {n: [q for q in qs if q.get('level', 1) == n] for n in (1, 2, 3, 4)}
+            self.assertEqual(len(levels[1]), 30)
             self.assertEqual([q['id'] for q in qs], [f"{lesson['id']}.q{i:02d}" for i in range(1, len(qs) + 1)])
-            self.assertEqual(sum(q['quick'] for q in base), 5)
-            if gate:
-                # The harder tier: enough for three closing sets of seven, evenly over the goals.
-                self.assertGreaterEqual(sum(not q['quick'] for q in gate), 21)
-                self.assertEqual(sum(q['quick'] for q in gate), 3)
-                self.assertGreaterEqual(min(Counter(q['outcome'] for q in gate if not q['quick']).values()), 7)
-                self.assertTrue(all(len(q['working']) > 60 for q in gate))
+            self.assertEqual(sum(q['quick'] for q in levels[1]), 5)
+            if len(qs) > 30:
+                # All four levels, each with a check of five that can be retaken with new questions.
+                for n in (2, 3, 4):
+                    pool = [q for q in levels[n] if not q['quick']]
+                    self.assertGreaterEqual(len(pool), 10, (lesson['id'], n))
+                    self.assertGreaterEqual(sum(q['quick'] for q in levels[n]), 2, (lesson['id'], n))
+                    self.assertGreaterEqual(min(Counter({o['id']: 0 for o in lesson['outcomes']} | Counter(q['outcome'] for q in pool)).values()), 3, (lesson['id'], n))
+                    self.assertTrue(all(len(q['working']) > 60 for q in levels[n] if n > 2))
             goals = {o['id'] for o in lesson['outcomes']}
             pool = Counter(q['outcome'] for q in qs if not q['quick'])
             self.assertEqual(set(pool), goals)
@@ -1339,8 +1358,10 @@ class QuestionBanks(unittest.TestCase):
 
     def test_in_lesson_questions_are_the_quick_ones(self):
         for bank in BANKS:
-            text = (ROOT / f"src/lessons/{bank['lesson'].lower()}.mdx").read_text(encoding='utf-8')
-            self.assertEqual(re.findall(r'<Ask id="([^"]+)" />', text), [q['id'] for q in bank['questions'] if q['quick']])
+            for n in sorted({q.get('level', 1) for q in bank['questions']}):
+                name = bank['lesson'].lower() + ('' if n == 1 else f'-level-{n}')
+                text = (ROOT / f'src/lessons/{name}.mdx').read_text(encoding='utf-8')
+                self.assertEqual(re.findall(r'<Ask id="([^"]+)" />', text), [q['id'] for q in bank['questions'] if q['quick'] and q.get('level', 1) == n])
 
     def test_every_number_question_is_solved_again(self):
         numeric = {q['id']: q for q in QUESTIONS if q['type'] == 'number'}
@@ -1348,7 +1369,7 @@ class QuestionBanks(unittest.TestCase):
         for qid, q in numeric.items():
             for values in combinations(q):
                 found, again = compute(q['answer'], values), SOLUTIONS[qid](**values)
-                if q.get('level') == 'gate':
+                if q.get('level', 1) > 1:
                     self.assertTrue(math.isclose(found, again, rel_tol=1e-6), (qid, values, found, again))
                 else:
                     self.assertEqual(found, again, (qid, values))

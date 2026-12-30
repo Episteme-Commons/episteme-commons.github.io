@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import RecallCard from '../components/RecallCard.astro';
 import StudyClient from '../components/StudyClient.astro';
 import Retry from '../components/Retry.astro';
-import {closeHref} from '../lib/topics';
+import {closeHref,topics} from '../lib/topics';
 import {pilotLessons,lessonHref} from '../lib/curriculum';
 const lessons=pilotLessons.filter(l=>l.stage==='authored');
+const levelsOf=(id:string)=>topics.find(t=>t.id===id)?.levels??[1];
 const total=lessons.reduce((s,l)=>s+l.estimated_minutes,0);
 ---
 <Base title="My study desk">
@@ -45,7 +46,7 @@ const total=lessons.reduce((s,l)=>s+l.estimated_minutes,0);
   <section class="panel study-overview" id="progress">
    <h2>Lessons</h2><p data-study-count>0 of {lessons.length} topics completed</p><progress aria-label="Topics completed" data-study-progress max={lessons.length} value="0"></progress>
    <p class="small muted">{total} min estimated first pass. Pass a closing set to complete a topic.</p>
-   <ul class="study-lessons">{lessons.map(l=><li data-progress-id={l.id}><div><a href={lessonHref(l.id)}>{l.title}</a><span class="small muted">{l.id} · {l.estimated_minutes} min estimate</span><a class="small" href={closeHref(l.id)}>Closing set</a></div><span class="status" data-progress-status>Not completed</span></li>)}</ul>
+   <ul class="study-lessons">{lessons.map(l=><li data-progress-id={l.id} data-levels={levelsOf(l.id).length}><div><a href={lessonHref(l.id)}>{l.title}</a><span class="small muted">{l.id} · {l.estimated_minutes} min estimate</span>{levelsOf(l.id).length>1?<span class="small level-links">Checks: {levelsOf(l.id).map((n:number)=><a href={closeHref(l.id,n)} aria-label={'Check level '+n+' of '+l.title}>{n}</a>)}</span>:<a class="small" href={closeHref(l.id)}>Closing set</a>}</div><span class="status" data-progress-status>Not completed</span></li>)}</ul>
    <a class="button" href="/exam/">Final exam</a>
   </section>
   </div>
@@ -54,7 +55,7 @@ const total=lessons.reduce((s,l)=>s+l.estimated_minutes,0);
  <StudyClient />
 </Base>
 <style>
-.study-overview{max-width:900px}progress{width:100%;height:1rem;accent-color:var(--accent);margin-bottom:.55rem}
+.level-links a{display:inline-block;padding:.2rem .55rem}.study-overview{max-width:900px}progress{width:100%;height:1rem;accent-color:var(--accent);margin-bottom:.55rem}
 .study-lessons{list-style:none;padding:0;margin:0}.study-lessons li{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;border-top:1px solid var(--line);padding:.8rem 0}.study-lessons div{display:grid;gap:.2rem}
 .show-scheduled{display:flex;align-items:center;gap:.5rem;min-height:44px}.show-scheduled input{width:1.15rem;height:1.15rem;accent-color:var(--accent)}
 .journal-form{display:grid;gap:.55rem;max-width:750px}.journal-form label{font-size:.9rem;font-weight:600}.journal-form textarea{font:inherit;resize:vertical;min-height:5rem}.journal-form button{justify-self:start}

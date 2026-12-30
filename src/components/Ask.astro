@@ -1,15 +1,16 @@
 ---
 import '../styles/questions.css';
 import {banks} from '../lib/banks';
-import {view,rightText} from '../lib/questions.mjs';
+import {view,rightText,levelName} from '../lib/questions.mjs';
+import {drawing} from '../lib/diagrams.mjs';
 const {id}=Astro.props as {id:string};
 const q=banks.flatMap(b=>b.questions).find(q=>q.id===id);
 if(!q)throw new Error('Unknown question '+id);
 const first:any=view(q,{id,vars:Object.keys(q.vars??{}).map(()=>0),order:[2,0,3,1]});
 ---
-<aside class="ask" data-ask={JSON.stringify(q)} aria-label={q.level==='gate'?'Question at GATE level':'Quick question'}>
- <p class="ask-title">{q.level==='gate'?'GATE level, one mark':'Quick question'}</p>
- <noscript><p>{first.prompt}</p>{first.options&&<ul>{first.options.map((o:any)=><li>{o.text}</li>)}</ul>}<details><summary>Show the answer</summary><p><strong>{rightText(first)}</strong></p><p>{first.working}</p></details></noscript>
+<aside class="ask" data-ask={JSON.stringify(q)} aria-label={q.level?'Quick question, level '+q.level:'Quick question'}>
+ <p class="ask-title">{q.level?'Quick question · '+levelName(q.level):'Quick question'}</p>
+ <noscript><p>{first.prompt}</p>{first.figure&&<Fragment set:html={drawing(first.figure)}/>}{first.options&&<ul>{first.options.map((o:any)=><li>{o.text}</li>)}</ul>}<details><summary>Show the answer</summary><p><strong>{rightText(first)}</strong></p><p>{first.working}</p></details></noscript>
 </aside>
 <script>
  import {drawItem,view,mark,parseNumber} from '../lib/questions.mjs';

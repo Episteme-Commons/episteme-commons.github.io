@@ -1,10 +1,10 @@
 ---
 import '../styles/questions.css';
 // Shared by the closing set (untimed, typed numbers) and the final exam (BARC marking, four choices, timed).
-type Topic={id:string;title:string;href:string;goals:{id:string;action:string}[]};
-const {kind,topics,next}=Astro.props as {kind:'close'|'exam';topics:Topic[];next?:{title:string;href:string}|null};
+type Topic={id:string;levels:number[];title:string;href:string;goals:{id:string;action:string}[]};
+const {kind,topics,next,level=1,levels=1}=Astro.props as {kind:'close'|'exam';topics:Topic[];next?:{title:string;href:string}|null;level?:number;levels?:number};
 ---
-<div data-runner={JSON.stringify({kind,topics})} class="runner">
+<div data-runner={JSON.stringify({kind,topics,level,levels})} class="runner">
  <p class="notice" data-storage hidden>This browser is not saving question records, or the saved one is unreadable. You can still answer questions, but the result will not be kept.</p>
  <p class="notice" data-error hidden>The questions did not load. Check your connection, then reload this page.</p>
  <section data-start><slot/></section>
@@ -16,7 +16,7 @@ const {kind,topics,next}=Astro.props as {kind:'close'|'exam';topics:Topic[];next
   <div class="actions">
    {kind==='close'&&(next?<a class="button primary" data-onward href={next.href}>Next: {next.title}</a>:<a class="button primary" data-onward href="/exam/">Take a final exam</a>)}
    <button type="button" class="button" data-again>{kind==='close'?'Take a new set':'Set up another exam'}</button>
-   {kind==='close'&&<a class="button" data-reread href={topics[0].href}>Read the lesson again</a>}
+   {kind==='close'&&<a class="button" data-reread href={topics[0].href+(level>1?'#level-'+level:'')}>Read the lesson again</a>}
   </div>
   <p class="small muted" data-misses hidden>Missed questions come back on your <a href="/study/#retry">study desk</a>. Wrong answers are in your <a href="/study/#journal">error journal</a>.</p>
   <div class="review-head"><h2>Working</h2><label class="small"><input type="checkbox" data-only-missed/> Hide questions I got right</label></div>
@@ -39,8 +39,8 @@ const {kind,topics,next}=Astro.props as {kind:'close'|'exam';topics:Topic[];next
  import {readStudy,writeStudy,markComplete,today} from '../lib/study.mjs';
  import {drawQuestion,showMarked,loadBanks,getStorage} from '../lib/question-view';
  const root=document.querySelector<HTMLElement>('[data-runner]')!;
- const {kind,topics}=JSON.parse(root.dataset.runner!) as {kind:'close'|'exam';topics:any[]};
- const exam=kind==='exam',lesson=topics[0].id;
+ const {kind,topics,level,levels}=JSON.parse(root.dataset.runner!) as {kind:'close'|'exam';topics:any[];level:number;levels:number};
+ const exam=kind==='exam',lesson=topics[0].id,key=Q.checkKey(lesson,level),many=levels>1,{size,pass}=Q.checkOf(level);
  const $=<T extends HTMLElement=HTMLElement>(s:string)=>root.querySelector<T>('[data-'+s+']')!;
  const storage=getStorage(),loaded=Q.readRecord(storage);
  let state:any=loaded.state,saves=loaded.ok,tick=0,warned=0;
@@ -50,16 +50,18 @@ const {kind,topics,next}=Astro.props as {kind:'close'|'exam';topics:Topic[];next
   if(saves){const r:any=Q.writeRecord(storage,change);saves=r.ok;if(r.ok){state=r.state;return}}
   state=change(state);$('storage').hidden=false;
  };
- const active=()=>exam?state.exam:Q.closingOf(state,lesson).active;
+ const active=()=>exam?state.exam:Q.closingOf(state,key).active;
  const patch=(change:(a:any)=>any)=>update(s=>{
-  const a=exam?s.exam:Q.closingOf(s,lesson).active;if(!a)return s;
-  return exam?{...s,exam:{...a,...change(a)}}:{...s,closings:{...s.closings,[lesson]:{...Q.closingOf(s,lesson),active:{...a,...change(a)}}}};
+  const a=exam?s.exam:Q.closingOf(s,key).active;if(!a)return s;
+  return exam?{...s,exam:{...a,...change(a)}}:{...s,closings:{...s.closings,[key]:{...Q.closingOf(s,key),active:{...a,...change(a)}}}};
  });
  const usable=(items:any[])=>items.every(i=>{const q:any=Q.findQuestion(banks,i.id),v:any[]=Object.values(q?.vars??{});return q&&v.length===i.vars.length&&v.every((x,k)=>i.vars[k]<x.length)});
  const viewsOf=(items:any[])=>items.map(i=>Q.view(Q.findQuestion(banks,i.id),i,exam));
  const announce=(s:string)=>{$('announce').textContent=s};
  const plural=(n:number,w:string)=>n+' '+w+(n===1?'':'s');
  const completed=()=>readStudy(storage).state.completed as string[];
+
+ const reaches=()=>Object.fromEntries(topics.map(t=>[t.id,Math.max(1,Q.reachOf(state,completed(),t.id))]));
 
  function mode(name:'start'|'run'|'result'){
   for(const x of ['start','run','result'])$(x).hidden=x!==name;
@@ -68,15 +70,16 @@ const {kind,topics,next}=Astro.props as {kind:'close'|'exam';topics:Topic[];next
  async function showStart(){
   mode('start');$('storage').hidden=saves;
   if(!exam){
-   const c=Q.closingOf(state,lesson),done=completed().includes(lesson),p=$('standing');
-   p.textContent=c.passedAt!==null&&done?'You completed this topic. Your best result is '+c.best+' out of '+Q.CLOSING_SIZE+'.':done?'You marked this lesson studied before closing sets existed. It still counts as completed.':c.tries?'Your best result so far is '+c.best+' out of '+Q.CLOSING_SIZE+'.':'';
+   const c=Q.closingOf(state,key),done=completed().includes(lesson),p=$('standing');
+   const got='Your best result is '+c.best+' out of '+size+'.';
+   p.textContent=many&&done&&c.passedAt===null&&Q.reachOf(state,completed(),lesson)>level?'You already passed a higher level, so this one counts as passed.':c.passedAt!==null&&done?(many?'You passed this level. ':'You completed this topic. ')+got:done&&level===1?'You marked this lesson studied before closing sets existed. It still counts as completed.':c.tries?'Your best result so far is '+c.best+' out of '+size+'.':'';
    p.hidden=!p.textContent;return;
   }
-  const mine=topics.filter(t=>completed().includes(t.id));
+  const mine=topics.filter(t=>completed().includes(t.id)),reach=reaches();
   await need([...mine.map(t=>t.id),...state.exams.flatMap((e:any)=>e.items.map((i:any)=>Q.lessonOf(i.id)))]);
   $('builder').hidden=!mine.length;$('no-topics').hidden=Boolean(mine.length);
-  $('topics').replaceChildren(...mine.map(t=>{const li=document.createElement('li'),a=document.createElement('a');a.href=t.href;a.textContent=t.title;li.append(a);return li}));
-  const room=mine.reduce((n,t)=>n+Q.poolOf(banks.find(b=>b.lesson===t.id)).length,0);
+  $('topics').replaceChildren(...mine.map(t=>{const li=document.createElement('li'),a=document.createElement('a');a.href=t.href;a.textContent=t.title;li.append(a);if(t.levels.length>1)li.append(' (up to level '+reach[t.id]+')');return li}));
+  const room=mine.reduce((n,t)=>n+Q.poolOf(banks.find(b=>b.lesson===t.id),reach[t.id]).length,0);
   const lengths=Q.EXAM_LENGTHS.filter(n=>n<=room),keep=Number(root.querySelector<HTMLInputElement>('[name=length]:checked')?.value??20);
   const chosen=lengths.includes(keep)?keep:lengths[0];
   $('lengths').replaceChildren(...lengths.map(n=>{
@@ -139,10 +142,10 @@ const {kind,topics,next}=Astro.props as {kind:'close'|'exam';topics:Topic[];next
   clearInterval(tick);const a=active();if(!a)return;
   const now=Date.now(),day=today(),marks=views.map((v,i)=>Q.mark(v,a.answers[i]).result);
   const wrong=views.flatMap((v,i)=>marks[i]==='wrong'?[Q.journalEntry(v,a.answers[i],day)]:[]);
-  update(s=>exam?Q.finishExam(s,marks,now,day):Q.finishClosing(s,lesson,marks,now,day));
-  const passed=!exam&&marks.filter(m=>m==='right').length>=Q.CLOSING_PASS;
+  update(s=>exam?Q.finishExam(s,marks,now,day):Q.finishClosing(s,key,marks,now,day));
+  const passed=!exam&&marks.filter(m=>m==='right').length>=pass;
   if(passed||wrong.length){const r=writeStudy(storage,(s:any)=>{const n=Q.journalMisses(s,wrong);return passed?markComplete(n,lesson,true):n});if(!r.ok)$('storage').hidden=false}
-  showResult(exam?state.exams[0]:Q.closingOf(state,lesson).last);announce(message);focusResult();
+  showResult(exam?state.exams[0]:Q.closingOf(state,key).last);announce(message);focusResult();
  }
  function showResult(done:any){
   mode('result');views=viewsOf(done.items);
@@ -158,9 +161,9 @@ const {kind,topics,next}=Astro.props as {kind:'close'|'exam';topics:Topic[];next
    tbody.append(...rows.map(r=>{const a=document.createElement('a');a.href=r.t.href;a.textContent=r.t.title;return tr([a,String(r.right),String(r.wrong),String(r.blank),Q.show(r.marks)+' / '+r.max],'td')}));
    table.append(thead,tbody);weak.append(head('By topic, weakest first'),table);weak.hidden=false;
   }else{
-   const passed=s.right>=Q.CLOSING_PASS;
+   const passed=s.right>=pass;
    $('marks').textContent=String(s.right);$('of').textContent='out of '+done.items.length;
-   $('summary').textContent=passed?'Topic completed. It now counts towards your final exam.':completed().includes(lesson)?'You needed '+Q.CLOSING_PASS+'. The topic stays completed.':'You need '+Q.CLOSING_PASS+' to complete the topic. A new set draws different questions.';
+   $('summary').textContent=many?(passed?'Level '+level+' passed. Your final exam now draws on it.':'You need '+pass+' to pass this level. A new set draws different questions.'):passed?'Topic completed. It now counts towards your final exam.':completed().includes(lesson)?'You needed '+pass+'. The topic stays completed.':'You need '+pass+' to complete the topic. A new set draws different questions.';
    $('extra').textContent=s.blank?plural(s.blank,'blank answer')+' counted as missed.':'';
    $('onward').hidden=!passed;$('reread').hidden=passed;$('again').classList.toggle('primary',!passed);
    const goals=topics[0].goals.filter((g:any)=>marks.some((m,i)=>m.result!=='right'&&Q.findQuestion(banks,done.items[i].id).outcome===g.id));
@@ -175,15 +178,15 @@ const {kind,topics,next}=Astro.props as {kind:'close'|'exam';topics:Topic[];next
   const now=Date.now();
   if(exam){
    const mine=completed(),n=Number(root.querySelector<HTMLInputElement>('[name=length]:checked')!.value);
-   const items=Q.drawExam(banks.filter(b=>mine.includes(b.lesson)),n,state.seen);update(s=>Q.startExam(s,items,now));
-  }else{const items=Q.drawClosing(banks[0],state.seen);update(s=>Q.startClosing(s,lesson,items,now))}
+   const items=Q.drawExam(banks.filter(b=>mine.includes(b.lesson)),n,state.seen,Math.random,reaches());update(s=>Q.startExam(s,items,now));
+  }else{const items=Q.drawClosing(banks[0],state.seen,Math.random,level);update(s=>Q.startClosing(s,key,items,now))}
   showRun();window.scrollTo(0,0);root.querySelector<HTMLElement>('[data-question] input')!.focus({preventScroll:true});
  }
  async function init(){
   try{
    const a=active();
    await need(exam?(a?a.items.map((i:any)=>Q.lessonOf(i.id)):[]):[lesson]);
-   if(a&&!usable(a.items))update(s=>exam?{...s,exam:null}:{...s,closings:{...s.closings,[lesson]:{...Q.closingOf(s,lesson),active:null}}});
+   if(a&&!usable(a.items))update(s=>exam?{...s,exam:null}:{...s,closings:{...s.closings,[key]:{...Q.closingOf(s,key),active:null}}});
    if(active()){
     if(exam&&!Q.secondsLeft(active(),Date.now())){views=viewsOf(active().items);finish('Time ran out while you were away. Your answers were submitted.')}else showRun();
    }else await showStart();

@@ -1,6 +1,14 @@
 // Question engine: drawing, marking and the browser-local record. No answers leave the device.
 export const QUESTION_KEY='episteme.questions.v1';
 export const CLOSING_SIZE=10, CLOSING_PASS=8;
+// A topic is taught in up to four levels. Each level has its own check, and any check may be taken first.
+export const LEVELS=Object.freeze([{n:1,name:'Foundations'},{n:2,name:'Core'},{n:3,name:'GATE and BARC'},{n:4,name:'Mastery'}]);
+export const levelName=n=>LEVELS[n-1].name;
+// The higher levels need several steps per question, so their checks are shorter.
+export const checkOf=(n=1)=>n===1?{size:CLOSING_SIZE,pass:CLOSING_PASS}:{size:5,pass:4};
+export const checkKey=(id,n=1)=>n===1?id:id+'.L'+n;
+export const levelOf=q=>q.level??1;
+export const levelsIn=bank=>[...new Set(bank.questions.map(levelOf))].sort();
 // BARC OCES/DGFS online exam: 100 questions in 120 minutes, +3 right, −1 wrong, 0 blank.
 export const EXAM=Object.freeze({correct:3,wrong:-1,blank:0,seconds:72});
 export const EXAM_LENGTHS=Object.freeze([10,20,30,50,100]);
@@ -55,6 +63,7 @@ export function drawItem(q,rng=Math.random){
  return {id:q.id,vars:Object.values(q.vars??{}).map(v=>Math.floor(rng()*v.length)),order:shuffle([0,1,2,3],rng)};
 }
 export function valuesOf(q,item){return Object.fromEntries(Object.entries(q.vars??{}).map(([k,v],i)=>[k,v[item.vars[i]]]))}
+const figureOf=(q,vars)=>q.figure?{draw:q.figure.draw,args:Object.fromEntries(Object.entries(q.figure.args??{}).map(([k,v])=>[k,fill(String(v),vars)]))}:null;
 // Returns everything needed to show and mark one drawn question.
 // asChoice turns a typed-number question into four choices, because the BARC exam has only those.
 export function view(q,item,asChoice=false){
@@ -66,13 +75,13 @@ export function view(q,item,asChoice=false){
    const value=tidy(rounded(evaluate(m.value,vars),q.decimals));
    if(!close(value,answer)&&!mistakes.some(x=>show(x.value)===show(value)))mistakes.push({value,why:m.why?fill(m.why,vars):''});
   }
-  const base={id:q.id,prompt:fill(q.prompt,vars),working:fill(q.working,vars),unit:q.unit??'',answer};
+  const base={id:q.id,figure:figureOf(q,vars),prompt:fill(q.prompt,vars),working:fill(q.working,vars),unit:q.unit??'',answer};
   if(!asChoice)return {...base,kind:'number',mistakes};
   const unit=base.unit?' '+base.unit:'';
   const all=[{text:show(answer)+unit,right:true,why:''},...mistakes.slice(0,3).map(m=>({text:show(m.value)+unit,right:false,why:m.why}))];
   return {...base,kind:'choice',options:item.order.map(i=>all[i])};
  }
- return {id:q.id,kind:'choice',prompt:q.prompt,working:q.working,unit:'',options:item.order.map(i=>({text:q.options[i].text,right:i===0,why:q.options[i].why??''}))};
+ return {id:q.id,kind:'choice',figure:figureOf(q,vars),prompt:q.prompt,working:q.working,unit:'',options:item.order.map(i=>({text:q.options[i].text,right:i===0,why:q.options[i].why??''}))};
 }
 export const rightText=v=>v.kind==='number'?show(v.answer)+(v.unit?' '+v.unit:''):v.options.find(o=>o.right).text;
 // mark → 'right' | 'wrong' | 'blank', plus the reason for a recognised mistake.
@@ -93,23 +102,28 @@ export function pickFrom(pool,n,seen={},rng=Math.random,mixGoals=false){
  while(out.length<n&&groups.some(g=>g.length))for(const g of groups)if(g.length&&out.length<n)out.push(g.shift());
  return out;
 }
-export const poolOf=bank=>bank.questions.filter(q=>!q.quick);
-// Seven of ten questions come from the harder tier, where a bank has one.
-export const GATE_SHARE=.7;
-export function pickMixed(bank,n,seen={},rng=Math.random,mixGoals=false){
- const pool=poolOf(bank),hard=pool.filter(q=>q.level==='gate'),base=pool.filter(q=>q.level!=='gate');
- if(!hard.length)return pickFrom(pool,n,seen,rng,mixGoals);
- const want=Math.floor(n*GATE_SHARE+(mixGoals?rng():1e-9)),h=Math.min(hard.length,Math.max(want,n-base.length));
- return [...pickFrom(hard,h,seen,rng,mixGoals),...pickFrom(base,n-h,seen,rng,mixGoals)];
+export const poolOf=(bank,reach=4)=>bank.questions.filter(q=>!q.quick&&levelOf(q)<=reach);
+// How often an exam asks at each level, for a reader who has passed level 1, 2, 3 or 4.
+export const EXAM_MIX=Object.freeze([[1],[.3,.7],[.1,.3,.6],[.1,.2,.5,.2]]);
+export function pickByLevel(pool,n,reach,seen={},rng=Math.random){
+ const mix=EXAM_MIX[reach-1],left=mix.map((_,i)=>pool.filter(q=>levelOf(q)===i+1)),take=mix.map(()=>0);
+ for(let k=0;k<Math.min(n,pool.length);k++){
+  const open=mix.map((w,i)=>take[i]<left[i].length?w:0);let x=rng()*open.reduce((s,w)=>s+w,0),i=0;
+  while(i<open.length-1&&(x>=open[i]||!open[i])){x-=open[i];i++}
+  if(!open[i])i=open.findIndex(w=>w);
+  take[i]++;
+ }
+ return left.flatMap((list,i)=>pickFrom(list,take[i],seen,rng,true));
 }
-export function drawClosing(bank,seen={},rng=Math.random){
- return shuffle(pickMixed(bank,CLOSING_SIZE,seen,rng),rng).map(q=>drawItem(q,rng));
+export function drawClosing(bank,seen={},rng=Math.random,level=1){
+ return shuffle(pickFrom(poolOf(bank).filter(q=>levelOf(q)===level),checkOf(level).size,seen,rng),rng).map(q=>drawItem(q,rng));
 }
-export function drawExam(banks,n,seen={},rng=Math.random){
- const topics=shuffle(banks,rng),room=topics.map(b=>poolOf(b).length),share=topics.map(()=>0);
+// reach: the highest passed level per topic. Topics without levels count as level 1.
+export function drawExam(banks,n,seen={},rng=Math.random,reach={}){
+ const topics=shuffle(banks,rng),top=b=>reach[b.lesson]??1,room=topics.map(b=>poolOf(b,top(b)).length),share=topics.map(()=>0);
  let left=Math.min(n,room.reduce((s,x)=>s+x,0));
  while(left)for(let i=0;i<topics.length&&left;i++)if(share[i]<room[i]){share[i]++;left--}
- return shuffle(topics.flatMap((b,i)=>pickMixed(b,share[i],seen,rng,true)),rng).map(q=>drawItem(q,rng));
+ return shuffle(topics.flatMap((b,i)=>pickByLevel(poolOf(b,top(b)),share[i],top(b),seen,rng)),rng).map(q=>drawItem(q,rng));
 }
 export const findQuestion=(banks,id)=>banks.find(b=>id.startsWith(b.lesson+'.'))?.questions.find(q=>q.id===id);
 export const lessonOf=id=>id.split('.')[0];
@@ -125,7 +139,7 @@ export const secondsLeft=(a,now)=>Math.max(0,Math.min(examSeconds(a.items.length
 // ---- Browser record
 export const emptyRecord=()=>({version:1,seen:{},missed:[],closings:{},exam:null,exams:[]});
 const id=x=>typeof x==='string'&&/^[A-Z]\d\d-\d\d\.q\d\d$/.test(x);
-const lesson=x=>typeof x==='string'&&/^[A-Z]\d\d-\d\d$/.test(x);
+const lesson=x=>typeof x==='string'&&/^[A-Z]\d\d-\d\d(\.L[2-4])?$/.test(x);
 const count=(x,max)=>Number.isSafeInteger(x)&&x>=0&&x<=max;
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const validItem=x=>plain(x)&&id(x.id)&&Array.isArray(x.vars)&&x.vars.length<=6&&x.vars.every(v=>count(v,50))&&Array.isArray(x.order)&&x.order.length===4&&[0,1,2,3].every(i=>x.order.includes(i));
@@ -155,6 +169,8 @@ export function writeRecord(storage,change){
 }
 export const newAttempt=(items,now)=>({startedAt:now,items,answers:items.map(()=>null),marked:items.map(()=>false),current:0});
 export const closingOf=(s,id)=>s.closings[id]??{tries:0,best:0,passedAt:null,active:null,last:null};
+// The highest passed level: 0 until the topic is completed. A higher check covers the levels below it.
+export const reachOf=(s,completed,id)=>!completed.includes(id)?0:Math.max(1,...LEVELS.slice(1).filter(l=>closingOf(s,checkKey(id,l.n)).passedAt!==null).map(l=>l.n));
 const sawItems=(s,items,now)=>({...s.seen,...Object.fromEntries(items.map(i=>[i.id,now]))});
 export const startClosing=(s,id,items,now)=>({...s,seen:sawItems(s,items,now),closings:{...s.closings,[id]:{...closingOf(s,id),active:newAttempt(items,now)}}});
 export const startExam=(s,items,now)=>({...s,seen:sawItems(s,items,now),exam:newAttempt(items,now)});
@@ -167,8 +183,8 @@ export function noteResult(missed,id,right,day){
 const noteAll=(missed,items,results,day)=>items.reduce((m,x,i)=>noteResult(m,x.id,results[i]==='right',day),missed);
 export function finishClosing(s,id,results,now,day){
  const c=closingOf(s,id),a=c.active;if(!a)return s;
- const right=results.filter(r=>r==='right').length;
- return {...s,missed:noteAll(s.missed,a.items,results,day),closings:{...s.closings,[id]:{tries:c.tries+1,best:Math.max(c.best,right),passedAt:right>=CLOSING_PASS?now:c.passedAt,active:null,last:{finishedAt:now,items:a.items,answers:a.answers}}}};
+ const right=results.filter(r=>r==='right').length,pass=checkOf(Number(id.split('.L')[1]??1)).pass;
+ return {...s,missed:noteAll(s.missed,a.items,results,day),closings:{...s.closings,[id]:{tries:c.tries+1,best:Math.max(c.best,right),passedAt:right>=pass?now:c.passedAt,active:null,last:{finishedAt:now,items:a.items,answers:a.answers}}}};
 }
 export function finishExam(s,results,now,day){
  const a=s.exam;if(!a)return s;
