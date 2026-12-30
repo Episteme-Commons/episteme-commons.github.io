@@ -1161,6 +1161,46 @@
       "locator": "Relative velocity and instantaneous centres",
       "url": "https://vssut.ac.in/lecture_notes/lecture1425073247.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "tntech-gears",
+      "author": "Tennessee Technological University",
+      "title": "ME 3610 course notes",
+      "locator": "Part III, Gears",
+      "url": "https://sites.tntech.edu/scanfield/wp-content/uploads/sites/59/2017/01/ME3610_Part-III-Gears.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "ksu-cams",
+      "author": "King Saud University",
+      "title": "ME 363 handout",
+      "locator": "Cams",
+      "url": "https://faculty.ksu.edu.sa/sites/default/files/me_363_cam_handout.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "tikrit-balancing",
+      "author": "Tikrit University",
+      "title": "Lecture notes",
+      "locator": "Balancing of rotating and reciprocating masses",
+      "url": "https://ceng.tu.edu.iq/images/2024/%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA_/Balancing%20lecture%202024-2025.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nptel-flywheel",
+      "author": "NPTEL",
+      "title": "Kinematics and dynamics of machines",
+      "locator": "Module 6, lecture 1; flywheels",
+      "url": "https://archive.nptel.ac.in/content/storage2/courses/112101096/Mod%206/Lec1/6.1_5.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "fiu-forced-vibration",
+      "author": "Florida International University",
+      "title": "EML 4220 slides",
+      "locator": "Chapter 3; harmonically excited systems",
+      "url": "https://web.eng.fiu.edu/LEVY/images/EML4220/Mechanical%20Vibration%20CH%203%20Harmonically%20excited%20systems.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -4407,6 +4447,197 @@
       "definition": "The position, velocity and acceleration of a piston that a turning crank drives.",
       "source_ids": [
         "sathyabama-velocity"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gear.law",
+      "title": "Law of gearing",
+      "lesson_id": "E07-03",
+      "definition": "The ratio of the angular velocities must stay constant at every moment.",
+      "source_ids": [
+        "tntech-gears"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gear.involute",
+      "title": "Involute tooth",
+      "lesson_id": "E07-03",
+      "definition": "A tooth form drawn by a string that unwinds from a circle.",
+      "source_ids": [
+        "tntech-gears"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gear.module",
+      "title": "Module of a gear",
+      "lesson_id": "E07-03",
+      "definition": "Pitch diameter divided by the number of teeth.",
+      "source_ids": [
+        "tntech-gears"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gear.contact-ratio",
+      "title": "Contact ratio and interference",
+      "lesson_id": "E07-03",
+      "definition": "How many pairs of teeth touch on average, and what goes wrong with too few teeth.",
+      "source_ids": [
+        "tntech-gears"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gear.train",
+      "title": "Gear train",
+      "lesson_id": "E07-03",
+      "definition": "Several gear pairs whose ratios multiply.",
+      "source_ids": [
+        "tntech-gears"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "gear.planetary",
+      "title": "Planetary gear",
+      "lesson_id": "E07-03",
+      "definition": "A gear train in which the axles of the planets move with a carrier.",
+      "source_ids": [
+        "tntech-gears"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "cam.program",
+      "title": "Cam program",
+      "lesson_id": "E07-04",
+      "definition": "The lift of the follower as a function of the cam angle: rise, dwell and return.",
+      "source_ids": [
+        "ksu-cams"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "cam.follower-motion",
+      "title": "Motion curves of a follower",
+      "lesson_id": "E07-04",
+      "definition": "Parabolic, harmonic and cycloidal curves with different peaks and jumps.",
+      "source_ids": [
+        "ksu-cams"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "cam.jerk",
+      "title": "Jerk",
+      "lesson_id": "E07-04",
+      "definition": "The rate of change of the acceleration.",
+      "source_ids": [
+        "ksu-cams"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "cam.pressure-angle",
+      "title": "Pressure angle of a cam",
+      "lesson_id": "E07-04",
+      "definition": "The angle between the push of the cam and the way of the follower.",
+      "source_ids": [
+        "ksu-cams"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "balance.static",
+      "title": "Static balance",
+      "lesson_id": "E07-05",
+      "definition": "The sum of all m·r is zero, so the centre of mass lies on the axle.",
+      "source_ids": [
+        "tikrit-balancing"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "balance.dynamic",
+      "title": "Dynamic balance",
+      "lesson_id": "E07-05",
+      "definition": "The sums of m·r and of m·r·l are both zero.",
+      "source_ids": [
+        "tikrit-balancing"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "balance.reciprocating",
+      "title": "Primary and secondary forces",
+      "lesson_id": "E07-05",
+      "definition": "The parts of the piston force that change once and twice per turn.",
+      "source_ids": [
+        "tikrit-balancing"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "balance.flywheel",
+      "title": "Flywheel and fluctuation of speed",
+      "lesson_id": "E07-05",
+      "definition": "A store of energy that keeps the speed nearly constant within a cycle.",
+      "source_ids": [
+        "nptel-flywheel"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vibration.damping-ratio",
+      "title": "Damping ratio",
+      "lesson_id": "E07-06",
+      "definition": "The damping divided by the critical damping.",
+      "source_ids": [
+        "calc3-second-order",
+        "fiu-forced-vibration"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vibration.decrement",
+      "title": "Logarithmic decrement",
+      "lesson_id": "E07-06",
+      "definition": "The logarithm of the ratio of two peaks that follow each other.",
+      "source_ids": [
+        "physics-oscillations"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vibration.magnification",
+      "title": "Magnification factor",
+      "lesson_id": "E07-06",
+      "definition": "The height of a forced swing divided by the static sag under the same force.",
+      "source_ids": [
+        "fiu-forced-vibration"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vibration.transmissibility",
+      "title": "Transmissibility",
+      "lesson_id": "E07-06",
+      "definition": "The share of a shaking force that reaches the floor.",
+      "source_ids": [
+        "fiu-forced-vibration"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "vibration.critical-speed",
+      "title": "Critical speed of a shaft",
+      "lesson_id": "E07-06",
+      "definition": "The speed at which a shaft with a disc whirls strongly, equal to its natural frequency.",
+      "source_ids": [
+        "physics-oscillations"
       ],
       "scientific_status": "draft"
     }
@@ -10018,6 +10249,325 @@
       "conditions": "Even rotation of the crank.",
       "source_ids": [
         "sathyabama-velocity"
+      ]
+    },
+    {
+      "id": "edge.491",
+      "from": "rotation.angular-velocity",
+      "to": "gear.law",
+      "type": "prerequisite_for",
+      "reason": "Both rims have the same speed at the pitch point.",
+      "conditions": "No slipping of the pitch circles.",
+      "source_ids": [
+        "tntech-gears"
+      ]
+    },
+    {
+      "id": "edge.492",
+      "from": "gear.involute",
+      "to": "gear.law",
+      "type": "relates_to",
+      "reason": "This form keeps the ratio constant.",
+      "conditions": "Correct teeth.",
+      "source_ids": [
+        "tntech-gears"
+      ]
+    },
+    {
+      "id": "edge.493",
+      "from": "gear.module",
+      "to": "gear.train",
+      "type": "prerequisite_for",
+      "reason": "Teeth of the same size make the ratio a ratio of tooth numbers.",
+      "conditions": "Equal module in each pair.",
+      "source_ids": [
+        "tntech-gears"
+      ]
+    },
+    {
+      "id": "edge.494",
+      "from": "gear.law",
+      "to": "gear.train",
+      "type": "prerequisite_for",
+      "reason": "The ratios of all pairs multiply.",
+      "conditions": "Fixed axles.",
+      "source_ids": [
+        "tntech-gears"
+      ]
+    },
+    {
+      "id": "edge.495",
+      "from": "gear.train",
+      "to": "gear.planetary",
+      "type": "prerequisite_for",
+      "reason": "Seen from the carrier, it is a normal train.",
+      "conditions": "One carrier.",
+      "source_ids": [
+        "tntech-gears"
+      ]
+    },
+    {
+      "id": "edge.496",
+      "from": "gear.involute",
+      "to": "gear.contact-ratio",
+      "type": "prerequisite_for",
+      "reason": "The line of contact ends where the involute begins.",
+      "conditions": "Standard teeth.",
+      "source_ids": [
+        "tntech-gears"
+      ]
+    },
+    {
+      "id": "edge.497",
+      "from": "energy.power",
+      "to": "gear.train",
+      "type": "relates_to",
+      "reason": "Less speed means more torque at the same power.",
+      "conditions": "No friction.",
+      "source_ids": [
+        "tntech-gears"
+      ]
+    },
+    {
+      "id": "edge.498",
+      "from": "mechanism.mobility",
+      "to": "gear.planetary",
+      "type": "relates_to",
+      "reason": "It has mobility 2 as long as nothing is held.",
+      "conditions": "Plane train.",
+      "source_ids": [
+        "tntech-gears"
+      ]
+    },
+    {
+      "id": "edge.499",
+      "from": "mechanism.link-joint",
+      "to": "cam.program",
+      "type": "prerequisite_for",
+      "reason": "Cam and follower are links with a contact that leaves two motions.",
+      "conditions": "Contact is kept.",
+      "source_ids": [
+        "ksu-cams"
+      ]
+    },
+    {
+      "id": "edge.500",
+      "from": "cam.program",
+      "to": "cam.follower-motion",
+      "type": "prerequisite_for",
+      "reason": "The curve fills the rise and the return of the program.",
+      "conditions": "Given lift and angle.",
+      "source_ids": [
+        "ksu-cams"
+      ]
+    },
+    {
+      "id": "edge.501",
+      "from": "motion.acceleration",
+      "to": "cam.follower-motion",
+      "type": "prerequisite_for",
+      "reason": "The curves are compared by their speed and acceleration.",
+      "conditions": "Constant speed of the cam.",
+      "source_ids": [
+        "ksu-cams"
+      ]
+    },
+    {
+      "id": "edge.502",
+      "from": "motion.acceleration",
+      "to": "cam.jerk",
+      "type": "prerequisite_for",
+      "reason": "The jerk is its derivative.",
+      "conditions": "Smooth motion.",
+      "source_ids": [
+        "ksu-cams"
+      ]
+    },
+    {
+      "id": "edge.503",
+      "from": "derivative.derivative",
+      "to": "cam.pressure-angle",
+      "type": "prerequisite_for",
+      "reason": "It depends on the slope ds/dθ of the lift.",
+      "conditions": "Roller follower in line with the axle.",
+      "source_ids": [
+        "ksu-cams"
+      ]
+    },
+    {
+      "id": "edge.504",
+      "from": "rotation.angular-velocity",
+      "to": "balance.static",
+      "type": "prerequisite_for",
+      "reason": "Each mass needs a force m·r·ω².",
+      "conditions": "Rigid rotor.",
+      "source_ids": [
+        "tikrit-balancing"
+      ]
+    },
+    {
+      "id": "edge.505",
+      "from": "vector.sum",
+      "to": "balance.static",
+      "type": "prerequisite_for",
+      "reason": "The m·r arrows must close.",
+      "conditions": "One plane.",
+      "source_ids": [
+        "tikrit-balancing"
+      ]
+    },
+    {
+      "id": "edge.506",
+      "from": "balance.static",
+      "to": "balance.dynamic",
+      "type": "prerequisite_for",
+      "reason": "It is the first of two conditions.",
+      "conditions": "Rigid rotor.",
+      "source_ids": [
+        "tikrit-balancing"
+      ]
+    },
+    {
+      "id": "edge.507",
+      "from": "force.couple",
+      "to": "balance.dynamic",
+      "type": "prerequisite_for",
+      "reason": "Equal forces at different ends form a couple.",
+      "conditions": "Long rotor.",
+      "source_ids": [
+        "tikrit-balancing"
+      ]
+    },
+    {
+      "id": "edge.508",
+      "from": "mechanism.slider-crank-motion",
+      "to": "balance.reciprocating",
+      "type": "relates_to",
+      "reason": "Its acceleration has one part with θ and one with 2θ.",
+      "conditions": "Rod longer than three cranks.",
+      "source_ids": [
+        "tikrit-balancing"
+      ]
+    },
+    {
+      "id": "edge.509",
+      "from": "rotation.moment-of-inertia",
+      "to": "balance.flywheel",
+      "type": "prerequisite_for",
+      "reason": "The stored energy is ½Iω².",
+      "conditions": "Rigid wheel.",
+      "source_ids": [
+        "nptel-flywheel"
+      ]
+    },
+    {
+      "id": "edge.510",
+      "from": "energy.kinetic",
+      "to": "balance.flywheel",
+      "type": "relates_to",
+      "reason": "The change of energy gives the change of speed.",
+      "conditions": "Small fluctuation.",
+      "source_ids": [
+        "nptel-flywheel"
+      ]
+    },
+    {
+      "id": "edge.511",
+      "from": "ode.damping-cases",
+      "to": "vibration.damping-ratio",
+      "type": "prerequisite_for",
+      "reason": "ζ = 1 is the critical case.",
+      "conditions": "One degree of freedom.",
+      "source_ids": [
+        "calc3-second-order"
+      ]
+    },
+    {
+      "id": "edge.512",
+      "from": "oscillation.period",
+      "to": "vibration.damping-ratio",
+      "type": "prerequisite_for",
+      "reason": "It is built from m, b and the natural frequency.",
+      "conditions": "Linear spring.",
+      "source_ids": [
+        "physics-oscillations"
+      ]
+    },
+    {
+      "id": "edge.513",
+      "from": "vibration.damping-ratio",
+      "to": "vibration.decrement",
+      "type": "prerequisite_for",
+      "reason": "For weak damping, the decrement is 2πζ.",
+      "conditions": "Weak damping.",
+      "source_ids": [
+        "physics-oscillations"
+      ]
+    },
+    {
+      "id": "edge.514",
+      "from": "oscillation.resonance",
+      "to": "vibration.magnification",
+      "type": "prerequisite_for",
+      "reason": "The factor describes how large the response gets.",
+      "conditions": "Steady motion.",
+      "source_ids": [
+        "fiu-forced-vibration"
+      ]
+    },
+    {
+      "id": "edge.515",
+      "from": "vibration.damping-ratio",
+      "to": "vibration.magnification",
+      "type": "prerequisite_for",
+      "reason": "At resonance it is 1/(2ζ).",
+      "conditions": "Steady motion.",
+      "source_ids": [
+        "fiu-forced-vibration"
+      ]
+    },
+    {
+      "id": "edge.516",
+      "from": "vibration.magnification",
+      "to": "vibration.transmissibility",
+      "type": "distinguishes_from",
+      "reason": "One is about the motion of the machine, the other about the force on the floor.",
+      "conditions": "Same machine.",
+      "source_ids": [
+        "fiu-forced-vibration"
+      ]
+    },
+    {
+      "id": "edge.517",
+      "from": "ode.particular-solution",
+      "to": "vibration.magnification",
+      "type": "prerequisite_for",
+      "reason": "The steady state gives the height of the swing.",
+      "conditions": "Sine-shaped force.",
+      "source_ids": [
+        "fiu-forced-vibration"
+      ]
+    },
+    {
+      "id": "edge.518",
+      "from": "oscillation.resonance",
+      "to": "vibration.critical-speed",
+      "type": "prerequisite_for",
+      "reason": "The unbalance pushes once per turn.",
+      "conditions": "One disc on a light shaft.",
+      "source_ids": [
+        "fiu-forced-vibration"
+      ]
+    },
+    {
+      "id": "edge.519",
+      "from": "balance.static",
+      "to": "vibration.critical-speed",
+      "type": "relates_to",
+      "reason": "A small remaining unbalance is enough to bend the shaft.",
+      "conditions": "Speed close to the critical one.",
+      "source_ids": [
+        "fiu-forced-vibration"
       ]
     }
   ]

@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 import {view,show} from '../src/lib/questions.mjs';
-const lessonPaths=['/learn/f00-01/','/learn/f00-02/','/learn/f00-03/','/learn/m01-01/','/learn/m01-02/','/learn/m01-03/','/learn/m01-04/','/learn/m01-05/','/learn/m01-06/','/learn/m01-07/','/learn/m01-08/','/learn/m02-01/','/learn/m02-02/','/learn/m02-03/','/learn/m02-04/','/learn/m02-05/','/learn/m02-06/','/learn/m03-01/','/learn/m03-02/','/learn/m03-03/','/learn/m03-04/','/learn/m03-05/','/learn/m03-06/','/learn/m03-07/','/learn/m03-08/','/learn/m03-09/','/learn/p02-01/','/learn/p02-02/','/learn/p02-03/','/learn/p02-04/','/learn/p02-05/','/learn/p02-06/','/learn/p02-08/','/learn/e03-01/','/learn/e03-02/','/learn/e03-03/','/learn/e03-04/','/learn/e03-05/','/learn/e03-06/','/learn/e03-07/','/learn/e03-08/','/learn/e03-09/','/learn/e03-10/','/learn/e03-11/','/learn/e03-12/','/learn/e04-01/','/learn/e04-02/','/learn/e04-03/','/learn/e04-04/','/learn/e04-05/','/learn/e04-06/','/learn/e04-07/','/learn/e04-08/','/learn/e04-09/','/learn/e04-10/','/learn/e04-11/','/learn/e04-12/','/learn/e04-13/','/learn/e04-14/','/learn/e05-01/','/learn/e05-02/','/learn/e05-03/','/learn/e05-04/','/learn/e05-05/','/learn/e05-06/','/learn/e05-07/','/learn/e05-08/','/learn/e05-09/','/learn/e05-10/','/learn/e05-11/','/learn/e05-12/','/learn/e06-01/','/learn/e06-02/','/learn/e06-03/','/learn/e06-04/','/learn/e06-05/','/learn/e06-06/','/learn/e06-07/','/learn/e06-08/','/learn/e06-09/','/learn/e06-10/','/learn/e07-01/','/learn/e07-02/'];
+const lessonPaths=['/learn/f00-01/','/learn/f00-02/','/learn/f00-03/','/learn/m01-01/','/learn/m01-02/','/learn/m01-03/','/learn/m01-04/','/learn/m01-05/','/learn/m01-06/','/learn/m01-07/','/learn/m01-08/','/learn/m02-01/','/learn/m02-02/','/learn/m02-03/','/learn/m02-04/','/learn/m02-05/','/learn/m02-06/','/learn/m03-01/','/learn/m03-02/','/learn/m03-03/','/learn/m03-04/','/learn/m03-05/','/learn/m03-06/','/learn/m03-07/','/learn/m03-08/','/learn/m03-09/','/learn/p02-01/','/learn/p02-02/','/learn/p02-03/','/learn/p02-04/','/learn/p02-05/','/learn/p02-06/','/learn/p02-08/','/learn/e03-01/','/learn/e03-02/','/learn/e03-03/','/learn/e03-04/','/learn/e03-05/','/learn/e03-06/','/learn/e03-07/','/learn/e03-08/','/learn/e03-09/','/learn/e03-10/','/learn/e03-11/','/learn/e03-12/','/learn/e04-01/','/learn/e04-02/','/learn/e04-03/','/learn/e04-04/','/learn/e04-05/','/learn/e04-06/','/learn/e04-07/','/learn/e04-08/','/learn/e04-09/','/learn/e04-10/','/learn/e04-11/','/learn/e04-12/','/learn/e04-13/','/learn/e04-14/','/learn/e05-01/','/learn/e05-02/','/learn/e05-03/','/learn/e05-04/','/learn/e05-05/','/learn/e05-06/','/learn/e05-07/','/learn/e05-08/','/learn/e05-09/','/learn/e05-10/','/learn/e05-11/','/learn/e05-12/','/learn/e06-01/','/learn/e06-02/','/learn/e06-03/','/learn/e06-04/','/learn/e06-05/','/learn/e06-06/','/learn/e06-07/','/learn/e06-08/','/learn/e06-09/','/learn/e06-10/','/learn/e07-01/','/learn/e07-02/','/learn/e07-03/','/learn/e07-04/','/learn/e07-05/','/learn/e07-06/'];
 test('all authored lessons can be completed in sequence and remain after reload',async({page})=>{
  // The test walks through every lesson, so its time limit grows with their number.
  test.setTimeout(lessonPaths.length*3_000);
@@ -34,11 +34,11 @@ test('all authored lessons can be completed in sequence and remain after reload'
   if(i<lessonPaths.length-1)await page.getByRole('link',{name:/^Next: /}).click();
  }
  await page.goto('/study/');
- await expect(page.locator('[data-study-count]')).toHaveText('83 of 83 topics completed');
+ await expect(page.locator('[data-study-count]')).toHaveText('87 of 87 topics completed');
  await page.reload();
- await expect(page.locator('[data-study-count]')).toHaveText('83 of 83 topics completed');
+ await expect(page.locator('[data-study-count]')).toHaveText('87 of 87 topics completed');
  await page.goto(lessonPaths[0]+'#oral');await page.getByRole('button',{name:'Reopen topic'}).click();
- await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('82 of 83 topics completed');
+ await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('86 of 87 topics completed');
 });
 test('recall from lesson persists on desk, early success leaves date, again resets',async({page})=>{
  await page.goto(lessonPaths[0]+'#recall');
@@ -48,15 +48,15 @@ test('recall from lesson persists on desk, early success leaves date, again rese
  await expect(card.locator('[data-review-status]')).toContainText('Next review');
  const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('episteme.study.v1')!));
  expect(stored.reviews[0].level).toBe(0);
- await page.goto('/study/');await expect(page.locator('[data-queue-count]')).toHaveText('0 due · 414 new');
+ await page.goto('/study/');await expect(page.locator('[data-queue-count]')).toHaveText('0 due · 434 new');
  const match=page.locator('[data-recall-item="'+stored.reviews[0].id+'"]');await expect(match).toBeHidden();
  await page.getByLabel('Show scheduled reviews, too').check();
  await expect(match).toBeVisible();await match.getByText('Reveal answer').click();await match.getByRole('button',{name:'Remembered'}).click();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('episteme.study.v1')!).reviews[0])).toEqual(stored.reviews[0]);
  await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('episteme.study.v1')!);s.reviews[0].due--;s.reviews[0].lastDay--;localStorage.setItem('episteme.study.v1',JSON.stringify(s));});
- await page.reload();await expect(page.locator('[data-queue-count]')).toHaveText('1 due · 414 new');
+ await page.reload();await expect(page.locator('[data-queue-count]')).toHaveText('1 due · 434 new');
  await match.getByText('Reveal answer').click();await match.getByRole('button',{name:'Again'}).click();
- await expect(page.locator('[data-queue-count]')).toHaveText('0 due · 414 new');
+ await expect(page.locator('[data-queue-count]')).toHaveText('0 due · 434 new');
 });
 test('journal persists, renders text safely, exports and deletes',async({page})=>{
  await page.goto('/study/');
@@ -82,7 +82,7 @@ test('corrupt storage is preserved and paper recall remains usable',async({page}
  expect(await page.evaluate(()=>localStorage.getItem('episteme.study.v1'))).toBe('{invalid');
 });
 for(const theme of ['light','dark']){
- for(const path of ['/study/','/learn/f00-02/','/learn/m01-01/','/learn/m01-02/','/learn/m01-03/','/learn/m01-04/','/learn/m01-05/','/learn/m01-06/','/learn/m01-07/','/learn/m01-08/','/learn/m02-01/','/learn/m02-02/','/learn/m02-03/','/learn/m02-04/','/learn/m02-05/','/learn/m02-06/','/learn/m03-01/','/learn/m03-02/','/learn/m03-03/','/learn/m03-04/','/learn/m03-05/','/learn/m03-06/','/learn/m03-07/','/learn/m03-08/','/learn/m03-09/','/learn/p02-01/','/learn/p02-02/','/learn/p02-03/','/learn/p02-04/','/learn/p02-05/','/learn/p02-06/','/learn/p02-08/','/learn/e03-01/','/learn/e03-02/','/learn/e03-03/','/learn/e03-04/','/learn/e03-05/','/learn/e03-06/','/learn/e03-07/','/learn/e03-08/','/learn/e03-09/','/learn/e03-10/','/learn/e03-11/','/learn/e03-12/','/learn/e04-01/','/learn/e04-02/','/learn/e04-03/','/learn/e04-04/','/learn/e04-05/','/learn/e04-06/','/learn/e04-07/','/learn/e04-08/','/learn/e04-09/','/learn/e04-10/','/learn/e04-11/','/learn/e04-12/','/learn/e04-13/','/learn/e04-14/','/learn/e05-01/','/learn/e05-02/','/learn/e05-03/','/learn/e05-04/','/learn/e05-05/','/learn/e05-06/','/learn/e05-07/','/learn/e05-08/','/learn/e05-09/','/learn/e05-10/','/learn/e05-11/','/learn/e05-12/','/learn/e06-01/','/learn/e06-02/','/learn/e06-03/','/learn/e06-04/','/learn/e06-05/','/learn/e06-06/','/learn/e06-07/','/learn/e06-08/','/learn/e06-09/','/learn/e06-10/','/learn/e07-01/','/learn/e07-02/']){
+ for(const path of ['/study/','/learn/f00-02/','/learn/m01-01/','/learn/m01-02/','/learn/m01-03/','/learn/m01-04/','/learn/m01-05/','/learn/m01-06/','/learn/m01-07/','/learn/m01-08/','/learn/m02-01/','/learn/m02-02/','/learn/m02-03/','/learn/m02-04/','/learn/m02-05/','/learn/m02-06/','/learn/m03-01/','/learn/m03-02/','/learn/m03-03/','/learn/m03-04/','/learn/m03-05/','/learn/m03-06/','/learn/m03-07/','/learn/m03-08/','/learn/m03-09/','/learn/p02-01/','/learn/p02-02/','/learn/p02-03/','/learn/p02-04/','/learn/p02-05/','/learn/p02-06/','/learn/p02-08/','/learn/e03-01/','/learn/e03-02/','/learn/e03-03/','/learn/e03-04/','/learn/e03-05/','/learn/e03-06/','/learn/e03-07/','/learn/e03-08/','/learn/e03-09/','/learn/e03-10/','/learn/e03-11/','/learn/e03-12/','/learn/e04-01/','/learn/e04-02/','/learn/e04-03/','/learn/e04-04/','/learn/e04-05/','/learn/e04-06/','/learn/e04-07/','/learn/e04-08/','/learn/e04-09/','/learn/e04-10/','/learn/e04-11/','/learn/e04-12/','/learn/e04-13/','/learn/e04-14/','/learn/e05-01/','/learn/e05-02/','/learn/e05-03/','/learn/e05-04/','/learn/e05-05/','/learn/e05-06/','/learn/e05-07/','/learn/e05-08/','/learn/e05-09/','/learn/e05-10/','/learn/e05-11/','/learn/e05-12/','/learn/e06-01/','/learn/e06-02/','/learn/e06-03/','/learn/e06-04/','/learn/e06-05/','/learn/e06-06/','/learn/e06-07/','/learn/e06-08/','/learn/e06-09/','/learn/e06-10/','/learn/e07-01/','/learn/e07-02/','/learn/e07-03/','/learn/e07-04/','/learn/e07-05/','/learn/e07-06/']){
   test('G6 mobile axe '+theme+' '+path,async({page})=>{
    await page.setViewportSize({width:375,height:900});
    await page.addInitScript(theme=>localStorage.setItem('episteme.theme',theme),theme);

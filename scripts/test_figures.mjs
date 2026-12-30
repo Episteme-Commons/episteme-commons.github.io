@@ -229,3 +229,14 @@ test('unit circle, damper, string, four-bar and engine match independent values'
  const pos=t=>{const a=314.159265*t;return .2-.05*Math.cos(a)-Math.sqrt(.0225-(.05*Math.sin(a))**2)};
  for(let d=0;d<=360;d+=15){const t=d/18000,h=1e-6,r=rows('E07-02',d);assert.ok(Math.abs(n(r['Way from the top'])-1000*pos(t))<.051);assert.ok(Math.abs(n(r.Speed)-(pos(t+h)-pos(t-h))/2/h)<.052);assert.ok(Math.abs(n(r.Acceleration)-(pos(t+1e-5)-2*pos(t)+pos(t-1e-5))/1e-10)<3)}
 });
+test('planetary gear, cam, balanced disc and isolator match independent values',()=>{
+ const n=x=>Number(x.replace(/(\d)[ ,\u202f](?=\d{3}(\D|$))/g,'$1').split(' ')[0].replace('−','-').replace('°','').replace(',',''));
+ // Rim speeds: the ring stands still, so the middle of a planet has half the speed of the rim of the sun.
+ for(let z=12;z<=36;z+=6){const r=rows('E07-03',z),zp=Number(r['Teeth of a planet']);assert.equal(z+2*zp,72);assert.equal((z+72)%3,0);const wc=3000*z/2/(z+zp);assert.ok(Math.abs(n(r['Carrier at 3000 rev/min of the sun'])-wc)<=.5);assert.ok(Math.abs(n(r['Ratio, sun to carrier'])-3000/wc)<=.0051)}
+ // The pressure angle from neighbouring points of the pitch curve: angle between its normal and the radius.
+ for(let r0=20;r0<=60;r0+=5){const p=d=>{const x=d/90,s=20*(x-Math.sin(2*Math.PI*x)/2/Math.PI),a=d*Math.PI/180;return [(r0+s)*Math.cos(a),(r0+s)*Math.sin(a)]};let top=0;for(let d=.5;d<90;d+=.05){const a=p(d-1e-4),b=p(d+1e-4),m=p(d),tx=b[0]-a[0],ty=b[1]-a[1],c=Math.abs(tx*m[1]-ty*m[0])/Math.hypot(tx,ty)/Math.hypot(...m);top=Math.max(top,Math.acos(Math.min(1,c))*180/Math.PI)}assert.ok(Math.abs(n(rows('E07-04',r0)['Largest pressure angle'])-top)<.06,r0+' '+top)}
+ // Law of cosines for the two arrows that are left.
+ for(let d=0;d<360;d+=15){const s=Math.sqrt(Math.max(0,1600*(1+Math.cos((d-45)*Math.PI/180)))),r=rows('E07-05',d);assert.ok(Math.abs(n(r['Remaining m·r'])-100*s)<.51);assert.ok(Math.abs(n(r['Force at 1000 rev/min'])-s*1e-4*10966.227)<.051)}
+ // Put A cos + B sin into the equation of motion and solve for A and B; the force on the floor is that of spring and damper.
+ for(let v=0;v<=40;v++){const w=v/10,a=1-w*w,b=.2*w,D=a*a+b*b,A=-b/D,B=a/D,r=rows('E07-06',v),fs=B-b*A,fc=A+b*B;assert.ok(Math.abs(n(r.Magnification)-Math.hypot(A,B))<.0051);assert.ok(Math.abs(n(r['Force on the floor'])-Math.hypot(fs,fc))<.0051,v+'')}
+});
