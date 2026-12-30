@@ -8345,7 +8345,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 55,
+      "estimated_minutes": 230,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "thermo.system",
@@ -8360,7 +8360,8 @@
         "thermo-system",
         "thermo-state",
         "si-9",
-        "physics-dimensions"
+        "physics-dimensions",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -8415,7 +8416,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Reactions, surface effects and the statistical view of properties are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -8532,7 +8533,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 245,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "thermo.temperature",
@@ -8547,7 +8548,8 @@
         "physics-heat",
         "thermo-ideal-gas",
         "thermo-real-gas",
-        "thermo-state"
+        "thermo-state",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -8601,7 +8603,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Other equations of state, gas mixtures and the kinetic theory in detail are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -8715,7 +8717,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 285,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "phase.saturation",
@@ -8732,7 +8734,8 @@
         "thermo-tables",
         "physics-first-law",
         "physics-heat",
-        "thermo-state"
+        "thermo-state",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -8788,7 +8791,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Mixtures of substances, solid phases in detail and superheated-steam tables are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -8902,7 +8905,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 280,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "transfer.heat",
@@ -8919,7 +8922,8 @@
         "thermo-work",
         "calculus-integral",
         "thermo-state",
-        "thermo-system"
+        "thermo-system",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -8974,7 +8978,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The laws of conduction, convection and radiation, and surface or electric work in detail, are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -10781,7 +10785,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 260,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "moistair.partial-pressure",
@@ -10797,7 +10801,8 @@
         "urieli-moist-air",
         "urieli-chart",
         "thermo-ideal-gas",
-        "thermo-phase"
+        "thermo-phase",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -10853,7 +10858,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Real-gas mixtures, burning and the design of cooling towers are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

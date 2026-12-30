@@ -1,0 +1,57 @@
+---
+minutes: 65
+goals:
+  - Explain heat and work with molecules.
+  - See loops in iron, rubber and engines as lost or won work.
+  - Say when a p–V diagram can be trusted.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Ordered and random
+
+<Ask id="E04-04.q56" />
+
+Work is energy that crosses the boundary in an **ordered** way. Heat crosses in a **random** way. This explains three facts:
+
+- Work can become heat completely. Order gets lost by itself.
+- Heat can become work only in part. Order does not return by itself.
+- Work carries no entropy. Heat carries Q/T.
+
+A test for a hard case: could this flow lift a load completely, at least in thought? Then it is work. So an electric current and a laser beam are work.
+
+### Big shafts
+
+<Ask id="E04-04.q57" />
+
+In a power station, one shaft passes on 1000 MW. Over its length, it twists by some degrees. If the grid has a fault, torque and speed swing. Engineers calculate these swings, since they can break the shaft after few cycles.
+
+### Loops everywhere
+
+A loop in a diagram of force against way is work per cycle.
+
+| Diagram | Loop means |
+| --- | --- |
+| p–V of an engine | work won |
+| Stress–strain of rubber | heat in the tyre |
+| B–H of iron | heat in the transformer |
+| Force–way of a damper | motion taken away |
+
+The **mean pressure** of an engine is the area of its loop divided by the swept volume. It compares a small and a large engine fairly. Typical at full load: 800 to 1200 kPa for petrol engines without turbo, about 2000 to 2500 kPa for modern diesel engines with turbo.
+
+### When can you trust the diagram?
+
+The gas must have one pressure everywhere. Pressure evens out with the speed of sound. So compare the speed of the piston with the speed of sound. In an engine, the ratio is a few percent, and the diagram is good. In an explosion or a shock, it is useless.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Does a hot body contain heat?** No. It contains internal energy. Heat is energy on its way, because of a difference in temperature.
+2. **Is stirring heat or work?** Work. It crosses the boundary with a turning shaft. Inside, friction turns it into random motion.
+3. **Why does δQ/T belong to a property, but δQ does not?** For an ideal process, δQ = T·dS. Dividing by T leaves dS, and S is a property.
+4. **You compress a gas twice between the same volumes, once fast and once slowly, without heat flow. Which one needs more work?** The fast one. The pressure at the piston is higher than in the rest of the gas.
+5. **An electric heater stands in a tank. Heat or work?** It depends on the boundary. With the wire inside the system, it is work. With only the gas as the system, it is heat from the wire.
+6. **How did Joule show that heat is a form of energy?** Falling weights turned a paddle in water. The water got warmer, always by the same amount for the same work: about 4.2 kJ for 1 kg and 1 K.

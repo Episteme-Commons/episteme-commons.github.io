@@ -1,0 +1,80 @@
+---
+minutes: 55
+goals:
+  - Choose a boundary that makes a balance easy.
+  - Read tubes with liquid and gauges.
+  - Find the pressure under loaded pistons.
+  - Pick two properties that really are independent.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Draw the boundary first
+
+Before any formula, draw a dashed line around your system. Then ask two questions: What mass crosses the line? What energy crosses it?
+
+- **Closed system:** follow the same mass. Its boundary may move.
+- **Open system:** watch a fixed room. Mass comes and goes.
+
+**Example 1.** A pump fills a tank of 3 m³ with 0.5 kg/min. At first, the air has 1.2 kg/m³. After 6 minutes, m = 3.6 + 3 = 6.6 kg, and ρ = **2.2 kg/m³**. Here the open system is easier. If you want to follow the work of the pump, take all the air as a closed system.
+
+### Pressure in liquids
+
+A liquid at rest carries its own weight. So the pressure grows with the depth:
+
+<Math tex={String.raw`p=p_0+\rho g h`} display={true}/>
+
+The form of the vessel plays no role. Several layers simply add up.
+
+<Ask id="E04-01.q32" />
+
+A **bent tube** uses this as a gauge. The gas pushes down its side, until the higher column on the other side carries the difference:
+
+<Diagram draw="tube" args={{h:'200',full:'350',left:'Gas',right:'Air',fluid:'water'}} />
+
+Read from level to level: Δp = ρ·g·h. With 200 mm of water, this is 1.96 kPa. Mercury is 13.6 times as heavy, so it is used for higher pressures.
+
+<Ask id="E04-01.q31" />
+
+### Balance of forces on a piston
+
+A piston at rest gives you the pressure of the gas. Add all forces that press down, and divide by the area:
+
+<Math tex={String.raw`p=p_0+\frac{mg}{A}+\frac{kx}{A}`} display={true}/>
+
+- Only a weight: p stays constant while the piston moves.
+- With a spring: p grows evenly with the volume. This is a sloping line in the p–V diagram.
+- Piston held by pins: V stays constant.
+
+So **the machine outside** decides which process the gas goes through.
+
+**Example 2.** A piston of 15 kg and 0.005 m² is pressed by a spring with 200 N. p = 100 + 147/5 + 200/5 = 100 + 29.4 + 40 = **169.4 kPa**. (Newtons divided by 0.005 m² are pascals. Divide them by 1000 for kPa.)
+
+### Two properties, but the right two
+
+Two **independent** intensive properties fix the state of a pure substance. While water boils, p and T are not independent. Then you need p and v, or T and the share of vapour.
+
+<Ask id="E04-01.q33" />
+
+### Extensive first, then divide
+
+If you join two systems, masses and volumes add up. Densities and temperatures do not. So first add, then divide:
+
+<Math tex={String.raw`\rho=\frac{m_1+m_2}{V_1+V_2}`} display={true}/>
+
+### Slow is not the same as reversible
+
+A slow process has a line in the diagram. To run back without any trace, it must also be free of friction. Keep the two ideas apart:
+
+| | Line in the diagram | Can be undone |
+| --- | --- | --- |
+| Slow, no friction | yes | yes |
+| Slow, with friction outside the gas | yes | no |
+| Sudden | no | no |
+
+### Common mistakes
+
+- Using the reading of the gauge as p. Add the outside pressure.
+- Adding pressures in kPa and Pa.
+- Calling a burning candle in a closed glass an open system. Only mass that crosses the boundary counts.

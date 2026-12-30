@@ -1,0 +1,68 @@
+---
+minutes: 55
+goals:
+  - Say when a gas counts as continuous.
+  - Explain why a mean over many molecules is a property.
+  - Recognise steady states that are not in equilibrium.
+  - Choose boundaries for real machines.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### When does the continuum end?
+
+Pressure and temperature are mean values over many molecules. This works if the free path λ between two hits is much shorter than the size L of your problem. The ratio λ/L is the **Knudsen number**:
+
+| λ/L | Behaviour |
+| --- | --- |
+| below 0.01 | normal gas, normal equations |
+| 0.01 to 10 | gas slips along the walls |
+| above 10 | molecules fly alone from wall to wall |
+
+Air at 100 kPa has λ ≈ 0.07 µm. At 0.1 Pa, it is about 7 cm.
+
+<Ask id="E04-01.q57" />
+
+### How exact is a mean value?
+
+With N molecules, a property swings by about 1/√N of its value. For a litre of air, this is far below what you can measure. For a cube of 50 nm, it is about 2%. Very small systems have another speciality: their surface counts. The pressure in a drop is higher by 2σ/r.
+
+### Fast for one thing, slow for another
+
+“Slow enough” depends on what must even out:
+
+- pressure: t ≈ L/c, with the speed of sound c
+- temperature: t ≈ L²/α
+
+**Example.** In a cylinder of 8 cm: 0.08/340 = 0.2 ms for the pressure, but 0.0064/0.00002 = **320 s** for the temperature. An engine stroke of 10 ms lies between them. So you may use one pressure, but no heat has time to cross the gas by conduction. Swirls mix it faster.
+
+### Steady is not equilibrium
+
+A living body, a power station and the Earth stay almost the same with time. But energy flows through them. If you cut them off, they change. Equilibrium is what is left when nothing flows any more.
+
+Some materials get stuck on the way: glass, hardened steel, magnets. Their properties depend on their **past**. For them, T and p are not enough.
+
+### Where do you put the boundary?
+
+A good boundary cuts only through flows that you know or look for.
+
+<Ask id="E04-01.q58" />
+
+- Efficiency of the station: around everything.
+- Search for a loss: around each part.
+- Avoid a boundary along a surface with friction. There, nobody can say clearly what is heat and what is work.
+
+### What this topic leaves out
+
+Fields such as gravity or magnetism add further properties. Reactions change the substances themselves. Both can be treated, but not with two properties alone.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Is a jet engine a closed or an open system? What if you follow 1 kg of air?
+2. Why do two properties fix the state of steam, but not that of moist air?
+3. Give an example of a slow process that cannot be undone.
+4. A gauge shows 0. Is the tank empty?
+5. Does a single molecule have a temperature?

@@ -29,7 +29,7 @@ export function addAct(host:HTMLElement,v:View,answer:Answer,change:(a:Answer)=>
  host.innerHTML=frame(first.svg,first.size,first.label);const svg=host.querySelector('svg')!;svg.classList.add('q-act');
  const rows=el('div','q-sliders'),inputs=points.map((p,i)=>{
   const row=el('label'),input=el('input') as HTMLInputElement,out=el('span','q-value');
-  row.append(el('span','',many?(act.shows==='V'?'Shear':'Moment')+' at '+say(p.x)+' m':act.kind==='place'?'Place':act.kind==='axis'?'Height':act.kind==='aim'?'Direction':act.kind==='alloy'?'Carbon':act.kind==='stop'?'Volume':act.kind==='climb'?'Temperature':act.kind==='waste'?'Heat given off':act.kind==='mix'?'Share of vapour':act.kind==='squeeze'?'Compression ratio':'Angle'),input,out);
+  row.append(el('span','',many?(act.shows==='V'?'Shear':'Moment')+' at '+say(p.x)+' m':act.kind==='place'?'Place':act.kind==='axis'?'Height':act.kind==='aim'?'Direction':act.kind==='alloy'?'Carbon':act.kind==='stop'?'Volume':act.kind==='climb'?'Temperature':act.kind==='dew'?'Temperature':act.kind==='level'?'Difference of the levels':act.kind==='waste'?'Heat given off':act.kind==='mix'?'Share of vapour':act.kind==='squeeze'?'Compression ratio':'Angle'),input,out);
   input.type='range';input.min=String(min);input.max=String(max);input.step=String(act.step);input.value=String(values[i]);rows.append(row);
   input.addEventListener('input',()=>set(i,Number(input.value)));return {input,out};
  });

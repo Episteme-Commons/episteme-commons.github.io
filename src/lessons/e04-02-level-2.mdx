@@ -1,0 +1,68 @@
+---
+minutes: 55
+goals:
+  - Set up and read a temperature scale.
+  - Use the gas law with changing mass.
+  - Find the lift of a balloon.
+  - Correct the ideal law with Z.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Build a temperature scale
+
+Any property that changes with temperature can make a thermometer: the length of a liquid column, a resistance, a voltage, the pressure of a gas. For an even scale:
+
+<Math tex={String.raw`T=100\,^\circ\mathrm{C}\cdot\frac{X-X_{\text{ice}}}{X_{\text{steam}}-X_{\text{ice}}}`} display={true}/>
+
+**Example 1.** A column is 4 cm long in ice and 24 cm in steam. At 11 cm: T = 100 × 7/20 = **35 °C**.
+
+But who says that the column grows evenly? Two different liquids agree at both fixed points and still differ between them.
+
+<Ask id="E04-02.q33" />
+
+Thin gases solve this. They all agree. This leads to the kelvin scale.
+
+### The gas law with open eyes
+
+Write m = p·V/(R·T) for each state. Then cross out what stays the same.
+
+| What happens | What stays | What follows |
+| --- | --- | --- |
+| Rigid tank is heated | m, V | p ∼ T |
+| Free piston is heated | m, p | V ∼ T |
+| Slow, cooled compression | m, T | p·V constant |
+| Tank leaks | V | m ∼ p/T |
+
+<Ask id="E04-02.q31" />
+
+<Diagram draw="path" args={{from:'200 0.2',go:'p 0.4',vmax:'0.56',pmax:'300'}} />
+
+**Two tanks are joined.** Add the masses, not the pressures. At equal temperature: p = (p₁V₁ + p₂V₂)/(V₁ + V₂).
+
+<Ask id="E04-02.q32" />
+
+### Density and lift
+
+ρ = p/(R·T). Hot air is thinner, and so is a gas with light molecules. The lift of a balloon is the difference of two masses:
+
+<Math tex={String.raw`m_{\text{lift}}=V\,(\rho_{\text{outside}}-\rho_{\text{inside}})`} display={true}/>
+
+**Example 2.** 2000 m³ of air at 350 K, outside 280 K and 1.26 kg/m³. Inside: 1.26 × 280/350 = 1.008 kg/m³. Lift: 2000 × 0.252 = **504 kg**.
+
+### If the gas is not ideal
+
+Put Z into the law: p·V = Z·m·R·T. You can read Z in a chart with the **reduced** values
+
+<Math tex={String.raw`p_r=\frac{p}{p_{\text{crit}}}\qquad T_r=\frac{T}{T_{\text{crit}}}`} display={true}/>
+
+- p_r below 0.1: ideal within a few percent, and even better far above T_crit.
+- T_r above 2: within about 5% of ideal, up to p_r = 3.
+- Near T_r = p_r = 1: far from ideal.
+
+### Common mistakes
+
+- Reading Z the wrong way round: Z < 1 means that **more** gas fits into the tank.
+- Using °C in a ratio.
+- Forgetting that after a leak, the temperature may come back, but the mass does not.

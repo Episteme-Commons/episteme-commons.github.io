@@ -1,0 +1,63 @@
+---
+minutes: 60
+goals:
+  - Explain temperature and pressure with moving molecules.
+  - Say how the kelvin is defined today.
+  - Use the virial equation.
+  - Judge gases in vacuum, in hydrogen tanks and behind shocks.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What is temperature?
+
+Molecules fly around at random. Pressure is the sum of their hits on the wall. If you add up all hits, you get p = ⅓·ρ·c². Compare this with p = ρ·R·T:
+
+<Math tex={String.raw`c=\sqrt{3RT}\qquad\tfrac12 m c^2=\tfrac32 kT`} display={true}/>
+
+So **temperature measures the mean energy of random flight.** This holds for each molecule, light or heavy.
+
+<Ask id="E04-02.q57" />
+
+<Ask id="E04-02.q58" />
+
+Three things follow at once:
+
+- Sound cannot be faster than the molecules that carry it.
+- Light gases leak faster, as 1/√M. The first plants for enriching uranium used this.
+- Hydrogen and helium slowly leave the Earth.
+
+### The kelvin today
+
+Since 2019, the Boltzmann constant has a fixed value, k = 1.380649 × 10⁻²³ J/K. This defines the kelvin. No sample of water is needed any more. For daily work, laboratories use a list of fixed points (melting gold, triple point of water and others) and platinum wires between them.
+
+**Without touching:** a hot body shines most strongly at λ = 2898 µm·K/T. A body of 1500 K has its peak at **1.9 µm**, in the infrared. You must know how well the surface radiates.
+
+### Better than van der Waals
+
+The **virial equation** is a series in the density:
+
+<Math tex={String.raw`Z=1+\frac{Bp}{RT}+\dots`} display={true}/>
+
+B stands for the forces between pairs of molecules. It is negative at low temperature, zero at the Boyle temperature and positive above. For design, engineers use equations with more constants, and for water the tables of IAPWS.
+
+### Three places where the simple law misleads
+
+1. **Hydrogen at 700 bar:** Z ≈ 1.44. The tank holds only 70% of the ideal amount.
+2. **Air at 6000 K:** the law holds, but the molecules break up. M falls and R rises.
+3. **Throttling:** for an ideal gas, T stays constant. Real nitrogen gets colder, because its molecules are pulled apart. Hydrogen gets warmer at room temperature.
+
+### Hot, but without energy
+
+At a height of 400 km, the gas has about 1000 K. But it is so thin that it brings almost no heat. Temperature is energy **per molecule**. For damage, the number of molecules also counts.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why do all thin gases give the same temperature scale?
+2. Why does Z first fall and then rise with the pressure?
+3. A tyre is filled with nitrogen instead of air. Does the pressure change less with temperature?
+4. Why does a gas bottle of carbon dioxide show the same pressure until it is almost empty?
+5. How would you measure the temperature of a flame?

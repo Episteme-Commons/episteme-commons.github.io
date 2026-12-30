@@ -1,0 +1,68 @@
+---
+minutes: 75
+goals:
+  - Calculate the work of the four simple processes.
+  - Use p·Vⁿ = constant for real processes.
+  - Read the net work of a cycle from its area.
+  - Balance heat with melting, friction and electric work.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Work as an area
+
+<Diagram draw="path" args={{from:'200 0.1',go:'p 0.4 / v 80'}} />
+
+| Process | Work of the gas |
+| --- | --- |
+| p constant | p·(V₂ − V₁) |
+| V constant | 0 |
+| p·V constant | p₁V₁·ln(V₂/V₁) |
+| p·Vⁿ constant | (p₁V₁ − p₂V₂)/(n − 1) |
+| straight line | mean pressure × (V₂ − V₁) |
+
+A handy rule: 1 kPa × 1 m³ = 1 kJ.
+
+<Ask id="E04-04.q31" />
+
+### Real processes: p·Vⁿ
+
+<Diagram draw="path" args={{from:'500 0.1',go:'n1.3 0.4'}} />
+
+The larger n, the steeper the curve, and the smaller the area. To find n from two states:
+
+<Math tex={String.raw`n=\frac{\ln(p_1/p_2)}{\ln(V_2/V_1)}`} display={true}/>
+
+**Example 1.** 300 kPa and 0.2 m³ expand with n = 1.25 to 0.5 m³. p₂ = 300 × 0.4<sup>1.25</sup> = 95.4 kPa. W = (60 − 47.7)/0.25 = **49 kJ**. With p·V constant, it would be 55 kJ.
+
+<Ask id="E04-04.q32" />
+
+### The way matters
+
+<Ask id="E04-04.q33" />
+
+Go out on a high way and back on a low way. Then the gas gives net work. The loop runs clockwise. An engine does this in each turn. Against the clock, you must put work in: this is a compressor or a refrigerator.
+
+For a loop of straight lines, use simple geometry: rectangle, triangle, trapezium.
+
+### Work without a piston
+
+- **Shaft:** torque × angle, or P = M·ω.
+- **Electric:** voltage × current × time.
+- **Lifting:** m·g·h.
+
+They all count as W, since they can be turned completely into lifting a load. A p–V diagram does not show them.
+
+### Outside pressure
+
+A piston under the open air pushes the air away. The gas gives p₀·ΔV + m·g·Δh. Only the second part is useful for you.
+
+### Heat balances
+
+1. Check first: is there enough heat to melt or to boil everything?
+2. Then write: heat given = heat taken.
+
+**Example 2.** 1 kg of ice at 0 °C in 5 kg of water at 30 °C. The water can give 5 × 4.18 × 30 = 627 kJ down to 0 °C. Melting needs 333 kJ. So all ice melts. T = (627 − 333)/(6 × 4.18) = **11.7 °C**.
+
+For more, read about [heat transfer](https://pressbooks.bccampus.ca/thermo1/chapter/4-2-heat-transfer-across-a-boundary/) and [work](https://pressbooks.bccampus.ca/thermo1/chapter/4-3-work/) in Introduction to Engineering Thermodynamics.

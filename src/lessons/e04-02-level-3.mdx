@@ -1,0 +1,78 @@
+---
+minutes: 70
+goals:
+  - Combine the gas law with springs, columns and leaks.
+  - Work with tanks at different temperatures.
+  - Judge errors of thermometers.
+  - Use the van der Waals equation.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Chains of steps
+
+Most exam tasks join two simple steps. Do not carry m and R along if they cancel.
+
+<Ask id="E04-02.q44" />
+
+### Tanks with two temperatures
+
+If a pipe joins two tanks, they share the **pressure**. The temperatures may differ. Then the sum of the masses stays the same:
+
+<Math tex={String.raw`p\left(\frac{V_1}{T_1}+\frac{V_2}{T_2}\right)=\text{constant}`} display={true}/>
+
+**Example 1.** Two equal tanks of 300 K and 100 kPa. One is heated to 450 K. p = (2 × 100/300)/(1/300 + 1/450) = **120 kPa**. The cold tank now holds 1.5 times as much gas as the hot one.
+
+### The gas and its load
+
+Here you have two equations: one for the gas, one for the piston.
+
+- **Spring:** p = p₁ + k·(V − V₁)/A². Put it into p·V = m·R·T. You get a square equation for V.
+- **Mercury thread** in a glass tube: open end up p₀ + h, flat p₀, open end down p₀ − h, all in mm of mercury.
+- **Safety valve:** first find the temperature at which it opens. From there on, p stays constant and m ∼ 1/T.
+
+**Example 2.** Air of 300 K and 400 kPa, valve at 500 kPa. It opens at 375 K. At 600 K, the share 500/600 × 300/400 = **62.5%** is left.
+
+### Pumping out
+
+A pump that takes the volume v at each stroke from a tank V gives
+
+<Math tex={String.raw`p_n=p_0\left(\frac{V}{V+v}\right)^n`} display={true}/>
+
+Each stroke removes the same **share**, not the same amount.
+
+### What does a thermometer show?
+
+Always its own temperature. Three errors matter:
+
+1. **Time:** the difference to the bath falls as e<sup>−t/τ</sup>.
+2. **Radiation:** in hot gas between cold walls, the sensor is too cold.
+3. **Curved scale:** thermocouples need a square term. A straight line fits only at the fixed points.
+
+### Attraction and size
+
+Van der Waals changed the ideal law in two places:
+
+<Math tex={String.raw`p=\frac{RT}{v-b}-\frac{c}{v^2}`} display={true}/>
+
+- b is the room that the molecules themselves take up. It makes p larger.
+- c/v² is the attraction. It makes p smaller.
+
+(Most books call c “a”.)
+
+<Ask id="E04-02.q45" />
+
+At the critical point, the curve of constant T is flat and has its turning point there. This gives
+
+<Math tex={String.raw`T_c=\frac{8c}{27Rb}\qquad p_c=\frac{c}{27b^2}\qquad v_c=3b\qquad Z_c=\frac38`} display={true}/>
+
+Real gases have Z_c between 0.23 and 0.31. So the equation shows the right picture, but not exact numbers.
+
+At the **Boyle temperature** T_B = c/(R·b), both effects cancel at low pressure.
+
+### Exam traps
+
+- At the same p_r and T_r, simple gases have the same Z. This is the law of corresponding states.
+- p in the equation is absolute, and so is the column of mercury outside.
+- A square equation has two solutions. Check which one can be real.

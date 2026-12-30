@@ -1,0 +1,82 @@
+---
+minutes: 65
+goals:
+  - Walk through tubes with several liquids.
+  - Find the line of a gas with a spring.
+  - Test if a small amount belongs to a property.
+  - Balance mass in a tank with time.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Walk through the tube
+
+For tubes with several liquids, do not search for a formula. Start at one end and walk to the other:
+
+- go down in a liquid: add ρ·g·h
+- go up: take it away
+- jump across at the same height in the same liquid: no change
+
+**Example 1.** From a pipe with water, go down 0.3 m, then up 0.25 m through mercury to the open air. p + 2.9 − 33.4 = 0, so p = **30.4 kPa** above the outside pressure.
+
+<Ask id="E04-01.q44" />
+
+In this question, g cancels: h = m/(ρ·A). Look for such cancelling before you type numbers.
+
+### Pistons with different areas
+
+Two pistons on one rod are at rest if the **forces** are equal, not the pressures. Do not forget the pressure in the room between them. It acts on the difference of the two areas.
+
+### Gas with a spring
+
+Let the piston just touch a spring. If the volume grows by ΔV, the piston moves by ΔV/A. The spring presses with k·ΔV/A, and this adds a pressure:
+
+<Math tex={String.raw`p=p_1+\frac{k}{A^2}\,\Delta V`} display={true}/>
+
+<Diagram draw="path" args={{from:'150 0.01',go:'line 270 0.013',vmax:'0.017'}} />
+
+A is squared. GATE uses this step again and again, later with the work: the area below this line.
+
+**Example 2.** k = 50 kN/m, A = 0.04 m², ΔV = 4 L. Δp = 50 × 0.004/0.0016 = **125 kPa**.
+
+### Which quantities are properties?
+
+The change of a property depends only on the two ends. For a small amount M·dx + N·dy, the test is
+
+<Math tex={String.raw`\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}`} display={true}/>
+
+- p·dV fails. So work is no property.
+- p·dV + V·dp passes. It is d(p·V).
+
+### How many properties do you need?
+
+**Gibbs' phase rule** answers this for every case:
+
+<Math tex={String.raw`F=C-P+2`} display={true}/>
+
+C is the number of substances, P the number of phases.
+
+| Case | C | P | F |
+| --- | --- | --- | --- |
+| Steam | 1 | 1 | 2 |
+| Boiling water | 1 | 2 | 1 |
+| Ice, water and steam together | 1 | 3 | 0 |
+
+F counts the properties that are free and the same in every phase. The share of vapour comes on top.
+
+<Ask id="E04-01.q45" />
+
+### Balance with time
+
+For an open system: dm/dt = flow in − flow out. If the outflow grows with m, the mass comes closer and closer to its final value: m = m∞·(1 − e<sup>−t/τ</sup>). The same form comes back for temperatures, tanks and electric circuits.
+
+### Pressure of a gas with height
+
+In a gas, ρ depends on p. So dp = −ρ·g·dz with ρ = p/(R·T) gives p = p₀·e<sup>−g·z/(R·T)</sup>. For a column of a few metres, you may forget this. For mountains, you may not.
+
+### Exam traps
+
+- For an ideal gas, T and u are one piece of information, not two.
+- “Rigid” means V = constant. “Free piston” means p = constant.
+- In a lift that speeds up, use g + a.

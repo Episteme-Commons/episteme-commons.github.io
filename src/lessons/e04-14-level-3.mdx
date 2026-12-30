@@ -1,0 +1,71 @@
+---
+minutes: 75
+goals:
+  - Find the water that drips out of compressed air.
+  - Size the air flow for heat and moisture.
+  - Use the bypass factor and balance a cooling tower.
+  - Find dew points of flue gases and the entropy of mixing.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Change the total pressure
+
+ω = 0.622·p_v/(p − p_v) holds for every total pressure. Compress moist air: p_v = y·p grows, but the limit p_g(T) stays. So compressed air is almost always full after cooling.
+
+<Ask id="E04-14.q45" />
+
+**Example 1.** Air at 100 kPa with p_v = 2 kPa is pressed to 600 kPa and cooled to 25 °C (p_g = 3.17 kPa). Before: 622 × 2/98 = 12.7 g/kg. After: 622 × 3.17/596.8 = 3.3 g/kg. So **9.4 g/kg** drip out.
+
+### Reheating
+
+After a cooler, the air is cold and full. Heating brings φ down.
+
+<Ask id="E04-14.q44" />
+
+<Diagram draw="air" args={{from:'10 7.6',go:'T 21'}} />
+
+For exact values, use the formula p_g = 0.6112·e<sup>17.62·T/(243.12 + T)</sup> kPa. Solved for T, with L = ln(p_v/0.6112):
+
+<Math tex={String.raw`T_{\text{dew}}=\frac{243.12\,L}{17.62-L}`} display={true}/>
+
+### Heat and moisture of a room
+
+A hall gives off heat (people, lamps, sun) and water (breath). One flow of supply air must take both:
+
+<Math tex={String.raw`\dot m=\frac{\dot Q_{\text{sensible}}}{c_p\,\Delta T}\qquad\dot m\,\Delta\omega=\frac{\dot Q_{\text{latent}}}{2500\ \mathrm{kJ/kg}}`} display={true}/>
+
+The **sensible heat factor** is sensible heat/(sensible + latent heat). It gives the slope of the line from the supply air to the room.
+
+**Example 2.** 15 kW and 4 kW, ΔT = 8 K: ṁ = 15/(1.02 × 8) = 1.84 kg/s. Δω = 1.6 g/s/1.84 = **0.87 g/kg**. The factor is 15/19 = 0.79.
+
+### Real coolers
+
+Part of the air never touches the cold tubes. This share is the **bypass factor** b:
+
+<Math tex={String.raw`b=\frac{T_2-T_{\text{surface}}}{T_1-T_{\text{surface}}}`} display={true}/>
+
+The air leaves as a mixture: b parts old air, 1 − b parts full air at the temperature of the surface. With several rows of tubes, b falls as bⁿ.
+
+### Which way does the point move?
+
+Air near a wet surface moves **straight towards** the point of full air at the temperature of the water. So:
+
+- Water colder than the dew point: the air gets drier.
+- Water between dew point and air: colder and moister.
+- Water warmer than the air: warmer and moister.
+
+A **cooling tower** uses the last two. Its balance is ṁ_w·c·ΔT ≈ ṁ_a·Δh, and the lost water is ṁ_a·Δω. About 1% of the water evaporates for each 6 K. The water can fall below the air temperature, but never below the **wet-bulb** temperature.
+
+### Other mixtures
+
+- **Flue gas:** p_v = y·p gives its dew point, for example 54 °C for 15% water.
+- **Tank with two gases:** the total internal energy stays: T = Σ m·c_v·T/Σ m·c_v.
+- **Entropy of mixing:** ΔS = −R·Σ y·ln y per kmol. It is always positive for different gases.
+
+### Exam traps
+
+- ω uses p − p_v, the pressure of the **dry** air, in the denominator.
+- h contains 2501·ω. At 30 °C and 60%, the vapour holds more than half of h.
+- The wet-bulb line is almost a line of constant h.

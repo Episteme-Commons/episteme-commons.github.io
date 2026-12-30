@@ -1,0 +1,68 @@
+---
+minutes: 55
+goals:
+  - Explain clouds, fog and warm mountain winds.
+  - Judge steam and gas in a closed containment.
+  - Explain the least work of separation.
+  - Compare ways to dry and cool air.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Weather as a machine
+
+Rising air expands without heat and cools by g/c_p = 9.8 K per km. Its dew point falls by only 1.8 K per km, since p_v falls with p. So they meet at
+
+<Math tex={String.raw`z\approx125\ \mathrm{m/K}\cdot(T-T_{\text{dew}})`} display={true}/>
+
+There, the cloud begins. Condensing water gives off heat, so the air then cools by only about 5 K per km. This heat drives thunderstorms.
+
+**Example.** 28 °C with a dew point of 16 °C: clouds from **1500 m**.
+
+<Ask id="E04-14.q56" />
+
+### Fog from two clear airs
+
+<Diagram draw="air" args={{from:'2 4',go:'mix 34 30',wmax:'36'}} />
+
+The border bends upwards. So the straight mixing line can cross it, although both ends lie below. This is the cloud in front of your mouth and behind a plane.
+
+Tiny drops need more than 100%, because their curved surface lets water escape. Dust helps, because it gives a larger surface to start with.
+
+### Partial pressures that matter
+
+- **Diving:** the partial pressure of oxygen counts for the body, not its share.
+
+<Ask id="E04-14.q57" />
+
+- **Containment of a reactor:** if steam breaks out, its partial pressure adds to that of the hot air. At 120 °C, this can give more than 300 kPa. Sprays and cold walls let the steam condense. But then the **share** of any hydrogen rises, because the steam no longer thins it. Both must be watched.
+- **Mould:** it starts at about 80% at the surface, long before drops appear.
+
+### The price of separation
+
+Mixing happens by itself. To undo it, you need at least
+
+<Math tex={String.raw`w_{\min}=RT\,\ln\frac1y`} display={true}/>
+
+for a small amount taken from a large mixture. For CO₂ from the air, this is about 440 kJ/kg, from a chimney about 120 kJ/kg. Real plants need several times as much.
+
+For two samples of the **same** gas, nothing is mixed, and the entropy does not change. This is Gibbs' paradox. Equal molecules cannot be told apart.
+
+### Drying air without cold
+
+| Way | Path in the chart | Pays with |
+| --- | --- | --- |
+| Cooling below the dew point | left, then down along the border | electric power, then reheating |
+| Salt or gel that takes up water | down to the right, h constant | hot air to dry the salt |
+| Wheel between fresh and used air | towards the point of the room | a little power for the fan |
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does a humid day feel hotter at the same temperature?
+2. Does opening the window in winter dry a room, even if it rains outside?
+3. Why can a cooling tower cool water below the air temperature?
+4. Why does the wet thermometer need moving air?
+5. A cold water pipe drips in summer. Which two ways help, and why?
