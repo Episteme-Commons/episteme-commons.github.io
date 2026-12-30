@@ -27,6 +27,19 @@ export function rigPlan({bars,ropes,solid,round,wheels,sup,P,joint,marks}){
  const pts=[...[bars,ropes,solid].flatMap(t=>rows(t,4).flatMap(r=>[[r[0],r[1]],[r[2],r[3]]])),...[...rows(round,3),...rows(wheels,3)].flatMap(([x,y,r])=>[[x-r,y-r],[x+r,y+r]]),...[sup,P,marks].flatMap(t=>rows(t,2))],X=pts.map(p=>p[0]),Y=pts.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),k=Math.min(230/(x1-x0||1),165/(y1-y0||1)),px=195-(x0+x1)/2*k;
  return {k,rows,low:62+(y1-y0)*k,at:(x,y)=>[px+x*k,62+(y1-y)*k],joint:joint?rows(joint,2)[0].slice(0,2):null};
 }
+const say=x=>String(x);
+export const crankPlan=({r,l,angle})=>{r=Number(r);l=Number(l);const a=Number(angle)*Math.PI/180,b=r*Math.cos(a)+Math.sqrt(l*l-(r*Math.sin(a))**2),up=Math.abs(Math.cos(a))>.05?Math.abs(b*Math.tan(a)):0,k=Math.min(235/(r+l),up?190/up:999),y=Math.max(k*r+24,Math.min(200,k*up+16)),O=[82,y];return {O,k,A:[82+k*r*Math.cos(a),y-k*r*Math.sin(a)],B:[82+k*b,y],b}};
+export const slidePlan=({foot,tall})=>{const k=170/Math.hypot(foot,tall);return {k,A:[90+k*foot,209],B:[93,212-k*tall]}};
+// Steel part of the iron-carbon diagram: carbon in % to the right, temperature in °C upwards.
+export const ironPlan={X:c=>56+c*160,Y:T=>28+(950-T)*.5,hot:c=>c<=.77?912-c*185/.77:Math.min(950,727+(c-.77)*312)};
+// Grains of a slowly cooled steel. first: share of the phase that forms first; rest: 0 austenite, 1 pearlite.
+export const grains=(c,first,rest,x=316,y=106)=>{const H=9.5,cells=[];for(let r=-3;r<=3;r++)for(let q=-3;q<=3;q++){const s=-q-r;if(Math.max(Math.abs(q),Math.abs(r),Math.abs(s))<=3)cells.push([q,r])}
+ const N=cells.length,order=cells.map((_,i)=>i*17%N),many=Math.round(first*N);let o='';
+ cells.forEach(([q,r],i)=>{const a=x+H*1.732*(q+r/2),b=y+H*1.5*r,pts=Array.from({length:6},(_,j)=>[a+H*Math.sin(j*Math.PI/3),b-H*Math.cos(j*Math.PI/3)]),one=order[i]<many;
+  o+=`<path d="M${pts.map(p=>p.map(n).join(' ')).join('L')}Z" fill="${one?(c<=.77?'var(--paper)':INK):BLUE}" fill-opacity="${one?1:rest?.12:.35}" stroke="${INK}" stroke-width="1"/>`;if(!one&&rest)for(const d of [-4,0,4])o+=line(a-5,b+d+2,a+5,b+d-2,INK,1.3)});return o};
+// One body on the ramp of a race; u is its share of the way.
+export const roller=(kind,u,y)=>{const a=Math.atan2(46,290),x=52+262*u,q=y+22+(x-40)*46/290,r=13,cx=x+r*Math.sin(a),cy=q-r*Math.cos(a)-1,t=262*u/r;
+ return kind==='block'?`<g transform="rotate(${n(a*180/Math.PI)} ${n(x)} ${n(q)})">${box(x-13,q-20,26,19)}</g>`:`<circle cx="${n(cx)}" cy="${n(cy)}" r="${r}" fill="${BLUE}" fill-opacity="${kind==='ring'?0:.25}" stroke="${kind==='ring'?BLUE:INK}" stroke-width="${kind==='ring'?5:2}"/>`+line(cx,cy,cx+10*Math.cos(t),cy+10*Math.sin(t),INK,kind==='ring'?0:2)};
 const muText=m=>/\d/.test(m)?'μ = '+m:m;
 const draws={
  // A round shaft. parts: "label|height|length / …"; torques: "position|label|1 or -1 / …"; wall marks at the ends.
@@ -201,6 +214,43 @@ const draws={
   for(let i=0;i<=120;i++)p.push([50+i*1.9,Y((H+L)/2+(H-L)/2*Math.sin(i*Math.PI/20))]);
   return {svg:arrow(50,205,50,12,MUTED,1.5)+arrow(50,Y(0),300,Y(0),MUTED,1.5)+text(306,Y(0)+(L>0?18:5),'time','start',MUTED)+text(56,16,'stress','start',MUTED)+line(50,Y(H),284,Y(H),MUTED,1.2,dash)+(L===0?'':line(50,Y(L),284,Y(L),MUTED,1.2,dash))+pathOf(p,BLUE)
    +text(290,Y(H)+5,top,'start')+(L===0?text(44,Y(0)+5,'0','end'):text(290,Y(L)+5,low,'start')+text(44,Y(0)+5,'0','end'))+(mean===undefined?'':line(50,Y((H+L)/2),284,Y((H+L)/2),WARM,1.5,dash)+text(290,Y((H+L)/2)+(Math.abs(H+L)<.01?-6:5),mean,'start',WARM)),size:[390,215],label:'Stress that goes up and down with time'}},
+ // A wheel on the ground. at: angle of the marked point P, from the right, against the clock. F pulls at the centre, or at the top with top=1.
+ roll({v,w,at,F,top,r}){
+  const x=180,y=112,R=62;let s=line(40,y+R,330,y+R,INK,4)+`<circle cx="${x}" cy="${y}" r="${R}" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2.5"/>`;
+  if(at!==undefined){const a=Number(at)*Math.PI/180,p=[x+R*Math.cos(a),y-R*Math.sin(a)];s+=line(x,y,...p,MUTED,1.5)+`<circle cx="${n(p[0])}" cy="${n(p[1])}" r="6" fill="${INK}"/>`+text(p[0]+14*Math.cos(a),p[1]-14*Math.sin(a)+5,'P',Math.cos(a)>.3?'start':Math.cos(a)<-.3?'end':'middle')}
+  s+=`<circle cx="${x}" cy="${y}" r="4" fill="${INK}"/>`;if(v!==undefined)s+=arrow(x,y,x+58,y)+text(x+66,y-7,v,'start');if(w!==undefined)s+=curl(x,y,24,150,390)+text(x-30,y+20,w,'end',WARM);
+  if(F!==undefined){const h=top?y-R:y;s+=arrow(x+(top?0:4),h,x+104,h,WARM)+text(x+110,h+5,F,'start',WARM)}
+  if(r!==undefined)s+=both(x,y,x-R*.8,y+R*.6)+text(x-14,y+34,r,'start',MUTED);
+  return {svg:s,size:[360,195],label:'A wheel on a level road'}},
+ // A crank r that drives a rod l and a piston; angle in degrees, w at the crank.
+ crank({r,l,angle,w}){
+  const {O,A,B,k}=crankPlan({r,l,angle});
+  return {svg:line(O[0]-20,O[1]+15,350,O[1]+15,MUTED,1.5)+line(...O,...A,WARM,6)+line(...A,...B,BLUE,6)+box(B[0]-15,B[1]-14,30,28)+[O,A,B].map(p=>`<circle cx="${n(p[0])}" cy="${n(p[1])}" r="5" fill="var(--paper)" stroke="${INK}" stroke-width="2"/>`).join('')+(w===undefined?'':curl(O[0],O[1],22,-20,-250)+text(O[0]-28,O[1]-10,w,'end',WARM)),size:[380,Math.ceil(O[1]+Math.max(34,k*Number(r)+12))],label:'A crank, a rod and a piston'}},
+ // A rod that slides down a wall. foot and tall in metres, v at the foot.
+ slide({foot,tall,v}){
+  const {A,B}=slidePlan({foot,tall});
+  return {svg:line(60,212,330,212,INK,4)+line(90,20,90,212,INK,4)+line(...A,...B,BLUE,6)+arrow(...A,A[0]+58,A[1],WARM)+text(A[0]+64,A[1]-6,v,'start',WARM)+both(90,230,A[0],230)+text((90+A[0])/2,249,say(foot)+' m')+both(72,B[1],72,212)+text(64,(B[1]+212)/2,say(tall)+' m','end'),size:[380,258],label:'A ladder that slides down a wall'}},
+ // A rod on a hinge at one end. angle: its place, from the right, against the clock.
+ swing({L,angle='0',W}){
+  const a=Number(angle)*Math.PI/180,x=180,y=Number(angle)>45?175:60,e=[x+118*Math.cos(a),y-118*Math.sin(a)],m=[(x+e[0])/2,(y+e[1])/2];
+  return {svg:line(x-26,y-12,x-26,y+12,INK,4)+line(x-26,y,x,y,INK,3)+line(x,y,...e,BLUE,8)+`<circle cx="${x}" cy="${y}" r="6" fill="var(--paper)" stroke="${INK}" stroke-width="2"/>`+(W===undefined?'':arrow(...m,m[0],m[1]+50,WARM)+text(m[0]+9,m[1]+47,W,'start',WARM))+text(...(Number(angle)>45?[x+16,m[1]]:[m[0],y-14]),L,Number(angle)>45?'start':'middle'),size:[360,200],label:'A rod that can turn about a hinge at its end'}},
+ // Bodies that start together at the top of equal ramps. kinds: ring, disc, ball, block.
+ race({kinds,h}){
+  const K=kinds.split(','),H=78;let s='';K.forEach((k,i)=>{const y=20+i*H;s+=line(40,y+22,330,y+68,INK,3)+roller(k,0,y)+(K.length>1?text(44,y+50,k,'start'):'')});
+  if(h!==undefined)s+=both(28,42,28,88)+text(36,102,h,'start');
+  return {svg:s,size:[360,(h?32:20)+K.length*H],label:'Bodies at the top of a ramp'}},
+ // Steel part of the iron-carbon diagram. c marks an alloy, T a temperature.
+ iron({c,T}){
+  const {X,Y}=ironPlan;let s=line(X(0),Y(950),X(0),Y(600),INK,2)+line(X(0),Y(600),X(1.2),Y(600),INK,2);for(const v of [0,.4,.8,1.2])s+=text(X(v),Y(600)+18,v)+line(X(v),Y(600),X(v),Y(600)+4,INK,1.5);
+  s+=text(X(.6),Y(600)+36,'carbon in %')+text(X(0)-6,Y(912)+5,'912','end')+text(X(0)-6,Y(727)+5,'727','end')+text(X(0)-4,Y(950)-8,'°C','end')+line(X(0),Y(912),X(.77),Y(727),BLUE,2.5)+line(X(.77),Y(727),X(1.2),Y(861),BLUE,2.5)+line(X(.02),Y(727),X(1.2),Y(727),BLUE,2.5)+text(X(.72),Y(900),'austenite')+(c===undefined?text(X(.15),Y(690),'ferrite +','start')+text(X(.15),Y(690)+16,'pearlite','start'):'');
+  if(c!==undefined)s+=line(X(+c),Y(950),X(+c),Y(600),WARM,2,dash);if(T!==undefined)s+=`<circle cx="${n(X(+c))}" cy="${n(Y(+T))}" r="6" fill="${WARM}"/>`;
+  return {svg:s,size:[380,244],label:'The steel part of the iron-carbon diagram'}},
+ // A unit cell. kind: simple, bcc or fcc.
+ cell({kind,turn='25'}){
+  const t=Number(turn)*Math.PI/180,P=(x,y,z)=>{const a=x*Math.cos(t)-z*Math.sin(t),b=x*Math.sin(t)+z*Math.cos(t);return [180+a*62,112-y*58+b*20,b]},C=[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-1,1].map(z=>[x,y,z]))),more=kind==='bcc'?[[0,0,0]]:kind==='fcc'?[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]:[];
+  let s='';for(const a of C)for(const b of C)if(a.reduce((k,v,i)=>k+(v!==b[i]),0)===1&&a.join()<b.join())s+=line(...P(...a).slice(0,2),...P(...b).slice(0,2),MUTED,1.3);
+  s+=[...C.map(p=>[...P(...p),0]),...more.map(p=>[...P(...p),1])].sort((a,b)=>a[2]-b[2]).map(([x,y,,m])=>`<circle cx="${n(x)}" cy="${n(y)}" r="${m?13:11}" fill="${m?WARM:BLUE}" stroke="var(--paper)" stroke-width="1.5"/>`).join('');
+  return {svg:s,size:[360,225],label:{simple:'A simple cubic cell with atoms at the corners',bcc:'A cubic cell with atoms at the corners and one in the middle',fcc:'A cubic cell with atoms at the corners and in the middle of each face'}[kind]}},
  // Any body with its supports, in its own units, y upwards. bars, ropes and solid (floors and walls): "x1 y1 x2 y2 / …"; round: "x y r / …"; wheels: the same, but not part of the body;
  // sup: "x y kind / …" with hinge, roller, pin (on a wall), wall; P: "x y angle label / …", angle counted from the right, against the clock; marks: "x y text / …"; dims: "x1 x2 text / …"; joint: "x y" of the force that is asked for.
  rig(a){
@@ -266,7 +316,7 @@ export function drawing({draw,args={}}){
  const read=new Set(),d=draws[draw](new Proxy(plain,{get:(o,k)=>{read.add(k);return o[k]}})),lost=Object.keys(args).find(k=>!read.has(k));
  if(lost)throw new Error(`Drawing ${draw} has no option ${lost}`);
  // Drawings that are described by lists of positions name the texts that they show.
- const labels=['steps','beam','vm','section','shaft','parallel','truss','slope','rig'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
+ const labels=['steps','beam','vm','section','shaft','parallel','truss','slope','rig','slide'].includes(draw)?[...d.svg.matchAll(/<text[^>]*>([^<]*)</g)].map(m=>m[1].trim()).filter(Boolean):Object.entries(args).filter(([k])=>!['hi','lo','x','y','a','b','c','ask','edge','kind','turn'].includes(k)||/[^\d.-]/.test(String(args[k]))).map(([,v])=>v);
  const label=d.label+(labels.length?'. Labels: '+labels.join(', ')+'.':'.');
  return `<svg viewBox="0 0 ${d.size[0]} ${d.size[1]}" role="img" aria-label="${esc(label)}" class="drawing" style="max-width:${d.size[0]*1.15}px">${d.svg}</svg>`;
 }

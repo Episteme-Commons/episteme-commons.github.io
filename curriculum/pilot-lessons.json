@@ -6855,7 +6855,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 80,
+      "estimated_minutes": 320,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "body.plane-motion",
@@ -6874,7 +6874,8 @@
         "physics-angular-momentum",
         "physics-forces",
         "mechanics-map-fbd",
-        "physics-torque"
+        "physics-torque",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -6931,7 +6932,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Motion in space, rotating frames, balancing of machines and impacts of turning bodies are not covered. The instantaneous centre was not found on the pages that were read.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -8160,7 +8161,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 300,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "material.grain",
@@ -8177,7 +8178,8 @@
         "materials-steels",
         "materials-iron",
         "physics-stress",
-        "physics-equilibrium-summary"
+        "physics-equilibrium-summary",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -8233,7 +8235,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Phase diagrams in detail, polymers, ceramics, composites and corrosion are not covered. The comparison of panels was derived here. Property values are rounded and typical.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

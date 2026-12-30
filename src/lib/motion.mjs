@@ -1,7 +1,7 @@
 // Moving figures for the questions. Each scene is made of pure functions of time, so it can be tested without a browser.
 //  load(u)  the figure under a share u of its load (0 to 1). It shows how things move, never a value that is asked for.
 //  steps    the solution in pictures, shown only after the answer: [{say, draw(u)}].
-import {pen,plainDraw,trussPlan,rigPlan} from './diagrams.mjs';
+import {pen,plainDraw,trussPlan,rigPlan,crankPlan,slidePlan,roller,ironPlan,grains} from './diagrams.mjs';
 import {solveBeam} from './beam.mjs';
 import {solveTruss} from './truss.mjs';
 const {line,arrow,both,curl,box,text,pathOf,n,INK,BLUE,WARM,MUTED,dash}=pen;
@@ -305,7 +305,57 @@ function rig(args){
  const ray=u=>L.map(([a,b,c,d])=>line(...at(a,b),...at(lerp(a,c,u)+1e-9,lerp(b,d,u)),MUTED,1.5,dash)).join(''),done=i=>F.slice(0,i).map(f=>force(f,1)).join('');
  return {size:still.size,label:still.label,steps:[{say:first,draw:u=>fade(1-.88*u,still.svg)+body},...F.map((f,i)=>({say:f.say,draw:u=>(i===F.length-1?ray(1):'')+body+done(i)+force(f,u)}))]};
 }
-const scenes={centre,rig,slope,push,belt,drive,ladder,truss,lap,punch,scarf,taper,fan,curve,shearing,twist,plastic,bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
+// A rolling wheel: its velocity is a shift and a turn. Without steps=1 the figure only rolls.
+function roll({steps,...args}){
+ const still=plainDraw('roll',args),x=180,y=112,R=62,k=46,start=Number(args.at??90)*rad,wheel=(X,a)=>`<circle cx="${n(X)}" cy="${y}" r="${R}" fill="${BLUE}" fill-opacity=".16" stroke="${INK}" stroke-width="2.5"/>`+line(X,y,X+R*Math.cos(a),y-R*Math.sin(a),INK,1.5)+dot(X+R*Math.cos(a),y-R*Math.sin(a),INK,6),road=line(20,y+R,350,y+R,INK,4);
+ const load=u=>{const X=t=>90+190*t,a=t=>start-190*t/R,p=t=>[X(t)+R*Math.cos(a(t)),y-R*Math.sin(a(t))];return road+pathOf(Array.from({length:41},(_,i)=>p(u*i/40)),WARM,2,dash)+wheel(X(u),a(u))};
+ if(!steps)return {size:still.size,label:still.label,follow:'Let it roll',load};
+ const A=[0,45,90,135,180,225,270,315].map(d=>d*rad).concat(start),pt=a=>[x+R*Math.cos(a),y-R*Math.sin(a)],arrows=(f,c,w=2.2)=>A.map(a=>{const [p,q]=pt(a),[e,g]=f(a);return Math.hypot(e,g)<3?'':arrow(p,q,p+e,q-g,c,a===start?3.5:w)}).join('');
+ const shift=u=>()=>[k*u,0],turn=u=>a=>[k*u*Math.sin(a),-k*u*Math.cos(a)],all=u=>a=>[k*(1+u*Math.sin(a)),-k*u*Math.cos(a)],base=road+wheel(x,start);
+ return {size:still.size,label:still.label,steps:[{say:'First the shift: every point moves forwards with the speed v of the centre.',draw:u=>base+arrows(shift(Math.max(.1,u)),BLUE)},{say:'Then the turn: every point of the rim moves along the rim with ωr. Without slipping, ωr = v.',draw:u=>base+arrows(turn(Math.max(.1,u)),WARM)},{say:'Add both. The lowest point is at rest, and the top moves with 2v. Each velocity stands at a right angle to the line from the lowest point.',draw:u=>base+arrows(all(u),BLUE)+line(...pt(-Math.PI/2),...pt(start),MUTED,1.5,dash)+dot(...pt(-Math.PI/2),WARM,6)}]};
+}
+function crank(args){
+ const rest=args,still=plainDraw('crank',rest),{O,A,B,k,b}=crankPlan(rest),at=Number(rest.angle),r=Number(rest.r),l=Number(rest.l),C=[B[0],O[1]-k*b*Math.tan(at*rad)],load=u=>move(at+360*u);
+ const move=d=>{const a=d*rad,p=[O[0]+k*r*Math.cos(a),O[1]-k*r*Math.sin(a)],q=[O[0]+k*(r*Math.cos(a)+Math.sqrt(l*l-(r*Math.sin(a))**2)),O[1]];return line(O[0]-20,O[1]+15,350,O[1]+15,MUTED,1.5)+line(...O,...p,WARM,6)+line(...p,...q,BLUE,6)+box(q[0]-15,q[1]-14,30,28)+dot(...O)+dot(...p)+dot(...q)};
+ const steps=Math.abs(Math.sin(at*rad))<.05?[{say:'The crank pin moves straight up, at a right angle to the crank.',draw:u=>still.svg+arrow(...A,A[0],A[1]-16-34*u)},{say:'The piston is at its end point. It is at rest for a moment, so the rod turns about the piston: rω = l·ω of the rod.',draw:u=>still.svg+arrow(...A,A[0],A[1]-50)+dot(...B,WARM,5+4*u)}]:
+  [{say:'The crank pin moves at a right angle to the crank. The piston moves along its guide.',draw:u=>{const c=Math.cos(at*rad),d=Math.sin(at*rad),L=16+30*u;return still.svg+arrow(...A,A[0]-L*d,A[1]-L*c)+arrow(B[0]-15,B[1],B[0]-15-L,B[1])}},{say:'Draw a right angle to each velocity. Both lines meet at the instantaneous centre C of the rod.',draw:u=>still.svg+line(...A,lerp(A[0],C[0],u)+.01,lerp(A[1],C[1],u),MUTED,1.8,dash)+line(...B,B[0],lerp(B[1],C[1],u)+.01,MUTED,1.8,dash)+(u>.95?dot(...C,WARM,6)+text(C[0]+10,C[1]+5,'C','start',WARM):'')},{say:'Both speeds belong to one turn about C. So they have the same ratio as their distances from C.',draw:()=>still.svg+line(...A,...C,WARM,2.5)+line(...B,...C,WARM,2.5)+dot(...C,WARM,6)+text(C[0]+10,C[1]+5,'C','start',WARM)}];
+ return {size:still.size,label:still.label,follow:'Turn the crank',load,steps};
+}
+function slide(args){
+ const still=plainDraw('slide',args),{A,B,k}=slidePlan(args),C=[A[0],B[1]],M=[(A[0]+B[0])/2,(A[1]+B[1])/2],x=Number(args.foot),y=Number(args.tall),l=Math.hypot(x,y);
+ const cross=line(...A,...C,MUTED,1.8,dash)+line(...B,...C,MUTED,1.8,dash)+dot(...C,WARM,6)+text(C[0]+10,C[1]+5,'C','start',WARM),d=[y/l,x/l];
+ return {size:still.size,label:still.label,follow:'Let it slide',load:u=>{const a=lerp(x,Math.min(l*.94,x+(l-x)*.8),u),p=slidePlan({foot:a,tall:Math.sqrt(l*l-a*a)});return line(60,212,330,212,INK,4)+line(90,20,90,212,INK,4)+line(...A,...B,MUTED,2,dash)+line(...p.A,...p.B,BLUE,6)},steps:[
+  {say:'The foot moves level, the top moves straight down.',draw:u=>still.svg+arrow(...B,B[0],B[1]+16+34*u,WARM)},
+  {say:'Draw a right angle to each velocity. The lines meet at C. The whole ladder turns about C at this moment.',draw:u=>u<.95?still.svg+line(...A,A[0],lerp(A[1],C[1],u)+.01,MUTED,1.8,dash)+line(...B,lerp(B[0],C[0],u)+.01,B[1],MUTED,1.8,dash):still.svg+cross},
+  {say:'Every other point moves at a right angle to its line from C, also the middle.',draw:u=>still.svg+cross+line(...C,...M,WARM,1.8)+arrow(...M,M[0]+(16+40*u)*d[0],M[1]+(16+40*u)*d[1])}]};
+}
+// The rod swings down. The angle follows from energy, so it starts slowly.
+function swing({steps,...args}){
+ const still=plainDraw('swing',args),from=Number(args.angle??0),up=from>45,x=180,y=up?175:60,end=up?0:-90,hinge=line(x-26,y-12,x-26,y+12,INK,4)+line(x-26,y,x,y,INK,3),rod=a=>line(x,y,x+118*Math.cos(a*rad),y-118*Math.sin(a*rad),BLUE,8)+dot(x,y,INK,6),at=u=>lerp(from,end,u*u);
+ const out={size:still.size,label:still.label,follow:'Let it fall',load:u=>hinge+rod(at(u))+pathOf(Array.from({length:21},(_,i)=>{const a=lerp(from,at(u),i/20);return [x+118*Math.cos(a*rad),y-118*Math.sin(a*rad)]}),MUTED,1.5,dash)};
+ if(steps){const m=a=>[x+59*Math.cos(a*rad),y-59*Math.sin(a*rad)],p=m(from),q=m(end);out.steps=[{say:'Watch the centre of mass, in the middle of the rod. Only its height counts for the weight.',draw:u=>hinge+rod(at(u))+dot(...m(at(u)),WARM,7)},{say:'It drops by half the length: mg·L/2. This energy goes into turning about the hinge, ½·(mL²/3)·ω².',draw:u=>hinge+rod(end)+fade(.3,rod(from))+dot(...p,WARM,5)+dot(...q,WARM,7)+both(x+80,p[1],x+80,lerp(p[1],q[1],Math.max(.2,u)),WARM)+text(x+88,(p[1]+q[1])/2+5,'L/2','start',WARM)},{say:'The tip has the full length as its arm, so it moves twice as fast as the middle.',draw:u=>{const e=[x+118*Math.cos(end*rad),y-118*Math.sin(end*rad)],g=20+40*u;return hinge+rod(end)+(up?arrow(...e,e[0],e[1]+g*.4,BLUE):arrow(...e,e[0]-g,e[1],BLUE)+arrow(...q,q[0]-g/2,q[1],BLUE))}}]}
+ return out;
+}
+// Bodies on equal ramps. The way grows with t² and with 1/(1 + k), where I = k·m·r².
+const inertia={ring:1,disc:.5,ball:.4,block:0};
+function race(args){
+ const {steps,...rest}=args,still=plainDraw('race',rest),K=rest.kinds.split(','),best=Math.min(...K.map(k=>inertia[k])),way=(k,u)=>Math.min(1,u*u*(1+best)/(1+inertia[k]));
+ const at=u=>K.map((k,i)=>{const y=20+i*78;return line(40,y+22,330,y+68,INK,3)+roller(k,way(k,u),y)+text(44,y+50,k,'start')}).join(''),share=(k,u)=>{const t=1/(1+inertia[k]);return [t*u,(1-t)*u]};
+ if(!steps)return {size:still.size,label:still.label,follow:'Let it roll',load:u=>K.map((k,i)=>line(40,42+i*78,330,88+i*78,INK,3)+roller(k,u*u,20+i*78)).join('')};
+ return {size:still.size,label:still.label,steps:[{say:K.length>1?'All start together. They need the same energy per kilogram, but they share it in different ways.':'The body rolls. The height gives it energy, and friction takes nothing away.',draw:at},{say:'Blue goes into moving forwards, orange into turning. '+K.map(k=>`${k[0].toUpperCase()+k.slice(1)}: ${Math.round(100/(1+inertia[k]))}% forwards`).join(', ')+'.',draw:u=>K.map((k,i)=>{const [f,t]=share(k,Math.max(.05,u)),y=34+i*78;return text(40,y+4,k,'start')+`<rect x="100" y="${y-12}" width="${n(230*f)}" height="24" fill="${BLUE}"/><rect x="${n(100+230*f)}" y="${y-12}" width="${n(230*t)}" height="24" fill="${WARM}"/>`}).join('')}]};
+}
+// Slow cooling of a steel: the first phase grows on the grain boundaries, the rest turns into pearlite.
+function iron({c}){
+ if(c===undefined)return null;const C=Number(c),still=plainDraw('iron',{c}),{X,Y,hot}=ironPlan,low=C<=.77,name=low?'ferrite':'cementite',last=low?(.77-C)/.75:(C-.77)/5.9;
+ const first=T=>{if(T>=hot(C))return 0;if(T<=727)return last;if(!low)return last*(hot(C)-T)/(hot(C)-727);const g=.77*(912-T)/185;return (g-C)/(g-.02)};
+ const at=T=>still.svg+dot(X(C),Y(T),WARM,6)+grains(C,first(T),T<=727?1:0);
+ return {size:still.size,label:still.label,follow:'Cool it slowly',load:u=>at(lerp(945,615,u)),steps:[
+  {say:`At a high temperature, all is austenite. It holds all ${c}% of carbon.`,draw:()=>at(945)},
+  {say:Math.abs(C-.77)<.01?'No other phase forms first.':`Below the upper line, ${name} forms at the grain boundaries. The carbon of the austenite moves to 0.77%.`,draw:u=>at(lerp(Math.min(945,hot(C)+5),728,u))},
+  {say:`At 727 °C, the rest turns into pearlite. The share of pearlite is ${say(100*(1-last))}%, by the lever rule: `+(low?`(${c} − 0.02)/(0.77 − 0.02).`:`(6.67 − ${c})/(6.67 − 0.77).`),draw:u=>u<.4?at(728):at(700)}]};
+}
+function cell(args){const still=plainDraw('cell',args);return {size:still.size,label:still.label,follow:'Turn the cell',load:u=>plainDraw('cell',{...args,turn:String(25+180*u)}).svg}}
+const scenes={centre,rig,iron,cell,roll,crank,slide,swing,race,slope,push,belt,drive,ladder,truss,lap,punch,scarf,taper,fan,curve,shearing,twist,plastic,bar,mohr,element,beam,shaft,steps,vessel,fatigue,cycle,yielding,stress,hang,parallel};
 export const sceneNames=Object.keys(scenes);
 export function scene(figure){return figure&&Object.hasOwn(scenes,figure.draw)?scenes[figure.draw](figure.args??{}):null}
 // ---- Answers that are given on the figure
@@ -317,6 +367,7 @@ export function acting(figure,act,value){
  }
  if(act.kind==='axis'){const still=plainDraw('section',figure.args),P=figure.args.parts.split(' / ').map(p=>p.split(' ').map(Number)),W=Math.max(...P.map(p=>p[0]+p[2])),H=Math.max(...P.map(p=>p[1]+p[3])),k=Math.min(150/W,130/H),v=value??0,x=150+W*k/2,y=16+(H-v)*k;return {size:still.size,label:still.label,svg:still.svg+line(150-W*k/2-14,y,x+14,y,INK,3)+dot(x+14,y,INK,9)+(v?text(150-W*k/2-20,y+5,say(v),'end'):''),at:(_,y)=>H-(y-16)/k}}
  if(act.kind==='aim'){const still=plainDraw('rig',figure.args),{at,joint}=rigPlan(figure.args),[p,q]=at(...joint),v=value??0,c=Math.cos(v*rad),d=Math.sin(v*rad);return {size:still.size,label:still.label,svg:still.svg+arrow(p,q,p+c*62,q-d*62,INK,4)+dot(p+c*62,q-d*62,INK,9)+text(p+c*62+(c<-.3?-14:14),q-d*62-10,say(v)+'°',c<-.3?'end':'start'),at:(x,y)=>(Math.atan2(q-y,x-p)/rad+360)%360}}
+ if(act.kind==='alloy'){const {X,Y}=ironPlan,v=value??0,still=plainDraw('iron',figure.args),x=X(v);return {size:still.size,label:still.label,svg:still.svg+line(x,Y(950),x,Y(600),INK,3)+dot(x,Y(640),INK,9)+(v?text(x+12,Y(640)+5,say(v)+'%','start'):''),at:x=>(x-56)/160}}
  if(act.kind==='tilt'){const v=value??0,still=plainDraw('slope',{...figure.args,angle:say(v)+'°'}),a=v*rad;return {size:still.size,label:still.label,svg:still.svg+dot(70+250*Math.cos(a),212-250*Math.sin(a),INK,9),at:(x,y)=>Math.atan2(212-y,x-70)/rad}}
  const still=plainDraw('beam',figure.args),L=Number(figure.args.L),X=v=>50+v*280/L;
  if(act.kind==='place'){const v=value??L/2;return {size:still.size,label:still.label,svg:still.svg+line(X(v),40,X(v),150,INK,3)+dot(X(v),40,INK,9)+text(X(v)+(v>L*.8?-12:12),36,say(v)+' m',v>L*.8?'end':'start'),at:x=>(x-50)*L/280}}

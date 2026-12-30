@@ -1,0 +1,71 @@
+---
+minutes: 70
+goals:
+  - Explain why bodies turn in a surprising way.
+  - Tell where the simple equations stop to work.
+  - Judge flywheels and other stores of energy.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### ω belongs to the body, v belongs to a point
+
+You may describe a wheel as a shift with its axle and a turn, or as a pure turn about its contact point. Both are right. The velocity of the reference point changes, but **ω stays the same**. This is why “the angular velocity of a point” makes no sense.
+
+<Ask id="E03-05.q58" />
+
+### Where may you take moments?
+
+The full rule for any point P has an extra term:
+
+<Math tex={String.raw`\sum M_P=I_S\,\alpha+\left(\vec r_{PS}\times m\,\vec a_S\right)_z`} display={true}/>
+
+S is the centre of mass. The term is zero in three cases: P is S, P is a fixed hinge where the two terms join to I<sub>P</sub>·α, or the acceleration points through P. In an exam, this full form is always safe. Draw m·a at the centre of mass like a force on the right side.
+
+For a round wheel that rolls, the contact point also works. For a wheel with a heavy side, it does not.
+
+### Falling faster than g
+
+A rod falls from the level position about its end. The part at the distance x speeds up with 1.5g·x/L. Beyond 2L/3, this is **more than g**. A coin on the tip is left behind.
+
+Who pulls the tip? The rest of the rod, by shear and bending. In a falling chimney, this bending moment is largest at one third of its height. Brick cannot carry tension, so it often breaks near there.
+
+<Ask id="E03-05.q59" />
+
+### Turning in space
+
+In a plane, L and ω have the same direction. In space, they often do not. A body has **three** principal moments of inertia. Without outside moments, Euler’s equations give:
+
+- Turn about the axis with the largest or smallest I: small errors stay small.
+- Turn about the middle one: small errors grow, and the body tumbles.
+
+With inner friction, only the axis with the **largest** I stays stable. The energy L²/(2I) then has its smallest value. An early long, thin satellite was set spinning about its long axis. Its soft antennas took energy, and it began to tumble.
+
+A **gyroscope** shows the other side: a moment does not tip the axle, but turns it sideways. The change of L points along the moment, so ω of this slow turn is M/L.
+
+### Flywheels
+
+A ring that turns has the stress σ = ρv². So the energy per kilogram is ½v² = σ/(2ρ). Radius and speed of rotation cancel.
+
+| Material | σ in MPa | ρ in kg/m³ | kJ/kg |
+| --- | --- | --- | --- |
+| Good steel | 1000 | 7800 | 64 |
+| Carbon fibre | 1600 | 1600 | 500 |
+
+These are upper limits for a thin ring. Real designs stay far below for safety. A steel wheel breaks into a few heavy pieces. A fibre wheel turns into threads and dust, which is easier to catch. Gas centrifuges have the same limit: the wall speed goes with √(σ/ρ).
+
+### Real rolling costs energy
+
+In our model, rolling costs nothing. In reality, the contact is a small area. The material is pressed in front and springs back behind, but gives back a little less. So the road pushes slightly **in front of** the centre. This is rolling resistance. Its coefficient is about 0.001 for a steel wheel on rail and 0.01 for a car tyre.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **A string is wound on a spool on the floor. You pull it level from below. Which way does the spool go?** Towards you. All forces but your pull pass through the contact point, so only your pull has a moment about it. The spool winds up the string while it comes.
+2. **Why do car engines have a flywheel at all?** The gas pushes only during a part of the cycle. The wheel stores energy and gives it back, so the speed stays even.
+3. **Which can climb higher after rolling: a ring or a disc with the same speed?** On a rough slope the ring, because it has more energy: v²/g against 0.75v²/g. On ice, both stop at v²/(2g), and they keep turning.
+4. **A bicycle leans to the left. How does the rider stay up?** The front wheel is steered to the left. The bicycle runs under the rider. Gyroscopic effects help a little, but they are not needed.
+5. **How would you measure I of a rotor?** Hang it as a pendulum or on a wire and time the swings. Or let a known weight speed it up by a rope. Do a second test with a known extra mass to remove unknown values.

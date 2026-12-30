@@ -178,3 +178,8 @@ test('section figure: centroid and second moment of the T-section in the lesson'
  assert.match(s.steps[1].say,/= 80 mm above the base/);assert.match(s.steps[3].say,/I = 5\.33 × 10⁶/);
  assert.match(scene({draw:'centre',args:{parts:'0 0 60 100 / 10 20 40 60 hole'}}).steps[3].say,/no A·d² is needed.*4\.28/);
 });
+
+test('rolling wheel, crank and steel figures: known values',()=>{
+ assert.match(scene({draw:'iron',args:{c:'0.32'}}).steps[2].say,/pearlite is 40%/);assert.match(scene({draw:'iron',args:{c:'1.2'}}).steps[2].say,/92\.7%/);
+ assert.match(scene({draw:'race',args:{kinds:'ball,ring',steps:'1'}}).steps[1].say,/Ball: 71% forwards, Ring: 50% forwards/);
+});

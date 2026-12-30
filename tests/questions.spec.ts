@@ -205,3 +205,7 @@ test('turn an arrow to the direction of a support force',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/learn/e03-01/#level-2');const ask=live(page,'E03-01.q31'),a=Number((await ask.locator('.q-prompt').innerText()).match(/acts (\d) m/)![1]),angle=Math.round(Math.atan((3-.75*a)/a)*180/Math.PI);
  await ask.getByRole('slider',{name:'Direction'}).fill(String(angle));await ask.getByRole('button',{name:'Check'}).click();await expect(ask.locator('.q-solution')).toBeVisible();await expect(ask.getByText('Right.')).toBeVisible();await clean(page);
 });
+test('choose the carbon content of a steel on its diagram',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/learn/e03-12/#level-2');const ask=live(page,'E03-12.q31'),a=Number((await ask.locator('.q-prompt').innerText()).match(/end, (\d+)%/)![1]);
+ await ask.getByRole('slider',{name:'Carbon'}).fill((.02+.0075*a).toFixed(2));await ask.getByRole('button',{name:'Check'}).click();await expect(ask.getByText('Right.')).toBeVisible();await expect(ask.locator('.q-solution')).toBeVisible();await clean(page);
+});
