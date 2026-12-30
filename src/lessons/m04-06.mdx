@@ -1,0 +1,68 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What do you get in the long run?
+
+You cannot know the next result. But you can know the mean of many. Weight each value with its probability and add:
+
+<Math tex={String.raw`E(X)=\sum x\cdot P(x)`} display={true}/>
+
+This is the **expected value**, also called the mean μ.
+
+<Ask id="M04-06.q01" />
+
+<Ask id="M04-06.q02" />
+
+Think of the bars as weights on a plank. The mean is the point where the plank **balances**.
+
+Means are friendly: they always add up. If you multiply all values by 3 and add 2, the mean becomes 3μ + 2.
+
+### How far do the values lie apart?
+
+Two machines can have the same mean, and one of them is still useless.
+
+<Ask id="M04-06.q03" />
+
+Take the distance of each value from the mean, square it, and find the mean of these squares. This is the **variance**. Its root is the **standard deviation** σ:
+
+<Math tex={String.raw`\sigma^2=\sum (x-\mu)^2\,P(x)=E(X^2)-\mu^2`} display={true}/>
+
+<Ask id="M04-06.q04" />
+
+**For independent parts, the variances add up**, not the standard deviations:
+
+<Math tex={String.raw`\sigma_{\text{sum}}=\sqrt{\sigma_1^2+\sigma_2^2}`} display={true}/>
+
+It looks like Pythagoras. Errors of 3 and 4 give 5, not 7, since they often cancel in part.
+
+### Why do you measure more than once?
+
+You cannot measure all bolts. You take a **sample** and hope that it looks like all of them. Choose it at random!
+
+In a mean, high and low errors cancel in part. So the mean scatters less than a single value:
+
+<Math tex={String.raw`\sigma_{\text{mean}}=\frac{\sigma}{\sqrt n}`} display={true}/>
+
+<Ask id="M04-06.q05" />
+
+<Explore id="M04-06" />
+
+Two surprises:
+
+- To halve the scatter, you need **four** times as many values.
+- The mean of many values follows a **bell curve**, also if the single values do not. This is the central limit theorem.
+
+### Worked engineering example
+
+A stack has 4 plates. Each one is 10 mm thick with the standard deviation 0.05 mm, independently. The gap for the stack is 40.2 mm. Does the stack fit?
+
+1. **Mean:** 4 × 10 = 40 mm.
+2. **Variance:** 4 × 0.05² = 0.01 mm².
+3. **Standard deviation:** √0.01 = **0.1 mm**.
+4. **Reserve:** 40.2 − 40 = 0.2 mm = **2 standard deviations**.
+5. About 95% lie within ±2σ, so 2.5% are above. **97.5%** of the stacks fit.
+
+**The worst case** would be different: if each plate is 0.1 mm too thick, the stack is 0.4 mm too thick. But all four at once is very rare. Engineers call this the difference between worst-case and statistical tolerances.
+
+For more, read [section 7.3 of Introductory Statistics 2e](https://openstax.org/books/introductory-statistics-2e/pages/7-3-using-the-central-limit-theorem).

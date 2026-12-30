@@ -1,0 +1,74 @@
+---
+minutes: 55
+goals:
+  - Pick the binomial, Poisson or geometric distribution.
+  - Work with bars, sums and the function F(x).
+  - Use densities, the exponential and the normal distribution.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three counting distributions
+
+| Question | Distribution | P(X = k) | Mean |
+| --- | --- | --- | --- |
+| How many hits in n tries? | binomial | C(n, k)·p<sup>k</sup>·(1 − p)<sup>n−k</sup> | n·p |
+| How many events in a time or a length? | Poisson | m<sup>k</sup>·e<sup>−m</sup>/k! | m |
+| How many tries until the first hit? | geometric | (1 − p)<sup>k−1</sup>·p | 1/p |
+
+**Why C(n, k)?** The hits can stand in different places. For one bad part among 4 there are 4 places. With p = 0.1: 4 × 0.1 × 0.9³ = 0.292.
+
+**Poisson from binomial.** Many tries, each with a small chance: only the product m = n·p matters. This is why Poisson fits defects, calls and nuclear decays.
+
+**Example 1.** On average 2 defects per plate. No defect: e<sup>−2</sup> = 0.135. One defect: 2·e<sup>−2</sup> = 0.271. At most one: 0.406.
+
+<Diagram draw="chances" args={{of:'pois 2',max:5,hi:'0 1',values:1,xl:'defects per plate',show:1}} caption="The two orange bars are &quot;at most one defect&quot;: 0.406." />
+
+<Ask id="M04-05.q31" />
+
+### Bars and their sum
+
+All bars add up to 1. This often gives a missing number. The **cumulative distribution** adds up from the left:
+
+<Math tex={String.raw`F(x)=P(X\le x)`} display={true}/>
+
+It starts at 0, ends at 1 and never falls. And P(X = 3) = F(3) − F(2) for whole numbers.
+
+<Ask id="M04-05.q32" />
+
+### From bars to areas
+
+A length or a time can take any value. Then one exact value has the probability 0. Only an **area** under the density f(x) counts:
+
+<Math tex={String.raw`P(a\le X\le b)=\int_a^b f(x)\,dx,\qquad \int f(x)\,dx=1`} display={true}/>
+
+**Example 2.** f(x) = 3x² from 0 to 1. P(X &lt; 0.5) = 0.5³ = 0.125.
+
+The density itself may be larger than 1. It is a height, not a probability.
+
+### Time until a failure: exponential
+
+If the failure rate λ is constant:
+
+<Math tex={String.raw`P(T>t)=e^{-\lambda t},\qquad \text{mean}=1/\lambda`} display={true}/>
+
+With a mean of 500 h, a pump survives 100 h with e<sup>−0.2</sup> = 0.819. And it survives the mean itself only with e<sup>−1</sup> = 0.368!
+
+### The normal distribution
+
+Turn each value into a number of standard deviations. Then one table is enough:
+
+<Math tex={String.raw`z=\frac{x-\mu}{\sigma}`} display={true}/>
+
+| Range | Area |
+| --- | --- |
+| μ ± 1σ | 68.3% |
+| μ ± 2σ | 95.4% |
+| μ ± 3σ | 99.7% |
+
+**Example 3.** Mean 50 mm, σ = 0.04 mm, limits 49.92 and 50.08 mm. These are z = ±2, so 95.4% are fine.
+
+<Diagram draw="bell" args={{m:50,s:0.04,lo:49.92,hi:50.08,xl:'diameter in mm',show:1}} caption="The two tails together hold 4.6%. By symmetry, each one has 2.3%." />
+
+<Ask id="M04-05.q33" />

@@ -16,8 +16,9 @@ const HISTORY=20, DAY_MS=1e15;
 
 // ---- Arithmetic in question templates. A small parser, so no code is ever evaluated.
 const DEG=Math.PI/180;
-// Angles are in degrees.
-const FUNCTIONS=Object.freeze({sqrt:Math.sqrt,ln:Math.log,exp:Math.exp,sin:x=>Math.sin(x*DEG),cos:x=>Math.cos(x*DEG),tan:x=>Math.tan(x*DEG),atan:x=>Math.atan(x)/DEG});
+// The share of a bell curve left of z, as a sum of a fast series. Angles are in degrees.
+export const below=z=>{if(z<-8)return 0;if(z>8)return 1;let s=z,t=z;for(let i=3;Math.abs(t)>1e-17;i+=2){t*=z*z/i;s+=t}return .5+s*Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)};
+const FUNCTIONS=Object.freeze({sqrt:Math.sqrt,ln:Math.log,exp:Math.exp,sin:x=>Math.sin(x*DEG),cos:x=>Math.cos(x*DEG),tan:x=>Math.tan(x*DEG),atan:x=>Math.atan(x)/DEG,normal:below});
 export function evaluate(source,vars={}){
  const tokens=source.match(/\d+(?:\.\d+)?|[a-z]+|[-+*/^()]/g)??[];
  if(tokens.join('')!==source.replace(/\s/g,''))throw new Error('Bad expression: '+source);

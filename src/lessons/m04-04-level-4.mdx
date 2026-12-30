@@ -1,0 +1,71 @@
+---
+minutes: 50
+goals:
+  - Doubt numbers that assume independence.
+  - Judge alarms, tests and claims with the base rate.
+  - Explain well-known traps in plain words.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The most expensive multiplication sign
+
+Two pumps each fail with 0.001. A report multiplies and gets one in a million. This needs independent failures. Real pumps share power, cooling water, a maker, a room and the person who repairs them.
+
+Say that 5% of the failures hit both pumps at the same time. Then both fail with about 0.05 × 0.001 = 0.00005. This is **50 times** more than one in a million. A third equal pump hardly helps.
+
+So nuclear plants use different types of pumps, different rooms and different power supplies. This is called **diversity** and **separation**.
+
+<Ask id="M04-04.q57" />
+
+### Search long enough and you find something
+
+Chance gives a "rare" value with 5%. You look at 20 sensors that are all fine. At least one looks strange with
+
+<Math tex={String.raw`1-0.95^{20}=0.64`} display={true}/>
+
+So a strange value found after a long search proves little. Decide **before** the test what you look for. Or repeat the test on new data.
+
+### Can people trust the alarm?
+
+A failure happens in 1 of 10 000 hours. The monitor finds 99% of them.
+
+| False alarms per good hour | P(failure \| alarm) |
+| --- | --- |
+| 1% | 1% |
+| 0.01% | 50% |
+
+Finding 99.9% instead of 99% changes nothing here. Fewer false alarms change everything. If 99 of 100 alarms are false, people switch the alarm off.
+
+<Diagram draw="plot" args={{f:'0.0099/(0.0099+x*0.9999)',names:'true share',xmin:0,xmax:1,ymin:0,ymax:1,xl:'false alarms per good hour in %',yl:'share of true alarms'}} caption="One failure in 10 000 hours. Only a very low rate of false alarms makes the alarm useful." />
+
+<Ask id="M04-04.q58" />
+
+### When the total lies
+
+| | Light cases | Hard cases | Total |
+| --- | --- | --- | --- |
+| Method A | 18 of 20 (90%) | 48 of 80 (60%) | 66 of 100 |
+| Method B | 68 of 80 (85%) | 10 of 20 (50%) | 78 of 100 |
+
+A is better in both groups. But B wins in the total, since B got the light cases. This is **Simpson's paradox**. Before you compare totals, ask who got which cases.
+
+### How did you learn it?
+
+"I saw a bad part" and "Someone searched for a bad part and showed it to me" are different pieces of information. Bayes needs the chance of the sign under each cause. This includes how the sign was produced.
+
+Two more traps:
+
+- **P(A | B) is not P(B | A).** Most pumps that fail were checked last year. This does not mean that checks cause failures.
+- **0 and 1 are dangerous.** If you start with P = 0, no evidence can ever change your mind.
+
+### Interview questions
+
+Answer aloud first.
+
+1. What is the difference between "independent" and "mutually exclusive"?
+2. A test is 99% right. It is positive. Why is the answer not 99%?
+3. Your plant has three equal pumps. What limits its safety?
+4. What do you ask when someone shows you one strange result?
+5. Explain Bayes' rule to a technician, with counts and without a formula.

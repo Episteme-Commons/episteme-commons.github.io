@@ -1,0 +1,78 @@
+---
+minutes: 50
+goals:
+  - Know when the mean is the wrong number.
+  - Find shared errors and combine sensors well.
+  - Ask how the data were collected.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### When the mean misleads
+
+**Things that multiply.** A value grows by 20% in one year and falls by 20% in the next. The mean change is 0. But 1.2 × 0.8 = 0.96. After 20 such pairs, only 44% is left. Use the mean of the logarithm.
+
+<Ask id="M04-06.q57" />
+
+**Curved functions.** Fatigue damage grows with a high power of the load. The damage of the mean load is much smaller than the mean damage. A few high loads decide.
+
+**Thick tails.** For earthquakes or losses, a single event can be larger than all others together. The mean of the past then says little. Use quantiles: "in 99 of 100 years, below …".
+
+### Decide with expected cost, but not only
+
+3% of the parts are bad. A bad part costs 100 € later. A check costs 2 €. Without a check: 0.03 × 100 = 3 € per part. So check all.
+
+This works if you decide **many times**, since the good and the bad cases balance. It does not work for one event that ends everything. Then you limit the damage itself.
+
+### Tolerances in a row
+
+5 parts, each ±0.2 mm.
+
+| Way | Total |
+| --- | --- |
+| worst case | ±1.0 mm |
+| root of the squares | ±0.45 mm |
+
+The second one allows cheaper parts. But it needs independent parts, centred in their tolerance. If a tool is worn and all parts are 0.1 mm too long, this 0.1 mm adds up 5 times.
+
+<Ask id="M04-06.q58" />
+
+### Shared errors do not average out
+
+Each sensor has its own scatter σ and an error b that all share. For the mean of n sensors:
+
+<Math tex={String.raw`\text{variance}=\frac{\sigma^2}{n}+\sigma_b^2`} display={true}/>
+
+<Diagram draw="plot" args={{f:'sqrt(1/x+0.09) / 1/sqrt(x)',names:'with shared error 0.3 / without',xmin:1,xmax:40,ymin:0,ymax:1.1,xl:'number of sensors',yl:'error of the mean in K'}} caption="Own scatter 1 K. The shared 0.3 K sets a floor. After about 20 sensors, more of them are a waste." />
+
+So many equal sensors at the same place are worse than a few different ones at different places.
+
+### Combine a good and a bad sensor
+
+Give each one the weight 1/σ². Then the result is better than the best sensor alone:
+
+<Math tex={String.raw`\frac{1}{\sigma^2}=\frac{1}{\sigma_1^2}+\frac{1}{\sigma_2^2}`} display={true}/>
+
+A **Kalman filter** does this in each time step. One "sensor" is the model of the movement, the other one is the measurement.
+
+### Which data do you not see?
+
+- Only machines that came back for repair are in the list. The good ones never call.
+- A sensor stops at 100 °C. All hotter values are written as 100.
+- People who answer a survey differ from those who do not.
+- You stopped measuring when the result looked good.
+
+A large sample with such a fault is worse than a small random one. It gives a **wrong answer with a small error bar**.
+
+**Taking from a small lot.** If you take n of N parts without putting them back, the standard error shrinks by √((N − n)/(N − 1)). If you measure all, no sampling error is left.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does the error of a mean fall with √n and not with n?
+2. When do more measurements not help?
+3. Where would you use the median and not the mean?
+4. Why do we divide by n − 1?
+5. How do you combine two sensors of different quality?

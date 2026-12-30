@@ -1,0 +1,70 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How do you measure chance?
+
+You cannot say what the next die will show. But you can say what happens in many rolls. The **probability** of an event is its share in the long run. It lies between 0 (cannot happen) and 1 (happens for certain).
+
+If all cases are equally likely, just count:
+
+<Math tex={String.raw`P(A)=\frac{\text{cases that fit}}{\text{all cases}}`} display={true}/>
+
+<Ask id="M04-04.q01" />
+
+<Ask id="M04-04.q02" />
+
+**Three rules:**
+
+| You want | Do this |
+| --- | --- |
+| not A | 1 − P(A) |
+| A or B | add, and take away what you counted twice |
+| A and B | multiply along the path |
+
+"At least one" is often hard to count. Then use the opposite: 1 − P(none).
+
+### What changes when you know more?
+
+New information removes cases. Then you compare only with the cases that are left. This is a **conditional probability**, written P(A | B): "A, if B has happened".
+
+<Ask id="M04-04.q03" />
+
+<Math tex={String.raw`P(A\mid B)=\frac{P(A\text{ and }B)}{P(B)}`} display={true}/>
+
+If B tells you nothing about A, both are **independent**. Only then may you simply multiply P(A)·P(B).
+
+<Ask id="M04-04.q04" />
+
+**Careful:** two pumps that hang on the same cable are not independent. If the power fails, both stop.
+
+### Can you turn the question around?
+
+A test finds 95 of 100 bad parts. It rings. Is the part bad? This is another question! You know P(alarm | bad), but you want P(bad | alarm).
+
+The simplest way: imagine 1000 parts and count. Move the slider and look at the two coloured areas.
+
+<Explore id="M04-04" />
+
+<Ask id="M04-04.q05" />
+
+If bad parts are rare, most alarms are false. The test is not bad. There are just so many good parts.
+
+<Math tex={String.raw`P(\text{bad}\mid\text{alarm})=\frac{\text{true alarms}}{\text{all alarms}}`} display={true}/>
+
+This is **Bayes' rule**. It tells you how to change your mind when you learn something new.
+
+### Worked engineering example
+
+2% of all welds have a crack. An ultrasonic test finds 90% of the cracks. It also rings at 5% of the good welds. It rings. How likely is a crack?
+
+Take 1000 welds:
+
+1. **With a crack:** 20. The test finds 90% of 20 = **18**.
+2. **Without a crack:** 980. It rings at 5% of 980 = **49**.
+3. **All alarms:** 18 + 49 = 67.
+4. **Share:** 18/67 = **0.27**.
+
+**Check:** the answer must lie between the start (2%) and 100%. An alarm makes a crack about 13 times more likely, but not certain. So you test this weld again with another method. You do not throw it away.
+
+For more, read [reading 3 of MIT 18.05](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class03-prep.pdf).

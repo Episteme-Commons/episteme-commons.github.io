@@ -1,0 +1,80 @@
+---
+minutes: 50
+goals:
+  - Choose a distribution from the physics, not from habit.
+  - Read what counts and their scatter tell about a process.
+  - Work with strength against load, small tails and unfinished tests.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Which physics makes which distribution?
+
+| Physics | Distribution |
+| --- | --- |
+| many small effects add up | normal |
+| many small effects multiply | lognormal |
+| rare independent events | Poisson |
+| constant failure rate | exponential |
+| the weakest link breaks | Weibull |
+| the largest value of a year | Gumbel and other extreme value types |
+
+The normal curve is not "normal" for lifetimes, floods or strength of ceramics. It even allows negative lifetimes.
+
+### The bathtub
+
+The **failure rate** is the chance to fail soon, if the part still lives. For many products it falls first (bad parts die early), then stays constant (bad luck), then grows (wear).
+
+Exchange on a plan helps only where the rate **grows**. With a constant rate, you replace a good part by an equally good one, and you add the risk of mistakes.
+
+<Diagram draw="plot" args={{f:'0.6*exp(0-2*x)+0.2+0.02*exp(0.8*(x-3))',names:'failure rate',xmin:0,xmax:7,ymin:0,ymax:1,xl:'age (example)',yl:'failure rate'}} caption="Early failures, constant middle, wear. An example curve, not data of a real product." />
+
+<Ask id="M04-05.q56" />
+
+### Strength against load
+
+Both scatter. A part breaks if the margin M = strength − load is below 0. For two independent normal variables:
+
+<Math tex={String.raw`z=\frac{\mu_S-\mu_L}{\sqrt{\sigma_S^2+\sigma_L^2}}`} display={true}/>
+
+**Example.** Strength 35 ± 4 kN, load 20 ± 3 kN. Margin 15 kN, scatter 5 kN, z = 3. The part breaks with 0.13%. A safety factor of 1.75 alone does not tell you this. With twice the scatter, z = 1.5 and 6.7% break, at the same safety factor!
+
+<Ask id="M04-05.q57" />
+
+### What the scatter of a count tells
+
+For a Poisson count, the variance equals the mean. So a count N scatters by √N. 10 000 counts are good to 1%, 100 counts only to 10%.
+
+Now compare with your data:
+
+- variance ≈ mean: pure chance;
+- variance much larger: defects come in groups, or the mean moves;
+- variance much smaller: something regulates, or someone smooths the data.
+
+### Never trust the far tail
+
+You measured 50 parts. The normal curve fits well in the middle. It says nothing safe about one part in a million. There, a small shift counts more than the shape:
+
+- 6σ to the limit: about 1 bad part in a billion on each side.
+- The mean moves by 1.5σ: 3.4 in a million. This is over 3000 times more.
+
+### "Once in 100 years"
+
+It means 1% **in each year**, not "once, then peace for 99 years". In 100 years, the chance of at least one is 1 − 0.99<sup>100</sup> = 63%.
+
+### Tests that are not finished
+
+10 valves run for 1000 h. Two fail, at 400 h and 700 h. Eight still work. These eight are **censored**: you know only that they live longer than 1000 h. If you drop them, the valves look far too bad.
+
+For a constant rate: failures/(all hours together) = 2/(8 × 1000 + 400 + 700) = 0.00022 per hour.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does the normal distribution appear so often? When does it not?
+2. When is it useless to replace a part on a plan?
+3. A counter shows 400 decays. How exact is this number, and why?
+4. Why is a safety factor alone not a measure of safety?
+5. No failure in 1000 h: is the failure rate zero?

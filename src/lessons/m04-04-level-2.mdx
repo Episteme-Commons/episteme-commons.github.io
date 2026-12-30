@@ -1,0 +1,73 @@
+---
+minutes: 55
+goals:
+  - Count choices with and without order.
+  - Split a case into paths and add them.
+  - Turn a conditional probability around with Bayes.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Counting without a list
+
+| You choose k from n | Number of ways |
+| --- | --- |
+| all n in a row | n! |
+| k in a row (order counts) | n·(n − 1)·… (k factors) |
+| k as a group (no order) | C(n, k) |
+
+<Math tex={String.raw`C(n,k)=\frac{n!}{k!\,(n-k)!}`} display={true}/>
+
+**Why divide by k!?** Each group appears k! times in the list with order. From 8 people, 3 in a row can stand in 8·7·6 = 336 ways. As a group of 3: 336/6 = 56.
+
+**Example 1.** A box has 10 parts, 3 are bad. You take 2 at once. Both are good with
+
+<Math tex={String.raw`\frac{7}{10}\cdot\frac{6}{9}=\frac{C(7,2)}{C(10,2)}=\frac{21}{45}=0.467`} display={true}/>
+
+After the first good part, only 6 good ones are left among 9. So the second factor changes.
+
+<Ask id="M04-04.q31" />
+
+### Two rules for "or" and "and"
+
+<Math tex={String.raw`P(A\text{ or }B)=P(A)+P(B)-P(A\text{ and }B)`} display={true}/>
+
+<Math tex={String.raw`P(A\text{ and }B)=P(A)\,P(B\mid A)`} display={true}/>
+
+- **Mutually exclusive:** both cannot happen together. P(A and B) = 0.
+- **Independent:** one tells nothing about the other. P(A and B) = P(A)·P(B).
+
+These are different ideas. If A excludes B, then A tells you a lot about B!
+
+### Split into paths
+
+60% of the bolts come from supplier 1, 40% from supplier 2. Bad are 1% and 4%. How many bad bolts are there in total? Follow each path. **Multiply along a path, add the paths.**
+
+<Diagram draw="tree" args={{a:0.6,b:0.01,c:0.04,names:'supplier 1 / supplier 2',hits:'bad / good'}} caption="0.6 × 0.01 + 0.4 × 0.04 = 0.006 + 0.016 = 0.022." />
+
+This is the rule of **total probability**.
+
+<Ask id="M04-04.q32" />
+
+**Machines are paths, too.** In a row, all parts must work: 0.9 × 0.8 = 0.72. Side by side, one is enough: 1 − 0.1 × 0.2 = 0.98. Both hold only for independent parts.
+
+### Turn it around: Bayes
+
+A bolt is bad. Is it from supplier 2? Take only the bad ones. Which part of them came along path 2?
+
+<Math tex={String.raw`P(2\mid\text{bad})=\frac{0.016}{0.006+0.016}=0.727`} display={true}/>
+
+**Example 2.** 5% of all pumps are worn. A sensor rings at 95% of the worn ones and at 8% of the good ones.
+
+True alarms: 0.05 × 0.95 = 0.0475. False alarms: 0.95 × 0.08 = 0.076. So P(worn | alarm) = 0.0475/0.1235 = 0.385.
+
+<Diagram draw="square" args={{a:0.05,b:0.95,c:0.08,names:'worn / good',hits:'alarm / quiet'}} caption="The wide field of good pumps gives more alarms than the narrow strip of worn pumps." />
+
+<Ask id="M04-04.q33" />
+
+### Remember
+
+1. Write down what you know: P(cause), P(sign | cause).
+2. Multiply along each path.
+3. Add the paths with the sign you see. Divide your path by this sum.

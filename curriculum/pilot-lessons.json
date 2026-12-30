@@ -5376,6 +5376,560 @@
       }
     },
     {
+      "id": "M04-04",
+      "title": "Probability and conditional probability",
+      "prerequisites": [
+        "M01-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 235,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "chance.probability",
+        "chance.conditional",
+        "chance.independence",
+        "chance.bayes"
+      ],
+      "revisited_concepts": [
+        "ratio.ratio",
+        "ratio.percentage"
+      ],
+      "source_ids": [
+        "mit-probability",
+        "mit-conditional",
+        "algebra-variation",
+        "prealgebra-percent",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "M04-04.count",
+          "action": "Find a probability by counting, adding and multiplying.",
+          "level": "apply",
+          "evidence_task": "Find three probabilities for one box of parts.",
+          "concept_ids": [
+            "chance.probability"
+          ]
+        },
+        {
+          "id": "M04-04.given",
+          "action": "Use what you already know in a conditional probability.",
+          "level": "apply",
+          "evidence_task": "Find one conditional probability and test independence.",
+          "concept_ids": [
+            "chance.conditional",
+            "chance.independence"
+          ]
+        },
+        {
+          "id": "M04-04.turn",
+          "action": "Turn a condition around with Bayes theorem.",
+          "level": "explain",
+          "evidence_task": "Judge an alarm by counting 1000 cases.",
+          "concept_ids": [
+            "chance.bayes"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "MIT 18.05, readings 1 to 3; original examples and exercises; see docs/M04_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "An alarm rings. How sure can you be?",
+        "explanation_ref": "src/lessons/m04-04.mdx",
+        "visual_model": "Interactive square with true and false alarms.",
+        "equations_and_assumptions": "P(A | B) = P(A and B)/P(B). P(bad | alarm) = true alarms/all alarms.",
+        "worked_example": "2% cracks, 90% found, 5% false alarms: an alarm means a crack with 27%.",
+        "exercises": [
+          {
+            "id": "m04-04.exercise.1",
+            "prompt": "A box has 6 good and 4 bad seals. You take two and put none back. Find the probability that (a) both are good, (b) at least one is bad, (c) the second is good if the first one was good.",
+            "hints": [
+              "Go along the path.",
+              "(6/10)·(5/9)."
+            ],
+            "solution": "(a) 30/90 = 1/3. (b) 1 − 1/3 = 2/3. (c) 5/9. Mastery: path, opposite event and the changed box.",
+            "outcome_ids": [
+              "M04-04.count"
+            ]
+          },
+          {
+            "id": "m04-04.exercise.2",
+            "prompt": "60 of 100 machines are old. 18 old and 4 new ones failed this year. Find P(fail), P(fail | old) and P(fail | new). Are age and failure independent?",
+            "hints": [
+              "Divide by the right group.",
+              "22/100, 18/60, 4/40."
+            ],
+            "solution": "0.22, 0.30 and 0.10. They are not independent: the age changes the probability. Mastery: three shares with the right groups, and the comparison.",
+            "outcome_ids": [
+              "M04-04.given"
+            ]
+          },
+          {
+            "id": "m04-04.exercise.3",
+            "prompt": "1% of all bearings are worn. A sensor finds 95% of them, and it rings at 4% of the good ones. It rings. How likely is the bearing worn? A second, independent sensor of the same kind rings, too. And now?",
+            "hints": [
+              "Count 10 000 bearings.",
+              "95 true and 396 false alarms."
+            ],
+            "solution": "95/491 = 19%. Second alarm: 90.25 true and 15.84 false: 85%. Mastery: both groups, the share, and the second step with the new starting point.",
+            "outcome_ids": [
+              "M04-04.turn"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m04-04.recall.1",
+            "prompt": "What is P(not A)?",
+            "answer": "1 − P(A).",
+            "outcome_ids": [
+              "M04-04.count"
+            ]
+          },
+          {
+            "id": "m04-04.recall.2",
+            "prompt": "When may you add P(A) and P(B)?",
+            "answer": "If both cannot happen together. Else take away the common part.",
+            "outcome_ids": [
+              "M04-04.count"
+            ]
+          },
+          {
+            "id": "m04-04.recall.3",
+            "prompt": "What does P(A | B) mean?",
+            "answer": "The probability of A if B has happened.",
+            "outcome_ids": [
+              "M04-04.given"
+            ]
+          },
+          {
+            "id": "m04-04.recall.4",
+            "prompt": "When may you multiply P(A)·P(B)?",
+            "answer": "If A and B are independent.",
+            "outcome_ids": [
+              "M04-04.given"
+            ]
+          },
+          {
+            "id": "m04-04.recall.5",
+            "prompt": "Why are most alarms for rare defects false?",
+            "answer": "There are so many good parts that a small share of them gives many alarms.",
+            "outcome_ids": [
+              "M04-04.turn"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a manager why an alarm is probably false, although the sensor is good. Mastery: 1000 parts, two groups, the share, and what to do next.",
+        "limitations": "Random choice, known shares, independent errors.",
+        "connection_ids": [
+          "edge.639",
+          "edge.642",
+          "edge.643",
+          "edge.644",
+          "edge.645",
+          "edge.646",
+          "edge.659"
+        ]
+      }
+    },
+    {
+      "id": "M04-05",
+      "title": "Random variables and distributions",
+      "prerequisites": [
+        "M04-04",
+        "M01-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 235,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "chance.random-variable",
+        "chance.binomial",
+        "chance.poisson",
+        "chance.density",
+        "chance.normal",
+        "chance.lifetime"
+      ],
+      "revisited_concepts": [
+        "chance.probability",
+        "chance.independence"
+      ],
+      "source_ids": [
+        "mit-probability",
+        "openstax-clt",
+        "nist-weibull",
+        "mit-conditional",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "M04-05.pick",
+          "action": "Choose the distribution that fits a situation.",
+          "level": "explain",
+          "evidence_task": "Name the distribution for four situations.",
+          "concept_ids": [
+            "chance.random-variable",
+            "chance.poisson"
+          ]
+        },
+        {
+          "id": "M04-05.bars",
+          "action": "Find probabilities of a discrete variable.",
+          "level": "apply",
+          "evidence_task": "Find three probabilities for a box of parts.",
+          "concept_ids": [
+            "chance.binomial"
+          ]
+        },
+        {
+          "id": "M04-05.area",
+          "action": "Find probabilities as areas below a curve.",
+          "level": "apply",
+          "evidence_task": "Find the share of good parts for one machine.",
+          "concept_ids": [
+            "chance.density",
+            "chance.normal",
+            "chance.lifetime"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "MIT 18.05, classes 4 and 5; NIST handbook, Weibull; original examples and exercises; see docs/M04_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How many bad parts will the next box have?",
+        "explanation_ref": "src/lessons/m04-05.mdx",
+        "visual_model": "Interactive bars of a binomial distribution.",
+        "equations_and_assumptions": "Binomial: n tries, chance p. z = (x − μ)/σ. 68, 95, 99.7%.",
+        "worked_example": "Bolts 50 ± 0.1 mm (one σ) with limits ± 0.2 mm: 95% are good.",
+        "exercises": [
+          {
+            "id": "m04-05.exercise.1",
+            "prompt": "Which distribution fits: (a) the number of defects on 1 m² of paint, (b) the diameter of turned shafts, (c) the number of late buses among the next 8, (d) the time until the next lightning strike in a storm?",
+            "hints": [
+              "Count or measure? Fixed number of tries?",
+              "(a) and (d) belong together."
+            ],
+            "solution": "(a) Poisson. (b) Normal. (c) Binomial, if the buses are independent. (d) Exponential. Mastery: four names with a reason for each.",
+            "outcome_ids": [
+              "M04-05.pick"
+            ]
+          },
+          {
+            "id": "m04-05.exercise.2",
+            "prompt": "Each of 3 pumps fails with the probability 0.1 in a year. Find the probability of 0, 1, 2 and 3 failures. Check the sum. The plant needs two pumps. How likely is it safe?",
+            "hints": [
+              "Orders × 0.1 and 0.9.",
+              "1, 3, 3, 1 orders."
+            ],
+            "solution": "0.729, 0.243, 0.027, 0.001. Sum 1. Safe with 0 or 1 failures: 0.972. Mastery: orders, four values, sum and the plant.",
+            "outcome_ids": [
+              "M04-05.bars"
+            ]
+          },
+          {
+            "id": "m04-05.exercise.3",
+            "prompt": "Rods have the mean 200 mm and the standard deviation 0.5 mm. Good ones lie between 199 and 201 mm. How many percent are good? How many of 1000 are too long? What do you change if the mean moves to 200.5 mm?",
+            "hints": [
+              "z = ±2.",
+              "2.5% on each side."
+            ],
+            "solution": "95% are good, about 25 are too long. With 200.5 mm: 201 lies only 1σ away, so 16% are too long. Move the machine back. Mastery: z, both shares, and the shift.",
+            "outcome_ids": [
+              "M04-05.area"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m04-05.recall.1",
+            "prompt": "What is a random variable?",
+            "answer": "A number that depends on chance.",
+            "outcome_ids": [
+              "M04-05.pick"
+            ]
+          },
+          {
+            "id": "m04-05.recall.2",
+            "prompt": "When do you use the binomial distribution?",
+            "answer": "For a fixed number of independent tries with the same probability.",
+            "outcome_ids": [
+              "M04-05.pick"
+            ]
+          },
+          {
+            "id": "m04-05.recall.3",
+            "prompt": "What do all bars add up to?",
+            "answer": "1.",
+            "outcome_ids": [
+              "M04-05.bars"
+            ]
+          },
+          {
+            "id": "m04-05.recall.4",
+            "prompt": "What is the probability of one exact length?",
+            "answer": "0. Only ranges have a probability.",
+            "outcome_ids": [
+              "M04-05.area"
+            ]
+          },
+          {
+            "id": "m04-05.recall.5",
+            "prompt": "How much lies within ±2σ of a bell curve?",
+            "answer": "About 95%.",
+            "outcome_ids": [
+              "M04-05.area"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a machine with a small standard deviation is worth its price. Mastery: bell curve, limits, z, share of bad parts.",
+        "limitations": "Independent tries; stable machine; random events.",
+        "connection_ids": [
+          "edge.640",
+          "edge.641",
+          "edge.645",
+          "edge.646",
+          "edge.647",
+          "edge.648",
+          "edge.649",
+          "edge.650",
+          "edge.651",
+          "edge.652",
+          "edge.653",
+          "edge.654",
+          "edge.658"
+        ]
+      }
+    },
+    {
+      "id": "M04-06",
+      "title": "Expectation, variance and sampling",
+      "prerequisites": [
+        "M04-05",
+        "M03-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 230,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "chance.expectation",
+        "chance.variance",
+        "chance.sample",
+        "chance.central-limit"
+      ],
+      "revisited_concepts": [
+        "chance.random-variable",
+        "chance.normal"
+      ],
+      "source_ids": [
+        "mit-probability",
+        "openstax-clt",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "M04-06.mean",
+          "action": "Find and use expected values.",
+          "level": "apply",
+          "evidence_task": "Find the expected cost of two plans.",
+          "concept_ids": [
+            "chance.expectation"
+          ]
+        },
+        {
+          "id": "M04-06.spread",
+          "action": "Find a standard deviation and combine parts.",
+          "level": "apply",
+          "evidence_task": "Find mean and spread of one stack.",
+          "concept_ids": [
+            "chance.variance"
+          ]
+        },
+        {
+          "id": "M04-06.sample",
+          "action": "Explain how a mean of many values behaves.",
+          "level": "explain",
+          "evidence_task": "Choose the number of measurements.",
+          "concept_ids": [
+            "chance.sample",
+            "chance.central-limit"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "MIT 18.05, classes 4 and 5; OpenStax Introductory Statistics 2e, §7.3; original examples and exercises; see docs/M04_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why do you measure ten times and take the mean?",
+        "explanation_ref": "src/lessons/m04-06.mdx",
+        "visual_model": "Interactive bell curve of a mean.",
+        "equations_and_assumptions": "E(X) = Σ x·P. σ² = E(X²) − μ². σ_mean = σ/√n.",
+        "worked_example": "Four plates of 10 ± 0.05 mm give a stack of 40 ± 0.1 mm.",
+        "exercises": [
+          {
+            "id": "m04-06.exercise.1",
+            "prompt": "Plan A costs 3000 € for certain. Plan B costs 1000 €, and with 15% an extra 12 000 €. Which one is cheaper in the long run? When would you still choose the other one?",
+            "hints": [
+              "Weight with the probability.",
+              "0.15 × 12 000."
+            ],
+            "solution": "B costs 1000 + 1800 = 2800 € on average, a bit less than A. If you cannot pay 13 000 € at once, choose A. Mastery: both means, the comparison and the risk.",
+            "outcome_ids": [
+              "M04-06.mean"
+            ]
+          },
+          {
+            "id": "m04-06.exercise.2",
+            "prompt": "X is 2, 4 or 9 with the probabilities 0.5, 0.3 and 0.2. Find the mean, the variance and the standard deviation. Three such independent values are added. Find mean and standard deviation of the sum.",
+            "hints": [
+              "E(X²) − μ².",
+              "μ = 4, E(X²) = 23."
+            ],
+            "solution": "Mean 4. Variance 23 − 16 = 7, σ = 2.65. Sum: mean 12, variance 21, σ = 4.58. Mastery: both ways through E(X²), and adding variances.",
+            "outcome_ids": [
+              "M04-06.spread"
+            ]
+          },
+          {
+            "id": "m04-06.exercise.3",
+            "prompt": "A balance has the standard deviation 0.6 g. How many weighings do you need so that the mean has 0.1 g? What does more weighing not repair?",
+            "hints": [
+              "0.6/√n = 0.1.",
+              "√n = 6."
+            ],
+            "solution": "n = 36. It does not repair a balance that always shows 0.5 g too much: this error is in each value. Mastery: number, root, and the constant error.",
+            "outcome_ids": [
+              "M04-06.sample"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m04-06.recall.1",
+            "prompt": "What is an expected value?",
+            "answer": "The mean of all values, weighted with their probabilities.",
+            "outcome_ids": [
+              "M04-06.mean"
+            ]
+          },
+          {
+            "id": "m04-06.recall.2",
+            "prompt": "How large is the mean of 3X + 2?",
+            "answer": "3μ + 2.",
+            "outcome_ids": [
+              "M04-06.mean"
+            ]
+          },
+          {
+            "id": "m04-06.recall.3",
+            "prompt": "What adds up for independent parts?",
+            "answer": "The variances, not the standard deviations.",
+            "outcome_ids": [
+              "M04-06.spread"
+            ]
+          },
+          {
+            "id": "m04-06.recall.4",
+            "prompt": "How large is the scatter of a mean of n values?",
+            "answer": "σ/√n.",
+            "outcome_ids": [
+              "M04-06.sample"
+            ]
+          },
+          {
+            "id": "m04-06.recall.5",
+            "prompt": "What does the central limit theorem say?",
+            "answer": "Means of many independent values follow a bell curve.",
+            "outcome_ids": [
+              "M04-06.sample"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a stack of ten parts is more exact than ten times the tolerance of one part. Mastery: errors cancel, variances add, root of n, and when this fails.",
+        "limitations": "Independent values with a finite spread.",
+        "connection_ids": [
+          "edge.654",
+          "edge.655",
+          "edge.656",
+          "edge.657",
+          "edge.658"
+        ]
+      }
+    },
+    {
       "id": "P02-01",
       "title": "Motion, velocity and acceleration",
       "prerequisites": [

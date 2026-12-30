@@ -116,6 +116,10 @@ def eigen(m):
         out.append(inner)
     return out
 
+def tail(z):
+    """The area of the bell curve right of z, added up in strips."""
+    return integral(lambda x: math.exp(-x*x/2)/math.sqrt(2*math.pi), float(z), 9)
+
 def repeat_float(step, x, n):
     for _ in range(n): x = step(x)
     return x
@@ -4066,6 +4070,126 @@ SOLUTIONS = {
     'M04-03.q63': lambda a: min(eigen([[a + 500, 500], [500, a + 500]])),
     'M04-03.q65': lambda a: 100*(math.exp(10*float(a)*math.log(1.001)) - 1),
     'M04-03.q67': lambda a: line_root(lambda h: 1 - a*h + 1),
+    # M04-04 to M04-06, level 1: listing all cases, opposite events and sums.
+    'M04-04.q02': lambda a: 1 - F(20 - a, 20),
+    'M04-04.q04': lambda a: 1 - 2*(1 - a) + (1 - a)**2,
+    'M04-04.q07': lambda a: F(100 - 100*a, 100),
+    'M04-04.q08': lambda a: sum(1 for i in range(int(a)) for j in range(int(a))),
+    'M04-04.q10': lambda a: 1 - (F(95, 100) - a),
+    'M04-04.q11': lambda a: 100 - (100 - 40 - a + 10),
+    'M04-04.q13': lambda a: math.factorial(int(a)),
+    'M04-04.q14': lambda a: F(4, 50)/F(a, 50),
+    'M04-04.q16': lambda a: F(30, 100)*a,
+    'M04-04.q18': lambda a: 1 - F(2, a + 1),
+    'M04-04.q20': lambda a: repeat(1, 3, lambda x: x*a),
+    'M04-04.q21': lambda a: (1 - a)*(1 - a) + 2*a*(1 - a),
+    'M04-04.q23': lambda a: 1 - F(a, 20 + a),
+    'M04-04.q25': lambda a: 1000*(F(6,10)*F(a,100) + F(4,10)*F(5,100)),
+    'M04-04.q26': lambda a: 1 - F(a, 12 + a),
+    'M04-04.q29': lambda a: 1 - F(a, 24 + a),
+    'M04-05.q02': lambda a: line_root(lambda x: F(6, 10) + a + x - 1),
+    'M04-05.q03': lambda a: len(list(itertools.product('HT', repeat=int(a)))),
+    'M04-05.q11': lambda a: 1 - F(a - 3, a),
+    'M04-05.q13': lambda a: F(sum(1 for t in itertools.product([0, 1], repeat=3) if sum(t) == a), 8),
+    'M04-05.q14': lambda a: 1 - a*a - (1 - a)*(1 - a),
+    'M04-05.q15': lambda a: repeat(1, 4, lambda x: x*(1 - a)),
+    'M04-05.q17': lambda a: 1 - a - (F(2, 10) - a),
+    'M04-05.q18': lambda a: line_root(lambda x: a + x - F(9, 10)),
+    'M04-05.q20': lambda a: 1 - sum(math.exp(-a)*float(a)**k/math.factorial(k) for k in range(1, 60)),
+    'M04-05.q23': lambda a: line_root(lambda h: a*h - 1),
+    'M04-05.q24': lambda a: line_root(lambda z: 100 + 2*z - a),
+    'M04-05.q26': lambda a: repeat(20, 2, lambda x: x + a),
+    'M04-05.q27': lambda a: F(100 - 2*(50 - a) - a),
+    'M04-05.q28': lambda a: F(a*7, 7),
+    'M04-06.q02': lambda a: sum(k*p for k, p in enumerate([F(1, 2), a, F(1, 2) - a])),
+    'M04-06.q04': lambda a: (F(a)**2 + F(-a)**2 + 0)/3,
+    'M04-06.q07': lambda a: F(2*a, 10),
+    'M04-06.q08': lambda a: (3*(a - 1) + 2 + 3*(a + 1) + 2)/2,
+    'M04-06.q09': lambda a: sum([20, 30, a]),
+    'M04-06.q10': lambda a: sum(F(a, 100) for _ in range(200)),
+    'M04-06.q12': lambda a: 1/F(1, a),
+    'M04-06.q15': lambda a: next(k for k in range(1, 99) if k*k == a),
+    'M04-06.q16': lambda a: line_root(lambda v: 9 + v - a),
+    'M04-06.q17': lambda a: repeat(0, 3, lambda x: x + a),
+    'M04-06.q19': lambda a: math.hypot(3, a),
+    'M04-06.q23': lambda a: math.sqrt(sum((12/float(a))**2 for _ in range(int(a)))),
+    'M04-06.q25': lambda a: 8 + F(0 + 1 + 2 + 3 + a - 8, 5),
+    'M04-06.q27': lambda a: line_root(lambda v: 4*v - a),
+    'M04-06.q29': lambda a: math.sqrt(100*(float(a)/100)**2),
+    'M04-04.q31': lambda a: F(math.comb(int(12 - a), 3), math.comb(12, 3)),
+    'M04-04.q32': lambda a: (a*1000*F(2, 100) + (1 - a)*1000*F(6, 100))/1000,
+    'M04-04.q33': lambda a: 1 - (1 - a)*F(1, 10)/(a*F(9, 10) + (1 - a)*F(1, 10)),
+    'M04-04.q34': lambda a: sum(1 for _ in itertools.combinations(range(int(a)), 2)),
+    'M04-04.q35': lambda a: sum(F(5, 6)**k*F(1, 6) for k in range(int(a))),
+    'M04-04.q36': lambda a: line_root(lambda x: F(1, 2) + a - x - F(8, 10)),
+    'M04-04.q38': lambda a: line_root(lambda x: x*a - F(12, 100)),
+    'M04-04.q39': lambda a: F(95, 100)*(a*a + 2*a*(1 - a)),
+    'M04-04.q42': lambda a: 1 - F(7, 10)/(F(3, 10)*a + F(7, 10)),
+    'M04-04.q43': lambda a: line_root(lambda x: x*a - (1 - x)*F(2, 10)),
+    'M04-04.q45': lambda a: F(math.comb(int(20 - a), 4) + a*math.comb(int(20 - a), 3), math.comb(20, 4)),
+    'M04-04.q46': lambda a: 1/(1 + F(98, 2)*(F(4, 100)/a)**2),
+    'M04-04.q47': lambda a: F(math.factorial(int(a) - 2), math.factorial(int(a))),
+    'M04-04.q48': lambda a: integral(lambda x: float(a) - x, 0, float(a)),
+    'M04-04.q50': lambda a: sum(((1 - float(a))*0.5)**k*float(a) for k in range(300)),
+    'M04-04.q51': lambda a: sum(F(1)*math.prod(a if t else 1 - a for t in w) for w in itertools.product([1, 0], repeat=4) if (w[0] and w[1]) or (w[2] and w[3])),
+    'M04-04.q52': lambda a: 1 - (F(2, 10) + a)/(F(5, 10) + a),
+    'M04-04.q54': lambda a: 1 - (F(1, 2) + F(6, 10))/(F(1, 2) + F(6, 10) + F(2, 10)*a),
+    'M04-04.q55': lambda a: F(6*a, 1)/(6*a + 1),
+    'M04-04.q58': lambda a: 100*(1 - F(a, a + 30)),
+    'M04-04.q60': lambda a: -100*math.expm1(-sum(range(int(a)))/365),
+    'M04-04.q62': lambda a: 1 - F(99, 100)*sum(math.prod(1 - a if t else a for t in w) for w in itertools.product([1, 0], repeat=3) if sum(w) >= 2),
+    'M04-04.q66': lambda a: 50*(1 - F(a, 10)),
+    'M04-04.q68': lambda a: math.exp(a*math.log1p(-0.001)),
+    'M04-05.q31': lambda a: math.comb(10**7, 2)*(float(a)/10**7)**2*math.exp((10**7 - 2)*math.log1p(-float(a)/10**7)),
+    'M04-05.q32': lambda a: sum(math.prod(a if t else 1 - a for t in w) for w in itertools.product([1, 0], repeat=5) if sum(w) <= 1),
+    'M04-05.q33': lambda a: 100*tail(a),
+    'M04-05.q34': lambda a: F(5, 6)**(int(a) - 1) - F(5, 6)**int(a),
+    'M04-05.q35': lambda a: (1 - float(a)/2/10**8)**(10**8),
+    'M04-05.q37': lambda a: F(1, sum(range(int(a) + 1))),
+    'M04-05.q38': lambda a: F(sum(1 for i in range(1, 7) for j in range(1, 7) if max(i, j) == a), 36),
+    'M04-05.q40': lambda a: F(1, 2)/(F(a)**2/2),
+    'M04-05.q41': lambda a: integral(lambda x: math.exp(-x/float(a))/float(a), 100, 100 + 30*float(a)),
+    'M04-05.q42': lambda a: 25 + 0.2*search(lambda z: 1 - tail(z), math.erfc(-float(a)/math.sqrt(2))/2, -4, 4),
+    'M04-05.q44': lambda a: sum(math.exp(-float(a)/30)*(float(a)/30)**k/math.factorial(k) for k in range(3, 60)),
+    'M04-05.q45': lambda a: 1/integral(lambda x: x*(float(a) - x), 0, float(a)),
+    'M04-05.q46': lambda a: math.exp(-float(a)/2)**4,
+    'M04-05.q47': lambda a: sum(math.comb(102, k)*float(1 - a)**k*float(a)**(102 - k) for k in range(2, 103)),
+    'M04-05.q49': lambda a: F(sum(math.comb(10, k)*3**(10 - k) for k in range(int(a), 11)), 4**10),
+    'M04-05.q50': lambda a: 1 - F(3, 10)/(F(3, 10) + a),
+    'M04-05.q52': lambda a: float(a)*search(lambda z: 1 - tail(z), 1 - 0.0227501, 0, 5),
+    'M04-05.q53': lambda a: integral(lambda t: 2*t/float(a)**2*math.exp(-(t/float(a))**2), 1, 2)/math.exp(-1/float(a)**2),
+    'M04-05.q54': lambda a: next(F(k, 200) for k in range(1, 201) if F(k, 100)**2 == a),
+    'M04-05.q57': lambda a: (a - 10)/F(5, 2),
+    'M04-05.q60': lambda a: 100*sum((1 - 1/float(a))**k/float(a) for k in range(50)),
+    'M04-05.q62': lambda a: 100*F(math.isqrt(int(a)), a),
+    'M04-05.q65': lambda a: F(200*8760, 10**6)*a,
+    'M04-05.q67': lambda a: 100*(tail((40 - a)/10) + tail(a/10)),
+    'M04-06.q31': lambda a: sum(k*p for k, p in [(0, F(4, 10)), (1, F(3, 10)), (2, a), (5, F(3, 10) - a)]),
+    'M04-06.q32': lambda a: (lambda m: math.sqrt(sum(p*(x - m)**2 for x, p in [(-a, F(4, 10)), (0, F(4, 10)), (4, F(2, 10))])))(sum(p*x for x, p in [(-a, F(4, 10)), (4, F(2, 10))])),
+    'M04-06.q33': lambda a: math.sqrt(a*1200**2)/a,
+    'M04-06.q34': lambda a: F(1, 2)*40*a + F(3, 10)*40*(a + 1),
+    'M04-06.q35': lambda a: integral(lambda x: 2*x*x/float(a)**2, 0, float(a)),
+    'M04-06.q36': lambda a: F(100*a - 200 - 100, 100),
+    'M04-06.q38': lambda a: math.sqrt(sum(a*(1 - a)**2 + (1 - a)*a**2 for _ in range(100))),
+    'M04-06.q39': lambda a: math.sqrt(integral(lambda x: (x - float(a)/2)**2/float(a), 0, float(a))),
+    'M04-06.q40': lambda a: math.hypot(5, a),
+    'M04-06.q42': lambda a: 100/math.sqrt(sum(float(a)**2 for _ in range(12))),
+    'M04-06.q43': lambda a: (lambda V: math.sqrt(sum((x - sum(V)/5)**2 for x in V)/4))([4, 6, 8, 6, a]),
+    'M04-06.q45': lambda a: sum(F(6, 6 - k) for k in range(int(a), 6)),
+    'M04-06.q46': lambda a: math.sqrt((lambda c: 9*(1 - c**2) + (3*c - 4)**2)(float(a)/12)),
+    'M04-06.q47': lambda a: sum(10*(1 - math.exp(-float(a)))**k for k in range(400)),
+    'M04-06.q48': lambda a: 100*integral(lambda x: math.exp(-x), 0, float(a)),
+    'M04-06.q50': lambda a: F(sum(k*k for k in range(1, int(a) + 1)), int(a)) - F(sum(range(1, int(a) + 1)), int(a))**2,
+    'M04-06.q51': lambda a: ((10 + a)**2 - (10 - a)**2)/2,
+    'M04-06.q52': lambda a: math.sqrt((float(a)/2 - float(a)/4)**2 + (float(a)/2*math.sqrt(0.75))**2),
+    'M04-06.q53': lambda a: 100*math.sqrt(float(a)*25)/(100*float(a)),
+    'M04-06.q54': lambda a: 100*(1 - tail(math.sqrt(a)/6)),
+    'M04-06.q55': lambda a: F(196, 100)**2*F(1, 4)/a**2,
+    'M04-06.q58': lambda a: math.sqrt(sum(0.01 for _ in range(int(a)))),
+    'M04-06.q61': lambda a: (1 - a)*1000 + a*6000,
+    'M04-06.q64': lambda a: (lambda w: math.sqrt(w**2 + (1 - w)**2*float(a)**2))(float(a)**2/(1 + float(a)**2)),
+    'M04-06.q67': lambda a: search(lambda n: -4/math.sqrt(n), -float(a), 0.5, 1000),
+    'M04-06.q68': lambda a: 100*(1 - math.sqrt(1 - (float(a) - 1)/99)),
 }
 # ---- Harder tier. General methods instead of the short formulas: eigenvalues of the
 # full stress tensor, a numeric search, and rotation of a cut.
@@ -4168,10 +4292,10 @@ def exponents(text):
     return tuple(out.values())
 
 def compute(expression, values):
-    if not re.fullmatch(r'(?:sqrt|ln|exp|sin|cos|tan|atan|pi|[\d.a-d+\-*/^() ])+', expression):
+    if not re.fullmatch(r'(?:sqrt|normal|ln|exp|sin|cos|tan|atan|pi|[\d.a-d+\-*/^() ])+', expression):
         raise ValueError(expression)
     code = re.sub(r'(\d+(?:\.\d+)?)', r"F('\1')", expression).replace('^', '**')
-    return eval(code, {'__builtins__': {}, 'F': F, 'sqrt': math.sqrt, 'pi': math.pi, 'ln': math.log, 'exp': math.exp, 'atan': lambda x: math.degrees(math.atan(x)), **{n: (lambda x, f=getattr(math, n): f(math.radians(x))) for n in ('sin', 'cos', 'tan')}}, values)
+    return eval(code, {'__builtins__': {}, 'F': F, 'sqrt': math.sqrt, 'pi': math.pi, 'ln': math.log, 'exp': math.exp, 'normal': lambda z: math.erfc(-z/math.sqrt(2))/2, 'atan': lambda x: math.degrees(math.atan(x)), **{n: (lambda x, f=getattr(math, n): f(math.radians(x))) for n in ('sin', 'cos', 'tan')}}, values)
 
 def combinations(q):
     names = list(q['vars'])
@@ -4226,7 +4350,7 @@ class QuestionBanks(unittest.TestCase):
                 if q.get('level', 1) > 1:
                     self.assertTrue(math.isclose(found, again, rel_tol=1e-6), (qid, values, found, again))
                 else:
-                    self.assertEqual(found, again, (qid, values))
+                    self.assertTrue(math.isclose(found, again, rel_tol=1e-12), (qid, values, found, again))
 
     def test_wrong_choices_are_distinct_and_wrong(self):
         for q in QUESTIONS:
