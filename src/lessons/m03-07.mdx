@@ -1,0 +1,80 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Which way is uphill?
+
+You stand on a hill in the fog. You know the slope along x and the slope along y. In which direction is the climb steepest? Put the two slopes into a vector:
+
+<Math tex={String.raw`\nabla f=\left(\frac{\partial f}{\partial x},\;\frac{\partial f}{\partial y}\right)`} display={true}/>
+
+This is the **gradient**. We say “grad f” or “nabla f”. It has two useful properties:
+
+- It points in the direction of the **steepest rise**.
+- Its length is the slope in this direction.
+
+<Ask id="M03-07.q01" />
+
+**Why?** The last lesson gave Δf ≈ (∂f/∂x)Δx + (∂f/∂y)Δy. This is the dot product of the gradient with your step. A dot product is largest when both arrows point the same way. It is zero when they are at a right angle. So a step at a right angle to the gradient changes nothing: you walk along a contour line. The gradient always crosses the contour lines at a right angle.
+
+<Ask id="M03-07.q02" />
+
+**Why engineers need it:** nature often runs downhill. Heat flows against the temperature gradient, from hot to cold. A pressure gradient pushes a fluid from high to low pressure.
+
+### What is a vector field?
+
+Look at the wind on a weather map. Every place has an arrow. A rule that gives a vector for every point is a **vector field**. The velocity of water in a river is one. The gradient is another one.
+
+Two questions about a flow field are so useful that they have their own names.
+
+### Does more come out than goes in?
+
+Draw a tiny box in the flow. The **divergence** compares what leaves with what enters, per volume:
+
+<Math tex={String.raw`\nabla\cdot\vec v=\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}`} display={true}/>
+
+Here u and v are the velocities along x and y. If u grows along x, more leaves on the right than enters on the left.
+
+- Positive: the fluid spreads out, like a gas that is heated.
+- Negative: it comes together.
+- Zero: what goes in comes out. Water behaves like this, since you can hardly press it together.
+
+<Ask id="M03-07.q03" />
+
+### Does it spin?
+
+Put a tiny paddle wheel into the flow. Does it turn? The **curl** answers this. In a plane it is one number:
+
+<Math tex={String.raw`\nabla\times\vec v=\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}`} display={true}/>
+
+Positive means counter-clockwise. The wheel turns with **half** of this value.
+
+<Ask id="M03-07.q04" />
+
+Change the flow and watch the box and the wheel.
+
+<Explore id="M03-07" />
+
+**A surprise:** the flow does not need to go in circles. Near a river bank, the water moves straight ahead, but slower close to the bank. One side of the wheel is pushed harder, so it turns. A curved path does not prove spin, and a straight path does not prove its absence.
+
+### How do they fit together?
+
+<Math tex={String.raw`\begin{array}{lll}\text{gradient}&\text{number field}\to\text{vector}&\text{where is uphill?}\\\text{divergence}&\text{vector field}\to\text{number}&\text{does it spread?}\\\text{curl}&\text{vector field}\to\text{vector}&\text{does it spin?}\end{array}`} display={true}/>
+
+In space, add a third part ∂w/∂z to the divergence. The curl then becomes a vector along the axis of the spin.
+
+A field of gradients never spins: ∂/∂x of ∂f/∂y equals ∂/∂y of ∂f/∂x, so the difference is zero. You cannot walk in a circle and always go uphill.
+
+<Ask id="M03-07.q05" />
+
+### Worked engineering example
+
+A water flow in a plane has u = 2x and v = −2y (in m/s, with x and y in metres). It hits a wall at y = 0. Is it a possible flow of water? Does it spin? Where does a particle at (1, 0.5) go?
+
+1. **Divergence:** ∂u/∂x + ∂v/∂y = 2 − 2 = 0. Nothing piles up. It is possible.
+2. **Curl:** ∂v/∂x − ∂u/∂y = 0 − 0 = 0. It does not spin.
+3. **Velocity at (1, 0.5):** u = 2 m/s and v = −1 m/s. The particle moves to the right and towards the wall, with √5 ≈ 2.24 m/s.
+
+**Check with a picture:** this is a jet that hits a wall and turns aside. What it loses in the direction of the wall, it gains along the wall. ✓ Directly at the wall, v is zero, so no water goes through.
+
+For more, read OpenStax Calculus Volume 3, [§4.6 on the gradient](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient) and [§6.5 on divergence and curl](https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl).

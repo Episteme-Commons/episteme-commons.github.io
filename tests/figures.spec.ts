@@ -48,7 +48,12 @@ const figures=[
  ['e04-11','6','16','a quarter of the outlet flow is water'],
  ['e04-12','10','40','the area gets thinner'],
  ['e04-13','-20','10','as in an air conditioner'],
- ['e04-14','26','12','Below the dew point']
+ ['e04-14','26','12','Below the dew point'],
+ ['m03-06','-3','0','not the summit'],
+ ['m03-07','30','90','turns like a solid wheel'],
+ ['e05-01','0.5','0.1','the friction is large'],
+ ['e05-02','1','6','the pressure is almost even'],
+ ['e05-03','0.3','1','with 8 times g']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

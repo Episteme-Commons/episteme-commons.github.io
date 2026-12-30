@@ -1,0 +1,78 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What makes a fluid a fluid?
+
+Push sideways on the top of a rubber block. It leans over and then stops. Do the same with honey between two plates: it keeps moving for as long as you push.
+
+A **fluid** cannot hold a sideways load (a shear stress) at rest. It flows, however small the load is. Liquids and gases are both fluids. A liquid keeps its volume and has a surface. A gas fills all the space it gets.
+
+<Ask id="E05-01.q01" />
+
+### Can we forget the molecules?
+
+Water and air consist of molecules with gaps between them. Yet we talk of “the density at a point”. How can this work?
+
+Take a tiny cube of air with sides of a thousandth of a millimetre. It still holds about 25 million molecules. Their average hardly changes from one moment to the next. So we treat the fluid as a smooth substance without gaps. This is the **continuum model**.
+
+It fails when the space is as small as the distance a molecule flies between two hits, called the mean free path. In normal air this is less than a ten-thousandth of a millimetre. The ratio is the **Knudsen number**:
+
+<Math tex={String.raw`Kn=\frac{\text{mean free path}}{\text{size of the flow}}`} display={true}/>
+
+Below about 0.01 the model works well. It fails for satellites in very thin air and in some tiny channels.
+
+<Ask id="E05-01.q02" />
+
+### Why is honey harder to stir than water?
+
+Place a fluid between two plates and pull the upper one. The fluid that touches a plate **sticks** to it. This is the **no-slip condition**. So the lowest layer rests and the highest one moves with the plate. The layers in between slide over each other and rub.
+
+<Math tex={String.raw`\tau=\mu\,\frac{\mathrm du}{\mathrm dy}`} display={true}/>
+
+- τ is the shear stress in Pa.
+- du/dy says how fast the velocity changes across the layers, in 1/s.
+- μ is the **viscosity** in Pa·s. It is the inner friction of the fluid.
+
+Fluids that follow this law are **Newtonian**: water, air, oil. Paint, blood and ketchup do not follow it.
+
+<Ask id="E05-01.q03" />
+
+<Explore id="E05-01" />
+
+Some values at 20 °C: air 0.000018, water 0.001, glycerine 1.5 Pa·s.
+
+**What does heat do?** Hot oil runs more easily, because its molecules hold on to each other less. Hot **gas** is more viscous! In a gas, molecules jump between the layers and carry their speed with them. In a hotter gas they do this more often.
+
+If you divide by the density, you get the **kinematic viscosity** ν = μ/ρ in m²/s. It says how fast motion spreads sideways into the fluid.
+
+<Ask id="E05-01.q04" />
+
+### What else do engineers need?
+
+**Bulk modulus K** says how hard it is to squeeze a fluid: Δp = K × (share of the volume lost). For water K is about 2.2 GPa. At a pressure of 22 MPa, water loses only 1% of its volume. So we often call liquids **incompressible**.
+
+**Surface tension σ** pulls a surface together like a thin skin. It makes drops round and lets water climb up in thin tubes. A drop of radius R has a higher pressure inside:
+
+<Math tex={String.raw`\Delta p=\frac{2\sigma}{R}`} display={true}/>
+
+**Vapour pressure:** if the pressure in a liquid falls below it, bubbles form, even in cold water. Then they collapse with a bang and damage pumps and ship propellers. This is **cavitation**.
+
+<Ask id="E05-01.q05" />
+
+### Worked engineering example
+
+A shaft with a diameter of 60 mm turns at 1500 turns per minute in a bearing of 80 mm length. The gap is 0.05 mm and is full of oil with μ = 0.03 Pa·s. How much power is lost?
+
+1. **Speed of the surface:** u = π × 0.06 × 1500/60 = 4.71 m/s.
+2. **Change of speed across the gap:** du/dy = 4.71/0.000 05 = 94 200 1/s.
+3. **Shear stress:** τ = 0.03 × 94 200 = 2830 Pa.
+4. **Area:** π × 0.06 × 0.08 = 0.0151 m².
+5. **Friction force:** 2830 × 0.0151 = 42.6 N.
+6. **Power:** 42.6 × 4.71 = **201 W**.
+
+**What happens to it?** It heats the oil. Then the viscosity falls, and with it the loss. The bearing finds its own temperature. But if the oil gets too thin, the metal parts touch. This is why the right oil matters.
+
+**Why can we treat the gap as flat?** It is a thousand times smaller than the diameter. ✓
+
+For more, read OpenStax University Physics, [§14.9 on viscosity](https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.09%3A_Viscosity_and_Turbulence), or the [class notes on fluid properties](https://user.engineering.uiowa.edu/~me_160/2022/Lecture_notes/Chapter1/Chapter1.pdf) by Fred Stern.

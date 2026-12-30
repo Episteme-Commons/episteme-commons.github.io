@@ -809,6 +809,78 @@
       "locator": "Chapter 10b, The psychrometric chart",
       "url": "https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter10b.html",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calc3-partial",
+      "author": "OpenStax",
+      "title": "Calculus Volume 3",
+      "locator": "Chapter 4, key concepts",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/4-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calc3-gradient",
+      "author": "OpenStax",
+      "title": "Calculus Volume 3",
+      "locator": "§4.6",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calc3-divergence",
+      "author": "OpenStax",
+      "title": "Calculus Volume 3",
+      "locator": "§6.5",
+      "url": "https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-viscosity",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "§14.9, Viscosity and Turbulence",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_(OpenStax)/Book%3A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_(OpenStax)/14%3A_Fluid_Mechanics/14.09%3A_Viscosity_and_Turbulence",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "stern-properties",
+      "author": "F. Stern",
+      "title": "ME:5160 Intermediate Mechanics of Fluids, class notes",
+      "locator": "Chapter 1, Introduction",
+      "url": "https://user.engineering.uiowa.edu/~me_160/2022/Lecture_notes/Chapter1/Chapter1.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "cimbala-plane",
+      "author": "J. M. Cimbala",
+      "title": "M E 320 Fluid Mechanics, handouts",
+      "locator": "Hydrostatic force on plane surfaces",
+      "url": "https://me.psu.edu/cimbala/me320web_Spring_2015/pdf/Hydrostatic_force_on_plane_surfaces.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "techet-stability",
+      "author": "A. H. Techet",
+      "title": "Hydrodynamics for Ocean Engineers (MIT 13.012)",
+      "locator": "Reading 3, Archimedes’s Principle and Static Stability",
+      "url": "https://web.mit.edu/13.012/www/handouts/2003/Reading3.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "cimbala-flows",
+      "author": "J. M. Cimbala",
+      "title": "Introductory fluid mechanics, learning modules",
+      "locator": "Descriptions of Fluid Flows",
+      "url": "https://www.me.psu.edu/cimbala/Learning/Fluid/Introductory/descriptions_of_fluid_flows.htm",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "iowa-kinematics",
+      "author": "University of Iowa",
+      "title": "Fluids laboratory lecture notes",
+      "locator": "Chapter 4, Section 1",
+      "url": "https://user.engineering.uiowa.edu/~fluids/archive/lecture_notes/Chapter_4_Sec1/Chap_4_Sec1_2005.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -2933,6 +3005,219 @@
       "definition": "The temperature at which cooled moist air starts to lose water.",
       "source_ids": [
         "urieli-chart"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "multivariable.function",
+      "title": "Function of several variables",
+      "lesson_id": "M03-06",
+      "definition": "A rule that gives one value for each set of several inputs.",
+      "source_ids": [
+        "calc3-partial"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "multivariable.contour",
+      "title": "Contour line",
+      "lesson_id": "M03-06",
+      "definition": "A line on which a function has the same value everywhere.",
+      "source_ids": [
+        "calc3-partial"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "multivariable.partial",
+      "title": "Partial derivative",
+      "lesson_id": "M03-06",
+      "definition": "The rate of change with one variable while the others stay fixed.",
+      "source_ids": [
+        "calc3-partial"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "multivariable.total-differential",
+      "title": "Total differential",
+      "lesson_id": "M03-06",
+      "definition": "The estimated change of a function: the sum of the effects of small changes of all variables.",
+      "source_ids": [
+        "calc3-partial"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "field.gradient",
+      "title": "Gradient",
+      "lesson_id": "M03-07",
+      "definition": "The vector of partial derivatives. It points in the direction of the steepest rise.",
+      "source_ids": [
+        "calc3-gradient"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "field.vector-field",
+      "title": "Vector field",
+      "lesson_id": "M03-07",
+      "definition": "A rule that gives a vector for every point.",
+      "source_ids": [
+        "calc3-divergence"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "field.divergence",
+      "title": "Divergence",
+      "lesson_id": "M03-07",
+      "definition": "The net outflow per volume at a point of a vector field.",
+      "source_ids": [
+        "calc3-divergence"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "field.curl",
+      "title": "Curl",
+      "lesson_id": "M03-07",
+      "definition": "The local spin of a vector field. For a velocity it is twice the turning rate.",
+      "source_ids": [
+        "calc3-divergence",
+        "iowa-kinematics"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.fluid",
+      "title": "Fluid",
+      "lesson_id": "E05-01",
+      "definition": "A substance that flows under any shear stress, however small.",
+      "source_ids": [
+        "stern-properties"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.continuum",
+      "title": "Continuum model",
+      "lesson_id": "E05-01",
+      "definition": "The model that treats matter as smooth and without gaps.",
+      "source_ids": [
+        "stern-properties"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.no-slip",
+      "title": "No-slip condition",
+      "lesson_id": "E05-01",
+      "definition": "The fluid that touches a wall moves with the wall.",
+      "source_ids": [
+        "stern-properties"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.viscosity",
+      "title": "Viscosity",
+      "lesson_id": "E05-01",
+      "definition": "The shear stress divided by the rate of change of the velocity across the layers.",
+      "source_ids": [
+        "physics-viscosity",
+        "stern-properties"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.surface-tension",
+      "title": "Surface tension",
+      "lesson_id": "E05-01",
+      "definition": "The force per length that pulls the surface of a liquid together.",
+      "source_ids": [
+        "stern-properties"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.cavitation",
+      "title": "Cavitation",
+      "lesson_id": "E05-01",
+      "definition": "Bubbles of vapour that form in a liquid where the pressure falls below the vapour pressure.",
+      "source_ids": [
+        "stern-properties"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.manometer",
+      "title": "Manometer",
+      "lesson_id": "E05-02",
+      "definition": "A tube with liquid whose level difference shows a pressure.",
+      "source_ids": [
+        "cimbala-plane"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.centre-of-pressure",
+      "title": "Centre of pressure",
+      "lesson_id": "E05-02",
+      "definition": "The point of a plate at which the total pressure force acts.",
+      "source_ids": [
+        "cimbala-plane"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "fluid.metacentre",
+      "title": "Metacentre",
+      "lesson_id": "E05-02",
+      "definition": "The point where the buoyancy line of a leaning ship crosses its middle line. Above the centre of gravity, the ship is stable.",
+      "source_ids": [
+        "techet-stability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "flow.eulerian",
+      "title": "Eulerian and Lagrangian view",
+      "lesson_id": "E05-03",
+      "definition": "Two ways to describe a flow: at fixed places, or following one particle.",
+      "source_ids": [
+        "cimbala-flows",
+        "iowa-kinematics"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "flow.streamline",
+      "title": "Streamline",
+      "lesson_id": "E05-03",
+      "definition": "A line that runs along the velocity at every point at one moment.",
+      "source_ids": [
+        "cimbala-flows"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "flow.material-derivative",
+      "title": "Material derivative",
+      "lesson_id": "E05-03",
+      "definition": "The rate of change that a moving particle feels: local part plus convective part.",
+      "source_ids": [
+        "iowa-kinematics"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "flow.vorticity",
+      "title": "Vorticity",
+      "lesson_id": "E05-03",
+      "definition": "The curl of the velocity, twice the turning rate of a small piece of fluid.",
+      "source_ids": [
+        "iowa-kinematics"
       ],
       "scientific_status": "draft"
     }
@@ -6716,6 +7001,326 @@
       "conditions": "Cooling at constant pressure.",
       "source_ids": [
         "urieli-chart"
+      ]
+    },
+    {
+      "id": "edge.326",
+      "from": "function.mapping",
+      "to": "multivariable.function",
+      "type": "prerequisite_for",
+      "reason": "It is a function with more than one input.",
+      "conditions": "One value per set of inputs.",
+      "source_ids": [
+        "calc3-partial"
+      ]
+    },
+    {
+      "id": "edge.327",
+      "from": "multivariable.function",
+      "to": "multivariable.contour",
+      "type": "prerequisite_for",
+      "reason": "A contour line joins points with the same value.",
+      "conditions": "Two inputs.",
+      "source_ids": [
+        "calc3-partial"
+      ]
+    },
+    {
+      "id": "edge.328",
+      "from": "derivative.derivative",
+      "to": "multivariable.partial",
+      "type": "prerequisite_for",
+      "reason": "It is an ordinary derivative with the other variables fixed.",
+      "conditions": "The limit exists.",
+      "source_ids": [
+        "calc3-partial"
+      ]
+    },
+    {
+      "id": "edge.329",
+      "from": "multivariable.function",
+      "to": "multivariable.partial",
+      "type": "prerequisite_for",
+      "reason": "It belongs to one variable of the function.",
+      "conditions": "Other variables fixed.",
+      "source_ids": [
+        "calc3-partial"
+      ]
+    },
+    {
+      "id": "edge.330",
+      "from": "multivariable.partial",
+      "to": "multivariable.total-differential",
+      "type": "prerequisite_for",
+      "reason": "It adds up the effects of all variables.",
+      "conditions": "Small changes, smooth function.",
+      "source_ids": [
+        "calc3-partial"
+      ]
+    },
+    {
+      "id": "edge.331",
+      "from": "derivative.linear-estimate",
+      "to": "multivariable.total-differential",
+      "type": "prerequisite_for",
+      "reason": "It extends the estimate with a tangent line to a tangent plane.",
+      "conditions": "Small changes.",
+      "source_ids": [
+        "calc3-partial"
+      ]
+    },
+    {
+      "id": "edge.332",
+      "from": "multivariable.partial",
+      "to": "field.gradient",
+      "type": "prerequisite_for",
+      "reason": "The partial derivatives are its components.",
+      "conditions": "Smooth function.",
+      "source_ids": [
+        "calc3-gradient"
+      ]
+    },
+    {
+      "id": "edge.333",
+      "from": "vector.dot-product",
+      "to": "field.gradient",
+      "type": "prerequisite_for",
+      "reason": "The slope in a direction is the dot product of the gradient with this direction.",
+      "conditions": "Direction with length 1.",
+      "source_ids": [
+        "calc3-gradient"
+      ]
+    },
+    {
+      "id": "edge.334",
+      "from": "multivariable.contour",
+      "to": "field.gradient",
+      "type": "relates_to",
+      "reason": "The gradient crosses contour lines at a right angle.",
+      "conditions": "Gradient not zero.",
+      "source_ids": [
+        "calc3-gradient"
+      ]
+    },
+    {
+      "id": "edge.335",
+      "from": "vector.vector",
+      "to": "field.vector-field",
+      "type": "prerequisite_for",
+      "reason": "It has a vector at each point.",
+      "conditions": "None beyond the definition.",
+      "source_ids": [
+        "calc3-divergence"
+      ]
+    },
+    {
+      "id": "edge.336",
+      "from": "multivariable.partial",
+      "to": "field.divergence",
+      "type": "prerequisite_for",
+      "reason": "It is a sum of partial derivatives.",
+      "conditions": "Smooth field.",
+      "source_ids": [
+        "calc3-divergence"
+      ]
+    },
+    {
+      "id": "edge.337",
+      "from": "field.vector-field",
+      "to": "field.divergence",
+      "type": "prerequisite_for",
+      "reason": "It gives a number for each point of the field.",
+      "conditions": "Smooth field.",
+      "source_ids": [
+        "calc3-divergence"
+      ]
+    },
+    {
+      "id": "edge.338",
+      "from": "field.vector-field",
+      "to": "field.curl",
+      "type": "prerequisite_for",
+      "reason": "It gives the spin at each point of the field.",
+      "conditions": "Smooth field.",
+      "source_ids": [
+        "calc3-divergence"
+      ]
+    },
+    {
+      "id": "edge.339",
+      "from": "field.divergence",
+      "to": "field.curl",
+      "type": "distinguishes_from",
+      "reason": "One measures spreading, the other one spin.",
+      "conditions": "Same field.",
+      "source_ids": [
+        "calc3-divergence"
+      ]
+    },
+    {
+      "id": "edge.340",
+      "from": "fluid.pressure",
+      "to": "fluid.fluid",
+      "type": "relates_to",
+      "reason": "At rest, a fluid carries only pressure and no shear stress.",
+      "conditions": "Fluid at rest.",
+      "source_ids": [
+        "stern-properties"
+      ]
+    },
+    {
+      "id": "edge.341",
+      "from": "matter.density",
+      "to": "fluid.continuum",
+      "type": "relates_to",
+      "reason": "The model makes density a value at a point.",
+      "conditions": "Many molecules in a tiny volume.",
+      "source_ids": [
+        "stern-properties"
+      ]
+    },
+    {
+      "id": "edge.342",
+      "from": "derivative.derivative",
+      "to": "fluid.viscosity",
+      "type": "prerequisite_for",
+      "reason": "The law uses the rate of change of the velocity across the layers.",
+      "conditions": "Newtonian fluid.",
+      "source_ids": [
+        "physics-viscosity"
+      ]
+    },
+    {
+      "id": "edge.343",
+      "from": "fluid.fluid",
+      "to": "fluid.viscosity",
+      "type": "prerequisite_for",
+      "reason": "Viscosity is the inner friction of a fluid.",
+      "conditions": "The fluid is being sheared.",
+      "source_ids": [
+        "physics-viscosity",
+        "stern-properties"
+      ]
+    },
+    {
+      "id": "edge.344",
+      "from": "fluid.no-slip",
+      "to": "fluid.viscosity",
+      "type": "relates_to",
+      "reason": "Because the fluid sticks to walls, its layers slide over each other.",
+      "conditions": "Continuum model holds.",
+      "source_ids": [
+        "stern-properties"
+      ]
+    },
+    {
+      "id": "edge.345",
+      "from": "phase.saturation",
+      "to": "fluid.cavitation",
+      "type": "relates_to",
+      "reason": "The vapour pressure is the saturation pressure at the temperature of the liquid.",
+      "conditions": "Pure liquid.",
+      "source_ids": [
+        "stern-properties"
+      ]
+    },
+    {
+      "id": "edge.346",
+      "from": "fluid.depth-pressure",
+      "to": "fluid.manometer",
+      "type": "prerequisite_for",
+      "reason": "Its level difference shows a pressure by ρgh.",
+      "conditions": "Liquid at rest.",
+      "source_ids": [
+        "cimbala-plane"
+      ]
+    },
+    {
+      "id": "edge.347",
+      "from": "fluid.depth-pressure",
+      "to": "fluid.centre-of-pressure",
+      "type": "prerequisite_for",
+      "reason": "It lies below the middle because the pressure grows with depth.",
+      "conditions": "Flat plate, liquid at rest.",
+      "source_ids": [
+        "cimbala-plane"
+      ]
+    },
+    {
+      "id": "edge.348",
+      "from": "fluid.buoyancy",
+      "to": "fluid.metacentre",
+      "type": "prerequisite_for",
+      "reason": "It is found from the line of the buoyancy force.",
+      "conditions": "Small angles.",
+      "source_ids": [
+        "techet-stability"
+      ]
+    },
+    {
+      "id": "edge.349",
+      "from": "field.vector-field",
+      "to": "flow.eulerian",
+      "type": "prerequisite_for",
+      "reason": "In the view with fixed places, the velocity is a vector field.",
+      "conditions": "Continuum model holds.",
+      "source_ids": [
+        "cimbala-flows"
+      ]
+    },
+    {
+      "id": "edge.350",
+      "from": "flow.eulerian",
+      "to": "flow.streamline",
+      "type": "prerequisite_for",
+      "reason": "It is drawn along the velocity field.",
+      "conditions": "One moment in time.",
+      "source_ids": [
+        "cimbala-flows"
+      ]
+    },
+    {
+      "id": "edge.351",
+      "from": "multivariable.total-differential",
+      "to": "flow.material-derivative",
+      "type": "prerequisite_for",
+      "reason": "It is the chain rule along the way of a particle.",
+      "conditions": "Smooth field.",
+      "source_ids": [
+        "iowa-kinematics"
+      ]
+    },
+    {
+      "id": "edge.352",
+      "from": "flow.steady",
+      "to": "flow.material-derivative",
+      "type": "relates_to",
+      "reason": "In a steady flow the local part is zero, but the convective part can remain.",
+      "conditions": "Fixed places.",
+      "source_ids": [
+        "iowa-kinematics"
+      ]
+    },
+    {
+      "id": "edge.353",
+      "from": "field.curl",
+      "to": "flow.vorticity",
+      "type": "prerequisite_for",
+      "reason": "Vorticity is the curl of the velocity.",
+      "conditions": "Velocity field.",
+      "source_ids": [
+        "iowa-kinematics"
+      ]
+    },
+    {
+      "id": "edge.354",
+      "from": "fluid.viscosity",
+      "to": "flow.vorticity",
+      "type": "relates_to",
+      "reason": "Near a wall, the sticking fluid creates vorticity.",
+      "conditions": "Viscous fluid.",
+      "source_ids": [
+        "iowa-kinematics"
       ]
     }
   ]

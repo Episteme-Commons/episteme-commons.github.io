@@ -1,0 +1,81 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Do you follow the drop or watch the place?
+
+You want to describe the traffic in a city. You can sit in one car and note its speed. Or you can stand at a crossing and note the speed of every car that passes. Both work.
+
+- **Lagrange:** follow one particle. This is what you did in dynamics.
+- **Euler:** watch fixed points. The velocity becomes a field v(x, y, z, t).
+
+In a fluid there are far too many particles to follow. So we nearly always use the second view. A sensor in a pipe does the same: it stays in place.
+
+<Ask id="E05-03.q01" />
+
+If nothing changes with time at **any fixed place**, the flow is **steady**.
+
+### How do you draw a flow?
+
+- **Streamline:** at one moment, it runs along the velocity everywhere. No fluid crosses it.
+- **Pathline:** the real way of one particle, like a photo with a long exposure.
+- **Streakline:** all particles that passed one point, like smoke from a chimney.
+
+In a steady flow, all three are the same. If the wind turns, they differ.
+
+<Ask id="E05-03.q02" />
+
+A streamline has the direction of the velocity. In a plane this means:
+
+<Math tex={String.raw`\frac{\mathrm dy}{\mathrm dx}=\frac{v}{u}`} display={true}/>
+
+### Can a steady flow speed up?
+
+Look at water in a narrowing channel. At each fixed place, the speed never changes. The flow is steady. But a drop gets faster and faster on its way! It has an acceleration, because it **moves to places with a higher speed**.
+
+Use the chain rule for several variables. For a flow along x:
+
+<Math tex={String.raw`a=\underbrace{\frac{\partial u}{\partial t}}_{\text{local}}+\underbrace{u\,\frac{\partial u}{\partial x}}_{\text{convective}}`} display={true}/>
+
+- The **local** part: the flow at this place changes with time.
+- The **convective** part: the particle moves on to another place.
+
+This sum is the **material derivative**, written Du/Dt. It works for the temperature of a particle too.
+
+<Ask id="E05-03.q03" />
+
+<Explore id="E05-03" />
+
+<Ask id="E05-03.q04" />
+
+### What can a small piece of fluid do?
+
+Watch a tiny square of fluid. Four things can happen to it:
+
+1. It **moves** along.
+2. It **swells or shrinks**. This is the divergence. For water it is zero.
+3. It **turns**. The curl, here called **vorticity**, is twice the turning rate.
+4. It **changes its shape**: it gets longer, or its right angles close.
+
+<Math tex={String.raw`\omega=\frac12\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)\qquad\dot\gamma=\frac{\partial v}{\partial x}+\frac{\partial u}{\partial y}`} display={true}/>
+
+The rate γ̇ says how fast the right angle closes. Only a change of shape causes viscous stress. A fluid that turns like a solid wheel does not rub.
+
+<Ask id="E05-03.q05" />
+
+A flow without vorticity is called **irrotational**. Away from walls, many flows come close to it. This makes them much easier to calculate.
+
+### Worked engineering example
+
+Water flows steadily through a nozzle of 0.5 m length. The speed grows evenly from 2 m/s to 10 m/s. Find the acceleration at the inlet and at the outlet.
+
+1. **Change along the way:** ∂u/∂x = (10 − 2)/0.5 = 16 1/s.
+2. **Local part:** zero, because the flow is steady.
+3. **Inlet:** a = 2 × 16 = **32 m/s²**, about 3 times g.
+4. **Outlet:** a = 10 × 16 = **160 m/s²**, about 16 times g.
+
+**Check with energy:** a·dx = d(u²/2). Over the whole length, u²/2 grows by (10² − 2²)/2 = 48 m²/s². The acceleration grows evenly from 32 to 160, so its average is 96 m/s². Times 0.5 m, this is 48 m²/s². ✓
+
+**What does it mean?** Something must push the water that hard. It is the pressure, which falls strongly along the nozzle. The next lessons use this.
+
+For more, read about [descriptions of fluid flows](https://www.me.psu.edu/cimbala/Learning/Fluid/Introductory/descriptions_of_fluid_flows.htm) by John Cimbala and [kinematics](https://en.wikibooks.org/wiki/Fluid_Mechanics/Kinematics) in the Fluid Mechanics Wikibook.

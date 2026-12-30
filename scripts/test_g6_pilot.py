@@ -8,15 +8,23 @@ class PilotTests(unittest.TestCase):
         self.lessons=self.manifest["lessons"]
     def test_complete_pilot_frozen(self):
         totals=validate(self.registry,self.atlas,self.manifest)
-        self.assertEqual((totals["core_slots"],totals["concepts"],totals["relationships"],totals["outcomes"]),(135,210,325,162))
+        self.assertEqual((totals["core_slots"],totals["concepts"],totals["relationships"],totals["outcomes"]),(135,231,354,177))
         self.assertEqual([x["id"] for x in self.lessons if x["authoring_type"]=="C"],["F00-03"])
-        self.assertEqual(len(self.lessons),54)
+        self.assertEqual(len(self.lessons),59)
         for l in self.lessons:
             self.assertEqual(l["stage"],"authored")
             self.assertEqual(l["review"]["scientific_status"],"source-checked")
             self.assertEqual(l["review"]["publication_status"],"preview")
             self.assertIsNone(l["review"]["independent_reviewer"])
             self.assertTrue((ROOT/l["content"]["explanation_ref"]).is_file())
+    def test_home_page_questions_follow_lesson_order(self):
+        # The home page pairs questions and lessons by position. Six early lessons use a shorter wording there.
+        page=(ROOT/'src/pages/index.astro').read_text()
+        listed=[l.strip().rstrip(',').strip("'") for l in page.split('const questions=[')[1].split('];')[0].strip().splitlines()]
+        reworded={'F00-01','F00-02','F00-03','M01-01','M01-02','M01-06'}
+        self.assertEqual(len(listed),len(self.lessons))
+        for lesson,question in zip(self.lessons,listed):
+            if lesson['id'] not in reworded:self.assertEqual(question,lesson['content']['motivating_question'],lesson['id'])
     def test_all_assessments_map(self):
         for l in self.lessons:
             c=l["content"]
