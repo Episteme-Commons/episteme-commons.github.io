@@ -473,6 +473,78 @@
       "locator": "Chapter 14: Combined Loads",
       "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/14:_Combined_Loads",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calculus-ode",
+      "author": "OpenStax",
+      "title": "Calculus Volume 2",
+      "locator": "Chapter 4 Key Concepts; differential equations",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/4-key-concepts",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "strength-bending",
+      "author": "J. K. Lord, A. Richardson, S. Davison and D. A. Dillard",
+      "title": "Strength of Materials",
+      "locator": "Chapter 9: Bending Loads",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/09:_Bending_Loads",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "strength-deflection",
+      "author": "J. K. Lord, A. Richardson, S. Davison and D. A. Dillard",
+      "title": "Strength of Materials",
+      "locator": "Chapter 11: Beam Deflection",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/11:_Beam_Deflection",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "strength-transformation",
+      "author": "J. K. Lord, A. Richardson, S. Davison and D. A. Dillard",
+      "title": "Strength of Materials",
+      "locator": "Chapter 12: Stress Transformation",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/12:_Stress_Transformation",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "materials-yield",
+      "author": "D. Roylance",
+      "title": "Mechanics of Materials",
+      "locator": "§6.1 Yield and Plastic Flow",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06:_Yield_and_Fracture/6.01:_Yield_and_Plastic_Flow",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "materials-fatigue",
+      "author": "D. Roylance",
+      "title": "Mechanics of Materials",
+      "locator": "§6.5 Fatigue",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06:_Yield_and_Fracture/6.05:_Fatigue",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "materials-dislocations",
+      "author": "D. Roylance",
+      "title": "Mechanics of Materials",
+      "locator": "§6.2 Dislocation Basis of Yield and Creep",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06:_Yield_and_Fracture/6.02:_Dislocation_Basis_of_Yield_and_Creep",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "materials-steels",
+      "author": "DoITPoMS, University of Cambridge",
+      "title": "TLP Library II",
+      "locator": "§8.2 Steels",
+      "url": "https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_II/8%3A_Microstructural_Examination/8.2%3A_Steels",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "materials-iron",
+      "author": "Chemistry 310, Penn State",
+      "title": "Introduction to Inorganic Chemistry",
+      "locator": "§7.4 Iron and Steel",
+      "url": "https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Book:_Introduction_to_Inorganic_Chemistry/07:_Metals_and_Alloys_-_Mechanical_Properties/7.04:_Iron_and_Steel",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -1776,6 +1848,158 @@
       "definition": "In an elastic body with small deformations, the effects of several loads add up.",
       "source_ids": [
         "strength-combined"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ode.equation",
+      "title": "Differential equation",
+      "lesson_id": "M03-08",
+      "definition": "An equation that links an unknown function with its derivatives.",
+      "source_ids": [
+        "calculus-ode"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ode.initial-value",
+      "title": "Initial value problem",
+      "lesson_id": "M03-08",
+      "definition": "A differential equation with a known starting value that picks one solution.",
+      "source_ids": [
+        "calculus-ode"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ode.separation",
+      "title": "Separation of variables",
+      "lesson_id": "M03-08",
+      "definition": "A method for y′ = f(x)g(y): bring y and x to different sides and integrate.",
+      "source_ids": [
+        "calculus-ode"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ode.steady-state",
+      "title": "Steady state",
+      "lesson_id": "M03-08",
+      "definition": "A value at which the rate of change is zero, so that the quantity stays constant.",
+      "source_ids": [
+        "calculus-ode"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "beam.bending-stress",
+      "title": "Bending stress",
+      "lesson_id": "E03-09",
+      "definition": "σ = My/I in a straight elastic beam; zero at the neutral axis and largest at the farthest edge.",
+      "source_ids": [
+        "strength-bending"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "beam.section-modulus",
+      "title": "Section modulus",
+      "lesson_id": "E03-09",
+      "definition": "The second moment of area divided by the distance to the farthest edge.",
+      "source_ids": [
+        "strength-bending"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "beam.deflection",
+      "title": "Beam deflection",
+      "lesson_id": "E03-09",
+      "definition": "The sideways movement y of a beam, with EI·y″ = M for small slopes.",
+      "source_ids": [
+        "strength-deflection"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "stress.principal",
+      "title": "Principal stresses",
+      "lesson_id": "E03-11",
+      "definition": "The largest and smallest normal stresses at a point. Their planes carry no shear stress.",
+      "source_ids": [
+        "strength-transformation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "stress.mohr-circle",
+      "title": "Mohr’s circle",
+      "lesson_id": "E03-11",
+      "definition": "A plot of normal against shear stress for all directions of a cut in a plane.",
+      "source_ids": [
+        "strength-transformation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "failure.yield-criterion",
+      "title": "Yield criterion",
+      "lesson_id": "E03-11",
+      "definition": "A rule that turns a combined stress into one number to compare with the yield stress.",
+      "source_ids": [
+        "materials-yield"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "failure.fatigue",
+      "title": "Fatigue",
+      "lesson_id": "E03-11",
+      "definition": "Failure by a growing crack after many load cycles, often below the yield stress.",
+      "source_ids": [
+        "materials-fatigue"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "material.grain",
+      "title": "Grain",
+      "lesson_id": "E03-12",
+      "definition": "One small crystal in a metal. It meets others at grain boundaries.",
+      "source_ids": [
+        "materials-dislocations"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "material.dislocation",
+      "title": "Dislocation",
+      "lesson_id": "E03-12",
+      "definition": "A line-shaped defect in a crystal. Its movement causes plastic strain.",
+      "source_ids": [
+        "materials-dislocations"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "material.strengthening",
+      "title": "Strengthening",
+      "lesson_id": "E03-12",
+      "definition": "Raising the yield stress by obstacles that hinder dislocations.",
+      "source_ids": [
+        "materials-dislocations"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "material.heat-treatment",
+      "title": "Heat treatment of steel",
+      "lesson_id": "E03-12",
+      "definition": "Heating and cooling that changes the microstructure, for example quenching and tempering.",
+      "source_ids": [
+        "materials-steels",
+        "materials-iron",
+        "materials-dislocations"
       ],
       "scientific_status": "draft"
     }
@@ -3828,6 +4052,287 @@
       "source_ids": [
         "strength-torsion",
         "strength-combined"
+      ]
+    },
+    {
+      "id": "edge.178",
+      "from": "integral.antiderivative",
+      "to": "ode.equation",
+      "type": "prerequisite_for",
+      "reason": "The simplest equation y′ = f(x) is solved by an antiderivative.",
+      "conditions": "Continuous f.",
+      "source_ids": [
+        "calculus-ftc",
+        "calculus-ode"
+      ]
+    },
+    {
+      "id": "edge.179",
+      "from": "ode.equation",
+      "to": "ode.initial-value",
+      "type": "prerequisite_for",
+      "reason": "A starting value picks one of many solutions.",
+      "conditions": "The solution must exist near the starting point.",
+      "source_ids": [
+        "calculus-ode"
+      ]
+    },
+    {
+      "id": "edge.180",
+      "from": "ode.equation",
+      "to": "ode.separation",
+      "type": "prerequisite_for",
+      "reason": "The method works for one form of equation.",
+      "conditions": "The right side is a product f(x)g(y).",
+      "source_ids": [
+        "calculus-ode"
+      ]
+    },
+    {
+      "id": "edge.181",
+      "from": "growth.logarithm",
+      "to": "ode.separation",
+      "type": "prerequisite_for",
+      "reason": "Integrating 1/y gives a logarithm.",
+      "conditions": "y is not zero.",
+      "source_ids": [
+        "algebra-logarithms",
+        "calculus-ode"
+      ]
+    },
+    {
+      "id": "edge.182",
+      "from": "growth.exponential",
+      "to": "ode.equation",
+      "type": "relates_to",
+      "reason": "Exponential functions solve y′ = ky.",
+      "conditions": "Constant k.",
+      "source_ids": [
+        "algebra-growth",
+        "calculus-ode"
+      ]
+    },
+    {
+      "id": "edge.183",
+      "from": "ode.equation",
+      "to": "ode.steady-state",
+      "type": "prerequisite_for",
+      "reason": "Setting the rate to zero gives the steady state.",
+      "conditions": "The equation does not contain time itself.",
+      "source_ids": [
+        "calculus-ode"
+      ]
+    },
+    {
+      "id": "edge.184",
+      "from": "beam.bending-moment",
+      "to": "beam.bending-stress",
+      "type": "prerequisite_for",
+      "reason": "The stresses on a cut add up to the bending moment.",
+      "conditions": "Straight elastic beam.",
+      "source_ids": [
+        "strength-beams",
+        "strength-bending"
+      ]
+    },
+    {
+      "id": "edge.185",
+      "from": "section.second-moment",
+      "to": "beam.bending-stress",
+      "type": "prerequisite_for",
+      "reason": "I tells how the section turns a moment into stress.",
+      "conditions": "Axis through the centroid.",
+      "source_ids": [
+        "strength-geometry",
+        "strength-bending"
+      ]
+    },
+    {
+      "id": "edge.186",
+      "from": "solid.normal-stress",
+      "to": "beam.bending-stress",
+      "type": "prerequisite_for",
+      "reason": "Bending stress is a normal stress along the beam.",
+      "conditions": "Straight elastic beam.",
+      "source_ids": [
+        "physics-stress",
+        "strength-bending"
+      ]
+    },
+    {
+      "id": "edge.187",
+      "from": "beam.bending-stress",
+      "to": "beam.section-modulus",
+      "type": "prerequisite_for",
+      "reason": "The section modulus gives the largest stress directly.",
+      "conditions": "Elastic range.",
+      "source_ids": [
+        "strength-bending"
+      ]
+    },
+    {
+      "id": "edge.188",
+      "from": "ode.equation",
+      "to": "beam.deflection",
+      "type": "prerequisite_for",
+      "reason": "The shape follows from a differential equation.",
+      "conditions": "Small slopes.",
+      "source_ids": [
+        "calculus-ode",
+        "strength-deflection"
+      ]
+    },
+    {
+      "id": "edge.189",
+      "from": "beam.bending-moment",
+      "to": "beam.deflection",
+      "type": "prerequisite_for",
+      "reason": "The moment decides how strongly the beam bends at each place.",
+      "conditions": "Elastic beam with small slopes.",
+      "source_ids": [
+        "strength-beams",
+        "strength-deflection"
+      ]
+    },
+    {
+      "id": "edge.190",
+      "from": "solid.youngs-modulus",
+      "to": "beam.deflection",
+      "type": "prerequisite_for",
+      "reason": "A stiffer material bends less.",
+      "conditions": "Elastic range.",
+      "source_ids": [
+        "physics-stress",
+        "strength-deflection"
+      ]
+    },
+    {
+      "id": "edge.191",
+      "from": "solid.normal-stress",
+      "to": "stress.principal",
+      "type": "prerequisite_for",
+      "reason": "Principal stresses are normal stresses on special planes.",
+      "conditions": "Stress at one point.",
+      "source_ids": [
+        "physics-stress",
+        "strength-transformation"
+      ]
+    },
+    {
+      "id": "edge.192",
+      "from": "solid.shear-stress",
+      "to": "stress.principal",
+      "type": "prerequisite_for",
+      "reason": "On the principal planes the shear stress is zero.",
+      "conditions": "Stress at one point.",
+      "source_ids": [
+        "physics-stress",
+        "strength-transformation"
+      ]
+    },
+    {
+      "id": "edge.193",
+      "from": "vector.rotated-axes",
+      "to": "stress.mohr-circle",
+      "type": "relates_to",
+      "reason": "Turning the axes changes the components but not the state itself.",
+      "conditions": "Stress turns with the double angle on the circle.",
+      "source_ids": [
+        "physics-components",
+        "strength-transformation"
+      ]
+    },
+    {
+      "id": "edge.194",
+      "from": "stress.principal",
+      "to": "stress.mohr-circle",
+      "type": "prerequisite_for",
+      "reason": "The circle shows both principal stresses and the largest shear stress in the plane.",
+      "conditions": "Stress in a plane.",
+      "source_ids": [
+        "strength-transformation"
+      ]
+    },
+    {
+      "id": "edge.195",
+      "from": "stress.principal",
+      "to": "failure.yield-criterion",
+      "type": "prerequisite_for",
+      "reason": "The criteria are written with principal stresses.",
+      "conditions": "Ductile material.",
+      "source_ids": [
+        "strength-transformation",
+        "materials-yield"
+      ]
+    },
+    {
+      "id": "edge.196",
+      "from": "solid.yielding",
+      "to": "failure.yield-criterion",
+      "type": "prerequisite_for",
+      "reason": "The yield stress from a tension test is the limit for the equivalent stress.",
+      "conditions": "Same material and temperature.",
+      "source_ids": [
+        "physics-equilibrium-summary",
+        "materials-yield"
+      ]
+    },
+    {
+      "id": "edge.197",
+      "from": "failure.yield-criterion",
+      "to": "failure.fatigue",
+      "type": "distinguishes_from",
+      "reason": "One describes a single high load, the other many smaller ones.",
+      "conditions": "Name the kind of load.",
+      "source_ids": [
+        "materials-yield",
+        "materials-fatigue"
+      ]
+    },
+    {
+      "id": "edge.198",
+      "from": "solid.yielding",
+      "to": "material.dislocation",
+      "type": "prerequisite_for",
+      "reason": "Dislocations explain why plastic strain begins at a fairly low stress.",
+      "conditions": "Crystalline metals.",
+      "source_ids": [
+        "physics-equilibrium-summary",
+        "materials-dislocations"
+      ]
+    },
+    {
+      "id": "edge.199",
+      "from": "material.grain",
+      "to": "material.strengthening",
+      "type": "prerequisite_for",
+      "reason": "Grain boundaries stop dislocations.",
+      "conditions": "Not at very high temperature.",
+      "source_ids": [
+        "materials-dislocations"
+      ]
+    },
+    {
+      "id": "edge.200",
+      "from": "material.dislocation",
+      "to": "material.strengthening",
+      "type": "prerequisite_for",
+      "reason": "Everything that hinders dislocations raises the yield stress.",
+      "conditions": "Crystalline metals.",
+      "source_ids": [
+        "materials-dislocations"
+      ]
+    },
+    {
+      "id": "edge.201",
+      "from": "material.strengthening",
+      "to": "material.heat-treatment",
+      "type": "prerequisite_for",
+      "reason": "Quenching creates a distorted crystal that blocks dislocations.",
+      "conditions": "Steel with enough carbon.",
+      "source_ids": [
+        "materials-dislocations",
+        "materials-steels"
       ]
     }
   ]

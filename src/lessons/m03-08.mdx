@@ -1,0 +1,81 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What if you know only how something changes?
+
+Your coffee cools. You do not know its temperature at every moment. But you know a rule: the hotter it is compared with the room, the faster it cools. Such a rule links a quantity with its own rate of change. It is a **differential equation**.
+
+A normal equation asks for a number. A differential equation asks for a **function**.
+
+<Ask id="M03-08.q01" />
+
+Its **order** is the highest derivative in it. This lesson is about first order, so only y′ appears.
+
+### Why do you need a starting value?
+
+The rule y′ = 3 says that y grows by 3 for each unit of x. But from where? Every line y = 3x + C fits. This is the **general solution**. One known point fixes C. It is called the **initial condition**.
+
+<Ask id="M03-08.q02" />
+
+You can always check a solution. Differentiate it, put it into the equation, and test the starting value.
+
+### How do you solve one?
+
+**Only x on the right.** Then you just integrate: y′ = f(x) gives y = ∫f(x) dx + C.
+
+**A product of x and y.** Then you can separate the variables. Take y′ = ky:
+
+1. Write y′ as dy/dx and bring all y to one side: dy/y = k dx.
+2. Integrate both sides: ln|y| = kx + c.
+3. Solve for y: y = Ce^(kx).
+4. Use the starting value to find C.
+
+This is why exponential functions are everywhere. They describe every quantity whose rate of change is proportional to itself.
+
+<Ask id="M03-08.q03" />
+
+<Ask id="M03-08.q04" />
+
+**A sum such as y′ + ky = q**, with constant k and q. First find the value at which nothing changes: y′ = 0 gives y = q/k. This is the **steady state**. The distance to it, z = y − q/k, follows z′ = −kz. So it dies out exponentially:
+
+<Math tex={String.raw`y=\frac qk+\Bigl(y_0-\frac qk\Bigr)e^{-kx}`} display={true}/>
+
+If k or q depend on x, there is a general method for linear equations. You find it behind the link at the end.
+
+### What does cooling look like?
+
+Let the coffee start at 80 °C in a room of 20 °C, with k = 0.1 per minute:
+
+<Math tex={String.raw`T'=-0.1\,(T-20)`} display={true}/>
+
+Move along the curve. The short line shows the slope at each moment.
+
+<Explore id="M03-08" />
+
+<Ask id="M03-08.q05" />
+
+The number 1/k is the **time constant**. Here it is 10 minutes. After one time constant, about 37% of the difference is left. After three, only 5% is left.
+
+### What if no formula works?
+
+Then let the computer walk. Start at the known point. Compute the slope there, go a small step h along it, and repeat:
+
+<Math tex={String.raw`y_{\text{new}}=y+h\,y'`} display={true}/>
+
+This is **Euler's method**. Smaller steps give a better result. Programs for engineers use refined versions of this idea.
+
+### Worked engineering example
+
+A steel part leaves an oven at 220 °C. The air has 20 °C, and tests give k = 0.05 per minute. When can you touch it safely, at about 45 °C?
+
+1. Steady state: 20 °C. Starting difference: 200 °C.
+2. Solution: T = 20 + 200e^(−0.05t).
+3. Set T = 45: e^(−0.05t) = 25/200 = 0.125.
+4. Take the logarithm: t = ln 8/0.05 ≈ **42 minutes**.
+
+**Check:** 0.125 means three halvings. Each one takes ln 2/0.05 = 13.9 minutes, and three take 41.6 minutes. ✓
+
+**What does the model leave out?** It uses one temperature for the whole part and a constant k. A thick part is hotter inside, and k changes with temperature and wind.
+
+For more, read the [key concepts on differential equations in Calculus Volume 2](https://openstax.org/books/calculus-volume-2/pages/4-key-concepts).

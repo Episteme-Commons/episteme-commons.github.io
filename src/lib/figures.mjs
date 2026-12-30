@@ -333,6 +333,54 @@ function tube(di){
  return {svg,label:'The section of a shaft with a hole, arrows for the shear stress, and bars that compare the torque with a solid shaft.',rows:[['Outer diameter',num(Do,1)+' mm'],['Wall',di?num((Do-di)/2,1)+' mm':'solid'],['Torque at 60 MPa',num(T,0)+' N·m']],text:di===0?'The solid shaft is 40 mm thick. The steel near its centre carries almost nothing.':`The same steel now carries ${num(T/(60*Math.PI*4000/1000),2)} times the torque of the solid shaft.`+(di>=60?' But the wall gets thin and could buckle.':'')};
 }
 
+function cup(t){
+ const T=v=>20+60*Math.exp(-.1*v),X=v=>58+v*9.2,Y=v=>236-v*2.2,now=T(t),rate=-.1*(now-20);let d='';
+ for(let v=0;v<=40;v++)d+=`${v?'L':'M'}${X(v).toFixed(1)} ${Y(T(v)).toFixed(1)}`;
+ let svg='';for(const v of [0,20,40,60,80])svg+=line(X(0),Y(v),X(40),Y(v))+text(X(0)-8,Y(v)+4,v,'end');
+ for(const v of [0,10,20,30,40])svg+=text(X(v),254,v);
+ svg+=text(X(0),Y(80)-16,'°C','start')+text(X(40),274,'minutes','end')+line(X(0),Y(20),X(40),Y(20),'var(--accent)',2,'stroke-dasharray="6 5"')+text(X(40),Y(20)+18,'room','end');
+ // The tangent covers eight minutes and stays inside the graph.
+ const a=Math.max(0,t-4),b=Math.min(40,a+8);
+ svg+=`<path d="${d}" fill="none" stroke="var(--warm)" stroke-width="3"/>`+line(X(a),Y(now+rate*(a-t)),X(b),Y(now+rate*(b-t)),'var(--ink)',2.5)+`<circle cx="${X(t)}" cy="${Y(now).toFixed(1)}" r="6" fill="var(--ink)"/>`;
+ svg+=`<path d="M330 62h56v40q0 14-14 14h-28q-14 0-14-14Z" fill="var(--warm)" fill-opacity="${(.1+(now-20)/75).toFixed(2)}" stroke="var(--ink)" stroke-width="2"/><path d="M386 70q22 0 18 18t-20 14" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ return {svg,label:'A falling curve of the temperature of a cup of coffee that comes close to the room temperature, with its tangent.',rows:[['Temperature',num(now,1)+' °C'],['Above the room',num(now-20,1)+' °C'],['Rate',num(rate,2)+' °C/min']],text:t===0?'The coffee is 60 °C above the room, so it cools fastest now.':t===10?'After one time constant, 37% of the difference is left. The rate has dropped to 37% too.':t===40?'The curve is almost flat. The coffee is close to the steady state.':'The rate is always one tenth of the difference to the room.'};
+}
+
+function boxBeam(L){
+ const M=4*L/4,s=M*1e6/39250,sag=4000*(L*1000)**3/(48*2e5*1.9625e6),lim=L*1000/300,ok=sag<=lim,w=L*58,x0=225-w/2,x1=225+w/2,y=110,k=1.5,m=y+sag*k*2;
+ let svg=`<path d="M${x0} ${y}Q225 ${m.toFixed(1)} ${x1} ${y}" fill="none" stroke="${ok?'var(--accent)':'var(--warm)'}" stroke-width="12"/>`+line(x0,y,x1,y,'var(--muted)',1.5,'stroke-dasharray="5 5"');
+ svg+=`<path d="M${x0} ${y+8}l-12 24h24ZM${x1} ${y+8}l-12 24h24Z" fill="var(--muted)"/>`+arrow(225,46,225,y+sag*k-9,'var(--ink)',4)+text(225,36,'4 kN')+text(225,14,'the sag is drawn much too large','middle','style="font-size:12px"');
+ svg+=text(225,206,num(L)+' m')+line(x0,212,x1,212,'var(--muted)',1.5);
+ const W=v=>Math.min(v,1.6)*160;
+ svg+=text(112,242,'Stress','end')+`<rect x="122" y="231" width="${W(s/250).toFixed(1)}" height="13" fill="var(--accent)"/>`+text(112,266,'Sag','end')+`<rect x="122" y="255" width="${W(sag/lim).toFixed(1)}" height="13" fill="${ok?'var(--accent)':'var(--warm)'}"/>`+line(282,226,282,274,'var(--ink)',2)+text(290,230,'limit','start');
+ return {svg,label:'A beam on two supports with a load in the middle. Two bars compare its stress and its sag with their limits.',rows:[['Largest stress',num(s,1)+' MPa of 250'],['Sag',num(sag,1)+' mm'],['Allowed sag',num(lim,1)+' mm']],text:L===1?'A short beam. Stress and sag are far below their limits.':ok?`The sag uses ${num(100*sag/lim,0)}% of its limit, and the stress ${num(100*s/250,0)}%.`:`The sag is too large, although the stress uses only ${num(100*s/250,0)}% of the yield stress.`};
+}
+
+function turn(a){
+ const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r),C=60,R=Math.sqrt(1800),sn=C+30*Math.cos(2*r)+30*Math.sin(2*r),t=30*Math.cos(2*r)-30*Math.sin(2*r),cx=112,cy=140,h=38,
+  P=(u,v)=>[cx+u*c-v*s,cy-u*s-v*c],A=(p,q,col)=>arrow(...p,...q,col,3);
+ let svg=`<path d="M${[P(h,h),P(-h,h),P(-h,-h),P(h,-h)].map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}Z" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)" stroke-width="2"/>`;
+ for(const g of [1,-1]){
+  svg+=A(P(g*(h+4),0),P(g*(h+10+sn*.4),0),'var(--accent)')+A(P(0,g*(h+4)),P(0,g*(h+10+(2*C-sn)*.4)),'var(--accent)');
+  if(Math.abs(t)>5)svg+=A(P(g*(h-8),-g*t*.6),P(g*(h-8),g*t*.6),'var(--warm)')+A(P(-g*t*.6,g*(h-8)),P(g*t*.6,g*(h-8)),'var(--warm)');
+ }
+ const X=v=>236+v*1.8,Y=v=>140+v*1.8;
+ svg+=line(X(0),Y(0),X(110),Y(0),'var(--muted)',1.5)+line(X(0),Y(-52),X(0),Y(52),'var(--muted)',1.5)+text(X(110),Y(0)-8,'σ','start')+text(X(0)+6,Y(52)+14,'τ, downwards','start');
+ for(const v of [50,100])svg+=line(X(v),Y(-2),X(v),Y(2),'var(--ink)',1.5);svg+=text(X(50),Y(0)+18,'50')+text(X(100),Y(0)+18,'100','end');
+ svg+=`<circle cx="${X(C)}" cy="${Y(0)}" r="${(R*1.8).toFixed(1)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`+line(X(C),Y(0),X(sn),Y(t),'var(--ink)',2)+line(X(C),Y(0),X(90),Y(30),'var(--muted)',1.5,'stroke-dasharray="4 4"')+`<circle cx="${X(sn).toFixed(1)}" cy="${Y(t).toFixed(1)}" r="6" fill="var(--ink)"/>`;
+ return {svg,label:'A turned square piece with arrows for normal and shear stress, and Mohr’s circle with a point for the direction of the cut.',rows:[['Normal stress σ',num(sn,1)+' MPa'],['Shear stress τ',num(t,1)+' MPa'],['Angle on the circle',num(2*a)+'°']],text:a===22.5?'This is a principal plane. The normal stress is largest, and the shear stress is zero.':a===112.5?'The other principal plane, 90° from the first. The normal stress is smallest.':a===67.5||a===157.5?'Here the shear stress is largest, 45° from a principal plane.':a===0||a===180?'The starting position: 90 MPa and 30 MPa across the faces, 30 MPa shear.':'Same load, same point. Only the direction of the cut has changed.'};
+}
+
+function grains(d){
+ const y=70+740/Math.sqrt(d),S=176,n=Math.ceil(100/d)+1,w=S*d/100,h=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5;return v-Math.floor(v)},p=(i,j)=>[(i-.35+(h(i,j)-.5)*.6)*w,(j-.35+(h(j+50,i)-.5)*.6)*w].map(v=>v.toFixed(1)).join(' ');
+ let cells='';for(let i=-1;i<n;i++)for(let j=-1;j<n;j++)cells+=`<path d="M${p(i,j)}L${p(i+1,j)}L${p(i+1,j+1)}L${p(i,j+1)}Z" fill="var(--accent)" fill-opacity="${(.08+.5*h(i+9,j+3)).toFixed(2)}"/>`;
+ let svg=`<clipPath id="grain-field"><rect width="${S}" height="${S}"/></clipPath><g transform="translate(24 50)" clip-path="url(#grain-field)"><g stroke="var(--ink)" stroke-width="${d<20?.8:1.5}" stroke-linejoin="round">${cells}</g></g><rect x="24" y="50" width="${S}" height="${S}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+text(112,248,'0.1 mm wide');
+ const X=v=>262+v*1.65,Y=v=>226-v*.42;let c='';for(let v=5;v<=100;v++)c+=`${v>5?'L':'M'}${X(v).toFixed(1)} ${Y(70+740/Math.sqrt(v)).toFixed(1)}`;
+ for(const v of [0,200,400])svg+=line(X(0),Y(v),X(100),Y(v))+text(X(0)-8,Y(v)+4,v,'end');for(const v of [0,50,100])svg+=text(X(v),246,v);
+ svg+=text(X(0)-24,Y(400)-18,'Yield stress (MPa)','start')+text(X(100),268,'Grain size (µm)','end')+`<path d="${c}" fill="none" stroke="var(--warm)" stroke-width="3"/><circle cx="${X(d)}" cy="${Y(y).toFixed(1)}" r="6" fill="var(--ink)"/>`;
+ return {svg,label:'A small field of a metal under the microscope with its grains, and a curve of the yield stress against the grain size.',rows:[['Grain size',num(d)+' µm'],['Grains across the field','about '+num(100/d,0)],['Yield stress',num(y,0)+' MPa']],text:d<=10?'Very many boundaries. A dislocation meets one after a very short way.':d>=80?'Large grains. A dislocation can move far before it meets a boundary.':`Of the ${num(y,0)} MPa, ${num(y-70,0)} MPa come from the grain boundaries.`};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -360,6 +408,10 @@ export const figures={
  'E03-03':{title:'Push a box until it gives way',control:'Push',min:0,max:300,step:20,start:120,unit:'N',draw:rub},
  'E03-07':{title:'Heat a rod between two walls',control:'Change of temperature',min:0,max:100,step:5,start:30,unit:'°C',draw:heat},
  'E03-08':{title:'Move the load and watch V and M',control:'Position of the load',min:.5,max:3.5,step:.25,start:1,unit:'m',draw:diagrams},
- 'E03-10':{title:'Same steel, larger hole',control:'Diameter of the hole',min:0,max:80,step:5,start:20,unit:'mm',draw:tube}
+ 'E03-10':{title:'Same steel, larger hole',control:'Diameter of the hole',min:0,max:80,step:5,start:20,unit:'mm',draw:tube},
+ 'M03-08':{title:'Watch a cup of coffee cool',control:'Time',min:0,max:40,step:2,start:4,unit:'min',draw:cup},
+ 'E03-09':{title:'Make a beam longer',control:'Length',min:1,max:6,step:.5,start:3,unit:'m',draw:boxBeam},
+ 'E03-11':{title:'Turn the cut',control:'Angle of the cut',min:0,max:180,step:2.5,start:0,unit:'°',draw:turn},
+ 'E03-12':{title:'Make the grains smaller',control:'Grain size',min:5,max:100,step:5,start:50,unit:'µm',draw:grains}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

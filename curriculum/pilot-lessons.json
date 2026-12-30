@@ -3865,6 +3865,191 @@
       }
     },
     {
+      "id": "M03-08",
+      "title": "First-order ordinary differential equations",
+      "prerequisites": [
+        "M03-05",
+        "M01-07"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "ode.equation",
+        "ode.initial-value",
+        "ode.separation",
+        "ode.steady-state"
+      ],
+      "revisited_concepts": [
+        "integral.antiderivative",
+        "growth.exponential"
+      ],
+      "source_ids": [
+        "calculus-ode",
+        "calculus-ftc",
+        "algebra-growth"
+      ],
+      "outcomes": [
+        {
+          "id": "M03-08.read",
+          "action": "Read a differential equation and check a solution.",
+          "level": "explain",
+          "evidence_task": "Check one solution and explain the role of the starting value.",
+          "concept_ids": [
+            "ode.equation",
+            "ode.initial-value"
+          ]
+        },
+        {
+          "id": "M03-08.solve",
+          "action": "Solve simple first-order equations by integration, separation or small steps.",
+          "level": "apply",
+          "evidence_task": "Solve one separable equation and take two Euler steps.",
+          "concept_ids": [
+            "ode.separation",
+            "ode.initial-value"
+          ]
+        },
+        {
+          "id": "M03-08.model",
+          "action": "Turn a rule about change into an equation and interpret its solution.",
+          "level": "apply",
+          "evidence_task": "Model one cooling or mixing process and find its steady state.",
+          "concept_ids": [
+            "ode.steady-state",
+            "ode.equation"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Calculus Volume 2, chapter 4 key concepts; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The integrating factor for general linear equations, exact equations and equations of higher order are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can you predict something when you only know how it changes?",
+        "explanation_ref": "src/lessons/m03-08.mdx",
+        "visual_model": "Interactive cooling curve with its slope at each moment.",
+        "equations_and_assumptions": "y′ = ky gives y = Ce^(kx). y′ + ky = q gives y = q/k + (y₀ − q/k)e^(−kx) for constant k and q.",
+        "worked_example": "A steel part cools from 220 °C to 45 °C in about 42 minutes.",
+        "exercises": [
+          {
+            "id": "m03-08.exercise.1",
+            "prompt": "Solve y′ = 6x² with y(1) = 5. Then find y(2) and check your solution.",
+            "hints": [
+              "Integrate, and do not forget C.",
+              "Use y(1) = 5 to find C."
+            ],
+            "solution": "y = 2x³ + C. 5 = 2 + C, so C = 3. y(2) = 16 + 3 = 19. Check: the derivative of 2x³ + 3 is 6x², and y(1) = 5. Mastery: the integral, the constant and both checks.",
+            "outcome_ids": [
+              "M03-08.solve",
+              "M03-08.read"
+            ]
+          },
+          {
+            "id": "m03-08.exercise.2",
+            "prompt": "Solve y′ = x·y with y(0) = 2. Find y(2).",
+            "hints": [
+              "Separate: dy/y = x dx.",
+              "ln y = x²/2 + c."
+            ],
+            "solution": "y = 2e^(x²/2). y(2) = 2e² ≈ 14.8. Check: y′ = 2e^(x²/2)·x = x·y. Mastery: the separation, the constant as a factor and the check.",
+            "outcome_ids": [
+              "M03-08.solve"
+            ]
+          },
+          {
+            "id": "m03-08.exercise.3",
+            "prompt": "A tank holds 100 L of water with 3 kg of salt. Fresh water flows in at 2 L per minute, and the mixed water flows out at the same rate. Write an equation for the mass of salt S. How much salt is left after 50 minutes, and what happens in the long run?",
+            "hints": [
+              "Each litre that leaves carries S/100 kg of salt.",
+              "S′ = −0.02·S."
+            ],
+            "solution": "S′ = −2 × S/100 = −0.02S, so S = 3e^(−0.02t). After 50 minutes: 3e⁻¹ ≈ 1.1 kg. In the long run, S goes to zero. Fifty minutes is one time constant. Mastery: the rate out, the solution, the value and the steady state.",
+            "outcome_ids": [
+              "M03-08.model",
+              "M03-08.solve"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m03-08.recall.1",
+            "prompt": "What is the solution of a differential equation?",
+            "answer": "A function that makes the equation true.",
+            "outcome_ids": [
+              "M03-08.read"
+            ]
+          },
+          {
+            "id": "m03-08.recall.2",
+            "prompt": "Which function solves y′ = ky?",
+            "answer": "y = Ce^(kx).",
+            "outcome_ids": [
+              "M03-08.solve"
+            ]
+          },
+          {
+            "id": "m03-08.recall.3",
+            "prompt": "What does an initial condition fix?",
+            "answer": "The constant in the general solution.",
+            "outcome_ids": [
+              "M03-08.read"
+            ]
+          },
+          {
+            "id": "m03-08.recall.4",
+            "prompt": "How do you find a steady state?",
+            "answer": "Set the rate of change to zero.",
+            "outcome_ids": [
+              "M03-08.model"
+            ]
+          },
+          {
+            "id": "m03-08.recall.5",
+            "prompt": "How does Euler’s method work?",
+            "answer": "It goes small steps along the slope at each point.",
+            "outcome_ids": [
+              "M03-08.solve"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a hot part cools fast at first and then slowly. Mastery: the rule in words, the equation, the steady state, and the meaning of the time constant.",
+        "limitations": "First-order equations with one unknown function. Vibrations need second order and follow later.",
+        "connection_ids": [
+          "edge.178",
+          "edge.179",
+          "edge.180",
+          "edge.181",
+          "edge.182",
+          "edge.183",
+          "edge.188"
+        ]
+      }
+    },
+    {
       "id": "P02-01",
       "title": "Motion, velocity and acceleration",
       "prerequisites": [
@@ -5722,6 +5907,194 @@
       }
     },
     {
+      "id": "E03-09",
+      "title": "Beam bending, slope and deflection",
+      "prerequisites": [
+        "E03-08",
+        "E03-06",
+        "M03-08"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 75,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "beam.bending-stress",
+        "beam.section-modulus",
+        "beam.deflection"
+      ],
+      "revisited_concepts": [
+        "beam.bending-moment",
+        "section.second-moment",
+        "solid.youngs-modulus"
+      ],
+      "source_ids": [
+        "strength-bending",
+        "strength-deflection",
+        "strength-beams",
+        "strength-geometry",
+        "physics-stress"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-09.stress",
+          "action": "Calculate bending stress and choose a section modulus.",
+          "level": "apply",
+          "evidence_task": "Find the largest bending stress in one beam and name the stretched side.",
+          "concept_ids": [
+            "beam.bending-stress",
+            "beam.section-modulus"
+          ]
+        },
+        {
+          "id": "E03-09.bend",
+          "action": "Find slope and deflection of simple beams.",
+          "level": "derive",
+          "evidence_task": "Integrate the moment twice for one beam and use its boundary conditions.",
+          "concept_ids": [
+            "beam.deflection"
+          ]
+        },
+        {
+          "id": "E03-09.choose",
+          "action": "Choose a beam by strength and by sag.",
+          "level": "critique",
+          "evidence_task": "Decide which of the two limits rules for one beam and improve the section.",
+          "concept_ids": [
+            "beam.section-modulus",
+            "beam.deflection"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Strength of Materials, chapters 9 and 11 (LibreTexts); original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Shear stress in beams, sections without symmetry, large slopes and plastic bending are not covered. The table of largest sags was not found on the pages that were read. Its values were checked by numerical integration.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a shelf sag long before it breaks?",
+        "explanation_ref": "src/lessons/e03-09.mdx",
+        "visual_model": "Interactive box beam of changing length, with its stress and its sag.",
+        "equations_and_assumptions": "σ = My/I and EI·y″ = M, for straight elastic beams with small slopes.",
+        "worked_example": "A steel box beam of 3 m with 4 kN has 76 MPa and sags by 5.7 mm.",
+        "exercises": [
+          {
+            "id": "e03-09.exercise.1",
+            "prompt": "A wooden beam of 50 mm × 200 mm carries a bending moment of 2 kN·m. Find the largest stress when it stands on its narrow side and when it lies flat.",
+            "hints": [
+              "S = bh²/6, with h in the direction of the load.",
+              "2 kN·m = 2 × 10⁶ N·mm."
+            ],
+            "solution": "Standing: S = 50 × 200²/6 = 333 333 mm³, σ = 6 MPa. Flat: S = 200 × 50²/6 = 83 333 mm³, σ = 24 MPa, four times as much. Mastery: both section moduli, both stresses and the comparison.",
+            "outcome_ids": [
+              "E03-09.stress",
+              "E03-09.choose"
+            ]
+          },
+          {
+            "id": "e03-09.exercise.2",
+            "prompt": "A flat steel strip sticks out 300 mm from a clamp. It is 20 mm wide and 10 mm high. A force of 50 N acts at its end. Find the sag and the largest stress. E = 200 GPa.",
+            "hints": [
+              "I = bh³/12.",
+              "Sag FL³/(3EI). The moment is largest at the clamp."
+            ],
+            "solution": "I = 20 × 10³/12 = 1667 mm⁴. Sag: 50 × 300³/(3 × 200 000 × 1667) ≈ 1.35 mm. M = 15 000 N·mm, S = 20 × 10²/6 = 333 mm³, σ = 45 MPa at the clamp. Mastery: I, the sag, the place and size of the stress.",
+            "outcome_ids": [
+              "E03-09.bend",
+              "E03-09.stress"
+            ]
+          },
+          {
+            "id": "e03-09.exercise.3",
+            "prompt": "A beam of 4 m on end supports carries 2 kN on each metre. It may sag by L/400. Which I does it need in steel (E = 200 GPa)? The section is 100 mm high. Is the stress a problem at a yield stress of 250 MPa?",
+            "hints": [
+              "Sag: 5qL⁴/(384EI), with q = 2 N/mm.",
+              "M = qL²/8."
+            ],
+            "solution": "Allowed sag: 10 mm. I = 5 × 2 × 4000⁴/(384 × 200 000 × 10) ≈ 3.33 × 10⁶ mm⁴ = 333 cm⁴. M = 2 × 4²/8 = 4 kN·m, S = I/50 = 66 700 mm³, σ = 60 MPa. The stress is far below 250 MPa, so the sag decides. Mastery: the units of q, I, the stress and the conclusion.",
+            "outcome_ids": [
+              "E03-09.choose",
+              "E03-09.bend"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-09.recall.1",
+            "prompt": "Where is the bending stress zero?",
+            "answer": "At the neutral axis, through the centroid in the elastic range.",
+            "outcome_ids": [
+              "E03-09.stress"
+            ]
+          },
+          {
+            "id": "e03-09.recall.2",
+            "prompt": "Give the formula for the largest bending stress.",
+            "answer": "σ = M/S, with S = I/c.",
+            "outcome_ids": [
+              "E03-09.stress"
+            ]
+          },
+          {
+            "id": "e03-09.recall.3",
+            "prompt": "How do you get the deflection from the bending moment?",
+            "answer": "Divide by EI and integrate twice, with the boundary conditions.",
+            "outcome_ids": [
+              "E03-09.bend"
+            ]
+          },
+          {
+            "id": "e03-09.recall.4",
+            "prompt": "What do you know at a firm wall?",
+            "answer": "Deflection and slope are zero.",
+            "outcome_ids": [
+              "E03-09.bend"
+            ]
+          },
+          {
+            "id": "e03-09.recall.5",
+            "prompt": "Why does a stronger steel not reduce the sag?",
+            "answer": "Its Young’s modulus is almost the same.",
+            "outcome_ids": [
+              "E03-09.choose"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a long bookshelf sags and what you would change. Mastery: the power of the length, the role of height and E, and why a stronger material alone does not help.",
+        "limitations": "Straight elastic beams that bend in one plane.",
+        "connection_ids": [
+          "edge.184",
+          "edge.185",
+          "edge.186",
+          "edge.187",
+          "edge.188",
+          "edge.189",
+          "edge.190"
+        ]
+      }
+    },
+    {
       "id": "E03-10",
       "title": "Torsion and combined loading",
       "prerequisites": [
@@ -5902,6 +6275,371 @@
           "edge.175",
           "edge.176",
           "edge.177"
+        ]
+      }
+    },
+    {
+      "id": "E03-11",
+      "title": "Principal stresses, failure and fatigue",
+      "prerequisites": [
+        "E03-10"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 75,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "stress.principal",
+        "stress.mohr-circle",
+        "failure.yield-criterion",
+        "failure.fatigue"
+      ],
+      "revisited_concepts": [
+        "solid.normal-stress",
+        "torsion.shear-stress"
+      ],
+      "source_ids": [
+        "strength-transformation",
+        "materials-yield",
+        "materials-fatigue",
+        "physics-stress",
+        "physics-equilibrium-summary",
+        "strength-torsion"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-11.transform",
+          "action": "Find principal stresses and the largest shear stress in a plane.",
+          "level": "apply",
+          "evidence_task": "Draw Mohr’s circle for one state of stress and read three values.",
+          "concept_ids": [
+            "stress.principal",
+            "stress.mohr-circle"
+          ]
+        },
+        {
+          "id": "E03-11.failure",
+          "action": "Choose a failure rule and calculate a safety factor.",
+          "level": "critique",
+          "evidence_task": "Compare Tresca and von Mises for one shaft and justify the choice.",
+          "concept_ids": [
+            "failure.yield-criterion"
+          ]
+        },
+        {
+          "id": "E03-11.fatigue",
+          "action": "Explain fatigue and estimate a life from load cycles.",
+          "level": "explain",
+          "evidence_task": "Use Miner’s rule for one part and suggest two improvements.",
+          "concept_ids": [
+            "failure.fatigue"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Strength of Materials, chapter 12 (LibreTexts); Roylance, Mechanics of Materials, §6.1 and §6.5; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Stress in three dimensions in full, fracture mechanics and design codes are not covered. The shaft formulas with 3τ² and 4τ² were derived from the circle and checked by numbers.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why can a part break after years although it was never overloaded?",
+        "explanation_ref": "src/lessons/e03-11.mdx",
+        "visual_model": "Interactive cut that turns through a stressed piece, with Mohr’s circle.",
+        "equations_and_assumptions": "σ₁,₂ = C ± R for stress in a plane. Tresca and von Mises for ductile metals, the largest tension for brittle materials.",
+        "worked_example": "A shaft with bending and torsion has an equivalent stress of 86 to 94 MPa.",
+        "exercises": [
+          {
+            "id": "e03-11.exercise.1",
+            "prompt": "A point has σx = 80 MPa, σy = 20 MPa and τ = 40 MPa. Find the principal stresses, the largest shear stress in the plane and the angle of the first principal plane.",
+            "hints": [
+              "Find the centre and the radius of the circle.",
+              "tan 2θ = 2τ/(σx − σy)."
+            ],
+            "solution": "C = 50 and R = √(30² + 40²) = 50 MPa. σ₁ = 100 MPa, σ₂ = 0, largest shear stress 50 MPa. tan 2θ = 80/60, so 2θ = 53.1° and θ ≈ 26.6°. Check: 100 + 0 = 80 + 20. Mastery: circle, stresses, angle and the check with the sum.",
+            "outcome_ids": [
+              "E03-11.transform"
+            ]
+          },
+          {
+            "id": "e03-11.exercise.2",
+            "prompt": "A steel shaft has a bending stress of 100 MPa and a torsion stress of 60 MPa. It yields at 280 MPa. Find the safety factors by Tresca and by von Mises. Which one do you report, and why?",
+            "hints": [
+              "Use 4τ² for Tresca and 3τ² for von Mises.",
+              "A smaller factor is more careful."
+            ],
+            "solution": "Tresca: √(10 000 + 14 400) = 156 MPa, factor 1.8. Von Mises: √(10 000 + 10 800) = 144 MPa, factor 1.9. Von Mises fits tests on ductile metals better, and Tresca is more careful. Report the rule together with the number. Mastery: both values, both factors and a reason.",
+            "outcome_ids": [
+              "E03-11.failure"
+            ]
+          },
+          {
+            "id": "e03-11.exercise.3",
+            "prompt": "A machine part has 1000 cycles per day at load A, with a life of 500 000 cycles, and 200 cycles per day at load B, with a life of 50 000 cycles. Estimate its life by Miner’s rule. What would you do first to extend it?",
+            "hints": [
+              "Add the used shares for one day.",
+              "Which load uses more of the life?"
+            ],
+            "solution": "A: 0.002 per day. B: 0.004 per day. Sum: 0.006, so about 167 days. Load B is rare but does two thirds of the damage. So lower load B first, or reduce the stress at its notch. Leave a margin, because the rule is rough. Mastery: both shares, the life, the main cause and the caution.",
+            "outcome_ids": [
+              "E03-11.fatigue"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-11.recall.1",
+            "prompt": "What are principal stresses?",
+            "answer": "The largest and smallest normal stresses at a point, on planes without shear stress.",
+            "outcome_ids": [
+              "E03-11.transform"
+            ]
+          },
+          {
+            "id": "e03-11.recall.2",
+            "prompt": "What are the centre and the radius of Mohr’s circle?",
+            "answer": "The mean of σx and σy, and the largest shear stress in the plane.",
+            "outcome_ids": [
+              "E03-11.transform"
+            ]
+          },
+          {
+            "id": "e03-11.recall.3",
+            "prompt": "Which failure rules suit ductile metals?",
+            "answer": "Tresca and von Mises.",
+            "outcome_ids": [
+              "E03-11.failure"
+            ]
+          },
+          {
+            "id": "e03-11.recall.4",
+            "prompt": "What is the endurance limit?",
+            "answer": "A stress amplitude below which many steels do not fail by fatigue.",
+            "outcome_ids": [
+              "E03-11.fatigue"
+            ]
+          },
+          {
+            "id": "e03-11.recall.5",
+            "prompt": "Name two ways to improve fatigue life.",
+            "answer": "Round the corners and smooth the surface, or lower the stress amplitude.",
+            "outcome_ids": [
+              "E03-11.fatigue"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why old aircraft are inspected for tiny cracks. Mastery: cycles of cabin pressure, crack growth below the yield stress, no endurance limit in aluminium, and sudden failure at the end.",
+        "limitations": "Stress in a plane, yielding of ductile metals and first estimates for fatigue.",
+        "connection_ids": [
+          "edge.191",
+          "edge.192",
+          "edge.193",
+          "edge.194",
+          "edge.195",
+          "edge.196",
+          "edge.197"
+        ]
+      }
+    },
+    {
+      "id": "E03-12",
+      "title": "Materials, microstructure and mechanical properties",
+      "prerequisites": [
+        "E03-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "material.grain",
+        "material.dislocation",
+        "material.strengthening",
+        "material.heat-treatment"
+      ],
+      "revisited_concepts": [
+        "solid.youngs-modulus",
+        "solid.yielding"
+      ],
+      "source_ids": [
+        "materials-dislocations",
+        "materials-steels",
+        "materials-iron",
+        "physics-stress",
+        "physics-equilibrium-summary"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-12.structure",
+          "action": "Describe grains, alloys and the structures of steel.",
+          "level": "explain",
+          "evidence_task": "Match three structures of one steel with their cooling.",
+          "concept_ids": [
+            "material.grain",
+            "material.heat-treatment"
+          ]
+        },
+        {
+          "id": "E03-12.strengthen",
+          "action": "Explain how metals are made stronger.",
+          "level": "explain",
+          "evidence_task": "Explain two methods with dislocations and use the Hall–Petch relation.",
+          "concept_ids": [
+            "material.dislocation",
+            "material.strengthening"
+          ]
+        },
+        {
+          "id": "E03-12.select",
+          "action": "Choose a material by what the part must do.",
+          "level": "critique",
+          "evidence_task": "Compare two materials for one part with a ratio of properties.",
+          "concept_ids": [
+            "material.strengthening",
+            "material.heat-treatment"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Roylance, Mechanics of Materials, §6.2; DoITPoMS library, page on steels; Introduction to Inorganic Chemistry, §7.4; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Phase diagrams in detail, polymers, ceramics, composites and corrosion are not covered. The comparison of panels was derived here. Property values are rounded and typical.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why can the same steel be as soft as a paper clip or as hard as a knife?",
+        "explanation_ref": "src/lessons/e03-12.mdx",
+        "visual_model": "Interactive grain size of a soft steel, with its yield stress.",
+        "equations_and_assumptions": "σ_Y = σ₀ + k/√d for the grain size d. The best material depends on the kind of load.",
+        "worked_example": "An aluminium panel of equal bending stiffness has 49% of the mass of a steel panel.",
+        "exercises": [
+          {
+            "id": "e03-12.exercise.1",
+            "prompt": "Three samples of the same steel with 0.8% carbon were heated until they glowed. One cooled slowly in the oven, one was quenched in water, and one was quenched and then heated to 500 °C. Order them by hardness. Name the structure of the first two.",
+            "hints": [
+              "What does the carbon do in each case?",
+              "Tempering gives up some hardness."
+            ],
+            "solution": "Hardest: quenched, martensite. Then quenched and tempered. Softest: slowly cooled, pearlite. In the quenched sample, trapped carbon distorts the crystal and blocks dislocations. Mastery: the order, both names and the reason.",
+            "outcome_ids": [
+              "E03-12.structure",
+              "E03-12.strengthen"
+            ]
+          },
+          {
+            "id": "e03-12.exercise.2",
+            "prompt": "A steel has σ₀ = 70 MPa and k = 740 MPa·√µm. Find its yield stress for grains of 64 µm and of 16 µm. By how much did the strength from the grains grow?",
+            "hints": [
+              "Take the square root of the grain size in µm.",
+              "A quarter of the size doubles 1/√d."
+            ],
+            "solution": "64 µm: 70 + 740/8 = 162.5 MPa. 16 µm: 70 + 740/4 = 255 MPa. The part from the grains doubled, from 92.5 to 185 MPa. Mastery: both values, the square root and the factor.",
+            "outcome_ids": [
+              "E03-12.strengthen"
+            ]
+          },
+          {
+            "id": "e03-12.exercise.3",
+            "prompt": "You choose a material for a hook that lifts loads outdoors in cold winters. A hard steel has a high strength but little toughness. A softer steel has two thirds of the strength and high toughness. Which one do you take, and how do you make up for its lower strength?",
+            "hints": [
+              "What happens if a hook breaks without warning?",
+              "Strength can be replaced by area."
+            ],
+            "solution": "Take the tough steel. It bends before it breaks and is safer in the cold, if its transition temperature is low enough. Use 1.5 times the area to get the same load at yielding. Mastery: toughness as the main property, the temperature and the larger area.",
+            "outcome_ids": [
+              "E03-12.select"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-12.recall.1",
+            "prompt": "What is a grain?",
+            "answer": "One small crystal in a metal.",
+            "outcome_ids": [
+              "E03-12.structure"
+            ]
+          },
+          {
+            "id": "e03-12.recall.2",
+            "prompt": "How does plastic strain happen in a metal?",
+            "answer": "Dislocations move through the crystals.",
+            "outcome_ids": [
+              "E03-12.strengthen"
+            ]
+          },
+          {
+            "id": "e03-12.recall.3",
+            "prompt": "Name three ways to make a metal stronger.",
+            "answer": "Smaller grains, foreign atoms, and cold working.",
+            "outcome_ids": [
+              "E03-12.strengthen"
+            ]
+          },
+          {
+            "id": "e03-12.recall.4",
+            "prompt": "What is martensite?",
+            "answer": "The hard, brittle structure of quenched steel with trapped carbon.",
+            "outcome_ids": [
+              "E03-12.structure"
+            ]
+          },
+          {
+            "id": "e03-12.recall.5",
+            "prompt": "Which ratio do you compare for a light, stiff rod in tension?",
+            "answer": "E divided by density.",
+            "outcome_ids": [
+              "E03-12.select"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain what a blacksmith does when a blade is heated, quenched and heated again. Mastery: carbon in hot iron, martensite, dislocations, and the trade between hardness and toughness.",
+        "limitations": "Mostly metals, with steel as the main example.",
+        "connection_ids": [
+          "edge.198",
+          "edge.199",
+          "edge.200",
+          "edge.201"
         ]
       }
     }

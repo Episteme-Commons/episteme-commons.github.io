@@ -1,0 +1,82 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why does a beam break at its edge?
+
+Bend a rubber eraser. The outer side gets longer, and the inner side gets shorter. Somewhere in between lies a layer that keeps its length. It is called the **neutral axis**.
+
+Assume that flat sections of the beam stay flat and only tilt against each other. Then the strain grows in a straight line with the distance y from the neutral axis. In the elastic range, the stress does the same.
+
+<Ask id="E03-09.q01" />
+
+<Ask id="E03-09.q02" />
+
+### How large is the stress?
+
+The small forces σ·dA pull on one side and push on the other. Two conditions must hold:
+
+- Together they give no net force along the beam. This puts the neutral axis at the **centroid**.
+- Together they give the bending moment M. Adding up σ·y·dA brings in the second moment of area I.
+
+The result is
+
+<Math tex={String.raw`\sigma=\frac{M\,y}{I}\qquad\sigma_{\max}=\frac{M}{S}\qquad S=\frac{I}{c}`} display={true}/>
+
+Here c is the distance from the neutral axis to the outermost edge, and S is the **section modulus**. For a rectangle, S = bh²/6.
+
+The formula gives the size. Decide by looking which side is stretched: on two supports it is the lower one, in a balcony the upper one.
+
+### How far does the beam sag?
+
+Where M is large, the beam bends strongly. Where M is zero, it stays straight. For small slopes, the bending is the second derivative of the deflection y:
+
+<Math tex={String.raw`E\,I\,\frac{d^2y}{dx^2}=M(x)`} display={true}/>
+
+This is a differential equation, and you only have to integrate twice. The first integration gives the **slope**, the second one the **deflection**. Each brings a constant. The supports fix them:
+
+| Support | You know |
+| --- | --- |
+| Pin or roller | Deflection is zero |
+| Firm wall | Deflection and slope are zero |
+
+**Example:** a beam sticks out from a wall and carries F at its end. With x from the wall, M = −F(L − x).
+
+1. First integration: EI·y′ = −F(Lx − x²/2) + C. The slope at the wall is zero, so C = 0.
+2. Second integration: EI·y = −F(Lx²/2 − x³/6). The deflection at the wall is zero too.
+3. At the end x = L: y = −FL³/(3EI). The minus sign means downwards.
+
+<Ask id="E03-09.q03" />
+
+### Which results are worth knowing?
+
+| Beam | Largest sag |
+| --- | --- |
+| From a wall, F at the end | FL³/(3EI) |
+| From a wall, even load q | qL⁴/(8EI) |
+| On end supports, F in the middle | FL³/(48EI) |
+| On end supports, even load q | 5qL⁴/(384EI) |
+
+Look at the powers. The stress grows only with L, but the sag grows with L³. So long beams usually sag too much before they get too weak.
+
+<Explore id="E03-09" />
+
+<Ask id="E03-09.q04" />
+
+<Ask id="E03-09.q05" />
+
+If several loads act, add their effects. This works in the elastic range with small slopes.
+
+### Worked engineering example
+
+A steel box section is 60 mm wide and 100 mm high, with 5 mm walls. It has I = 1.96 × 10⁶ mm⁴. It spans 3 m between two supports and carries 4 kN in the middle. Check stress and sag. E = 200 GPa, yield stress 250 MPa, and the sag must stay below L/300.
+
+1. Moment: M = FL/4 = 4 × 3/4 = 3 kN·m = 3 × 10⁶ N·mm.
+2. Section modulus: S = 1.96 × 10⁶/50 = 39 200 mm³.
+3. Stress: 3 × 10⁶/39 200 ≈ **76 MPa**. The safety factor against yielding is about 3.3.
+4. Sag: 4000 × 3000³/(48 × 200 000 × 1.96 × 10⁶) ≈ **5.7 mm**.
+5. Limit: 3000/300 = 10 mm. ✓
+
+**What do you learn?** The stress has more reserve than the sag. A stronger steel would not help here, because its E is the same. A higher section would.
+
+For more, read [Bending Loads](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/09:_Bending_Loads) and [Beam Deflection](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/11:_Beam_Deflection) in Strength of Materials.
