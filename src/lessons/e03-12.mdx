@@ -1,0 +1,76 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why can the same steel be soft or hard?
+
+Take two pieces of the same steel. Heat both until they glow. Let one cool slowly, and drop the other one into water. The first one bends. The second one can break like glass. No atom was added. Only the **arrangement** inside has changed. It is called the **microstructure**.
+
+### What does a metal look like inside?
+
+The atoms of a metal sit in a regular pattern, a **crystal**. Usually, a piece of metal consists of very many small crystals, the **grains**. Each has the same pattern, turned in another direction. Where two of them meet, there is a **grain boundary**.
+
+<Ask id="E03-12.q01" />
+
+### What happens when a metal yields?
+
+You might think that whole layers of atoms slide at once. This would need a stress far higher than what tests show. In reality, crystals contain line-shaped defects, the **dislocations**. A dislocation moves step by step, like a fold that you push through a carpet. You move the whole carpet, but only a small part at a time.
+
+<Ask id="E03-12.q02" />
+
+This gives the key to strength: **hinder the dislocations**.
+
+<Ask id="E03-12.q03" />
+
+| Method | Obstacle | Example |
+| --- | --- | --- |
+| Smaller grains | Grain boundaries | Fine-grained steel |
+| Foreign atoms | Distorted crystal | Bronze: copper with tin |
+| Cold working | Other dislocations | Drawn wire |
+| Fine hard particles | Particles in the way | Many aluminium alloys |
+| Quenching steel | Strongly distorted crystal | Knife blades |
+
+Mostly you pay with ductility. Smaller grains are a welcome exception. For them, tests show the **Hall–Petch relation**, with the grain size d:
+
+<Math tex={String.raw`\sigma_Y=\sigma_0+\frac{k}{\sqrt d}`} display={true}/>
+
+Make the grains smaller in this example of a soft steel.
+
+<Explore id="E03-12" />
+
+None of these methods changes the stiffness E much. It comes from the bonds between the atoms, not from the dislocations.
+
+### What is special about steel?
+
+Iron changes its crystal pattern when it gets very hot, at about 900 °C. The hot pattern can dissolve much more carbon than the cold one. On cooling, the carbon has to go somewhere:
+
+- **Slow cooling:** the carbon has time to move. Layers of soft iron and hard iron carbide form. This is **pearlite**.
+- **Quenching:** the carbon is trapped. The distorted crystal is called **martensite**. It is very hard and brittle.
+- **Tempering:** you heat the quenched steel again, gently. It loses some hardness and gains much toughness.
+
+### How do you choose a material?
+
+First ask what the part must do. Then find the property that counts. A bicycle frame should be stiff and light. A crash barrier should take up much energy and not shatter, so it needs **toughness**. A knife should be hard.
+
+<Ask id="E03-12.q04" />
+
+<Ask id="E03-12.q05" />
+
+- **Hot and loaded for long?** Watch for **creep**, a slow plastic strain under constant stress. It becomes important above about half of the melting temperature in kelvin.
+- **Cold?** Some steels become brittle below a transition temperature.
+- **Many cycles?** Look at fatigue.
+- **Sea water, price, welding?** They often decide in the end.
+
+### Worked engineering example
+
+You want a light, flat floor panel of given length and width. It must not sag more than a given value. You can choose its thickness h. Steel (E = 200 GPa, ρ = 7850 kg/m³) or aluminium (E = 70 GPa, ρ = 2700 kg/m³)?
+
+1. The bending stiffness is proportional to E·h³. It is fixed, so h is proportional to 1/E^(1/3).
+2. The mass is proportional to ρ·h, so to ρ/E^(1/3).
+3. Steel: 7850/200^(1/3) = 7850/5.85 = 1342.
+4. Aluminium: 2700/70^(1/3) = 2700/4.12 = 655.
+5. The aluminium panel has only 655/1342 = **49%** of the mass. It is (200/70)^(1/3) = 1.42 times as thick.
+
+**Compare this with a rod in tension.** There, the mass is proportional to ρ/E. Steel gives 39.3 and aluminium 38.6, almost the same. So the best material depends on the **kind of load**, not only on the material.
+
+For more, read about the [dislocation basis of yield](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06:_Yield_and_Fracture/6.02:_Dislocation_Basis_of_Yield_and_Creep).

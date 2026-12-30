@@ -26,7 +26,11 @@ const figures=[
  ['e03-03','120','300','Friction drops to'],
  ['e03-07','30','80','The wall prevents 0.36 mm'],
  ['e03-08','1','2','FL/4 = 400 N·m'],
- ['e03-10','20','60','times the torque of the solid shaft']
+ ['e03-10','20','60','times the torque of the solid shaft'],
+ ['m03-08','4','10','37% of the difference'],
+ ['e03-09','3','4','The sag is too large'],
+ ['e03-11','0','22.5','This is a principal plane'],
+ ['e03-12','50','5','Very many boundaries']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

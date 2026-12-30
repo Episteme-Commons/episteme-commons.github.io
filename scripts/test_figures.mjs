@@ -71,3 +71,17 @@ test('friction, heat, beam diagrams and tube match independent values',()=>{
  // Torque by adding thin rings with a stress that grows with the radius.
  for(const d of [0,20,60]){const R=Math.sqrt(1600+d*d)/2,m=20000;let T=0;for(let k=0;k<m;k++){const q=d/2+(k+.5)*(R-d/2)/m;T+=60*q/R*q*2*Math.PI*q*(R-d/2)/m}assert.ok(Math.abs(n(rows('E03-10',d)['Torque at 60 MPa'])-T/1000)<.6,String(d))}
 });
+test('cooling, sag, turned cut and grains match independent values',()=>{
+ const n=x=>Number(x.replace('about ','').split(' ')[0].replace('−','-'));
+ // Cooling by many small steps instead of the formula.
+ for(const t of [0,10,24,40]){let T=80;const m=200000;for(let k=0;k<m;k++)T-=.1*(T-20)*t/m;const r=rows('M03-08',t);assert.ok(Math.abs(n(r.Temperature)-T)<.06);assert.ok(Math.abs(n(r.Rate)+.1*n(r['Above the room']))<.011)}
+ // Box 60 × 100 × 5 mm by strips; sag as the integral of the moment times x/2 (unit load method).
+ let I=0;for(let k=0;k<100000;k++){const y=-50+(k+.5)/1000;I+=(Math.abs(y)>45?60:10)*y*y/1000}
+ for(const L of [1,3,4,6]){const r=rows('E03-09',L),l=L*1000;let v=0;for(let k=0;k<20000;k++){const x=(k+.5)*l/40000;v+=2*2000*x*x/2*l/40000/(2e5*I)}
+  assert.ok(Math.abs(n(r.Sag)-v)<.06);assert.ok(Math.abs(n(r['Largest stress'])-2000*l/2*50/I)<.06);assert.ok(Math.abs(n(r['Allowed sag'])-l/300)<.06)}
+ // Balance of forces on a wedge: traction on the cut, split along its normal and along the cut.
+ for(const a of [0,22.5,45,67.5,100,180]){const q=a*Math.PI/180,c=Math.cos(q),s=Math.sin(q),tx=90*c+30*s,ty=30*c+30*s,r=rows('E03-11',a);assert.ok(Math.abs(n(r['Normal stress σ'])-(tx*c+ty*s))<.06);assert.ok(Math.abs(n(r['Shear stress τ'])-(ty*c-tx*s))<.06)}
+ // A quarter of the grain size doubles the part that comes from the boundaries.
+ for(const [a,b] of [[100,25],[80,20],[20,5]])assert.ok(Math.abs(2*(n(rows('E03-12',a)['Yield stress'])-70)-(n(rows('E03-12',b)['Yield stress'])-70))<2);
+ assert.equal(rows('E03-12',100)['Yield stress'],'144 MPa');
+});

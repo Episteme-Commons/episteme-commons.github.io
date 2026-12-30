@@ -1,0 +1,76 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Does the stress depend on how you cut?
+
+Pull a bar and cut it straight across. You find only normal stress. Now cut it at an angle. The same force acts, but it is no longer at a right angle to the cut. A part of it acts along the cut, so there is shear stress too.
+
+Nothing has changed in the bar. Only your cut has. It is like a vector: turn the axes, and the components change, but the vector stays.
+
+<Ask id="E03-11.q01" />
+
+### What happens when you turn the cut?
+
+Take a flat piece with normal stresses σx and σy and a shear stress τ. The balance of a small wedge gives the stress on a cut turned by θ:
+
+<Math tex={String.raw`\sigma=\frac{\sigma_x+\sigma_y}{2}+\frac{\sigma_x-\sigma_y}{2}\cos2\theta+\tau_{xy}\sin2\theta`} display={true}/>
+
+Plot normal stress against shear stress for all angles. You get a circle, **Mohr's circle**:
+
+<Math tex={String.raw`C=\frac{\sigma_x+\sigma_y}{2}\qquad R=\sqrt{\Bigl(\frac{\sigma_x-\sigma_y}{2}\Bigr)^2+\tau_{xy}^2}`} display={true}/>
+
+C is its centre, and R is its radius. If you turn the cut by θ, you move by 2θ on the circle.
+
+<Explore id="E03-11" />
+
+- The largest and smallest normal stresses are σ₁ = C + R and σ₂ = C − R. These are the **principal stresses**. On their planes, the shear stress is zero.
+- The largest shear stress in this plane is R. It acts at 45° to the principal planes.
+
+<Ask id="E03-11.q02" />
+
+### When does a part fail?
+
+A tension test gives you one number, the yield stress σ_Y. But a real part is pulled, bent and twisted at once. You need a rule that turns all this into **one** equivalent stress.
+
+**Ductile metals** yield because layers of atoms slide. So shear counts.
+
+- **Tresca**: the largest shear stress decides. The equivalent stress is the largest minus the smallest principal stress. Do not forget the third direction, where the stress is often zero.
+- **Von Mises**: a smooth average of all shear stresses. It usually fits tests a little better.
+
+For a shaft with a bending stress σ and a torsion stress τ:
+
+<Math tex={String.raw`\sigma_{\text{Tresca}}=\sqrt{\sigma^2+4\tau^2}\qquad\sigma_{\text{Mises}}=\sqrt{\sigma^2+3\tau^2}`} display={true}/>
+
+**Brittle materials** break open across the largest tension. For them, compare σ₁ with the tensile strength.
+
+<Ask id="E03-11.q03" />
+
+### Why does a part break after years?
+
+A paper clip survives one bend, but not twenty. Repeated loads can start a tiny crack, often at a notch. Each cycle opens it a little more. In the end, the rest of the section breaks at once. This is **fatigue**, and it happens below the yield stress.
+
+<Ask id="E03-11.q04" />
+
+Tests give an **S-N curve**: the stress amplitude S against the number of cycles N to failure. Many steels have an **endurance limit**. Below it, they last practically for ever in the test. Aluminium alloys usually have no such limit.
+
+If the load changes, use **Miner's rule** for a first estimate. Each load uses up the share n/N of the life. At a sum of 1, expect failure. It is a rough rule, so leave a margin.
+
+Fatigue life improves with round corners, smooth surfaces and lower amplitudes.
+
+<Ask id="E03-11.q05" />
+
+### Worked engineering example
+
+A solid shaft with a diameter of 30 mm carries a bending moment of 150 N·m and a torque of 200 N·m. The steel yields at 300 MPa. Is it safe against yielding?
+
+1. Bending stress: 32M/(πd³) = 32 × 150 000/(π × 27 000) = 56.6 MPa.
+2. Torsion stress: 16T/(πd³) = 16 × 200 000/(π × 27 000) = 37.7 MPa.
+3. Circle: C = 28.3 MPa, R = √(28.3² + 37.7²) = 47.2 MPa.
+4. Principal stresses: σ₁ = 75.5 MPa and σ₂ = −18.9 MPa.
+5. Tresca: 2R = **94 MPa**. Von Mises: √(56.6² + 3 × 37.7²) = **86 MPa**.
+6. Safety factors: 300/94 = 3.2 and 300/86 = 3.5.
+
+**Is this enough?** Not yet. The shaft turns, so each point is stretched and pressed once per revolution. At 1500 revolutions per minute, it reaches a million cycles in 11 hours. So compare the bending amplitude of 57 MPa with the endurance limit, and include the effect of notches.
+
+For more, read [Stress Transformation](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/12:_Stress_Transformation) and the page on [fatigue](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/06:_Yield_and_Fracture/6.05:_Fatigue).
