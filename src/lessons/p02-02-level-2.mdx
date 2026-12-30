@@ -1,0 +1,62 @@
+---
+minutes: 60
+goals:
+  - Draw free bodies and solve for forces and acceleration.
+  - Find forces between bodies that move together.
+  - Use friction and circular motion.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The way that always works
+
+1. Cut one body free. Draw **all** forces on it, and only those.
+2. Choose axes: one along the acceleration.
+3. Write ΣF = m·a for each axis.
+4. If there are more unknowns, cut the next body.
+
+**On a slope:** the weight has m·g·sin α along it and m·g·cos α into it.
+
+<Ask id="P02-02.q33" />
+
+### Friction
+
+- At rest: as large as needed, at most μ·N.
+- Sliding: μ·N, against the motion.
+- N is not always the weight. A rope that pulls upwards makes it smaller.
+
+<Diagram draw="pull" args={{m1:'3',m2:'5',angle:'0',mu:'0.25'}} />
+
+<Ask id="P02-02.q31" />
+
+### Bodies that move together
+
+First take all as **one** body to find a. Then cut to find the force between them.
+
+**Example 1.** Weights of 6 and 4 kg over a light pulley. a = g × (6 − 4)/10 = 1.96 m/s². Rope: 4 × (9.81 + 1.96) = **47.1 N**. It lies between both weights.
+
+<Ask id="P02-02.q32" />
+
+### Lifts
+
+N = m·(g + a), with a counted **upwards**. Braking on the way down is an acceleration upwards.
+
+### On a circle
+
+The forces to the centre must give m·v²/r. There is no extra outward force in your drawing.
+
+| Case | What gives m·v²/r? |
+| --- | --- |
+| flat curve | friction |
+| banked curve | part of the normal force |
+| bucket at the top | weight + push of the bucket |
+| hill top | weight − push of the road |
+
+**Example 2.** Flat curve, r = 80 m, μ = 0.6: v = √(0.6 × 9.81 × 80) = **21.7 m/s**.
+
+### Common mistakes
+
+- "m·a" is drawn as a force.
+- μ·N is used although the body rests.
+- Action and reaction are drawn on the same body.

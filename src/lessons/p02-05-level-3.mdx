@@ -1,0 +1,54 @@
+---
+minutes: 70
+goals:
+  - Decide between rolling and slipping.
+  - Solve hits against bodies that can turn.
+  - Use energy for falling rods and wheels.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Which tool?
+
+- times or accelerations → M = J·α and F = m·a
+- speeds after a way or an angle → energy
+- hits and changes of J → angular momentum
+
+### Rolling or slipping?
+
+For rolling on a slope, friction must give the turning:
+
+<Math tex={String.raw`\mu\ge\frac{\tan\beta}{1+\dfrac{mR^2}{J}}`} display={true}/>
+
+For a ball: μ ≥ 2/7·tan β. For a ring: μ ≥ ½·tan β. In pure rolling, friction does **no** work, since the touching point rests.
+
+<Ask id="P02-05.q45" />
+
+**Example 1.** A bowling ball starts with 6 m/s and no spin. Friction slows it and spins it up until v = ω·R. About a point on the floor, the momentum stays: m·v₀·R = m·v·R + ⅖·m·R²·v/R. v = 5/7 × 6 = **4.29 m/s**, for each value of μ.
+
+### Changing J
+
+<Diagram draw="whirl" args={{J:'0.8',m:'1',r:'0.8',to:'0.2',w:'4'}} />
+
+<Ask id="P02-05.q44" />
+
+Take care with the energy. J·ω stays, so E = (J·ω)²/(2J) grows if J falls.
+
+### A hit on a body with an axis
+
+The axis also pushes during the hit. So the momentum of the system does not stay. But this push has no torque **about the axis**. So use the angular momentum about it:
+
+<Math tex={String.raw`m\,v\,d=(J+m\,d^2)\,\omega`} display={true}/>
+
+**Example 2.** 10 g with 400 m/s hits the end of a hanging rod (2 kg, 1 m). J = 0.667 kg·m². ω = 0.01 × 400 × 1/0.677 = **5.9 rad/s**. After this, use energy for the swing.
+
+### Falling rods
+
+A rod that falls over about its foot: m·g·L/2 = ½·(m·L²/3)·ω², so ω² = 3·g/L. At the start of a fall from the level position, its end has 1.5·g. It is faster than a free stone.
+
+### GATE habits
+
+- Name the axis before you write J or M.
+- Use the fixed axis, the centre of mass or the touching point of rolling. For other points, M = J·α fails.
+- Check: J of a real body lies between 0 and m·R².

@@ -1,0 +1,49 @@
+---
+minutes: 55
+goals:
+  - Explain resonance and its limits.
+  - Check the small-angle rule.
+  - Connect waves with measuring and with music.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why is everything a spring?
+
+Near a point of rest, each smooth energy curve looks like a parabola: E ≈ E₀ + ½·k·x². So each stable system swings like a spring, if the swing is **small**. The k is the curvature of the energy. This holds for bridges, for atoms in a crystal and for an electric circuit.
+
+### Large swings
+
+For a pendulum, sin θ is smaller than θ. So the period grows:
+
+<Math tex={String.raw`T\approx 2\pi\sqrt{\frac{L}{g}}\left(1+\frac{\theta_0^2}{16}\right)`} display={true}/>
+
+<Diagram draw="plot" args={{f:'sin(x) / x*pi/180',names:'sin θ / θ',xmin:'0',xmax:'80',ymin:'0',ymax:'1.4',xl:'θ in °',yl:'pull back'}} />
+
+At 10°, the error is only 0.2%. But this is already 160 s per day for a clock.
+
+### Resonance
+
+Energy goes in if the force points along the **velocity**. At the natural frequency, this is so all the time. Then only damping limits the swing.
+
+<Ask id="P02-06.q56" />
+
+### Waves as a tool
+
+A wave can only show details of about its own length. Short waves need a high frequency. But they are damped faster.
+
+<Ask id="P02-06.q57" />
+
+<Diagram draw="wave" args={{L:'1',loops:'6'}} />
+
+To tell two near tones apart, you must listen for about 1/Δf. A short sound has no exact tone. The same rule limits what we can know about a particle in quantum physics.
+
+### Interview questions
+
+Answer aloud first.
+
+- Why do soldiers not march in step over a bridge? <br/>**Idea:** their rhythm could meet a natural frequency; small damping, large swing.
+- What travels in a wave if the matter stays in its place? <br/>**Idea:** energy and momentum.
+- Why does a guitar need a body of wood? <br/>**Idea:** a thin string moves little air; the body has a large surface.
+- Does resonance break the energy law? <br/>**Idea:** no; many small works add up, until damping takes as much as comes in.

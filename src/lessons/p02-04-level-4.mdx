@@ -1,0 +1,58 @@
+---
+minutes: 55
+goals:
+  - Derive the rocket equation and the energy loss.
+  - Decide when a hit is short.
+  - Explain hits in reactors, in space and on roads.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why momentum stays
+
+Newton's third law says: the inner forces come in pairs and cancel. There is a deeper reason. If the laws are the same **at each place**, momentum must stay. If they are the same at each time, energy must stay. So momentum also holds where Newton's laws fail, for light and for atoms.
+
+### What does "short" mean?
+
+Compare the time of the hit with the natural period T of the body.
+
+- hit much shorter than T: only its area counts
+- force much longer than T: only its size counts
+
+<Ask id="P02-04.q56" />
+
+### The rocket
+
+In a short time, the gas dm leaves with the relative speed u:
+
+<Math tex={String.raw`m\,dv=-u\,dm\quad\Rightarrow\quad \Delta v=u\,\ln\frac{m_0}{m_1}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'ln(x)',names:'Δv/u',xmin:'1',xmax:'20',ymin:'0',ymax:'3',xl:'m₀/m₁',yl:'Δv/u'}} />
+
+The logarithm grows slowly. This is why rockets have stages: they throw away empty tanks.
+
+### Change your point of view
+
+A hit is simplest if you ride along with the centre of mass. There, the total momentum is zero, and in an elastic hit both speeds just turn around.
+
+<Ask id="P02-04.q57" />
+
+A probe near a planet does the same without touching it. In the view of the planet, the speed stays. In the view of the sun, the probe gains up to twice the speed of the planet.
+
+### Neutrons in a reactor
+
+A neutron of mass 1 hits a nucleus of mass A at rest, head on. It keeps the part
+
+<Math tex={String.raw`\left(\frac{A-1}{A+1}\right)^2`} display={true}/>
+
+of its energy. Water (A = 1) can take it all in one hit, lead less than 2%. So water slows neutrons down and lead does not.
+
+### Interview questions
+
+Answer aloud first.
+
+- Why does a gun kick back, and who gets more energy, the gun or the bullet? <br/>**Idea:** equal momentum, E = p²/(2m), so the light bullet.
+- When may you neglect weight during a hit? <br/>**Idea:** if F·Δt of the weight is small beside m·Δv.
+- Can kinetic energy be lost completely? <br/>**Idea:** only if the total momentum is zero.
+- Which law do you use for a car crash, and what does e mean there? <br/>**Idea:** momentum; e falls from 0.3 at walking speed to almost 0 at high speed.

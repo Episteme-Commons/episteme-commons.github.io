@@ -1,0 +1,56 @@
+---
+minutes: 75
+goals:
+  - Find ranges of loads with friction.
+  - Find when stacked bodies slip.
+  - Solve banked curves and cones.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two limits with friction
+
+A block on a slope with a rope can be about to slide **down** or **up**. Friction turns around. So the load has a range:
+
+<Math tex={String.raw`m_2(\sin\alpha-\mu\cos\alpha)\le m_1\le m_2(\sin\alpha+\mu\cos\alpha)`} display={true}/>
+
+<Diagram draw="pull" args={{m1:'3',m2:'5',angle:'35',mu:'0.2'}} />
+
+<Ask id="P02-02.q44" />
+
+**First check:** does it move at all? Compare the driving force with the largest friction.
+
+### Up and down a slope
+
+Up: friction and gravity brake together. Down: friction works against gravity.
+
+<Ask id="P02-02.q45" />
+
+### Pushing or pulling
+
+A pull upwards at the angle β needs the least force at tan β = μ. A push downwards needs more. Above some angle, no push can move the box: it locks.
+
+### Stacked blocks
+
+1. Which force speeds up the block that you do **not** pull? Only friction, at most μ·N.
+2. This gives the largest common acceleration.
+3. Then F = (sum of masses)·a.
+
+**Example 1.** 3 kg on 6 kg, smooth floor, μ = 0.4. Pull the lower one: a ≤ 3.92, F = 9 × 3.92 = **35.3 N**. Pull the upper one: a ≤ 0.4 × 3 × 9.81/6 = 1.96, F = **17.7 N**.
+
+### Banked curve
+
+Without friction: tan α = v²/(g·r). With friction, there is a highest and a lowest speed:
+
+<Math tex={String.raw`v^2=g r\,\frac{\tan\alpha\pm\mu}{1\mp\mu\tan\alpha}`} display={true}/>
+
+### Weight on a circling string
+
+Vertical: S·cos α = m·g. Level: S·sin α = m·ω²·r. So tan α = ω²·r/g, and T = 2π·√(L·cos α/g).
+
+### Exam traps
+
+- Light pulley and light rope: the same force on both sides. A heavy pulley: not the same.
+- Movable pulley: the ways differ by a factor 2, so the accelerations do, too.
+- "Just" slips, "just" lifts off: put friction to its limit, or N = 0.

@@ -1,0 +1,60 @@
+---
+minutes: 70
+goals:
+  - Split a task into a hit and a motion.
+  - Use e for falls and for hits at an angle.
+  - Find forces from jets and rockets.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two laws in one task
+
+Many tasks have two parts. Ask for each part: what stays the same?
+
+| Part | Use | Not |
+|---|---|---|
+| short hit, bodies stick | momentum | energy |
+| swing, slide or rise after it | energy | momentum |
+
+<Ask id="P02-04.q45" />
+
+**Example 1.** 20 g with 300 m/s stays in a 4 kg block. V = 0.02 × 300/4.02 = 1.49 m/s. The block then slides with μ = 0.3: s = V²/(2μg) = **0.38 m**. Energy in the first step would give 21 m/s, which is far too much.
+
+### Hits with e
+
+<Diagram draw="crash" args={{m1:'3',v1:'4',m2:'1',v2:'-2',e:'0.6'}} />
+
+Two equations always do the job: the momentum and v₂' − v₁' = e·(v₁ − v₂).
+
+<Ask id="P02-04.q44" />
+
+A ball that falls on a floor: v' = e·v. So the height after n bounces is
+
+<Math tex={String.raw`h_n=e^{2n}\,h_0`} display={true}/>
+
+### Hits at an angle
+
+Without friction, the hit only pushes at a right angle to the surface.
+
+- along the surface: the velocity stays
+- at a right angle: it turns around and is multiplied by e
+
+So a ball leaves a floor flatter than it came. The same split works for two balls: use the line through both centres.
+
+### A stream of mass
+
+If mass flows, there is an impulse per second:
+
+<Math tex={String.raw`F=\dot m\,\Delta v`} display={true}/>
+
+This gives the push of a jet, the load of falling sand and the thrust of a rocket. For sand on a moving belt, the motor needs F·v = ṁ·v². Only half of this ends up as motion. The rest becomes heat, since the sand slips until it has the speed of the belt.
+
+**Example 2.** 40 kg/s of sand falls on a belt with 2 m/s. F = 80 N, P = **160 W**. The sand gains only 80 W.
+
+### GATE habits
+
+- Draw arrows before and after.
+- Choose one direction as positive.
+- Check the energy at the end. It must not grow.

@@ -4797,7 +4797,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 235,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "motion.displacement",
@@ -4812,7 +4812,8 @@
       "source_ids": [
         "physics-motion",
         "calculus-derivative",
-        "trig-vectors"
+        "trig-vectors",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -4869,7 +4870,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Motion on curves in detail, relative motion and air resistance are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -4981,7 +4982,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "force.net-force",
@@ -4998,7 +4999,8 @@
         "physics-second-law",
         "physics-third-law",
         "physics-motion",
-        "trig-vectors"
+        "trig-vectors",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -5055,7 +5057,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Friction laws, circular motion and systems with changing mass are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -5172,7 +5174,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 250,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "energy.kinetic",
@@ -5188,7 +5190,8 @@
         "physics-work",
         "physics-energy",
         "physics-second-law",
-        "calculus-integral"
+        "calculus-integral",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -5244,7 +5247,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Potential energy as a function in space, heat and thermal energy in detail are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -5360,7 +5363,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 250,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "momentum.momentum",
@@ -5377,7 +5380,8 @@
         "physics-momentum",
         "physics-second-law",
         "physics-third-law",
-        "calculus-integral"
+        "calculus-integral",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -5432,7 +5436,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The rocket equation and collisions of turning bodies are not covered. The coefficient of restitution was not found on the page that was read.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -5545,7 +5549,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 75,
+      "estimated_minutes": 260,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "rotation.angular-velocity",
@@ -5562,7 +5566,8 @@
         "physics-torque",
         "physics-angular-momentum",
         "physics-second-law",
-        "physics-momentum"
+        "physics-momentum",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -5616,7 +5621,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Rotation about axes that change direction, and the gyroscope, are not covered. The table of moments of inertia was not on the pages that were read. Its values were checked by numerical integration.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -5733,7 +5738,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 250,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "oscillation.simple-harmonic",
@@ -5753,7 +5758,8 @@
         "physics-waves",
         "physics-second-law",
         "calc3-second-order",
-        "trig-graphs"
+        "trig-graphs",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -5809,7 +5815,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The wave equation, reflection, the Doppler effect and vibration with damping in numbers are not covered. Vibration of machines has its own lesson.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -5922,7 +5928,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 235,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "matter.density",
@@ -5941,7 +5947,8 @@
         "physics-fluids",
         "physics-forces",
         "geometry-key",
-        "geometry-solids"
+        "geometry-solids",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -5998,7 +6005,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Moving liquids, surface tension, gases with changing density and forces on slanted walls are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

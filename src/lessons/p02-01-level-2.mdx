@@ -1,0 +1,69 @@
+---
+minutes: 55
+goals:
+  - Split a motion into independent parts.
+  - Use the motion equations for throws, braking and curves.
+  - Read ways and turning points from graphs.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two motions at once
+
+A thrown ball moves along the ground **and** falls. The two parts do not disturb each other.
+
+<Diagram draw="toss" args={{v:'16',angle:'55',path:'1'}} />
+
+<Math tex={String.raw`x=v\cos\alpha\;t,\qquad y=h+v\sin\alpha\;t-\tfrac12gt^2`} display={true}/>
+
+<Ask id="P02-01.q33" />
+
+From level ground:
+
+- time in the air: 2·v·sin α/g
+- height: v²·sin²α/(2g)
+- range: v²·sin 2α/g, largest at 45°
+
+**Example 1.** 12 m/s at 40°. Range: 144 × sin 80°/9.81 = **14.5 m**.
+
+From a height, a flatter throw goes further.
+
+<Ask id="P02-01.q31" />
+
+### Constant acceleration
+
+| Missing quantity | Equation |
+| --- | --- |
+| s | v = u + a·t |
+| v | s = u·t + ½·a·t² |
+| t | v² = u² + 2·a·s |
+
+Choose the equation that does **not** contain the quantity that you neither know nor need.
+
+### Curves
+
+On a circle, two parts of the acceleration form a right angle:
+
+- to the centre: v²/r, since the direction changes,
+- along the path: dv/dt, since the speed changes.
+
+**Example 2.** v = 15 m/s, r = 90 m, braking with 2 m/s². To the centre: 2.5. Total: √(2.5² + 2²) = **3.2 m/s²**.
+
+### Relative velocity
+
+Velocity of A seen from B: v_A − v_B, as arrows. A boat in a river: add its velocity in the water to that of the water.
+
+### Graphs
+
+- The slope of x over t is v. The slope of v over t is a.
+- The area below v over t is the displacement.
+- A body turns back where **v changes its sign**, not where a does.
+
+<Ask id="P02-01.q32" />
+
+### Common mistakes
+
+- km/h put into an equation with m/s².
+- The equations for constant a are used when a changes.
+- Displacement and path are mixed up after a turning point.

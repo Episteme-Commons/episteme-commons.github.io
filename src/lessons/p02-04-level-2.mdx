@@ -1,0 +1,63 @@
+---
+minutes: 60
+goals:
+  - Find an impulse from a force–time curve.
+  - Use the momentum of a whole system.
+  - Solve hits along a line, with and without bounce.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The law for hits
+
+In a hit, the force is large, short and unknown. So use its area over time:
+
+<Math tex={String.raw`\int F\,dt=m\,v_2-m\,v_1`} display={true}/>
+
+<Diagram draw="plot" args={{f:'3*sin(18*x)*sin(18*x)',names:'F',xmin:'0',xmax:'10',ymin:'0',ymax:'4',xl:'t in ms',yl:'F in kN'}} />
+
+Velocities have a sign. A ball that comes with 20 m/s and flies back with 15 m/s changes by 35 m/s, not by 5.
+
+**Example 1.** 0.4 kg, 20 m/s in, 15 m/s back, contact 8 ms. Mean force: 0.4 × 35/0.008 = **1750 N**.
+
+<Ask id="P02-04.q32" />
+
+### The whole system
+
+The bodies push each other with equal and opposite forces. In the sum, these cancel:
+
+<Math tex={String.raw`m_1v_1+m_2v_2=m_1v_1'+m_2v_2'`} display={true}/>
+
+This holds if no large force acts from outside during the hit. Weight and friction are small beside the force of the hit.
+
+<Ask id="P02-04.q31" />
+
+### How much bounce?
+
+The number e compares the speeds apart and together:
+
+<Math tex={String.raw`e=\frac{v_2'-v_1'}{v_1-v_2}`} display={true}/>
+
+- e = 1: elastic, no energy lost
+- e = 0: both stay together, largest loss
+
+<Diagram draw="crash" args={{m1:'4',v1:'3',m2:'1',v2:'0',e:'1'}} />
+
+A quick way: find the common velocity c first. Then each body leaves with v' = c − e·(v − c).
+
+**Example 2.** 4 kg with 3 m/s hits 1 kg at rest, e = 1. c = 12/5 = 2.4 m/s. The first leaves with 2.4 − 0.6 = **1.8 m/s**, the second with 2.4 + 2.4 = **4.8 m/s**. Check: 4.8 − 1.8 = 3.
+
+<Ask id="P02-04.q33" />
+
+### The lost energy
+
+<Math tex={String.raw`\Delta E=\frac12\,\frac{m_1m_2}{m_1+m_2}\,(1-e^2)\,(v_1-v_2)^2`} display={true}/>
+
+Only the relative speed counts. The part of the common motion can never be lost.
+
+### Common mistakes
+
+- Signs forgotten for bodies that meet head on.
+- Energy used where bodies stick together.
+- Momentum used for one body alone while the other one pushes it.

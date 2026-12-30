@@ -1,0 +1,60 @@
+---
+minutes: 60
+goals:
+  - Find work from curves and with friction.
+  - Use energy to find speeds and ways.
+  - Find power for lifting and driving.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Work as an area
+
+<Math tex={String.raw`W=\int F\,dx`} display={true}/>
+
+- constant force: F·s·cos β
+- spring from x₁ to x₂: ½·k·(x₂² − x₁²)
+- friction: −μ·N·s
+
+<Ask id="P02-03.q32" />
+
+### The energy account
+
+<Math tex={String.raw`E_{k1}+E_{p1}+W_{motor}=E_{k2}+E_{p2}+\text{heat by friction}`} display={true}/>
+
+1. Choose two states.
+2. Write down height, speed and spring for both.
+3. Add friction and motor on the way.
+
+**Example 1.** A box slides 4 m down a slope of 30° with μ = 0.25, from rest. ½·v² = 9.81 × (2 − 0.25 × 0.866 × 4) = 11.1. v = **4.7 m/s**. The mass cancels.
+
+Energy is the best tool if the task asks for **speeds or ways, not times**.
+
+### The loop
+
+<Diagram draw="loop" args={{h:'6.5',R:'2.2'}} />
+
+At the top, gravity must give at least the acceleration v²/R. So v² = g·R there. Then the energy gives the height.
+
+<Ask id="P02-03.q31" />
+
+### Power
+
+<Math tex={String.raw`P=\frac{dW}{dt}=F\,v`} display={true}/>
+
+- lifting: m·g·(vertical speed)
+- pumping: ρ·Q·g·h
+- driving: (drag + rolling + slope + m·a)·v
+
+Then divide by the efficiency to get the input.
+
+<Ask id="P02-03.q33" />
+
+**Example 2.** 900 kg up a slope of 5% at 25 m/s: 900 × 9.81 × 25 × 0.05 = **11 kW**, plus drag.
+
+### Common mistakes
+
+- A spring that is already pressed: ½·k·(Δx)² is wrong.
+- N = m·g on a slope.
+- kWh is energy, kW is power.
