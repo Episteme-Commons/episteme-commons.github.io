@@ -2,13 +2,15 @@
 import Base from '../layouts/Base.astro';
 import RecallCard from '../components/RecallCard.astro';
 import StudyClient from '../components/StudyClient.astro';
+import Retry from '../components/Retry.astro';
+import {closeHref} from '../lib/topics';
 import {pilotLessons,lessonHref} from '../lib/curriculum';
 const lessons=pilotLessons.filter(l=>l.stage==='authored');
 const total=lessons.reduce((s,l)=>s+l.estimated_minutes,0);
 ---
 <Base title="My study desk">
  <div class="page-intro"><h1>My study desk</h1>
- <nav class="jump" aria-label="Study desk shortcuts"><a href="#review-queue">Review cards</a><a href="#journal">Error journal</a><a href="#progress">Progress</a><a href="#backup">Export</a></nav>
+ <nav class="jump" aria-label="Study desk shortcuts"><a href="#review-queue">Review cards</a><a href="#retry">Missed questions</a><a href="#journal">Error journal</a><a href="#progress">Progress</a><a href="#backup">Export</a></nav>
  </div>
  <div data-dashboard>
   <p class="notice" data-study-warning hidden>Local storage is unavailable or the saved record is unreadable. Study and paper recall still work, but progress will not be saved.</p>
@@ -16,7 +18,7 @@ const total=lessons.reduce((s,l)=>s+l.estimated_minutes,0);
   <p role="status" data-study-feedback class="small muted"></p>
   <div class="desk-grid">
    <div class="desk-main">
-   <section class="review-box"><div class="section-head"><h2 id="review-queue" tabindex="-1">Recall queue</h2><span class="small muted" data-queue-count>25 new</span></div>
+   <section class="review-box"><div class="section-head"><h2 id="review-queue" tabindex="-1">Recall queue</h2><span class="small muted" data-queue-count>45 new</span></div>
     <div data-queue-controls hidden>
      <label for="queue-filter" class="small">Review by lesson</label>
      <select class="field" id="queue-filter"><option value="">All lessons</option>{lessons.map(l=><option value={l.id}>{l.title}</option>)}</select>
@@ -29,6 +31,7 @@ const total=lessons.reduce((s,l)=>s+l.estimated_minutes,0);
     </div>
     <details class="schedule"><summary>How to review</summary><p>Answer from memory, then reveal and rate. Due cards come first. “Again” resets the card to tomorrow. “Remembered” uses intervals of 1, 3, 7, 14 and 30 days. Early successes keep their current deadline.</p></details>
    </section>
+  <Retry/>
   <section class="section" id="journal"><h2>Error journal</h2><p>Notes stay in this browser. Anyone with access to this profile can read them.</p>
    <form data-journal-form class="panel journal-form" hidden>
     <label for="journal-lesson">Lesson</label><select class="field" id="journal-lesson" name="lesson">{lessons.map(l=><option value={l.id}>{l.title}</option>)}</select>
@@ -40,12 +43,13 @@ const total=lessons.reduce((s,l)=>s+l.estimated_minutes,0);
   </section>
   </div>
   <section class="panel study-overview" id="progress">
-   <h2>Lessons</h2><p data-study-count>0 of {lessons.length} lessons marked studied</p><progress aria-label="Lessons marked studied" data-study-progress max={lessons.length} value="0"></progress>
-   <p class="small muted">{total} min estimated first pass · Self-reported progress</p>
-   <ul class="study-lessons">{lessons.map(l=><li data-progress-id={l.id}><div><a href={lessonHref(l.id)}>{l.title}</a><span class="small muted">{l.id} · {l.estimated_minutes} min estimate</span></div><span class="status" data-progress-status>Not yet studied</span></li>)}</ul>
+   <h2>Lessons</h2><p data-study-count>0 of {lessons.length} topics completed</p><progress aria-label="Topics completed" data-study-progress max={lessons.length} value="0"></progress>
+   <p class="small muted">{total} min estimated first pass. Pass a closing set to complete a topic.</p>
+   <ul class="study-lessons">{lessons.map(l=><li data-progress-id={l.id}><div><a href={lessonHref(l.id)}>{l.title}</a><span class="small muted">{l.id} · {l.estimated_minutes} min estimate</span><a class="small" href={closeHref(l.id)}>Closing set</a></div><span class="status" data-progress-status>Not completed</span></li>)}</ul>
+   <a class="button" href="/exam/">Final exam</a>
   </section>
   </div>
-  <section class="section" id="backup"><h2>Study record</h2><p class="muted">Clearing browser data or switching browsers will lose or separate your study record. Export your progress, ratings and journal as JSON. Exercise drafts are stored separately and excluded. Importing and cross-device sync are not part of this pilot.</p><button class="button" type="button" data-export disabled>Export study record</button></section>
+  <section class="section" id="backup"><h2>Study record</h2><p class="muted">Clearing browser data or switching browsers will lose or separate your study record. Export your progress, ratings, question results and journal as JSON. Exercise drafts are stored separately and excluded. Importing and cross-device sync are not part of this pilot.</p><button class="button" type="button" data-export disabled>Export study record</button></section>
  </div>
  <StudyClient />
 </Base>

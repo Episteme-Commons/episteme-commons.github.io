@@ -21,7 +21,23 @@ const cards={
  'M01-02':['A heater model starts at 20 °C and gains 3 degrees per minute. What does it predict after 2 minutes?',[
  ['6 °C','That is the increase. Add it to the starting temperature to get the predicted reading.'],
  ['26 °C','Yes. Two minutes add 6 degrees to the starting 20 °C. Now consider how a real measurement might differ.'],
- ['46 °C','Only the rate is multiplied by elapsed time. The starting temperature enters the calculation once.']],1]
+ ['46 °C','Only the rate is multiplied by elapsed time. The starting temperature enters the calculation once.']],1],
+ 'M01-03':['You double the side of a square steel plate and keep its thickness. What happens to its mass?',[
+ ['It doubles','Each side doubles, and there are two of them. Count how many small plates fit in the large one.'],
+ ['It becomes four times as large','Yes. Four small plates cover the large one. Mass follows area here, because the thickness stays the same.'],
+ ['It becomes eight times as large','That would need the thickness to double as well. Here only two lengths change.']],1],
+ 'M01-04':['Two equal blocks and a 3 kg weight balance an 11 kg weight. What does one block weigh?',[
+ ['4 kg','Yes. Take 3 kg off both sides, then halve both sides. The scale stays level at every step.'],
+ ['5.5 kg','That halves 11 kg while the 3 kg weight is still on the scale. Take it off both sides first.'],
+ ['7 kg','Adding 3 to 11 tips the scale. Take 3 kg off both sides, then share what is left between two blocks.']],0],
+ 'M01-05':['Cart B starts 20 m ahead at 2 m/s. Cart A follows at 4 m/s. When does A catch B?',[
+ ['After 5 s','A reaches the 20 m mark after 5 s, but B has moved on by then.'],
+ ['After 10 s','Yes. A gains 2 m every second, so 20 m takes 10 s. Both carts are then at 40 m.'],
+ ['Never','A is faster, so the gap shrinks every second. It would stay open only if A were no faster than B.']],1],
+ 'M01-06':['A steel sheet is 0.8 mm thick. Which value is the same thickness in metres?',[
+ ['8 × 10⁻³ m','That is 8 mm, ten times too thick. Write 0.8 as 8 × 10⁻¹ first.'],
+ ['8 × 10⁻⁴ m','Yes. 0.8 mm is 8 × 10⁻¹ mm, and one millimetre is 10⁻³ m. The exponents add to −4.'],
+ ['0.8 × 10³ m','That is 800 m. A millimetre is smaller than a metre, so the exponent must be negative.']],1]
 };
 const [question,options,correct]=cards[id];
 ---

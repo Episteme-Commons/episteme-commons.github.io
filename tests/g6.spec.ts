@@ -1,7 +1,10 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const lessonPaths=['/learn/f00-01/','/learn/f00-02/','/learn/f00-03/','/learn/m01-01/','/learn/m01-02/'];
-test('all five authored lessons can be completed in sequence and remain after reload',async({page})=>{
+import fs from 'node:fs';
+import {view,show} from '../src/lib/questions.mjs';
+const lessonPaths=['/learn/f00-01/','/learn/f00-02/','/learn/f00-03/','/learn/m01-01/','/learn/m01-02/','/learn/m01-03/','/learn/m01-04/','/learn/m01-05/','/learn/m01-06/'];
+test('all nine authored lessons can be completed in sequence and remain after reload',async({page})=>{
+ test.setTimeout(90_000);
  await page.goto(lessonPaths[0]);
  for(const [i,path] of lessonPaths.entries()){
   await expect(page).toHaveURL(new RegExp(path+'$'));
@@ -13,16 +16,28 @@ test('all five authored lessons can be completed in sequence and remain after re
   await page.getByRole('link',{name:'Recall',exact:true}).click();
   await expect(page.locator('[data-recall]').first()).toBeVisible();
   await page.getByRole('link',{name:'Interview',exact:true}).click();
-  await page.getByRole('button',{name:'Mark lesson studied'}).click();
-  await expect(page.getByRole('button',{name:'Studied — undo'})).toHaveAttribute('aria-pressed','true');
-  if(i<4)await page.locator('a[rel="next"]').click();
+  // Completing a lesson now means passing its closing set of ten questions.
+  await page.getByRole('link',{name:'Take the closing set'}).click();
+  await page.getByRole('button',{name:'Start'}).click();
+  const id=path.split('/')[2].toUpperCase(),bank=JSON.parse(fs.readFileSync('curriculum/questions/'+id.toLowerCase()+'.json','utf8'));
+  const items=await page.evaluate(id=>JSON.parse(localStorage.getItem('episteme.questions.v1')!).closings[id].active.items,id);
+  for(const item of items){
+   const v:any=view(bank.questions.find((q:any)=>q.id===item.id),item);
+   if(v.kind==='number')await page.locator('[data-question]').getByRole('textbox').fill(show(v.answer));
+   else await page.locator('[data-question] .q-option').nth(v.options.findIndex((o:any)=>o.right)).click();
+   await page.locator('[data-next]').click();
+  }
+  await page.getByRole('button',{name:'Submit now'}).click();
+  await expect(page.locator('[data-result] h1')).toHaveText('10 out of 10');
+  await expect(page.locator('[data-summary]')).toContainText('Topic completed');
+  if(i<lessonPaths.length-1)await page.getByRole('link',{name:/^Next: /}).click();
  }
  await page.goto('/study/');
- await expect(page.locator('[data-study-count]')).toHaveText('5 of 5 lessons marked studied');
+ await expect(page.locator('[data-study-count]')).toHaveText('9 of 9 topics completed');
  await page.reload();
- await expect(page.locator('[data-study-count]')).toHaveText('5 of 5 lessons marked studied');
- await page.goto(lessonPaths[0]+'#oral');await page.getByRole('button',{name:'Studied — undo'}).click();
- await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('4 of 5 lessons marked studied');
+ await expect(page.locator('[data-study-count]')).toHaveText('9 of 9 topics completed');
+ await page.goto(lessonPaths[0]+'#oral');await page.getByRole('button',{name:'Reopen topic'}).click();
+ await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('8 of 9 topics completed');
 });
 test('recall from lesson persists on desk, early success leaves date, again resets',async({page})=>{
  await page.goto(lessonPaths[0]+'#recall');
@@ -32,15 +47,15 @@ test('recall from lesson persists on desk, early success leaves date, again rese
  await expect(card.locator('[data-review-status]')).toContainText('Next review');
  const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('episteme.study.v1')!));
  expect(stored.reviews[0].level).toBe(0);
- await page.goto('/study/');await expect(page.locator('[data-queue-count]')).toHaveText('0 due · 24 new');
+ await page.goto('/study/');await expect(page.locator('[data-queue-count]')).toHaveText('0 due · 44 new');
  const match=page.locator('[data-recall-item="'+stored.reviews[0].id+'"]');await expect(match).toBeHidden();
  await page.getByLabel('Show scheduled reviews, too').check();
  await expect(match).toBeVisible();await match.getByText('Reveal answer').click();await match.getByRole('button',{name:'Remembered'}).click();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('episteme.study.v1')!).reviews[0])).toEqual(stored.reviews[0]);
  await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('episteme.study.v1')!);s.reviews[0].due--;s.reviews[0].lastDay--;localStorage.setItem('episteme.study.v1',JSON.stringify(s));});
- await page.reload();await expect(page.locator('[data-queue-count]')).toHaveText('1 due · 24 new');
+ await page.reload();await expect(page.locator('[data-queue-count]')).toHaveText('1 due · 44 new');
  await match.getByText('Reveal answer').click();await match.getByRole('button',{name:'Again'}).click();
- await expect(page.locator('[data-queue-count]')).toHaveText('0 due · 24 new');
+ await expect(page.locator('[data-queue-count]')).toHaveText('0 due · 44 new');
 });
 test('journal persists, renders text safely, exports and deletes',async({page})=>{
  await page.goto('/study/');
@@ -66,7 +81,7 @@ test('corrupt storage is preserved and paper recall remains usable',async({page}
  expect(await page.evaluate(()=>localStorage.getItem('episteme.study.v1'))).toBe('{invalid');
 });
 for(const theme of ['light','dark']){
- for(const path of ['/study/','/learn/f00-02/','/learn/m01-01/','/learn/m01-02/']){
+ for(const path of ['/study/','/learn/f00-02/','/learn/m01-01/','/learn/m01-02/','/learn/m01-03/','/learn/m01-04/','/learn/m01-05/','/learn/m01-06/']){
   test('G6 mobile axe '+theme+' '+path,async({page})=>{
    await page.setViewportSize({width:375,height:900});
    await page.addInitScript(theme=>localStorage.setItem('episteme.theme',theme),theme);

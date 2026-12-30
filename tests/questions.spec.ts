@@ -1,0 +1,140 @@
+import {test,expect,type Page} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs';
+import {view,show} from '../src/lib/questions.mjs';
+const lessons=['F00-01','F00-02','F00-03','M01-01','M01-02','M01-03','M01-04','M01-05','M01-06'];
+const banks=lessons.map(id=>JSON.parse(fs.readFileSync('curriculum/questions/'+id.toLowerCase()+'.json','utf8')));
+const find=(id:string)=>banks.flatMap(b=>b.questions).find((q:any)=>q.id===id);
+const record=(page:Page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('episteme.questions.v1')??'null'));
+const study=(page:Page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('episteme.study.v1')??'null'));
+const complete=(page:Page,ids=lessons)=>page.addInitScript(ids=>{if(!localStorage.getItem('episteme.study.v1'))localStorage.setItem('episteme.study.v1',JSON.stringify({version:1,completed:ids,reviews:[],journal:[]}))},ids);
+async function fill(page:Page,item:any,how:'right'|'wrong',asChoice:boolean){
+ const v:any=view(find(item.id),item,asChoice),box=page.locator('[data-question]');
+ await expect(box.locator('.q-prompt')).toHaveText(v.prompt);
+ if(v.kind==='number')await box.getByRole('textbox').fill(how==='right'?show(v.answer):'98765');
+ else await box.locator('.q-option').nth(v.options.findIndex((o:any)=>o.right===(how==='right'))).click();
+}
+// Answers the drawn set: r = right, w = wrong, anything else = blank.
+async function answer(page:Page,plan:string,asChoice=false){
+ const s=await record(page),a=asChoice?s.exam:(Object.values(s.closings) as any[]).find(c=>c.active).active;
+ for(const [i,item] of a.items.entries()){
+  if(plan[i]==='r'||plan[i]==='w')await fill(page,item,plan[i]==='r'?'right':'wrong',asChoice);
+  await page.locator('[data-next]').click();
+ }
+ await page.getByRole('button',{name:'Submit now'}).click();
+}
+async function clean(page:Page){
+ const report=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+ expect(report.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+}
+test('in-lesson question: names the slip, allows a retry, then new numbers',async({page})=>{
+ await page.goto('/learn/m01-01/');await expect(page.locator('.ask .q')).toHaveCount(5);
+ const ask=page.locator('.ask').nth(1),prompt=ask.locator('.q-prompt');
+ const [a,b,c]=(await prompt.innerText()).match(/\d+/g)!.map(Number);
+ await ask.getByRole('button',{name:'Check'}).click();await expect(ask.getByRole('status')).toHaveText('Type a number first.');
+ await ask.getByRole('textbox').fill('ten');await ask.getByRole('button',{name:'Check'}).click();await expect(ask.getByRole('status')).toContainText('number only');
+ await ask.getByRole('textbox').fill(String((a+b)*c));await ask.getByRole('textbox').press('Enter');
+ await expect(ask.getByRole('status')).toContainText('You added first');await expect(ask.locator('.q-answer')).toHaveCount(0);
+ await ask.getByRole('textbox').fill(String(a+b*c));await ask.getByRole('button',{name:'Check'}).click();
+ await expect(ask.locator('.q-answer')).toContainText('Right.');await expect(ask.locator('.q-answer')).toContainText('Answer: '+(a+b*c));
+ await ask.getByRole('button',{name:'Try other numbers'}).click();await expect(ask.getByRole('textbox')).toBeFocused();await expect(ask.getByRole('textbox')).toHaveValue('');
+ const choice=page.locator('.ask').first();
+ await choice.locator('.q-option[data-right=false]').first().click();await choice.getByRole('button',{name:'Check'}).click();
+ await expect(choice.getByRole('status')).toContainText('Try again');await choice.getByRole('button',{name:'Show the answer'}).click();
+ await expect(choice.locator('.q-option[data-right=true]')).toContainText('Right answer');
+ expect(await record(page)).toBeNull();
+});
+test('a topic: fail, get new questions, pass, retry misses, sit the exam',async({page})=>{
+ await page.goto('/exam/');await expect(page.getByRole('heading',{name:'No completed topics yet'})).toBeVisible();
+ await page.goto('/learn/f00-02/#oral');await page.getByRole('link',{name:'Take the closing set'}).click();
+ await page.getByRole('button',{name:'Start'}).click();const first=(await record(page)).closings['F00-02'].active.items.map((i:any)=>i.id);
+ await answer(page,'rrrrrrrwwb');
+ await expect(page.locator('[data-result] h1')).toHaveText('7 out of 10');await expect(page.locator('[data-summary]')).toContainText('You need 8');
+ expect((await study(page)).completed).toEqual([]);expect((await study(page)).journal).toHaveLength(2);
+ await page.getByLabel('Hide questions I got right').check();await expect(page.locator('[data-review] .q:visible')).toHaveCount(3);
+ await page.getByRole('button',{name:'Take a new set'}).click();
+ const second=(await record(page)).closings['F00-02'].active.items.map((i:any)=>i.id);expect(second.filter((x:string)=>first.includes(x))).toEqual([]);
+ await answer(page,'rrrrrrrrrw');
+ await expect(page.locator('[data-summary]')).toContainText('Topic completed');expect((await study(page)).completed).toEqual(['F00-02']);
+ await expect(page.getByRole('link',{name:/^Next: Dimensions/})).toBeVisible();
+ // Missed questions wait until tomorrow, then clear after two right answers.
+ await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('1 of 9 topics completed');
+ await expect(page.locator('[data-retry-count]')).toHaveText('0 due · 4 later');await expect(page.locator('.journal-entry')).toHaveCount(3);
+ await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('episteme.questions.v1')!);s.missed=s.missed.slice(0,1).map((m:any)=>({...m,due:m.due-1,streak:1}));localStorage.setItem('episteme.questions.v1',JSON.stringify(s))});
+ await page.reload();const box=page.locator('[data-retry-box]');
+ const q=find((await record(page)).missed[0].id),prompt=await box.locator('.q-prompt').innerText();
+ if(q.type==='choice')await box.locator('.q-option[data-right=true]').click();
+ else{
+  const sizes=Object.values(q.vars) as any[][],rows=sizes.reduce((a:any[],v)=>a.flatMap(r=>v.map((_,i)=>[...r,i])),[[]]);
+  await box.getByRole('textbox').fill(show((rows.map(vars=>view(q,{id:q.id,vars,order:[0,1,2,3]})) as any[]).find(v=>v.prompt===prompt).answer));
+ }
+ await box.getByRole('button',{name:'Check'}).click();await expect(box.getByRole('status')).toHaveText('Right again. This question is cleared.');
+ await box.getByRole('button',{name:'Continue'}).click();await expect(page.locator('[data-retry-empty]')).toHaveText('All missed questions are cleared.');
+ // Exam from the one completed topic: 6 right, 3 wrong, 1 blank = 15.
+ await page.getByRole('link',{name:'Final exam',exact:true}).first().click();
+ await expect(page.locator('[data-topics] li')).toHaveText(['Measurement, units and uncertainty']);
+ await page.getByText('10 questions').click();await page.getByRole('button',{name:'Start the clock'}).click();
+ await expect(page.locator('[data-time]')).toContainText(/^1[12]:\d\d left$/);
+ for(const x of await page.locator('[data-palette] button').all()){await x.click();await expect(page.locator('[data-question] .q-option')).toHaveCount(4)}
+ await page.locator('[data-palette] button').first().click();
+ await answer(page,'rrrrrrwwwb',true);
+ await expect(page.locator('[data-result] h1')).toHaveText('15 out of 30');await expect(page.locator('[data-summary]')).toContainText('6 right, 3 wrong, 1 blank');
+ await expect(page.locator('[data-extra]')).toContainText('3 marks');await expect(page.locator('[data-weak] tbody tr')).toHaveCount(1);
+ await page.goto('/exam/');await page.getByRole('button',{name:/15 out of 30/}).click();await expect(page.locator('[data-result] h1')).toHaveText('15 out of 30');
+});
+test('exam draws evenly from completed topics and submits itself',async({page})=>{
+ await complete(page);await page.clock.install({time:new Date('2027-01-05T09:00:00')});
+ await page.goto('/exam/');await page.getByText('100 questions').click();await page.getByRole('button',{name:'Start the clock'}).click();
+ await expect(page.locator('[data-time]')).toContainText(/^(120:00|119:5\d) left$/);
+ const items=(await record(page)).exam.items;expect(items).toHaveLength(100);for(const id of lessons)expect([11,12]).toContain(items.filter((i:any)=>i.id.startsWith(id)).length);
+ await fill(page,items[0],'right',true);await page.getByRole('button',{name:'Mark to revisit'}).click();
+ await page.clock.runFor(60000);await page.reload();
+ await expect(page.getByRole('button',{name:'Question 1, answered, marked to revisit'})).toBeVisible();await expect(page.locator('[data-time]')).toContainText(/^11[89]:/);
+ await fill(page,items[0],'right',true);
+ await page.goto('/study/');await page.clock.fastForward('03:00:00');await page.goto('/exam/');
+ await expect(page.locator('[data-result] h1')).toHaveText('3 out of 300');await expect(page.locator('[data-announce]')).toContainText('Time ran out');
+});
+test('closing set survives a reload; earlier studied marks are kept and can be reopened',async({page})=>{
+ await complete(page,['M01-01']);await page.goto('/learn/m01-01/close/');await expect(page.locator('[data-standing]')).toContainText('still counts as completed');
+ await page.getByRole('button',{name:'Start'}).click();const items=(await record(page)).closings['M01-01'].active.items;
+ await fill(page,items[0],'right',false);await page.locator('[data-next]').click();await page.reload();
+ await expect(page.locator('.q-head')).toHaveText('Question 2 of 10');await expect(page.locator('[data-answered]')).toHaveText('1 of 10 answered');
+ await page.getByRole('button',{name:'Submit'}).click();await page.getByRole('button',{name:'Submit now'}).click();
+ await expect(page.locator('[data-summary]')).toContainText('stays completed');expect((await study(page)).completed).toEqual(['M01-01']);
+ await page.goto('/learn/m01-01/#oral');await page.getByRole('button',{name:'Reopen topic'}).click();
+ await expect(page.locator('[data-study-feedback]')).toContainText('Topic reopened');expect((await study(page)).completed).toEqual([]);
+});
+test('unreadable question record is kept and a set still works',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('episteme.questions.v1','{broken'));
+ await page.goto('/learn/f00-01/close/');await expect(page.locator('[data-storage]')).toBeVisible();
+ await page.getByRole('button',{name:'Start'}).click();await page.locator('.q-option').first().click();
+ await page.getByRole('button',{name:'Submit'}).click();await page.getByRole('button',{name:'Submit now'}).click();
+ await expect(page.locator('[data-review] .q')).toHaveCount(10);expect(await page.evaluate(()=>localStorage.getItem('episteme.questions.v1'))).toBe('{broken');
+});
+test('keyboard only',async({page})=>{
+ await page.goto('/learn/f00-01/close/');await page.getByRole('button',{name:'Start'}).press('Enter');
+ await page.keyboard.press('Space');await expect(page.locator('[data-answered]')).toHaveText('1 of 10 answered');
+ await page.keyboard.press('ArrowDown');await expect(page.locator('[data-question] input').nth(1)).toBeChecked();
+ await page.keyboard.press('Enter');await expect(page.locator('.q-head')).toHaveText('Question 2 of 10');await expect(page.locator('[data-question] input').first()).toBeFocused();
+});
+test('without JavaScript the lesson questions and answers are readable',async({browser})=>{
+ const page=await(await browser.newContext({javaScriptEnabled:false})).newPage();await page.goto('http://127.0.0.1:4173/learn/f00-02/');
+ await expect(page.locator('.ask details')).toHaveCount(5);await page.locator('.ask summary').first().click();await expect(page.locator('.ask details p').first()).toBeVisible();
+ for(const url of ['/exam/','/learn/f00-02/close/']){await page.goto('http://127.0.0.1:4173'+url);await expect(page.locator('main noscript .notice')).toBeVisible()}
+});
+for(const theme of ['light','dark'])for(const width of [375,1280])test('question pages are accessible '+theme+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:812});await page.addInitScript(t=>localStorage.setItem('episteme.theme',t),theme);await complete(page);
+ await page.goto('/learn/f00-02/close/');await page.evaluate(()=>document.fonts.ready);await clean(page);
+ await page.getByRole('button',{name:'Start'}).click();await clean(page);await answer(page,'rwrwrwrwrb');await clean(page);
+ await page.goto('/exam/');await expect(page.locator('[data-lengths] input')).toHaveCount(5);await clean(page);
+ await page.getByRole('button',{name:'Start the clock'}).click();await page.locator('.q-option').first().click();await clean(page);
+ await page.getByRole('button',{name:'Submit'}).click();await clean(page);await page.getByRole('button',{name:'Submit now'}).click();await clean(page);
+ await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('episteme.questions.v1')!);s.missed.forEach((m:any)=>m.due--);localStorage.setItem('episteme.questions.v1',JSON.stringify(s))});
+ await page.goto('/study/');await expect(page.locator('[data-retry-box] .q')).toBeVisible();await clean(page);
+});
+for(const width of [1001,1010,1060])test('header fits at '+width,async({page})=>{
+ await page.setViewportSize({width,height:800});await page.goto('/exam/');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ expect(await page.locator('.header-row').evaluate(r=>{const b=[...r.children].map(c=>c.getBoundingClientRect()).filter(x=>x.width).sort((a,b)=>a.left-b.left);return b.every((x,i)=>!i||x.left>=b[i-1].right-1)})).toBeTruthy();
+});

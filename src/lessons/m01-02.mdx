@@ -1,3 +1,4 @@
+import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import FunctionPlot from '../components/FunctionPlot.astro';
 
@@ -5,11 +6,15 @@ import FunctionPlot from '../components/FunctionPlot.astro';
 
 A function is a rule that assigns one output to each allowed input. The **domain** is the set of allowable inputs; the **range** is the set of outputs actually obtained. A function can assign the same output to different inputs. It cannot assign two different outputs to the same input under the same rule.
 
+<Ask id="M01-02.q01" />
+
 For instance, f(x) = x² over the reals has all real numbers as its domain and nonnegative real numbers as its range. That same rule restricted to x between −2 and 2 has range from 0 to 4, including the endpoints. The stated domain matters.
 
 <Math tex={String.raw`g(x)=\frac{1}{x-2}`} display={true}/>
 
 For real-valued g with its maximal real domain, x = 2 is excluded because division by zero is undefined. Its range includes all real numbers except zero: for any nonzero output y, the input x = 2 + 1/y is allowed.
+
+<Ask id="M01-02.q02" />
 
 ### Why are a rule, table and graph related?
 
@@ -21,12 +26,18 @@ Suppose a simplified heating model predicts a temperature increase of 3 K per mi
 
 At t = 2, the predicted reading is 26 °C. Over the stated continuous domain from 0 to 4 minutes, the model's range is 20 to 32 °C, because its slope is positive and the endpoints are included. The slope corresponds to 3 K/min; the intercept corresponds to a temperature reading of 20 °C.
 
+<Ask id="M01-02.q03" />
+
 <FunctionPlot />
 
 ### Does a line through the points prove the model?
 
 No. The plotted circles are deliberately invented observations. The line is a separate prediction. For example, at 2 min the invented reading is 25.7 °C; the residual (reading minus prediction) is −0.3 K. That mismatch alone cannot establish measurement error, model inadequacy or any physical cause. Real experiments would require instrument uncertainty, repeated observations and appropriate comparison criteria.
 
+<Ask id="M01-02.q04" />
+
 The line is only specified on 0–4 min. Extrapolating to 60 min assumes that the same heating rate remains valid, despite possible heat loss or control changes. A rule can be mathematically valid and physically inappropriate. This is the same distinction used when comparing CFD or control models to measurement.
+
+<Ask id="M01-02.q05" />
 
 See [OpenStax College Algebra §3.1](https://openstax.org/books/college-algebra-2e/pages/3-1-functions-and-function-notation) for function notation and representations. Interpolation, regression, error propagation, derivatives and dynamic systems are later topics.

@@ -1,0 +1,69 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Where do the rules of powers come from?
+
+A power counts equal factors: 10³ = 10 × 10 × 10. Every rule follows from counting them.
+
+| Rule | Why |
+| --- | --- |
+| 10² × 10³ = 10⁵ | 2 factors and 3 more make 5 |
+| 10⁵ ÷ 10² = 10³ | 2 of the 5 factors cancel |
+| (10²)³ = 10⁶ | 3 groups of 2 factors |
+
+The rules need equal bases. 2³ × 5² has no shared base, so you cannot add its exponents. They also do not cover sums: 10² + 10³ = 1100, not 10⁵.
+
+<Ask id="M01-06.q01" />
+
+### What can a negative or fractional exponent mean?
+
+You cannot count −3 factors. But we can choose a meaning that keeps the rules working. Follow the pattern down: 10² = 100, 10¹ = 10. Each step divides by 10. So 10⁰ = 1, and then 10⁻¹ = 1/10. For any nonzero a:
+
+<Math tex={String.raw`a^0=1,\qquad a^{-n}=\frac{1}{a^n}`} display={true}/>
+
+A negative exponent gives a reciprocal, not a negative number.
+
+Fractions follow in the same way. The rule needs a^½ × a^½ = a¹, so a^½ must be the **square root** of a. For a ≥ 0, √a means the root that is not negative. In general a^(1/n) is the n-th root. Roots split over products, √(ab) = √a × √b for a, b ≥ 0. They do not split over sums: √(9 + 16) = 5, while 3 + 4 = 7.
+
+<Ask id="M01-06.q02" />
+
+### Why do engineers write numbers with powers of ten?
+
+Steel has a stiffness of about 200 000 000 000 Pa. It is easy to lose a zero. **Scientific notation** writes a number as a × 10ⁿ, where |a| is at least 1 and less than 10, and n is an integer. So this is 2 × 10¹¹ Pa. SI prefixes name some of the powers: kilo is 10³, mega 10⁶, giga 10⁹, milli 10⁻³ and micro 10⁻⁶. The same value is 200 GPa.
+
+<Ask id="M01-06.q03" />
+
+To multiply, multiply the front numbers and add the exponents. To add, first give both numbers the same exponent.
+
+<Ask id="M01-06.q04" />
+
+Move through the powers of ten below. Each step is a factor of ten, not a fixed distance. The sizes are typical, rounded values.
+
+<Explore id="M01-06" />
+
+### Worked engineering example
+
+How does the flow in a small water pipe behave? The Reynolds number compares inertia with viscous effects:
+
+<Math tex={String.raw`Re=\frac{\rho v D}{\mu}`} display={true}/>
+
+Take ρ = 1000 kg/m³, v = 2 m/s, D = 25 mm and μ = 1 mPa·s. First write everything in base units: 10³, 2, 2.5 × 10⁻² and 10⁻³.
+
+1. Front numbers: 1 × 2 × 2.5/1 = 5.
+2. Exponents: 3 + 0 − 2 − (−3) = 4.
+3. So Re = 5 × 10⁴.
+
+If you forget to change 25 mm into metres, you get 5 × 10⁷. The front number is still right, so only the exponent shows the mistake.
+
+### How do you check a result before you trust it?
+
+Estimate its **order of magnitude**, which is its nearest power of ten. Round every input to one digit, do the arithmetic in your head and compare. A factor of 1000 usually points to millimetres and metres, or kilo and mega.
+
+Powers also turn a change of size into a change of behaviour. Double every length of a solid part, and its mass grows by 2³ = 8.
+
+<Ask id="M01-06.q05" />
+
+Finally, keep only the digits that your data support. If the lengths are known to about 1%, then 3.1 × 10² mm is honest and 3.14159 × 10² mm is not.
+
+See [OpenStax College Algebra §1.2](https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation) for the exponent rules and scientific notation, and [§1.3](https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents) for roots and fractional exponents. Exponential functions, where the unknown is in the exponent, and logarithms come in a later lesson.

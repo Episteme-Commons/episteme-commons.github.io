@@ -1,0 +1,41 @@
+---
+import {figures,shown} from '../lib/figures.mjs';
+const {id}=Astro.props as {id:keyof typeof figures};
+const f=figures[id],d=f.draw(f.start),key='explore-'+id.toLowerCase();
+---
+<figure class="panel explore" data-explore={id}>
+ <h4 id={key+'-title'}>{f.title}</h4>
+ <div class="explore-grid">
+  <svg viewBox="0 0 450 280" role="img" aria-label={d.label} set:html={d.svg}/>
+  <div>
+   <div class="explore-control" hidden><label for={key}>{f.control}: <output for={key}>{shown(f,f.start)}</output></label><input type="range" id={key} min={f.min} max={f.max} step={f.step} value={f.start}/></div>
+   <dl>{d.rows.map(([k,v])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </div>
+ </div>
+ <figcaption class="small" aria-live="polite">{d.text}</figcaption>
+</figure>
+<script>
+ import {figures,shown} from '../lib/figures.mjs';
+ for(const root of document.querySelectorAll<HTMLElement>('[data-explore]')){
+  const f=figures[root.dataset.explore as keyof typeof figures];
+  const input=root.querySelector('input')!,svg=root.querySelector('svg')!,values=[...root.querySelectorAll('dd')];
+  const draw=()=>{
+   const v=Number(input.value),d=f.draw(v);
+   svg.innerHTML=d.svg;values.forEach((x,i)=>x.textContent=d.rows[i][1]);
+   root.querySelector('output')!.textContent=shown(f,v);input.setAttribute('aria-valuetext',shown(f,v));
+   root.querySelector('figcaption')!.textContent=d.text;
+  };
+  root.querySelector<HTMLElement>('.explore-control')!.hidden=false;
+  input.addEventListener('input',draw);draw();
+ }
+</script>
+<style>
+.explore{margin:1.4rem 0}.explore h4{font:580 1.1rem var(--serif);margin:0 0 .6rem}
+.explore-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem 1.6rem;align-items:center}
+.explore svg{width:100%;display:block}.explore svg :global(text){font:13px var(--sans);fill:var(--ink)}.explore svg :global(.big){font:600 24px var(--mono)}
+.explore-control label{font-weight:560;font-size:.94rem}.explore-control output{font-family:var(--mono);color:var(--accent)}
+.explore-control input{display:block;width:100%;height:40px;accent-color:var(--accent);cursor:ew-resize}
+dl{margin:.4rem 0 0;font-size:.92rem}dl div{display:flex;justify-content:space-between;gap:.8rem;border-top:1px solid var(--line);padding:.45rem 0}dt{color:var(--muted)}dd{margin:0;font-family:var(--mono);text-align:right;overflow-wrap:anywhere}
+figcaption{margin-top:.8rem;min-height:3.2em;line-height:1.55}
+@media(max-width:700px){.explore-grid{grid-template-columns:1fr}}
+</style>

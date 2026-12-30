@@ -1,0 +1,66 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What does it mean to solve an equation?
+
+A **solution** is a value that makes the equation true. For 3x + 4 = 19, the value 5 works, because 3 × 5 + 4 = 19. Solving means finding every such value. A linear equation in one unknown has x only to the first power, and it ends in one of three ways:
+
+| Last line | Meaning |
+| --- | --- |
+| x = 5 | One solution |
+| 2 = 5 (false) | No solution |
+| 0 = 0 (always true) | Every allowed value is a solution |
+
+You can always check a solution by putting it back into the original equation.
+
+<Ask id="M01-05.q01" />
+
+### Why does an inequality sometimes flip?
+
+Engineering limits are often **inequalities**: the stress must be at most a limit, the flow at least a minimum. The solution is then a whole range of values.
+
+You may add or subtract the same number on both sides, and multiply or divide by the same positive number. The order stays the same. Multiplying or dividing by a **negative** number reverses the order. The number line shows why: 2 lies to the left of 3, but −2 lies to the right of −3. Changing the sign mirrors the line around zero.
+
+<Math tex={String.raw`-2x<6\;\Rightarrow\;x>-3`} display={true}/>
+
+Test one value from your answer. For x = 0, the original says 0 < 6, which is true, and 0 > −3 agrees.
+
+<Ask id="M01-05.q02" />
+
+### What do two equations tell you together?
+
+One equation such as x + y = 10 has many solutions: every point on a line. A second equation gives a second line. A solution of the **system** must satisfy both, so it is the point where the lines cross. Two different lines with the same slope never cross, and then the system has no solution. If both equations describe the same line, every point on it is a solution.
+
+In the picture below, cart B starts 20 m ahead at 2 m/s. Cart A follows. Change the speed of A and watch the crossing point.
+
+<Explore id="M01-05" />
+
+<Ask id="M01-05.q03" />
+
+To solve without a graph, remove one unknown. With **substitution**, you solve one equation for one unknown and put the result into the other. With **elimination**, you add or subtract the equations so that one unknown disappears. Both rest on the same fact: equal amounts can replace each other.
+
+<Ask id="M01-05.q04" />
+
+### Worked engineering example
+
+A 6 m beam rests on a support at each end. A load of 900 N sits 2 m from the left end. What do the supports carry? Ignore the beam's own weight.
+
+The beam is at rest, which gives two equations. The vertical forces balance, and so do the turning effects about the left end:
+
+<Math tex={String.raw`R_L+R_R=900`} display={true}/>
+<Math tex={String.raw`6R_R=2\times900`} display={true}/>
+
+The second equation has only one unknown, so solve it first: the right support carries 300 N. Then the left support carries 900 − 300 = 600 N. The support closer to the load carries more, as you would expect.
+
+Now add a limit. Each support can take at most 750 N. For any load P in the same place, the left support carries 2P/3. So 2P/3 ≤ 750, which gives P ≤ 1125 N. The left support sets the limit, because it carries more.
+
+### How far can you trust the answer?
+
+- **Count the equations.** In general you need as many independent equations as unknowns. Writing the same one twice does not help.
+- **Look at the crossing.** If two lines are almost parallel, a small error in the data moves the crossing a long way.
+- **Ask whether it is possible.** A mass of −3 kg can solve the equations and still be wrong. Check the signs and the model. When you count whole things under an upper limit, round down.
+
+<Ask id="M01-05.q05" />
+
+Read more in OpenStax College Algebra: [§2.2 linear equations](https://openstax.org/books/college-algebra-2e/pages/2-2-linear-equations-in-one-variable), [§2.7 inequalities](https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities) and [§7.1 systems in two variables](https://openstax.org/books/college-algebra-2e/pages/7-1-systems-of-linear-equations-two-variables).

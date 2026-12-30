@@ -1,0 +1,46 @@
+---
+import '../styles/questions.css';
+import {topics} from '../lib/topics';
+---
+<section class="section" id="retry" data-retry={JSON.stringify(topics.map(t=>({id:t.id,title:t.title,href:t.href})))}>
+ <div class="section-head"><h2 tabindex="-1" data-retry-title>Missed questions</h2><span class="small muted" data-retry-count></span></div>
+ <p data-retry-empty>Questions you miss in a closing set or an exam come back here the next day.</p>
+ <div class="panel" data-retry-box hidden><p class="small muted"><a data-retry-lesson></a></p><div data-retry-question></div><p class="small" role="status" data-retry-note></p><div class="actions" data-retry-actions></div></div>
+</section>
+<script>
+ import {readRecord,writeRecord,noteResult,findQuestion,lessonOf,drawItem,view,mark,parseNumber,journalMisses,journalEntry} from '../lib/questions.mjs';
+ import {drawQuestion,showMarked,loadBanks,getStorage} from '../lib/question-view';
+ import {today,dayLabel,writeStudy} from '../lib/study.mjs';
+ const root=document.querySelector<HTMLElement>('[data-retry]')!,topics=JSON.parse(root.dataset.retry!) as any[];
+ const $=(s:string)=>root.querySelector<HTMLElement>('[data-retry-'+s+']')!;
+ const storage=getStorage(),banks:any[]=[];
+ const queue=()=>(readRecord(storage).state.missed as any[]).filter(m=>topics.some(t=>t.id===lessonOf(m.id))).sort((a,b)=>a.due-b.due);
+ const button=(text:string,act:()=>void)=>{const b=document.createElement('button');b.type='button';b.className='button primary';b.textContent=text;b.addEventListener('click',act);return b};
+ async function next(focus=false){
+  const all=queue(),due=all.filter(m=>m.due<=today());
+  $('count').textContent=all.length?due.length+' due · '+(all.length-due.length)+' later':'';
+  $('box').hidden=!due.length;$('empty').hidden=Boolean(due.length);
+  if(!due.length){if(all.length)$('empty').textContent='Nothing is due today. The next question comes back on '+dayLabel(all[0].due)+'.';else if(focus)$('empty').textContent='All missed questions are cleared.';if(focus)$('title').focus({preventScroll:true});return}
+  const id=due[0].id,lesson=lessonOf(id),topic=topics.find(t=>t.id===lesson);
+  if(!banks.some(b=>b.lesson===lesson)){try{banks.push(...await loadBanks([lesson]))}catch{$('box').hidden=true;$('empty').hidden=false;$('empty').textContent='The questions did not load. Reload the page to try again.';return}}
+  const q:any=findQuestion(banks,id);
+  if(!q){writeRecord(storage,(s:any)=>({...s,missed:s.missed.filter((m:any)=>m.id!==id)}));return next(focus)}
+  const link=$('lesson') as HTMLAnchorElement;link.textContent=topic.title;link.href=topic.href;
+  // Drawn again, so a number question returns with new numbers.
+  const v:any=view(q,drawItem(q));let answer:any=null;const box=drawQuestion(v,'retry',null,a=>{answer=a;$('note').textContent=''});
+  const check=button('Check',()=>{
+   if(answer===null){$('note').textContent=v.kind==='number'?'Type a number first.':'Choose an answer first.';return}
+   if(v.kind==='number'&&parseNumber(answer)===null){$('note').textContent='Enter a number only. The unit is already given.';return}
+   const m=mark(v,answer),right=m.result==='right',r:any=writeRecord(storage,(s:any)=>({...s,missed:noteResult(s.missed,id,right,today())}));
+   if(!right)writeStudy(storage,(s:any)=>journalMisses(s,[journalEntry(v,answer,today())]));
+   showMarked(box,v,answer,m);const kept=r.state.missed.find((x:any)=>x.id===id);
+   $('note').textContent=!r.ok?'This result could not be saved.':!right?'It comes back tomorrow.':kept?'Right. It comes back once more on '+dayLabel(kept.due)+'.':'Right again. This question is cleared.';
+   const go=button('Continue',()=>next(true));$('actions').replaceChildren(go);go.focus({preventScroll:true});
+  });
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target as HTMLElement).matches('input')){e.preventDefault();check.click()}});
+  $('question').replaceChildren(box);$('note').textContent='';$('actions').replaceChildren(check);
+  if(focus)box.querySelector('input')!.focus({preventScroll:true});
+ }
+ next();
+</script>
+<style>[data-retry-note]:empty{display:none}[data-retry-note]{margin:.8rem 0}.actions{margin-top:.8rem}h2:focus{outline:none}</style>

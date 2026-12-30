@@ -8,8 +8,13 @@ const questions=[
  'A probe displays 42.6 °C. What does that tell you about the rest of the tank?',
  'Can you spot a broken equation before running a simulation?',
  'A bracket measures 0.35 m or 35 cm. What changes when you change the unit?',
- 'How much can five readings tell you about the next hour of heating?'
+ 'How much can five readings tell you about the next hour of heating?',
+ 'Why does a design that works at one size fail when every length is doubled?',
+ 'How can you turn a formula around without looking up a new one?',
+ 'When do two facts fix an answer, and when are they not enough?',
+ 'How can you tell that an answer is a million times too large?'
 ];
+const minutes=pilotLessons.reduce((sum,l)=>sum+l.estimated_minutes,0);
 ---
 <Base title="Engineering foundations">
  <div class="workspace">
@@ -33,12 +38,12 @@ const questions=[
    <div id="progress-visual" class="panel" hidden><h2>Your progress</h2><p id="count"></p><progress aria-label="Lessons studied" value="0" max={pilotLessons.length}></progress><a href="/study/">Open study desk →</a></div>
   </section>
   <section class="section">
-   <div class="section-head"><h2>Study path</h2><span class="small muted">5 lessons · 5 h 15 min estimated</span></div>
+   <div class="section-head"><h2>Study path</h2><span class="small muted">{pilotLessons.length} lessons · {Math.floor(minutes/60)} h {minutes%60} min estimated</span></div>
    {pilotLessons.map((l,i)=><a class="lesson-row" data-id={l.id} data-topic={l.title} data-question={questions[i]} href={lessonHref(l.id)}>
     <span class="number mono">0{i+1}</span><div><h3>{l.title}</h3><span class="muted small">{i<3?'Scientific reasoning':'Arithmetic & algebra'}</span></div>
     <span class="small timing">{l.estimated_minutes} min</span><span class="arrow" aria-hidden="true">→</span>
    </a>)}
-   <p class="small muted bottom">These five lessons are previews awaiting independent review. <a href="/curriculum/">See the full curriculum plan</a> or <a href="/atlas/">explore related concepts</a>.</p>
+   <p class="small muted bottom">These lessons are previews awaiting independent review. <a href="/curriculum/">See the full curriculum plan</a> or <a href="/atlas/">explore related concepts</a>.</p>
   </section>
  </div>
 </Base>
@@ -76,14 +81,14 @@ const questions=[
     document.querySelector('#next-question')!.textContent=active.dataset.question!;
    }else{
     document.querySelector('#next-meta')!.textContent='Engineering foundations';
-    document.querySelector('#next-title')!.textContent='All five lessons studied';
+    document.querySelector('#next-title')!.textContent='All lessons studied';
     document.querySelector('#next-question')!.textContent='Use your notes to revisit a mistake and explain how you corrected it.';
     button.href='/study/#journal';button.textContent='Open error journal →';
    }
    document.querySelector<HTMLElement>('#plate-visual')!.hidden=active!==rows[0];
    document.querySelectorAll<HTMLElement>('[data-illustration]').forEach(x=>x.hidden=x.dataset.illustration!==active?.dataset.id);
    document.querySelector<HTMLElement>('#progress-visual')!.hidden=Boolean(active);
-   document.querySelector('#count')!.textContent=done+' of 5 studied · '+due+' reviews due';
+   document.querySelector('#count')!.textContent=done+' of '+rows.length+' studied · '+due+' reviews due';
    document.querySelector('progress')!.value=done;
   }catch{}
  }

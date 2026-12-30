@@ -1,0 +1,64 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What do the letters stand for?
+
+An **expression** such as 3x + 6 is a recipe: take a number, multiply it by 3, add 6. The letter holds a place for a number. An **equation** makes a claim: the two sides have the same value. This difference decides what you may do. You may rewrite an expression only in ways that keep its value. You may change an equation, as long as you do the same thing to both sides.
+
+Two expressions are **equivalent** when they give the same value for every allowed input. The distributive rule gives many of them:
+
+<Math tex={String.raw`a(b+c)=ab+ac`} display={true}/>
+
+Why is it true? A rectangle of height a and width b + c can be cut into two rectangles, with areas ab and ac. The total area stays the same.
+
+<Ask id="M01-04.q01" />
+
+Read from left to right, the rule **expands** a bracket. Read from right to left, it takes out a **common factor**. Like terms combine for the same reason: 3x + 5x = (3 + 5)x = 8x. But 3x + 5 cannot become 8x, because 5 has no factor x.
+
+<Ask id="M01-04.q02" />
+
+### Why does “do the same to both sides” work?
+
+Two equal numbers stay equal if you add 4 to both, or divide both by 7. So each step keeps the claim true. To free one letter, undo what was done to it, starting with the last operation. Take v = u + at. To build v from t, you multiply by a and then add u. So undo the addition first, and then the multiplication.
+
+Step through it below. Watch the value of both sides, for v = 20, u = 5 and a = 3.
+
+<Explore id="M01-04" />
+
+<Ask id="M01-04.q03" />
+
+The same idea covers powers and roots. Undo a square with a root, and a root with a square. If the letter appears twice, first collect its terms and take it out as a factor.
+
+<Ask id="M01-04.q04" />
+
+### Worked engineering example
+
+Heat flows steadily through a flat wall according to
+
+<Math tex={String.raw`q=\frac{k\,(T_1-T_2)}{L}`} display={true}/>
+
+Here q is the heat flow per area, k the conductivity, L the thickness, and T₁ and T₂ the temperatures of the two faces. How thick must the wall be for a chosen q?
+
+1. L divides, so multiply both sides by L: qL = k(T₁ − T₂).
+2. Now q multiplies L, so divide both sides by q, provided q is not zero.
+
+<Math tex={String.raw`L=\frac{k\,(T_1-T_2)}{q}`} display={true}/>
+
+With k = 0.04 W/(m·K), a difference of 30 K and q = 12 W/m², this gives L = 0.04 × 30/12 = 0.1 m. Does it make sense? A smaller allowed heat flow q gives a thicker wall. Yes.
+
+### Which steps can go wrong?
+
+Some steps need a condition. You may not divide by zero, so dividing by (x − 2) loses the case x = 2. Squaring both sides can add false solutions: √x = −3 has no real solution, but squaring gives x = 9.
+
+You can only cancel a **factor** of the whole top and the whole bottom. In (x + 3)/x, the x on top is a term, so it does not cancel. The correct form is 1 + 3/x.
+
+Three quick checks catch most mistakes:
+
+- **Numbers:** put simple values into both forms. Avoid 0, 1 and 2, because wrong forms often agree there.
+- **Units:** both sides must have the same unit.
+- **Direction:** ask whether the result grows and shrinks the way you expect.
+
+<Ask id="M01-04.q05" />
+
+See [OpenStax College Algebra §1.1](https://openstax.org/books/college-algebra-2e/pages/1-1-real-numbers-algebra-essentials) for the rules of real numbers and algebraic expressions, and [§2.3](https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications) for solving a formula for one variable.

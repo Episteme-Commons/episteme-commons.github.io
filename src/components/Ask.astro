@@ -1,0 +1,56 @@
+---
+import '../styles/questions.css';
+import {banks} from '../lib/banks';
+import {view,rightText} from '../lib/questions.mjs';
+const {id}=Astro.props as {id:string};
+const q=banks.flatMap(b=>b.questions).find(q=>q.id===id);
+if(!q)throw new Error('Unknown question '+id);
+const first:any=view(q,{id,vars:Object.keys(q.vars??{}).map(()=>0),order:[2,0,3,1]});
+---
+<aside class="ask" data-ask={JSON.stringify(q)} aria-label="Quick question">
+ <p class="ask-title">Quick question</p>
+ <noscript><p>{first.prompt}</p>{first.options&&<ul>{first.options.map((o:any)=><li>{o.text}</li>)}</ul>}<details><summary>Show the answer</summary><p><strong>{rightText(first)}</strong></p><p>{first.working}</p></details></noscript>
+</aside>
+<script>
+ import {drawItem,view,mark,parseNumber} from '../lib/questions.mjs';
+ import {drawQuestion,showMarked} from '../lib/question-view';
+ for(const root of document.querySelectorAll<HTMLElement>('[data-ask]')){
+  const q=JSON.parse(root.dataset.ask!);
+  const body=document.createElement('div'),actions=document.createElement('div'),note=document.createElement('p');
+  actions.className='actions';note.className='ask-note';note.setAttribute('role','status');
+  root.append(body,note,actions);
+  const button=(text:string,act:()=>void,primary=false)=>{const b=document.createElement('button');b.type='button';b.className='button'+(primary?' primary':'');b.textContent=text;b.addEventListener('click',act);return b};
+  const ask=(focus=false)=>{
+   const v:any=view(q,drawItem(q));let answer:any=null;
+   const box=drawQuestion(v,'ask-'+q.id,null,a=>{answer=a;note.textContent=''});
+   const check=button('Check',()=>{
+    if(answer===null){note.textContent=v.kind==='number'?'Type a number first.':'Choose an answer first.';return}
+    if(v.kind==='number'&&parseNumber(answer)===null){note.textContent='Enter a number only. The unit is already given.';return}
+    const m=mark(v,answer);
+    if(m.result==='right'){
+     showMarked(box,v,answer,m);note.textContent=v.kind==='number'?'':'Right.';
+     actions.replaceChildren(...(q.type==='number'?[button('Try other numbers',()=>ask(true))]:[]));
+     if(!actions.children.length)body.tabIndex=-1;(actions.querySelector('button')??body).focus({preventScroll:true});
+     return;
+    }
+    // Wrong: name the likely slip, keep the question open, and leave the answer to the reader.
+    note.textContent=(m.why||'Not quite. Check it against the explanation above.')+' Try again, or see the answer.';
+    if(!actions.querySelector('[data-reveal]')){
+     const reveal=button('Show the answer',()=>{showMarked(box,v,answer,mark(v,answer));note.textContent='';const again=button(q.type==='number'?'Try other numbers':'Try again',()=>ask(true));actions.replaceChildren(again);again.focus({preventScroll:true})});
+     reveal.dataset.reveal='';actions.append(reveal);
+    }
+   },true);
+   box.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target as HTMLElement).matches('input')){e.preventDefault();check.click()}});
+   note.textContent='';body.replaceChildren(box);actions.replaceChildren(check);
+   if(focus)box.querySelector('input')!.focus({preventScroll:true});
+  };
+  ask();
+ }
+</script>
+<style>
+.ask{margin:2.2rem 0;padding:1.25rem 1.35rem;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--panel);font-family:var(--sans);font-size:1rem}
+.ask-title{font:600 .82rem var(--sans);color:var(--accent);margin:0 0 .5rem}
+.ask :global(.ask-note){font:.95rem/1.55 var(--sans);margin:.8rem 0}.ask :global(.ask-note:empty){margin:.4rem 0}
+.ask :global(div:focus){outline:none}
+@media(max-width:480px){.ask{padding:1rem .95rem}}
+</style>

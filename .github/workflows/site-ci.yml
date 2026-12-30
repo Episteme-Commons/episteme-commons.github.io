@@ -41,7 +41,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run test:contrast
-      - run: node --test scripts/test_dimensions.mjs scripts/test_study.mjs
+      - run: node --test scripts/test_dimensions.mjs scripts/test_study.mjs scripts/test_questions.mjs scripts/test_figures.mjs
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - name: Upload verified static site

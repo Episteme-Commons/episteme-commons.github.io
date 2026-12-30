@@ -6,7 +6,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNTS = dict(F00=5,M01=8,M02=6,M03=10,M04=8,P02=8,E03=12,E04=14,E05=12,E06=10,E07=10,E08=12,C09=10,R10=10)
-PILOT = {"F00-01":"A","F00-02":"B","F00-03":"C","M01-01":"A","M01-02":"B"}
+PILOT = {"F00-01":"A","F00-02":"B","F00-03":"C","M01-01":"A","M01-02":"B","M01-03":"A","M01-04":"A","M01-05":"B","M01-06":"A"}
 
 def read(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
