@@ -1,0 +1,49 @@
+---
+minutes: 45
+goals:
+  - Know how computers find derivatives.
+  - Use higher derivatives in motion design.
+  - Judge the error of a linear model.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three ways of a computer
+
+1. **By a small step:** easy, but with an error from h and from rounding.
+2. **By symbols:** exact, but formulas get very long.
+3. **Automatic:** each step of the program also passes on its slope by the chain rule. Exact, and as fast as the program itself.
+
+<Ask id="M03-02.q56" />
+
+The third way trains neural networks: millions of slopes in one run backwards.
+
+### Dual numbers
+
+Calculate with x + ε and the rule ε² = 0. (3 + ε)² = 9 + 6ε. The value is 9, the slope is 6. No limit is needed, only a new kind of number.
+
+### Jerk
+
+<Ask id="M03-02.q57" />
+
+Place, speed, acceleration, jerk. You feel acceleration as a force and jerk as a "bump". Lifts, trains and cam followers limit it.
+
+<Diagram draw="plot" args={{f:'0.5-0.5*cos(180*x) / 1.5708*sin(180*x)/1.5708',names:'place / speed',xmin:'0',xmax:'1',ymin:'0',ymax:'1.1',xl:'time',yl:'scaled'}} />
+
+### Making things linear
+
+f(x₀ + h) = f + f′h + ½f″h² + … Keep the first two parts. The first part you leave out tells the error.
+
+**Example.** sin θ ≈ θ. The next part is θ³/6. At 10°, it is 0.5% of θ, at 30° it is 4.6%.
+
+Nearly all of control, vibration and strength of materials stands on this step. It is good for small changes, and you can say how small.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Explain a derivative to someone who has never heard of it.
+2. Why does a speed from GPS places look so noisy?
+3. f′(a) = 0. What can the point be?
+4. Why do engineers love linear models, although nature is not linear?

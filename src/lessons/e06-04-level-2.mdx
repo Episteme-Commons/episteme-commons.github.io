@@ -11,7 +11,7 @@ import Diagram from '../components/Diagram.astro';
 
 ### One temperature for the whole body
 
-If the inside levels out fast, the body has one temperature. It loses h·A·(T − T_air), and this changes its stored heat:
+If the inside levels out fast, the body has one temperature. It loses h·A·(T − T<sub>air</sub>), and this changes its stored heat:
 
 <Math tex={String.raw`\frac{T-T_{air}}{T_0-T_{air}}=e^{-t/\tau},\qquad \tau=\frac{\rho cV}{hA}`} display={true}/>
 
@@ -46,7 +46,7 @@ For larger Bi, first the skin cools, then the middle. Time counts as
 
 <Diagram draw="slab" args={{Bi:'1',Fo:'0.6'}} />
 
-After Fo = 0.2, one term is enough: middle = A·e^(−ζ²·Fo). A and ζ depend only on Bi:
+After Fo = 0.2, one term is enough: middle = A·e<sup>−ζ²·Fo</sup>. A and ζ depend only on Bi:
 
 | Bi | ζ² | A |
 | --- | --- | --- |
@@ -65,6 +65,6 @@ At the start, the far side does not matter. The change reaches a depth of about 
 
 ### Common mistakes
 
-- The temperature itself taken to fall like e^(−t/τ). It is the difference to the air.
+- The temperature itself taken to fall like e<sup>−t/τ</sup>. It is the difference to the air.
 - L in Bi for a plate: half of the thickness.
 - The lumped formula for large Bi. It says that the middle cools at once.

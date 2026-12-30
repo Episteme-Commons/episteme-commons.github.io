@@ -1,0 +1,56 @@
+---
+minutes: 50
+goals:
+  - Integrate by parts, by partial fractions and by substitution.
+  - Handle endless ranges and poles.
+  - Use integrals for beams, arcs and volumes.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Which method?
+
+<Ask id="M03-05.q44" />
+
+<Diagram draw="strips" args={{f:'x*(4-x)',a:'0',b:'4',n:'16',how:'mid',xmin:'0',xmax:'4',ymin:'0',ymax:'5',xl:'x',yl:'y'}} />
+
+| You see | Try |
+|---|---|
+| a function and its inner derivative | substitution |
+| x·eˣ, x·sin x, ln x | by parts |
+| polynomial/polynomial | partial fractions |
+| sin³x | split off one sine |
+| 1/(a² + x²) | arctan |
+
+### By parts
+
+<Math tex={String.raw`\int u\,v'\,dx=u\,v-\int u'\,v\,dx`} display={true}/>
+
+<Ask id="M03-05.q45" />
+
+**Example 1.** ∫ ln x dx: u = ln x, v′ = 1. x·ln x − ∫1 dx = **x·ln x − x**.
+
+### Partial fractions
+
+1/((x + 1)(x + 2)) = 1/(x + 1) − 1/(x + 2). Each part gives a logarithm.
+
+### Endless ranges and poles
+
+∫₁^∞ x<sup>−p</sup> dx = 1/(p − 1) for p > 1. For p ≤ 1 it has no finite value.
+
+Look for poles **inside** the range. ∫ from −1 to 1 of 1/x² is not −2. It is not finite.
+
+### In engineering
+
+- Arc length: ∫√(1 + y′²) dx.
+- Turned body: V = ∫π·y² dx.
+- Beam: E·I·y″ = M. Integrate twice, and fix two constants at the supports.
+
+**Example 2.** M = 6x, slope zero at x = 2: E·I·y′ = 3x² − **12**.
+
+### GATE habits
+
+- Symmetry first, then a method.
+- For options: differentiate the options instead of integrating.
+- Check with a rough area.

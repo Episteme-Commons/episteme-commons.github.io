@@ -1,0 +1,58 @@
+---
+minutes: 45
+goals:
+  - Use antiderivatives for definite integrals.
+  - Find areas between curves.
+  - Check each result by differentiating.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From F to the area
+
+<Ask id="M03-05.q31" />
+
+F′ = f. Then the area from a to b is F(b) − F(a).
+
+<Diagram draw="strips" args={{f:'6-1.5*x',a:'0',b:'3',n:'12',how:'mid',xmin:'0',xmax:'4',ymin:'0',ymax:'7',xl:'x',yl:'y'}} />
+
+### Table
+
+| f | F |
+|---|---|
+| xⁿ | xⁿ⁺¹/(n + 1) |
+| 1/x | ln x |
+| e<sup>ax</sup> | e<sup>ax</sup>/a |
+| cos ax | sin(ax)/a |
+| 1/(1 + x²) | arctan x |
+
+<Ask id="M03-05.q32" />
+
+√x is x<sup>1/2</sup>. The rule for powers works for all n except −1.
+
+**Example 1.** v = 6t² − 4t, x(0) = 3. x = 2t³ − 2t² + **3**. The start value fixes the constant.
+
+### Between two curves
+
+1. Where do they cross?
+2. Which one is on top?
+3. Integrate top − bottom.
+
+**Example 2.** y = 4x and y = x²: they cross at 0 and 4. ∫(4x − x²)dx = 32 − 64/3 = **10.7**.
+
+### Substitution
+
+x·e<sup>x²</sup>: set u = x², du = 2x dx. Change three things: the function, dx, and the **limits**.
+
+### Always check
+
+<Ask id="M03-05.q33" />
+
+Differentiate your F. It takes ten seconds. A wrong guess even shows you what to repair.
+
+### Common mistakes
+
+- ∫ of a product is not the product of the integrals.
+- Forgetting the lower limit: e⁰ = 1, not 0.
+- Integrating over a sign change when the question asks for the **area**.

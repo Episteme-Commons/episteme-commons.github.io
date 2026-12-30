@@ -1,0 +1,52 @@
+---
+minutes: 45
+goals:
+  - Find gradients and slopes in a direction.
+  - Read sources from the divergence.
+  - Read rotation from the curl.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+A field gives a value or an arrow to each point. Three tools describe how it changes.
+
+| Tool | From | To | Question |
+|---|---|---|---|
+| Gradient | number | arrow | Which way is uphill? |
+| Divergence | arrow | number | Does more come out than go in? |
+| Curl | arrow | number (2D) | Does a small wheel turn? |
+
+### Gradient
+
+<Ask id="M03-07.q32" />
+
+∇f = (∂f/∂x, ∂f/∂y). Its length is the steepest slope. In another direction e (length 1), the slope is ∇f · e.
+
+**Example 1.** ∇f = (6, 2), direction (3, 4)/5: 6·0.6 + 2·0.8 = **5.2**.
+
+### Divergence
+
+<Ask id="M03-07.q31" />
+
+<Diagram draw="field" args={{u:'x',v:'y',w:'2'}} />
+
+div v = ∂u/∂x + ∂v/∂y = flow out per volume. For water it is zero: what comes in goes out.
+
+**Example 2.** ∂u/∂x = 2, ∂v/∂y = 1. Then ∂w/∂z = **−3** 1/s.
+
+### Curl
+
+<Ask id="M03-07.q33" />
+
+<Diagram draw="field" args={{u:'0-y',v:'x',w:'2'}} />
+
+curl = ∂v/∂x − ∂u/∂y. A wheel in the flow turns with **half** of it.
+
+A straight river has curl at the bank: one side of the wheel is pushed faster.
+
+### Common mistakes
+
+- Forgetting to give the direction vector the length 1.
+- Thinking that straight arrows have no curl, or that curved ones always have.
+- Mixing the unit: the gradient of a pressure is Pa/m.

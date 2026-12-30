@@ -1,0 +1,51 @@
+---
+minutes: 45
+goals:
+  - Explain diffusion and Laplace’s equation in plain words.
+  - See why programs count flows through faces.
+  - Use vortices and circulation.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Spreading
+
+<Ask id="M03-07.q56" />
+
+∂T/∂t = a·∇²T. In words: a place gets warmer if its neighbours are warmer **on average**. Peaks fall, holes fill up.
+
+<Diagram draw="plot" args={{f:'exp(0-x*x) / exp(0-x*x/4)/2 / exp(0-x*x/16)/4',names:'early / later / late',xmin:'-6',xmax:'6',ymin:'0',ymax:'1.1',xl:'place',yl:'ink'}} />
+
+The width grows with √t. Ten times the width needs 100 times the time. So lungs are full of tiny bubbles, and coffee has a spoon.
+
+### At rest
+
+<Ask id="M03-07.q57" />
+
+∇²T = 0: each value is the mean of its neighbours. So the hottest point lies on the edge. A simple heat program does only this: replace each value by the mean, again and again.
+
+### Counting through faces
+
+What leaves one cell enters the next. Programs for flow store the flows through the faces. So mass is never lost, even on a coarse mesh. This is Gauss's theorem, cell by cell.
+
+### Vortices
+
+The bathtub vortex has v ~ 1/r. Its curl is zero everywhere except in the centre. There, all the rotation sits.
+
+**Example.** Circulation around a wing: Γ. Lift per metre = ρ·v·Γ. For 1.2 kg/m³, 50 m/s and 20 m²/s: **1200 N/m**.
+
+Two opposite vortices push each other along. Smoke rings travel like this.
+
+### Fields can be added
+
+Source + parallel stream = flow around a round nose. The stream line through the point at rest is the outline of the body.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Explain divergence and curl without a formula.
+2. Why does the force of gravity fall with 1/r²?
+3. Why is the hottest place of a plate without heat sources at its edge?
+4. How long does a smell need to cross a room by diffusion alone?

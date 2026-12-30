@@ -1,0 +1,53 @@
+---
+minutes: 45
+goals:
+  - Choose a method for hard integrals.
+  - Explain the fundamental theorem.
+  - Judge what a numerical result is worth.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### By chance
+
+<Ask id="M03-04.q56" />
+
+Throw random points and take the mean of f. The error falls only like 1/√n, but it does not depend on the number of dimensions. A grid with 10 points per axis needs 10¹⁰⁰ points for 100 variables.
+
+### The great theorem
+
+<Ask id="M03-04.q57" />
+
+<Math tex={String.raw`\int_a^b F'(x)\,dx=F(b)-F(a)`} display={true}/>
+
+Cut the way into small steps. The changes add up, and all inner values cancel. That is the whole proof idea.
+
+<Diagram draw="strips" args={{f:'cos(57.2958*x)',a:'0',b:'1.5',n:'15',how:'mid',xmin:'0',xmax:'1.6',ymin:'0',ymax:'1.2',xl:'x',yl:'F′ = cos x'}} />
+
+The same idea in the plane and in space gives the theorems of Green, Gauss and Stokes: **what happens inside shows at the edge**.
+
+### Better points
+
+Gauss: choose not only the weights, but also the places. Two points at ±0.577 are as good as Simpson's three. Programs for finite elements use such points.
+
+Romberg: mix the results of h and h/2 so that the largest error cancels: (4·T(h/2) − T(h))/3.
+
+### Is the number right?
+
+- Halve the step. If the result changes, it was not finished.
+- Make sure that the points do not fit to a wave in the function.
+- Compare with limits: length × smallest and largest height.
+
+### A push without a length
+
+A hammer hits for 1 ms. Nobody knows the force curve, but only its area counts: the momentum. Physicists replace it by a "delta" with area but no width.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does the area give the way?
+2. Trapezium or Simpson for noisy data?
+3. Can a body with an endless surface have a finite volume?
+4. How would you integrate over 50 variables?

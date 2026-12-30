@@ -1,0 +1,48 @@
+---
+minutes: 45
+goals:
+  - Explain thresholds, chaos and stiff systems.
+  - Know how modern solvers choose their step.
+  - Meet eigenvalues in a real problem.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Growth with a limit
+
+<Ask id="M03-08.q56" />
+
+y′ = r·y·(1 − y/K). The growth is a parabola: zero for no fish and for a full sea, largest in the middle. If you catch the top value and then have one bad year, the stock falls. The growth falls, too, and the catch stays: a crash.
+
+<Diagram draw="plot" args={{f:'x*(1-x/80) / 18',names:'growth / catch',xmin:'0',xmax:'80',ymin:'0',ymax:'24',xl:'stock in t',yl:'t per year'}} />
+
+### Switches
+
+<Ask id="M03-08.q57" />
+
+Between two stable states, there is always an unstable one: the threshold. Nerves, magnets and maybe ice caps work like this. A small push can move the system over to the other state for good.
+
+### Good solvers
+
+- **Heun:** the mean of the slope at the start and at the end of the step.
+- **Runge-Kutta 4:** four slopes per step. Half the step: error/16.
+- **Step control:** two methods of different order are compared. Large gap: smaller step.
+- **Stiff systems:** one part is very fast, one slow. Use implicit methods. They need an equation for each step, but stay stable.
+
+### Eigenvalues
+
+y″ + (F/EI)·y = 0 with y = 0 at both ends. For most loads F, only y = 0 fits. For F = π²EI/L², 4π²EI/L² … a bent form is possible. These special values are the eigenvalues. Euler's buckling load is the first one.
+
+### Chaos
+
+The Lorenz equations have no chance in them. But tiny gaps at the start grow without mercy. So the weather can be forecast for about two weeks, not for a year. The **climate**, the mean over many states, can still be calculated.
+
+### Interview questions
+
+Answer aloud first.
+
+1. What is a time constant? How do you measure it?
+2. Your simulation swings wildly. Is it the system or the step?
+3. Why does a column buckle at one certain load?
+4. Set up an equation for the temperature of this room.

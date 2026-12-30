@@ -1,0 +1,53 @@
+---
+minutes: 50
+goals:
+  - Use known limits and L’Hospital’s rule correctly.
+  - Handle the form 1 to the power infinity.
+  - Classify jumps, holes and poles.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Known limits first
+
+<Ask id="M03-01.q44" />
+
+sin(ax)/(bx) → a/b. (1 − cos x)/x² → ½. (eᵃˣ − 1)/x → a. ln(1 + ax)/x → a. With these five, most exam limits take one line.
+
+### L'Hospital
+
+For 0/0 or ∞/∞:
+
+<Math tex={String.raw`\lim\frac{f}{g}=\lim\frac{f'}{g'}`} display={true}/>
+
+**Why it works.** Near the point, f ≈ f′·h and g ≈ g′·h. The h cancels.
+
+<Ask id="M03-01.q45" />
+
+**Test the form each time.** (x + 2)/(x + 1) at x = 0 is 2, not 1/1.
+
+**Example 1.** (x − sin x)/x³. L'Hospital three times, or the series: sin x = x − x³/6 + … gives **1/6** at once. For high powers, the series is faster.
+
+### One to the power infinity
+
+(1 + a/x)ˣ → eᵃ. Take the logarithm: x·ln(1 + a/x) → a.
+
+<Diagram draw="plot" args={{f:'exp(x*ln(1+1/x)) / 2.71828',names:'value / e',xmin:'0.2',xmax:'20',ymin:'1',ymax:'3',xl:'x',yl:'(1 + 1/x)ˣ'}} />
+
+**Example 2.** Interest: 5% per year, paid in tiny steps: e<sup>0.05</sup> = 1.0513 instead of 1.05.
+
+### Kinds of breaks
+
+| Kind | What you see | Example |
+|---|---|---|
+| Hole | Both sides agree | sin x/x at 0 |
+| Jump | Both sides differ | \|x\|/x at 0 |
+| Pole | Grows without limit | 1/x at 0 |
+| Wild | No aim at all | sin(1/x) at 0 |
+
+### GATE habits
+
+- Insert first. Many "limits" are not open at all.
+- √(x² + ax) − x → a/2 for large x: use the conjugate.
+- |x| always needs both sides.

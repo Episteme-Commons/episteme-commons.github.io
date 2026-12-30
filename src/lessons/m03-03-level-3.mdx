@@ -1,0 +1,46 @@
+---
+minutes: 50
+goals:
+  - Differentiate implicit functions and products of powers.
+  - Solve best-value problems with limits.
+  - Link rates that change together.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Take the logarithm
+
+<Ask id="M03-03.q44" />
+
+For b·h³ with b² + h² = d²: the best point of ln(b·h³) = ln b + 3·ln h is the same, but the derivative is easier. Result: h = √3·b.
+
+**Example 1.** y = xˣ. ln y = x·ln x. y′/y = ln x + 1. So **y′ = xˣ·(ln x + 1)**. The lowest point is at x = 1/e.
+
+### Rates that hang together
+
+<Ask id="M03-03.q45" />
+
+V = 4/3·πr³. Differentiate by **time**: V′ = 4πr²·r′. A steady pump makes a balloon grow fast at first and slowly later.
+
+<Diagram draw="plot" args={{f:'exp(ln(x)/3)',names:'r',xmin:'0.01',xmax:'8',ymin:'0',ymax:'2.2',xl:'time',yl:'radius'}} />
+
+**Example 2.** A ladder of 5 m: x² + y² = 25. 2x·x′ + 2y·y′ = 0. At x = 3 m, y = 4 m and x′ = 1 m/s: y′ = **−0.75 m/s**.
+
+### Implicit
+
+x² + y² = r² gives y′ = −x/y without solving for y. The tangent of a circle stands at a right angle to the radius.
+
+### Tests
+
+| f″ at the flat point | Kind |
+|---|---|
+| > 0 | bottom |
+| &lt; 0 | top |
+| = 0 | look closer: x³ and x⁴ both have 0 |
+
+### GATE habits
+
+- On a closed range, compare flat points **and** the ends.
+- For positive functions, maximise ln f or f² if it is simpler.
+- Largest value of a·sin x + b·cos x: √(a² + b²).

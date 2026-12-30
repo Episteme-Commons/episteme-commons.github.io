@@ -3149,7 +3149,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 200,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "limit.limit",
@@ -3162,7 +3162,8 @@
       "source_ids": [
         "calculus-limits",
         "calculus-continuity",
-        "algebra-functions"
+        "algebra-functions",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -3217,7 +3218,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The formal ε–δ definition, the squeeze theorem and proofs of the limit laws are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -3328,7 +3329,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 200,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "derivative.average-rate",
@@ -3345,7 +3346,8 @@
         "calculus-rules",
         "calculus-derivative-function",
         "calculus-limits",
-        "calculus-continuity"
+        "calculus-continuity",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -3401,7 +3403,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Differentiation rules, partial derivatives and error analysis of numerical derivatives are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -3512,7 +3514,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 75,
+      "estimated_minutes": 215,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "derivative.rules",
@@ -3528,7 +3530,8 @@
         "calculus-chain",
         "calculus-extrema",
         "calculus-optimisation",
-        "calculus-derivative"
+        "calculus-derivative",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -3584,7 +3587,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Implicit differentiation, optimisation with several variables and proofs of the rules are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -3695,7 +3698,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 200,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "integral.sum",
@@ -3711,7 +3714,8 @@
         "calculus-integral-key",
         "calculus-integral",
         "geometry-key",
-        "calculus-limits"
+        "calculus-limits",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -3768,7 +3772,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Error bounds, improper integrals and integrals over areas and volumes are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -3882,7 +3886,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 205,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "integral.antiderivative",
@@ -3899,7 +3903,8 @@
         "calculus-integral-key",
         "calculus-substitution",
         "calculus-integral",
-        "calculus-derivative"
+        "calculus-derivative",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -3955,7 +3960,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Integration by parts, partial fractions and improper integrals are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -4069,7 +4074,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 200,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "multivariable.function",
@@ -4086,7 +4091,8 @@
         "calc3-partial",
         "calculus-derivative",
         "calculus-rules",
-        "calculus-chain"
+        "calculus-chain",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -4140,7 +4146,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Limits of functions of two variables, tests for extreme values and integrals over areas are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -4255,7 +4261,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 205,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "field.gradient",
@@ -4273,7 +4279,8 @@
         "calc3-divergence",
         "iowa-kinematics",
         "calc3-partial",
-        "physics-vectors"
+        "physics-vectors",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -4327,7 +4334,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Integrals along lines and over surfaces, and the theorems of Gauss and Stokes, are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -4442,7 +4449,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 65,
+      "estimated_minutes": 205,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "ode.equation",
@@ -4457,7 +4464,8 @@
       "source_ids": [
         "calculus-ode",
         "calculus-ftc",
-        "algebra-growth"
+        "algebra-growth",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -4513,7 +4521,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The integrating factor for general linear equations, exact equations and equations of higher order are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -4627,7 +4635,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 210,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "ode.characteristic",
@@ -4644,7 +4652,8 @@
       "source_ids": [
         "calc3-second-order",
         "calculus-ode",
-        "trig-graphs"
+        "trig-graphs",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -4698,7 +4707,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Variable coefficients, variation of parameters and series solutions are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

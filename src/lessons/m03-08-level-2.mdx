@@ -1,0 +1,53 @@
+---
+minutes: 45
+goals:
+  - Read slopes and end values from an equation.
+  - Separate variables and use a start value.
+  - Set up balances: change = in − out.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+A differential equation tells how fast something changes. The solution is a whole curve.
+
+### Read before you solve
+
+<Ask id="M03-08.q31" />
+
+Set y′ = 0: this gives the rest value. Above and below it, look at the sign of y′.
+
+<Diagram draw="plot" args={{f:'6-5*exp(0-x/2) / 6+3*exp(0-x/2) / 6',names:'from below / from above / rest',xmin:'0',xmax:'8',ymin:'0',ymax:'10',xl:'t',yl:'y'}} />
+
+- **Order:** the highest derivative. It tells the number of constants.
+- **Linear:** y and y′ only to the first power, not multiplied with each other.
+
+### The time constant
+
+<Ask id="M03-08.q32" />
+
+y′ = −y/τ gives y = y₀·e<sup>−t/τ</sup>. After τ: 37%. After 3τ: 5%.
+
+### Separate
+
+1. Bring all y to one side, all x to the other.
+2. Integrate both sides.
+3. Use the start value.
+
+**Example 1.** y′ = 3/y, y(0) = 1. y dy = 3 dx. y² = 6x + 1. y(4) = **5**.
+
+### Models
+
+<Ask id="M03-08.q33" />
+
+Change = in − out. This fits tanks, rooms, bank accounts and batteries.
+
+**Example 2.** Tank of 200 L, 8 L/min clean water in, mix out. m′ = −(8/200)·m. τ = **25 min**.
+
+**Example 3.** Tea at 70 °C in a room of 20 °C, k = 0.1 per min. T = 20 + 50·e<sup>−0.1t</sup>. 30 °C after 10·ln 5 = **16 min**.
+
+### Common mistakes
+
+- Cooling counts from the room temperature, not from 0 °C.
+- Adding C at the end. It must come in when you integrate.
+- Keeping the start rate for the whole time.

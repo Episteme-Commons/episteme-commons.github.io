@@ -1,0 +1,53 @@
+---
+minutes: 45
+goals:
+  - Explain what changes in non-linear swings.
+  - Use the answer to a kick for any drive.
+  - Recognise flutter, beats and absorbers.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Not linear
+
+<Ask id="M03-09.q56" />
+
+In a linear system, the frequency never depends on the amplitude. A real pendulum gets slower for large swings, a spring that stiffens gets faster. So clocks use small swings.
+
+<Diagram draw="plot" args={{f:'2*cos(114.6*x) / 0.5*cos(62.4*x)',names:'large / small',xmin:'0',xmax:'8',ymin:'-2.2',ymax:'2.2',xl:'t',yl:'y',fine:'1'}} />
+
+### One kick tells all
+
+<Ask id="M03-09.q57" />
+
+<Math tex={String.raw`y(t)=\int_0^t F(\tau)\,h(t-\tau)\,d\tau`} display={true}/>
+
+h is the answer to a short kick. Hit a bridge with a hammer, record h, and you can calculate its answer to any train.
+
+### Laplace
+
+Replace y″ by s²Y − s·y(0) − y′(0). The equation becomes algebra. The roots of the bottom are the same roots as before.
+
+### Plane of roots
+
+Left half: dies out. Right half: grows. The angle to the negative axis gives ζ = cos φ. Control means moving roots to a good place.
+
+### A steady wind can shake a bridge
+
+The motion changes the air force so that it pushes with the speed. The damping gets **negative**: flutter. Tacoma 1940 was not simple resonance. A violin string under the bow works in the same way.
+
+### Two swings
+
+Joined by a weak spring, they hand the motion over to each other. Two forms exist: together and against each other. Their small difference in frequency gives the beat.
+
+A small mass on a spring, tuned to the drive, keeps a machine still. Towers use it against wind.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does e<sup>rt</sup> solve so many problems?
+2. How do you measure the damping of a real machine?
+3. Resonance or flutter: how do you tell them apart?
+4. Why do gauges use a damping ratio near 0.7?
