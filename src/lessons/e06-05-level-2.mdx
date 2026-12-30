@@ -1,0 +1,62 @@
+---
+minutes: 60
+goals:
+  - Explain h with the layer at the wall.
+  - Choose Re, Pr and Nu and use a given formula.
+  - Calculate heat and outlet temperature in a pipe.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why h exists
+
+At the wall, the fluid stands still. There, heat passes only by conduction. The thinner the thermal layer, the steeper the temperature, the larger h.
+
+<Math tex={String.raw`h=\frac{-k\,(\partial T/\partial y)_{wall}}{T_w-T_\infty}\approx\frac{k}{\delta_T}`} display={true}/>
+
+Along a plate, the layer grows with √x. So h falls with 1/√x.
+
+<Diagram draw="plot" args={{f:'20/sqrt(x)',names:'h',xmin:'0.1',xmax:'4',ymax:'60',xl:'distance from the front edge in m',yl:'h in W/(m²·K)'}} />
+
+<Ask id="E06-05.q31" />
+
+**Pr = ν/α** compares both layers: δ/δ_T = Pr^(1/3). Gases: 0.7. Water: 7. Oil: 100 to 10 000. Liquid metal: 0.01.
+
+### Numbers without units
+
+| Number | Meaning |
+| --- | --- |
+| Re = uL/ν | inertia against viscosity |
+| Pr = ν/α | spread of momentum against spread of heat |
+| Nu = hL/k | real heat against conduction in still fluid |
+
+<Ask id="E06-05.q32" />
+
+**Always the same steps**
+
+1. Read ν, k and Pr at the mean temperature of wall and fluid.
+2. Calculate Re. Laminar or turbulent?
+3. Take the formula for this shape and range.
+4. h = Nu·k/L.
+
+Laminar plate, mean value: Nu = 0.664·Re^0.5·Pr^(1/3).
+
+**Example 1.** Air, 3 m/s, L = 0.5 m, ν = 15 × 10⁻⁶: Re = 100 000. Nu = 0.664 × 316 × 0.888 = 186. h = 186 × 0.026/0.5 = **9.7 W/(m²·K)**.
+
+### In a pipe
+
+**Laminar, far from the inlet:** Nu = 3.66 (constant wall temperature) or 4.36 (constant flux). The speed does not appear.
+
+**Turbulent, Re > 10 000:** Nu = 0.023·Re^0.8·Pr^0.4 for a fluid that is heated.
+
+<Ask id="E06-05.q33" />
+
+**The water gets warmer:** Q = m·c·(T_out − T_in). With constant flux, its temperature rises in a straight line.
+
+### Common mistakes
+
+- Nu taken as h. Multiply by k/L.
+- The k of the wall in Nu. It is the k of the fluid.
+- The pipe formula for turbulent flow at Re = 1000.
+- The radius in Re. Use the diameter.

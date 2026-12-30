@@ -1,0 +1,59 @@
+---
+minutes: 75
+goals:
+  - Solve walls with a dew point, sun or contact.
+  - Find the resistance that is worth a change.
+  - Combine air and radiation at one surface.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where does water collect?
+
+Humid air makes drops where a surface is colder than its dew point. So find the depth with this temperature.
+
+<Diagram draw="wall" args={{in:'18',out:'-6',layers:'240 0.9 brick / 60 0.035 foam',level:'9'}} />
+
+With the foam outside, the brick stays warm and dry. With the foam inside, the dew point lies in the foam, and the brick behind it is cold.
+
+<Ask id="E06-01.q44" />
+
+### Which step rules?
+
+Heat flow is one difference over a sum. A change of a small term does nearly nothing.
+
+**Example 1.** Steam pipe to air: 1/h_steam = 0.0001, steel 0.0001, 1/h_air = 0.1. A copper pipe changes 0.05%. Fins on the air side change a lot.
+
+<Ask id="E06-01.q45" />
+
+### Air and radiation at one surface
+
+For small differences, radiation gets its own h:
+
+<Math tex={String.raw`h_r=4\,\varepsilon\,\sigma\,T_m^3,\qquad q=(h_c+h_r)(T_s-T_{air})`} display={true}/>
+
+At 300 K and ε = 0.9, h_r = 5.5. This is as much as calm air gives.
+
+**A sensor in a gas** exchanges heat with the gas and with the colder walls. Balance:
+
+<Math tex={String.raw`h_c(T_{gas}-T)=h_r(T-T_{wall})`} display={true}/>
+
+So it shows less than the gas has. A shield and a faster stream help.
+
+### Heat from outside at the surface
+
+Sun on a wall: the surface takes up α·I. **Example 2.** α = 0.7, I = 600, h = 20, air 25 °C. T = 25 + 420/20 = **46 °C**.
+
+If heat starts between two layers, it splits: more takes the way with less resistance.
+
+### Two-dimensional walls
+
+A steel beam in a wall is a bridge. Simple bounds: treat the parts as side by side (upper bound for the loss), or each layer as mixed (lower bound). The truth lies between both.
+
+### Exam traps
+
+- "Rate of heat transfer" is in W, "flux" in W/m².
+- Two plates in contact: there are two steel resistances and one contact.
+- The interface temperature: use q·R up to this point, not the mean.
+- k in W/(m·K), thickness in mm: turn it into m.

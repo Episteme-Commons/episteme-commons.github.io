@@ -1,0 +1,54 @@
+---
+minutes: 60
+goals:
+  - Explain decay heat and the limit of fuel in kW per metre.
+  - Judge insulation of wires, pipes and supports.
+  - Use the heat equation in the ground and in materials with a grain.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### When insulation heats and when it cools
+
+Electric wires: the plastic layer helps to cool them, since r is below k/h. Small steam tubes: a thin layer of a poor insulator is worse than none.
+
+<Diagram draw="plot" args={{f:'502.7/(ln(x/3)/0.08+100/x) / 502.7/(ln(x/3)/0.03+100/x)',names:'k 0.08 / k 0.03',xmin:'3',xmax:'30',ymax:'22',xl:'outer radius in mm',yl:'loss in W/m'}} />
+
+The better insulation has its peak at 3 mm. So each layer of it helps at once.
+
+<Ask id="E06-02.q57" />
+
+### Heat that you cannot switch off
+
+After a shutdown, the fission products go on making heat:
+
+| Time | Part of full power |
+| --- | --- |
+| 1 s | 6% |
+| 1 hour | 1.4% |
+| 1 day | 0.6% |
+| 1 month | 0.15% |
+
+These are typical values. For 3000 MW, one day after shutdown, 18 MW remain. This would boil away about 8 kg of water each second.
+
+<Ask id="E06-02.q58" />
+
+**Fuel in kW per metre.** ΔT = q'/(4πk) holds for each radius. With k = 3 and 40 kW/m, the drop is about 1060 K. In a careful calculation, k falls with T, so one uses the integral of k·dT up to the melting point.
+
+### In the ground
+
+A pipe in endless ground has no steady state. The resistance grows with ln(t). A plane at the surface with constant temperature fixes this: R = ln(4z/d)/(2πk).
+
+### Materials with a grain
+
+Wood, graphite, carbon fibre and packs of sheets have different k along and across. Then heat does not flow straight down the slope of T. In a battery cell, k is 30 along the foils and 1 across them.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why does a rod have factor 4 and a plate 2?** In a rod, the area grows with r. So the heat finds more room on its way.
+2. **Why are fuel rods thin, if the radius cancels in ΔT?** A thin rod has more surface for its volume. So the flux into the water is smaller for the same power.
+3. **What limits the heat of a dam?** The hydration heat and L². So one pours in layers and waits.
+4. **What does ∇²T = 0 mean in one sentence?** Each point is the mean of its surroundings.

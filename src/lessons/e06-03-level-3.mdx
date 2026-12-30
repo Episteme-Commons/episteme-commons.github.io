@@ -1,0 +1,54 @@
+---
+minutes: 75
+goals:
+  - Solve fins with other ends: endless, insulated, between two walls.
+  - Choose length, number and material of fins.
+  - Write balances at surfaces and check a grid.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### How long is long enough?
+
+<Diagram draw="plot" args={{f:'(exp(2*x)-1)/(exp(2*x)+1) / (exp(2*x)-1)/(exp(2*x)+1)/x',names:'heat / efficiency',xmin:'0.05',xmax:'4',ymax:'1.1',xl:'mL',yl:'share'}} />
+
+The heat grows with tanh(mL) and ends near mL = 2 to 3. The efficiency falls all the time. A good choice is mL = 1 to 1.5.
+
+<Ask id="E06-03.q44" />
+
+### The ends of a fin
+
+| Case | Excess at x | Heat |
+| --- | --- | --- |
+| endless | e^(−mx) | √(hPkA)·ΔT |
+| insulated tip | cosh m(L − x)/cosh mL | times tanh mL |
+| two equal hot ends | insulated in the middle: L/2 | both halves |
+| air at the tip | L_c = L + A/P | as insulated |
+
+**Example 1.** Two rods of equal size in the same air. The copper rod (k = 390) has a certain excess at 60 cm, the steel rod (50) at 60 × √(50/390) = **21 cm**. The length goes with √k.
+
+**A thermometer pocket is a fin.** It conducts heat to the cold pipe wall. Error = (T_gas − T_wall)/cosh mL. Make it long, thin and of a poor conductor.
+
+### Which fin for a fixed mass?
+
+Long fins: Q ~ √t for each fin. The mass goes with t. So many thin fins win. The air must still pass between them.
+
+<Ask id="E06-03.q45" />
+
+**When is a fin useless?** ε = √(2k/(h·t)). For boiling water with h = 20 000 on steel of 5 mm: ε = √(100/100) = 1. No gain.
+
+### A grid at a surface
+
+Write the balance for the half cell. Heat comes from the inside, along the surface and from the air:
+
+<Math tex={String.raw`T=\frac{2T_1+T_2+T_3+2\,Bi\,T_{air}}{4+2\,Bi},\qquad Bi=\frac{h\,\Delta x}{k}`} display={true}/>
+
+**Solve it** in rounds (Gauss–Seidel): go through all points, always use the newest values, stop when nothing changes. Then check the total balance and a finer grid.
+
+### Exam traps
+
+- For a long fin, "infinite" means mL > 3.
+- The unit of m is 1/m. Put L in metres.
+- Fin efficiency of 100% needs endless k. It is no goal.
+- Fo ≤ ½ in 1D, ¼ in 2D, 1/6 in 3D.

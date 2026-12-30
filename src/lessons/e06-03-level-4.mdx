@@ -1,0 +1,54 @@
+---
+minutes: 60
+goals:
+  - Judge real fins: shape, contact, cost, dust.
+  - Use fins to measure k or to find bridges of cold.
+  - Check a computer model.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The best shape and the real shape
+
+For the least mass, each cross-section should carry the same flux. This gives a parabola with a sharp tip. A triangle comes close. A flat sheet needs more metal, but it costs least.
+
+<Ask id="E06-03.q56" />
+
+**The foot of the fin.** A pressed fin has a contact resistance. It lies in series with all the heat of the fin.
+
+<Ask id="E06-03.q57" />
+
+**Without a fan**, the warm air itself is the pump. The fins must stand upright, with gaps of 6 to 10 mm.
+
+### Fins that nobody wanted
+
+- A balcony plate that sticks out of a house is a fin into the winter.
+- A steel support takes heat out of a cold tank wall.
+- A sensor wire cools its own tip.
+
+Break the metal path, or make it long and thin.
+
+<Diagram draw="fin" args={{m:'31',L:'100'}} />
+
+### A fin as an instrument
+
+Measure the excess at two places of a long rod. From the ratio you get m, and from m the value k, if you know h. Two rods in the same air give the ratio of their k without h.
+
+### How far can you trust a simulation?
+
+1. **Energy balance:** heat in = heat out + heat made.
+2. **Finer grid:** three grids, with a steady trend. Extrapolate to an endlessly fine one.
+3. **Known case:** a wall or a fin with a formula.
+4. **Inputs:** h is often known only to 20%. Then ten digits in T mean nothing.
+
+An explicit 3D model with half the grid distance needs 32 times the work. So use fine cells only where T bends strongly.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **When does a fin reduce the heat?** When its extra resistance is larger than the gain of area: h large, k small, fin thick.
+2. **Why does aluminium win over copper in most coolers?** For short fins, η is already 0.9. Copper gains a few percent, weighs three times more and costs more.
+3. **Why is the tip of a fin not at air temperature?** It would then give off no heat, but heat still arrives there.
+4. **A colleague shows a pretty temperature picture. What do you ask first?** Does the balance close, and what happens with a finer grid?

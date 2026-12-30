@@ -1,0 +1,54 @@
+---
+minutes: 60
+goals:
+  - Estimate times in fires, accidents and casting.
+  - See where the lumped way fails.
+  - Explain how α and h are measured.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Fire and concrete
+
+Fire heats the skin at once. The steel bars inside are safe for a while. The time goes with the square of the cover.
+
+<Diagram draw="plot" args={{f:'x*x/(4*0.2275*0.6)/60',names:'time to 500 °C',xmin:'0',xmax:'60',ymax:'110',xl:'cover of concrete in mm',yl:'time in min'}} />
+
+This is a rough model: skin at 1000 °C from the start, no water in the concrete. Water makes the real time longer.
+
+<Ask id="E06-04.q57" />
+
+### Where the lumped way fails, although Bi is small
+
+- **Heat is made inside.** Then the inner drop is q̇L²/(2k), and h does not matter.
+- **k is different in each direction.** Battery cells, wound coils, packs of sheets.
+- **h changes with T.** Radiation, boiling, free convection.
+- **The body changes its state.** Melting takes heat at constant T.
+
+<Ask id="E06-04.q58" />
+
+### Accident times
+
+Without cooling, m·c·dT/dt = P. This simple line gives the time that is left. **Example.** 60 MJ/K, 60 MW, 900 K up to damage: 900 s, or 15 minutes. So the first minutes must work without people.
+
+### Casting
+
+The mould takes heat like a thick body: flux ~ 1/√t. So the solid layer grows with √t, and
+
+<Math tex={String.raw`t_{solid}=C\left(\frac VA\right)^2`} display={true}/>
+
+This is Chvorinov's rule. A riser needs a larger V/A than the part.
+
+### Measuring α
+
+A flash heats the front of a disc. The back rises to half of its final value after t = 0.139·L²/α. No energy and no absolute temperature are needed. Only a clock and the thickness.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why can a thick shaft not be hardened through?** For large Bi, its middle cools with L²/α, whatever the bath does.
+2. **Why does the skin of a fuel rod get hotter after a loss of cooling, even at zero power?** The heat stored in the hot middle spreads to the skin.
+3. **Which is more dangerous for glass, heating or cooling?** Cooling: the skin is pulled.
+4. **How would you find h without a flux meter?** Heat a small copper ball, let it cool, and read τ.

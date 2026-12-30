@@ -1,0 +1,57 @@
+---
+minutes: 75
+goals:
+  - Handle plates with laminar and turbulent parts.
+  - Use correlations with their limits and scale results.
+  - Find wall and outlet temperatures in pipes.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From laminar to turbulent
+
+At Re of about 500 000, whirls bring fresh fluid to the wall. h jumps up and then falls slowly with x^(−0.2).
+
+<Diagram draw="plot" args={{f:'6/sqrt(x) / 20/exp(0.2*ln(x))',names:'laminar / turbulent',xmin:'0.1',xmax:'2',ymax:'34',xl:'distance from the front edge in m',yl:'h in W/(m²·K)'}} />
+
+<Ask id="E06-05.q44" />
+
+**Local and mean value.** If h ~ x^(−n), the mean over the length is 1/(1 − n) times the end value: 2 for laminar, 1.25 for turbulent.
+
+### Friction tells about heat
+
+<Math tex={String.raw`St\,Pr^{2/3}=\frac{c_f}{2},\qquad St=\frac{h}{\rho c\,u}`} display={true}/>
+
+**Example 1.** c_f = 0.004, air at 20 m/s: h = 0.002/0.79 × 1.2 × 1005 × 20 = **61 W/(m²·K)**.
+
+### Changing one thing in a turbulent pipe
+
+h ~ u^0.8/d^0.2. For a fixed mass flow, u ~ 1/d², so h ~ d^(−1.8).
+
+| Change | h |
+| --- | --- |
+| twice the speed | × 1.74 |
+| twice the diameter, same speed | × 0.87 |
+| twice the diameter, same flow | × 0.29 |
+
+In laminar flow, only the diameter counts.
+
+<Ask id="E06-05.q45" />
+
+### Along the pipe
+
+**Constant wall temperature:**
+
+<Math tex={String.raw`\frac{T_w-T_{out}}{T_w-T_{in}}=e^{-hA/(\dot mc)}`} display={true}/>
+
+**Constant flux:** T_out = T_in + q·A/(m·c), and the wall is hotter by q/h everywhere. The hottest wall is at the outlet.
+
+**Example 2.** Water, 0.2 kg/s, hA = 836 W/K, wall 100 °C, inlet 20 °C. hA/(mc) = 1. T_out = 100 − 80/e = **70.6 °C**.
+
+### Exam traps
+
+- First Re, then the formula.
+- 0.4 for heating, 0.3 for cooling in Dittus–Boelter.
+- Mean ΔT: with constant wall temperature, use the logarithmic mean.
+- Non-round channels: hydraulic diameter 4A/P.

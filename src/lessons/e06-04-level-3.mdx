@@ -1,0 +1,64 @@
+---
+minutes: 75
+goals:
+  - Solve lumped tasks with ovens, heaters and sensors.
+  - Choose between lumped, one-term and thick body.
+  - Combine plates to bars and use erf.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Which model?
+
+1. Calculate Bi with V/A. Below 0.1: **lumped**.
+2. Else calculate Fo. Above 0.2: **one term**.
+3. Fo below 0.05: **thick body** with erf.
+
+<Diagram draw="slab" args={{Bi:'10',Fo:'0.4'}} />
+
+For Bi = 10, the skin is cold early, and the middle stays hot for long.
+
+<Ask id="E06-04.q44" />
+
+### Lumped with extras
+
+**With a heater P:** the end value is ΔT = P/(hA), the time constant stays the same.
+
+**In a ramp:** the reading runs behind by τ. The error is τ·dT/dt.
+
+**In a furnace on a belt:** t = length/speed.
+
+**Example 1.** τ = 200 s, 25 °C into 400 °C, 300 s: T = 400 − 375·e^(−1.5) = **316 °C**.
+
+**To find h:** measure two temperatures of a small ball. τ = t/ln(ΔT₁/ΔT₂).
+
+### The two ends of Bi
+
+- Bi → 0: the film decides. More flow helps.
+- Bi → ∞: the body decides. The time goes with L², more flow brings nothing.
+
+<Ask id="E06-04.q45" />
+
+### The thick body
+
+A skin that jumps to T_s:
+
+<Math tex={String.raw`\frac{T-T_s}{T_0-T_s}=\operatorname{erf}\frac{x}{2\sqrt{\alpha t}},\qquad q=\frac{k\,(T_s-T_0)}{\sqrt{\pi\alpha t}}`} display={true}/>
+
+Useful: erf(0.477) = 0.5. So half of the change has arrived when x² = 0.91·αt.
+
+**Example 2.** Steel, α = 12 mm²/s, x = 20 mm: t = 400/(0.91 × 12) = **37 s**.
+
+**Two bodies in contact:** T_c = (e₁T₁ + e₂T₂)/(e₁ + e₂), e = √(kρc).
+
+### More dimensions
+
+A long square bar is the product of two plates. A short cylinder is the product of a long rod and a plate. Multiply the shares of the excess, not the temperatures.
+
+### Exam traps
+
+- Tables for rods and balls use L = R in Bi, the lumped test uses V/A.
+- "Insulated on one side": L is the full thickness.
+- Time in seconds with α in mm²/s and L in mm is consistent.
+- Fo uses α, Bi uses h and k of the solid.

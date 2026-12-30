@@ -1,3 +1,4 @@
+import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
 import {nozzlePlan} from '../src/lib/flow.mjs';
 // The four interactive lesson figures: known values and every slider position.
 import test from 'node:test';
@@ -250,4 +251,18 @@ test('a nozzle matches the tables for air',()=>{
  near(q(.5).choke,.9372);near(q(.05).P(1),.0939);near(q(.95).P(1),.95);assert.ok(q(.95).P(.4)>.5283);
  near(q(.7).P(.4),.5283);near(q(.7).P(1),.7);assert.ok(q(.7).shockAt>.4&&q(.7).shockAt<1);assert.ok(q(.6).shockAt>q(.8).shockAt);
  assert.ok(q(.52).shockAt);assert.equal(q(.505).shockAt,null);
+});
+
+test('wall, cooling plate and heat exchanger match independent values',()=>{
+ // The heat that enters a wall leaves each layer again.
+ const p=wallPlan({in:'20',out:'-10',hi:'8',ho:'25',layers:'200 0.8 brick / 100 0.04 wool / 20 0.5 plaster'});
+ for(const [x,k] of [[50,.8],[150,.8],[210,.04],[290,.04],[310,.5]])assert.ok(Math.abs((p.at(x-1)-p.at(x+1))/.002*k-p.q)<1e-6);
+ assert.ok(Math.abs(8*(20-p.at(0))-p.q)<1e-6&&Math.abs(25*(p.at(320)+10)-p.q)<1e-6);
+ // The plate in small steps of time, from the balance of 50 cells in one half.
+ for(const Bi of [.5,1,10]){const N=50,dt=.4/N/N;let T=Array(N).fill(1),t=0;for(const Fo of [.1,.3,1]){while(t<Fo-dt/2){const q=i=>i<0?0:i===N-1?T[i]/(1/Bi+.5/N):(T[i]-T[i+1])*N;T=T.map((v,i)=>v+(q(i-1)-q(i))*dt*N);t+=dt}
+  for(const i of [0,25,49])assert.ok(Math.abs(T[i]-slabAt(Bi,Fo,(i+.5)/N))<.004,`${Bi} ${Fo} ${i}`)}}
+ // Both streams of a heat exchanger: equal steps of heat need a wall area of 1/ΔT.
+ for(const [h,c,flow] of [['90 50','20 45','counter'],['90 60','20 45','parallel'],['90 50','30 70','counter']]){const s=swapPlan({h,c,flow}),[a,b]=h.split(' ').map(Number),[u,v]=c.split(' ').map(Number),n=4000,A=[0];
+  for(let i=0;i<n;i++){const x=(i+.5)/n,H=a+(b-a)*x,C=flow==='counter'?v+(u-v)*x:u+(v-u)*x;A.push(A.at(-1)+1/(H-C))}
+  for(const i of [1000,2000,3000])assert.ok(Math.abs(s.hot(A[i]/A[n])-(a+(b-a)*i/n))<.01)}
 });

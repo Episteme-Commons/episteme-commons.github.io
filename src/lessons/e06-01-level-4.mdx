@@ -1,0 +1,55 @@
+---
+minutes: 60
+goals:
+  - Choose insulation for walls, tanks and vacuum.
+  - Judge a measured U-value.
+  - Explain heat paths in fuel, chips and clothes.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A chain in a reactor
+
+From the fuel to the water, the heat passes the fuel, a gas gap, the tube and a film of water. At a flux of 1 MW/m², each small resistance costs many kelvin.
+
+| Step | h or k/L in W/(m²·K) | Drop at 1 MW/m² |
+| --- | --- | --- |
+| water film | 40 000 | 25 K |
+| tube, 0.6 mm of zirconium alloy | 28 000 | 35 K |
+| gas gap | 5000 to 40 000 | 25 to 200 K |
+
+<Ask id="E06-01.q56" />
+
+### Insulation without matter
+
+Gas carries heat even in small pores. Three steps go further:
+
+1. **Pores smaller than the free path** of the gas (aerogel, k = 0.013).
+2. **Vacuum in a filled panel** (k = 0.005).
+3. **Vacuum with many shiny foils** (as good as k = 0.0001).
+
+Each step costs more, and each can be spoiled by a hole or a bridge.
+
+<Ask id="E06-01.q57" />
+
+### The best thickness
+
+Costs of heat fall with 1/L, costs of insulation rise with L. The sum is lowest where both are equal:
+
+<Math tex={String.raw`L_{best}=\sqrt{\frac{k\,C_{heat}}{C_{ins}}}`} display={true}/>
+
+The curve is flat near its lowest point. So a bit too thick costs little and is safe against rising prices.
+
+### Can you trust a measured U-value?
+
+A thick wall stores heat for hours. So a reading at one time says little. Take means over some days, on a north wall, in winter. Check that the first and the last day give equal results within 5%.
+
+### Interview questions
+
+Answer aloud first.
+
+1. **Why does a double window not have a gap of 10 cm?** Above about 15 mm, the gas starts to move in circles. Then more width brings nothing.
+2. **Why does frost on a cooling pipe reduce the power?** It is an extra layer with k = 0.1 to 0.5, and it closes the gaps between fins.
+3. **Why is the gas gap in fuel filled with helium?** Helium has k = 0.15, six times that of air. Fission gases like xenon make it worse with time.
+4. **Steel feels colder than wood at 5 °C. And at 60 °C?** It feels hotter, for the same reason: it brings heat to the skin faster.

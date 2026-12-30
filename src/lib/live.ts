@@ -1,6 +1,8 @@
 // The moving part of a question: a figure that can be loaded, an answer given on the figure, and the solution in pictures.
 import {scene,frame,acting,say} from './motion.mjs';
-import {actNames} from './flow.mjs';
+import {actNames as flowNames} from './flow.mjs';
+import {heatNames} from './heat.mjs';
+const actNames={...flowNames,...heatNames};
 type View=any;type Answer=number|string|null;
 const el=(tag:string,cls='',text='')=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;

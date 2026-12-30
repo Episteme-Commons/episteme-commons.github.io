@@ -1,0 +1,55 @@
+---
+minutes: 60
+goals:
+  - Read the heat equation as a balance.
+  - Solve pipes, balls and the critical radius.
+  - Find the hottest point of a body with a heat source.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A balance for a thin slice
+
+In a steady state, a slice gives away what comes in plus what it makes:
+
+<Math tex={String.raw`k\frac{d^2T}{dx^2}+\dot q=0`} display={true}/>
+
+- No source, constant k: a straight line.
+- Constant source: a parabola that bends down.
+- k changes with T: the flux stays the same, so the slope changes.
+
+<Ask id="E06-02.q32" />
+
+**Boundary conditions.** Known temperature: T = T₁. Insulated side or line of symmetry: dT/dx = 0. Air: −k·dT/dx = h·(T − T_air).
+
+### Pipes and balls: the area grows
+
+The same heat passes each radius, but the area 2πrL grows. So the curve is steep inside and flat outside.
+
+<Diagram draw="plot" args={{f:'100*ln(60/x)/ln(3)',names:'T',xmin:'20',xmax:'60',ymax:'100',xl:'radius in mm',yl:'T in °C'}} />
+
+<Math tex={String.raw`Q_{pipe}=\frac{2\pi kL\,\Delta T}{\ln(r_2/r_1)},\qquad Q_{ball}=\frac{4\pi k\,\Delta T}{1/r_1-1/r_2}`} display={true}/>
+
+<Ask id="E06-02.q31" />
+
+**Example 1.** Pipe r₁ = 30 mm, wool up to 60 mm, k = 0.04, ΔT = 150 K. Q/L = 2π × 0.04 × 150/ln 2 = **54 W/m**.
+
+**Critical radius.** More insulation means more resistance, but also more surface to the air. For a pipe, the loss is largest at r = k/h, for a ball at 2k/h. This matters only for thin wires and tubes.
+
+### Bodies that make heat
+
+All the heat must leave through the surface. For a plate of half thickness L and a rod of radius R:
+
+<Math tex={String.raw`q_s=\dot qL,\quad \Delta T=\frac{\dot qL^2}{2k}\qquad\qquad q_s=\frac{\dot qR}{2},\quad \Delta T=\frac{\dot qR^2}{4k}`} display={true}/>
+
+<Ask id="E06-02.q33" />
+
+**Example 2.** Plate of 10 mm, q̇ = 20 MW/m³, k = 20. L = 5 mm. ΔT = 20 × 10⁶ × 0.005²/40 = **12.5 K**. The surface gives 100 kW/m² on each side.
+
+### Common mistakes
+
+- The full thickness in q̇L²/(2k). Use half, if both sides are cooled.
+- log₁₀ instead of ln.
+- The formula of the pipe for a ball.
+- "More insulation is always better": not below the critical radius.
