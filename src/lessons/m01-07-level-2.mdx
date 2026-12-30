@@ -1,0 +1,52 @@
+---
+minutes: 50
+goals:
+  - Model growth and decay.
+  - Use the rules of logarithms.
+  - Read log scales such as dB and pH.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Same factor in the same time
+
+A line **adds** the same amount in each step. An exponential **multiplies** by the same factor.
+
+<Diagram draw="plot" args={{f:'1+x / exp(0.6931*x)',names:'add 1 / times 2',xmin:'0',xmax:'5',ymin:'0',ymax:'32',xl:'step',yl:'amount'}} />
+
+<Math tex={String.raw`y=y_0\cdot 2^{-t/T_{1/2}}=y_0\cdot e^{-t/\tau}`} display={true}/>
+
+T½ is the half-life. τ is the time constant: after τ, 37% is left. T½ = 0.693·τ.
+
+<Ask id="M01-07.q31" />
+
+<Ask id="M01-07.q33" />
+
+### The logarithm asks for the power
+
+log₁₀ 1000 = 3, since 10³ = 1000. ln has the base e = 2.718…
+
+| Rule | Why |
+|---|---|
+| ln(a·b) = ln a + ln b | powers add |
+| ln(a/b) = ln a − ln b | powers subtract |
+| ln(aⁿ) = n·ln a | n equal steps |
+
+ln(a + b) has no rule.
+
+To change the base: log₂ x = ln x/ln 2.
+
+<Ask id="M01-07.q32" />
+
+**Example 1.** 200·e^(−t/5) = 30. e^(−t/5) = 0.15. t = −5·ln 0.15 = **9.5**.
+
+### Log scales
+
+Equal steps mean equal factors. +10 dB is 10 times the intensity, +3 dB is 2 times. One pH step is a factor of 10.
+
+### Common mistakes
+
+- 5% growth for 10 years taken as 50% (it is 63%).
+- ln x + ln y written as ln(x + y).
+- A logarithm of a negative number.

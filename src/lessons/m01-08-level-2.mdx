@@ -1,0 +1,55 @@
+---
+minutes: 50
+goals:
+  - Add arithmetic and geometric sequences.
+  - Use (1 + x)ⁿ ≈ 1 + n·x.
+  - Judge if a sum has a limit.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two kinds of sequence
+
+- **arithmetic:** add the same d each time. 5, 8, 11 …
+- **geometric:** multiply by the same r each time. 5, 10, 20 …
+
+<Ask id="M01-08.q31" />
+
+### Sums
+
+Arithmetic: number of terms × mean of the first and the last.
+
+<Math tex={String.raw`S=n\cdot\frac{a_1+a_n}{2},\qquad S=a\,\frac{1-r^n}{1-r}`} display={true}/>
+
+For |r| &lt; 1 and endlessly many terms: S = a/(1 − r).
+
+**Example 1.** 7 + 10 + 13 + … + 34: 10 terms, mean 20.5. Sum: **205**.
+
+**Example 2.** 6 + 2 + ⅔ + … = 6/(1 − ⅓) = **9**.
+
+<Diagram draw="bars" args={{v:'6 / 8 / 8.667 / 8.889 / 9',names:'1 / 2 / 3 / 4 / all',max:'10'}} />
+
+The bars show the sum after 1, 2, 3 and 4 terms.
+
+### Does it have a limit?
+
+The terms must go to zero. But this alone is not enough.
+
+<Ask id="M01-08.q33" />
+
+### Small changes
+
+<Math tex={String.raw`(1+x)^n\approx 1+n\,x\quad\text{for small } n\,x`} display={true}/>
+
+It works for roots (n = ½) and for fractions (n = −1), too.
+
+<Ask id="M01-08.q32" />
+
+More for small x: sin x ≈ x, tan x ≈ x, eˣ ≈ 1 + x, ln(1 + x) ≈ x. Angles in **radians**.
+
+### Common mistakes
+
+- Number of terms: from 5 to 12 there are 8, not 7.
+- a/(1 − r) used for r ≥ 1.
+- The small-x rule used for x = 0.5.

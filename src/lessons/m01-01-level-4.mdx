@@ -1,0 +1,50 @@
+---
+minutes: 45
+goals:
+  - Prove that a number is irrational.
+  - Explain what "endless" means.
+  - Judge numbers in computers and tests.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A proof by contradiction
+
+<Ask id="M01-01.q56" />
+
+The same idea shows that there are endlessly many primes. Assume a full list. Multiply all of them and add 1. The result leaves the rest 1 for each prime in the list. So a prime is missing in the list.
+
+### Two kinds of endless
+
+- Fractions can be put in a list, one after the other.
+- Real numbers cannot. From any list, build a new number that differs from the first in digit 1, from the second in digit 2, and so on. It is not in the list.
+
+So nearly all real numbers are irrational, although we mostly write down fractions.
+
+<Diagram draw="axis" args={{min:'0',max:'1',spans:'0.4142 0.4143 √2 − 1 lies here'}} />
+
+### Numbers in a computer
+
+A computer stores a number with 53 binary digits, about 16 decimal ones. So
+
+- 0.1 is not exact
+- the test x = 0.3 often fails; use |x − 0.3| &lt; tolerance
+- (a + b) + c can differ from a + (b + c)
+
+<Ask id="M01-01.q57" />
+
+### Numbers with hidden units
+
+In "v = 14·√p", the 14 has a unit. It works only with the units of its author. Write the units next to such formulas, or go back to a form without a hidden unit.
+
+**Example.** v = √(2p/ρ) for water and p in bar: √(2·10⁵/1000) = 14.1. So here 14 stands for 14 m/s per √bar.
+
+### Interview questions
+
+Answer aloud first.
+
+- Is 0.999… equal to 1? <br/>**Idea:** yes; no number lies between them.
+- Can the product of two irrational numbers be rational? <br/>**Idea:** √2·√8 = 4.
+- Why is division by zero not defined as ∞? <br/>**Idea:** then 0·∞ would have to be each number at once.
+- How do you check a sum of a million values? <br/>**Idea:** add small ones first, compare with another order.

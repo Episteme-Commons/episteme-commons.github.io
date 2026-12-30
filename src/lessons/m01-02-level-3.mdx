@@ -1,0 +1,53 @@
+---
+minutes: 50
+goals:
+  - Find working points, inverses and extreme values.
+  - Read power laws and exponentials from charts.
+  - Judge a fit by its residuals.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two curves, one point
+
+A pump gives less head with more flow. A pipe needs more. The plant works where both curves meet.
+
+<Ask id="M01-02.q44" />
+
+### Holes and poles
+
+If top and bottom are both zero, shorten first. What is left tells you if there is a hole or a pole.
+
+<Ask id="M01-02.q45" />
+
+- (x² − 9)/(x − 3): hole at 3, limit 6
+- 1/(x − 3): pole, no limit
+
+### Finding a range
+
+Write the function so that only one square is left.
+
+**Example 1.** x² + 6x + 14 = (x + 3)² + 5. So the range of 20/(x² + 6x + 14) is 0 &lt; y ≤ **4**.
+
+### Inverse
+
+Solve y = f(x) for x. y = 3x/(x + 2) → y·x + 2y = 3x → x = 2y/(3 − y). The domain of the inverse is the range of f: here 0 ≤ y &lt; 3 for x ≥ 0.
+
+### Straight lines in charts
+
+| Chart is straight | Law |
+|---|---|
+| normal axes | y = m·x + b |
+| only y logarithmic | y = c·aˣ |
+| both logarithmic | y = c·xⁿ |
+
+<Diagram draw="plot" args={{f:'2*x / 0.5*x*x / exp(0.6*x)',names:'line / power / growth',xmin:'0',xmax:'5',ymin:'0',ymax:'21',xl:'x',yl:'y'}} />
+
+**Example 2.** y goes from 4 to 108 while x goes from 2 to 6. n = ln 27/ln 3 = **3**.
+
+### GATE habits
+
+- Look at the residuals in order: a pattern means a wrong form.
+- Even times odd is odd. Integrals of odd functions from −a to a are zero.
+- Between table values: share of the way times the step.

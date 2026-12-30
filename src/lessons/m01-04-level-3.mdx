@@ -1,0 +1,54 @@
+---
+minutes: 50
+goals:
+  - Use tricks that save work.
+  - Solve formulas with roots and quadratics.
+  - Find lost and false solutions.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Look before you calculate
+
+Often you do not need x itself.
+
+<Ask id="M01-04.q45" />
+
+If only a ratio is given, a/b = 4/3, put a = 4k and b = 3k. The k cancels.
+
+**Example 1.** (a² + b²)/(a·b) = (16 + 9)/12 = **2.08**.
+
+### Resistances in a row
+
+<Ask id="M01-04.q44" />
+
+The total is a sum. Solve for one part: total minus all the others.
+
+### Complete the square
+
+<Diagram draw="tiles" args={{a:'6',b:'2',c:'6',d:'2',A:'x',B:'2',C:'x',D:'2',cells:'x² / 2x / 2x / 4'}} />
+
+x² + 4x is a square without its corner. So x² + 4x = (x + 2)² − 4. This gives
+
+<Math tex={String.raw`x^2+px+q=0\quad\Rightarrow\quad x=-\frac p2\pm\sqrt{\frac{p^2}{4}-q}`} display={true}/>
+
+**Example 2.** The stopping way: v²/12 + v = 45 → v² + 12v − 540 = 0 → v = −6 + √576 = **18 m/s**.
+
+### Small parts
+
+For b much smaller than a: √(a² + b²) ≈ a + b²/(2a). A side force of 10% adds only 0.5% to the total.
+
+### Lost and false
+
+- Dividing by x can **lose** x = 0.
+- Squaring can **add** a false solution.
+- Multiplying by a bottom can add a value where it was zero.
+
+So test each solution in the first equation.
+
+### GATE habits
+
+- Solve with letters, put in numbers last.
+- Two tests with a difference remove an unknown constant.
+- Check one extreme case of each result.

@@ -1,0 +1,44 @@
+---
+minutes: 50
+goals:
+  - Work with fractional powers.
+  - Use powers in design formulas.
+  - Find errors with the power rule.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Fractional powers
+
+x^(m/n) = the n-th root of xᵐ. To solve xᵏ = c, raise both sides to the power 1/k.
+
+<Diagram draw="plot" args={{f:'sqrt(x) / x / x*sqrt(x)',names:'power 0.5 / power 1 / power 1.5',xmin:'0',xmax:'4',ymin:'0',ymax:'8',xl:'x',yl:'y'}} />
+
+<Ask id="M01-06.q44" />
+
+**Example 1.** p·V^1.4 = constant. V is halved: p grows by 2^1.4 = **2.64**.
+
+### Powers in design
+
+<Ask id="M01-06.q45" />
+
+High powers decide. In a beam, height counts three times and width once. In a pipe, the diameter counts four or five times.
+
+### Small errors
+
+If y = c·aᵐ·bⁿ, then for small errors
+
+<Math tex={String.raw`\frac{\Delta y}{y}\approx m\frac{\Delta a}{a}+n\frac{\Delta b}{b}`} display={true}/>
+
+**Example 2.** Volume of a rod: V = π·d²·L/4. An error of 1% in d and 0.5% in L gives up to 2.5% in V. So measure d with care.
+
+### Very large and very small
+
+Collect powers of ten. (6·10⁻⁸ × 5·10⁶)/(3·10⁻⁴) = (30/3)·10²= 10³. The digits and the powers are two separate, easy tasks.
+
+### GATE habits
+
+- Roots: make the power of ten even first. √(2.5·10⁵) = √(25·10⁴) = 500.
+- Write E in N/mm² or in Pa, but only one of them in a line.
+- Guess the size before you type.

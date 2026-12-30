@@ -1,0 +1,48 @@
+---
+minutes: 50
+goals:
+  - Solve cooling, charging and decay problems.
+  - Solve equations with logarithms.
+  - Read log charts.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Decay towards a limit
+
+Hot things do not cool to zero, but to the room. Only the **difference** decays:
+
+<Math tex={String.raw`T=T_{room}+(T_0-T_{room})\,e^{-t/\tau}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'25+55*exp(0-x/12) / 25',names:'cup / room',xmin:'0',xmax:'20',ymin:'0',ymax:'90',xl:'time in min',yl:'T in °C'}} />
+
+<Ask id="M01-07.q44" />
+
+Two readings give τ. **Example 1.** Room 25 °C, start 80 °C, after 12 min 45.2 °C. Ratio: 20.2/55 = 0.367. τ = 12/ln(1/0.367) = **12 min**.
+
+### Two decays
+
+<Ask id="M01-07.q45" />
+
+In sums of decays, the slowest one wins in the end.
+
+### Equations
+
+1. Bring it to the form "power = number".
+2. Take the logarithm.
+3. Test: each logarithm needs a positive inside.
+
+**Example 2.** 3^(x + 1) = 5^x → (x + 1)·ln 3 = x·ln 5 → x = ln 3/(ln 5 − ln 3) = **2.15**.
+
+### Log charts
+
+- y-axis logarithmic, straight line: exponential. Slope per decade gives τ.
+- both axes logarithmic, straight line: power law. The slope is the power.
+- Between 10 and 100, the middle is 31.6.
+
+### GATE habits
+
+- Work with ratios; the start value cancels.
+- 10³ ≈ 2¹⁰. So 10 halvings make a factor of 1000.
+- After 3τ, 95% is done; after 5τ, 99%.

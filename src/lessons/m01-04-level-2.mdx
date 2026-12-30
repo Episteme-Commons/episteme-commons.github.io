@@ -1,0 +1,58 @@
+---
+minutes: 50
+goals:
+  - Expand, factor and simplify safely.
+  - Solve formulas for any letter.
+  - Test a result in seconds.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Products as areas
+
+(x + 4)(x + 2) is a rectangle, cut into four parts.
+
+<Diagram draw="tiles" args={{a:'5',b:'4',c:'5',d:'2',A:'x',B:'4',C:'x',D:'2',cells:'x² / 4x / 2x / 8'}} />
+
+So the product is x² + 6x + 8. Three cases are worth knowing by heart:
+
+- (a + b)² = a² + 2ab + b²
+- (a − b)² = a² − 2ab + b²
+- (a + b)(a − b) = a² − b²
+
+<Ask id="M01-04.q31" />
+
+### Fractions with letters
+
+They follow the same rules as numbers.
+
+- add: make the bottoms equal
+- divide: multiply by the reciprocal
+- cancel: only **factors** of the whole top and the whole bottom
+
+**Example 1.** (x² − 25)/(x + 5) = (x − 5)(x + 5)/(x + 5) = **x − 5**, for x ≠ −5.
+
+### Solve a formula
+
+Undo the steps from the outside to the inside. Do the same on both sides.
+
+<Ask id="M01-04.q32" />
+
+If the letter stands twice: bring all its terms to one side, then factor it out.
+
+**Example 2.** a·x + 3 = b·x + 8 → x·(a − b) = 5 → x = 5/(a − b), for a ≠ b.
+
+### Test it
+
+<Ask id="M01-04.q33" />
+
+1. **Numbers:** 2 and 3, not 0 and 1.
+2. **Units:** each term of a sum has the same unit.
+3. **Extreme cases:** what happens for zero, or for very large values?
+
+### Common mistakes
+
+- (a + b)² = a² + b².
+- A minus before a bracket used only for the first term.
+- After squaring, a false solution was not dropped.

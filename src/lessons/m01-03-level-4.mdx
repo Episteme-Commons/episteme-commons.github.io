@@ -1,0 +1,47 @@
+---
+minutes: 45
+goals:
+  - Find laws from units.
+  - Use similar models for large machines.
+  - Judge claims with numbers.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Laws from units
+
+A formula must have the same units on both sides. This often fixes the powers.
+
+**Example.** Drop of radius r, surface tension σ (N/m = kg/s²), density ρ. Its swing time T can only be
+
+<Math tex={String.raw`T\sim\sqrt{\frac{\rho\,r^3}{\sigma}}`} display={true}/>
+
+The pure number in front must come from a test or a theory.
+
+### Models of large things
+
+Two flows look the same if their pure numbers agree: Reynolds (inertia/friction), Froude (inertia/weight). A ship model cannot meet both at once in water. So engineers keep Froude and correct the friction by calculation.
+
+### Size in nature
+
+<Ask id="M01-03.q56" />
+
+<Diagram draw="plot" args={{f:'1/x',names:'area/volume',xmin:'0.2',xmax:'5',ymin:'0',ymax:'5',xl:'size (1 = human)',yl:'ratio'}} />
+
+Small things: skin, friction and surface tension rule. Large things: weight and heat rule.
+
+### Chance and spare parts
+
+<Ask id="M01-03.q57" />
+
+If parts are in a row, their chances to work multiply, so long chains are weak. If they are side by side, the chances to **fail** multiply. This holds only if one event cannot stop both.
+
+### Interview questions
+
+Answer aloud first.
+
+- Why can a large ship be more efficient per tonne than a small one? <br/>**Idea:** drag ~ L², load ~ L³.
+- A group has a better mean in each class, but a worse total. How? <br/>**Idea:** different weights (Simpson).
+- Why is "relative risk +50%" not enough? <br/>**Idea:** ask for the absolute numbers.
+- Which is worse for a chain: one part of 80% or four of 95%? <br/>**Idea:** 0.95⁴ = 81%, nearly the same.

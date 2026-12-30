@@ -1,0 +1,49 @@
+---
+minutes: 50
+goals:
+  - Solve systems with curves and with a parameter.
+  - Handle several limits at once.
+  - Read what D and the determinant say.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Line and curve
+
+Set both equal. You get a quadratic: two crossings, one touch, or none.
+
+<Ask id="M01-05.q44" />
+
+**Example 1.** When does y = 2x + k touch y = x² + 3? x² − 2x + 3 − k = 0. D = 4 − 4(3 − k) = 0 → k = **2**.
+
+### Quadratic inequalities
+
+1. Find the zeros.
+2. Draw the parabola in your head.
+3. Read where it lies above or below zero.
+
+<Diagram draw="plot" args={{f:'x*x-4*x',names:'x² − 4x',xmin:'-1',xmax:'5',ymin:'-5',ymax:'6',xl:'x',yl:'y'}} />
+
+x² − 4x &lt; 0 holds between the zeros: 0 &lt; x &lt; 4.
+
+### Several limits
+
+A design must meet all limits. Solve each one alone. The strictest one decides.
+
+<Ask id="M01-05.q45" />
+
+### When a system has a parameter
+
+For a·x + b·y = e and c·x + d·y = f, look at ad − bc.
+
+- ad − bc ≠ 0: exactly one solution
+- ad − bc = 0: none, or endlessly many
+
+**Example 2.** 2x + 3y = 5 and 4x + k·y = 7. 2k − 12 = 0 at k = 6. Then the left sides are parallel, but 7 ≠ 10. So there is **no** solution.
+
+### GATE habits
+
+- Sum of the solutions = −b/a, product = c/a. Use them as a test.
+- Put options in before you solve.
+- A negative length or time is a sign to drop the solution, with a reason.

@@ -1,0 +1,59 @@
+---
+minutes: 50
+goals:
+  - Find domain, range and inverse of simple functions.
+  - Move and combine graphs.
+  - Measure how well a model fits.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Reading in both ways
+
+A function gives one y for each x. To go back from y to x, start on the y-axis.
+
+<Ask id="M01-02.q31" />
+
+Going back is a function only if each y has just one x. y = x² has two, unless you allow only x ≥ 0.
+
+### Domain and range
+
+Ask three questions for the domain:
+
+- Is something divided? The bottom must not be 0.
+- Is there a root? The inside must be ≥ 0.
+- Is there a logarithm? The inside must be > 0.
+
+For the range, look for the lowest and the highest point.
+
+<Ask id="M01-02.q32" />
+
+**Example 1.** f(x) = √(x − 1) + 1/(x − 4). Domain: x ≥ 1 and x ≠ 4.
+
+### Moving a graph
+
+<Diagram draw="plot" args={{f:'x*x / (x-2)*(x-2)+1',names:'x² / (x−2)²+1',xmin:'0',xmax:'4',ymin:'0',ymax:'8',xl:'x',yl:'y'}} />
+
+| Change | Effect |
+|---|---|
+| f(x) + c | up by c |
+| f(x − c) | to the **right** by c |
+| k·f(x) | k times as high |
+| f(k·x) | k times as narrow |
+
+### Function of a function
+
+f(g(x)): first g, then f. For f(x) = √x and g(x) = x + 9: f(g(16)) = 5, but g(f(16)) = 13.
+
+### Model and reading
+
+Residual = reading − model. To compare models, add the **squares** of the residuals.
+
+<Ask id="M01-02.q33" />
+
+### Common mistakes
+
+- f(x − 3) moved to the left.
+- f⁻¹ taken as 1/f.
+- A line used far outside the tested range.
