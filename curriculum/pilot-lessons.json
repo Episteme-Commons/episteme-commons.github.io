@@ -11518,7 +11518,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 55,
+      "estimated_minutes": 235,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluidlaw.control-volume",
@@ -11535,7 +11535,8 @@
         "cimbala-cv",
         "physics-flow-rate",
         "thermo-steady-flow",
-        "calc3-divergence"
+        "calc3-divergence",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -11589,7 +11590,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The full proof of the transport theorem, moving and deforming control volumes and the stream function are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -11704,7 +11705,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 70,
+      "estimated_minutes": 260,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluidlaw.momentum-balance",
@@ -11717,7 +11718,8 @@
       "source_ids": [
         "cimbala-momentum",
         "physics-momentum",
-        "physics-fluids"
+        "physics-fluids",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -11770,7 +11772,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The correction for uneven velocity, accelerating control volumes and the balance of angular momentum are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -11881,7 +11883,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 75,
+      "estimated_minutes": 265,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluidlaw.bernoulli",
@@ -11897,7 +11899,8 @@
         "physics-bernoulli",
         "thermo-steady-flow",
         "thermo-devices",
-        "physics-fluids"
+        "physics-fluids",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -11951,7 +11954,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Flows that change with time, the correction for uneven velocity and the calculation of the losses are not covered here.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -12061,7 +12064,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 240,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "similarity.pi-theorem",
@@ -12076,7 +12079,8 @@
         "cimbala-dimensional",
         "physics-dimensions",
         "physics-viscosity",
-        "stern-properties"
+        "stern-properties",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -12129,7 +12133,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The proof of the Pi theorem, cases with fewer independent dimensions and heat transfer groups are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },

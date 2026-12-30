@@ -1,0 +1,53 @@
+---
+minutes: 50
+goals:
+  - Tell right from wrong reasons for lift and suction.
+  - Judge errors of speed gauges.
+  - Plan the head of pumps and power plants.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Cause and effect
+
+Bernoulli links pressure and speed. It does not say which came first. A wing lifts because it turns air down. The low pressure above it and the high speed belong together. The story that the upper air "must arrive at the same time" is wrong: it arrives earlier.
+
+<Ask id="E05-06.q56" />
+
+**A free jet** has the pressure of the room, although it is fast. Its energy comes from a fan, so it has another Bernoulli constant.
+
+### Speed gauges
+
+A Pitot tube measures p_total − p_static. In thin air, the same speed gives less pressure. V = V_shown·√(1.225/ρ).
+
+<Ask id="E05-06.q57" />
+
+**Compressible flow:** up to a Mach number of 0.3, the error in the density is below 5%.
+
+### Suction side of a pump
+
+A pump does not pull water. The air pushes it. What is left above the vapour pressure is the NPSH:
+
+<Math tex={String.raw`NPSH=\frac{p_{air}-p_v}{\rho g}-z-h_{loss}`} display={true}/>
+
+**Example 1.** 101.3 kPa, 20 °C (2.3 kPa), z = 3 m, loss 0.5 m: 10.1 − 3.5 = **6.6 m**. With hot water, the pump must stand below the tank. This is why the feed pump of a power plant is in the cellar, under a high tank.
+
+### How much loss is good?
+
+With a given pipe, the largest power comes when a third of the head is lost.
+
+<Diagram draw="plot" args={{f:'2.598*x*(1-x*x)',names:'power',xmax:'1',ymax:'1.2',xl:'flow / largest flow',yl:'power / best power',mark:'0.577 1'}} />
+
+But a third of the energy is a lot. Real pipes are wider and lose 5 to 10%. Compare the cost of steel with the value of the energy.
+
+Pumped storage returns about 75 to 80%.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does an aircraft fly? Give an answer without "equal times".
+2. Why can a pump not lift water by suction over 10 m?
+3. Where does the lost head go? Can you measure it with a thermometer?
+4. When is Bernoulli wrong by more than 10%? Give two examples.

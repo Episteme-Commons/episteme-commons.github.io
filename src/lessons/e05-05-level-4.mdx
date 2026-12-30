@@ -1,0 +1,49 @@
+---
+minutes: 50
+goals:
+  - Explain why much slow air is better than little fast air.
+  - Estimate forces in real plants.
+  - Explain rockets and the limit of wind turbines.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Thrust and its price
+
+A propeller gives thrust ṁ·(V₂ − V₁). The energy left in the wake is lost. At the propeller, the flow has the mean of both speeds. So the best possible efficiency is
+
+<Math tex={String.raw`\eta=\frac{2}{1+V_2/V_1}`} display={true}/>
+
+Much air with a small gain in speed is best. For this reason, helicopters have large rotors and modern jet engines a wide fan.
+
+<Ask id="E05-05.q57" />
+
+**Example 1.** V₁ = 10 m/s, V₂ = 15 m/s: at most **80%**.
+
+### The limit for wind
+
+A turbine must slow the wind. If it slows it too much, the air goes around. The best is V₂ = V₁/3. Then 16/27 = 59% of the wind energy becomes power (Betz).
+
+<Diagram draw="plot" args={{f:'0.5*(1+x)*(1-x*x)',names:'power share',xmax:'1',ymax:'0.7',xl:'speed after / before',yl:'share',mark:'0.333 0.593'}} />
+
+### Rockets
+
+F = ṁ·V_e + (p_e − p_a)·A_e. The nozzle is best when p_e = p_a. This is not possible for all heights.
+
+<Ask id="E05-05.q58" />
+
+ΔV = V_e·ln(m₀/m). **Example 2.** V_e = 3 km/s and ΔV = 6 km/s: only e^(−2) = **13.5%** of the start mass is left.
+
+### Forces in plants
+
+**Pipe bends** under pressure need anchors: √2·p·A at 90°. **A broken steam pipe** gets a thrust of ṁ·V + p·A, some 10 kN or more, and whips around. In nuclear plants, frames catch it. **A water hammer** is momentum, too: Δp = ρ·c·ΔV.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does the Pelton cup turn the jet by 165° and not by 180°?
+2. Why does a rocket fly in empty space, where there is nothing to push against?
+3. Where do you place anchors in a water pipe, and why?
+4. Why can no wind turbine take all the energy of the wind?

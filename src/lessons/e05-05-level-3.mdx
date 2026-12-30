@@ -1,0 +1,55 @@
+---
+minutes: 80
+goals:
+  - Find forces on bends, nozzles and gates.
+  - Find the power of blades and their best speed.
+  - Use momentum where energy is lost.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The best speed of a blade
+
+For a wheel of flat blades: P = ṁ·(V − u)·u. It is zero at u = 0 and at u = V.
+
+<Ask id="E05-05.q44" />
+
+The best speed is V/2. Flat blades then use 50% of the energy. Cups that turn the jet back by almost 180° use nearly all of it. For a **single** blade, P = ρ·A·(V − u)²·u, and the best speed is V/3.
+
+**Example 1.** 50 kg/s, V = 60 m/s, u = 30 m/s, cups with 165°: P = 50 × 30 × 30 × (1 + cos 15°) = **88 kW**. The jet has 90 kW.
+
+### A plate at an angle
+
+Without friction, the plate pushes only at a right angle to itself: F = ρ·A·V²·sin θ. Along the plate, momentum stays. So the water splits into (1 + cos θ)/2 and (1 − cos θ)/2.
+
+<Diagram draw="jet" args={{turn:'90',split:'1'}} />
+
+### Bends and nozzles with pressure
+
+At each cut, the arrow p·A + ṁ·V points **into** the box. Add these arrows. This one rule solves most problems.
+
+**Example 2.** A 90° bend with 0.02 m², 150 kPa and 5 m/s. Each end: 3000 + 500 = 3500 N. Total: √2 × 3500 = **4.95 kN**.
+
+<Ask id="E05-05.q45" />
+
+### When energy is lost, momentum still holds
+
+**Sudden step in a pipe.** The pressure on the step wall is p₁. So
+
+<Math tex={String.raw`p_2-p_1=\rho V_2(V_1-V_2),\qquad h_{loss}=\frac{(V_1-V_2)^2}{2g}`} display={true}/>
+
+**A gate in a channel.** The pressure at both ends is a triangle with ½·ρ·g·h². Then F = ½ρg(h₁² − h₂²) − ρq(V₂ − V₁).
+
+**Drag from the wake.** Add up ρ·u·(U − u) behind the body. The factor (U − u) already includes the air that leaves at the sides.
+
+### Boxes that speed up
+
+In a frame that accelerates, add the force −m·a. For a rocket without drag and weight: ΔV = V_e·ln(m₀/m).
+
+### Exam traps
+
+- One blade or a wheel? This decides between (V − u) and V in the mass flow.
+- A nozzle pulls at its joint. It does not push.
+- Use gauge pressure, and set it to zero for a jet in open air.
+- "Force on the fluid" or "force on the pipe"? The signs differ.

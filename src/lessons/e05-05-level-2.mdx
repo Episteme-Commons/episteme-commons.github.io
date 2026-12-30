@@ -1,0 +1,55 @@
+---
+minutes: 60
+goals:
+  - Write the momentum balance in two directions.
+  - Include the pressure at inlets and outlets.
+  - Find the force of a jet on resting and moving blades.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Force = change of momentum per second
+
+In steady flow, the total force **on the fluid** in the box is
+
+<Math tex={String.raw`\sum\vec F=\dot m\,(\vec V_{out}-\vec V_{in})`} display={true}/>
+
+This is an equation for arrows. Write it once for x and once for y. The force **on the pipe or blade** is the opposite.
+
+**A plan that always works:**
+
+1. Draw the box so that it cuts the pipe where you know p and V.
+2. Mark all forces on the fluid: pressure at the ends (gauge pressure!), wall, weight.
+3. Write ṁ·(V_out − V_in) for each direction, with signs.
+4. Solve for the wall. Turn the sign for the force on the wall.
+
+<Ask id="E05-05.q31" />
+
+**Example 1.** 20 kg/s of water turn by 90° at 5 m/s, without pressure. Each direction needs 100 N. Total: √2 × 100 = **141 N**.
+
+### Do not forget the pressure
+
+<Diagram draw="pipe" args={{parts:'50 5 / 22 5',names:'p₁, V₁ / air, V₂'}} />
+
+A nozzle: p₁·A₁ − R = ṁ·(V₂ − V₁).
+
+<Ask id="E05-05.q32" />
+
+**Example 2.** p₁ = 100 kPa, A₁ = 0.01 m², ṁ = 20 kg/s, from 2 to 8 m/s. R = 1000 − 120 = **880 N**. The flange bolts pull the nozzle back with this force.
+
+### Jets and blades
+
+<Diagram draw="jet" args={{turn:'120'}} />
+
+A jet in open air has gauge pressure zero everywhere. Without friction, it keeps its speed along the blade. In the direction of the jet:
+
+<Math tex={String.raw`F=\rho AV^2(1-\cos\theta)`} display={true}/>
+
+A flat plate at a right angle has θ = 90°: F = ρAV². A cup that turns the water back doubles this.
+
+<Ask id="E05-05.q33" />
+
+**A moving blade:** the water sees only the relative speed V − u. A single blade gets ρ·A·(V − u) of mass each second. A wheel with many blades uses all the water: ρ·A·V.
+
+**Example 3.** V = 25 m/s, u = 10 m/s, A = 0.001 m², flat plate. Single: 1 × 15² = **225 N**. Wheel: 25 × 15 = **375 N**.

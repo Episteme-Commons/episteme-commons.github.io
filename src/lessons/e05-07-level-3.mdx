@@ -1,0 +1,65 @@
+---
+minutes: 75
+goals:
+  - Scale flows, times, forces and powers.
+  - Find the form of a law from units.
+  - Decide which group rules a test.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Scaling laws
+
+Let λ be the length ratio (real/model), in the same fluid.
+
+| Quantity | same Fr | same Re |
+| --- | --- | --- |
+| speed | λ^0.5 | 1/λ |
+| time | λ^0.5 | λ² |
+| flow | λ^2.5 | λ |
+| force | λ³ | 1 |
+| power | λ^3.5 | 1/λ |
+
+Do not learn the table by heart. Take V from the group. Then F ~ ρV²L², Q ~ VL², P ~ F·V.
+
+<Diagram draw="plot" args={{f:'10/sqrt(x)',names:'speed',xmin:'1',xmax:'50',ymax:'10',xl:'x in the scale 1:x',yl:'speed in m/s'}} />
+
+<Ask id="E05-07.q44" />
+
+**Example 1.** Spillway 1:25, model flow 0.02 m³/s. Q = 0.02 × 25^2.5 = 0.02 × 3125 = **62.5 m³/s**.
+
+**Example 2.** Another fluid at the same Re: F ~ ρ·V²·L² = μ²/ρ·Re². So the force depends only on the fluid.
+
+### One group means one constant
+
+If n − k = 1, the group is a constant. The pendulum: T = C·√(L/g). One test gives C. The mass cannot appear, since nothing cancels its kg.
+
+<Ask id="E05-07.q45" />
+
+**Two groups:** a curve. The propeller: P/(ρn³D⁵) = f(V/(nD)).
+
+### Froude's method for ships
+
+Same Fr is possible, same Re is not. So:
+
+1. Measure the total drag of the model.
+2. Subtract its friction (flat plate formula with the model's Re).
+3. Scale the rest with λ³.
+4. Add the friction of the ship.
+
+### More groups you meet
+
+- **Strouhal** f·d/V ≈ 0.2: vortices behind cylinders, for a wide range of Re.
+- **Pressure coefficient** C_p = p/(½ρV²): the same for model and building.
+- **f = Δp/(½ρV²·L/d):** friction factor.
+
+### Making the equation free of units
+
+Divide speeds by V, lengths by L. The friction term then gets 1/Re, the weight 1/Fr². At large Re, friction drops out, except in a thin layer at the wall.
+
+### Exam traps
+
+- 1/√scale for speeds, not 1/scale, if waves count.
+- ν of a gas changes with the pressure, μ hardly does.
+- Different repeating quantities give different groups. Both sets are right.

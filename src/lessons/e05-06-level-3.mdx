@@ -1,0 +1,61 @@
+---
+minutes: 80
+goals:
+  - Find the reach of jets and the limits of a siphon.
+  - Calculate Venturi meters and holes under water.
+  - Find the operating point of a pump and a pipe.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Jets
+
+The horizontal speed stays, and the water falls like a stone. From a hole at the height z in a tank filled to H:
+
+<Math tex={String.raw`x=2\sqrt{z(H-z)}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'2*sqrt(x*(1-x))',names:'reach',xmax:'1',ymax:'1.2',xl:'height of the hole in m',yl:'reach in m'}} />
+
+<Ask id="E05-06.q44" />
+
+### Siphon
+
+The speed depends on the outlet: V = √(2g·h_outlet). The pressure at the top is
+
+p_top = p_air − ρg·(height above the level) − ½ρV² − losses.
+
+It must stay above the vapour pressure.
+
+<Ask id="E05-06.q45" />
+
+**Example 1.** Top 1 m above the level, outlet 4 m below it: p_top = 100 − 9.81 × (1 + 4) = **51 kPa**.
+
+### Meters
+
+**Venturi:** join Bernoulli and continuity.
+
+<Math tex={String.raw`Q=C_dA_2\sqrt{\frac{2g\,\Delta h}{1-(d_2/d_1)^4}}`} display={true}/>
+
+With mercury under water, Δh = 12.6 × reading. The angle of the pipe does not matter, as the U-tube shows p + ρgz.
+
+**Hole between two tanks:** only the difference of the levels counts.
+
+### The long energy equation
+
+Write it once, cross out what is zero, then solve. **Example 2.** From a lake to a nozzle 10 m higher, jet 20 m/s, loss 3 m. h_p = 10 + 20²/19.62 + 3 = **33.4 m**.
+
+**Pump and pipe together.** Pump: H = A − B·Q². System: H = z + K·Q². They meet at Q = √((A − z)/(B + K)).
+
+<Diagram draw="plot" args={{f:'47-7000*x*x/1000000 / 20+5000*x*x/1000000',names:'pump / system',xmax:'80',ymax:'60',xl:'flow in l/s',yl:'head in m'}} />
+
+### Across the streamlines
+
+The pressure grows outwards in a bend: dp/dr = ρV²/r. In a free vortex, V·r is constant, and Bernoulli's sum is the same everywhere. In a turning bucket, it is not.
+
+### Exam traps
+
+- Speeds are squared before you subtract them.
+- Mean speed: laminar pipe flow has twice the kinetic energy you expect (α = 2).
+- A tank under pressure: add p/(ρg) to its level.
+- A jet in open air has the pressure of the air, not zero absolute pressure.

@@ -1,0 +1,61 @@
+---
+minutes: 60
+goals:
+  - Find the flow from a velocity profile.
+  - Use continuity with changing area and density.
+  - Balance the mass in a tank that fills or empties.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Add up the profile
+
+The speed is zero at a wall and largest in the middle. So divide the area into thin strips or rings and add up:
+
+<Math tex={String.raw`Q=\int u\,dA,\qquad V=\frac QA`} display={true}/>
+
+For a round pipe, a ring has dA = 2π·r·dr. The outer rings are longer, so slow water near the wall counts more than you expect.
+
+<Diagram draw="plot" args={{f:'2*(1-x*x) / 1+0*x',names:'u/V / mean',xmax:'1',ymax:'2.2',xl:'r/R',yl:'speed / mean speed'}} />
+
+| Profile | Largest speed / mean speed |
+| --- | --- |
+| straight line from a wall | 2 |
+| parabola between flat walls | 1.5 |
+| parabola in a round pipe | 2 |
+| turbulent, in a round pipe | about 1.2 |
+
+<Ask id="E05-04.q31" />
+
+**Only the part across the area counts.** If the flow meets the area at an angle, use V·cos θ.
+
+### The same mass everywhere
+
+In steady flow, ρ·V·A stays the same. For liquids, ρ is constant, and V·A stays the same. For round pipes, this means V₁·d₁² = V₂·d₂².
+
+<Diagram draw="pipe" args={{parts:'100 5 / 50 5',names:'V / 4 V'}} />
+
+<Ask id="E05-04.q32" />
+
+**Gases:** find each density from p/(R·T). **Example 1.** Air at 200 kPa and 350 K has 2.0 kg/m³. With 20 m/s in 0.05 m², this makes 2.0 kg/s.
+
+**Branches:** add volume flows, not speeds. **Example 2.** 100 mm with 2 m/s and 50 mm with 4 m/s join in a pipe of 100 mm. V = (2 × 100² + 4 × 50²)/100² = **3 m/s**.
+
+### Storage
+
+Mass that comes in and does not go out must stay inside:
+
+<Math tex={String.raw`\frac{dm}{dt}=\dot m_{in}-\dot m_{out}`} display={true}/>
+
+For a tank with an open surface, this gives A·dh/dt = Q_in − Q_out.
+
+**Example 3.** 5 l/s flow into a tank of 2 m², and 3 l/s flow out. dh/dt = 0.002/2 = **1 mm/s**.
+
+<Ask id="E05-04.q33" />
+
+### Check yourself
+
+- 1 l/s = 0.001 m³/s = 3.6 m³/h.
+- 1 litre on 1 m² is a layer of 1 mm.
+- Take the inside diameter of a pipe.

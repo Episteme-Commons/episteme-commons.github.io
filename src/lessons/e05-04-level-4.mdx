@@ -1,0 +1,53 @@
+---
+minutes: 45
+goals:
+  - Choose and check a flow meter.
+  - Use a mass balance for real systems.
+  - Explain what stores mass when a flow changes.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Meters that use continuity
+
+**Volume meters** find the mean speed. Ultrasonic: the time of a sound pulse with and against the flow. Magnetic: voltage U = B·D·V, only for liquids that conduct. **Mass meters** (Coriolis) shake a tube and measure the force of the moving mass. A volume meter needs the density to give the mass, so temperature matters.
+
+<Ask id="E05-04.q56" />
+
+**Example 1.** B = 0.02 T, D = 0.1 m, 4 mV: V = 0.004/0.002 = **2 m/s**.
+
+### Balance the substance, too
+
+Not only the total mass is balanced. So are salt, heat, radon and oxygen. In the end state, in = out:
+
+**Example 2.** 100 m³/h of fresh air enter a room. 50 g of water vapour are released each hour. The air holds **0.5 g/m³** more than outside. The size of the room only decides how long this takes.
+
+Water that mixes shows its share by a tracer: salt, dye or temperature.
+
+### Where the mass can hide
+
+If a flow changes in time, in = out does not hold. The difference is stored:
+
+- in the level of a tank or tower,
+- in steam bubbles under water, which grow when the pressure falls,
+- in water that gets denser and in pipe walls that stretch.
+
+<Diagram draw="plot" args={{f:'100+0*x / 60+120*exp(-(x-8)*(x-8)/4)',names:'pumps / demand',xmax:'24',ymax:'200',xl:'hour',yl:'flow in l/s'}} />
+
+Above the straight line, the tower gives water. Below it, the tower fills.
+
+<Ask id="E05-04.q57" />
+
+### From balance to simulation
+
+A computer program divides the flow into cells and balances each cell. What leaves one cell enters the next one. So the total stays exact, even with large cells. Smaller cells make the details better.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does the level in a boiler rise when you suddenly take more steam?
+2. How would you find a small leak in a pipe of 100 km?
+3. Your two flow meters differ by 1%. What do you check first?
+4. Why does a tank take twice as long to empty as its first outflow suggests?
