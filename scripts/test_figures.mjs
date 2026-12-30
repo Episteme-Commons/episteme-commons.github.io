@@ -50,3 +50,14 @@ test('shadow, spanner, throw, lift and crate match independent values',()=>{
  // The three crate forces add up to zero: 86.6 N at 120°, 50 N at 30°, 100 N down.
  const r=d=>d*Math.PI/180;assert.ok(Math.abs(86.6*Math.cos(r(120))+50*Math.cos(r(30)))<.05&&Math.abs(86.6*Math.sin(r(120))+50*Math.sin(r(30))-100)<.05);
 });
+test('depth, beam, section and tension match independent values',()=>{
+ const n=x=>Number(x.replace('ρgh = ','').split(' ')[0].replace('−','-'));
+ // Pressure as the weight of a column over 0.01 m².
+ for(const h of [0,2.5,10])assert.equal(n(rows('P02-08',h)['Absolute pressure']),100+1000*(.01*h)*10/.01/1000);
+ // Moments about B and about the far end must also vanish.
+ for(const x of [0,1,1.5,2.75,4]){const r=rows('E03-02',x),A=n(r['Left support, A']),B=n(r['Right support, B']);assert.ok(Math.abs(A*3-600*(3-x))<.02);assert.ok(Math.abs(A*4+B*1-600*(4-x))<.02)}
+ // Second moment by adding thin strips.
+ for(const h of [20,40,70,120]){let I=0;const m=20000,b=2400/h;for(let k=0;k<m;k++){const y=-h/2+(k+.5)*h/m;I+=b*y*y*h/m}assert.ok(Math.abs(n(rows('E03-04',h)['Second moment I'])-I/1e4)<.02,String(h))}
+ for(const e of [0,.5,1.25,5,10]){const r=rows('E03-06',e),s=n(r.Stress);assert.ok(Math.abs(n(r['Springs back'])*200-s)<1.01);assert.ok(Math.abs(n(r['Springs back'])+n(r.Stays)-e)<.011);assert.equal(n(r.Stays)>0,e>1.25)}
+ assert.equal(rows('E03-06',10).Stress,'285 MPa');
+});

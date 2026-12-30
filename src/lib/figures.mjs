@@ -247,6 +247,49 @@ function crate(i){
  return {svg,label:'A crate on a ramp turns step by step into a free-body diagram.',rows:[['New force',name],['Caused by',cause],['Forces drawn',String(Math.max(0,i-1))]],text:why};
 }
 
+function depth(h){
+ const top=40,Y=y=>top+y*21,x=170,y=Y(h),p=10*h,L=8+p*.42;
+ let svg=`<rect x="60" y="${top}" width="250" height="226" fill="var(--accent)" fill-opacity=".14"/>`+line(60,20,60,266,'var(--ink)',2.5)+line(310,20,310,266,'var(--ink)',2.5)+line(60,266,310,266,'var(--ink)',2.5)+line(60,top,310,top,'var(--accent)',2);
+ for(const k of [0,5,10])svg+=line(310,Y(k),318,Y(k),'var(--muted)',1.5)+text(324,Y(k)+4,k+' m','start');
+ if(h>0)for(let k=0;k<8;k++){const c=Math.cos(k*Math.PI/4),s=Math.sin(k*Math.PI/4),r=12;if(y-(r+L)*Math.max(0,-s)<top&&s<0)continue;svg+=arrow(x+c*(r+L),y+s*(r+L),x+c*r,y+s*r,'var(--warm)',2.5)}
+ svg+=`<circle cx="${x}" cy="${y.toFixed(1)}" r="9" fill="var(--ink)"/>`;
+ return {svg,label:'A small ball in a water tank, with arrows for the pressure from all sides.',rows:[['Water above','ρgh = '+num(p)+' kPa'],['Air above','100 kPa'],['Absolute pressure',num(100+p)+' kPa']],text:h===0?'At the surface, only the air presses. The gauge pressure is zero.':h===10?'After 10 m, the water adds as much as the whole air above it. The absolute pressure is doubled.':`The water adds ${num(p)} kPa, from all sides alike. A gauge would show this value.`};
+}
+
+function beam(x){
+ const X=v=>70+v*78,y=140,W=600,B=W*x/3,A=W-B,k=.1;
+ let svg=`<rect x="${X(0)}" y="${y-7}" width="${X(4)-X(0)}" height="14" rx="3" fill="var(--accent)" fill-opacity=".45" stroke="var(--accent)" stroke-width="1.5"/>`;
+ for(const [v,n] of [[0,'A'],[3,'B']])svg+=`<path d="M${X(v)} ${y+8}l-12 20h24Z" fill="var(--muted)"/>`+text(X(v)+(v?22:-22),y+24,n);
+ svg+=arrow(X(x),y-9-W*k-10,X(x),y-9,'var(--ink)',4.5)+text(X(x),y-9-W*k-18,'600 N');
+ svg+=A>=0?arrow(X(0),y+34+A*k,X(0),y+34,'var(--warm)',4.5):arrow(X(0),y+34,X(0),y+34-A*k,'var(--warm)',4.5);
+ svg+=arrow(X(3),y+34+B*k,X(3),y+34,'var(--warm)',4.5);
+ for(let v=0;v<=4;v++)svg+=text(X(v),272,v+(v===4?' m':''));
+ return {svg,label:'A beam on two supports with a load at a position you choose. Arrows show the support forces.',rows:[['Left support, A',num(A)+' N'],['Right support, B',num(B)+' N'],['A + B',num(A+B)+' N']],text:x===0?'The load stands right above A, so A carries all of it.':x===1.5?'The load is halfway between the supports, so both carry the same.':x===3?'The load stands right above B, so B carries all of it.':x>3?`Support A must now pull down with ${num(-A)} N. If the beam only lies on it, the beam tips.`:x<1.5?'A is closer to the load, so it carries more.':'B is closer to the load, so it carries more.'};
+}
+
+function section(h){
+ const b=2400/h,I=b*h**3/12/1e4,s=1.05,cx=80,cy=92,sag=Math.min(96,8/I*96);
+ let svg=line(12,cy,148,cy,'var(--warm)',1.5,'stroke-dasharray="6 4"')+`<rect x="${(cx-b*s/2).toFixed(1)}" y="${(cy-h*s/2).toFixed(1)}" width="${(b*s).toFixed(1)}" height="${(h*s).toFixed(1)}" fill="var(--accent)" fill-opacity=".4" stroke="var(--accent)" stroke-width="2"/>`+text(cx,178,'section')+text(152,cy-8,'axis','middle','style="font-size:12px"');
+ const T=Math.max(4,h*.22),L=230,x0=195,y0=92,p=[];
+ for(let q=0;q<=1.0001;q+=.05)p.push([x0+q*L,y0+sag*(3*q*q-q*q*q)/2]);
+ svg+=line(x0,40,x0,150,'var(--ink)',6)+line(x0,y0,x0+L,y0,'var(--muted)',1.5,'stroke-dasharray="4 5"')+`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="${T.toFixed(1)}"/>`;
+ const e=y0+sag;svg+=arrow(x0+L-4,e-T/2-34,x0+L-4,e-T/2-2,'var(--ink)',3.5)+text(300,232,'same load, same length','middle','style="font-size:12px"');
+ return {svg,label:'A rectangular section of fixed area, and a beam with this section that sags under a load.',rows:[['Width × height',num(b,1)+' × '+num(h)+' mm'],['Area','2400 mm²'],['Second moment I',num(I)+' cm⁴']],text:h===20?'The flat board has I = 8 cm⁴ and sags a lot.':`I is ${num(I/8,2)} times as large as for the flat board, so the beam sags ${num(I/8,2)} times less.`};
+}
+
+function tension(e){
+ const E=200,ey=1.25,sig=e<=ey?E*e:250+4*(e-ey),el=sig/E,pl=e-el,X=v=>56+v*37,Y=v=>236-v*.68;
+ let svg='';for(const v of [0,100,200,300])svg+=line(56,Y(v),426,Y(v))+text(48,Y(v)+4,v,'end');
+ for(const v of [0,2,4,6,8,10])svg+=text(X(v),254,v);
+ svg+=text(56,18,'Stress (MPa)','start')+text(426,274,'Strain (mm/m)','end');
+ svg+=`<path d="M${X(0)} ${Y(0)}L${X(ey)} ${Y(250)}L${X(10)} ${Y(285)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5"/>`;
+ const pts=[[0,0]];if(e>ey)pts.push([ey,250]);pts.push([e,sig]);
+ svg+=`<path d="${path(pts.map(([a,b])=>[X(a),Y(b)]))}" fill="none" stroke="var(--accent)" stroke-width="4"/>`;
+ if(pl>.001)svg+=line(X(e).toFixed(1),Y(sig).toFixed(1),X(pl).toFixed(1),Y(0),'var(--warm)',3)+line(X(0),Y(0),X(pl).toFixed(1),Y(0),'var(--warm)',6);
+ svg+=`<circle cx="${X(e).toFixed(1)}" cy="${Y(sig).toFixed(1)}" r="6" fill="var(--ink)"/>`;
+ return {svg,label:'Stress against strain for a model steel, with the way back when the load is removed.',rows:[['Stress',num(sig,1)+' MPa'],['Springs back',num(el,2)+' mm/m'],['Stays',num(pl,2)+' mm/m']],text:e===0?'No load yet. Stretch the bar.':e<ey?'The bar is elastic. It returns to its first length when you let go.':e===ey?'This is the yield point at 250 MPa. Up to here, everything springs back.':`The bar has yielded. After you let go, each metre stays ${num(pl,2)} mm longer.`};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -266,6 +309,10 @@ export const figures={
  'M02-06':{title:'Push a spanner from any side',control:'Angle between push and spanner',min:0,max:180,step:10,start:50,unit:'°',draw:spanner},
  'P02-01':{title:'Follow a ball thrown straight up',control:'Time',min:0,max:4,step:.25,start:1,unit:'s',draw:throwUp},
  'P02-02':{title:'A scale in a lift',control:'Acceleration, upwards positive',min:-10,max:10,step:2,start:2,unit:'m/s²',draw:lift},
- 'E03-01':{title:'Free a crate from its ramp',control:'Step',min:0,max:4,step:1,start:0,unit:'',draw:crate,shift:1}
+ 'E03-01':{title:'Free a crate from its ramp',control:'Step',min:0,max:4,step:1,start:0,unit:'',draw:crate,shift:1},
+ 'P02-08':{title:'Dive into a tank of water',control:'Depth',min:0,max:10,step:.5,start:3,unit:'m',draw:depth},
+ 'E03-02':{title:'Move a load along a beam',control:'Position of the load',min:0,max:4,step:.25,start:1,unit:'m',draw:beam},
+ 'E03-04':{title:'Same area, different height',control:'Height of the section',min:20,max:120,step:10,start:40,unit:'mm',draw:section},
+ 'E03-06':{title:'Stretch a steel bar and let go',control:'Strain',min:0,max:10,step:.25,start:1,unit:'mm/m',draw:tension}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

@@ -4240,6 +4240,198 @@
       }
     },
     {
+      "id": "P02-08",
+      "title": "Pressure, density and physical properties",
+      "prerequisites": [
+        "P02-02",
+        "M02-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "matter.density",
+        "fluid.pressure",
+        "fluid.depth-pressure",
+        "fluid.gauge-pressure",
+        "fluid.pascal",
+        "fluid.buoyancy"
+      ],
+      "revisited_concepts": [
+        "force.weight",
+        "geometry.area",
+        "geometry.volume"
+      ],
+      "source_ids": [
+        "physics-fluids",
+        "physics-forces",
+        "geometry-key",
+        "geometry-solids"
+      ],
+      "outcomes": [
+        {
+          "id": "P02-08.density",
+          "action": "Calculate density, mass and volume, and tell properties of a material from properties of an amount.",
+          "level": "apply",
+          "evidence_task": "Solve two problems with density and sort four properties.",
+          "concept_ids": [
+            "matter.density"
+          ]
+        },
+        {
+          "id": "P02-08.pressure",
+          "action": "Calculate pressures and forces in liquids at rest.",
+          "level": "apply",
+          "evidence_task": "Find the force on a tank floor and in a press.",
+          "concept_ids": [
+            "fluid.pressure",
+            "fluid.depth-pressure",
+            "fluid.gauge-pressure",
+            "fluid.pascal"
+          ]
+        },
+        {
+          "id": "P02-08.explain",
+          "action": "Explain floating, sinking and other effects of pressure.",
+          "level": "explain",
+          "evidence_task": "Predict whether a body floats and explain why.",
+          "concept_ids": [
+            "fluid.buoyancy",
+            "fluid.pressure"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, chapter 14 summary; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Moving liquids, surface tension, gases with changing density and forces on slanted walls are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does the shape of a tank not change the pressure at its bottom?",
+        "explanation_ref": "src/lessons/p02-08.mdx",
+        "visual_model": "Interactive diver’s depth in water, with pressure arrows from all sides.",
+        "equations_and_assumptions": "ρ = m/V, p = F/A and p = ρgh, for a liquid of constant density at rest.",
+        "worked_example": "The bolts of a 0.30 m² hatch under 8 m of water hold about 23.5 kN.",
+        "exercises": [
+          {
+            "id": "p02-08.exercise.1",
+            "prompt": "An aluminium plate is 1.5 m long, 0.8 m wide and 5 mm thick. Its density is 2700 kg/m³. Find its mass. Can one person lift it?",
+            "hints": [
+              "Change 5 mm into metres.",
+              "V = length × width × thickness."
+            ],
+            "solution": "V = 1.5 × 0.8 × 0.005 = 0.006 m³. m = 2700 × 0.006 = 16.2 kg. One person can lift this, but the size makes it awkward. Mastery: units, volume, mass and a sensible comment.",
+            "outcome_ids": [
+              "P02-08.density"
+            ]
+          },
+          {
+            "id": "p02-08.exercise.2",
+            "prompt": "A hydraulic jack has pistons with diameters of 10 mm and 50 mm. You push the small one with 200 N. What load can it lift, and how far must you push to lift the load by 10 mm?",
+            "hints": [
+              "The area grows with the square of the diameter.",
+              "The volume of liquid that moves is the same on both sides."
+            ],
+            "solution": "The ratio of the areas is 5² = 25. Load: 200 × 25 = 5000 N. Distance: 10 × 25 = 250 mm, usually in several strokes. Mastery: the square, the force and the price in distance.",
+            "outcome_ids": [
+              "P02-08.pressure"
+            ]
+          },
+          {
+            "id": "p02-08.exercise.3",
+            "prompt": "A closed steel box has a volume of 0.02 m³ and a mass of 15 kg. Does it float in fresh water? How large is the part under water, or the force that holds it up at the bottom?",
+            "hints": [
+              "Compare its mean density with 1000 kg/m³.",
+              "A floating body pushes aside water of its own mass."
+            ],
+            "solution": "Mean density: 15/0.02 = 750 kg/m³, less than water, so it floats. It pushes aside 15 kg of water, or 0.015 m³. This is 75% of its volume. Mastery: mean density, the decision and the part under water.",
+            "outcome_ids": [
+              "P02-08.explain",
+              "P02-08.density"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "p02-08.recall.1",
+            "prompt": "What does density tell you?",
+            "answer": "The mass of each unit of volume of a material.",
+            "outcome_ids": [
+              "P02-08.density"
+            ]
+          },
+          {
+            "id": "p02-08.recall.2",
+            "prompt": "How does pressure differ from force?",
+            "answer": "Pressure is force per area.",
+            "outcome_ids": [
+              "P02-08.pressure",
+              "P02-08.explain"
+            ]
+          },
+          {
+            "id": "p02-08.recall.3",
+            "prompt": "How does the pressure in a liquid change with depth?",
+            "answer": "It grows by ρgh.",
+            "outcome_ids": [
+              "P02-08.pressure"
+            ]
+          },
+          {
+            "id": "p02-08.recall.4",
+            "prompt": "What is the difference between gauge and absolute pressure?",
+            "answer": "Absolute pressure also contains the air pressure.",
+            "outcome_ids": [
+              "P02-08.pressure"
+            ]
+          },
+          {
+            "id": "p02-08.recall.5",
+            "prompt": "How large is the buoyant force?",
+            "answer": "As large as the weight of the liquid pushed aside.",
+            "outcome_ids": [
+              "P02-08.explain"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a submarine can sink and rise again although its volume stays the same. Mastery: buoyant force, weight, tanks filled with water or air, and mean density.",
+        "limitations": "Liquids at rest with constant density. Flowing liquids follow later.",
+        "connection_ids": [
+          "edge.130",
+          "edge.131",
+          "edge.132",
+          "edge.133",
+          "edge.134",
+          "edge.135",
+          "edge.136",
+          "edge.137",
+          "edge.151"
+        ]
+      }
+    },
+    {
       "id": "E03-01",
       "title": "Free-body diagrams and constraints",
       "prerequisites": [
@@ -4423,6 +4615,561 @@
           "edge.127",
           "edge.128",
           "edge.129"
+        ]
+      }
+    },
+    {
+      "id": "E03-02",
+      "title": "Equilibrium of particles and rigid bodies",
+      "prerequisites": [
+        "E03-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "equilibrium.conditions",
+        "equilibrium.determinacy",
+        "equilibrium.tipping"
+      ],
+      "revisited_concepts": [
+        "force.free-body",
+        "force.reaction",
+        "force.moment"
+      ],
+      "source_ids": [
+        "physics-equilibrium",
+        "physics-equilibrium-summary",
+        "physics-forces",
+        "mechanics-map-fbd",
+        "physics-torque"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-02.particle",
+          "action": "Find unknown forces at a point in equilibrium.",
+          "level": "apply",
+          "evidence_task": "Find the pulls in two ropes that hold a load.",
+          "concept_ids": [
+            "equilibrium.conditions"
+          ]
+        },
+        {
+          "id": "E03-02.body",
+          "action": "Find the support forces of a rigid body in a plane.",
+          "level": "apply",
+          "evidence_task": "Solve one beam and check it about a second point.",
+          "concept_ids": [
+            "equilibrium.conditions"
+          ]
+        },
+        {
+          "id": "E03-02.judge",
+          "action": "Judge tipping, determinacy and the result of a calculation.",
+          "level": "critique",
+          "evidence_task": "Decide whether a body tips and whether balance is enough.",
+          "concept_ids": [
+            "equilibrium.determinacy",
+            "equilibrium.tipping"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, §12.1 and chapter 12 summary; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Equilibrium in space, trusses and frames are not covered. Friction has its own lesson.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can a balance of forces tell you what a support carries?",
+        "explanation_ref": "src/lessons/e03-02.mdx",
+        "visual_model": "Interactive load that moves along a beam with an overhang, with both support forces.",
+        "equations_and_assumptions": "ΣFx = 0, ΣFy = 0 and ΣM = 0 about any point, for a rigid body in a plane.",
+        "worked_example": "A beam with a motor loads its supports with 475 N and 225 N.",
+        "exercises": [
+          {
+            "id": "e03-02.exercise.1",
+            "prompt": "A traffic light of 150 N hangs in the middle of a cable. Both halves make 10° with the horizontal. Find the pull in the cable. What happens if you pull the cable flatter, to 5°?",
+            "hints": [
+              "The vertical parts of both pulls carry the light.",
+              "T = W/(2 sin θ)."
+            ],
+            "solution": "At 10°: 150/(2 × 0.1736) ≈ 432 N. At 5°: 150/(2 × 0.0872) ≈ 861 N, about twice as much. A flatter cable needs a much larger pull. Mastery: the vertical balance, both values and the conclusion.",
+            "outcome_ids": [
+              "E03-02.particle"
+            ]
+          },
+          {
+            "id": "e03-02.exercise.2",
+            "prompt": "A light beam lies on supports at x = 0 and x = 5 m. It carries 300 N at x = 2 m and 400 N at x = 4 m. Find both support forces and check them.",
+            "hints": [
+              "Take moments about x = 0 first.",
+              "For the check, take moments about x = 5 m."
+            ],
+            "solution": "Moments about x = 0: 5B = 300 × 2 + 400 × 4 = 2200, so B = 440 N. A = 700 − 440 = 260 N. Check about x = 5 m: 260 × 5 = 1300 and 300 × 3 + 400 × 1 = 1300. Mastery: both forces and an independent check.",
+            "outcome_ids": [
+              "E03-02.body"
+            ]
+          },
+          {
+            "id": "e03-02.exercise.3",
+            "prompt": "A cupboard weighs 400 N. It is 0.5 m deep and 2 m high, with its centre of gravity in the middle. Someone pulls horizontally at its top. At which force does it tip, if it does not slide? How could you make it safer?",
+            "hints": [
+              "Which edge does it turn about?",
+              "Compare the moment of the pull with the moment of the weight."
+            ],
+            "solution": "F × 2 = 400 × 0.25, so F = 50 N. This is a small force. Fix it to the wall, or put heavy things at the bottom. A lower centre of gravity does not change this first value, but the cupboard can then lean further before it falls. Mastery: the edge, both lever arms, the value and one sound measure.",
+            "outcome_ids": [
+              "E03-02.judge",
+              "E03-02.body"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-02.recall.1",
+            "prompt": "Name the conditions of equilibrium for a rigid body in a plane.",
+            "answer": "The forces in x, the forces in y and the moments each add up to zero.",
+            "outcome_ids": [
+              "E03-02.body"
+            ]
+          },
+          {
+            "id": "e03-02.recall.2",
+            "prompt": "Why do moments not help at a single point?",
+            "answer": "All forces pass through it, so they have no lever arm.",
+            "outcome_ids": [
+              "E03-02.particle"
+            ]
+          },
+          {
+            "id": "e03-02.recall.3",
+            "prompt": "Where should you choose the reference point for moments?",
+            "answer": "Where unknown forces act, because they then drop out.",
+            "outcome_ids": [
+              "E03-02.body"
+            ]
+          },
+          {
+            "id": "e03-02.recall.4",
+            "prompt": "What does “statically determinate” mean?",
+            "answer": "Balance alone is enough to find all unknown forces.",
+            "outcome_ids": [
+              "E03-02.judge"
+            ]
+          },
+          {
+            "id": "e03-02.recall.5",
+            "prompt": "When does a standing body tip?",
+            "answer": "When its weight can no longer balance the other moments about the edge.",
+            "outcome_ids": [
+              "E03-02.judge"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how a crane can lift a heavy load without falling over. Mastery: moments about the edge of the base, the counterweight, and why the reach matters.",
+        "limitations": "Rigid bodies in a plane at rest or in steady motion without rotation.",
+        "connection_ids": [
+          "edge.138",
+          "edge.139",
+          "edge.140",
+          "edge.141",
+          "edge.142",
+          "edge.143",
+          "edge.145"
+        ]
+      }
+    },
+    {
+      "id": "E03-04",
+      "title": "Centroids and area moments of inertia",
+      "prerequisites": [
+        "M03-04",
+        "E03-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "section.centroid",
+        "section.second-moment",
+        "section.parallel-axis"
+      ],
+      "revisited_concepts": [
+        "integral.definite",
+        "geometry.area"
+      ],
+      "source_ids": [
+        "mechanics-map-centroid",
+        "strength-geometry",
+        "calculus-integral",
+        "geometry-key"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-04.centroid",
+          "action": "Find the centroid of an area made of simple parts.",
+          "level": "apply",
+          "evidence_task": "Find the centroid of a T-section and of a plate with a hole.",
+          "concept_ids": [
+            "section.centroid"
+          ]
+        },
+        {
+          "id": "E03-04.inertia",
+          "action": "Calculate second moments of area, also about parallel axes.",
+          "level": "apply",
+          "evidence_task": "Calculate I for one section with two parts.",
+          "concept_ids": [
+            "section.second-moment",
+            "section.parallel-axis"
+          ]
+        },
+        {
+          "id": "E03-04.compare",
+          "action": "Compare sections and explain which one resists bending better.",
+          "level": "explain",
+          "evidence_task": "Explain with numbers why one of two sections is stiffer.",
+          "concept_ids": [
+            "section.second-moment",
+            "section.centroid"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Strength of Materials, chapter 8 (LibreTexts); Mechanics Map, page on centroids of composite shapes; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Products of inertia, turned axes of sections and mass moments of inertia are not covered. The table values for circle and triangle were not found on the pages that were read.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why is a ruler stiff on its edge but soft when it lies flat?",
+        "explanation_ref": "src/lessons/e03-04.mdx",
+        "visual_model": "Interactive section with a fixed area and a changing height, with the sag of the beam.",
+        "equations_and_assumptions": "ȳ = ΣAy/ΣA, I = ∫y² dA and I = I(centroid) + Ad².",
+        "worked_example": "A T-section of two equal rectangles has its centroid at 80 mm and I ≈ 533 cm⁴.",
+        "exercises": [
+          {
+            "id": "e03-04.exercise.1",
+            "prompt": "An L-section has a vertical leg, 10 mm wide and 80 mm high. A horizontal leg, 50 mm long and 10 mm high, joins it at the bottom right. Find the centroid, measured from the lower left corner.",
+            "hints": [
+              "Use two rectangles: 10 × 80 and 50 × 10.",
+              "The second one starts at x = 10 mm."
+            ],
+            "solution": "Vertical leg: A = 800 mm², centroid (5, 40). Horizontal leg: A = 500 mm², centroid (35, 5). x = (4000 + 17 500)/1300 ≈ 16.5 mm. y = (32 000 + 2500)/1300 ≈ 26.5 mm. This point lies outside the material, which is fine. Mastery: both areas, both centroids and both means.",
+            "outcome_ids": [
+              "E03-04.centroid"
+            ]
+          },
+          {
+            "id": "e03-04.exercise.2",
+            "prompt": "A box section is 60 mm wide and 100 mm high on the outside. Its walls are 5 mm thick everywhere. Find I about the horizontal axis through its centroid.",
+            "hints": [
+              "Subtract the hollow from the full rectangle.",
+              "The hollow is 50 mm × 90 mm."
+            ],
+            "solution": "I = 60 × 100³/12 − 50 × 90³/12 = 5.000 × 10⁶ − 3.0375 × 10⁶ ≈ 1.96 × 10⁶ mm⁴ = 196 cm⁴. Subtracting works because both rectangles share the same axis. Mastery: the size of the hollow, the value and the reason.",
+            "outcome_ids": [
+              "E03-04.inertia"
+            ]
+          },
+          {
+            "id": "e03-04.exercise.3",
+            "prompt": "Compare the box section from the last exercise with a solid square bar of the same area. What do you recommend for a beam?",
+            "hints": [
+              "Area of the box: 60 × 100 − 50 × 90.",
+              "For a square, I = a⁴/12 = A²/12."
+            ],
+            "solution": "A = 1500 mm². Square: I = 1500²/12 = 187 500 mm⁴ = 18.75 cm⁴. The box has more than ten times as much with the same mass. For bending, take the box, as long as its thin walls do not buckle. Mastery: equal areas, both values, the ratio and one limit.",
+            "outcome_ids": [
+              "E03-04.compare",
+              "E03-04.inertia"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-04.recall.1",
+            "prompt": "What is the centroid of an area?",
+            "answer": "Its mean position, where a uniform plate would balance.",
+            "outcome_ids": [
+              "E03-04.centroid"
+            ]
+          },
+          {
+            "id": "e03-04.recall.2",
+            "prompt": "How do you treat a hole?",
+            "answer": "As a part with negative area.",
+            "outcome_ids": [
+              "E03-04.centroid",
+              "E03-04.inertia"
+            ]
+          },
+          {
+            "id": "e03-04.recall.3",
+            "prompt": "Give I for a rectangle about its centroidal axis.",
+            "answer": "bh³/12, with h at a right angle to the axis.",
+            "outcome_ids": [
+              "E03-04.inertia"
+            ]
+          },
+          {
+            "id": "e03-04.recall.4",
+            "prompt": "State the parallel axis theorem.",
+            "answer": "I = I(centroid) + Ad².",
+            "outcome_ids": [
+              "E03-04.inertia"
+            ]
+          },
+          {
+            "id": "e03-04.recall.5",
+            "prompt": "How do you make a section stiff without more material?",
+            "answer": "Move the area away from the bending axis.",
+            "outcome_ids": [
+              "E03-04.compare"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain the shape of an I-beam to someone who asks why it is not a solid bar. Mastery: the square of the distance, the flanges, the job of the web, and one danger of very thin walls.",
+        "limitations": "Plane areas and parallel axes. The bending of beams itself follows later.",
+        "connection_ids": [
+          "edge.144",
+          "edge.145",
+          "edge.146",
+          "edge.147",
+          "edge.148",
+          "edge.149"
+        ]
+      }
+    },
+    {
+      "id": "E03-06",
+      "title": "Stress, strain and material behaviour",
+      "prerequisites": [
+        "E03-01",
+        "P02-08"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "solid.normal-stress",
+        "solid.shear-stress",
+        "solid.strain",
+        "solid.youngs-modulus",
+        "solid.yielding"
+      ],
+      "revisited_concepts": [
+        "force.internal",
+        "fluid.pressure"
+      ],
+      "source_ids": [
+        "physics-stress",
+        "physics-equilibrium-summary",
+        "physics-forces",
+        "mechanics-map-fbd",
+        "physics-fluids"
+      ],
+      "outcomes": [
+        {
+          "id": "E03-06.stress",
+          "action": "Calculate normal and shear stress and choose a section.",
+          "level": "apply",
+          "evidence_task": "Find the stress in one rod and in one bolt.",
+          "concept_ids": [
+            "solid.normal-stress",
+            "solid.shear-stress"
+          ]
+        },
+        {
+          "id": "E03-06.strain",
+          "action": "Link stress, strain and stretch with Young’s modulus.",
+          "level": "apply",
+          "evidence_task": "Find the stretch of a loaded rod.",
+          "concept_ids": [
+            "solid.strain",
+            "solid.youngs-modulus"
+          ]
+        },
+        {
+          "id": "E03-06.material",
+          "action": "Read a stress–strain curve and tell stiff, strong and ductile apart.",
+          "level": "explain",
+          "evidence_task": "Explain four points on a curve and find the strain that stays.",
+          "concept_ids": [
+            "solid.yielding",
+            "solid.youngs-modulus"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax University Physics Volume 1, §12.3 and chapter 12 summary; original examples and exercises; see docs/MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Poisson’s ratio in numbers, stress in several directions, necking, fatigue and creep are not covered. The yield stress and the hardening of the model steel are assumed values.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a paper clip spring back after a small bend but not after a large one?",
+        "explanation_ref": "src/lessons/e03-06.mdx",
+        "visual_model": "Interactive stress–strain curve of a model steel, with loading and unloading.",
+        "equations_and_assumptions": "σ = F/A, τ = F/A, ε = ΔL/L and σ = Eε in the linear range. Mean stresses, small strains.",
+        "worked_example": "A 16 mm tie rod with 30 kN has a stress of 149 MPa and stretches by about 1.9 mm.",
+        "exercises": [
+          {
+            "id": "e03-06.exercise.1",
+            "prompt": "A lift of 12 kN hangs from four equal steel cables. Each has a metal section of 60 mm². Find the stress. By how much does each cable stretch if it is 40 m long? Take E = 100 GPa for the cable.",
+            "hints": [
+              "The four cables share the load.",
+              "ΔL = σL/E."
+            ],
+            "solution": "Stress: 12 000/(4 × 60) = 50 MPa. Strain: 50/100 000 = 0.0005. Stretch: 0.0005 × 40 000 mm = 20 mm. Mastery: the shared load, the stress and the stretch with the right units.",
+            "outcome_ids": [
+              "E03-06.stress",
+              "E03-06.strain"
+            ]
+          },
+          {
+            "id": "e03-06.exercise.2",
+            "prompt": "A hanger must carry 45 kN. The steel yields at 300 MPa, and you want a safety factor of 2. Choose a whole number of millimetres for its diameter.",
+            "hints": [
+              "Find the allowed stress first.",
+              "A = πd²/4."
+            ],
+            "solution": "Allowed: 150 MPa. Area: 45 000/150 = 300 mm². d = √(4 × 300/π) ≈ 19.5 mm, so take 20 mm. Always round up here. Mastery: the allowed stress, the area, the diameter and the direction of rounding.",
+            "outcome_ids": [
+              "E03-06.stress",
+              "E03-06.material"
+            ]
+          },
+          {
+            "id": "e03-06.exercise.3",
+            "prompt": "A steel bar (E = 200 GPa) is stretched to a strain of 1.0%. The stress is then 320 MPa. What strain stays after unloading? How long is a bar that was 500 mm long at the start?",
+            "hints": [
+              "The elastic part is σ/E.",
+              "It springs back along a line with the slope E."
+            ],
+            "solution": "Elastic: 320/200 000 = 0.0016 = 0.16%. Plastic: 1.0 − 0.16 = 0.84%. The new length is 500 × 1.0084 = 504.2 mm. Mastery: the elastic part, the plastic part and the length.",
+            "outcome_ids": [
+              "E03-06.material",
+              "E03-06.strain"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e03-06.recall.1",
+            "prompt": "What is normal stress?",
+            "answer": "Force per area, at a right angle to the cut.",
+            "outcome_ids": [
+              "E03-06.stress"
+            ]
+          },
+          {
+            "id": "e03-06.recall.2",
+            "prompt": "What is strain, and which unit does it have?",
+            "answer": "The change of length divided by the length. It has no unit.",
+            "outcome_ids": [
+              "E03-06.strain"
+            ]
+          },
+          {
+            "id": "e03-06.recall.3",
+            "prompt": "What does Young’s modulus measure?",
+            "answer": "Stiffness, the slope of the straight part of the curve.",
+            "outcome_ids": [
+              "E03-06.strain",
+              "E03-06.material"
+            ]
+          },
+          {
+            "id": "e03-06.recall.4",
+            "prompt": "What is the difference between elastic and plastic strain?",
+            "answer": "Elastic strain disappears with the load. Plastic strain stays.",
+            "outcome_ids": [
+              "E03-06.material"
+            ]
+          },
+          {
+            "id": "e03-06.recall.5",
+            "prompt": "How does strong differ from stiff?",
+            "answer": "Strong means a high stress before it yields or breaks. Stiff means a small strain for a given stress.",
+            "outcome_ids": [
+              "E03-06.material"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain what happens inside a paper clip when you bend it a little and then a lot. Mastery: elastic and plastic strain, the yield stress, and why it still springs back a little.",
+        "limitations": "Pulling and pressing along one direction, with small strains, at room temperature.",
+        "connection_ids": [
+          "edge.150",
+          "edge.151",
+          "edge.152",
+          "edge.153",
+          "edge.154",
+          "edge.155"
         ]
       }
     }

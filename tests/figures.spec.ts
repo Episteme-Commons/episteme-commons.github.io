@@ -18,7 +18,11 @@ const figures=[
  ['m02-06','50','90','the full 0.3 m'],
  ['p02-01','1','2','still −10 m/s²'],
  ['p02-02','2','-10','the scale shows nothing'],
- ['e03-01','0','4','the three forces cancel']
+ ['e03-01','0','4','the three forces cancel'],
+ ['p02-08','3','10','is doubled'],
+ ['e03-02','1','4','must now pull down with 200 N'],
+ ['e03-04','40','120','36 times as large'],
+ ['e03-06','1','5','The bar has yielded']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');
