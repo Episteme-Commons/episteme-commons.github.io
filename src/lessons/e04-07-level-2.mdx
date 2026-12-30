@@ -1,0 +1,66 @@
+---
+minutes: 75
+goals:
+  - Calculate engines from the fuel to the river.
+  - Use the limit in both directions: for efficiency and for temperature.
+  - Compare refrigerators and heat pumps with the best possible ones.
+  - Decide whether a machine is possible.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### One picture for all machines
+
+<Diagram draw="engine" args={{H:'100',L:'60',hot:'Hot side',cold:'Cold side',QH:'100 kJ',QL:'60 kJ',W:'40 kJ'}} />
+
+The width of each beam shows its energy. What flows in must flow out: Q<sub>H</sub> = W + Q<sub>L</sub>. This is the first law. The second law says that the lower beam can never vanish.
+
+**From fuel to river.** For a plant with the power P and the efficiency η:
+
+- heat from the fuel: P/η
+- heat to the river or the air: P·(1/η − 1)
+
+**Example 1.** 800 MW with 36%. Fuel: 2222 MW. River: 1422 MW. With coal of 20 MJ/kg, the plant burns 111 kg/s.
+
+<Ask id="E04-07.q32" />
+
+### The limit, used three ways
+
+For an ideal engine, heat and temperature go together:
+
+<Math tex={String.raw`\frac{Q_L}{Q_H}=\frac{T_L}{T_H}`} display={true}/>
+
+<Ask id="E04-07.q31" />
+
+1. **Efficiency from temperatures:** η = 1 − T<sub>L</sub>/T<sub>H</sub>.
+2. **Temperature from efficiency:** T<sub>H</sub> = T<sub>L</sub>/(1 − η).
+3. **Which side helps more?** One kelvin less at the cold side helps more than one kelvin more at the hot side. But nature sets the cold side.
+
+**Example 2.** A plant should reach 45% at T<sub>L</sub> = 310 K. Real plants reach about 65% of the limit. So the limit must be 69%, and T<sub>H</sub> = 310/0.31 = **1000 K**.
+
+### The machine runs backwards
+
+<Diagram draw="engine" args={{kind:'pump',H:'100',L:'75',hot:'House',cold:'Outside air',QH:'100 kJ',QL:'75 kJ',W:'25 kJ'}} />
+
+- Refrigerator: COP = Q<sub>L</sub>/W, at most T<sub>L</sub>/(T<sub>H</sub> − T<sub>L</sub>).
+- Heat pump: COP = Q<sub>H</sub>/W, at most T<sub>H</sub>/(T<sub>H</sub> − T<sub>L</sub>).
+- The two differ by exactly 1, because the work also ends up on the warm side.
+
+<Ask id="E04-07.q33" />
+
+**The difference counts twice.** A house that is twice as far from the outside temperature loses twice the heat. The COP also halves. So the power grows four times.
+
+**Example 3.** A house loses 6 kW at 293 K inside and 278 K outside. The heat pump reaches 40% of the limit. COP = 0.4 × 293/15 = 7.8. Power: 6/7.8 = **0.77 kW**. Real values are lower, since the radiators need 35 to 50 °C.
+
+### Is it possible?
+
+Three questions, in this order:
+
+1. Is the energy balanced?
+2. Is there more than one temperature?
+3. Is η below the limit? Or: is Q<sub>L</sub>/T<sub>L</sub> − Q<sub>H</sub>/T<sub>H</sub> ≥ 0?
+
+If the value in step 3 is zero, the machine is ideal. If it is positive, the machine is real. If it is negative, the machine cannot exist.
+
+For more, read about [the second law](https://pressbooks.bccampus.ca/thermo1/chapter/6-3-the-second-law-kevin-planck-and-clausius-statements/) and [Carnot cycles](https://pressbooks.bccampus.ca/thermo1/chapter/6-4-carnot-cycles/) in Introduction to Engineering Thermodynamics.

@@ -1,0 +1,69 @@
+---
+minutes: 80
+goals:
+  - Combine engines and heat pumps.
+  - Solve machines with three temperatures.
+  - Use the inequality of Clausius.
+  - Find the best temperature when two effects compete.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Engines in a row
+
+Two ideal engines share the way from T<sub>H</sub> to T<sub>L</sub>. The temperature in the middle is T.
+
+| Condition | T |
+| --- | --- |
+| Same efficiency | √(T<sub>H</sub>·T<sub>L</sub>) |
+| Same work | (T<sub>H</sub> + T<sub>L</sub>)/2 |
+
+**Why?** Along the chain, Q/T stays constant. So the work of each engine is proportional to its difference in temperature. The efficiency depends on the ratio.
+
+<Ask id="E04-07.q45" />
+
+### Three temperatures
+
+Write two balances and solve them. Heat into the machine is positive.
+
+<Math tex={String.raw`\sum Q=W\qquad\sum\frac{Q}{T}=0\ \text{(ideal)}\quad\text{or}\quad\sum\frac{Q}{T}<0\ \text{(real)}`} display={true}/>
+
+The second line is the **inequality of Clausius**. For any cycle, the sum of Q/T is zero or negative. What is missing to zero is the generated entropy.
+
+**Example 1.** An ideal engine takes 600 kJ at 900 K and some heat Q at 500 K. It gives off 500 kJ at 300 K.
+
+1. Entropy: 600/900 + Q/500 − 500/300 = 0. So Q = 500 kJ.
+2. Energy: W = 600 + 500 − 500 = **600 kJ**.
+
+**Example 2.** An engine takes 1000 kJ at 1000 K and gives off 450 kJ at 300 K. Sum: 1 − 1.5 = −0.5 kJ/K. It is possible but real. The lost work is 300 × 0.5 = 150 kJ.
+
+<Ask id="E04-07.q44" />
+
+### An engine drives a heat pump
+
+<Diagram draw="engine" args={{kind:'pump',H:'100',L:'90',hot:'Room 300 K',cold:'Outside 270 K',QH:'100 kJ',QL:'90 kJ',W:'10 kJ'}} />
+
+Follow the energy step by step: heat → work → more heat. Then add the waste heat of the engine, if it goes to the same place.
+
+**Example 3.** 1 kJ at 1000 K. The engine gives 0.7 kJ of work and 0.3 kJ to the room. The heat pump turns 0.7 kJ into 7 kJ. The room gets **7.3 kJ**.
+
+If heat drives a refrigerator, multiply both factors: (1 − T₀/T<sub>H</sub>)·T<sub>L</sub>/(T₀ − T<sub>L</sub>).
+
+### Gaps cost efficiency
+
+Heat needs a gap to flow. So the engine sees a colder flame and a warmer river. Use the temperatures **of the fluid** inside the engine for its efficiency.
+
+### The best temperature
+
+Often two effects compete: a hot solar collector loses more heat, but a cold one gives a poor engine. Write the product, take the derivative, set it to zero. The answer often holds a square root:
+
+T<sub>best</sub> = √(T₀·T<sub>max</sub>), where T<sub>max</sub> is the temperature at which the collector loses everything.
+
+### Exam traps
+
+- An efficiency from °C values is always wrong. Differences may stay in °C, ratios may not.
+- “Refrigerator” or “heat pump”? The COP differs by 1.
+- For cooling loads that grow with ΔT, the power grows with ΔT².
+- Old units: 1 TR of cooling is 3.517 kW.
+- “Reversible” in the text means: use the entropy balance with zero.

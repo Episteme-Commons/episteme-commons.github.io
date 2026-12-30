@@ -1,0 +1,60 @@
+---
+minutes: 70
+goals:
+  - Explain why real engines stay far below the limit.
+  - Judge new ideas for energy with two numbers.
+  - Say which machines the limit does not touch.
+  - Answer open questions aloud, as in a BARC or PhD interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why do engines not reach the limit?
+
+The limit has a hidden price: **time**. Ideal heat transfer needs a gap of zero, and then no heat flows. An ideal engine has no power.
+
+<Ask id="E04-07.q56" />
+
+This simple formula describes real plants surprisingly well:
+
+| Plant | T<sub>H</sub>, T<sub>L</sub> | Limit | 1 − √ | Real, about |
+| --- | --- | --- | --- | --- |
+| Coal | 840 K, 300 K | 64% | 40% | 36 to 42% |
+| Water reactor | 560 K, 300 K | 46% | 27% | 33% |
+| Hot ground | 420 K, 300 K | 29% | 15% | 10 to 15% |
+
+The reactor lies above the formula. So it is a rule of thumb, not a law.
+
+### Small differences
+
+<Ask id="E04-07.q57" />
+
+Each new idea for energy can be tested with two numbers: the **limit** of the efficiency and the **flow** that it needs. A sea plant has a limit of 7%. So for 100 MW, it moves as much water as a large river. Waste heat at 60 °C has a limit of about 10%. Often it is better to use such heat for houses.
+
+### Machines without Carnot's limit
+
+The limit holds for machines that take in **heat**. It does not hold for
+
+- water and wind turbines: they take in motion
+- fuel cells and batteries: they take in chemical energy
+- muscles
+
+They have other limits. A wind turbine cannot take more than 59% out of the wind. A hydrogen cell cannot pass 83% at 25 °C.
+
+**Is burning the mistake, then?** Partly. Fuel holds nearly pure work. The fire turns it into heat of 2000 K, and steel can use only 900 K. Most of the loss lies between these two steps, not in the engine.
+
+### Close to zero
+
+COP = T<sub>L</sub>/(T<sub>H</sub> − T<sub>L</sub>) goes to zero with T<sub>L</sub>. At 4 K, the ideal work is 74 W for each watt of cooling. Real machines need several hundred watts or more. So superconducting magnets hang in a vacuum, behind shields of 80 K that catch most of the heat.
+
+### Interview questions
+
+Answer aloud first. Then read on.
+
+1. **Prove that no engine beats Carnot's.** Suppose one does. Let it drive an ideal engine backwards as a heat pump. The heat from the hot side is returned, some work is left over, and only the cold body gave energy. Kelvin and Planck forbid this.
+2. **Does the limit depend on the fluid?** No. The proof above never names it. In practice, the fluid decides the pressure, the size and the losses.
+3. **Can a cycle with 100% efficiency exist?** Only with a cold side of 0 K, and nobody can reach this.
+4. **Why is electric heating at home called wasteful, if it is 100% efficient?** The electric energy came from a plant that already threw away about 60%. A heat pump gives three to four times more heat.
+5. **A company claims 50% efficiency from water at 90 °C. What do you say?** With 20 °C outside, the limit is 70/363 = 19%. The claim is impossible.
+6. **Is the second law ever broken?** For a few molecules and a very short time, entropy can fall by chance. Experiments with tiny beads in water have shown this. For machines, the chance is zero in practice.

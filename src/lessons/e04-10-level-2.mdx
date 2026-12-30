@@ -1,0 +1,70 @@
+---
+minutes: 75
+goals:
+  - Calculate the exergy of heat, of a flow and of a tank.
+  - Find the exergy that a process destroys.
+  - Rate a machine with the second-law efficiency.
+  - Say why cold and vacuum also have value.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Four formulas for exergy
+
+| What | Exergy |
+| --- | --- |
+| Heat Q at constant T | Q·(1 − T₀/T) |
+| Body that cools from T to T₀ | C·[(T − T₀) − T₀·ln(T/T₀)] |
+| Flow, per kilogram | (h − h₀) − T₀·(s − s₀) + ½c² + g·z |
+| Closed tank | (U − U₀) + p₀·(V − V₀) − T₀·(S − S₀) |
+
+**Why the term with p₀ in a tank?** An expanding gas pushes the outside air away. This work is lost for you.
+
+**Why the logarithm for a body?** The first heat is hot, the last one is lukewarm. So each piece has another value.
+
+<Diagram draw="ts" args={{from:'300 0',go:'c4.18 370 / s 300 / T 0',tmin:'280',tmax:'390'}} />
+
+The area between the curve and the level line at T₀ is the exergy. The rest, below this line, must go to the surroundings.
+
+**Example 1.** 200 kg of water at 350 K, T₀ = 290 K. Energy: 200 × 4.18 × 60 = 50.2 MJ. Useless part: 290 × 836 × ln(350/290) = 45.6 MJ. Exergy: **4.6 MJ**, or 9%.
+
+<Ask id="E04-10.q32" />
+
+### Two ways to the loss
+
+1. **Balance:** exergy in − exergy out.
+2. **Entropy:** T₀·S<sub>gen</sub>.
+
+Both give the same number. Use the second way if you know the entropies, and the first one as a check.
+
+<Diagram draw="pair" args={{hot:'1000',cold:'500',Q:'1000 kJ',names:'Gas / Steam'}} />
+
+**Example 2.** 1000 kJ fall from 1000 K to 500 K, T₀ = 300 K. Before: 700 kJ of exergy. After: 400 kJ. Destroyed: **300 kJ**. With entropy: 300 × (2 − 1) = 300 kJ. ✓
+
+<Ask id="E04-10.q33" />
+
+### Rate a machine
+
+| Machine | Second-law efficiency |
+| --- | --- |
+| Engine | η/η<sub>Carnot</sub> |
+| Refrigerator, heat pump | COP/COP<sub>Carnot</sub> |
+| Turbine | w/(ψ₁ − ψ₂) |
+| Compressor, pump | (ψ₂ − ψ₁)/w |
+| Heat exchanger | exergy gained by the cold side / exergy given by the hot side |
+
+The rule is always: what you want, divided by what you pay, both as exergy.
+
+<Ask id="E04-10.q31" />
+
+**Example 3.** A turbine gives 600 kJ/kg, and the entropy grows by 0.2 kJ/(kg·K). T₀ = 300 K. The gas gave up 600 + 60 = 660 kJ/kg. η = **91%**.
+
+### Two surprises
+
+- **Cold has exergy.** Heat Q that enters at T < T₀ is worth Q·(T₀/T − 1).
+- **Vacuum has exergy.** The atmosphere can push into it.
+
+Exergy is never negative for a body or a tank. Any difference to the surroundings can drive something.
+
+For more, read about [exergy](https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter7a.html) by Israel Urieli.
