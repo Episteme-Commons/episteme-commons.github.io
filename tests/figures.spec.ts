@@ -100,7 +100,9 @@ const figures=[
  ['m04-03','10','45','This is an eigenvector'],
  ['m04-04','2','20','a second test'],
  ['m04-05','10','30','The highest bar stands at 3'],
- ['m04-06','1','16','narrower only slowly']
+ ['m04-06','1','16','narrower only slowly'],
+ ['m04-07','9','36','The promise lies outside'],
+ ['m04-08','0.3','1.1','This is the best line']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

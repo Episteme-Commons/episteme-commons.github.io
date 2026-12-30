@@ -1,0 +1,74 @@
+---
+minutes: 50
+goals:
+  - See when a good fit is a bad model.
+  - Find other reasons for a correlation.
+  - Write an uncertainty budget and find shared errors.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A perfect fit can be useless
+
+With 10 free numbers, a curve goes through 10 points exactly. It has learned the noise. The next point lies far away. This is **overfitting**.
+
+<Diagram draw="plot" args={{f:'3/x+0.4 / 3/x+0.4+0.02*x^2.0',names:'old points / new points',xmin:1,xmax:10,ymin:0,ymax:3.6,xl:'free numbers in the model',yl:'error'}} caption="A sketch. The error on the fitted points always falls. On new points, it rises again." />
+
+So keep some data back. Fit with the rest, test with the hidden part. And prefer a formula from physics: it needs few free numbers and holds further.
+
+<Ask id="M04-08.q58" />
+
+### Look at the points
+
+In 1973, Anscombe made four data sets with the same means, the same line and the same r. One is a cloud, one a clean curve, one has an outlier, and in one a single point fixes the whole slope. **You see it only in a diagram.**
+
+Points far out on the x-axis have a long lever. One wrong value there turns the line.
+
+### Why do two things move together?
+
+| Reason | Example |
+| --- | --- |
+| A causes B | more load, more bending |
+| B causes A | more fire, more fire engines |
+| C causes both | summer: ice cream and drowning |
+| Selection | you see only the parts that came back |
+| A controller reacts | the valve opens **because** the level is high |
+| Chance | you compared 1000 pairs |
+
+**In a plant,** controllers hide the cause. If a perfect controller keeps the temperature constant, the temperature shows no relation with the heater, although the heater does all the work.
+
+The best proof is a planned change: change one thing, in random order, with a comparison.
+
+**Regression to the mean.** The worst machine of this month will probably look better next month, also if you do nothing. Part of its bad month was bad luck. Always compare with machines that you did not repair.
+
+### The uncertainty budget
+
+| Part | Uncertainty | × power | squared |
+| --- | --- | --- | --- |
+| diameter | 1.0% | 2 | 4.00 |
+| length | 0.5% | 1 | 0.25 |
+| mass | 0.2% | 1 | 0.04 |
+| sum | | | 4.29 |
+
+Total: √4.29 = 2.07%. Without any error in length and mass, it would still be 2.00%. **Only the diameter is worth your money.**
+
+<Ask id="M04-08.q59" />
+
+### Shared errors
+
+The rule with the squares needs **independent** errors. One tape for both sides of a room: 1% too long gives 2% too much area, not 1.4%. In a ratio of both sides, the same error cancels.
+
+This is a tool: measure the unknown and a known reference with the same device, right after each other. Then use only the ratio.
+
+If a formula is complicated, let the computer draw all inputs by chance, thousands of times. The spread of the results is your uncertainty. This **Monte Carlo** way also works for large errors and shared errors.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Your model has r² = 0.999. Why can it still be wrong?
+2. How would you show that a new coolant really makes tools live longer?
+3. When does averaging not help?
+4. How do you decide which sensor to replace first?
+5. What is the difference between interpolation and extrapolation? Which one do you trust?

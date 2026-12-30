@@ -1,0 +1,64 @@
+---
+minutes: 55
+goals:
+  - Fit a line with sums and predict with it.
+  - Find r and r² and say what they mean.
+  - Combine percentages and absolute errors in formulas.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A line from a table
+
+<Math tex={String.raw`b=\frac{S_{xy}}{S_{xx}}=\frac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2},\qquad a=\bar y-b\,\bar x`} display={true}/>
+
+**Example 1.** Points (1, 3), (2, 5), (3, 6), (4, 10). Means: 2.5 and 6.
+
+| x − x̄ | y − ȳ | product | (x − x̄)² |
+| --- | --- | --- | --- |
+| −1.5 | −3 | 4.5 | 2.25 |
+| −0.5 | −1 | 0.5 | 0.25 |
+| 0.5 | 0 | 0 | 0.25 |
+| 1.5 | 4 | 6 | 2.25 |
+| | sum | **11** | **5** |
+
+b = 11/5 = 2.2 and a = 6 − 2.2 × 2.5 = 0.5.
+
+<Diagram draw="cloud" args={{pts:'1 3 / 2 5 / 3 6 / 4 10',xl:'x',yl:'y',show:1}} caption="The squares show the residuals. No other line makes their total area smaller." />
+
+**Fast on paper:** Sxy = Σxy − n·x̄·ȳ and Sxx = Σx² − n·x̄².
+
+<Ask id="M04-08.q31" />
+
+**Predict** from the centre: y = ȳ + b·(x − x̄).
+
+**Must the line start at zero?** If physics says so (no force, no stretch), use b = Σxy/Σx². But an offset of the sensor then goes into the slope. If you are not sure, fit both numbers.
+
+### How good is the line?
+
+<Math tex={String.raw`r=\frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}},\qquad r^2=1-\frac{\text{squares left over}}{S_{yy}}`} display={true}/>
+
+For example 1: Syy = 9 + 1 + 0 + 16 = 26. r = 11/√(5 × 26) = 0.965 and r² = 0.93. The line explains 93% of the spread.
+
+<Ask id="M04-08.q32" />
+
+- r has no unit. Another unit or a shift does not change it.
+- r says nothing about how steep the line is.
+- r = 0 only means: no **straight** relation.
+
+### Errors in formulas
+
+**Sum or difference:** absolute errors, squared.
+
+<Math tex={String.raw`\sigma_{a\pm b}=\sqrt{\sigma_a^2+\sigma_b^2}`} display={true}/>
+
+**Product, quotient, power:** percentages, each times its power, squared.
+
+**Example 2.** P = U²/R with U ± 2% and R ± 3%. √((2 × 2)² + 3²) = 5%.
+
+<Ask id="M04-08.q33" />
+
+**Example 3: the dangerous difference.** 52.0 ± 0.3 minus 50.0 ± 0.4 is 2.0 ± 0.5. Two good measurements (below 1%) give a result with **25%** uncertainty. Measure the difference directly, if you can.
+
+**Many at once.** Measure 20 swings of a pendulum and divide by 20. The error of the clock is divided by 20, too.

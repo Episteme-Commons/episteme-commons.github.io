@@ -1,0 +1,62 @@
+---
+minutes: 55
+goals:
+  - Find the standard error of a mean and of a share.
+  - Build an interval with the right factor and choose the sample size.
+  - Test a claim with z and p and set a limit.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The error of an estimate
+
+| You estimate | Estimate | Standard error |
+| --- | --- | --- |
+| a mean | x̄ | s/√n |
+| a share | p = hits/n | √(p·(1 − p)/n) |
+| a random count | N | √N |
+
+**Example 1.** 10 of 200 castings are bad. p = 5%. Standard error: √(0.05 × 0.95/200) = 0.0154, so 1.5 percentage points. The 95% interval is 5% ± 3%. The sample looks large, but the answer is still rough.
+
+<Ask id="M04-07.q31" />
+
+**Mean or median?** One wild value pulls the mean. The median (the middle value) hardly moves. If both differ a lot, look at the data first.
+
+### The interval for a mean
+
+<Math tex={String.raw`\bar x\pm t\cdot\frac{s}{\sqrt n}`} display={true}/>
+
+Why t and not 1.96? You take s from the same few data. It can be too small by chance. The larger factor pays for this.
+
+| n | 5 | 10 | 16 | 25 | very many |
+| --- | --- | --- | --- | --- | --- |
+| t for 95% | 2.78 | 2.26 | 2.13 | 2.06 | 1.96 |
+
+**Example 2.** 9 values, mean 250 N, s = 6 N. The factor is 2.31. Standard error 2 N. The interval is 250 ± 4.6 N.
+
+<Ask id="M04-07.q32" />
+
+<Diagram draw="many" args={{z:1.96,k:20}} caption="20 samples, 20 intervals. The upright line is the true mean. One interval misses it, and its owner does not know." />
+
+### How many values do I need?
+
+Turn the formula around. E is the half-width that you want:
+
+<Math tex={String.raw`n=\left(\frac{1.96\,\sigma}{E}\right)^2`} display={true}/>
+
+**Example 3.** σ = 8 mm, E = 2 mm: n = 7.84² = 61.5, so 62 parts. Half the width needs four times the parts.
+
+### A test in five steps
+
+1. Write the null hypothesis: μ = 100.
+2. Choose the limit before you look: 5%, both directions, so |z| > 1.96.
+3. Find the standard error: σ = 4 and n = 64 give 0.5.
+4. The mean is 101.2: z = 1.2/0.5 = 2.4.
+5. 2.4 is above 1.96: reject. p = 2 × 0.0082 = 1.6%.
+
+**One side or two?** If only "larger" matters, all 5% lie in one tail. The limit is then z = 1.645. Decide this before you see the data.
+
+<Ask id="M04-07.q33" />
+
+**Test and interval are twins.** If the claimed value lies outside the 95% interval, the two-sided 5% test rejects it. The interval tells you more, since it also shows how large the effect may be.

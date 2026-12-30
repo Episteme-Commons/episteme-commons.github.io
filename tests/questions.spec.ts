@@ -2,7 +2,7 @@ import {test,expect,type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 import {view,show,parts} from '../src/lib/questions.mjs';
-const lessons=['F00-01','F00-02','F00-03','M01-01','M01-02','M01-03','M01-04','M01-05','M01-06','M01-07','M01-08','M02-01','M02-02','M02-04','M02-05','M02-06','M03-01','M03-02','M03-03','M03-04','M03-05','M03-08','P02-01','P02-02','P02-03','P02-04','P02-05','P02-08','E03-01','E03-02','E03-03','E03-04','E03-05','E03-06','E03-07','E03-08','E03-09','E03-10','E03-11','E03-12','E04-01','E04-02','E04-03','E04-04','E04-05','E04-06','E04-07','E04-08','E04-09','E04-10','E04-11','E04-12','E04-13','E04-14','M03-06','M03-07','E05-01','E05-02','E05-03','E05-04','E05-05','E05-06','E05-07','E05-08','E05-09','E05-10','E05-11','E05-12','E06-01','E06-02','E06-03','E06-04','E06-05','E06-06','E06-07','E06-08','E06-09','E06-10','M02-03','M03-09','P02-06','E07-01','E07-02','E07-03','E07-04','E07-05','E07-06','E07-07','E07-08','E07-09','E07-10','E08-01','E08-02','E08-03','E08-04','E08-05','E08-06','E08-07','E08-09','E08-11','M04-01','M04-02','M04-03','M04-04','M04-05','M04-06'];
+const lessons=['F00-01','F00-02','F00-03','M01-01','M01-02','M01-03','M01-04','M01-05','M01-06','M01-07','M01-08','M02-01','M02-02','M02-04','M02-05','M02-06','M03-01','M03-02','M03-03','M03-04','M03-05','M03-08','P02-01','P02-02','P02-03','P02-04','P02-05','P02-08','E03-01','E03-02','E03-03','E03-04','E03-05','E03-06','E03-07','E03-08','E03-09','E03-10','E03-11','E03-12','E04-01','E04-02','E04-03','E04-04','E04-05','E04-06','E04-07','E04-08','E04-09','E04-10','E04-11','E04-12','E04-13','E04-14','M03-06','M03-07','E05-01','E05-02','E05-03','E05-04','E05-05','E05-06','E05-07','E05-08','E05-09','E05-10','E05-11','E05-12','E06-01','E06-02','E06-03','E06-04','E06-05','E06-06','E06-07','E06-08','E06-09','E06-10','M02-03','M03-09','P02-06','E07-01','E07-02','E07-03','E07-04','E07-05','E07-06','E07-07','E07-08','E07-09','E07-10','E08-01','E08-02','E08-03','E08-04','E08-05','E08-06','E08-07','E08-09','E08-11','M04-01','M04-02','M04-03','M04-04','M04-05','M04-06','M04-07','M04-08'];
 const banks=lessons.map(id=>JSON.parse(fs.readFileSync('curriculum/questions/'+id.toLowerCase()+'.json','utf8')));
 const find=(id:string)=>banks.flatMap(b=>b.questions).find((q:any)=>q.id===id);
 const record=(page:Page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('episteme.questions.v1')??'null'));
@@ -60,7 +60,7 @@ test('a topic: fail, get new questions, pass, retry misses, sit the exam',async(
  await expect(page.locator('[data-summary]')).toContainText('Level 1 passed');expect((await study(page)).completed).toEqual(['F00-02']);
  await expect(page.getByRole('link',{name:/^Next: Level 2/})).toBeVisible();
  // Missed questions wait until tomorrow, then clear after two right answers.
- await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('1 of 106 topics completed');
+ await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('1 of 108 topics completed');
  await expect(page.locator('[data-retry-count]')).toHaveText('0 due · 4 later');await expect(page.locator('.journal-entry')).toHaveCount(3);
  await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('episteme.questions.v1')!);s.missed=s.missed.slice(0,1).map((m:any)=>({...m,due:m.due-1,streak:1}));localStorage.setItem('episteme.questions.v1',JSON.stringify(s))});
  await page.reload();const box=page.locator('[data-retry-box]');
