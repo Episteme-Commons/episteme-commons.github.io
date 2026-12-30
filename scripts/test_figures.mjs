@@ -137,3 +137,16 @@ test('useful water, steam, gas turbine, fridge and moist air match independent v
  for(const [t,w] of [[8,6.68],[10,7.66],[12,8.77],[14,10.01],[16,11.42],[18,12.99],[20,14.76]]){const r=rows('E04-14',t);assert.equal(n(r['Relative humidity']),100);assert.ok(Math.abs(n(r['Humidity ratio'])-w)<.12);assert.ok(Math.abs(n(r['Humidity ratio'])+n(r['Water dripped off'])-16)<.12)}
  assert.equal(n(rows('E04-14',30)['Relative humidity']),60);assert.equal(n(rows('E04-14',40)['Water dripped off']),0);
 });
+test('hill, arrows, oil film, gate and nozzle match independent values',()=>{
+ const n=x=>Number(x.split(' ')[0].replace('−','-'));
+ // Slopes from neighbouring heights of the same surface.
+ for(let x=-5;x<=5;x+=.5){const f=(a,b)=>80-2*a*a-4*b*b,r=rows('M03-06',x);assert.ok(Math.abs(n(r['Slope along x, ∂f/∂x'])-(f(x+1e-4,2)-f(x-1e-4,2))/2e-4)<1e-6);assert.ok(Math.abs(n(r['Slope along y, ∂f/∂y'])-(f(x,2.0001)-f(x,1.9999))/2e-4)<1e-6);assert.equal(n(r['Height f']),f(x,2))}
+ // Outflow through the sides of a unit square, and the sum of the velocity along its edge.
+ for(let a=0;a<=180;a+=15){const t=a*Math.PI/180,u=(x,y)=>Math.cos(t)*x-Math.sin(t)*y,v=(x,y)=>Math.sin(t)*x+Math.cos(t)*y,r=rows('M03-07',a);
+  assert.ok(Math.abs(n(r.Divergence)-(u(.5,0)-u(-.5,0)+v(0,.5)-v(0,-.5)))<.006);assert.ok(Math.abs(n(r.Curl)-(v(.5,0)-v(-.5,0)-u(0,.5)+u(0,-.5)))<.006)}
+ for(let d=1;d<=10;d++){const r=rows('E05-01',d/10);assert.ok(Math.abs(n(r['Shear stress'])*d/10-200)<=.5*d/10+1e-9);assert.ok(Math.abs(n(r['Force on 0.1 m²'])*10-n(r['Shear stress']))<=1)}
+ // The gate as 2000 thin strips.
+ for(let d=0;d<=6;d+=.5){let F=0,M=0;for(let i=0;i<2000;i++){const y=(i+.5)/1000,p=9.81*(d+y);F+=p/1000;M+=p*(y-1)/1000}const r=rows('E05-02',d);assert.ok(Math.abs(n(r['Force on the gate'])-F)<.06);assert.ok(Math.abs(n(r['Below the middle by'])-100*M/F)<.51)}
+ // Acceleration from the way of a drop, stepped through time.
+ for(let i=0;i<=10;i++){const x=i/10,u=z=>2+8*z,h=1e-6,r=rows('E05-03',x);assert.ok(Math.abs(n(r['Convective part, u ∂u/∂x'])-(u(x+u(x)*h)-u(x))/h)<.51)}
+});

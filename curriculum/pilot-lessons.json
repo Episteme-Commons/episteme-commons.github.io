@@ -3865,6 +3865,379 @@
       }
     },
     {
+      "id": "M03-06",
+      "title": "Multivariable functions and partial derivatives",
+      "prerequisites": [
+        "M03-03",
+        "M02-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "multivariable.function",
+        "multivariable.contour",
+        "multivariable.partial",
+        "multivariable.total-differential"
+      ],
+      "revisited_concepts": [
+        "derivative.derivative",
+        "derivative.linear-estimate",
+        "derivative.chain-rule"
+      ],
+      "source_ids": [
+        "calc3-partial",
+        "calculus-derivative",
+        "calculus-rules",
+        "calculus-chain"
+      ],
+      "outcomes": [
+        {
+          "id": "M03-06.read",
+          "action": "Read functions of two variables from maps and formulas.",
+          "level": "explain",
+          "evidence_task": "Explain what contour lines show about one function.",
+          "concept_ids": [
+            "multivariable.function",
+            "multivariable.contour"
+          ]
+        },
+        {
+          "id": "M03-06.partial",
+          "action": "Calculate partial derivatives.",
+          "level": "apply",
+          "evidence_task": "Differentiate one function by both variables.",
+          "concept_ids": [
+            "multivariable.partial"
+          ]
+        },
+        {
+          "id": "M03-06.change",
+          "action": "Estimate changes with the total differential.",
+          "level": "apply",
+          "evidence_task": "Estimate the error of one engineering result.",
+          "concept_ids": [
+            "multivariable.total-differential"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Calculus Volume 3, key concepts of chapter 4 (§4.1, §4.3, §4.4); original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Limits of functions of two variables, tests for extreme values and integrals over areas are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How steep is a hill, if the answer depends on the direction?",
+        "explanation_ref": "src/lessons/m03-06.mdx",
+        "visual_model": "Interactive contour map of a hill with a cut along x.",
+        "equations_and_assumptions": "Δf ≈ (∂f/∂x)Δx + (∂f/∂y)Δy.",
+        "worked_example": "A bar with 2% more force and 1% less diameter has about 4% more stress.",
+        "exercises": [
+          {
+            "id": "m03-06.exercise.1",
+            "prompt": "Find both partial derivatives of f(x, y) = 3x²y + y² and their values at the point (1, 2).",
+            "hints": [
+              "Treat the other variable as a number.",
+              "Then put in the point."
+            ],
+            "solution": "∂f/∂x = 6xy = 12. ∂f/∂y = 3x² + 2y = 3 + 4 = 7. Mastery: both formulas and both values.",
+            "outcome_ids": [
+              "M03-06.partial"
+            ]
+          },
+          {
+            "id": "m03-06.exercise.2",
+            "prompt": "The deflection at the tip of a beam is δ = FL³/(3EI). The length is 1% too large and E is 2% too small. By how many percent does the deflection change, about?",
+            "hints": [
+              "Percent changes add up, each with its power.",
+              "What is below the line counts negatively."
+            ],
+            "solution": "3 × 1% − (−2%) = 5% more. The exact value is 1.01³/0.98 = 1.051. Mastery: the powers, the signs and the sum.",
+            "outcome_ids": [
+              "M03-06.change"
+            ]
+          },
+          {
+            "id": "m03-06.exercise.3",
+            "prompt": "Draw contour lines of f = x + y for the values 0, 1 and 2. What do they look like? What does this say about the surface?",
+            "hints": [
+              "Where is x + y = 1?",
+              "Compare the distances between the lines."
+            ],
+            "solution": "They are parallel straight lines falling to the right at 45°, at equal distances. So the surface is a flat, tilted plate with the same slope everywhere. Mastery: right lines, equal distances and the conclusion.",
+            "outcome_ids": [
+              "M03-06.read"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m03-06.recall.1",
+            "prompt": "What is a contour line?",
+            "answer": "A line on which the function has the same value everywhere.",
+            "outcome_ids": [
+              "M03-06.read"
+            ]
+          },
+          {
+            "id": "m03-06.recall.2",
+            "prompt": "What stays fixed in ∂f/∂x?",
+            "answer": "All variables except x.",
+            "outcome_ids": [
+              "M03-06.partial"
+            ]
+          },
+          {
+            "id": "m03-06.recall.3",
+            "prompt": "What is the total differential?",
+            "answer": "Δf ≈ (∂f/∂x)Δx + (∂f/∂y)Δy.",
+            "outcome_ids": [
+              "M03-06.change"
+            ]
+          },
+          {
+            "id": "m03-06.recall.4",
+            "prompt": "When is this estimate good?",
+            "answer": "For small steps on a smooth surface.",
+            "outcome_ids": [
+              "M03-06.change"
+            ]
+          },
+          {
+            "id": "m03-06.recall.5",
+            "prompt": "What do contour lines that lie close together show?",
+            "answer": "A steep place.",
+            "outcome_ids": [
+              "M03-06.read"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain the partial derivative with a walk on a hill. Mastery: one direction at a time, a fixed second coordinate, the symbol ∂, and how two slopes give the change for any small step.",
+        "limitations": "Smooth functions; the total differential holds for small changes.",
+        "connection_ids": [
+          "edge.326",
+          "edge.327",
+          "edge.328",
+          "edge.329",
+          "edge.330",
+          "edge.331",
+          "edge.332",
+          "edge.334",
+          "edge.336",
+          "edge.351"
+        ]
+      }
+    },
+    {
+      "id": "M03-07",
+      "title": "Gradient, divergence and curl",
+      "prerequisites": [
+        "M03-06",
+        "M02-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "field.gradient",
+        "field.vector-field",
+        "field.divergence",
+        "field.curl"
+      ],
+      "revisited_concepts": [
+        "multivariable.partial",
+        "vector.dot-product",
+        "vector.cross-product"
+      ],
+      "source_ids": [
+        "calc3-gradient",
+        "calc3-divergence",
+        "iowa-kinematics",
+        "calc3-partial",
+        "physics-vectors"
+      ],
+      "outcomes": [
+        {
+          "id": "M03-07.gradient",
+          "action": "Calculate a gradient and use it.",
+          "level": "apply",
+          "evidence_task": "Find the direction and the slope of the steepest rise for one function.",
+          "concept_ids": [
+            "field.gradient"
+          ]
+        },
+        {
+          "id": "M03-07.spread",
+          "action": "Calculate and explain the divergence.",
+          "level": "apply",
+          "evidence_task": "Decide for one field if it can be a flow of water.",
+          "concept_ids": [
+            "field.vector-field",
+            "field.divergence"
+          ]
+        },
+        {
+          "id": "M03-07.spin",
+          "action": "Calculate and explain the curl.",
+          "level": "explain",
+          "evidence_task": "Explain why a straight flow can have spin.",
+          "concept_ids": [
+            "field.curl"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax Calculus Volume 3, §4.6 (key concepts) and §6.5; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Integrals along lines and over surfaces, and the theorems of Gauss and Stokes, are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Can water spin although it flows straight ahead?",
+        "explanation_ref": "src/lessons/m03-07.mdx",
+        "visual_model": "Interactive field of arrows with a box and a paddle wheel.",
+        "equations_and_assumptions": "∇f = (∂f/∂x, ∂f/∂y). ∇·v = ∂u/∂x + ∂v/∂y. ∇×v = ∂v/∂x − ∂u/∂y.",
+        "worked_example": "A flow with u = 2x and v = −2y is a possible flow of water without spin.",
+        "exercises": [
+          {
+            "id": "m03-07.exercise.1",
+            "prompt": "The temperature on a plate is T = 100 − x² − 3y² (°C, cm). Find the gradient at (2, 1). In which direction does heat flow there?",
+            "hints": [
+              "Calculate both partial derivatives.",
+              "Heat flows against the gradient."
+            ],
+            "solution": "∇T = (−2x, −6y) = (−4, −6) °C/cm. Heat flows in the opposite direction (4, 6), so away from the hot middle. The slope is √(16 + 36) = 7.2 °C/cm. Mastery: both components, the opposite direction and the size.",
+            "outcome_ids": [
+              "M03-07.gradient"
+            ]
+          },
+          {
+            "id": "m03-07.exercise.2",
+            "prompt": "Decide for each flow if it can be water: (a) u = 3x, v = −3y; (b) u = x, v = y; (c) u = 2y, v = 0.",
+            "hints": [
+              "Calculate the divergence.",
+              "Water keeps its volume."
+            ],
+            "solution": "(a) 3 − 3 = 0: yes. (b) 1 + 1 = 2: no, it swells everywhere. (c) 0 + 0 = 0: yes. Mastery: three values and three decisions.",
+            "outcome_ids": [
+              "M03-07.spread"
+            ]
+          },
+          {
+            "id": "m03-07.exercise.3",
+            "prompt": "Calculate the curl of flow (c), u = 2y and v = 0. Explain with a paddle wheel why it is not zero, although all water moves straight ahead.",
+            "hints": [
+              "∂v/∂x − ∂u/∂y.",
+              "Compare the speed at the upper and the lower paddle."
+            ],
+            "solution": "The curl is 0 − 2 = −2 1/s. The upper paddle is pushed faster to the right than the lower one. So the wheel turns clockwise, with 1 rad/s. Mastery: value with sign and the explanation by the difference of speed.",
+            "outcome_ids": [
+              "M03-07.spin"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m03-07.recall.1",
+            "prompt": "What does the gradient point to?",
+            "answer": "In the direction of the steepest rise.",
+            "outcome_ids": [
+              "M03-07.gradient"
+            ]
+          },
+          {
+            "id": "m03-07.recall.2",
+            "prompt": "At which angle does the gradient cross a contour line?",
+            "answer": "At a right angle.",
+            "outcome_ids": [
+              "M03-07.gradient"
+            ]
+          },
+          {
+            "id": "m03-07.recall.3",
+            "prompt": "What does a positive divergence mean?",
+            "answer": "More comes out of a small volume than goes in.",
+            "outcome_ids": [
+              "M03-07.spread"
+            ]
+          },
+          {
+            "id": "m03-07.recall.4",
+            "prompt": "What is the divergence of a water flow?",
+            "answer": "Zero.",
+            "outcome_ids": [
+              "M03-07.spread"
+            ]
+          },
+          {
+            "id": "m03-07.recall.5",
+            "prompt": "What does the curl of a velocity field measure?",
+            "answer": "The local spin: twice the turning rate of a tiny paddle wheel.",
+            "outcome_ids": [
+              "M03-07.spin"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain divergence and curl with a bath tub: water from the tap, the open drain and the whirl. Mastery: outflow against inflow, a paddle wheel, and one flow that has neither.",
+        "limitations": "Smooth fields in a plane; three dimensions are only mentioned.",
+        "connection_ids": [
+          "edge.332",
+          "edge.333",
+          "edge.334",
+          "edge.335",
+          "edge.336",
+          "edge.337",
+          "edge.338",
+          "edge.339",
+          "edge.349",
+          "edge.353"
+        ]
+      }
+    },
+    {
       "id": "M03-08",
       "title": "First-order ordinary differential equations",
       "prerequisites": [
@@ -10000,6 +10373,551 @@
           "edge.323",
           "edge.324",
           "edge.325"
+        ]
+      }
+    },
+    {
+      "id": "E05-01",
+      "title": "Fluid properties and continuum model",
+      "prerequisites": [
+        "P02-08",
+        "E04-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "fluid.fluid",
+        "fluid.continuum",
+        "fluid.no-slip",
+        "fluid.viscosity",
+        "fluid.surface-tension",
+        "fluid.cavitation"
+      ],
+      "revisited_concepts": [
+        "matter.density",
+        "fluid.pressure"
+      ],
+      "source_ids": [
+        "stern-properties",
+        "physics-viscosity",
+        "physics-fluids"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-01.fluid",
+          "action": "Explain what a fluid is and when it can be treated as continuous.",
+          "level": "explain",
+          "evidence_task": "Decide with the Knudsen number for one case.",
+          "concept_ids": [
+            "fluid.fluid",
+            "fluid.continuum",
+            "fluid.no-slip"
+          ]
+        },
+        {
+          "id": "E05-01.viscosity",
+          "action": "Calculate shear stress and friction from the viscosity.",
+          "level": "apply",
+          "evidence_task": "Find the friction force on one moving plate.",
+          "concept_ids": [
+            "fluid.viscosity",
+            "fluid.no-slip"
+          ]
+        },
+        {
+          "id": "E05-01.surface",
+          "action": "Judge the effect of compressibility, surface tension and vapour pressure.",
+          "level": "critique",
+          "evidence_task": "Decide which property matters in three cases.",
+          "concept_ids": [
+            "fluid.surface-tension",
+            "fluid.cavitation"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "F. Stern, class notes, chapter 1; OpenStax University Physics Volume 1, §14.9; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Laws for fluids that are not Newtonian and the flow of very thin gases are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does hot oil run faster, while hot air gets stickier?",
+        "explanation_ref": "src/lessons/e05-01.mdx",
+        "visual_model": "Interactive gap with oil between a resting and a moving plate.",
+        "equations_and_assumptions": "τ = μ du/dy. ν = μ/ρ. Δp = 2σ/R.",
+        "worked_example": "A small shaft bearing loses 201 W in its oil film.",
+        "exercises": [
+          {
+            "id": "e05-01.exercise.1",
+            "prompt": "A plate of 0.2 m² slides at 0.5 m/s on an oil film of 0.25 mm. The oil has a viscosity of 0.1 Pa·s. Find the shear stress, the force and the power.",
+            "hints": [
+              "du/dy = speed/thickness.",
+              "Power = force × speed."
+            ],
+            "solution": "du/dy = 0.5/0.00025 = 2000 1/s. τ = 200 Pa. F = 40 N. P = 20 W. Mastery: all four values with units.",
+            "outcome_ids": [
+              "E05-01.viscosity"
+            ]
+          },
+          {
+            "id": "e05-01.exercise.2",
+            "prompt": "A colleague wants to calculate the air flow (a) around a car, (b) in a channel of 0.05 µm width, both with the usual equations. The free path is about 0.07 µm. What do you say?",
+            "hints": [
+              "Calculate the Knudsen number.",
+              "Compare it with 0.01."
+            ],
+            "solution": "(a) For a car of 4 m, Kn is about 0.00000002: no problem. (b) Kn = 1.4: the continuum model fails, because molecules hit the walls more often than each other. Mastery: both numbers and both decisions.",
+            "outcome_ids": [
+              "E05-01.fluid"
+            ]
+          },
+          {
+            "id": "e05-01.exercise.3",
+            "prompt": "Which property explains each case: (a) small insects walk on a pond, (b) a hydraulic press reacts at once, (c) pump blades show pits?",
+            "hints": [
+              "Think of surface, squeezing and bubbles.",
+              "Only one property fits each case."
+            ],
+            "solution": "(a) Surface tension: the surface acts like a skin. (b) The large bulk modulus: oil is hardly squeezed. (c) The vapour pressure: bubbles form and collapse (cavitation). Mastery: three properties with a reason each.",
+            "outcome_ids": [
+              "E05-01.surface"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-01.recall.1",
+            "prompt": "What is a fluid?",
+            "answer": "A substance that flows under any shear stress.",
+            "outcome_ids": [
+              "E05-01.fluid"
+            ]
+          },
+          {
+            "id": "e05-01.recall.2",
+            "prompt": "What does the no-slip condition say?",
+            "answer": "The fluid that touches a wall moves with the wall.",
+            "outcome_ids": [
+              "E05-01.fluid",
+              "E05-01.viscosity"
+            ]
+          },
+          {
+            "id": "e05-01.recall.3",
+            "prompt": "What is the law of Newton for viscosity?",
+            "answer": "τ = μ du/dy.",
+            "outcome_ids": [
+              "E05-01.viscosity"
+            ]
+          },
+          {
+            "id": "e05-01.recall.4",
+            "prompt": "What does heating do to the viscosity of oil and of air?",
+            "answer": "Oil gets thinner, air gets more viscous.",
+            "outcome_ids": [
+              "E05-01.viscosity"
+            ]
+          },
+          {
+            "id": "e05-01.recall.5",
+            "prompt": "What is cavitation?",
+            "answer": "Bubbles of vapour form at low pressure and then collapse.",
+            "outcome_ids": [
+              "E05-01.surface"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a cold car engine needs more fuel. Mastery: thick oil, du/dy in the bearings, friction force, power, and what changes as the oil warms up.",
+        "limitations": "Newtonian fluids; thin gaps are treated as flat.",
+        "connection_ids": [
+          "edge.340",
+          "edge.341",
+          "edge.342",
+          "edge.343",
+          "edge.344",
+          "edge.345",
+          "edge.354"
+        ]
+      }
+    },
+    {
+      "id": "E05-02",
+      "title": "Fluid statics and buoyancy",
+      "prerequisites": [
+        "E05-01",
+        "E03-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "fluid.manometer",
+        "fluid.centre-of-pressure",
+        "fluid.metacentre"
+      ],
+      "revisited_concepts": [
+        "fluid.depth-pressure",
+        "fluid.buoyancy",
+        "fluid.gauge-pressure"
+      ],
+      "source_ids": [
+        "cimbala-plane",
+        "techet-stability",
+        "physics-fluids"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-02.gauge",
+          "action": "Read pressures from manometers.",
+          "level": "apply",
+          "evidence_task": "Follow one U-tube from end to end.",
+          "concept_ids": [
+            "fluid.manometer"
+          ]
+        },
+        {
+          "id": "E05-02.plate",
+          "action": "Find the force of water on a wall and where it acts.",
+          "level": "apply",
+          "evidence_task": "Calculate force and centre of pressure for one gate.",
+          "concept_ids": [
+            "fluid.centre-of-pressure"
+          ]
+        },
+        {
+          "id": "E05-02.float",
+          "action": "Judge if a floating or sunken body is stable.",
+          "level": "critique",
+          "evidence_task": "Decide for one ship with the metacentre.",
+          "concept_ids": [
+            "fluid.metacentre"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "J. M. Cimbala, handout on plane surfaces and lesson 3D; A. H. Techet, MIT 13.012, reading 3; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Liquids in moving or turning tanks, large angles of lean and the full calculation for curved walls are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a steel ship stay upright although its weight sits above the push of the water?",
+        "explanation_ref": "src/lessons/e05-02.mdx",
+        "visual_model": "Interactive gate with a changing water level.",
+        "equations_and_assumptions": "F = ρg·h_c·A. h_p = h_c + I_c/(h_c·A). GM = I/V − BG.",
+        "worked_example": "A barge 8 m wide has a GM of 1.17 m and is stable.",
+        "exercises": [
+          {
+            "id": "e05-02.exercise.1",
+            "prompt": "A U-tube with mercury is joined to a water pipe. In the arm towards the pipe, the mercury stands 200 mm lower than in the open arm. The pipe is 0.5 m above the lower mercury level. Use ρg = 9.81 kN/m³ for water and 133 kN/m³ for mercury. Find the gauge pressure in the pipe.",
+            "hints": [
+              "Begin at the open end with zero.",
+              "Go down through mercury, then up through water."
+            ],
+            "solution": "Down 0.2 m in mercury: +26.6 kPa. Jump across at equal height. Up 0.5 m in water: −4.9 kPa. The pipe has 21.7 kPa. Mastery: the walk with both signs and the value.",
+            "outcome_ids": [
+              "E05-02.gauge"
+            ]
+          },
+          {
+            "id": "e05-02.exercise.2",
+            "prompt": "A vertical gate is 3 m high and 2 m wide. Water reaches to its top. It has a hinge at the bottom. Which horizontal force at the top edge holds it closed? Use ρg = 9.81 kN/m³.",
+            "hints": [
+              "Find the force and its place.",
+              "Take moments about the hinge."
+            ],
+            "solution": "F = 9.81 × 1.5 × 6 = 88.3 kN. It acts 1 m above the bottom. The force at the top: 88.3 × 1/3 = 29.4 kN. Mastery: force, place and the moment balance.",
+            "outcome_ids": [
+              "E05-02.plate"
+            ]
+          },
+          {
+            "id": "e05-02.exercise.3",
+            "prompt": "A box-shaped raft is 2 m wide and sinks in 0.5 m. People stand on it, so that G is 0.9 m above the bottom. Is it stable? What changes if all sit down and G falls to 0.6 m?",
+            "hints": [
+              "BM = b²/(12d).",
+              "B is at half of the depth."
+            ],
+            "solution": "BM = 4/6 = 0.667 m. B is 0.25 m above the bottom. Standing: BG = 0.65 m, GM = 0.017 m, hardly stable. Sitting: BG = 0.35 m, GM = 0.32 m, clearly stable. Mastery: BM, both GM values and the judgement.",
+            "outcome_ids": [
+              "E05-02.float"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-02.recall.1",
+            "prompt": "How do you walk through a manometer?",
+            "answer": "Down: add ρgh. Up: subtract ρgh.",
+            "outcome_ids": [
+              "E05-02.gauge"
+            ]
+          },
+          {
+            "id": "e05-02.recall.2",
+            "prompt": "Which pressure do you use for the force on a flat plate?",
+            "answer": "The pressure at the depth of its centroid.",
+            "outcome_ids": [
+              "E05-02.plate"
+            ]
+          },
+          {
+            "id": "e05-02.recall.3",
+            "prompt": "Where does the force act on a vertical wall with water up to its top?",
+            "answer": "Two thirds of the way down.",
+            "outcome_ids": [
+              "E05-02.plate"
+            ]
+          },
+          {
+            "id": "e05-02.recall.4",
+            "prompt": "When is a sunken body stable?",
+            "answer": "If G lies below B.",
+            "outcome_ids": [
+              "E05-02.float"
+            ]
+          },
+          {
+            "id": "e05-02.recall.5",
+            "prompt": "When is a floating body stable?",
+            "answer": "If the metacentre M lies above G.",
+            "outcome_ids": [
+              "E05-02.float"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why you should not stand up in a small boat. Mastery: G moves up, BM stays the same, GM shrinks, and what happens when it gets negative.",
+        "limitations": "Liquids at rest with constant density; small angles of lean.",
+        "connection_ids": [
+          "edge.346",
+          "edge.347",
+          "edge.348"
+        ]
+      }
+    },
+    {
+      "id": "E05-03",
+      "title": "Flow description and kinematics",
+      "prerequisites": [
+        "E05-01",
+        "M03-07"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "flow.eulerian",
+        "flow.streamline",
+        "flow.material-derivative",
+        "flow.vorticity"
+      ],
+      "revisited_concepts": [
+        "field.curl",
+        "multivariable.partial",
+        "multivariable.total-differential"
+      ],
+      "source_ids": [
+        "cimbala-flows",
+        "iowa-kinematics",
+        "calc3-divergence",
+        "calc3-partial"
+      ],
+      "outcomes": [
+        {
+          "id": "E05-03.views",
+          "action": "Describe a flow with fields and lines.",
+          "level": "explain",
+          "evidence_task": "Explain the difference of three kinds of lines.",
+          "concept_ids": [
+            "flow.eulerian",
+            "flow.streamline"
+          ]
+        },
+        {
+          "id": "E05-03.accel",
+          "action": "Calculate the acceleration of a fluid particle.",
+          "level": "apply",
+          "evidence_task": "Find local and convective parts for one flow.",
+          "concept_ids": [
+            "flow.material-derivative"
+          ]
+        },
+        {
+          "id": "E05-03.motion",
+          "action": "Tell apart turning, swelling and change of shape.",
+          "level": "critique",
+          "evidence_task": "Judge three flows by their derivatives.",
+          "concept_ids": [
+            "flow.vorticity"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "J. M. Cimbala, Descriptions of Fluid Flows; University of Iowa, lecture notes, chapter 4; Wikibooks, Fluid Mechanics, Kinematics; original examples and exercises; see docs/FLUID_MECHANICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The stream function, the full strain-rate tensor and flows in three dimensions are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can water speed up in a flow that never changes?",
+        "explanation_ref": "src/lessons/e05-03.mdx",
+        "visual_model": "Interactive narrowing channel with a drop that moves along.",
+        "equations_and_assumptions": "a = ∂u/∂t + u ∂u/∂x. ω = ½(∂v/∂x − ∂u/∂y).",
+        "worked_example": "Water in a short nozzle accelerates with up to 16 times g.",
+        "exercises": [
+          {
+            "id": "e05-03.exercise.1",
+            "prompt": "The speed in a channel is u = 1 + 2x (m/s, x in m), and the flow is steady. Find the acceleration at x = 0 and at x = 2 m.",
+            "hints": [
+              "a = u ∂u/∂x.",
+              "∂u/∂x is the same everywhere."
+            ],
+            "solution": "∂u/∂x = 2 1/s. At x = 0: 1 × 2 = 2 m/s². At x = 2 m: 5 × 2 = 10 m/s². Mastery: the derivative, both values and the note that the local part is zero.",
+            "outcome_ids": [
+              "E05-03.accel"
+            ]
+          },
+          {
+            "id": "e05-03.exercise.2",
+            "prompt": "A chimney smokes in a steady west wind. Then the wind turns to the south within a second. What do the streamline, the smoke (streakline) and the path of an early particle look like a moment later?",
+            "hints": [
+              "Which line shows only the present moment?",
+              "The old smoke is still in the air."
+            ],
+            "solution": "Streamlines: at once straight in the new direction. Smoke: the old line drifts as a whole, and new smoke leaves in the new direction, so it has a bend. Early particle: its path runs first to the east and then to the north. Mastery: three different shapes with a reason.",
+            "outcome_ids": [
+              "E05-03.views"
+            ]
+          },
+          {
+            "id": "e05-03.exercise.3",
+            "prompt": "Judge two flows: (a) u = −3y, v = 3x; (b) u = 3x, v = −3y. Does a small piece swell, turn or change its shape? Which one has viscous stress?",
+            "hints": [
+              "Calculate divergence, turning rate and the stretching ∂u/∂x.",
+              "Which one moves like a solid?"
+            ],
+            "solution": "(a) Divergence 0, turning rate 3 rad/s, no stretching: it turns like a solid wheel, without viscous stress. (b) Divergence 0, no turning, stretching along x and shrinking along y: its shape changes, so there is viscous stress. Mastery: all values and the right choice.",
+            "outcome_ids": [
+              "E05-03.motion"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e05-03.recall.1",
+            "prompt": "What does “steady” mean?",
+            "answer": "At every fixed place, nothing changes with time.",
+            "outcome_ids": [
+              "E05-03.views"
+            ]
+          },
+          {
+            "id": "e05-03.recall.2",
+            "prompt": "What is a streamline?",
+            "answer": "A line that runs along the velocity at every point at one moment.",
+            "outcome_ids": [
+              "E05-03.views"
+            ]
+          },
+          {
+            "id": "e05-03.recall.3",
+            "prompt": "Name the two parts of the acceleration of a particle.",
+            "answer": "Local part ∂u/∂t and convective part u ∂u/∂x.",
+            "outcome_ids": [
+              "E05-03.accel"
+            ]
+          },
+          {
+            "id": "e05-03.recall.4",
+            "prompt": "How are vorticity and turning rate connected?",
+            "answer": "Vorticity is twice the turning rate.",
+            "outcome_ids": [
+              "E05-03.motion"
+            ]
+          },
+          {
+            "id": "e05-03.recall.5",
+            "prompt": "What causes viscous stress in a small piece of fluid?",
+            "answer": "A change of its shape.",
+            "outcome_ids": [
+              "E05-03.motion"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a friend why a drop in a steady nozzle flow accelerates. Mastery: fixed place against moving drop, the convective part, one number, and the pressure as the cause.",
+        "limitations": "Continuum model; examples in one or two dimensions.",
+        "connection_ids": [
+          "edge.349",
+          "edge.350",
+          "edge.351",
+          "edge.352",
+          "edge.353",
+          "edge.354"
         ]
       }
     }

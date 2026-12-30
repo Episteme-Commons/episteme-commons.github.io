@@ -1,0 +1,77 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What if a result depends on two things?
+
+The temperature on a metal plate depends on where you measure: on x **and** on y. The pressure of a gas depends on its temperature **and** its volume. Such a rule is a **function of several variables**. We write T(x, y): give me an x and a y, and I give you one temperature.
+
+<Ask id="M03-06.q01" />
+
+### How do you draw it?
+
+You know the answer from hiking maps. The height of the land depends on two coordinates. The map joins all points of equal height with a line. Such a line is a **contour line**, or level curve.
+
+- Walk along a contour line, and your height does not change.
+- Lines close together mean steep land.
+- Lines far apart mean flat land.
+
+A weather map does the same with pressure, and a computer picture of a loaded part does it with stress.
+
+<Ask id="M03-06.q02" />
+
+### How fast does it change?
+
+“How steep is the hill here?” has no single answer. It depends on the direction in which you walk. So ask a simpler question first: how steep is it if I walk exactly along x and keep y fixed?
+
+This is the **partial derivative**. The curly ∂ says: other variables stay fixed.
+
+<Math tex={String.raw`\frac{\partial f}{\partial x}=\lim_{h\to0}\frac{f(x+h,\,y)-f(x,\,y)}{h}`} display={true}/>
+
+You need no new rules. Treat y like a plain number and differentiate as usual. Take f = x²y + 3y:
+
+- ∂f/∂x = 2xy. The y is just a factor, and 3y is a constant.
+- ∂f/∂y = x² + 3. Now x² is just a factor.
+
+<Ask id="M03-06.q03" />
+
+Cut through a hill along x and look at the cut. The partial derivative is the slope of this edge.
+
+<Explore id="M03-06" />
+
+### What if both variables change?
+
+For small steps, add up both effects. This is the **total differential**:
+
+<Math tex={String.raw`\Delta f\approx\frac{\partial f}{\partial x}\,\Delta x+\frac{\partial f}{\partial y}\,\Delta y`} display={true}/>
+
+**Why does this work?** Close to one point, a smooth surface looks like a flat, tilted plate. On a flat plate you can first walk along x and then along y, and simply add the two climbs. For large steps, the surface bends away from the plate, and the estimate gets worse.
+
+<Ask id="M03-06.q04" />
+
+If x and y both depend on time, divide by the time step. This is the chain rule for several variables:
+
+<Math tex={String.raw`\frac{\mathrm df}{\mathrm dt}=\frac{\partial f}{\partial x}\frac{\mathrm dx}{\mathrm dt}+\frac{\partial f}{\partial y}\frac{\mathrm dy}{\mathrm dt}`} display={true}/>
+
+You will meet it again in fluid mechanics. A drop in a river feels a change of speed because it moves to another place, even if the river itself never changes.
+
+### Can you differentiate twice?
+
+Yes. You can also mix: first by x, then by y. For smooth functions, the order does not matter. For f = x²y, both ways give 2x.
+
+<Ask id="M03-06.q05" />
+
+### Worked engineering example
+
+A round steel bar pulls with F = 20 kN. Its diameter is d = 16 mm. The stress is σ = 4F/(πd²). The force may be 2% too high, and the diameter 1% too small. How much does the stress grow?
+
+1. **Stress now:** σ = 4 × 20 000/(π × 16²) = 99.5 MPa.
+2. **Effect of the force:** ∂σ/∂F = σ/F. So Δσ = σ × 0.02 = 1.99 MPa.
+3. **Effect of the diameter:** ∂σ/∂d = −2σ/d. So Δσ = −2σ × (−0.01) = 1.99 MPa.
+4. **Together:** 1.99 + 1.99 = 3.98 MPa, which is about **4%**.
+
+**What do you see?** The diameter counts twice, because it is squared. One percent of diameter is as bad as two percent of force. So measure the diameter with more care.
+
+**Check without the estimate:** 1.02/0.99² = 1.0407, so the real growth is 4.07%. ✓ The estimate is good, because the changes are small.
+
+For more, read OpenStax Calculus Volume 3, [chapter 4](https://openstax.org/books/calculus-volume-3/pages/4-key-concepts), sections 4.1, 4.3 and 4.4.

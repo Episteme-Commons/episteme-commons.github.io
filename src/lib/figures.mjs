@@ -553,6 +553,56 @@ function moist(t){
  return {svg,label:'A psychrometric chart. Temperature runs to the right, the amount of water runs upwards, and a curve marks full air. A thick line shows the path of the air as it is cooled or heated.',rows:[['Relative humidity',num(phi,0)+'%'],['Humidity ratio',num(w,1)+' g/kg'],['Water dripped off',num(w0-w,1)+' g/kg']],text:t===30?'The start: 30 °C and 60%.':wet?'Below the dew point of 21 °C. The air stays full and loses water.':t>30?'Heating. The water stays in the air, but the relative humidity falls.':'Cooling without dripping. The relative humidity rises.'};
 }
 
+function hill(x){
+ const y=2,f=(a,b)=>80-2*a*a-4*b*b,h=f(x,y),m=-4*x,cx=108,cy=132,k=17;let svg='';
+ for(const v of [72,56,40,24,8]){const a=Math.sqrt((80-v)/2),b=Math.sqrt((80-v)/4);svg+=`<ellipse cx="${cx}" cy="${cy}" rx="${(a*k*.94).toFixed(1)}" ry="${(b*k*.94).toFixed(1)}" fill="${v===72?'var(--accent)':'none'}" fill-opacity=".25" stroke="var(--accent)" stroke-width="2"/>`}
+ const X=v=>cx+v*k*.94,Y=v=>cy-v*k*.94;
+ svg+=line(X(-6),Y(y),X(6),Y(y),'var(--ink)',2,'stroke-dasharray="6 4"')+`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="7" fill="var(--warm)" stroke="var(--ink)" stroke-width="1.5"/>`+text(cx,22,'map from above')+text(cx,250,'cut at y = 2');
+ const U=v=>330+v*17,V=v=>228-v*2.5,pts=[];for(let a=-5.6;a<=5.61;a+=.2)pts.push([U(a),V(f(a,y))]);
+ svg+=line(228,228,440,228,'var(--ink)',1.5)+`<path d="${path([...pts,[U(5.6),228],[U(-5.6),228]])}Z" fill="var(--accent)" fill-opacity=".16"/><path d="${path(pts)}" fill="none" stroke="var(--accent)" stroke-width="3.5"/>`;
+ const L=Math.min(2.2,46/Math.hypot(17,m*2.5)*1.2);svg+=line(U(x-L).toFixed(1),V(h-m*L).toFixed(1),U(x+L).toFixed(1),V(h+m*L).toFixed(1),'var(--warm)',4)+`<circle cx="${U(x).toFixed(1)}" cy="${V(h).toFixed(1)}" r="6" fill="var(--warm)" stroke="var(--ink)" stroke-width="1.5"/>`+text(330,22,'the cut from the side')+text(330,250,'x');
+ return {svg,label:'A map of a hill with contour lines, cut by a straight line along x. Beside it, the cut from the side with a line that shows its slope.',rows:[['Height f',num(h)+' m'],['Slope along x, ∂f/∂x',num(m)],['Slope along y, ∂f/∂y','−16']],text:x===0?'The highest point of this cut: ∂f/∂x is zero. But it is not the summit, because along y the hill still rises.':x<0?'You climb along x. Where contour lines are close, the cut is steep.':'You go down along x, so the slope is negative.'};
+}
+
+function arrows(a){
+ const c=Math.cos(rad(a)),s=Math.sin(rad(a)),div=2*c,curl=2*s,cx=150,cy=136,k=46;let svg='';
+ for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){if(!i&&!j)continue;const u=c*i-s*j,v=s*i+c*j,x=cx+i*k,y=cy-j*k;svg+=`<circle cx="${x}" cy="${y}" r="2" fill="var(--muted)"/>`+arrow(x,y,x+u*14,y-v*14,'var(--accent)',3)}
+ const S=20*(1+.35*c);
+ svg+=`<rect x="${cx-20}" y="${cy-20}" width="40" height="40" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+ svg+=text(360,28,'after a short time');svg+=`<g transform="translate(360 90) rotate(${(-s*30).toFixed(1)})"><rect x="${(-S*1.5).toFixed(1)}" y="${(-S*1.5).toFixed(1)}" width="${(S*3).toFixed(1)}" height="${(S*3).toFixed(1)}" fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="3"/></g><rect x="330" y="60" width="60" height="60" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+ svg+=`<g transform="translate(360 200) rotate(${(-s*30).toFixed(1)})">`+line(-26,0,26,0,'var(--ink)',4)+line(0,-26,0,26,'var(--ink)',4)+`<circle r="5" fill="var(--warm)"/></g>`+text(360,250,Math.abs(s)<.01?'wheel does not turn':'wheel turns');
+ return {svg,label:'A field of arrows around a point. Beside it, a small box of fluid and a paddle wheel after a short time.',rows:[['Divergence',num(div)+' 1/s'],['Curl',num(curl)+' 1/s'],['Turning rate of the wheel',num(curl/2)+' rad/s']],text:a===0?'The arrows point outwards. The box swells, and the wheel stands still.':a===90?'The fluid turns like a solid wheel. The box keeps its size.':a===180?'The arrows point inwards. The box shrinks, and the wheel stands still.':a<90?'The fluid spreads and spins at the same time.':'The fluid comes together and spins at the same time.'};
+}
+
+function gap(d){
+ const U=2,mu=.1,g=U/(d/1000),tau=mu*g,h=30+d*130,y0=226,y1=y0-h,x0=130;
+ let svg=`<rect x="60" y="${y0}" width="340" height="16" fill="var(--muted)"/><rect x="60" y="${(y1-16).toFixed(1)}" width="300" height="16" fill="var(--muted)"/><rect x="60" y="${y1.toFixed(1)}" width="340" height="${h.toFixed(1)}" fill="var(--warm)" fill-opacity=".18"/>`+arrow(362,y1-8,430,y1-8,'var(--warm)',5)+text(400,(y1-20).toFixed(1),'2 m/s');
+ const n=h<60?3:5;for(let i=1;i<=n;i++){const y=y0-h*i/n;svg+=arrow(x0,i===n?y+3:y,x0+130*i/n,i===n?y+3:y,'var(--accent)',3)}
+ svg+=line(x0,y0,x0,y1.toFixed(1),'var(--ink)',1.5)+line(x0,y0,x0+130,y1.toFixed(1),'var(--ink)',1.5,'stroke-dasharray="5 4"')+text(230,262,'resting plate')+text(200,(y1-24).toFixed(1),'moving plate')+text(330,(y0-h/2+5).toFixed(1),'oil');
+ return {svg,label:'Oil between a resting lower plate and a moving upper plate. Arrows show that the oil sticks to both plates and moves faster towards the top.',rows:[['du/dy',num(g,0)+' 1/s'],['Shear stress',num(tau,0)+' Pa'],['Force on 0.1 m²',num(tau*.1,1)+' N']],text:d<=.2?'A very thin film: the speed changes over a tiny distance, so the friction is large.':d===1?'A thick film rubs little. But in a bearing it would carry less load.':'Half the gap means twice the friction.'};
+}
+
+function gate(d){
+ const g=9.81,hc=d+1,F=g*hc*2,e=1/(3*hc),k=26,y0=250,Y=z=>y0-(z)*k,top=Y(2+d);
+ // z counts upwards from the bottom of the gate, 2 m high and 1 m wide.
+ let svg=`<rect x="30" y="${top}" width="180" height="${(2+d)*k}" fill="var(--accent)" fill-opacity=".22"/>`+line(30,top,210,top,'var(--accent)',3)+line(30,y0,440,y0,'var(--ink)',3)+line(213,Y(2),213,28,'var(--muted)',8)+line(213,Y(0),213,Y(2),'var(--warm)',8);
+ const P=z=>(2+d-z)*g*.95;for(const z of [0,.5,1,1.5,2]){const L=P(z);if(L>5)svg+=arrow(206-L,Y(z)+(z===0?-3:0),206,Y(z)+(z===0?-3:0),'var(--accent)',2.5)}
+ const yp=Y(1-e);svg+=arrow(219,yp,300,yp,'var(--warm)',4)+line(220,Y(1),300,Y(1),'var(--ink)',1.5,'stroke-dasharray="5 4"')+text(306,Y(1)-3,'middle of the gate','start')+`<circle cx="213" cy="${yp.toFixed(1)}" r="6" fill="var(--ink)"/>`+text(306,(yp+13).toFixed(1),'force acts here','start');
+ return {svg,label:'A gate at the bottom of a wall with water on its left side. Arrows show the pressure, which grows with the depth. A dot marks the place where the force acts.',rows:[['Pressure at the middle',num(g*hc,1)+' kPa'],['Force on the gate',num(F,1)+' kN'],['Below the middle by',num(e*100,0)+' cm']],text:d===0?'Water up to the top edge: the force acts two thirds of the way down.':d>=5?'Deep water: the pressure is almost even, and the force acts close to the middle.':'More water means more force, and the force moves closer to the middle.'};
+}
+
+function narrowing(x){
+ const u=2+8*x,a=u*8,L=350,X=v=>50+v*L,H=v=>150/(1+4*v),cy=135,up=[],lo=[],mid=[[],[]];
+ for(let v=0;v<=1.001;v+=.05){up.push([X(v),cy-H(v)/2]);lo.push([X(v),cy+H(v)/2]);mid[0].push([X(v),cy-H(v)/4]);mid[1].push([X(v),cy+H(v)/4])}
+ let svg=`<path d="${path([...up,...lo.slice().reverse()])}Z" fill="var(--accent)" fill-opacity=".2"/><path d="${path(up)}" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="${path(lo)}" fill="none" stroke="var(--ink)" stroke-width="4"/>`;
+ for(const m of mid)svg+=`<path d="${path(m)}" fill="none" stroke="var(--accent)" stroke-width="1.5"/>`;
+ svg+=line(X(0),cy,X(1),cy,'var(--accent)',1.5);
+ // Positions of the same drop at equal time steps: x = (exp(8t) − 1)/4.
+ for(let t=0;t<.202;t+=.0201)svg+=`<circle cx="${X((Math.exp(8*t)-1)/4).toFixed(1)}" cy="${cy}" r="3" fill="var(--ink)"/>`;
+ svg+=`<circle cx="${X(x).toFixed(1)}" cy="${cy}" r="9" fill="var(--warm)" stroke="var(--ink)" stroke-width="1.5"/>`+text(X(0),238,'inlet 2 m/s','start')+text(X(1),238,'outlet 10 m/s','end')+text(X(.5),262,'dots: the same drop after equal times')+arrow(X(x),36,Math.min(445,X(x)+a*.55),36,'var(--warm)',4)+text(X(x)-8,41,'a','end');
+ return {svg,label:'A steady flow through a narrowing channel with streamlines. A marked drop moves along the middle. An arrow shows its acceleration.',rows:[['Speed of the drop',num(u,1)+' m/s'],['Local part of a','0 m/s²'],['Convective part, u ∂u/∂x',num(a,0)+' m/s²']],text:x===0?'Nothing changes with time at this place. Still, the drop is already speeding up.':x===1?'At the outlet the drop accelerates with 8 times g, in a steady flow.':'The dots get further apart: the drop moves faster and faster.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -602,6 +652,11 @@ export const figures={
  'E04-11':{title:'Raise the boiler pressure',control:'Boiler pressure',min:2,max:16,step:2,start:6,unit:'MPa',draw:rankine},
  'E04-12':{title:'Which pressure ratio is best?',control:'Pressure ratio',min:2,max:40,step:2,start:10,unit:'',draw:brayton},
  'E04-13':{title:'How cold must it be?',control:'Evaporator temperature',min:-30,max:10,step:5,start:-20,unit:'°C',draw:fridge},
- 'E04-14':{title:'Cool down moist air',control:'Air temperature',min:8,max:40,step:2,start:26,unit:'°C',draw:moist}
+ 'E04-14':{title:'Cool down moist air',control:'Air temperature',min:8,max:40,step:2,start:26,unit:'°C',draw:moist},
+ 'M03-06':{title:'Cut through a hill',control:'Position x',min:-5,max:5,step:.5,start:-3,unit:'',draw:hill},
+ 'M03-07':{title:'Spread, spin and come together',control:'Turn all arrows by',min:0,max:180,step:15,start:30,unit:'°',draw:arrows},
+ 'E05-01':{title:'Oil between two plates',control:'Thickness of the oil',min:.1,max:1,step:.1,start:.5,unit:'mm',draw:gap},
+ 'E05-02':{title:'Water in front of a gate',control:'Water above the gate',min:0,max:6,step:.5,start:1,unit:'m',draw:gate},
+ 'E05-03':{title:'Ride through a nozzle',control:'Position of the drop',min:0,max:1,step:.1,start:.3,unit:'m',draw:narrowing}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

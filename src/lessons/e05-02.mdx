@@ -1,0 +1,82 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What do you know already?
+
+In a liquid at rest, the pressure grows with the depth: Δp = ρgh. It is the same at all points of equal height, as long as the same liquid connects them. It pushes at a right angle on every surface. From these three facts you can build a whole lesson.
+
+### How does a bent tube measure pressure?
+
+A **manometer** is a U-shaped tube with a liquid, often mercury. One end is open, the other one is joined to the pipe. The difference of the two levels shows the pressure.
+
+Walk through the tube from one end to the other:
+
+- Going **down**, add ρgh.
+- Going **up**, subtract ρgh.
+- At equal height in the same connected liquid, jump across. The pressure is the same.
+
+<Ask id="E05-02.q01" />
+
+This walk works for any number of bends and liquids. You do not need to learn a new formula for each tube.
+
+### How hard does water push on a gate?
+
+The pressure is small at the top and large at the bottom. For a flat plate, use the pressure at the depth of its **centroid**, which is the middle of the area:
+
+<Math tex={String.raw`F=\rho g\,h_c\,A`} display={true}/>
+
+**Why is this allowed?** The pressure grows in a straight line. So its average is the value in the middle.
+
+<Ask id="E05-02.q02" />
+
+### Where does this force act?
+
+Not in the middle! The lower half gets more pressure. So the force acts a little deeper, at the **centre of pressure**. For a vertical plate, its depth is
+
+<Math tex={String.raw`h_p=h_c+\frac{I_c}{h_c\,A}`} display={true}/>
+
+Here I_c is the second moment of area that you know from beams. For a rectangle of width b and height a it is ba³/12. If the water reaches exactly to the top edge, the force acts two thirds of the way down.
+
+<Ask id="E05-02.q03" />
+
+Let the water rise above the gate.
+
+<Explore id="E05-02" />
+
+The deeper the gate, the more even the pressure, and the closer the force moves to the middle.
+
+**Curved walls:** split the force. The horizontal part is the same as on a flat, vertical wall of the same height. The vertical part is the weight of the water above the curved wall, real or imagined.
+
+### Why does a ship float upright?
+
+You know the **buoyancy**: it equals the weight of the water pushed aside. It acts at the centre B of this volume. The weight acts at the centre of gravity G.
+
+<Ask id="E05-02.q04" />
+
+For a **sunken** body, B stays in the same place in the body. The body is stable if G lies **below** B, like a lamp on its cord.
+
+For a **floating** body, something surprising happens. A ship can be stable although G lies **above** B. When it leans, one side sinks deeper. So B moves to this side and pushes the ship back. The line of the buoyancy crosses the middle line of the ship at the **metacentre M**. The ship is stable if M lies above G:
+
+<Math tex={String.raw`GM=\underbrace{\frac{I}{V}}_{BM}-BG>0`} display={true}/>
+
+I is the second moment of area of the **water line** about the long axis, and V is the volume under water. For a box of width b, I = Lb³/12. So a wide ship is much more stable than a narrow one.
+
+<Ask id="E05-02.q05" />
+
+### Worked engineering example
+
+A box-shaped barge is 20 m long, 8 m wide and 3 m high. With its load it sinks in 2 m. Its centre of gravity is 2.5 m above the bottom. Is it stable?
+
+1. **B** is in the middle of the part under water: 1 m above the bottom.
+2. **Distance BG:** 2.5 − 1 = 1.5 m. So G is above B.
+3. **I** = 20 × 8³/12 = 853 m⁴.
+4. **V** = 20 × 8 × 2 = 320 m³.
+5. **BM** = 853/320 = 2.67 m.
+6. **GM** = 2.67 − 1.5 = **+1.17 m**. It is stable.
+
+**What if it were only 5 m wide?** Then BM = 5²/(12 × 2) = 1.04 m, and GM = −0.46 m. The same load would tip it over. The width counts with its square.
+
+**A danger:** water that sloshes freely in the ship runs to the lower side. It makes the ship less stable, even if there is little of it.
+
+For more, read the notes on [hydrostatic force](https://me.psu.edu/cimbala/me320web_Spring_2015/pdf/Hydrostatic_force_on_plane_surfaces.pdf) by John Cimbala and on [floating bodies](https://web.mit.edu/13.012/www/handouts/2003/Reading3.pdf) by Alexandra Techet.
