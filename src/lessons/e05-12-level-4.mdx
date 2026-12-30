@@ -1,0 +1,52 @@
+---
+minutes: 55
+goals:
+  - Explain limits of real wheels and stages.
+  - Plan pumps for safety and changing demand.
+  - Size storage plants and explain transients.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Real wheels
+
+**Slip.** With few blades, the water turns less than the blade asks. σ ≈ 1 − 1.98/z for radial blades. **Losses:** friction, shock at a wrong angle, leaks through gaps, discs in water.
+
+**Compressor or turbine stage.** Work = u·Δc_u. In a compressor, the pressure grows along the blade, and the layer soon leaves it. So each stage may do only little. In a turbine, the pressure falls, and one stage can do five times as much.
+
+<Diagram draw="vel" args={{u:'30',cu:'9',cm:'15',names:'u / c / w'}} />
+
+**Example 1.** u = 300 m/s, Δc_u = 80 m/s: 24 kJ/kg, so 24 K in air.
+
+### Pumps in a plant
+
+<Ask id="E05-12.q57" />
+
+- **Coolant pumps** have a flywheel: they run on for a minute after a power failure.
+- **A small return line** keeps some flow when the valve is closed. If not, the water boils within minutes.
+- **Several pumps** serve a changing demand near their best point. One more than needed stands ready.
+- **Without a seal:** pumps with the motor in the liquid, or electromagnetic pumps for liquid metal.
+
+**Coming to a stop.** Slow closing: Δh = L·V/(g·t). Fast closing: Δp = ρ·c·V. A surge tank shortens L.
+
+### Damage by bubbles
+
+σ = NPSH/H is about equal for similar machines. Cures: lower place, lower speed, a small pump in front, harder steel.
+
+### Storage
+
+E = ρ·g·H·V·η. **Example 2.** 1 million m³ at 300 m with 90%: 2.65 × 10¹² J = **736 MWh**.
+
+<Ask id="E05-12.q58" />
+
+A pump can run backwards as a turbine. This is cheap, but the efficiency is some percent lower, and there are no vanes to control it.
+
+### Interview questions
+
+Answer aloud first.
+
+1. The pump makes noise, and the pressure swings. What do you check?
+2. Why has a jet engine 10 compressor stages but only 2 turbine stages?
+3. Two pumps run side by side. When does the second one add almost nothing?
+4. The power of a plant fails. What cools the core in the first minute, and what after it?

@@ -1,0 +1,54 @@
+---
+minutes: 60
+goals:
+  - Decide between laminar and turbulent flow in any channel.
+  - Find speed, stress and loss in laminar pipe flow.
+  - Describe the layers near a wall in turbulent flow.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Laminar or turbulent?
+
+Re = V·d/ν. In pipes: below 2300 laminar, above about 4000 turbulent, in between both are possible. For other shapes, use the hydraulic diameter:
+
+<Math tex={String.raw`d_h=\frac{4\cdot\text{area}}{\text{wetted edge}}`} display={true}/>
+
+A square: d_h = its side. A gap between two pipes: D − d. With a fixed Q, Re = 4Q/(π·ν·d): a narrow pipe has the **larger** Re.
+
+<Ask id="E05-08.q32" />
+
+### Laminar pipe flow
+
+The stress follows from the balance of a plug of fluid, for each kind of flow:
+
+<Math tex={String.raw`\tau=\frac{\Delta p\,r}{2L}`} display={true}/>
+
+It is zero in the middle and largest at the wall. With τ = −μ·du/dr, the speed becomes a parabola:
+
+<Diagram draw="plot" args={{f:'100*(1-x*x/400) / 5*x',names:'speed / stress',xmax:'20',ymax:'100',xl:'distance from the middle in mm',yl:'% of the largest value'}} />
+
+<Ask id="E05-08.q31" />
+
+From it: V = u_max/2 and
+
+<Math tex={String.raw`\Delta p=\frac{32\mu LV}{d^2}=\frac{128\mu LQ}{\pi d^4}`} display={true}/>
+
+**Example 1.** μ = 0.1 Pa·s, d = 10 mm, L = 1 m, V = 0.1 m/s: Δp = 32 × 0.1 × 1 × 0.1/0.0001 = **3.2 kPa**.
+
+### Turbulent flow
+
+Whirls carry fast fluid to the wall and slow fluid away from it. So the profile is flat in the middle and steep at the wall. The wall sets its own scale of speed:
+
+<Math tex={String.raw`u_*=\sqrt{\tau_w/\rho},\qquad y^+=\frac{y\,u_*}{\nu}`} display={true}/>
+
+| y⁺ | Name | Law |
+| --- | --- | --- |
+| below 5 | viscous layer | u/u* = y⁺ |
+| 5 to 30 | in between | – |
+| above 30 | log layer | u/u* = 2.5·ln y⁺ + 5.5 |
+
+**Example 2.** τ = 2.5 Pa in water: u* = √0.0025 = **0.05 m/s**. The viscous layer is 5 × 10⁻⁶/0.05 = **0.1 mm** thick.
+
+<Ask id="E05-08.q33" />

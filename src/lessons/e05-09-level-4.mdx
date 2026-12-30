@@ -1,0 +1,54 @@
+---
+minutes: 50
+goals:
+  - Weigh energy costs against pipe costs.
+  - Balance networks and cooling systems.
+  - Find causes of noise, damage and lost flow.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Money in the pipe
+
+A wide pipe costs more once. A narrow pipe costs more each hour. The sum has a flat lowest point. For water, it lies at about 1 to 3 m/s, for steam at 30 to 60 m/s.
+
+<Diagram draw="plot" args={{f:'20*x/100 / 60*exp(-5*ln(x/100)) / 20*x/100+60*exp(-5*ln(x/100))',names:'pipe / energy / sum',xmin:'100',xmax:'250',ymax:'80',xl:'diameter in mm',yl:'cost per year'}} />
+
+<Ask id="E05-09.q58" />
+
+**Example 1.** A friction power of 20 kW all year at 0.1 € per kWh costs **17 500 €**. 10% more diameter saves 38% of it.
+
+### Control of the flow
+
+**Valve:** adds loss, and the pump works against it. **Speed:** lowers the curve of the pump. Without height, half of the flow needs 1/8 of the power.
+
+<Ask id="E05-09.q57" />
+
+**Choose a valve by K_v:** Q = K_v·√(Δp/1 bar). A valve that is too large controls badly.
+
+### Networks
+
+At each knot, in = out. Around each loop, Σh = 0. Guess flows that fit the knots. Then correct each loop:
+
+<Math tex={String.raw`\Delta Q=-\frac{\sum h}{2\sum|h/Q|}`} display={true}/>
+
+Repeat until the loops close (Hardy Cross). Programs solve all loops at once.
+
+**Share the flow among many branches:** give each branch the same total length (reverse return) or a valve to balance. In a reactor core, plates with holes at the inlet do this.
+
+### What went wrong?
+
+- Noise like gravel at a valve: cavitation.
+- Flow falls after filling: air at a high point.
+- Flow falls over years: rust, lime, a smaller d and a larger ε.
+- A loud stroke: a valve closed too fast.
+
+### Interview questions
+
+Answer aloud first.
+
+1. The pump is fine, but the flow is 20% too low. What do you check, and in which order?
+2. Why is it wrong to add a stronger pump when one branch gets too little water?
+3. Why does the best speed for steam differ from that for water?
+4. When would you heat a liquid before pumping it?

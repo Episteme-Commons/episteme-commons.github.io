@@ -1,0 +1,60 @@
+---
+minutes: 65
+goals:
+  - Find speeds and head at a pump wheel.
+  - Scale flow, head and power with the speed.
+  - Choose a pump or turbine for a job.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three speeds at the edge
+
+- **u** = π·d·n: the edge of the wheel.
+- **c**: the water, seen from outside.
+- **w**: the water, seen from the wheel. It follows the blade. c = u + w.
+
+<Diagram draw="vel" args={{u:'25',cu:'18',cm:'6'}} />
+
+Only the part of c along u, c_u, gives torque. The part across, c_m = Q/A, carries the flow.
+
+### Euler's equation
+
+Torque = change of angular momentum per second. For each kilogram:
+
+<Math tex={String.raw`w=gH=u_2c_{u2}-u_1c_{u1}`} display={true}/>
+
+Water usually enters a pump without swirl. Then gH = u₂·c_u2.
+
+<Ask id="E05-12.q31" />
+
+**Example 1.** d = 250 mm, 1450 rpm: u = π × 0.25 × 24.2 = 19 m/s. With c_u = 12 m/s: H = 19 × 12/9.81 = **23 m**.
+
+### Scaling
+
+For the same pump at another speed, at similar points:
+
+<Math tex={String.raw`Q\sim n,\qquad H\sim n^2,\qquad P\sim n^3`} display={true}/>
+
+<Ask id="E05-12.q32" />
+
+Power of the shaft: P = ρgQH/η. **Example 2.** 30 l/s, 20 m, 70%: P = 9.81 × 0.03 × 20/0.7 = **8.4 kW**.
+
+**NPSH:** the head above the vapour pressure at the inlet. The plant must offer more than the pump needs.
+
+### Which machine?
+
+<Math tex={String.raw`n_q=n\,\frac{\sqrt Q}{H^{3/4}}`} display={true}/>
+
+(n in rpm, Q in m³/s, H in m)
+
+| n_q | Pump | Turbine |
+| --- | --- | --- |
+| below 20 | several wheels | Pelton |
+| 20 to 110 | radial | Francis |
+| above 110 | axial | Kaplan |
+
+<Ask id="E05-12.q33" />
+
+**More head:** pumps in series. **More flow:** pumps side by side.

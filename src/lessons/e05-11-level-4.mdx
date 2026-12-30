@@ -1,0 +1,51 @@
+---
+minutes: 50
+goals:
+  - Explain choked outflow in safety analysis.
+  - Judge nozzles and inlets away from their design point.
+  - Use the speed of sound as a tool.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Choking protects and limits
+
+After a pipe break, the flow out of the vessel depends on the state inside, not on the building. In a mix of steam and water, sound is very slow:
+
+<Diagram draw="plot" args={{f:'10/sqrt(x*(1-x))',names:'c in m/s',xmin:'0.02',xmax:'0.98',ymax:'80',xl:'share of gas in the volume',yl:'speed of sound in m/s'}} />
+
+Water has 1480 m/s, air 340 m/s, the mix some 20 m/s. So it chokes early.
+
+<Ask id="E05-11.q56" />
+
+**Safety valves:** ṁ/A depends on p₀ only. **Example 1.** Steam at 2 MPa: 1.45 × 2000 = 2900 kg/(s·m²). For 10 kg/s, the free area is **34 cm²**. The pipe behind must be so wide that it does not choke.
+
+**Standards for flow meters:** a nozzle with M = 1 passes a flow that depends only on p₀ and T₀.
+
+### Nozzles that do not fit
+
+If the pressure at the outlet differs from that outside, shocks and expansions follow each other in the jet: the bright diamonds.
+
+<Ask id="E05-11.q57" />
+
+A rocket nozzle fits at one height only. An engine for wide ranges of speed needs a nozzle that can move.
+
+### Slow the air down gently
+
+One strong shock at M = 2 loses 28% of p₀, at M = 3 even 67%. Two or three slanted shocks lose only 5 to 10%. So inlets have cones and ramps.
+
+**Heat:** at M = 3, the air at the nose reaches T₀ = 2.8·T, over 300 °C. This sets the material.
+
+### Sound as a thermometer
+
+c² = γRT/M. Measure the time of a pulse, and you know the temperature of a flame, of the air, or of steam in a pipe.
+
+### Interview questions
+
+Answer aloud first.
+
+1. A tank at 10 bar has a hole. Does it matter if the outside is at 1 bar or in space?
+2. Why does a supersonic nozzle get wider?
+3. What stays constant across a shock, and what does not?
+4. How do you size a safety valve? Which mistake makes it chatter?

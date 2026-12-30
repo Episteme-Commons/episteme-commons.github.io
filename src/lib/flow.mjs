@@ -109,8 +109,42 @@ function jetAt({turn=90,V='V',u,F,split},q=1,force=0){
 const jet=a=>jetAt(a);
 const jetScene=a=>({size:[370,232],label:jet(a).label,follow:'Turn on the water',load:u=>jetAt({...a,F:undefined},u).svg,steps:[{say:'The blade changes the direction of the water, not the speed along the blade. So its momentum changes.',draw:u=>jetAt(a,u).svg},{say:'The force on the blade is the momentum that comes in minus the momentum that goes out.',draw:u=>jetAt(a,1,u).svg}]});
 
-export const flowDraws={plot,film,gate:a=>gate(a),hull,patch:a=>patch(a),pipe:a=>pipe(a),jet};
-export const flowScenes={plot:plotScene,film:filmScene,gate:gateScene,hull:hullScene,patch:patchScene,pipe:pipeScene,jet:jetScene};
+// ---- A nozzle with the pressure along it (air). exit: outlet area / throat area (1: it only gets narrower); pb: pressure outside / tank pressure.
+const mach=(A,fast)=>{let a=fast?1:1e-4,b=fast?9:1;for(let i=0;i<50;i++){const m=(a+b)/2,q=((1+.2*m*m)/1.2)**3/m;if((q>A)===fast)b=m;else a=m}return (a+b)/2};
+const still=m=>(1+.2*m*m)**-3.5;
+const shock=m=>{const after=Math.sqrt((1+.2*m*m)/(1.4*m*m-.2));return {after,keep:((1.2*m*m)/(1+.2*m*m))**3.5*(6/(7*m*m-1))**2.5}};
+export function nozzlePlan({exit=1,pb=1}){
+ const E=num(exit),p=Math.max(.02,Math.min(1,num(pb))),T=E>1?.4:1,area=x=>x<T?1+1.6*(1-x/T)**2:1+(E-1)*((x-T)/(1-T||1))**1.5;
+ const choke=still(mach(E,false)),slow=p>=choke;let at=E;
+ const end=A=>{const k=shock(mach(A,true)).keep;return k*still(mach(E*k,false))};
+ const inside=!slow&&E>1&&p>end(E);if(inside){let a=1,b=E;for(let i=0;i<40;i++){const m=(a+b)/2;if(end(m)>p)a=m;else b=m}at=(a+b)/2}
+ const out=Math.max(1e-4,Math.sqrt(5*(p**(-1/3.5)-1))),ratio=slow?E/(((1+.2*out*out)/1.2)**3/out):1;
+ const P=x=>{const A=area(x);if(slow)return p>=1?1:still(mach(Math.max(1,A/ratio),false));if(x<=T)return still(mach(A,false));if(!inside||A<at)return still(mach(A,true));const k=shock(mach(at,true)).keep;return k*still(mach(A*k,false))};
+ return {E,p,T,area,P,slow,choke,shockAt:inside?T+(1-T)*((at-1)/(E-1))**(1/1.5):null};
+}
+function nozzle(a){
+ const q=nozzlePlan(a),X=x=>50+x*230,Y=p=>206-p*84,R=x=>9*q.area(x)/Math.max(1,q.E/3.2)+2,up=[],down=[],C=[];
+ for(let i=0;i<=60;i++){const x=i/60;up.push([X(x),62-R(x)*1.35]);down.push([X(x),62+R(x)*1.35]);C.push([X(x),Y(q.P(x))]);if(q.shockAt&&x<q.shockAt&&x+1/60>=q.shockAt)C.push([X(q.shockAt)-.5,Y(q.P(q.shockAt-1e-4))],[X(q.shockAt)+.5,Y(q.P(q.shockAt+1e-4))])}
+ let o=shape([...up,...[...down].reverse()],BLUE,.18,'none')+pathOf(up,INK,2.5)+pathOf(down,INK,2.5)+arrow(56,62,92,62)+line(50,206,284,206)+line(50,206,50,114);
+ for(const [v,t] of [[1,'1'],[.5,'0.5'],[0,'0']])o+=line(46,Y(v),50,Y(v),INK,1.5)+text(43,Y(v)+5,t,'end');
+ o+=pathOf(C,WARM,3)+line(284,Y(q.p),318,Y(q.p),BLUE,3)+text(322,Y(q.p)+5,'outside','start',BLUE)+line(X(q.T),62+R(q.T)*1.35,X(q.T),206,MUTED,1.2,dash)+text(50,226,'pressure / tank pressure along the nozzle','start');
+ if(q.shockAt)o+=line(X(q.shockAt),62-R(q.shockAt)*1.35,X(q.shockAt),62+R(q.shockAt)*1.35,WARM,4);
+ return {svg:o,size:[380,236],label:'A nozzle from a tank to the outside, and the pressure along it'};
+}
+const nozzleScene=a=>{const s=nozzle(a),p=num(a.pb??1);return {size:s.size,label:s.label,follow:'Lower the pressure outside',load:u=>nozzle({...a,pb:lerp(1,Math.min(p,.1),u)}).svg,steps:[{say:'Without a difference of pressure, the gas rests. Now the pressure outside falls.',draw:u=>nozzle({...a,pb:lerp(1,p,u)}).svg},...(p<nozzlePlan(a).choke?[{say:'The throat has the speed of sound. A lower pressure outside no longer changes the flow before the throat.',draw:u=>nozzle({...a,pb:lerp(nozzlePlan(a).choke,p,u)}).svg}]:[])]}};
+
+// ---- Speeds at the edge of a wheel: u (wheel), c (water seen from outside), w (water seen from the wheel); cu: part of c along u, cm: part across.
+const velPlan=({u,cu,cm,top})=>{const k=Math.min(250/Math.max(num(u),num(cu),num(top??0)),120/num(cm));return {k,x:52,y:172}};
+function vel(a,q=3){
+ const {k,x,y}=velPlan(a),U=num(a.u)*k,C=num(a.cu)*k,M=num(a.cm)*k,N=list(a.names??'u / c / w');let o=line(x-14,y,x+290,y,MUTED,1,dash);
+ o+=arrow(x,y,x+U,y,INK,4)+text(x+U/2,y+20,N[0]);if(q>=2)o+=arrow(x,y,x+C,y-M,BLUE,4)+text(x+C/2-8,y-M/2-8,N[1],'end',BLUE)+line(x+C,y-M,x+C,y,MUTED,1.2,dash);
+ if(q>=3)o+=arrow(x+U,y,x+C,y-M,WARM,4)+text((U+C)/2+x+10,y-M/2+(C>U?14:-6),N[2],'start',WARM);
+ return {svg:o,size:[370,220],label:'Speeds at the edge of a wheel: the wheel, the water, and the water as seen from the wheel'};
+}
+const velScene=a=>{const s=vel(a),C=num(a.cu);return {size:s.size,label:s.label,follow:'Turn the water with the wheel',load:u=>vel({...a,cu:lerp(0,C,u),top:Math.max(C,num(a.u))}).svg,steps:[{say:'The wheel moves with u. The water moves with c when you stand beside the machine.',draw:u=>vel({...a,cm:num(a.cm)},u<.5?1:2).svg},{say:'From the wheel, you see w. It joins the tips of u and c, and it follows the blade.',draw:()=>s.svg},{say:'Only the part of c along u gives torque. Its length is the shadow of c on the line of u.',draw:u=>{const {k,x,y}=velPlan(a);return s.svg+line(x,y+6,x+C*k*u,y+6,BLUE,6)}}]}};
+
+export const flowDraws={nozzle:a=>nozzle(a),vel:a=>vel(a),plot,film,gate:a=>gate(a),hull,patch:a=>patch(a),pipe:a=>pipe(a),jet};
+export const flowScenes={nozzle:nozzleScene,vel:velScene,plot:plotScene,film:filmScene,gate:gateScene,hull:hullScene,patch:patchScene,pipe:pipeScene,jet:jetScene};
 // Answers on these figures: pick a point on a curve, press a gate, sink a box, turn a blade.
 export function flowAct({args},act,value){
  const v=value??act.min;
@@ -119,6 +153,8 @@ export function flowAct({args},act,value){
  if(act.kind==='sink'){const at=d=>hullAt({...args,d:Math.max(.01,d)}),s=at(v),B=num(args.b),k=Math.min(190/B,105/num(args.high));return {size:s.size,label:s.label,svg:s.svg+dot(180-B*k/2,96+v*k,INK,9),at:(x,y)=>(y-96)/k}}
  if(act.kind==='flow'){const s=patch(args),[x,y]=args.at.split(' ').map(num),[p,q]=patchPlan(args).S(x,y),c=Math.cos(v*rad),d=Math.sin(v*rad);return {size:s.size,label:s.label,svg:s.svg+arrow(p,q,p+c*58,q-d*58,INK,4)+dot(p+c*58,q-d*58,INK,9),at:(X,Y)=>(Math.atan2(q-Y,X-p)/rad+360)%360}}
  if(act.kind==='blade'){const s=jetAt({...args,turn:v}),p=[205+36*Math.sin(v*rad),118-36*(1-Math.cos(v*rad))];return {size:s.size,label:s.label,svg:s.svg+dot(p[0]+8*Math.sin(v*rad),p[1]+8*Math.cos(v*rad),INK,9),at:(x,y)=>Math.max(0,Math.atan2(x-205,y-82)/rad)}}
+ if(act.kind==='back'){const s=nozzle({...args,pb:v});return {size:s.size,label:s.label,svg:s.svg+dot(301,206-v*84,INK,9),at:(x,y)=>(206-y)/84}}
+ if(act.kind==='swirl'){const a={...args,cu:v,top:act.max},s=vel(a),{k,x,y}=velPlan(a);return {size:s.size,label:s.label,svg:s.svg+dot(x+v*k,y-num(args.cm)*k,INK,9),at:X=>(X-x)/k}}
  return null;
 }
-export const actNames={pick:'Place on the axis',press:'Distance from the upper edge',sink:'Depth under water',blade:'Angle of the blade',flow:'Direction'};
+export const actNames={back:'Pressure outside',swirl:'Swirl of the water',pick:'Place on the axis',press:'Distance from the upper edge',sink:'Depth under water',blade:'Angle of the blade',flow:'Direction'};

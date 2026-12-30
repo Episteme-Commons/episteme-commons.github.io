@@ -1,0 +1,57 @@
+---
+minutes: 65
+goals:
+  - Calculate friction losses with the friction factor.
+  - Add the losses of fittings.
+  - Join pipes in series and side by side.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Friction along the pipe
+
+<Math tex={String.raw`h_f=f\,\frac Ld\,\frac{V^2}{2g}`} display={true}/>
+
+- **Laminar:** f = 64/Re. The wall may be rough or smooth.
+- **Turbulent, smooth:** f falls slowly with Re.
+- **Fully rough:** f depends only on ε/d.
+
+This is the Moody chart. Typical values lie between 0.01 and 0.05.
+
+**Example 1.** f = 0.02, L = 100 m, d = 50 mm, V = 2 m/s: h = 0.02 × 2000 × 0.204 = **8.2 m**.
+
+<Ask id="E05-09.q32" />
+
+With a fixed flow: h ~ f·L·Q²/d⁵. The diameter counts with its fifth power.
+
+### Bends, valves, inlets
+
+<Math tex={String.raw`h=K\,\frac{V^2}{2g}`} display={true}/>
+
+| Part | K |
+| --- | --- |
+| sharp inlet | 0.5 |
+| rounded inlet | 0.03 |
+| outlet into a tank | 1 |
+| 90° bend | 0.2 to 1 |
+| open gate valve | 0.2 |
+| open globe valve | up to 10 |
+
+**Sudden widening:** h = (V₁ − V₂)²/(2g). The outlet into a tank is the case V₂ = 0.
+
+<Ask id="E05-09.q33" />
+
+**Example 2.** The same loss as a valve with K = 4 comes from L = K·d/f = 4 × 0.05/0.02 = **10 m** of pipe.
+
+### Two ways to join pipes
+
+**In series:** the same flow, and the heads add up. **Side by side:** the same head, and the flows add up.
+
+### Pump and pipe
+
+The pipe needs H = z + K·Q². The pump gives less head when more flows. They meet at one point.
+
+<Diagram draw="plot" args={{f:'37-0.02*x*x / 10+0.01*x*x',names:'pump / pipe',xmax:'60',ymax:'50',xl:'flow in l/s',yl:'head in m'}} />
+
+<Ask id="E05-09.q31" />

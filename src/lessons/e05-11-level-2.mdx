@@ -1,0 +1,57 @@
+---
+minutes: 65
+goals:
+  - Find Mach number and stagnation values.
+  - Say how the area changes the speed below and above Mach 1.
+  - Decide if a nozzle is choked, and find its flow.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The Mach number
+
+M = V/c with c = √(γRT). In air at 20 °C, c = 343 m/s, at −50 °C only 300 m/s.
+
+News of a pressure change runs with c. Above M = 1, the fluid ahead gets no warning. Behind the body, the sound fills a cone with sin μ = 1/M.
+
+<Ask id="E05-11.q33" />
+
+### Stopping the flow
+
+Bring a gas to rest without loss. Its values are then the stagnation values, with index 0. For air:
+
+<Math tex={String.raw`\frac{T_0}{T}=1+0.2M^2,\qquad \frac{p_0}{p}=\left(\frac{T_0}{T}\right)^{3.5}`} display={true}/>
+
+A tank with gas at rest has T₀ and p₀. **Example 1.** T = 250 K and M = 1.5: T₀ = 250 × 1.45 = **363 K**.
+
+From the energy balance: V = √(2c_p(T₀ − T)).
+
+### Narrow or wide?
+
+<Math tex={String.raw`\frac{dA}{A}=(M^2-1)\,\frac{dV}{V}`} display={true}/>
+
+| | channel gets narrower | channel gets wider |
+| --- | --- | --- |
+| M < 1 | faster | slower |
+| M > 1 | slower | faster |
+
+**Why?** Above M = 1, the density falls faster than the speed grows. M = 1 is possible only in the narrowest place.
+
+<Ask id="E05-11.q32" />
+
+### Choking
+
+Lower the pressure outside. The flow grows until the throat has M = 1. Then p*/p₀ = 0.528 for air.
+
+<Diagram draw="nozzle" args={{pb:'0.528'}} />
+
+<Ask id="E05-11.q31" />
+
+A lower pressure outside changes nothing more. For air in SI units:
+
+<Math tex={String.raw`\dot m=0.0404\,\frac{p_0A}{\sqrt{T_0}}`} display={true}/>
+
+**Example 2.** 500 kPa, 300 K, 1 cm²: ṁ = 0.0404 × 500000 × 0.0001/17.3 = **0.117 kg/s**.
+
+Always use absolute pressures.
