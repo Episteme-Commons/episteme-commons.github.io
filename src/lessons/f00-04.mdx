@@ -1,0 +1,71 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why make a model at all?
+
+The real world is too rich. A falling stone has a colour, a smell, a history. For the question "when does it land?", you need none of this.
+
+A **model** is a simple description that answers **one question**.
+
+<Ask id="F00-04.q01" />
+
+So start with the question. Then ask of each effect: does it change my answer?
+
+<Ask id="F00-04.q02" />
+
+A model can be a drawing, an equation, a computer program or a small copy. The same thing can have many models. The moon is a point for its path, a ball for its light, and a landscape for a landing.
+
+### What do you assume?
+
+Each thing that you leave out is an **assumption**. Write it down.
+
+Example: a stone falls from the height h.
+
+| Assumption | Good for | Bad for |
+| --- | --- | --- |
+| no air | a stone from 2 m | a feather, a parachute |
+| g stays the same | a tower | a rocket |
+| the stone is a point | the time of the fall | the way it turns |
+
+<Math tex={String.raw`t=\sqrt{\frac{2h}{g}}`} display={true}/>
+
+The table is the **range of validity**. Outside it, the formula still gives numbers. But they mean nothing.
+
+<Ask id="F00-04.q03" />
+
+<Explore id="F00-04" />
+
+### Can the claim fail?
+
+Karl Popper asked: what makes a claim scientific? His answer: it must be possible to show that it is **wrong**. Such a claim is **falsifiable**.
+
+<Ask id="F00-04.q04" />
+
+- "This beam bends by 3 mm" forbids 5 mm. You can test it.
+- "This beam behaves in its own way" forbids nothing. It is empty.
+
+There is a difference between yes and no:
+
+- **Many good results do not prove a law.** The next one can fail.
+- **One good counterexample is enough against "always".**
+
+<Ask id="F00-04.q05" />
+
+But be careful with "one is enough". A test never checks the model alone. It also checks the sensor, the units and the assumptions. So first repeat the measurement. Then look at the assumptions. Only then change the model.
+
+### Worked engineering example
+
+You want to know how far a heavy ball flies if it is thrown with 10 m/s at 45°.
+
+1. **Question:** the distance, to about 5%.
+2. **Assume:** no air, flat ground, the ball is a point.
+3. **Model:** distance = v²/g = 100/9.81 = **10.2 m**.
+4. **Prediction, written before the test:** between 9.7 and 10.7 m.
+5. **Test:** 10.0 m. The model holds.
+6. **Now a table tennis ball:** the model again says 10.2 m. It lands at about 5 m. The model fails here.
+7. **Why?** The ball is light, so the air matters. The assumption "no air" was wrong, and not Newton's law.
+
+This is how models get better: a clear prediction, an honest test, and a look at the assumptions.
+
+For more, read the entry on [Karl Popper](https://plato.stanford.edu/entries/popper/) in the Stanford Encyclopedia of Philosophy.

@@ -8,9 +8,9 @@ class PilotTests(unittest.TestCase):
         self.lessons=self.manifest["lessons"]
     def test_complete_pilot_frozen(self):
         totals=validate(self.registry,self.atlas,self.manifest)
-        self.assertEqual((totals["core_slots"],totals["concepts"],totals["relationships"],totals["outcomes"]),(135,460,695,333))
+        self.assertEqual((totals["core_slots"],totals["concepts"],totals["relationships"],totals["outcomes"]),(135,473,712,342))
         self.assertEqual([x["id"] for x in self.lessons if x["authoring_type"]=="C"],["F00-03"])
-        self.assertEqual(len(self.lessons),111)
+        self.assertEqual(len(self.lessons),114)
         for l in self.lessons:
             self.assertEqual(l["stage"],"authored")
             self.assertEqual(l["review"]["scientific_status"],"source-checked")

@@ -1,0 +1,80 @@
+---
+minutes: 60
+goals:
+  - Write models of a spring and damper, a gear and a motor.
+  - Work with two stores, unknown processes and swings that die out.
+  - Replace bent curves by lines at the working point.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Mass, spring and damper
+
+Cut the mass free. Newton's law gives
+
+<Math tex={String.raw`m\,\ddot x+c\,\dot x+k\,x=F(t)`} display={true}/>
+
+Two numbers tell nearly all:
+
+<Math tex={String.raw`\omega_n=\sqrt{\frac{k}{m}},\qquad \zeta=\frac{c}{2\sqrt{k\,m}}`} display={true}/>
+
+- ζ below 1: it swings, and the swing dies out.
+- ζ = 1: as fast as possible without a swing.
+- ζ above 1: it creeps.
+
+<Diagram draw="spring" args={{m:'5',k:'500',c:'20',F:'50',show:'1'}} caption="m = 5 kg, k = 500 N/m, c = 20 N·s/m." />
+
+**Example 1.** For this figure: ω<sub>n</sub> = √100 = **10 rad/s**. ζ = 20/(2 × √2500) = **0.2**. At rest, x = 50/500 = 0.1 m.
+
+<Ask id="C09-02.q46" />
+
+**From two peaks.** If one peak is x₁ and the next one x₂, then δ = ln(x₁/x₂) and ζ = δ/√(4π² + δ²). For small damping, ζ ≈ δ/(2π).
+
+### A motor with a gear
+
+A motor turns its electricity into motion and makes a voltage of its own, K·ω, against the source:
+
+<Math tex={String.raw`U=R\,i+K\,\omega,\qquad J\,\dot\omega=K\,i-T_L`} display={true}/>
+
+Put i from the first into the second equation. You get a first-order system with
+
+<Math tex={String.raw`\omega_\text{end}=\frac{U}{K}-\frac{R\,T_L}{K^2},\qquad \tau=\frac{J\,R}{K^2}`} display={true}/>
+
+So the motor brakes itself. This is feedback that is already built in.
+
+**A gear** that makes the load n times slower divides its inertia by **n²**. Once for the torque, once for the speed.
+
+**Example 2.** Load 2 kg·m², n = 20: the motor feels 2/400 = **0.005 kg·m²**.
+
+### Two stores in a row
+
+The second tank gets what the first one lets out. With equal time constants, its level is
+
+<Math tex={String.raw`\frac{h_2(t)}{h_{2,\infty}}=1-\left(1+\frac t\tau\right)e^{-t/\tau}`} display={true}/>
+
+It starts **flat**. From the outside, this looks like a delay. Many stores in a row look nearly like a pure delay.
+
+### Unknown process: ask it
+
+Give a step and look. If p% are done after the time t, a first-order process has τ = t/ln(100/(100 − p)). Do this for two points. If you get two different values of τ, the process is not first order.
+
+### A line for a bent curve
+
+Near the working point, use the slope. A real outflow is q = b·√h. Its slope is b/(2√h) = q/(2h). So
+
+<Math tex={String.raw`R=\frac{2h}{q}`} display={true}/>
+
+This is **twice** the simple ratio h/q.
+
+**Example 3.** A = 1.5 m², q = 0.03 m³/s at h = 2 m. R = 4/0.03 = 133 s/m², τ = **200 s**.
+
+<Ask id="C09-02.q47" />
+
+| Bent law | Slope at the working point |
+| --- | --- |
+| drag b·v² | 2b·v |
+| radiation σT⁴ | 4σT³ |
+| outflow b·√h | b/(2√h) |
+
+**Limits are not linear.** A heater of 3 kW stays at 3 kW, even if the controller asks for 20 kW. For large steps, the energy decides, not the time constant.

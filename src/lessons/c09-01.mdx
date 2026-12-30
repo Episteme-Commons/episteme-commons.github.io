@@ -1,0 +1,79 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### You already do it
+
+You ride a bicycle. You look at the road, you see that you drift to the left, and you turn a little to the right. Look, compare, act. Again and again.
+
+<Ask id="C09-01.q01" />
+
+This is **feedback**: the result comes back and decides the next step. Machines do the same.
+
+### The parts of a loop
+
+<Diagram draw="circuit" args={{r:'r',c:'C',p:'P',d:'wind',h:'1',names:'controller / process / sensor'}} caption="A loop. The output y goes back through the sensor and is taken away from the goal r." />
+
+| Name | Cruise control of a car |
+| --- | --- |
+| goal (reference) r | the speed you set |
+| output y | the real speed |
+| error e = r − y | how much is missing |
+| controller C | the computer |
+| actuator | the motor |
+| process P | the car |
+| sensor | the speed sensor on the wheel |
+| disturbance d | wind, hills |
+
+<Ask id="C09-01.q02" />
+
+<Ask id="C09-01.q03" />
+
+### How strong is the correction?
+
+The simplest controller multiplies the error by a number, the **gain** K:
+
+<Math tex={String.raw`u=K\cdot e`} display={true}/>
+
+This is **proportional control**. A large error gives a strong push, a small error a weak one.
+
+<Ask id="C09-01.q04" />
+
+If a steady push is needed, for example against the wind, some error must stay. With zero error, the controller would send zero.
+
+<Explore id="C09-01" />
+
+### Open or closed?
+
+An **open loop** follows a plan and does not look. A **closed loop** looks and corrects.
+
+<Ask id="C09-01.q05" />
+
+| | Open loop | Closed loop |
+| --- | --- | --- |
+| Needs a sensor | no | yes |
+| Works against wind and wear | no | yes |
+| Can start to swing | no | yes |
+| Good for | simple, exact, undisturbed tasks | everything that changes |
+
+Why can a loop swing? The answer often comes late. Think of a shower with a long pipe: you turn too much, wait, and turn back too much.
+
+**Feedforward** is the third way. You see a disturbance coming and act before it arrives. A good system uses both: feedforward for what you know, feedback for the rest.
+
+### Worked engineering example
+
+An oven should have 200 °C. At this temperature it loses 800 W. Compare two controllers.
+
+**Open loop:** someone set the heater to 800 W. It works. Then the door seal gets old, and the oven loses more heat. The temperature falls, and nobody notices.
+
+**Closed loop:** the controller gives 100 W per degree of error.
+
+1. The oven needs about 800 W.
+2. 100 × e = 800, so e = **8 °C**. The oven stands at 192 °C.
+3. The seal gets old, and now it needs 1000 W. Then e = 10 °C, so 190 °C. Only 2 °C are lost.
+4. With 400 W per degree, the error is only 2 °C and then 2.5 °C.
+
+So a large gain makes the error small. Why not take a huge one? Because the sensor is slow, and the loop starts to swing. The next lessons show how much is too much.
+
+For more, read chapter 1 of [Feedback Systems by Åström and Murray](https://people.duke.edu/~hpgavin/SystemID/References/Astrom-Feedback-2006.pdf).

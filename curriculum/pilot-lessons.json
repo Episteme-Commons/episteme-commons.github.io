@@ -556,6 +556,188 @@
       }
     },
     {
+      "id": "F00-04",
+      "title": "Models, assumptions and falsifiability",
+      "prerequisites": [
+        "F00-01",
+        "F00-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 210,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "science.model",
+        "science.assumption",
+        "science.validity-range",
+        "science.falsifiability"
+      ],
+      "revisited_concepts": [
+        "science.hypothesis",
+        "science.prediction"
+      ],
+      "source_ids": [
+        "astrom-murray",
+        "sep-popper",
+        "science-methods",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "F00-04.model",
+          "action": "Choose a simple model for a question.",
+          "level": "apply",
+          "evidence_task": "Choose and use a model for one trip.",
+          "concept_ids": [
+            "science.model"
+          ]
+        },
+        {
+          "id": "F00-04.assume",
+          "action": "Name assumptions and the range of a model.",
+          "level": "apply",
+          "evidence_task": "List assumptions and find where they fail.",
+          "concept_ids": [
+            "science.assumption",
+            "science.validity-range"
+          ]
+        },
+        {
+          "id": "F00-04.test",
+          "action": "Judge if a claim can be tested and what a test shows.",
+          "level": "explain",
+          "evidence_task": "Rewrite one empty claim and judge one result.",
+          "concept_ids": [
+            "science.falsifiability"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Stanford Encyclopedia of Philosophy, entry on Popper; Feedback Systems, §2.1 on models; original examples and exercises; see docs/CONTROL_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "A map is wrong in many ways. Why do you trust it?",
+        "explanation_ref": "src/lessons/f00-04.mdx",
+        "visual_model": "Interactive fall of a light ball, with and without air.",
+        "equations_and_assumptions": "Relative error = (model − measured)/measured. A claim says something only if it forbids something.",
+        "worked_example": "A ball thrown at 10 m/s: the model gives 10.2 m, and the test gives 10.0 m.",
+        "exercises": [
+          {
+            "id": "f00-04.exercise.1",
+            "prompt": "You want to know how long a trip of 240 km takes. Make the simplest model. Name three things that it leaves out, and say which one matters most.",
+            "hints": [
+              "Use one average speed.",
+              "Think of breaks and traffic."
+            ],
+            "solution": "With 80 km/h: 3 h. Left out: breaks, traffic, speed limits. A break of 30 min changes the answer by 17%, so it matters most. Mastery: a number, three assumptions, and a reason for the largest one.",
+            "outcome_ids": [
+              "F00-04.model"
+            ]
+          },
+          {
+            "id": "f00-04.exercise.2",
+            "prompt": "A spring gets longer by 5 mm for each 10 N. It was tested up to 60 N. What does the model say about 40 N and about 200 N? What do you write next to the result?",
+            "hints": [
+              "0.5 mm per newton.",
+              "Compare with 60 N."
+            ],
+            "solution": "40 N: 20 mm, inside the tested range. 200 N: the formula gives 100 mm, but this is far outside. Write: \"valid up to 60 N, not tested above\". Mastery: both numbers and the limit.",
+            "outcome_ids": [
+              "F00-04.assume"
+            ]
+          },
+          {
+            "id": "f00-04.exercise.3",
+            "prompt": "A friend says: \"This oil makes your engine feel better.\" Turn it into a claim that can fail. Which result would count against it?",
+            "hints": [
+              "What can you measure?",
+              "Give a number and a condition."
+            ],
+            "solution": "For example: \"With this oil, the car needs at least 2% less fuel on the same 100 km.\" If ten runs with and without it show less than 2%, the claim has failed. Mastery: a number, a fair comparison, and the result that would speak against it.",
+            "outcome_ids": [
+              "F00-04.test"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "f00-04.recall.1",
+            "prompt": "What is a model?",
+            "answer": "A simple description that answers a question.",
+            "outcome_ids": [
+              "F00-04.model"
+            ]
+          },
+          {
+            "id": "f00-04.recall.2",
+            "prompt": "How do you choose between two models that fit equally well?",
+            "answer": "Take the simpler one first.",
+            "outcome_ids": [
+              "F00-04.model"
+            ]
+          },
+          {
+            "id": "f00-04.recall.3",
+            "prompt": "What does the range of validity say?",
+            "answer": "Where the assumptions hold and the model was tested.",
+            "outcome_ids": [
+              "F00-04.assume"
+            ]
+          },
+          {
+            "id": "f00-04.recall.4",
+            "prompt": "What does \"falsifiable\" mean?",
+            "answer": "Some possible result would show that the claim is wrong.",
+            "outcome_ids": [
+              "F00-04.test"
+            ]
+          },
+          {
+            "id": "f00-04.recall.5",
+            "prompt": "Why does a failed test not always kill the model?",
+            "answer": "The sensor or an assumption can be wrong, too.",
+            "outcome_ids": [
+              "F00-04.test"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why \"it explains everything\" is a weakness of a theory. Mastery: what a claim forbids, one example of a risky prediction, and why passing a test is no proof.",
+        "limitations": "Simple examples. Statistical tests are taught in M04-08.",
+        "connection_ids": [
+          "edge.696",
+          "edge.697",
+          "edge.698",
+          "edge.699",
+          "edge.700",
+          "edge.701",
+          "edge.712"
+        ]
+      }
+    },
+    {
       "id": "M01-01",
       "title": "Numbers and quantities",
       "prerequisites": [
@@ -20605,6 +20787,375 @@
           "edge.693",
           "edge.694",
           "edge.695"
+        ]
+      }
+    },
+    {
+      "id": "C09-01",
+      "title": "Systems, signals and feedback",
+      "prerequisites": [
+        "M01-02",
+        "F00-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 230,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "control.system",
+        "control.feedback",
+        "control.error",
+        "control.open-loop",
+        "control.disturbance"
+      ],
+      "revisited_concepts": [
+        "function.input",
+        "science.model"
+      ],
+      "source_ids": [
+        "astrom-murray",
+        "wellington-loops",
+        "algebra-functions",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "C09-01.parts",
+          "action": "Name the parts and signals of a control loop.",
+          "level": "explain",
+          "evidence_task": "Draw the loop of one everyday machine.",
+          "concept_ids": [
+            "control.system",
+            "control.feedback"
+          ]
+        },
+        {
+          "id": "C09-01.loop",
+          "action": "Find the error and the output of a simple loop.",
+          "level": "apply",
+          "evidence_task": "Find the error that stays in one loop.",
+          "concept_ids": [
+            "control.error",
+            "control.disturbance"
+          ]
+        },
+        {
+          "id": "C09-01.choose",
+          "action": "Choose between open loop, feedback and feedforward.",
+          "level": "explain",
+          "evidence_task": "Choose the kind of control for three tasks.",
+          "concept_ids": [
+            "control.open-loop"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Feedback Systems, §1.1 to §1.5; XMUT315, Lecture 1b; original examples and exercises; see docs/CONTROL_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How does a car hold its speed on a hill?",
+        "explanation_ref": "src/lessons/c09-01.mdx",
+        "visual_model": "Interactive shower whose warm water comes late.",
+        "equations_and_assumptions": "Error e = r − y. Proportional control: u = K·e.",
+        "worked_example": "An oven needs 800 W, the controller gives 100 W per degree: 8 °C of error stay.",
+        "exercises": [
+          {
+            "id": "c09-01.exercise.1",
+            "prompt": "Draw the loop for a refrigerator. Name goal, output, error, sensor, actuator, process and one disturbance.",
+            "hints": [
+              "What does it measure?",
+              "What does it switch?"
+            ],
+            "solution": "Goal: 5 °C. Output: the real temperature inside. Error: goal minus real value. Sensor: thermometer. Actuator: the compressor. Process: the inside with the food. Disturbance: the open door. Mastery: all seven names, and the arrow back from the output.",
+            "outcome_ids": [
+              "C09-01.parts"
+            ]
+          },
+          {
+            "id": "c09-01.exercise.2",
+            "prompt": "A heater must give 600 W to hold the room. The controller gives 200 W for each degree of error. The goal is 21 °C. Which temperature do you get? What happens when it needs 900 W?",
+            "hints": [
+              "200 × e = 600.",
+              "Then use 900 W."
+            ],
+            "solution": "e = 3 °C, so 18 °C. With 900 W: e = 4.5 °C, so 16.5 °C. The room gets colder, because a larger push needs a larger error. Mastery: both temperatures and the reason.",
+            "outcome_ids": [
+              "C09-01.loop"
+            ]
+          },
+          {
+            "id": "c09-01.exercise.3",
+            "prompt": "Choose open loop, feedback or feedforward: a washing machine that runs a fixed programme, a drone in wind, and a heater that starts because the weather report says frost.",
+            "hints": [
+              "Who looks at the result?",
+              "Who acts early?"
+            ],
+            "solution": "Washing machine: open loop. Drone: feedback, since gusts are not known before. Heater: feedforward. Mastery: three right choices, each with one reason.",
+            "outcome_ids": [
+              "C09-01.choose"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "c09-01.recall.1",
+            "prompt": "What is the error in a loop?",
+            "answer": "The wanted value minus the measured value.",
+            "outcome_ids": [
+              "C09-01.loop"
+            ]
+          },
+          {
+            "id": "c09-01.recall.2",
+            "prompt": "What does an actuator do?",
+            "answer": "It turns the control signal into an action.",
+            "outcome_ids": [
+              "C09-01.parts"
+            ]
+          },
+          {
+            "id": "c09-01.recall.3",
+            "prompt": "Why does an error stay with proportional control?",
+            "answer": "A steady push needs a steady error.",
+            "outcome_ids": [
+              "C09-01.loop"
+            ]
+          },
+          {
+            "id": "c09-01.recall.4",
+            "prompt": "What can feedback do that a plan cannot?",
+            "answer": "It can correct things that nobody planned for.",
+            "outcome_ids": [
+              "C09-01.choose"
+            ]
+          },
+          {
+            "id": "c09-01.recall.5",
+            "prompt": "Why can a loop start to swing?",
+            "answer": "The answer comes late, so the correction is too large.",
+            "outcome_ids": [
+              "C09-01.choose"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain cruise control to a friend. Mastery: the goal, the sensor, the error, what a hill does, and why too strong a correction is bad.",
+        "limitations": "Static gains, one input and one output.",
+        "connection_ids": [
+          "edge.701",
+          "edge.702",
+          "edge.703",
+          "edge.704",
+          "edge.705",
+          "edge.706",
+          "edge.707"
+        ]
+      }
+    },
+    {
+      "id": "C09-02",
+      "title": "Physical modelling and dynamic balances",
+      "prerequisites": [
+        "C09-01",
+        "M03-08",
+        "E04-06"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 235,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "model.balance",
+        "model.steady-state",
+        "model.time-constant",
+        "model.linearity"
+      ],
+      "revisited_concepts": [
+        "control.system",
+        "ode.equation",
+        "ode.initial-value",
+        "flow.energy-balance"
+      ],
+      "source_ids": [
+        "kansas-modeling",
+        "astrom-murray",
+        "calculus-ode",
+        "thermo-steady-flow",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "C09-02.balance",
+          "action": "Write the balance of a store.",
+          "level": "apply",
+          "evidence_task": "Write and use the balance of one tank and one car.",
+          "concept_ids": [
+            "model.balance"
+          ]
+        },
+        {
+          "id": "C09-02.steady",
+          "action": "Find the steady state and the time constant.",
+          "level": "apply",
+          "evidence_task": "Find the final level and the time constant of one tank.",
+          "concept_ids": [
+            "model.steady-state",
+            "model.time-constant"
+          ]
+        },
+        {
+          "id": "C09-02.limits",
+          "action": "Say where a simple model stops being right.",
+          "level": "explain",
+          "evidence_task": "Name two limits of one model.",
+          "concept_ids": [
+            "model.linearity"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Control Systems (University of Kansas), chapter 3; Feedback Systems, §2.1; original examples and exercises; see docs/CONTROL_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "You open the tap of a bath with an open drain. Where does the water stop?",
+        "explanation_ref": "src/lessons/c09-02.mdx",
+        "visual_model": "Interactive level of a tank with a changing floor.",
+        "equations_and_assumptions": "Change of what is stored = in − out. For a tank: A·(change of h) = q − h/R, τ = A·R.",
+        "worked_example": "A tank with A = 2 m², R = 50 s/m² and q = 0.03 m³/s: 1.5 m, τ = 100 s.",
+        "exercises": [
+          {
+            "id": "c09-02.exercise.1",
+            "prompt": "A tank has a floor of 3 m². 0.06 m³/s come in, and 0.024 m³/s go out. How fast does the level rise? How long does it need for 0.6 m, if both flows stay the same?",
+            "hints": [
+              "Take in minus out.",
+              "Divide by the floor."
+            ],
+            "solution": "0.036/3 = 0.012 m/s, so 12 mm/s. 0.6/0.012 = 50 s. Mastery: the difference, the floor, and the time.",
+            "outcome_ids": [
+              "C09-02.balance"
+            ]
+          },
+          {
+            "id": "c09-02.exercise.2",
+            "prompt": "A room loses 150 W for each degree of difference to the outside. The heater gives 1800 W, and outside it is 5 °C. The room stores 600 kJ per degree. Find the final temperature and the time constant.",
+            "hints": [
+              "In = out.",
+              "τ = store/loss."
+            ],
+            "solution": "1800/150 = 12 °C above outside, so 17 °C. τ = 600 000/150 = 4000 s, about 67 min. Mastery: both results with units, and the remark that τ does not depend on the heater.",
+            "outcome_ids": [
+              "C09-02.steady"
+            ]
+          },
+          {
+            "id": "c09-02.exercise.3",
+            "prompt": "A car model says: final speed = push/50 (in m/s, push in N). It was tested up to 20 m/s. What does it say for 1000 N and for 5000 N? Which answer do you trust, and why?",
+            "hints": [
+              "Divide by 50.",
+              "Think of the air at high speed."
+            ],
+            "solution": "20 m/s and 100 m/s. Only the first one lies in the tested range. The push of the air grows with the square of the speed, so the second one is far too high. Mastery: both numbers and the reason.",
+            "outcome_ids": [
+              "C09-02.limits"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "c09-02.recall.1",
+            "prompt": "What is the first question for a new system?",
+            "answer": "What is stored?",
+            "outcome_ids": [
+              "C09-02.balance"
+            ]
+          },
+          {
+            "id": "c09-02.recall.2",
+            "prompt": "What does \"steady state\" mean?",
+            "answer": "In is equal to out, so nothing changes.",
+            "outcome_ids": [
+              "C09-02.steady"
+            ]
+          },
+          {
+            "id": "c09-02.recall.3",
+            "prompt": "How much of the change is done after one time constant?",
+            "answer": "63%.",
+            "outcome_ids": [
+              "C09-02.steady"
+            ]
+          },
+          {
+            "id": "c09-02.recall.4",
+            "prompt": "What does a spring answer to, and what does a damper answer to?",
+            "answer": "The spring answers to the place, the damper to the speed.",
+            "outcome_ids": [
+              "C09-02.balance"
+            ]
+          },
+          {
+            "id": "c09-02.recall.5",
+            "prompt": "Why is a straight-line model good near one point only?",
+            "answer": "Real curves bend. Near one point, the line is close to the curve.",
+            "outcome_ids": [
+              "C09-02.limits"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a kettle with twice the water heats more slowly but needs the same power to stay hot. Mastery: store, in, out, steady state, and time constant.",
+        "limitations": "One store, constant inputs, linear losses.",
+        "connection_ids": [
+          "edge.707",
+          "edge.708",
+          "edge.709",
+          "edge.710",
+          "edge.711",
+          "edge.712"
         ]
       }
     }

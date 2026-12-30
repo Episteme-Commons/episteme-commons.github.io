@@ -1,0 +1,74 @@
+---
+minutes: 55
+goals:
+  - Find numbers from curves and read residuals.
+  - Find how input errors and assumptions change the result.
+  - Plan a test that can decide between two models.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Make the curve a line
+
+A straight line is easy to judge by eye. So choose the axes that make your model a line.
+
+| Model | Draw | Slope |
+| --- | --- | --- |
+| T = 2π√(L/g) | T² against L | 4π²/g |
+| y = a·xⁿ | ln y against ln x | n |
+| y = a·e<sup>−t/τ</sup> | ln y against t | −1/τ |
+
+<Ask id="F00-04.q46" />
+
+### Read the residuals
+
+A **residual** is measured minus model. Draw them against x.
+
+- They jump without order: the model is good.
+- They make a bow or a wave: the model has the wrong form.
+- They get larger to the right: the scatter grows, so give these points less weight.
+
+Is their size right? Divide each by its σ, square, and add. For a good model:
+
+<Math tex={String.raw`\frac{\chi^2}{n-k}\approx 1`} display={true}/>
+
+n is the number of points, and k is the number of fitted numbers.
+
+**Example 1.** Four points, σ = 0.1, residuals 0.1, −0.1, 0.2, 0.0, and two fitted numbers: (1 + 1 + 4 + 0)/2 = **3**. This is a bit large. Look for a pattern.
+
+### Which input matters most?
+
+For a product of powers, y = x<sup>p</sup>·z<sup>q</sup>, the relative errors are multiplied by the powers:
+
+<Math tex={String.raw`\left(\frac{\delta y}{y}\right)^2=\left(p\,\frac{\delta x}{x}\right)^2+\left(q\,\frac{\delta z}{z}\right)^2`} display={true}/>
+
+<Ask id="F00-04.q47" />
+
+**Example 2.** The flow in a thin pipe goes with d⁴/L. d is known to 2%, L to 1%. The error is √(8² + 1²) = **8.1%**. It is nearly all from the diameter.
+
+### Straight lines for bent curves
+
+Near a point x₀, replace the curve by its tangent: f(x) ≈ f(x₀) + f′(x₀)(x − x₀). The error grows with the **square** of the distance.
+
+<Diagram draw="plot" args={{f:'sqrt(x) / 0.5+0.5*x',names:'√h / line',xmax:'4',ymax:'2.6',xl:'level h in m',yl:'outflow',mark:'1 1 here'}} caption="Linear near h = 1 m. At 1.5 m the error is 2%, at 4 m it is 25%." />
+
+**Check after the calculation.** You assumed Re below 1 and used Stokes' law. Now calculate Re with your result. If it is 40, the result is worthless, although each step was right.
+
+### A test that can decide
+
+Two models differ by Δ. One measurement scatters with σ. The mean of n scatters with σ/√n. For a clear decision, ask for Δ = 3σ/√n:
+
+<Math tex={String.raw`n=\left(\frac{3\sigma}{\Delta}\right)^2`} display={true}/>
+
+**Example 3.** Δ = 0.2, σ = 0.3: n = 4.5² = 20.25, so 21 measurements.
+
+### Evidence as a ratio
+
+How strong does a result speak for A and against B? Divide its chance in A by its chance in B. If A gives 0.6 and B gives 0.1, the ratio is 6. From 50:50 you go to 6:1, which is 86%.
+
+So a result helps A most if B did **not** expect it.
+
+### If the test says no
+
+A beam bends 20% too much. Before you blame the theory, list the helpers: E from a table, the load cell, stiff supports, small angles. Check the weakest helper first, with a case where you know the answer.

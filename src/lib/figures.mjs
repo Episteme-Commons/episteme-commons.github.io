@@ -1016,6 +1016,30 @@ function spareParts(n){
  return {svg,label:'Two bars: a system that needs all pumps, and one that needs only one pump.',rows:[['All must work',num(row*100,1)+' %'],['One is enough',num(side*100,3)+' %']],text:n===1?'One pump: both systems are the same.':n<5?'The same pumps, but the row gets worse and the reserve gets better.':'On paper, more reserves look perfect. A shared cable or a shared mistake still stops them all.'};
 }
 
+function lightBall(h){
+ // A table tennis ball: its largest speed in air is about 8.6 m/s.
+ const g=9.81,w=8.6,free=Math.sqrt(2*h/g),real=w/g*Math.acosh(Math.exp(g*h/w/w)),miss=100*(real-free)/real,X=t=>62+t*195,Y=y=>206-y/h*160,P=[],Q=[];
+ for(let i=0;i<=40;i++){const a=free*i/40,b=real*i/40;P.push([X(a),Y(h-g*a*a/2)]);Q.push([X(b),Y(h-w*w/g*Math.log(Math.cosh(g*b/w)))])}
+ let svg=line(62,206,440,206,'var(--ink)',3)+line(62,30,62,206,'var(--ink)',3)+`<path d="${path([...P,...Q.reverse()])}Z" fill="var(--warm)" fill-opacity=".25"/>`+`<path d="${path(P)}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="9 5"/><path d="${path(Q)}" fill="none" stroke="var(--warm)" stroke-width="5"/>`;
+ for(const t of [0,.5,1,1.5])svg+=line(X(t),200,X(t),212,'var(--ink)',2)+text(X(t),230,String(t));svg+=text(440,230,'time in s','end')+text(54,50,num(h,0)+' m','end')+text(440,56,'solid: with air','end')+text(440,80,'dashed: the model','end');
+ return {svg,label:'Height of a falling table tennis ball over time, with air and in a model without air.',rows:[['Model without air',num(free,2)+' s'],['With air',num(real,2)+' s'],['The model is wrong by',num(miss,0)+' %']],text:miss<5?'The two curves are nearly one. From this height, you may leave out the air.':miss<15?'The curves come apart. For a rough answer, the model is still good.':'The model is far off now. The assumption "no air" does not hold any more.'};
+}
+
+function lateShower(k){
+ const y=[15,15];for(let n=1;n<24;n++)y.push(y[n]+k*(38-y[n-1]));
+ const X=n=>58+n*15.6,Y=v=>214-Math.max(-4,Math.min(72,v))*2.7,top=Math.max(...y),bad=k>1,at=y.findIndex((_,i)=>y.slice(i).every(v=>Math.abs(v-38)<=1)),P=y.map((v,n)=>[X(n),Y(v)]);
+ let svg=line(58,Y(0),440,Y(0),'var(--ink)',3)+line(58,20,58,Y(0),'var(--ink)',3)+line(58,Y(38),440,Y(38),'var(--accent)',3,'stroke-dasharray="8 5"')+`<path d="${path(P)}" fill="none" stroke="var(--warm)" stroke-width="4"/>`+P.map(([x,v])=>`<circle cx="${x.toFixed(1)}" cy="${v.toFixed(1)}" r="4" fill="var(--warm)"/>`).join('');
+ for(const v of [0,20,40,60])svg+=text(50,Y(v)+5,v+'°','end');svg+=text(440,236,'turns of the tap','end')+text(436,Y(38)-10,'goal 38 °C','end');
+ return {svg,label:'Temperature of a shower after each turn of the tap. The warm water comes one turn late.',rows:[['Hottest water',bad?'grows with each swing':num(top,1)+' °C'],['Near the goal after',at<0||bad?'not in 24 turns':at+' turns']],text:bad?'Each correction is larger than the last mistake. The loop is unstable.':k<=.25?'It never gets too hot, but it takes its time.':k<.55?'A little too hot at first, then calm. This is a good choice.':'It gets too hot, then too cold, again and again. The correction is too strong.'};
+}
+
+function wideTank(A){
+ const R=50,q=.03,end=q*R,tau=A*R,X=t=>206+t*.29,Y=h=>204-h*96,P=[];for(let i=0;i<=80;i++){const t=i*10;P.push([X(t),Y(end*(1-Math.exp(-t/tau)))])}
+ const w=26+A*26,h=.95,L=104-w/2;let svg=`<rect x="${L}" y="${Y(h)}" width="${w}" height="${h*96}" fill="var(--accent)" fill-opacity=".35"/><path d="M${L} 40V204H${L+w}V40" fill="none" stroke="var(--ink)" stroke-width="4"/>`+line(104,20,104,Y(h),'var(--accent)',5)+text(104,230,'after τ');
+ svg+=line(206,204,440,204,'var(--ink)',3)+line(206,30,206,204,'var(--ink)',3)+line(206,Y(end),440,Y(end),'var(--muted)',2,'stroke-dasharray="6 5"')+`<path d="${path(P)}" fill="none" stroke="var(--warm)" stroke-width="5"/>`+line(X(tau),Y(end*(1-Math.exp(-1))),X(tau),204,'var(--ink)',2,'stroke-dasharray="4 4"')+`<circle cx="${X(tau).toFixed(1)}" cy="${Y(end*(1-Math.exp(-1))).toFixed(1)}" r="7" fill="var(--warm)"/>`+text(X(tau),226,'τ')+text(440,Y(end)-10,'1.5 m','end')+text(440,226,'time','end');
+ return {svg,label:'A tank with an open hole, and its level over time.',rows:[['Final level',num(end,2)+' m'],['Time constant τ',num(tau,0)+' s'],['Level after 100 s',num(end*(1-Math.exp(-100/tau)),2)+' m']],text:A<=1.5?'A narrow tank fills quickly. The end stands at 1.5 m.':A<4?'More floor, more water to bring in. The end is still 1.5 m.':'A wide tank is slow. But after a long time, it also reaches 1.5 m.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1122,6 +1146,9 @@ export const figures={
  'M04-08':{title:'Find the best line',control:'Slope of the line',min:0,max:2,step:.1,start:.3,unit:'',draw:bestLine},
  'E08-08':{title:'The mean moves away',control:'Distance of the mean from the middle',min:0,max:.4,step:.05,start:.05,unit:'mm',draw:shiftedProcess},
  'E08-10':{title:'How much can you earn?',control:'Profit you want',min:0,max:240,step:10,start:90,unit:'€',draw:bestPlan},
- 'E08-12':{title:'More pumps: better or worse?',control:'Number of pumps, each one works with 80%',min:1,max:6,step:1,start:1,unit:'',draw:spareParts}
+ 'E08-12':{title:'More pumps: better or worse?',control:'Number of pumps, each one works with 80%',min:1,max:6,step:1,start:1,unit:'',draw:spareParts},
+ 'F00-04':{title:'Where does the model fail?',control:'Height of the fall',min:1,max:10,step:1,start:1,unit:'m',draw:lightBall},
+ 'C09-01':{title:'Warm water that comes late',control:'How strongly you correct',min:.1,max:1.1,step:.05,start:.1,unit:'',draw:lateShower},
+ 'C09-02':{title:'A wider tank',control:'Floor of the tank',min:1,max:5,step:.5,start:1,unit:'m²',draw:wideTank}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

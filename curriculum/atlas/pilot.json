@@ -1729,6 +1729,38 @@
       "locator": "§8.1.2.4 Bathtub curve; §8.1.8.2 to §8.1.8.4 series, parallel and r-out-of-n models",
       "url": "https://itl.nist.gov/div898/handbook/toolaids/pff/apr.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "sep-popper",
+      "author": "Stephen Thornton",
+      "title": "Karl Popper, Stanford Encyclopedia of Philosophy",
+      "locator": "§3 and §4, the problem of demarcation and the growth of knowledge",
+      "url": "https://plato.stanford.edu/entries/popper/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "astrom-murray",
+      "author": "K. J. Åström and R. M. Murray",
+      "title": "Feedback Systems, draft of 2006",
+      "locator": "§1.1 to §1.5 feedback, control, properties and simple forms; §2.1 models",
+      "url": "https://people.duke.edu/~hpgavin/SystemID/References/Astrom-Feedback-2006.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "wellington-loops",
+      "author": "Victoria University of Wellington",
+      "title": "XMUT315 Control Systems Engineering",
+      "locator": "Lecture 1b, open-loop and closed-loop systems",
+      "url": "https://ecs.wgtn.ac.nz/foswiki/pub/Courses/XMUT315_2025T1/Lectures/XMUT315-Lecture-1b-Introduction-to-control-system.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "kansas-modeling",
+      "author": "S. Wilson and V. Jardon",
+      "title": "Control Systems, University of Kansas",
+      "locator": "Chapter 3 System Modeling: mechanical, electrical, thermal and fluid systems",
+      "url": "https://opentext.ku.edu/controlsystems/chapter/system-modeling",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -6408,6 +6440,136 @@
       "definition": "The rule that says when a part is checked or replaced.",
       "source_ids": [
         "nist-reliability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.model",
+      "title": "Model",
+      "lesson_id": "F00-04",
+      "definition": "A simple description that answers a question about something real.",
+      "source_ids": [
+        "astrom-murray"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.assumption",
+      "title": "Assumption",
+      "lesson_id": "F00-04",
+      "definition": "Something taken as true so that the model gets simple.",
+      "source_ids": [
+        "astrom-murray"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.validity-range",
+      "title": "Range of validity",
+      "lesson_id": "F00-04",
+      "definition": "The conditions in which a model was tested or can be trusted.",
+      "source_ids": [
+        "astrom-murray"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.falsifiability",
+      "title": "Falsifiability",
+      "lesson_id": "F00-04",
+      "definition": "A claim is falsifiable if a possible result would show that it is wrong.",
+      "source_ids": [
+        "sep-popper"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "control.system",
+      "title": "System and signal",
+      "lesson_id": "C09-01",
+      "definition": "A part of the world with inputs and outputs that change over time.",
+      "source_ids": [
+        "astrom-murray"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "control.feedback",
+      "title": "Feedback",
+      "lesson_id": "C09-01",
+      "definition": "The output is measured and decides the next input.",
+      "source_ids": [
+        "astrom-murray"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "control.error",
+      "title": "Control error",
+      "lesson_id": "C09-01",
+      "definition": "Wanted value minus measured value.",
+      "source_ids": [
+        "astrom-murray"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "control.open-loop",
+      "title": "Open loop",
+      "lesson_id": "C09-01",
+      "definition": "Control that follows a plan and does not look at the result.",
+      "source_ids": [
+        "wellington-loops"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "control.disturbance",
+      "title": "Disturbance",
+      "lesson_id": "C09-01",
+      "definition": "An input that the controller does not choose.",
+      "source_ids": [
+        "astrom-murray"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "model.balance",
+      "title": "Dynamic balance",
+      "lesson_id": "C09-02",
+      "definition": "The change of what is stored is what comes in minus what goes out.",
+      "source_ids": [
+        "kansas-modeling"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "model.steady-state",
+      "title": "Steady state of a system",
+      "lesson_id": "C09-02",
+      "definition": "The state in which nothing changes with time any more.",
+      "source_ids": [
+        "kansas-modeling"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "model.time-constant",
+      "title": "Time constant",
+      "lesson_id": "C09-02",
+      "definition": "The time after which 63% of a first-order change is done.",
+      "source_ids": [
+        "kansas-modeling"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "model.linearity",
+      "title": "Linear model",
+      "lesson_id": "C09-02",
+      "definition": "Double input gives double output, and effects of several inputs add up.",
+      "source_ids": [
+        "kansas-modeling"
       ],
       "scientific_status": "draft"
     }
@@ -14288,6 +14450,193 @@
       "conditions": "Repairable machine.",
       "source_ids": [
         "nist-reliability"
+      ]
+    },
+    {
+      "id": "edge.696",
+      "from": "science.hypothesis",
+      "to": "science.falsifiability",
+      "type": "prerequisite_for",
+      "reason": "A hypothesis must be able to fail a test.",
+      "conditions": "Claims about the world.",
+      "source_ids": [
+        "sep-popper"
+      ]
+    },
+    {
+      "id": "edge.697",
+      "from": "science.prediction",
+      "to": "science.falsifiability",
+      "type": "prerequisite_for",
+      "reason": "A clear prediction says which result would count against the claim.",
+      "conditions": "Written before the test.",
+      "source_ids": [
+        "sep-popper"
+      ]
+    },
+    {
+      "id": "edge.698",
+      "from": "science.model",
+      "to": "science.assumption",
+      "type": "relates_to",
+      "reason": "Leaving something out is an assumption.",
+      "conditions": "Any model.",
+      "source_ids": [
+        "astrom-murray"
+      ]
+    },
+    {
+      "id": "edge.699",
+      "from": "science.assumption",
+      "to": "science.validity-range",
+      "type": "prerequisite_for",
+      "reason": "The assumptions say where the model holds.",
+      "conditions": "Assumptions are written down.",
+      "source_ids": [
+        "astrom-murray"
+      ]
+    },
+    {
+      "id": "edge.700",
+      "from": "science.falsifiability",
+      "to": "science.model",
+      "type": "relates_to",
+      "reason": "A test can show where a model fails.",
+      "conditions": "The test is more exact than the model.",
+      "source_ids": [
+        "sep-popper"
+      ]
+    },
+    {
+      "id": "edge.701",
+      "from": "science.model",
+      "to": "control.system",
+      "type": "prerequisite_for",
+      "reason": "A system in control is a model with inputs and outputs.",
+      "conditions": "Chosen boundary.",
+      "source_ids": [
+        "astrom-murray"
+      ]
+    },
+    {
+      "id": "edge.702",
+      "from": "function.input",
+      "to": "control.system",
+      "type": "prerequisite_for",
+      "reason": "A system turns an input signal into an output signal.",
+      "conditions": "Signals over time.",
+      "source_ids": [
+        "astrom-murray"
+      ]
+    },
+    {
+      "id": "edge.703",
+      "from": "control.system",
+      "to": "control.feedback",
+      "type": "prerequisite_for",
+      "reason": "Feedback connects the output with the input.",
+      "conditions": "A sensor measures the output.",
+      "source_ids": [
+        "astrom-murray"
+      ]
+    },
+    {
+      "id": "edge.704",
+      "from": "control.feedback",
+      "to": "control.error",
+      "type": "prerequisite_for",
+      "reason": "The loop acts on the difference between goal and output.",
+      "conditions": "Same unit for both.",
+      "source_ids": [
+        "astrom-murray"
+      ]
+    },
+    {
+      "id": "edge.705",
+      "from": "control.feedback",
+      "to": "control.open-loop",
+      "type": "distinguishes_from",
+      "reason": "An open loop does not use the output.",
+      "conditions": "Same process.",
+      "source_ids": [
+        "wellington-loops"
+      ]
+    },
+    {
+      "id": "edge.706",
+      "from": "control.disturbance",
+      "to": "control.feedback",
+      "type": "relates_to",
+      "reason": "Feedback works against disturbances that nobody planned.",
+      "conditions": "The sensor sees the effect.",
+      "source_ids": [
+        "astrom-murray"
+      ]
+    },
+    {
+      "id": "edge.707",
+      "from": "control.system",
+      "to": "model.balance",
+      "type": "prerequisite_for",
+      "reason": "The balance describes what the system stores.",
+      "conditions": "Clear boundary.",
+      "source_ids": [
+        "kansas-modeling"
+      ]
+    },
+    {
+      "id": "edge.708",
+      "from": "ode.equation",
+      "to": "model.balance",
+      "type": "prerequisite_for",
+      "reason": "The balance is a differential equation.",
+      "conditions": "Smooth flows.",
+      "source_ids": [
+        "kansas-modeling"
+      ]
+    },
+    {
+      "id": "edge.709",
+      "from": "flow.energy-balance",
+      "to": "model.balance",
+      "type": "relates_to",
+      "reason": "An open system in thermodynamics uses the same rule.",
+      "conditions": "With storage added.",
+      "source_ids": [
+        "kansas-modeling"
+      ]
+    },
+    {
+      "id": "edge.710",
+      "from": "model.balance",
+      "to": "model.steady-state",
+      "type": "prerequisite_for",
+      "reason": "In steady state, in is equal to out.",
+      "conditions": "Constant inputs.",
+      "source_ids": [
+        "kansas-modeling"
+      ]
+    },
+    {
+      "id": "edge.711",
+      "from": "ode.initial-value",
+      "to": "model.time-constant",
+      "type": "prerequisite_for",
+      "reason": "The solution of a linear balance is an exponential curve.",
+      "conditions": "First order, constant input.",
+      "source_ids": [
+        "kansas-modeling"
+      ]
+    },
+    {
+      "id": "edge.712",
+      "from": "model.linearity",
+      "to": "science.validity-range",
+      "type": "relates_to",
+      "reason": "A straight-line model holds near one point.",
+      "conditions": "Small changes.",
+      "source_ids": [
+        "astrom-murray"
       ]
     }
   ]

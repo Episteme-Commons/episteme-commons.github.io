@@ -1,0 +1,76 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### One rule for many systems
+
+Before you control something, you must know how it moves. One simple rule helps nearly always:
+
+<Math tex={String.raw`\text{change of what is stored}=\text{in}-\text{out}`} display={true}/>
+
+<Ask id="C09-02.q01" />
+
+First ask: **what is stored?** Water in a tank, heat in a room, speed in a car. Each store has a level that cannot jump.
+
+| System | Stored | Level | In | Out |
+| --- | --- | --- | --- | --- |
+| tank | water | height | tap | hole |
+| room | heat | temperature | heater | walls |
+| car | momentum | speed | motor | air |
+| battery | charge | voltage | current in | current out |
+
+<Ask id="C09-02.q02" />
+
+### Where does it stop?
+
+A tank has a hole. The higher the water, the more flows out. So the level rises until out = in. This is the **steady state**.
+
+<Ask id="C09-02.q03" />
+
+### How fast does it get there?
+
+At the start, the difference between in and out is large, and the level rises quickly. Near the end, the difference is small, and it creeps.
+
+<Ask id="C09-02.q04" />
+
+After one **time constant** τ, 63% of the way is done. After 3τ, it is 95%.
+
+<Explore id="C09-02" />
+
+A large store or a small hole makes τ long. The final level does not depend on the size of the floor.
+
+### A mass that moves
+
+For mechanical systems, the balance is Newton's law. Cut the body free and draw all forces.
+
+<Diagram draw="spring" args={{m:'2',k:'200',c:'8',F:'20',show:'1'}} caption="The force F pushes to the right. The spring pulls back with k·x, the damper with c·v." />
+
+<Math tex={String.raw`m\cdot a=F-c\,v-k\,x`} display={true}/>
+
+- The **spring** answers to the place x.
+- The **damper** answers to the speed v.
+- The **mass** answers to a change of the speed.
+
+At rest, v = 0 and a = 0. What stays is F = k·x.
+
+### What does the model not know?
+
+<Ask id="C09-02.q05" />
+
+Our tank model says: out = level/R. A real hole gives a flow that grows with the **root** of the level. Near one level, the straight line is a good picture. Far away, it is not.
+
+### Worked engineering example
+
+A tank has a floor of 2 m². Water comes in with 0.03 m³/s. Out flows h/R with R = 50 s/m².
+
+1. **Balance:** 2 × (change of h) = 0.03 − h/50.
+2. **Steady state:** h/50 = 0.03, so h = **1.5 m**.
+3. **Time constant:** τ = A·R = 2 × 50 = **100 s**.
+4. **After 100 s** from empty: 0.63 × 1.5 = 0.95 m.
+5. **After 300 s:** 0.95 × 1.5 = 1.43 m.
+6. **Check:** without inflow, the level falls to zero. That makes sense. With twice the inflow, the level is 3 m, and τ is still 100 s.
+
+Is the tank 2 m high? Then twice the inflow would overflow. The model does not know this, but you do.
+
+For more, read the chapter on [system modeling](https://opentext.ku.edu/controlsystems/chapter/system-modeling) in the open book of the University of Kansas.
