@@ -17,7 +17,7 @@ test('home, pilot reader, and return to last lesson',async({page})=>{
 test('curriculum lists exactly 135 slots and filters without fake pages',async({page})=>{
  await page.goto('/curriculum/');
  await expect(page.locator('[data-lesson]')).toHaveCount(135);
- await expect(page.locator('[data-lesson] a')).toHaveCount(19);
+ await expect(page.locator('[data-lesson] a')).toHaveCount(24);
  await page.getByRole('searchbox').fill('entropy');
  await expect(page.locator('#result-count')).toHaveText('1 lesson');
  await expect(page.getByText('Entropy',{exact:true})).toBeVisible();
@@ -26,7 +26,7 @@ test('curriculum lists exactly 135 slots and filters without fake pages',async({
 });
 test('atlas search and relationship disclosure',async({page})=>{
  await page.goto('/atlas/');
- await expect(page.locator('[data-concept]')).toHaveCount(80);
+ await expect(page.locator('[data-concept]')).toHaveCount(98);
  await page.getByRole('searchbox').fill('dimension.base');
  await expect(page.locator('#atlas-count')).toHaveText('1 concept');
  const card=page.locator('[id="dimension.base"]');

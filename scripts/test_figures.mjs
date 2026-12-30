@@ -41,3 +41,12 @@ test('cubes, ratios, ropes, strips and collected area match independent values',
  [1,2,4,8,16,32,64].forEach((n,i)=>assert.equal(Number(rows('M03-04',i)['Sum of areas']),+(27*(n-1)*n*(2*n-1)/6/n**3).toFixed(3)));
  for(const t of [0,1.5,3,4,6]){let s=0;for(let k=0;k<1000;k++)s+=(6-2*(k+.5)*t/1000)*t/1000;assert.equal(rows('M03-05',t)['Area so far'],String(+Math.abs(s).toFixed(2))+' m')}
 });
+test('shadow, spanner, throw, lift and crate match independent values',()=>{
+ for(const a of [0,60,90,120,180]){const w=5*10*Math.sin((90-a)*Math.PI/180);assert.equal(Number(rows('M02-05',a)['Work over 5 m'].replace(' J','').replace('−','-')),+w.toFixed(1)+0)}
+ // Moment from components: x·Fy with the arm along x.
+ for(const a of [0,30,50,90,140])assert.equal(rows('M02-06',a).Moment,+(.3*100*Math.cos((a-90)*Math.PI/180)).toFixed(1)+' N·m');
+ for(const t of [0,.5,2,3.25,4]){let h=0,v=20;const n=4000;for(let k=0;k<n;k++){const d=t/n;h+=(v-5*d)*d;v-=10*d}const r=rows('P02-01',t),n2=x=>Number(x.split(' ')[0].replace('−','-'));assert.ok(Math.abs(n2(r.Height)-h)<.01);assert.ok(Math.abs(n2(r.Velocity)-v)<.01)}
+ for(const [a,N] of [[-10,0],[-2,560],[0,700],[2,840],[10,1400]])assert.equal(rows('P02-02',a)['Push of the scale'],N+' N');
+ // The three crate forces add up to zero: 86.6 N at 120°, 50 N at 30°, 100 N down.
+ const r=d=>d*Math.PI/180;assert.ok(Math.abs(86.6*Math.cos(r(120))+50*Math.cos(r(30)))<.05&&Math.abs(86.6*Math.sin(r(120))+50*Math.sin(r(30))-100)<.05);
+});

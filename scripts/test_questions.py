@@ -79,6 +79,11 @@ def root(x):
 def trig(f, degrees):
     return F(str(round(f(math.radians(degrees)), 9)))
 
+def turn(x, y, fx, fy):
+    """Moment about the origin as the area of the parallelogram, by the shoelace sum."""
+    p = [(F(0), F(0)), (F(x), F(y)), (F(x) + fx, F(y) + fy), (F(fx), F(fy))]
+    return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1])) / 2
+
 SOLUTIONS = {
     'F00-02.q02': lambda a: a / CM,
     'F00-02.q03': lambda a: a / CM**2,
@@ -282,6 +287,66 @@ SOLUTIONS = {
     'M03-05.q19': lambda a: area(lambda t: 2 * a * t, 0, 3),
     'M03-05.q20': lambda a: 1 + area(lambda x: 2 * x, 0, a),
     'M03-05.q24': lambda a: area(lambda t: 2 * a, 0, 4),
+    # M02-05, M02-06, P02 and E03-01: components, time integrals and balances.
+    'M02-05.q01': lambda a, b: sum(x * y for x, y in zip((a, F(2)), (F(3), b))),
+    'M02-05.q04': lambda a: a * trig(math.cos, 60),
+    'M02-05.q05': lambda a: sum(x * y for x, y in zip((a, F(5)), (F(4), F(0)))),
+    'M02-05.q06': lambda a, b: a * b * trig(math.cos, 60),
+    'M02-05.q07': lambda a: sum(x * x for x in (a, F(3))),
+    'M02-05.q08': lambda a, b: sum(x * y for x, y in zip((F(2), a), (b, F(-1)))),
+    'M02-05.q09': lambda a: line_root(lambda y: 3 * 2 * a - 3 * y),
+    'M02-05.q14': lambda a: sum(x * y for x, y in zip((a, F(7)), (F(1), F(0)))),
+    'M02-05.q15': lambda a: 5 * a * F(3) / root(F(3**2 + 4**2)),
+    'M02-05.q16': lambda a: line_root(lambda p: 3 * p - 6 * a),
+    'M02-05.q22': lambda a: area(lambda x: a * trig(math.cos, 60), 0, 10),
+    'M02-05.q23': lambda a, b: area(lambda x: a, 0, b),
+    'M02-05.q24': lambda a, b: a * b * trig(math.cos, 180),
+    'M02-05.q25': lambda a: sum(x * y for x, y in zip((a, F(4)), (F(1), F(0)))),
+    'M02-06.q01': lambda a, b: turn(b / 100, 0, 0, a),
+    'M02-06.q06': lambda a: line_root(lambda f: turn(F('0.8'), 0, 0, f) - 4 * a),
+    'M02-06.q07': lambda a: 2 * a * trig(math.sin, 30),
+    'M02-06.q08': lambda a, b: turn(a, 0, 5, b),
+    'M02-06.q09': lambda a, b: turn(2, a, b, 0),
+    'M02-06.q10': lambda a: line_root(lambda x: turn(x, 0, 0, -5 * a) + turn(-2, 0, 0, -10 * a)),
+    'M02-06.q11': lambda a, b: turn(b, 0, 0, a) + turn(0, 0, 0, -a),
+    'M02-06.q22': lambda: root(F(6**2 + 8**2)),
+    'M02-06.q23': lambda a: a * trig(math.cos, 60),
+    'M02-06.q24': lambda a: a * trig(math.sin, 90),
+    'M02-06.q25': lambda a: a * trig(math.sin, 30),
+    'M02-06.q26': lambda a: turn(3, 4, 3 * a, 4 * a),
+    'P02-01.q01': lambda a, b: sum((a, -b)),
+    'P02-01.q03': lambda a, b: line_root(lambda x: a + 5 * x - b),
+    'P02-01.q04': lambda a: area(lambda t: a * t, 0, 4),
+    'P02-01.q06': lambda a: root((3 * a)**2 + (4 * a)**2),
+    'P02-01.q07': lambda a: (area(lambda t: F(60), 0, 1) + area(lambda t: a, 1, 2)) / 2,
+    'P02-01.q14': lambda a: line_root(lambda t: a - 5 * t),
+    'P02-01.q15': lambda a: area(lambda t: 10 * a - 5 * t, 0, 2 * a),
+    'P02-01.q16': lambda a: area(lambda t: F(10), 0, a),
+    'P02-01.q17': lambda a: area(lambda t: 10 * t, 0, a),
+    'P02-01.q18': lambda a: area(lambda t: a + 2 * t, 0, 3),
+    'P02-01.q19': lambda a: slope(lambda t: 2 * a * t, F(1)),
+    'P02-01.q20': lambda a: area(lambda t: a * t, 0, 20),
+    'P02-01.q23': lambda a, b: line_root(lambda x: a + 4 * x - b),
+    'P02-02.q01': lambda a: line_root(lambda x: 4 * x - a),
+    'P02-02.q03': lambda a: sum([F(10)] * int(a)),
+    'P02-02.q06': lambda a: line_root(lambda x: 50 - 20 - a * x),
+    'P02-02.q07': lambda a: line_root(lambda f: f / 1000 * 10 - a),
+    'P02-02.q08': lambda a: line_root(lambda t: t - 100 * a * 10 - 100 * a * 2),
+    'P02-02.q09': lambda a: a * 10 * trig(math.sin, 30) / a,
+    'P02-02.q10': lambda a: root((3 * a / 2)**2 + (4 * a / 2)**2),
+    'P02-02.q11': lambda a: line_root(lambda n: n - 10 * a - 20),
+    'P02-02.q12': lambda a: line_root(lambda x: a * x - 60),
+    'P02-02.q20': lambda a: line_root(lambda f: f / a - 3),
+    'E03-01.q02': lambda a: line_root(lambda t: t - a),
+    'E03-01.q06': lambda a: line_root(lambda n: n + 100 - 10 * a),
+    'E03-01.q07': lambda a, b: line_root(lambda n: n - a - b),
+    'E03-01.q08': lambda a: line_root(lambda n: n - a),
+    'E03-01.q09': lambda a: line_root(lambda t: 2 * t - a),
+    'E03-01.q16': lambda a: F(len(['x', 'y'] + ['y'] * int(a))),
+    'E03-01.q17': lambda a: F(len(range(3, int(a)))),
+    'E03-01.q26': lambda a, b: line_root(lambda r: r + 50 - a - b),
+    'E03-01.q27': lambda a: a * trig(math.sin, 30),
+    'E03-01.q28': lambda a: line_root(lambda x: x + a),
 }
 # (M, L, T, Θ) exponents worked out from definitions.
 def mul(*xs): return tuple(sum(c) for c in zip(*xs))

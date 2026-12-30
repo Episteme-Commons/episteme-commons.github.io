@@ -149,12 +149,11 @@ function triangle(a){
 function ropes(a){
  const k=9,x0=70,y0=150,h=rad(a/2),c=Math.cos(h),s=Math.sin(h),sum=20*c;
  const A=[x0+10*k*c,y0-10*k*s],B=[x0+10*k*c,y0+10*k*s],S=[x0+sum*k,y0];
- const arrow=([x1,y1],[x2,y2],col,w)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<3)return '';const ux=(x2-x1)/L,uy=(y2-y1)/L,t=Math.min(13,L*.6),bx=x2-ux*t,by=y2-uy*t,f=v=>v.toFixed(1);return line(f(x1),f(y1),f(bx),f(by),col,w)+`<path d="M${f(x2)} ${f(y2)}L${f(bx-uy*t*.5)} ${f(by+ux*t*.5)}L${f(bx+uy*t*.5)} ${f(by-ux*t*.5)}Z" fill="${col}"/>`};
  let svg='';for(let v=0;v<=20;v+=5)svg+=line(x0+v*k*1,262,x0+v*k,256,'var(--ink)',1.5)+text(x0+v*k,278,v);
  svg+=line(x0,256,x0+20*k,256,'var(--ink)',1.5)+text(x0+20*k+20,278,'N','start');
  const dash='stroke-dasharray="5 5"',f=v=>v.toFixed(1);
  svg+=line(f(A[0]),f(A[1]),f(S[0]),y0,'var(--muted)',1.5,dash)+line(f(B[0]),f(B[1]),f(S[0]),y0,'var(--muted)',1.5,dash);
- svg+=arrow([x0,y0],S,'var(--warm)',5)+arrow([x0,y0],A,'var(--accent)',3.5)+arrow([x0,y0],B,'var(--accent)',3.5)+`<circle cx="${x0}" cy="${y0}" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ svg+=arrow(x0,y0,...S,'var(--warm)',5)+arrow(x0,y0,...A,'var(--accent)')+arrow(x0,y0,...B,'var(--accent)')+`<circle cx="${x0}" cy="${y0}" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/>`;
  return {svg,label:'Two equal forces on a ring, with an arrow for their sum.',rows:[['Each force','10 N'],['Plain addition','20 N'],['Vector sum',num(sum,1)+' N']],text:a===0?'Both pull the same way. Only now do the sizes simply add up.':a===180?'The forces are opposite and cancel.':a===120?'At 120° the sum is as large as one of the forces.':`At ${a}° the sum is ${num(sum,1)} N. The parts across the middle line cancel.`};
 }
 
@@ -183,6 +182,71 @@ function collect(t){
  return {svg,label:'A falling velocity line above, and the area collected under it below.',rows:[['Velocity',num(v)+' m/s'],['Area so far',num(s)+' m'],['Slope of the area',num(v)+' m/s']],text:t===0?'No time has passed, so there is no area yet.':t===3?'The velocity is zero. The collected area has reached its highest value, 9 m.':t<3?'The velocity is positive, so the area grows. Its slope equals the velocity.':t===6?'The area below the axis has cancelled the area above it. The object is back at the start.':'The velocity is negative, so the collected area shrinks.'};
 }
 
+// An arrow from (x1, y1) to (x2, y2) with a solid tip; too short to see returns nothing.
+const arrow=(x1,y1,x2,y2,c,w=3.5)=>{const L=Math.hypot(x2-x1,y2-y1);if(L<3)return '';const ux=(x2-x1)/L,uy=(y2-y1)/L,t=Math.min(13,L*.6),bx=x2-ux*t,by=y2-uy*t,f=v=>v.toFixed(1);return line(f(x1),f(y1),f(bx),f(by),c,w)+`<path d="M${f(x2)} ${f(y2)}L${f(bx-uy*t*.5)} ${f(by+ux*t*.5)}L${f(bx+uy*t*.5)} ${f(by-ux*t*.5)}Z" fill="${c}"/>`};
+
+function shadow(a){
+ const x0=225,y0=196,R=150,c=Math.cos(rad(a)),s=Math.sin(rad(a)),part=10*c,x=x0+R*c,y=y0-R*s;
+ let svg=line(50,y0,400,y0,'var(--ink)',2)+text(400,y0+22,'rail','end');
+ if(s>.02&&Math.abs(c)>.02)svg+=line(x.toFixed(1),y.toFixed(1),x.toFixed(1),y0,'var(--muted)',1.5,'stroke-dasharray="5 5"');
+ svg+=arrow(x0,y0,x,y0,'var(--warm)',7)+arrow(x0,y0,x,y,'var(--accent)',4)+`<circle cx="${x0}" cy="${y0}" r="6" fill="var(--ink)"/>`;
+ svg+=arrow(70,250,190,250,'var(--muted)',2.5)+text(200,254,'movement: 5 m','start');
+ return {svg,label:'A force of ten newtons at an angle to a rail, with its shadow on the rail.',rows:[['Force','10 N'],['Part along the rail',num(part,1)+' N'],['Work over 5 m',num(5*part,1)+' J']],text:a===90?'At a right angle the shadow has no length, so the force does no work.':a===0?'The whole force acts along the movement.':a===180?'The whole force acts against the movement and takes out 50 J.':a<90?'The shadow points along the movement, so the work is positive.':'The shadow points against the movement, so the work is negative.'};
+}
+
+function spanner(a){
+ const x0=90,y0=152,L=230,s=Math.sin(rad(a)),c=Math.cos(rad(a)),x=x0+L,F=90;
+ let svg=`<path d="M${x0} ${y0-9}H${x}a9 9 0 0 1 0 18H${x0}Z" fill="var(--accent)" fill-opacity=".35" stroke="var(--accent)" stroke-width="1.5"/><circle cx="${x0}" cy="${y0}" r="20" fill="var(--panel)" stroke="var(--accent)" stroke-width="6"/>`;
+ // Line of action through the end of the spanner, and the shortest distance to it.
+ const reach=[-1,1].map(k=>{let t=0;while(t<330){const px=x+k*t*c,py=y0-k*t*s;if(px<8||px>442||py<8||py>272)break;t+=2}return [x+k*t*c,y0-k*t*s]});
+ svg+=line(...reach[0].map(v=>v.toFixed(1)),...reach[1].map(v=>v.toFixed(1)),'var(--muted)',1.5,'stroke-dasharray="6 5"');
+ const px=x-L*c*c,py=y0+L*c*s;
+ if(s>.05)svg+=line(x0,y0,px.toFixed(1),py.toFixed(1),'var(--warm)',4);
+ svg+=arrow(x,y0,x+F*c,y0-F*s,'var(--ink)',4)+`<circle cx="${x0}" cy="${y0}" r="5" fill="var(--ink)"/>`;
+ return {svg,label:'A spanner with a force at its end, the line of the force, and the shortest distance from the bolt to this line.',rows:[['Force','100 N'],['Lever arm',num(.3*s,3)+' m'],['Moment',num(30*s,1)+' N·m']],text:s<.01?'The force points along the spanner. Its line passes through the bolt, so nothing turns.':a===90?'At a right angle, the lever arm is the full 0.3 m. This is the best way to push.':`The lever arm is only ${num(.3*s,3)} m long. The rest of the 0.3 m does not help.`};
+}
+
+function throwUp(t){
+ const u=20,g=10,h=u*t-g*t*t/2,v=u-g*t,X=q=>150+q*62,H=y=>128-y*5,V=y=>206-y*2;
+ let svg=line(40,H(0),86,H(0),'var(--ink)',2)+`<circle cx="63" cy="${(H(h)-8).toFixed(1)}" r="8" fill="var(--accent)"/>`+arrow(98,H(h)-8,98,H(h)-8-v*1.6,'var(--warm)',3);
+ svg+=text(150,16,'Height (m)','start')+text(150,158,'Velocity (m/s)','start');
+ for(const y of [0,10,20])svg+=line(150,H(y),398,H(y))+text(142,H(y)+4,y,'end');
+ for(const y of [-20,0,20])svg+=line(150,V(y),398,V(y),y?'var(--line)':'var(--muted)')+text(142,V(y)+4,num(y),'end');
+ for(let k=0;k<=4;k++)svg+=line(X(k),H(20),X(k),H(0))+line(X(k),V(20),X(k),V(-20))+text(X(k),264,k);
+ const p=[];for(let q=0;q<=4.001;q+=.1)p.push([X(q),H(u*q-g*q*q/2)]);
+ svg+=`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`+line(X(0),V(20),X(4),V(-20),'var(--warm)',3);
+ svg+=`<circle cx="${X(t)}" cy="${H(h).toFixed(1)}" r="5" fill="var(--ink)"/><circle cx="${X(t)}" cy="${V(v)}" r="5" fill="var(--ink)"/>`+text(416,264,'t (s)','start');
+ return {svg,label:'A ball thrown upwards, with its height and its velocity over time.',rows:[['Height',num(h)+' m'],['Velocity',num(v)+' m/s'],['Acceleration','−10 m/s²']],text:t===0?'The ball leaves the hand at 20 m/s. Gravity already slows it down.':t===2?'At the top the velocity is zero for a moment. The acceleration is still −10 m/s².':t<2?'The ball rises and slows down.':t===4?'Back at the start, it moves as fast as at first, but downwards.':'The ball falls and speeds up. Its velocity is negative.'};
+}
+
+function lift(a){
+ const m=70,g=10,N=m*(g+a),k=.075;
+ let svg=`<rect x="110" y="14" width="190" height="236" rx="6" fill="var(--accent)" fill-opacity=".08" stroke="var(--ink)" stroke-width="2"/>`+`<rect x="150" y="222" width="110" height="16" rx="4" fill="var(--muted)"/>`;
+ svg+=`<circle cx="205" cy="92" r="17" fill="var(--accent)"/><path d="M183 118h44v52h-8v50h-28v-50h-8Z" fill="var(--accent)"/>`;
+ svg+=arrow(166,130,166,130+m*g*k,'var(--ink)',4)+text(158,150,'weight','end','style="font-size:12px"')+arrow(244,220,244,220-N*k,'var(--warm)',5)+text(252,206,'push','start','style="font-size:12px"');
+ svg+=arrow(350,132,350,132-a*9,'var(--accent)',4)+text(350,a>0?156:a<0?116:136,a?'acceleration':'no acceleration','middle','style="font-size:12px"');
+ return {svg,label:'A person on a scale in a lift, with the weight pointing down and the push of the scale pointing up.',rows:[['Weight',num(m*g)+' N'],['Push of the scale',num(N)+' N'],['Net force',num(m*a)+' N']],text:a===0?'No acceleration: the push equals the weight. This also holds while the lift moves at a steady speed.':a===-10?'Free fall: the scale shows nothing. The weight is still there.':a>0?`The scale pushes ${num(N)} N: it carries the weight and also speeds the person up.`:`Part of the weight now causes the downward acceleration. The scale pushes only ${num(N)} N.`};
+}
+
+const crateSteps=[
+ ['None yet','–','The crate rests on a rough ramp of 30°. Choose the crate as your body.'],
+ ['None yet','–','Cut the crate free. The ramp is gone, but its effect must come back as forces.'],
+ ['Weight, 100 N','The Earth','The weight points straight down, not at a right angle to the ramp.'],
+ ['Normal force, 86.6 N','The ramp','The ramp pushes at a right angle to its surface.'],
+ ['Friction, 50 N','The ramp','Friction stops the crate from sliding, so it points up the ramp. Now the three forces cancel.']
+];
+function crate(i){
+ const a=rad(30),c=Math.cos(a),s=Math.sin(a),cx=225,cy=132,k=.95,[name,cause,why]=crateSteps[i],rot=(u,v)=>[cx+u*c+v*s,cy-u*s+v*c];
+ const corners=[[-42,-30],[42,-30],[42,30],[-42,30]].map(([u,v])=>rot(u,v));let svg='';
+ if(i===0){const A=rot(-150,30),B=rot(150,30);svg+=`<path d="M${A.map(v=>v.toFixed(1)).join(' ')}L${B.map(v=>v.toFixed(1)).join(' ')}V${A[1].toFixed(1)}Z" fill="var(--muted)" fill-opacity=".3" stroke="var(--muted)" stroke-width="2"/>`}
+ svg+=`<path d="${path(corners)}Z" fill="var(--accent)" fill-opacity=".3" stroke="var(--accent)" stroke-width="2.5" ${i===1?'stroke-dasharray="7 5"':''}/>`;
+ const bottom=rot(0,30);
+ if(i>1)svg+=arrow(cx,cy,cx,cy+100*k,'var(--ink)',4)+text(cx+10,cy+96,'weight','start')+`<circle cx="${cx}" cy="${cy}" r="4" fill="var(--ink)"/>`;
+ if(i>2){const e=[bottom[0]-86.6*k*s*1,bottom[1]-86.6*k*c];svg+=arrow(...bottom,...e,'var(--warm)',4)+text(e[0]-8,e[1]+4,'normal force','end')}
+ if(i>3){const e=[bottom[0]+50*k*c,bottom[1]-50*k*s];svg+=arrow(...bottom,...e,'var(--warm)',4)+text(e[0]+8,e[1]+14,'friction','start')}
+ return {svg,label:'A crate on a ramp turns step by step into a free-body diagram.',rows:[['New force',name],['Caused by',cause],['Forces drawn',String(Math.max(0,i-1))]],text:why};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -197,6 +261,11 @@ export const figures={
  'M02-02':{title:'One angle, three ratios',control:'Angle',min:0,max:90,step:5,start:30,unit:'°',draw:triangle},
  'M02-04':{title:'Two ropes, one ring',control:'Angle between the ropes',min:0,max:180,step:10,start:60,unit:'°',draw:ropes},
  'M03-04':{title:'Fill the area under x² with strips',control:'Step',min:0,max:6,step:1,start:2,unit:'',draw:strips,shift:1},
- 'M03-05':{title:'Collect the area under a velocity',control:'Time',min:0,max:6,step:.5,start:2,unit:'s',draw:collect}
+ 'M03-05':{title:'Collect the area under a velocity',control:'Time',min:0,max:6,step:.5,start:2,unit:'s',draw:collect},
+ 'M02-05':{title:'The shadow of a force',control:'Angle to the rail',min:0,max:180,step:10,start:60,unit:'°',draw:shadow},
+ 'M02-06':{title:'Push a spanner from any side',control:'Angle between push and spanner',min:0,max:180,step:10,start:50,unit:'°',draw:spanner},
+ 'P02-01':{title:'Follow a ball thrown straight up',control:'Time',min:0,max:4,step:.25,start:1,unit:'s',draw:throwUp},
+ 'P02-02':{title:'A scale in a lift',control:'Acceleration, upwards positive',min:-10,max:10,step:2,start:2,unit:'m/s²',draw:lift},
+ 'E03-01':{title:'Free a crate from its ramp',control:'Step',min:0,max:4,step:1,start:0,unit:'',draw:crate,shift:1}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

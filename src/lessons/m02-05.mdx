@@ -1,0 +1,55 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How much of one arrow lies along another?
+
+You pull a sledge with a rope that points partly upwards. Only a part of your pull moves the sledge forward. Many questions in engineering have this form: how much of this force, flow or light acts in **that** direction? The dot product answers them.
+
+There are two ways to calculate it. With components, multiply x by x and y by y, then add. With lengths, multiply the lengths and the cosine of the angle between the arrows.
+
+<Math tex={String.raw`\mathbf a\cdot\mathbf b=a_xb_x+a_yb_y=|\mathbf a|\,|\mathbf b|\cos\theta`} display={true}/>
+
+<Ask id="M02-05.q01" />
+
+<Ask id="M02-05.q02" />
+
+Both ways give the same number. That makes the dot product useful: you can find an angle from components alone.
+
+### What does the sign tell you?
+
+The cosine decides. Below 90° the result is positive, because the arrows point partly the same way. Above 90° it is negative. At exactly 90° it is zero.
+
+<Ask id="M02-05.q03" />
+
+### What is a projection?
+
+Shine a light at a right angle onto a line. The shadow of the arrow on this line is its **projection**. Its length, with a sign, is |a| cos θ. If u is a vector of length 1 along the line, this is simply a · u. For a longer vector b, divide by its length: (a · b)/|b|.
+
+<Ask id="M02-05.q04" />
+
+Turn the force below and watch its shadow on the rail.
+
+<Explore id="M02-05" />
+
+### Why is work a dot product?
+
+Work is the energy a force transfers when something moves. Only the part along the motion counts. For a constant force and a straight path d:
+
+<Math tex={String.raw`W=\mathbf F\cdot\mathbf d=F\,d\cos\theta`} display={true}/>
+
+A force against the motion does negative work: it takes energy out of the moving body. A force at a right angle does none, however large it is.
+
+<Ask id="M02-05.q05" />
+
+### Worked engineering example
+
+A machine frame has two edges that start at the same corner. Measured from this corner, they end at (1.20, 0.50) m and (−0.40, 0.98) m. Is the corner a right angle?
+
+1. Dot product: 1.20 × (−0.40) + 0.50 × 0.98 = −0.48 + 0.49 = 0.01 m².
+2. Lengths: √(1.20² + 0.50²) = 1.30 m and √(0.40² + 0.98²) ≈ 1.06 m.
+3. cos θ = 0.01/(1.30 × 1.06) ≈ 0.0073, so θ ≈ 89.6°.
+
+The corner is 0.4° off. Whether this is good enough depends on the tolerance. A dot product alone does not tell you, because it grows with the lengths. Always divide by the lengths before you judge.
+
+For more, read the [chapter 2 summary of University Physics Volume 1](https://openstax.org/books/university-physics-volume-1/pages/2-summary), section 2.4.

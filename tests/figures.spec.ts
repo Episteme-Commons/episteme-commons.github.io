@@ -13,7 +13,12 @@ const figures=[
  ['m02-02','30','45','the tangent is 1'],
  ['m02-04','60','120','as large as one of the forces'],
  ['m03-04','2','6','64 strips add up to 8.79'],
- ['m03-05','2','3','its highest value, 9 m']
+ ['m03-05','2','3','its highest value, 9 m'],
+ ['m02-05','60','90','does no work'],
+ ['m02-06','50','90','the full 0.3 m'],
+ ['p02-01','1','2','still −10 m/s²'],
+ ['p02-02','2','-10','the scale shows nothing'],
+ ['e03-01','0','4','the three forces cancel']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');
