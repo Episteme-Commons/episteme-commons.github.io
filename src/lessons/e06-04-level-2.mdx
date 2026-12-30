@@ -1,0 +1,70 @@
+---
+minutes: 60
+goals:
+  - Use the lumped formula and its time constant.
+  - Decide with Bi if it is allowed.
+  - Use Fo and simple charts when the inside lags behind.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### One temperature for the whole body
+
+If the inside levels out fast, the body has one temperature. It loses h·A·(T − T_air), and this changes its stored heat:
+
+<Math tex={String.raw`\frac{T-T_{air}}{T_0-T_{air}}=e^{-t/\tau},\qquad \tau=\frac{\rho cV}{hA}`} display={true}/>
+
+| t/τ | Rest of the difference |
+| --- | --- |
+| 1 | 37% |
+| 2 | 14% |
+| 3 | 5% |
+| 5 | 0.7% |
+
+V/A is d/6 for a ball, d/4 for a long rod, half the thickness for a plate.
+
+<Ask id="E06-04.q33" />
+
+**Example 1.** A steel ball, d = 12 mm, ρc = 3.9 × 10⁶, h = 40: τ = 3.9 × 10⁶ × 0.002/40 = **195 s**.
+
+### Is it allowed?
+
+<Math tex={String.raw`Bi=\frac{h\,L}{k}\approx\frac{\text{way inside}}{\text{way out}}`} display={true}/>
+
+For Bi < 0.1 (with L = V/A), the difference inside is below about 5%.
+
+<Ask id="E06-04.q32" />
+
+**Example 2.** The ball above, k = 45: Bi = 40 × 0.002/45 = 0.002. Fine.
+
+### When the inside lags behind
+
+For larger Bi, first the skin cools, then the middle. Time counts as
+
+<Math tex={String.raw`Fo=\frac{\alpha t}{L^2},\qquad \alpha=\frac{k}{\rho c}`} display={true}/>
+
+<Diagram draw="slab" args={{Bi:'1',Fo:'0.6'}} />
+
+After Fo = 0.2, one term is enough: middle = A·e^(−ζ²·Fo). A and ζ depend only on Bi:
+
+| Bi | ζ² | A |
+| --- | --- | --- |
+| 0.1 | 0.097 | 1.016 |
+| 1 | 0.740 | 1.119 |
+| 10 | 2.042 | 1.262 |
+| endless | 2.467 | 1.273 |
+
+This table is for a plate of thickness 2L, cooled on both sides.
+
+<Ask id="E06-04.q31" />
+
+### Very thick bodies
+
+At the start, the far side does not matter. The change reaches a depth of about √(12αt). Four times the time gives twice the depth.
+
+### Common mistakes
+
+- The temperature itself taken to fall like e^(−t/τ). It is the difference to the air.
+- L in Bi for a plate: half of the thickness.
+- The lumped formula for large Bi. It says that the middle cools at once.

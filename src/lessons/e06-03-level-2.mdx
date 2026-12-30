@@ -1,0 +1,60 @@
+---
+minutes: 60
+goals:
+  - Find the temperature along a fin with mL.
+  - Calculate efficiency and total heat of a finned wall.
+  - Write the balance for a point of a grid.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What happens in a fin
+
+Heat runs along the metal and leaves through the sides on the way. So less and less heat is left, and the slope gets flat towards the tip.
+
+<Diagram draw="fin" args={{m:'20',L:'80'}} />
+
+<Math tex={String.raw`m=\sqrt{\frac{hP}{kA}},\qquad \frac{T-T_{air}}{T_b-T_{air}}=\frac{\cosh m(L-x)}{\cosh mL}`} display={true}/>
+
+- Round pin: m = √(4h/(k·d)).
+- Thin flat fin of thickness t: m = √(2h/(k·t)).
+
+m says how fast the excess dies out. A large h or a small k makes m large.
+
+<Ask id="E06-03.q31" />
+
+**Heat of one fin:** Q = √(hPkA)·ΔT·tanh(mL). For mL > 3, tanh is nearly 1: more length gives nothing.
+
+**Example 1.** Aluminium pin, k = 200, d = 5 mm, L = 50 mm, h = 50. m = √(200/1) = 14.1. mL = 0.71. tanh = 0.61.
+
+### Efficiency
+
+Compare with a fin that has the base temperature everywhere:
+
+<Math tex={String.raw`\eta=\frac{\tanh mL}{mL},\qquad Q=h\,(A_{wall}+\eta A_{fins})\,\Delta T`} display={true}/>
+
+Example 1: η = 0.61/0.71 = **0.86**.
+
+**Effectiveness** is another number: heat with the fin over heat without it. It must be well above 1.
+
+<Ask id="E06-03.q32" />
+
+**Where do fins belong?** On the side with the small h: air, not water.
+
+### A body as a grid
+
+For odd shapes, cut the body into cells. In a steady state, a point inside is the mean of its four neighbours:
+
+<Math tex={String.raw`T=\frac{T_1+T_2+T_3+T_4+\dot q\,\Delta x^2/k}{4}`} display={true}/>
+
+<Ask id="E06-03.q33" />
+
+**With time**, each step moves a point towards the mean of its neighbours. The step must be small: Fo = αΔt/Δx² ≤ ¼ in 2D, ≤ ½ in 1D.
+
+### Common mistakes
+
+- η and effectiveness mixed up.
+- The bare wall between the fins forgotten.
+- P/A of a round pin taken as 2/d. It is 4/d.
+- A long fin praised for its large area. Its outer part is cold.

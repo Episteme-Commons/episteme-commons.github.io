@@ -1,0 +1,64 @@
+---
+minutes: 60
+goals:
+  - Name the three ways of heat and add those that act side by side.
+  - Build a resistance for each layer and each air film.
+  - Find the temperature at any depth of a wall.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The three ways, with their size
+
+| Way | Law | Typical h in W/(m²·K) |
+| --- | --- | --- |
+| conduction | q = k·ΔT/L | k/L |
+| convection | q = h·ΔT | calm air 5, wind 30, water 3000 |
+| radiation | q = ε·σ·(T₁⁴ − T₂⁴) | about 6 at room temperature |
+
+Ways that act side by side are added: air and radiation both take heat from the same surface. Ways that follow each other are in series.
+
+<Ask id="E06-01.q32" />
+
+### From one side to the other
+
+Each step has a resistance for 1 m²: L/k for a layer, 1/h for a film of air.
+
+<Math tex={String.raw`q=\frac{T_{in}-T_{out}}{\frac1{h_i}+\sum\frac{L}{k}+\frac1{h_o}}=U\,(T_{in}-T_{out})`} display={true}/>
+
+**Why may we add them?** In a steady state, the same heat passes each layer. Each layer takes its own drop q·R. The drops add up to the full difference.
+
+<Ask id="E06-01.q33" />
+
+**Example 1.** A window with one pane: 4 mm of glass, h = 8 and 25. R = 0.125 + 0.004 + 0.04 = 0.169. U = **5.9**. The glass has only 2% of the resistance. The air films do the work.
+
+**Different parts side by side** (wall and window): add U·A for each part.
+
+### The temperature inside the wall
+
+The drop in each layer is q·R. So the line is steep where k is small.
+
+<Diagram draw="wall" args={{in:'20',out:'-10',hi:'8',ho:'25',layers:'175 0.6 brick / 80 0.04 wool / 15 0.5 plaster'}} />
+
+**Recipe**
+
+1. Add all resistances and calculate q.
+2. Start at a side with a known temperature.
+3. Subtract q·R for each step.
+4. Inside a layer, the temperature changes in a straight line.
+
+**Example 2.** The wall above: R = 0.125 + 0.292 + 2 + 0.03 + 0.04 = 2.49. q = 30/2.49 = 12.1 W/m². The inner surface has 20 − 12.1/8 = **18.5 °C**.
+
+<Ask id="E06-01.q31" />
+
+### Contact and dirt
+
+Two pressed surfaces touch only at some points. The gaps give an extra resistance 1/h_c. Dirt acts in the same way. Both are part of the chain.
+
+### Common mistakes
+
+- °C in the law of radiation. Always use kelvin there.
+- mm instead of m in L/k.
+- The mean of the k-values for layers in series. Add L/k.
+- The temperature of the air taken as the temperature of the surface.

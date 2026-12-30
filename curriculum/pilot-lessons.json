@@ -13169,7 +13169,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 55,
+      "estimated_minutes": 250,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "heat.conduction",
@@ -13183,7 +13183,8 @@
       "source_ids": [
         "lienhard-heat",
         "rodgers-heat",
-        "physics-heat"
+        "physics-heat",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -13238,7 +13239,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Radiation between surfaces, contact resistances in numbers and moisture in walls are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -13358,7 +13359,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "conduction.heat-equation",
@@ -13374,7 +13375,8 @@
         "lienhard-heat",
         "mit-sources",
         "rodgers-heat",
-        "calculus-integral"
+        "calculus-integral",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -13428,7 +13430,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Conductivity that changes with temperature is only mentioned. Heat sources in cylinders are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -13540,7 +13542,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fin.fin",
@@ -13557,7 +13559,8 @@
         "nptel-two-dim",
         "lienhard-heat",
         "rodgers-heat",
-        "mit-sources"
+        "mit-sources",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -13611,7 +13614,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Fins of other shapes, exact solutions of the Laplace equation and grid equations at the edges are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -13723,7 +13726,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 55,
+      "estimated_minutes": 250,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "transient.biot-number",
@@ -13741,7 +13744,8 @@
         "famu-spatial",
         "rodgers-heat",
         "thermo-first-law",
-        "physics-first-law"
+        "physics-first-law",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -13795,7 +13799,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "Tables and charts for large bodies, the exact solution for a thick wall and freezing are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -13907,7 +13911,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 60,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "convection.thermal-layer",
@@ -13923,7 +13927,8 @@
         "waterloo-convection",
         "rodgers-heat",
         "lienhard-heat",
-        "cimbala-dimensional"
+        "cimbala-dimensional",
+        "gate-2027-me-syllabus"
       ],
       "outcomes": [
         {
@@ -13978,7 +13983,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The derivation of the laminar solution, flow across tube bundles and the correction for hot walls are not covered.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
