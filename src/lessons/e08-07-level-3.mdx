@@ -1,0 +1,70 @@
+---
+minutes: 65
+goals:
+  - Combine uncertainties and apply Abbe’s and Taylor’s rules.
+  - Find thread, cone and sine-bar errors.
+  - Calculate Ra from the form of a profile.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### How do errors add up?
+
+Independent errors add as **squares**:
+
+<Math tex={String.raw`u=\sqrt{u_1^2+u_2^2+u_3^2}`} display={true}/>
+
+**Example 1.** 3, 4 and 12 µm: √(9 + 16 + 144) = **13 µm**, not 19. The largest one rules. So improve that one first.
+
+**Abbe's rule:** the scale should lie in one line with the length that you measure. In a caliper, it lies beside the part at the distance a. If the jaw tilts by δ, the error is a·tan δ. With 40 mm and 2′: 40 × 0.000582 = **23 µm**. A micrometer follows the rule, so it is better.
+
+**Taylor's rule for gauges:** the GO gauge checks **all** sizes at once, so it has the full length and form. The NO-GO gauge checks **one** size at a time, so it is short. A short GO plug would pass through a bent hole.
+
+**Air gauge.** The ring between nozzle and part has the area π·d·x. It must stay smaller than the nozzle, πd²/4. So the gap must be smaller than **d/4**.
+
+### Threads, cones and small angles
+
+**Pitch diameter over wires (60°):**
+
+<Math tex={String.raw`E=M-3w+\frac{p}{2\tan30^\circ}=M-3w+0.866\,p`} display={true}/>
+
+<Diagram draw="wires" args={{p:'2.5',w:'1.5',M:'20.7'}} caption="M20 × 2.5 with wires of 1.5 mm." />
+
+**Example 2.** M = 20.7: E = 20.7 − 4.5 + 2.165 = **18.365 mm**.
+
+<Ask id="E08-07.q44" />
+
+**Cone with two balls.** The line of the centres and the radii form a right triangle: sin α = (R − r)/distance. Balls of 30 and 20 mm, centres 40 mm apart: sin α = 5/40, α = 7.2°.
+
+**Error of the sine bar.** Differentiate h = L·sin θ:
+
+<Math tex={String.raw`d\theta=\frac{dh}{L\cos\theta}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'5.156625/cos(x)',names:'error',xmax:80,ymax:32,xl:'angle in degrees',yl:'error in arc seconds',mark:'45 7.29'}} caption="Bar of 200 mm, stack wrong by 5 µm. Above 45°, the error grows fast." />
+
+So use a sine bar only below **45°**.
+
+**Reading stripes.** Straight, even stripes: the part is flat. If they bend by the part b of their distance, the error of flatness is b·λ/2.
+
+### Ra from a form
+
+Ra is an area divided by a length. For known forms, you need no table:
+
+| Profile | Total height | Ra |
+| --- | --- | --- |
+| Sine wave, amplitude A | 2A | 2A/π = 0.637·A |
+| Even triangles | h | h/4 |
+| Square steps | h | h/2 |
+
+<Ask id="E08-07.q45" />
+
+**Example 3.** A sharp tool with 45° and 45° leaves triangles with the height f/2. So Ra = f/8. For Ra = 12.5 µm, the feed may be **0.1 mm**.
+
+**The tip of the stylus** has a radius. A tip of 10 µm cannot reach the bottom of narrow valleys. It reads too small an Ra.
+
+### Exam traps
+
+- Dark stripe to dark stripe: λ/2 of height, not λ.
+- M = D + 3w − 1.5155·p uses the major diameter D. With the pitch diameter E, you need 0.866·p.
+- A GO **plug** has the smallest size of the hole, a GO **ring** the largest size of the shaft.

@@ -1,0 +1,75 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Can you trust a reading?
+
+Measure one part ten times. You get ten slightly different values. This is the **random error**. The mean makes it smaller.
+
+There is a second kind. If the instrument is off by 5 µm, all ten values are off by 5 µm. This is the **systematic error**. No mean removes it. You find it only by measuring something that you know.
+
+<Ask id="E08-07.q01" />
+
+**The most common one is heat.** Steel grows by about 12 µm per metre and degree. Sizes on drawings hold at **20 °C**. Your warm hand is enough to spoil a reading.
+
+<Ask id="E08-07.q02" />
+
+**The known thing** is a **gauge block**: a piece of hard steel with a length that is true to a tenth of a micrometre. Slide two blocks over each other, and they stick. So you can build nearly any length from a small set.
+
+**A good rule:** the instrument should be about ten times finer than the tolerance.
+
+### Must you measure at all?
+
+For 5000 holes per day, you only need yes or no. A **limit gauge** has two sides:
+
+- **GO** has the smallest allowed hole. It must enter.
+- **NO-GO** has the largest allowed hole. It must not enter.
+
+**Why is GO long and NO-GO short?** GO checks the whole form at once: a hole that is large enough but bent still blocks it. NO-GO checks single sizes. This is **Taylor's principle**.
+
+<Ask id="E08-07.q03" />
+
+### How do you measure an angle?
+
+With lengths. A **sine bar** has two equal rollers, exactly 100 or 200 mm apart. Put gauge blocks under one of them:
+
+<Math tex={String.raw`\sin\theta=\frac hL`} display={true}/>
+
+<Ask id="E08-07.q04" />
+
+<Explore id="E08-07" />
+
+### Can light measure?
+
+Lay a perfectly flat glass on a steel face. A thin wedge of air stays between them. Light comes back from both sides of the gap, and the two waves meet. Where the gap is right, they cancel. You see dark stripes, the **fringes**.
+
+From one stripe to the next, the gap grows by **half a wavelength**, about 0.3 µm. Straight and even stripes: the face is flat. Curved stripes: it is not.
+
+### How smooth is smooth?
+
+Pull a fine needle over a surface and draw its way, much enlarged. You see mountains. Put a **mean line** through them. The mean distance from this line is
+
+<Math tex={String.raw`R_a=\frac1n\sum|y_i|`} display={true}/>
+
+| Process | Usual Ra in µm |
+| --- | --- |
+| Sawing, sand casting | 6 to 25 |
+| Turning, milling | 0.8 to 6 |
+| Grinding | 0.1 to 1.6 |
+| Lapping | 0.01 to 0.2 |
+
+<Ask id="E08-07.q05" />
+
+**Ra hides something.** A surface with one deep scratch and one with many small waves can have the same Ra. For seals and for fatigue, also ask for the total height.
+
+### Worked engineering example
+
+You need an angle of 15° with a sine bar of 200 mm.
+
+1. **Height:** 200 × sin 15° = **51.764 mm**.
+2. **Blocks:** 1.004 + 1.26 + 9.5 + 40 = 51.764 mm. Start with the last decimal.
+3. **Error:** if the stack is wrong by 2 µm, sin θ is wrong by 0.00001. This is only 2 seconds of an angle.
+
+**A profile** has distances of +3, −1, −2, +2, −3 and +1 µm from the mean line. Ra = 12/6 = **2 µm**.
+
+For more, see the [surface finish tutorial](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir89-4088.pdf) of NIST.

@@ -1,0 +1,64 @@
+---
+minutes: 55
+goals:
+  - Turn a watch reading into a standard time and an efficiency.
+  - Balance a line and find its cycle time and efficiency.
+  - Calculate present worth, savings and book value.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From a watch to a fair time
+
+Three steps lead to the standard time:
+
+<Math tex={String.raw`T\;\xrightarrow{\times R}\;T_\text{normal}\;\xrightarrow{\times(1+A)}\;T_\text{standard}`} display={true}/>
+
+R = rating (pace), A = allowance for rest and small stops.
+
+**Example 1.** 4 min at a pace of 115%, allowance 12%: 4 × 1.15 × 1.12 = **5.15 min**.
+
+<Ask id="E08-11.q31" />
+
+**Machine time** cannot be rated. If a machine cuts for 1.5 min, no worker can speed it up. Rate only the hand work.
+
+**Efficiency** = earned time/paid time. 540 parts of 6 min are 3240 min. Nine people with 450 min each were paid for 4050 min: **80%**.
+
+**Work sampling.** Look at a crane many times, by chance. If it is busy in 60% of the looks, this is your estimate. Its standard error is √(p(1 − p)/n). With 600 looks: √(0.24/600) = 2%.
+
+### The slowest station sets the pace
+
+<Diagram draw="stations" args={{st:'5+3 / 9 / 4+3'}} caption="Three stations with 8, 9 and 7 min. The line gives one product each 9 min." />
+
+- **Cycle time you need:** working time/demand.
+- **Cycle time you get:** the slowest station.
+- **Smallest number of stations:** sum of the tasks/C, rounded up.
+
+<Math tex={String.raw`\eta=\frac{\sum t}{N\,C}\qquad \text{balance delay}=1-\eta`} display={true}/>
+
+**Example 2.** 450 min, 90 products: C = 5 min. The tasks need 18 min: 18/5 = 3.6, so 4 stations. η = 18/20 = **90%**.
+
+<Ask id="E08-11.q32" />
+
+A product stays N·C on the line, but a new one comes out each C.
+
+**Productivity** = output/input, for example parts per working hour. Always compare two values of it, not only the output.
+
+### Bring all money to one day
+
+Money today can earn interest. So 1 € next year is worth only 1/(1 + i) € today.
+
+<Math tex={String.raw`PW=\sum\frac{F_t}{(1+i)^t}`} display={true}/>
+
+<Diagram draw="cash" args={{flows:'-5000 2000 2000 2000',i:'8'}} caption="Pay 5000 €, then save 2000 € three times. The interest is 8%." />
+
+**Example 3.** At 8%: 2000/1.08 + 2000/1.1664 + 2000/1.2597 = 5154 €. Minus 5000: **+154 €**. The plan is slightly better than the bank.
+
+<Ask id="E08-11.q33" />
+
+**Equal savings** A each year grow to A·((1 + i)<sup>n</sup> − 1)/i. The last payment has no time to earn interest.
+
+**Straight-line depreciation:** each year (price − rest value)/life. A lathe of 26 000 €, 2000 € after 8 years: 3000 € per year.
+
+**Payback** = price/savings per year. It is quick, but blind for all that comes later.

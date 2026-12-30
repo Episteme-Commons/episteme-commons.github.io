@@ -1,0 +1,63 @@
+---
+minutes: 45
+goals:
+  - Find the weak points of a forecast and a supply chain.
+  - Set stock under uncertain demand.
+  - See how a bottleneck and waiting rule a factory.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Forecasts that lie
+
+**You see sales, not demand.** On days with empty shelves, some customers left. If you forecast from sales, you order too little, and the shelves stay empty.
+
+<Ask id="E08-09.q57" />
+
+**Smoothing runs behind.** If the sales grow by b per month, the forecast stays behind by **b/α** in the long run.
+
+<Diagram draw="plot" args={{f:'10*x / 10*x-50*(1-0.8^x)',names:'sales / forecast',xmax:16,ymax:160,xl:'month',yl:'sales above the start'}} caption="Growth 10 per month, α = 0.2. The gap grows to 50 pieces." />
+
+**A constant error is good news.** You can subtract it. Only the scatter around it is lost.
+
+**Bullwhip.** Each stage sees only the orders of the next one. It adds its own safety and collects large lots. So small changes at the customer become wild ones at the factory. Cure: share the real sales, order often, order little.
+
+### How much for one single day?
+
+A newspaper is worth nothing tomorrow. Buy one more as long as the expected gain is larger than the expected loss. This gives the best share of days with enough papers:
+
+<Math tex={String.raw`P(\text{demand}\le Q)=\frac{C_u}{C_u+C_o}`} display={true}/>
+
+C<sub>u</sub> = lost gain per missing piece, C<sub>o</sub> = loss per piece left over. With a gain of 3 € and a loss of 1 €: **75%**. The same rule fits spare parts, seats and Christmas goods.
+
+<Ask id="E08-09.q58" />
+
+**One store or two?** Independent demands scatter less together: √2·σ instead of 2σ. One common store needs about 29% less safety stock. But the way to the customer gets longer.
+
+**Stock hides problems.** Late deliveries, broken machines and long setups do not hurt while the store is full. Lower it slowly, and solve what appears.
+
+### Time in the factory
+
+**Little's law** always holds in a steady state:
+
+<Math tex={String.raw`\text{parts inside}=\text{output per day}\times\text{days inside}`} display={true}/>
+
+600 parts and 50 per day: 12 days. To deliver faster, put **less** work into the factory.
+
+**Why not run at 100%?** When jobs and times vary by chance, the waiting grows as u/(1 − u).
+
+<Diagram draw="plot" args={{f:'x/(100-x)',names:'waiting',xmax:95,ymax:20,xl:'busy in %',yl:'waiting in work times',mark:'80 4'}} caption="At 80%, a job waits four work times. At 95%, nineteen." />
+
+**The bottleneck** rules the output. An hour lost there is lost for the whole factory. An hour saved elsewhere gives nothing. So keep a small stock in front of it, and never let it wait.
+
+**Setup time** decides the lot. If a change of tools takes minutes instead of hours, small lots get cheap. EOQ says so, too: S falls, so Q* falls.
+
+### Interview questions
+
+Answer aloud first.
+
+1. EOQ assumes constant demand. Why do people still use it? *(The cost curve is flat near the best point, so small errors hardly matter.)*
+2. Your store is full, but the part that you need is missing. How can this be? *(Stock is in the wrong parts; look at each part, not at the sum.)*
+3. How would you plan spare parts for a pump in a power station? *(Cost of standing still against storing; the newsvendor rule with a rare demand.)*
+4. Why does a worker at a machine that is not the bottleneck sometimes have to wait? *(More parts there only fill the floor.)*

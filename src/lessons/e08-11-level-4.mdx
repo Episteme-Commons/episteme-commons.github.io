@@ -1,0 +1,63 @@
+---
+minutes: 45
+goals:
+  - Judge time studies and work methods fairly.
+  - See what really makes a line faster.
+  - Decide with inflation, risk and old machines.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What a watch cannot see
+
+People who are timed work differently. If the reading sets their pay, they slow down. If they fear for their job, they hurry. The rating should correct this, but it is a judgement.
+
+<Ask id="E08-11.q57" />
+
+**Better:** explain the study, ask the people for their ideas, and use tables of basic motions. Such tables hold times for "reach 30 cm" or "grasp", so nobody must be rated.
+
+**First the waste, then the speed.** In a job of 10 min, often only 3 min change the product. If you make this work 20% faster, you save 0.6 min. If you take out half of the walking and waiting, you save 3.5 min.
+
+**Distance.** The time to reach a target grows with log₂(2D/W). Each time you halve the distance, you save the same amount, about 0.1 s. Put the parts that you need most often close, and make the boxes wide.
+
+### Lines in real life
+
+**A fast robot at the wrong place** changes nothing. Only the slowest station counts.
+
+**Times vary.** A station with a mean of 56 s and a scatter of 4 s has only one standard deviation of reserve at a cycle of 60 s. So it is late in 16% of the cycles. Fill hand stations only to 85 or 90%.
+
+<Diagram draw="stations" args={{st:'52 / 56 / 48',c:'60',unit:'s',on:'1'}} caption="The reserve above each bar is not waste. It takes up the scatter." />
+
+**U-shaped lines** bring the first and the last station together. One person can serve both. With less demand, fewer people run the same line.
+
+**Mixed models:** put a hard one after an easy one. The parts are then used evenly, and no station falls behind for long.
+
+### Money and time
+
+**Inflation.** What counts is what you can buy:
+
+<Math tex={String.raw`1+i_\text{real}=\frac{1+i}{1+f}`} display={true}/>
+
+8% interest with 4% inflation is only 3.85% real.
+
+<Ask id="E08-11.q58" />
+
+**Rate or amount?** 50% on 1000 € is less than 20% on 10 000 €. If you can take only one plan, check what the **extra** money earns. If this is more than the bank pays, take the larger plan.
+
+**Risk.** Weigh each result with its chance:
+
+<Diagram draw="plot" args={{f:'0.3*x-10',names:'expected worth',xmax:100,ymin:-10,ymax:20,xl:'chance of success in %',yl:'thousand €',mark:'40 2'}} caption="Win 20 000 € or lose 10 000 €. Above one third, the plan is worth it on average." />
+
+The mean is not all. If one loss closes the firm, say no.
+
+**Old machines.** What you paid for repairs is gone, whatever you do. Compare only the future: one more year with the old machine (repairs, stops, and what it loses in selling price) against the equal yearly cost of a new one.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Your line has 95% efficiency on paper, but 75% in reality. Where do you look? *(Scatter of the times, short stops, missing parts.)*
+2. A manager says: "We have already spent 2 million, so we must finish." What do you answer? *(The 2 million are gone in both cases. Compare what is still to pay with what comes back.)*
+3. Why can two sensible people get different standard times for one job? *(Rating, allowance and the method they saw.)*
+4. When is payback the better number? *(When cash is short, or the future is very uncertain.)*

@@ -1,0 +1,60 @@
+---
+minutes: 45
+goals:
+  - Explain why ECM is stable and short pulses are clean.
+  - Judge when printing pays.
+  - Explain stress, grains and pores in printed metal.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Machines that correct themselves
+
+If the ECM gap gets smaller by chance, its resistance falls. More current flows, more metal goes, and the gap grows back. This is **negative feedback**, with no sensor at all.
+
+<Ask id="E08-06.q57" />
+
+**How far does heat get?** In the time t, it moves about √(4·a·t). For steel, a = 4 mm²/s.
+
+<Diagram draw="plot" args={{f:'4*sqrt(x)',names:'depth of the heat',xmax:100,ymax:44,xl:'pulse in µs',yl:'depth in µm',mark:'25 20'}} caption="A pulse of 25 µs heats 20 µm. A pulse of a picosecond heats only some nanometres." />
+
+With very short pulses, the metal turns into vapour before the rest gets warm. So the edge has no melt and no cracks.
+
+**Tool wear in EDM** hits the corners first, since each corner takes sparks from three sides. Rough with one tool, then finish with a fresh one. Wire EDM always shows a new piece of wire.
+
+### Why do printed parts bend?
+
+Each new layer is hot and wants to shrink. The cold layers below hold it. The strain α·ΔT is much larger than the yield strain:
+
+**Example 1.** ΔT = 1000 K: 0.012. The yield strain is 0.002. So the layer yields, and a stress near the yield point stays in the part. Cut from the plate, it bends up.
+
+<Ask id="E08-06.q58" />
+
+**Answers:** heat the plate, turn the direction of the laser lines after each layer, and relieve the stress **before** you cut the part off.
+
+**Grains.** The heat flows down, so the grains grow up through many layers. The part is then stronger in one direction than in another.
+
+**Fatigue** starts at the largest defect near the surface. In a printed part, these are **pores** and the **rough skin**. Hot pressing with gas closes the pores. Machining removes the skin. Without both, the fatigue strength can be less than half of forged metal.
+
+**Powder.** If the grains fill 60% of the volume, melting shrinks the layer. The next one gets thicker powder. In the end, the thickness is t/0.6: 67 µm instead of 40 µm.
+
+### Does printing pay?
+
+Printing is expensive per gram. It pays when the **shape** earns money later:
+
+- fewer kilograms that fly (some 1000 € per kilogram over the life),
+- cooling channels that make a mould faster,
+- one part instead of twenty that must be joined,
+- one single piece, today, instead of a mould in three months.
+
+For 50 000 simple brackets a year, pressing wins clearly.
+
+### Interview questions
+
+Answer aloud first.
+
+1. Why does ECM leave no stress in the part, but EDM does? *(No heat and no force against melting and freezing.)*
+2. You must drill 0.3 mm holes in a turbine blade, at a slant. Which process? *(EDM or laser; the blade conducts, but it has a ceramic coat, so the coat decides.)*
+3. How would you prove that a printed part is safe? *(X-ray scan, test bars from the same build, fatigue tests with the real surface.)*
+4. Why does a tower with thin walls get worse when it is printed alone? *(No time to cool between two layers.)*

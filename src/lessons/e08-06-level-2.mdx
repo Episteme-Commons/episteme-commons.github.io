@@ -1,0 +1,58 @@
+---
+minutes: 55
+goals:
+  - Calculate how fast ECM, EDM and jets remove metal.
+  - Choose the process from material, shape and number.
+  - Calculate build time, thread speed and cost of a print.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Metal without a cutting edge
+
+**ECM (electrochemical machining)** turns metal into ions. Faraday's law gives the mass: one mol of charge (96 500 C) dissolves M/z grams.
+
+<Math tex={String.raw`\dot m=\frac{I\,M}{z\,F}\qquad \dot V=\frac{\dot m}{\rho}`} display={true}/>
+
+<Diagram draw="erode" args={{way:'current',I:'1000'}} caption="ECM: the part is the positive side. Its metal goes into the salt water, and the tool does not wear." />
+
+**Example 1.** Iron, 1000 A: 1000 × 55.85/(2 × 96 500) = 0.289 g/s. With 7.86 g/cm³: **36.8 mm³/s**. The hardness plays no role.
+
+<Ask id="E08-06.q31" />
+
+**EDM (spark erosion)** melts tiny craters. Each spark brings the energy ½·C·U² of a capacitor. 10 µF at 100 V: 0.05 J. Larger sparks remove more metal, but leave a rougher face.
+
+**Water jet.** The pressure turns into speed: v = √(2p/ρ). At 300 MPa: √(2 × 300·10<sup>6</sup>/1000) = **775 m/s**. Grains of sand in the jet do the cutting.
+
+**Ultrasonic machining.** Grains hammer on the part some 20 000 times per second. A brittle part breaks out in small chips. A tough tool only gets dents. So soft steel can shape glass.
+
+### Which one fits?
+
+Ask three questions: Does the part **conduct**? Is it **brittle**? How **small** and how **many**?
+
+| Task | Good choice | Reason |
+| --- | --- | --- |
+| Narrow slot in hard steel | wire EDM | hardness does not count |
+| Many blades of a nickel alloy | ECM | no tool wear, no heat damage |
+| Tiny holes in ceramic | laser | needs no current through the part |
+| Thick plate, no heat | water jet | cuts nearly everything |
+| Shape in glass | ultrasonic | brittle parts chip |
+
+<Ask id="E08-06.q32" />
+
+### How long does a print take?
+
+The number of layers is height/thickness. Each layer costs its own time plus the time for new powder.
+
+<Diagram draw="print" args={{h:'60',t:'0.2'}} caption="The part grows layer by layer. The figure shows fewer layers than there are." />
+
+**Example 2.** 60 mm, 0.2 mm, 30 s per layer: 300 layers, **2.5 h**.
+
+<Ask id="E08-06.q33" />
+
+**Thread printers:** what goes in must come out. Filament area × feed = width × height × speed. 0.4 × 0.2 × 60 mm/s = 4.8 mm³/s, and with 1.75 mm filament (2.405 mm²) the feed is **2.0 mm/s**.
+
+**Weak direction.** Layers hold together worse than the threads themselves. So turn the part until the pull runs **along** the layers.
+
+**Printing or cutting?** Printing has nearly no setup cost, but a high cost per part. Set both costs equal: N·c₁ = S + N·c₂. With 60 €, 400 € and 20 €: N = 400/40 = **10 parts**.

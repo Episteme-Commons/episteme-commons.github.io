@@ -2,6 +2,7 @@ import {stripsSum,slopeAt,gradAt} from '../src/lib/maths.mjs';
 import {throwPlan,crashPlan,pullPlan,spinPlan,loopPlan,waveAt} from '../src/lib/move.mjs';
 import {barPlan,pistonPlan,planetPlan,camAt,rotorPlan,shakeAt} from '../src/lib/mech.mjs';
 import {fitPlan,mouldPlan,rollPlan,diePlan,pressPlan,cupPlan,chipPlan,forcePlan,lathePlan} from '../src/lib/make.mjs';
+import {seamPlan,spotPlan,erodePlan,printPlan,sinePlan,roughPlan,wiresPlan,stockPlan,jobsPlan,linePlan,cashPlan} from '../src/lib/shop.mjs';
 import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/lib/parts.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
 import {nozzlePlan} from '../src/lib/flow.mjs';
@@ -360,4 +361,40 @@ test('fits, casting, forming and cutting figures match independent values',()=>{
  // The power is the same, seen from the tool or from the metal.
  near(g.Fs*k.shearSpeed+g.F*k.r,900);
  const l=lathePlan({D:'60',N:'750',f:'0.2',L:'240'});near(l.time,1.6);near(l.v,2*Math.PI*30*750/1000);
+});
+test('Weld speed, printed layers, sine bar, order size and interest match independent values',()=>{
+ const n=x=>Number(x.replace('−','-').replace(/(\d)[ ,\u202f](?=\d{3}(\D|$))/g,'$1').split(' ')[0]);
+ // Energy balance for one second, and the depth from the area of a half circle.
+ for(let v=1;v<=20;v++){const r=rows('E08-05',v),J=25*200*.8;assert.ok(Math.abs(n(r['Heat per mm'])*v-J)<=v*.51);assert.ok(Math.abs(n(r['Melted area'])*v*10*2-J)<=v*1.01);const d=Math.min(10,Math.sqrt(J/v/20*2/Math.PI));assert.ok(Math.abs(n(r['Depth of the seam'])-d)<.051)}
+ // Stack the layers one by one.
+ for(let k=1;k<=10;k++){const t=k*.05,r=rows('E08-06',t);let m=0,h=0;while(h<60-1e-6){h+=t;m++}assert.ok(Math.abs(n(r['Number of layers'])-60/t)<.51&&Math.abs(m-60/t)<1);assert.ok(Math.abs(n(r['Time with 40 s per layer'])-60/t/90)<.051)}
+ // Find the angle by trying, and its error by a second stack.
+ const find=h=>{let a=0,b=90;for(let i=0;i<60;i++){const m=(a+b)/2;200*Math.sin(m*Math.PI/180)<h?a=m:b=m}return a};
+ for(let h=0;h<=160;h+=5){const r=rows('E08-07',h);assert.ok(Math.abs(n(r['Angle θ'].replace('°',''))-find(h))<.0051);assert.ok(Math.abs(n(r['Error of θ if the stack is 5 µm wrong'])-(find(h+.005)-find(h))*3600)<.06)}
+ // Simulate the year day by day.
+ for(const Q of [50,100,200,300,600]){const r=rows('E08-09',Q);let stock=0,sum=0,orders=0;for(let d=0;d<36000;d++){if(stock<=1e-9){stock+=Q;orders++}const use=1200/3600;sum+=stock-use/2;stock-=use}assert.ok(Math.abs(n(r['Orders per year'])-orders/10)<.11);assert.ok(Math.abs(n(r['Storing'])-sum/36000*3)<1.1);assert.ok(Math.abs(n(r['Ordering'])-orders/10*50)<5.1)}
+ // Put the savings into the bank until year 4, then compare with the price there.
+ for(let i=0;i<=30;i++){let bank=0,price=10000;for(let y=1;y<=4;y++){bank=bank*(1+i/100)+3500;price*=1+i/100}const r=rows('E08-11',i);assert.ok(Math.abs(n(r['Minus the price'])-(bank-price)/(1+i/100)**4)<.51)}
+});
+test('welding, measuring and planning figures agree with independent ways to the same number',()=>{
+ const near=(a,b,t=1e-6)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`);
+ // Heat of one second, spread over the way of one second.
+ const w=seamPlan({V:25,I:240,v:6,eff:.75,melt:.6,um:10});near(w.H*6,.75*25*240);near(w.area*6*10,.6*.75*6000);
+ // Spot weld: power from the voltage over the joint.
+ const V=8000*100e-6;near(spotPlan({I:8,R:100,t:200}).J,V*8000*.2);
+ // ECM: count the electrons, two per iron atom.
+ const atoms=1000/1.602177e-19/2,gram=atoms/6.02214e23*55.85;near(erodePlan({I:1000,M:55.85,z:2,rho:7.86}).g,gram,1e-3);
+ let layers=0,z=0;while(z<60-1e-9){z+=.2;layers++}const p=printPlan({h:60,t:.2,sec:30});near(p.N,layers);near(p.hours,2.5);
+ near(200*Math.sin(sinePlan({L:200,h:100}).angle*Math.PI/180),100);
+ const r=roughPlan({p:'4 8 3 6 1 5 2 3'});near(r.Ra,1.75);near(r.Rt,7);near(r.d.reduce((a,b)=>a+b,0),0);
+ // Best wire: its centre lies so that the wire touches both flanks where groove and thread are equally wide.
+ const best=wiresPlan({p:2,w:1.155}).best;near(best/2*Math.cos(Math.PI/6),2/4);
+ // Order size: the day by day stock has the stated mean, and nothing is left for safety when the delivery comes.
+ const k=stockPlan({Q:240,d:12,L:7,s:30});let sum=0;for(let i=0;i<2e4;i++)sum+=30+240*(1-(i+.5)/2e4);near(k.mean,sum/2e4);near(k.R-7*12,30);near(k.T*12,240);
+ // Johnson: the stated order is as good as the best of all 24 orders.
+ const jobs='A 3 6 / B 7 2 / C 4 7 / D 5 4',perm=s=>s.length<2?[s]:s.flatMap(x=>perm(s.filter(y=>y!==x)).map(t=>[x,...t])),ends=perm(['A','B','C','D']).map(o=>jobsPlan({jobs,order:o.join(' ')}).end);
+ assert.equal(jobsPlan({jobs,order:'A C D B'}).end,22);assert.equal(Math.min(...ends),22);
+ const l=linePlan({st:'5+3 / 9 / 4+3'});assert.equal(l.C,9);near(l.eff,24/27);assert.equal(l.idle,3);
+ // Present worth: put it in the bank and pay the savings out of it each year. In the end, nothing is left.
+ const c=cashPlan({flows:'-5000 2000 2000 2000',i:8});let bank=c.npv+5000;for(let y=0;y<3;y++)bank=bank*1.08-2000;near(bank,0,1e-6);
 });

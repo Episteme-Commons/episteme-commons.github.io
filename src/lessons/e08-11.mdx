@@ -1,0 +1,72 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How long should a job take?
+
+First ask if it is needed at all. **Method study** looks at each step: Can we leave it out? Can we join it with another one? Can the tool lie closer? Only then do you take a watch.
+
+Watch a worker and measure the time T. But is this worker fast or slow? The observer **rates the pace**: 100% is a pace that a trained person can keep up all day.
+
+<Math tex={String.raw`T_\text{normal}=T\cdot R\qquad T_\text{standard}=T_\text{normal}\,(1+A)`} display={true}/>
+
+R is the pace, A the **allowance** for rest, small needs and delays.
+
+<Ask id="E08-11.q01" />
+
+<Ask id="E08-11.q02" />
+
+**No time to watch all day?** Look at random moments and count: working or waiting? The share of your looks is the share of the time. This is **work sampling**.
+
+### How fast can a line be?
+
+On a line, each station does a part of the work. The product moves on when all are ready. So the **slowest station** sets the pace.
+
+<Ask id="E08-11.q03" />
+
+Often you know the demand first. Then the **cycle time** is
+
+<Math tex={String.raw`C=\frac{\text{working time per day}}{\text{products per day}}`} display={true}/>
+
+No station may need more than this. The smallest number of stations is the sum of all tasks divided by C, rounded up.
+
+<Ask id="E08-11.q04" />
+
+The **efficiency** tells you how much of the paid time is work:
+
+<Math tex={String.raw`\eta=\frac{\text{sum of the tasks}}{\text{stations}\times C}`} display={true}/>
+
+It is never 100%, because tasks cannot be cut into any size, and some must come before others.
+
+### Is money today the same as money later?
+
+No. 1000 € in the bank at 5% become 1050 € in one year. So 1050 € next year are worth 1000 € today. To compare payments, move them all to **today**:
+
+<Math tex={String.raw`P=\frac F{(1+i)^n}`} display={true}/>
+
+F is the payment after n years, i the interest.
+
+<Ask id="E08-11.q05" />
+
+Add all payments in today's value, with minus for what you pay. This is the **present worth**. Above zero: the plan is better than the bank.
+
+<Explore id="E08-11" />
+
+**A quick check** is the payback time: price/savings per year. It is simple, but it forgets the interest and all that comes later.
+
+**Forget what is gone.** Money that you already spent is the same in every plan. Compare only what still lies ahead.
+
+### Worked engineering example
+
+A worker needs 5 min on average for a job, at a pace of 110%. The allowance is 10%.
+
+1. **Normal time:** 5 × 1.1 = 5.5 min.
+2. **Standard time:** 5.5 × 1.1 = **6.05 min**.
+3. **Parts in 8 hours:** 480/6.05 = **79**.
+
+**A device for 2000 €** saves 900 € at the end of each of three years. The interest is 8%.
+
+4. **Today's values:** 900/1.08 = 833, 900/1.166 = 772, 900/1.260 = 714. Sum: 2319 €.
+5. **Present worth:** 2319 − 2000 = **+319 €**. Buy it.
+
+For more, see the notes on [line balancing](https://faculty.ksu.edu.sa/sites/default/files/line_balancing.pdf) of King Saud University.

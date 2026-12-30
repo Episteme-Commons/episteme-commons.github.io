@@ -1,0 +1,63 @@
+---
+minutes: 45
+goals:
+  - Separate the errors of people, instruments and parts.
+  - Explain hidden errors of form and angle.
+  - Judge what a surface does in service.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Who is wrong: the part, the tool or the person?
+
+Before you blame the machine, check the measuring. Ten people measure ten parts, each one three times. Two numbers come out:
+
+- **Repeatability:** one person, same part. This is the instrument.
+- **Reproducibility:** different people. This is the method.
+
+<Ask id="E08-07.q57" />
+
+A usual rule: the scatter of the measuring should take less than 10% of the tolerance. Above 30%, you cannot use the method.
+
+**Near the limit.** With an uncertainty of 5 µm and a tolerance of ±25 µm, a reading of 24 can be a bad part. If you must be sure, accept only up to 20. You then lose 20% of the tolerance. Better instruments give the shop more room.
+
+**Force.** A ball gets flatter between the jaws by 0.4·F<sup>2/3</sup> µm (10 mm steel). At 5 N this is 1.2 µm. So instruments of high quality press gently, always with the same force.
+
+<Diagram draw="plot" args={{f:'0.4*x^(2/3)',names:'error',xmax:20,ymax:3.2,xl:'force in N',yl:'error in µm',mark:'5 1.17'}} caption="A steel ball of 10 mm between flat jaws." />
+
+**Light, too.** An interferometer counts waves. But the wavelength depends on the air: about 1 millionth per degree. Over 1 m, this is 1 µm.
+
+### A circle that is not round
+
+A form with **three rounded corners** can have the same width in all directions. Two jaws see a perfect circle. But it does not fit into a ring of this size. Such forms come out of centreless grinding. Find them on a turning table, or in a V-block.
+
+**Three points always give a circle.** A measuring machine that touches a hole three times cannot see its form. It needs many points.
+
+**Tilt.** A table that tilts by 5″ moves the tool 300 mm above it by 300 × 5/206 265 = 7.3 µm. Good machines put the scale close to the tool.
+
+### What does a surface do?
+
+| Service | What matters |
+| --- | --- |
+| Changing load | the depth and sharpness of the valleys |
+| Bearing | flat tops, some valleys for oil |
+| Press fit | peaks are pressed flat, so the grip gets less |
+| Seal | direction of the marks, across the leak |
+
+A valley acts as a notch: K<sub>t</sub> = 1 + 2·√(depth/radius). 5 µm deep with a radius of 20 µm: K<sub>t</sub> = **2**.
+
+<Ask id="E08-07.q58" />
+
+**Finer is not safer.** From Ra 3.2 to 0.4, the cost can rise several times. Ask for it only where the face works.
+
+**Why do gauge blocks stick?** Their faces are so flat that a thin film of liquid and the forces between atoms hold them. The pressure of the air is too small to explain it, and they also hold in a vacuum.
+
+### Interview questions
+
+Answer aloud first.
+
+1. A part is good in your lab and bad at the customer. What do you check first? *(Temperature, then the method and the datum faces.)*
+2. Why is a micrometer better than a caliper? *(Abbe: its scale lies in line with the part.)*
+3. How do you measure the flatness of a table of 2 m? *(Autocollimator or level in steps, and add up the angles.)*
+4. Which reading would you repeat, and which would you not? *(Repeat against chance; a fixed error needs a check with a known part.)*

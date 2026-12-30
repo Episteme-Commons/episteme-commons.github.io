@@ -1,0 +1,62 @@
+---
+minutes: 65
+goals:
+  - Calculate the gap in ECM and the power in EDM.
+  - Decide between processes by time and damage.
+  - Calculate the energy, rate and steps of a print.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### How does the ECM gap set itself?
+
+The current per area is κ·U/y. It dissolves metal with the speed κ·U·E/(ρ·y), where E is the mass per charge. In the steady state, this speed equals the feed v:
+
+<Math tex={String.raw`y=\frac{\kappa\,(U-\Delta U)\,E}{\rho\,v}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'0.06/x',names:'gap',xmin:0.1,xmax:1,ymax:0.6,xl:'feed in mm/min',yl:'gap in mm',mark:'0.3 0.2'}} caption="Twice the feed, half the gap." />
+
+<Ask id="E08-06.q44" />
+
+**Alloys.** Each element needs its own charge. Add the needs per gram:
+
+<Math tex={String.raw`\frac1E=\sum\frac{x_i\,z_i}{M_i}`} display={true}/>
+
+**Example 1.** 80% Ni (58.7, 2) and 20% Cr (52, 3): 0.02726 + 0.01154 = 0.03880 mol/g. E = **25.8 g per mol of charge**.
+
+### Power in an RC circuit
+
+The capacitor charges as U = U₀·(1 − e<sup>−t/τ</sup>) with τ = R·C. The spark jumps at the voltage U<sub>s</sub>.
+
+<Diagram draw="plot" args={{f:'200*(1-exp(0-x/50))',names:'voltage',xmax:200,ymax:200,xl:'time in µs',yl:'voltage in V',mark:'65.5 146'}} caption="U₀ = 200 V, τ = 50 µs. The spark jumps at 146 V, after 65 µs." />
+
+A small U<sub>s</sub> gives many weak sparks, a large one few strong sparks. The mean power ½CU<sub>s</sub>²/t is largest at **U<sub>s</sub> = 0.72·U₀**, with t = 1.26·τ.
+
+**Example 2.** R = 50 Ω, C = 10 µF, U<sub>s</sub> = 146 V: energy 0.1066 J, time 1.31 × 500 µs = 655 µs. Mean power **163 W**.
+
+### Time and damage
+
+EDM leaves a thin **white layer**: metal that melted and froze again, with fine cracks and pull stress. Under changing load, polish or etch it away.
+
+Compare whole jobs, not only rates. 24 000 mm³ at 200 mm³/min need 2 h of roughing. Add 90 min of finishing. Milling in 4 h is then slower, but it leaves no white layer.
+
+**Printing wins** with shapes that no tool can reach, such as cooling channels that follow a curved face.
+
+### Energy per volume
+
+<Math tex={String.raw`E_V=\frac{P}{v\,h\,t}`} display={true}/>
+
+**Example 3.** 200 W, 800 mm/s, h = 0.1 mm, t = 0.04 mm: 200/3.2 = **62.5 J/mm³**. Too little leaves holes between the lines. Too much opens a keyhole with round pores. The volume rate is v·h·t = 3.2 mm³/s, only 11.5 cm³/h.
+
+**Steps on a slope.** A face that rises with θ from the horizontal shows steps of c = t·cos θ. Steep faces are smooth, flat slopes are rough.
+
+<Ask id="E08-06.q45" />
+
+**Fill the plate.** The powder time belongs to the layer, not to the part. With 10 s of powder and 6 s of laser per part, ten parts need 70 s per layer: 7 s each instead of 16 s.
+
+### Exam traps
+
+- In ECM, the valence z stands below: more charges, less metal.
+- MRR in EDM depends on the melting point, not on the hardness.
+- A brittle material with grain jets: rate ~ v<sup>1.5</sup>.

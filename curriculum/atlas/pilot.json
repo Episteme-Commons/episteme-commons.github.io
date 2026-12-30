@@ -1433,6 +1433,118 @@
       "locator": "Machining",
       "url": "https://www.egr.msu.edu/~pkwon/me478/machining.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "iitg-welding",
+      "author": "IIT Guwahati",
+      "title": "Course notes",
+      "locator": "Metal welding processes",
+      "url": "https://www.iitg.ac.in/engfac/ganu/public_html/metal_welding_processes.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "ksu-welding",
+      "author": "King Saud University",
+      "title": "Introduction to Manufacturing lecture",
+      "locator": "Lecture 9; fusion welding",
+      "url": "https://faculty.ksu.edu.sa/sites/default/files/09%20-%20Welding%20%28AMS%20Dec01_26%29.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "vssut-nontraditional",
+      "author": "Veer Surendra Sai University of Technology",
+      "title": "Lecture notes",
+      "locator": "Non-traditional machining",
+      "url": "https://vssut.ac.in/lecture_notes/lecture1511908626.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "montana-prototyping",
+      "author": "Montana State University",
+      "title": "IME 471 lecture",
+      "locator": "Lectures 9 and 10; rapid prototyping",
+      "url": "https://www.montana.edu/dsobek/teaching/ime471/lectures/Lecture%209%20-%2010%20-%20Rapid%20Prototyping.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "vssut-metrology",
+      "author": "Veer Surendra Sai University of Technology",
+      "title": "Lecture notes",
+      "locator": "Metrology, quality control and reliability",
+      "url": "https://vssut.ac.in/lecture_notes/lecture1424082946.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nist-surface",
+      "author": "NIST",
+      "title": "NISTIR 89-4088",
+      "locator": "Surface finish metrology tutorial",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir89-4088.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-inventory",
+      "author": "MIT OpenCourseWare",
+      "title": "15.760B Introduction to Operations Management",
+      "locator": "Class 6; inventory",
+      "url": "https://www.ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/a6608e17a8ec8957ab797240629d9d6a_lec6_invntry.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mit-demand",
+      "author": "MIT OpenCourseWare",
+      "title": "ESD.260J Logistics Systems",
+      "locator": "Lecture 11; inventory with uncertain demand",
+      "url": "https://ocw.mit.edu/courses/esd-260j-logistics-systems-fall-2006/8b53c45fd26ffff706d815131e8d177e_lect11.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "uky-forecast",
+      "author": "University of Kentucky",
+      "title": "Operations management notes",
+      "locator": "Forecasting",
+      "url": "https://www.uky.edu/~dsianita/300/forecast.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "uky-schedule",
+      "author": "University of Kentucky",
+      "title": "Operations management notes",
+      "locator": "Scheduling",
+      "url": "https://www.uky.edu/~dsianita/300/schedule.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "ksu-work",
+      "author": "King Saud University",
+      "title": "Work measurement lecture",
+      "locator": "Introduction to work measurement",
+      "url": "https://fac.ksu.edu.sa/sites/default/files/5-a_intro_to_work_measurement_-p1_ams_mar18_17_0.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "emu-time-study",
+      "author": "Eastern Mediterranean University",
+      "title": "IENG 301 lecture",
+      "locator": "Chapter 20; time study",
+      "url": "https://staff.emu.edu.tr/orhankorhan/Documents/courses/ieng301-mane301/Lecture-Notes/spring2019-2020/CH20.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "ksu-line",
+      "author": "King Saud University",
+      "title": "IE 314 lecture",
+      "locator": "Lecture 5; assembly-line balancing",
+      "url": "https://faculty.ksu.edu.sa/sites/default/files/line_balancing.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "vssut-economics",
+      "author": "Veer Surendra Sai University of Technology",
+      "title": "Lecture notes",
+      "locator": "Engineering economics and costing",
+      "url": "https://www.vssut.ac.in/lecture_notes/lecture1424714805.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -5307,6 +5419,290 @@
       "definition": "The time until a tool is worn, which falls steeply with the cutting speed.",
       "source_ids": [
         "mit-cutting"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "joining.heat-input",
+      "title": "Heat input",
+      "lesson_id": "E08-05",
+      "definition": "The heat that each millimetre of a weld gets: power times efficiency divided by speed.",
+      "source_ids": [
+        "iitg-welding"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "joining.heat-affected-zone",
+      "title": "Heat-affected zone",
+      "lesson_id": "E08-05",
+      "definition": "The metal beside a weld that did not melt, but got so hot that it changed.",
+      "source_ids": [
+        "iitg-welding",
+        "ksu-welding"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "joining.residual-stress",
+      "title": "Residual stress of a weld",
+      "lesson_id": "E08-05",
+      "definition": "Stress that stays because the hot seam shrinks and the cold plate holds it.",
+      "source_ids": [
+        "iitg-welding",
+        "ksu-welding"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "joining.resistance-welding",
+      "title": "Resistance welding",
+      "lesson_id": "E08-05",
+      "definition": "Joining under pressure with the heat I²Rt of a current.",
+      "source_ids": [
+        "iitg-welding"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "joining.brazing",
+      "title": "Brazing and soldering",
+      "lesson_id": "E08-05",
+      "definition": "Joining with a molten filler, while the parts stay solid.",
+      "source_ids": [
+        "iitg-welding"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "erosion.spark",
+      "title": "Spark erosion",
+      "lesson_id": "E08-06",
+      "definition": "Removing metal with short sparks between a tool and a part in oil (EDM).",
+      "source_ids": [
+        "vssut-nontraditional"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "erosion.electrochemical",
+      "title": "Electrochemical machining",
+      "lesson_id": "E08-06",
+      "definition": "Dissolving metal with a current in salt water, by Faraday’s law.",
+      "source_ids": [
+        "vssut-nontraditional"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "erosion.grains",
+      "title": "Removal by grains",
+      "lesson_id": "E08-06",
+      "definition": "Removing brittle or hard material with hard grains that are shaken or thrown.",
+      "source_ids": [
+        "vssut-nontraditional"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "additive.layer",
+      "title": "Building by layers",
+      "lesson_id": "E08-06",
+      "definition": "Making a part from many thin layers, without a mould or a cutter.",
+      "source_ids": [
+        "montana-prototyping"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "additive.stair-step",
+      "title": "Stair-step error",
+      "lesson_id": "E08-06",
+      "definition": "The steps that flat layers leave on a sloping surface.",
+      "source_ids": [
+        "montana-prototyping"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "metrology.systematic-error",
+      "title": "Systematic error",
+      "lesson_id": "E08-07",
+      "definition": "An error that is the same in each reading, so that a mean does not remove it.",
+      "source_ids": [
+        "vssut-metrology"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "metrology.gauge-block",
+      "title": "Gauge block",
+      "lesson_id": "E08-07",
+      "definition": "A block with a very exact length, used as a standard.",
+      "source_ids": [
+        "vssut-metrology"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "metrology.limit-gauge",
+      "title": "Limit gauge",
+      "lesson_id": "E08-07",
+      "definition": "A gauge with a GO and a NO-GO side that sorts parts into good and bad.",
+      "source_ids": [
+        "vssut-metrology"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "metrology.sine-bar",
+      "title": "Sine bar",
+      "lesson_id": "E08-07",
+      "definition": "A bar with two rollers that turns a height into an exact angle.",
+      "source_ids": [
+        "vssut-metrology"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "metrology.fringe",
+      "title": "Interference fringe",
+      "lesson_id": "E08-07",
+      "definition": "A stripe that joins points with the same gap, half a wavelength from the next.",
+      "source_ids": [
+        "vssut-metrology"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "metrology.roughness",
+      "title": "Surface roughness Ra",
+      "lesson_id": "E08-07",
+      "definition": "The mean distance of a profile from its mean line.",
+      "source_ids": [
+        "nist-surface"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.forecast",
+      "title": "Smoothed forecast",
+      "lesson_id": "E08-09",
+      "definition": "A forecast that moves by a part of its last error.",
+      "source_ids": [
+        "uky-forecast"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.forecast-error",
+      "title": "Mean size of the error",
+      "lesson_id": "E08-09",
+      "definition": "The mean of the errors without signs; signs show a bias.",
+      "source_ids": [
+        "uky-forecast"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.order-quantity",
+      "title": "Economic order quantity",
+      "lesson_id": "E08-09",
+      "definition": "The order size at which ordering and storing cost the same per year.",
+      "source_ids": [
+        "mit-inventory"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.reorder-point",
+      "title": "Reorder point",
+      "lesson_id": "E08-09",
+      "definition": "The stock at which you order: use during delivery plus safety stock.",
+      "source_ids": [
+        "mit-inventory",
+        "mit-demand"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.sequence",
+      "title": "Order of jobs",
+      "lesson_id": "E08-09",
+      "definition": "A rule that decides which job runs first, such as the shortest or the earliest due.",
+      "source_ids": [
+        "uky-schedule"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "planning.requirements",
+      "title": "Material requirements",
+      "lesson_id": "E08-09",
+      "definition": "The parts to buy or make, found from the product structure, the stock and the times.",
+      "source_ids": [
+        "uky-schedule"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "work.standard-time",
+      "title": "Standard time",
+      "lesson_id": "E08-11",
+      "definition": "Observed time × pace × (1 + allowance).",
+      "source_ids": [
+        "ksu-work",
+        "emu-time-study"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "work.sampling",
+      "title": "Work sampling",
+      "lesson_id": "E08-11",
+      "definition": "Finding the share of an activity from looks at random moments.",
+      "source_ids": [
+        "ksu-work"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "line.cycle-time",
+      "title": "Cycle time",
+      "lesson_id": "E08-11",
+      "definition": "The time between two products that leave a line.",
+      "source_ids": [
+        "ksu-line"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "line.balance",
+      "title": "Line balance",
+      "lesson_id": "E08-11",
+      "definition": "Sharing the tasks so that all stations have nearly the same work.",
+      "source_ids": [
+        "ksu-line"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "economy.time-value",
+      "title": "Time value of money",
+      "lesson_id": "E08-11",
+      "definition": "Money today is worth more than the same amount later.",
+      "source_ids": [
+        "vssut-economics"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "economy.present-worth",
+      "title": "Present worth",
+      "lesson_id": "E08-11",
+      "definition": "All payments moved to today with the interest and added.",
+      "source_ids": [
+        "vssut-economics"
       ],
       "scientific_status": "draft"
     }
@@ -11863,6 +12259,471 @@
       "source_ids": [
         "mit-cutting",
         "mit-process-performance"
+      ]
+    },
+    {
+      "id": "edge.576",
+      "from": "energy.power",
+      "to": "joining.heat-input",
+      "type": "relates_to",
+      "reason": "The arc is a source of heat with the power U·I.",
+      "conditions": "Steady arc.",
+      "source_ids": [
+        "iitg-welding"
+      ]
+    },
+    {
+      "id": "edge.577",
+      "from": "process.family",
+      "to": "joining.heat-input",
+      "type": "prerequisite_for",
+      "reason": "Joining is one family of processes.",
+      "conditions": "Metals.",
+      "source_ids": [
+        "iitg-welding"
+      ]
+    },
+    {
+      "id": "edge.578",
+      "from": "joining.heat-input",
+      "to": "joining.heat-affected-zone",
+      "type": "prerequisite_for",
+      "reason": "More heat per length gives a wider zone and slower cooling.",
+      "conditions": "Same plate.",
+      "source_ids": [
+        "iitg-welding"
+      ]
+    },
+    {
+      "id": "edge.579",
+      "from": "material.heat-treatment",
+      "to": "joining.heat-affected-zone",
+      "type": "prerequisite_for",
+      "reason": "The welding heat works like a short heat treatment.",
+      "conditions": "Steel that can harden.",
+      "source_ids": [
+        "iitg-welding"
+      ]
+    },
+    {
+      "id": "edge.580",
+      "from": "solid.thermal-stress",
+      "to": "joining.residual-stress",
+      "type": "relates_to",
+      "reason": "The seam wants to shrink, and the plate does not let it.",
+      "conditions": "Stiff plate.",
+      "source_ids": [
+        "iitg-welding"
+      ]
+    },
+    {
+      "id": "edge.581",
+      "from": "joining.heat-input",
+      "to": "joining.residual-stress",
+      "type": "prerequisite_for",
+      "reason": "The heated strip shrinks when it cools.",
+      "conditions": "One-sided heat.",
+      "source_ids": [
+        "iitg-welding"
+      ]
+    },
+    {
+      "id": "edge.582",
+      "from": "joining.resistance-welding",
+      "to": "joining.heat-input",
+      "type": "distinguishes_from",
+      "reason": "The heat comes from the current in the sheet, not from an arc.",
+      "conditions": "Contact under pressure.",
+      "source_ids": [
+        "iitg-welding"
+      ]
+    },
+    {
+      "id": "edge.583",
+      "from": "joining.brazing",
+      "to": "joining.heat-affected-zone",
+      "type": "distinguishes_from",
+      "reason": "Less heat, so the parts change less.",
+      "conditions": "Filler melts below the parts.",
+      "source_ids": [
+        "iitg-welding"
+      ]
+    },
+    {
+      "id": "edge.584",
+      "from": "joint.shear-joint",
+      "to": "joining.brazing",
+      "type": "relates_to",
+      "reason": "Both joints carry load over an area of overlap.",
+      "conditions": "Thin gap.",
+      "source_ids": [
+        "iitg-welding"
+      ]
+    },
+    {
+      "id": "edge.585",
+      "from": "process.family",
+      "to": "erosion.spark",
+      "type": "prerequisite_for",
+      "reason": "It is a way to cut material away without a cutting edge.",
+      "conditions": "Conducting part.",
+      "source_ids": [
+        "vssut-nontraditional"
+      ]
+    },
+    {
+      "id": "edge.586",
+      "from": "cutting.specific-energy",
+      "to": "erosion.spark",
+      "type": "relates_to",
+      "reason": "Melting needs far more energy per volume than cutting.",
+      "conditions": "Metals.",
+      "source_ids": [
+        "vssut-nontraditional"
+      ]
+    },
+    {
+      "id": "edge.587",
+      "from": "erosion.spark",
+      "to": "erosion.electrochemical",
+      "type": "distinguishes_from",
+      "reason": "Sparks melt the metal, a current dissolves it.",
+      "conditions": "Conducting part.",
+      "source_ids": [
+        "vssut-nontraditional"
+      ]
+    },
+    {
+      "id": "edge.588",
+      "from": "erosion.grains",
+      "to": "erosion.spark",
+      "type": "distinguishes_from",
+      "reason": "Grains also work on material that does not conduct.",
+      "conditions": "Hard or brittle parts.",
+      "source_ids": [
+        "vssut-nontraditional"
+      ]
+    },
+    {
+      "id": "edge.589",
+      "from": "process.family",
+      "to": "additive.layer",
+      "type": "prerequisite_for",
+      "reason": "It is a way to build a shape up.",
+      "conditions": "Any shape.",
+      "source_ids": [
+        "montana-prototyping"
+      ]
+    },
+    {
+      "id": "edge.590",
+      "from": "process.break-even",
+      "to": "additive.layer",
+      "type": "relates_to",
+      "reason": "No mould to pay, but each part takes long.",
+      "conditions": "Few parts.",
+      "source_ids": [
+        "montana-prototyping"
+      ]
+    },
+    {
+      "id": "edge.591",
+      "from": "additive.layer",
+      "to": "additive.stair-step",
+      "type": "prerequisite_for",
+      "reason": "Flat layers cannot follow a slope exactly.",
+      "conditions": "Constant layer.",
+      "source_ids": [
+        "montana-prototyping"
+      ]
+    },
+    {
+      "id": "edge.592",
+      "from": "measurement.uncertainty",
+      "to": "metrology.systematic-error",
+      "type": "prerequisite_for",
+      "reason": "Random and constant errors need different cures.",
+      "conditions": "Repeated readings.",
+      "source_ids": [
+        "vssut-metrology"
+      ]
+    },
+    {
+      "id": "edge.593",
+      "from": "solid.thermal-strain",
+      "to": "metrology.systematic-error",
+      "type": "relates_to",
+      "reason": "A warm part is longer than at 20 °C.",
+      "conditions": "Steel.",
+      "source_ids": [
+        "vssut-metrology"
+      ]
+    },
+    {
+      "id": "edge.594",
+      "from": "metrology.gauge-block",
+      "to": "metrology.systematic-error",
+      "type": "relates_to",
+      "reason": "A known length shows the constant error.",
+      "conditions": "Clean faces.",
+      "source_ids": [
+        "vssut-metrology"
+      ]
+    },
+    {
+      "id": "edge.595",
+      "from": "tolerance.tolerance",
+      "to": "metrology.limit-gauge",
+      "type": "prerequisite_for",
+      "reason": "The two sides of the gauge have the two limits.",
+      "conditions": "One size.",
+      "source_ids": [
+        "vssut-metrology"
+      ]
+    },
+    {
+      "id": "edge.596",
+      "from": "metrology.gauge-block",
+      "to": "metrology.sine-bar",
+      "type": "prerequisite_for",
+      "reason": "The blocks set the height.",
+      "conditions": "Small angles.",
+      "source_ids": [
+        "vssut-metrology"
+      ]
+    },
+    {
+      "id": "edge.597",
+      "from": "angle.ratios",
+      "to": "metrology.sine-bar",
+      "type": "prerequisite_for",
+      "reason": "Height divided by length is the sine.",
+      "conditions": "Right angle at the table.",
+      "source_ids": [
+        "vssut-metrology"
+      ]
+    },
+    {
+      "id": "edge.598",
+      "from": "wave.travelling",
+      "to": "metrology.fringe",
+      "type": "relates_to",
+      "reason": "Two light waves meet and make dark and bright stripes.",
+      "conditions": "One colour.",
+      "source_ids": [
+        "vssut-metrology"
+      ]
+    },
+    {
+      "id": "edge.599",
+      "from": "cutting.tool-life",
+      "to": "metrology.roughness",
+      "type": "relates_to",
+      "reason": "A worn tool leaves a rougher surface.",
+      "conditions": "Turning.",
+      "source_ids": [
+        "nist-surface"
+      ]
+    },
+    {
+      "id": "edge.600",
+      "from": "metrology.roughness",
+      "to": "tolerance.tolerance",
+      "type": "relates_to",
+      "reason": "A fine tolerance makes no sense on a rough surface.",
+      "conditions": "Small tolerances.",
+      "source_ids": [
+        "nist-surface"
+      ]
+    },
+    {
+      "id": "edge.601",
+      "from": "planning.forecast",
+      "to": "planning.forecast-error",
+      "type": "prerequisite_for",
+      "reason": "Compare the forecast with what really happened.",
+      "conditions": "Same period.",
+      "source_ids": [
+        "uky-forecast"
+      ]
+    },
+    {
+      "id": "edge.602",
+      "from": "series.sum",
+      "to": "planning.forecast",
+      "type": "relates_to",
+      "reason": "Old values count with falling weights that add up to one.",
+      "conditions": "Constant factor.",
+      "source_ids": [
+        "uky-forecast"
+      ]
+    },
+    {
+      "id": "edge.603",
+      "from": "process.break-even",
+      "to": "planning.order-quantity",
+      "type": "prerequisite_for",
+      "reason": "Each order has a fixed cost that many parts share.",
+      "conditions": "Even use.",
+      "source_ids": [
+        "mit-inventory"
+      ]
+    },
+    {
+      "id": "edge.604",
+      "from": "derivative.optimisation",
+      "to": "planning.order-quantity",
+      "type": "relates_to",
+      "reason": "The lowest total cost has the slope zero.",
+      "conditions": "Even use.",
+      "source_ids": [
+        "mit-inventory"
+      ]
+    },
+    {
+      "id": "edge.605",
+      "from": "planning.order-quantity",
+      "to": "planning.reorder-point",
+      "type": "prerequisite_for",
+      "reason": "First how much, then when.",
+      "conditions": "Known delivery time.",
+      "source_ids": [
+        "mit-inventory",
+        "mit-demand"
+      ]
+    },
+    {
+      "id": "edge.606",
+      "from": "planning.forecast-error",
+      "to": "planning.reorder-point",
+      "type": "prerequisite_for",
+      "reason": "Larger errors need more safety stock.",
+      "conditions": "Chance errors.",
+      "source_ids": [
+        "mit-demand"
+      ]
+    },
+    {
+      "id": "edge.607",
+      "from": "planning.requirements",
+      "to": "planning.order-quantity",
+      "type": "distinguishes_from",
+      "reason": "Parts of a product follow the plan, not a chance demand.",
+      "conditions": "Product structure is known.",
+      "source_ids": [
+        "uky-schedule"
+      ]
+    },
+    {
+      "id": "edge.608",
+      "from": "planning.requirements",
+      "to": "planning.sequence",
+      "type": "prerequisite_for",
+      "reason": "The needed parts become jobs for the machines.",
+      "conditions": "Limited machines.",
+      "source_ids": [
+        "uky-schedule"
+      ]
+    },
+    {
+      "id": "edge.609",
+      "from": "planning.sequence",
+      "to": "line.cycle-time",
+      "type": "relates_to",
+      "reason": "Both ask which station or machine limits the output.",
+      "conditions": "Several machines.",
+      "source_ids": [
+        "uky-schedule",
+        "ksu-line"
+      ]
+    },
+    {
+      "id": "edge.610",
+      "from": "process.family",
+      "to": "work.standard-time",
+      "type": "prerequisite_for",
+      "reason": "You must know the process before you time it.",
+      "conditions": "Fixed method.",
+      "source_ids": [
+        "ksu-work"
+      ]
+    },
+    {
+      "id": "edge.611",
+      "from": "work.sampling",
+      "to": "work.standard-time",
+      "type": "relates_to",
+      "reason": "Both give the time that a job really needs.",
+      "conditions": "Many looks.",
+      "source_ids": [
+        "ksu-work"
+      ]
+    },
+    {
+      "id": "edge.612",
+      "from": "work.standard-time",
+      "to": "line.cycle-time",
+      "type": "prerequisite_for",
+      "reason": "The times of the tasks decide about the pace.",
+      "conditions": "Normal pace.",
+      "source_ids": [
+        "ksu-line"
+      ]
+    },
+    {
+      "id": "edge.613",
+      "from": "line.cycle-time",
+      "to": "line.balance",
+      "type": "prerequisite_for",
+      "reason": "No station may need more than the cycle time.",
+      "conditions": "Fixed order of tasks.",
+      "source_ids": [
+        "ksu-line"
+      ]
+    },
+    {
+      "id": "edge.614",
+      "from": "growth.exponential",
+      "to": "economy.time-value",
+      "type": "relates_to",
+      "reason": "Interest on interest grows by the same factor each year.",
+      "conditions": "Constant interest.",
+      "source_ids": [
+        "vssut-economics"
+      ]
+    },
+    {
+      "id": "edge.615",
+      "from": "process.break-even",
+      "to": "economy.present-worth",
+      "type": "relates_to",
+      "reason": "Over many years, the break-even must include interest.",
+      "conditions": "Known payments.",
+      "source_ids": [
+        "vssut-economics"
+      ]
+    },
+    {
+      "id": "edge.616",
+      "from": "economy.time-value",
+      "to": "economy.present-worth",
+      "type": "prerequisite_for",
+      "reason": "Each payment is divided by the growth until then.",
+      "conditions": "Constant interest.",
+      "source_ids": [
+        "vssut-economics"
+      ]
+    },
+    {
+      "id": "edge.617",
+      "from": "planning.order-quantity",
+      "to": "economy.time-value",
+      "type": "relates_to",
+      "reason": "Stock ties up money that could earn interest.",
+      "conditions": "Same interest.",
+      "source_ids": [
+        "mit-inventory",
+        "vssut-economics"
       ]
     }
   ]
