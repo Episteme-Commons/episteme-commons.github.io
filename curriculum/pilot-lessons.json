@@ -926,6 +926,739 @@
           "edge.031"
         ]
       }
+    },
+    {
+      "id": "M01-03",
+      "title": "Ratios, percentages and proportionality",
+      "prerequisites": [
+        "M01-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 50,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "ratio.ratio",
+        "ratio.percentage",
+        "ratio.direct",
+        "ratio.inverse",
+        "ratio.power"
+      ],
+      "revisited_concepts": [
+        "number.operation",
+        "measurement.unit"
+      ],
+      "source_ids": [
+        "algebra-variation",
+        "prealgebra-percent",
+        "algebra-real",
+        "vim-2012",
+        "si-9"
+      ],
+      "outcomes": [
+        {
+          "id": "M01-03.compare",
+          "action": "Compare quantities with ratios, shares and percentage changes.",
+          "level": "apply",
+          "evidence_task": "Solve one ratio, one share and one percentage problem, and name the reference value in each.",
+          "concept_ids": [
+            "ratio.ratio",
+            "ratio.percentage"
+          ]
+        },
+        {
+          "id": "M01-03.scale",
+          "action": "Predict how a quantity scales when it depends on a power of another.",
+          "level": "apply",
+          "evidence_task": "Predict three changes without knowing the constant: direct, inverse and a square or cube.",
+          "concept_ids": [
+            "ratio.direct",
+            "ratio.inverse",
+            "ratio.power"
+          ]
+        },
+        {
+          "id": "M01-03.judge",
+          "action": "Judge whether data or a claim supports a proportional relationship.",
+          "level": "critique",
+          "evidence_task": "Test two data sets and correct one misleading claim.",
+          "concept_ids": [
+            "ratio.direct",
+            "ratio.inverse",
+            "ratio.percentage"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax College Algebra 2e §5.8 for direct, inverse and power variation, §1.1 for operations; Prealgebra 2e §6.2 for percentage change; original examples and exercises; see docs/M01_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Joint variation with several inputs, logarithmic plots and fitting a power law to data are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does a design that works at one size fail when every length is doubled?",
+        "explanation_ref": "src/lessons/m01-03.mdx",
+        "visual_model": "Interactive curves of 1/x, x, x² and x³ against one scale factor.",
+        "equations_and_assumptions": "y = kx, y = k/x and y = kxⁿ, with a nonzero constant k that stays the same over the range considered.",
+        "worked_example": "A pipe narrows to half its diameter at the same flow rate: speed rises from 2 m/s to 8 m/s.",
+        "exercises": [
+          {
+            "id": "m01-03.exercise.1",
+            "prompt": "A pump delivers 6 kW from an input of 8 kW. After a repair it delivers 6.8 kW from the same input. Find both efficiencies, the rise in percentage points, and the relative rise.",
+            "hints": [
+              "Efficiency is output divided by input.",
+              "The relative rise compares the change with the first efficiency."
+            ],
+            "solution": "75% and 85%. The rise is 10 percentage points. The relative rise is 10/75 = 13.3%. Mastery: all four values, and a clear difference between points and per cent.",
+            "outcome_ids": [
+              "M01-03.compare"
+            ]
+          },
+          {
+            "id": "m01-03.exercise.2",
+            "prompt": "A solid shaft carries a load safely. A geometrically similar shaft has 1.5 times the diameter and 1.5 times the length. By what factors do its cross-section area and its mass change?",
+            "hints": [
+              "Area goes with the square of a length.",
+              "Mass goes with volume, for the same material."
+            ],
+            "solution": "Area: 1.5² = 2.25. Mass: 1.5³ = 3.375. Mastery: both factors, with the reason for each power.",
+            "outcome_ids": [
+              "M01-03.scale"
+            ]
+          },
+          {
+            "id": "m01-03.exercise.3",
+            "prompt": "A test gives these pairs of load and stretch: (10 N, 7 mm), (20 N, 12 mm), (30 N, 17 mm). A report says “stretch is proportional to load”. Test the claim and suggest an explanation.",
+            "hints": [
+              "Work out stretch ÷ load for each pair.",
+              "Look at how much each extra 10 N adds, and what the line gives at zero load."
+            ],
+            "solution": "The ratios are 0.70, 0.60 and 0.57 mm/N, so stretch is not proportional to load. Each extra 10 N adds 5 mm, so the points lie on the line 2 + 0.5 × load. A possible cause is slack or a zero error of 2 mm, but the data alone do not prove it. Mastery: a ratio test, the linear pattern and a cautious explanation.",
+            "outcome_ids": [
+              "M01-03.judge"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m01-03.recall.1",
+            "prompt": "How do you calculate a percentage change?",
+            "answer": "Divide the change by the starting value and multiply by 100%.",
+            "outcome_ids": [
+              "M01-03.compare"
+            ]
+          },
+          {
+            "id": "m01-03.recall.2",
+            "prompt": "Efficiency rises from 20% to 25%. State the rise in two ways.",
+            "answer": "5 percentage points, or a relative rise of 25%.",
+            "outcome_ids": [
+              "M01-03.compare"
+            ]
+          },
+          {
+            "id": "m01-03.recall.3",
+            "prompt": "What stays constant in direct and in inverse proportion?",
+            "answer": "In direct proportion the ratio y/x. In inverse proportion the product xy.",
+            "outcome_ids": [
+              "M01-03.scale"
+            ]
+          },
+          {
+            "id": "m01-03.recall.4",
+            "prompt": "Every length of a solid doubles. What happens to its area and its volume?",
+            "answer": "The area becomes 4 times as large and the volume 8 times.",
+            "outcome_ids": [
+              "M01-03.scale"
+            ]
+          },
+          {
+            "id": "m01-03.recall.5",
+            "prompt": "How is a straight-line relationship different from a proportional one?",
+            "answer": "A proportional line must also pass through zero, so that y/x is constant.",
+            "outcome_ids": [
+              "M01-03.judge"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why an animal or a machine cannot simply be enlarged ten times. Use area, volume and stress, and say which quantities you kept constant. Mastery: the factors 100 and 1000, their effect on stress, and one stated assumption.",
+        "limitations": "Simple proportional and power relationships between two quantities. Joint variation, logarithmic plots and fitting are left for later.",
+        "connection_ids": [
+          "edge.032",
+          "edge.033",
+          "edge.034",
+          "edge.035",
+          "edge.036",
+          "edge.037",
+          "edge.050"
+        ]
+      }
+    },
+    {
+      "id": "M01-04",
+      "title": "Algebraic expressions and rearranging equations",
+      "prerequisites": [
+        "M01-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 50,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "algebra.expression",
+        "algebra.equivalence",
+        "algebra.rearrangement",
+        "algebra.restriction"
+      ],
+      "revisited_concepts": [
+        "number.operation"
+      ],
+      "source_ids": [
+        "algebra-real",
+        "algebra-models",
+        "algebra-linear"
+      ],
+      "outcomes": [
+        {
+          "id": "M01-04.simplify",
+          "action": "Rewrite an expression in an equivalent form.",
+          "level": "apply",
+          "evidence_task": "Expand, factor and simplify four expressions, and test one with numbers.",
+          "concept_ids": [
+            "algebra.expression",
+            "algebra.equivalence"
+          ]
+        },
+        {
+          "id": "M01-04.rearrange",
+          "action": "Rearrange a formula for a chosen variable and state the conditions.",
+          "level": "apply",
+          "evidence_task": "Rearrange three engineering formulas and state where each step is allowed.",
+          "concept_ids": [
+            "algebra.rearrangement",
+            "algebra.restriction"
+          ]
+        },
+        {
+          "id": "M01-04.verify",
+          "action": "Find and explain a mistake in algebra with numbers, units or direction.",
+          "level": "critique",
+          "evidence_task": "Find the wrong step in one worked solution and prove it with a counterexample.",
+          "concept_ids": [
+            "algebra.equivalence",
+            "algebra.restriction"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax College Algebra 2e §1.1 for properties and expressions, §2.3 for solving formulas, §2.2 for excluded values; original examples and exercises; see docs/M01_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Quadratic equations, polynomial division and partial fractions are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can you turn a formula around without looking up a new one?",
+        "explanation_ref": "src/lessons/m01-04.mdx",
+        "visual_model": "Interactive steps that rearrange v = u + at, with bars that show the value of both sides.",
+        "equations_and_assumptions": "The same operation on both sides keeps them equal, if it is defined. Division needs a divisor that is not zero.",
+        "worked_example": "Rearranging q = k(T₁ − T₂)/L for the wall thickness L; 0.1 m for the given values.",
+        "exercises": [
+          {
+            "id": "m01-04.exercise.1",
+            "prompt": "Expand and simplify 4(2x − 3) − 3(x − 5). Then check your result at x = 2.",
+            "hints": [
+              "Multiply each term in a bracket by its factor, with the sign.",
+              "−3 times −5 is +15."
+            ],
+            "solution": "8x − 12 − 3x + 15 = 5x + 3. At x = 2 the original gives 4 × 1 − 3 × (−3) = 13, and 5 × 2 + 3 = 13. Mastery: correct signs and a numerical check.",
+            "outcome_ids": [
+              "M01-04.simplify"
+            ]
+          },
+          {
+            "id": "m01-04.exercise.2",
+            "prompt": "The pressure at depth h is p = p₀ + ρgh. Solve for h and state any condition. Then find h for p = 250 kPa, p₀ = 100 kPa, ρ = 1000 kg/m³ and g = 10 m/s².",
+            "hints": [
+              "Undo the addition first.",
+              "Convert kilopascals to pascals before you put in the numbers."
+            ],
+            "solution": "h = (p − p₀)/(ρg), if ρg is not zero. h = 150 000/(1000 × 10) = 15 m. Mastery: the formula, the condition, and the value with its unit.",
+            "outcome_ids": [
+              "M01-04.rearrange"
+            ]
+          },
+          {
+            "id": "m01-04.exercise.3",
+            "prompt": "A student writes: 1/R = 1/R₁ + 1/R₂, so R = R₁ + R₂. Show with numbers that this is wrong, name the wrong step, and give the correct result.",
+            "hints": [
+              "Try R₁ = 3 and R₂ = 6.",
+              "Add the two fractions before you flip anything."
+            ],
+            "solution": "For 3 and 6: 1/R = 1/3 + 1/6 = 1/2, so R = 2, not 9. The student flipped each term separately. The correct result is R = R₁R₂/(R₁ + R₂) = 18/9 = 2. Mastery: a counterexample, the wrong step and the correct formula.",
+            "outcome_ids": [
+              "M01-04.verify",
+              "M01-04.rearrange"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m01-04.recall.1",
+            "prompt": "What is the difference between an expression and an equation?",
+            "answer": "An expression has a value. An equation claims that two expressions have the same value.",
+            "outcome_ids": [
+              "M01-04.simplify"
+            ]
+          },
+          {
+            "id": "m01-04.recall.2",
+            "prompt": "In what order do you undo operations when you rearrange?",
+            "answer": "In reverse: undo the last operation first.",
+            "outcome_ids": [
+              "M01-04.rearrange"
+            ]
+          },
+          {
+            "id": "m01-04.recall.3",
+            "prompt": "Solve v² = u² + 2as for a. What condition do you need?",
+            "answer": "a = (v² − u²)/(2s), with s not equal to zero.",
+            "outcome_ids": [
+              "M01-04.rearrange"
+            ]
+          },
+          {
+            "id": "m01-04.recall.4",
+            "prompt": "When may you cancel something from a fraction?",
+            "answer": "When it is a nonzero factor of the whole top and the whole bottom.",
+            "outcome_ids": [
+              "M01-04.simplify",
+              "M01-04.verify"
+            ]
+          },
+          {
+            "id": "m01-04.recall.5",
+            "prompt": "Name three quick checks for a rearranged formula.",
+            "answer": "Put in numbers, compare units, and ask whether the result moves in the expected direction.",
+            "outcome_ids": [
+              "M01-04.verify"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, rearrange T = 2π√(L/g) for g aloud. Say why each step is allowed, and how you would check the result. Mastery: g = 4π²L/T², each step justified, a condition on T, and one check.",
+        "limitations": "Formulas that can be solved with basic operations, powers and roots. Quadratic and transcendental equations are left for later.",
+        "connection_ids": [
+          "edge.038",
+          "edge.039",
+          "edge.040",
+          "edge.041",
+          "edge.042",
+          "edge.046"
+        ]
+      }
+    },
+    {
+      "id": "M01-05",
+      "title": "Equations, inequalities and systems",
+      "prerequisites": [
+        "M01-04"
+      ],
+      "authoring_type": "B",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "equation.solution",
+        "equation.inequality",
+        "equation.system",
+        "equation.solution-count"
+      ],
+      "revisited_concepts": [
+        "algebra.rearrangement"
+      ],
+      "source_ids": [
+        "algebra-linear",
+        "algebra-inequalities",
+        "algebra-systems",
+        "algebra-models"
+      ],
+      "outcomes": [
+        {
+          "id": "M01-05.solve",
+          "action": "Solve linear equations and systems of two linear equations.",
+          "level": "apply",
+          "evidence_task": "Solve one equation and one system, and check both by substitution.",
+          "concept_ids": [
+            "equation.solution",
+            "equation.system"
+          ]
+        },
+        {
+          "id": "M01-05.bound",
+          "action": "Turn a design limit into an inequality and solve it.",
+          "level": "apply",
+          "evidence_task": "Write and solve two limits, one of which needs the sign to be reversed.",
+          "concept_ids": [
+            "equation.inequality"
+          ]
+        },
+        {
+          "id": "M01-05.interpret",
+          "action": "Interpret what a solution, or a missing solution, means for the system described.",
+          "level": "explain",
+          "evidence_task": "Explain one, none and infinitely many solutions with a graph and a physical example.",
+          "concept_ids": [
+            "equation.solution-count",
+            "equation.system",
+            "equation.solution"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax College Algebra 2e §2.2, §2.7 and §7.1; original examples and exercises; see docs/M01_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Nonlinear equations, matrix methods and optimisation with several limits are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "When do two facts fix an answer, and when are they not enough?",
+        "explanation_ref": "src/lessons/m01-05.mdx",
+        "visual_model": "Interactive distance-time graph of two carts, whose crossing point is the solution of the system.",
+        "equations_and_assumptions": "Linear equations in one or two unknowns over the real numbers. Multiplying an inequality by a negative number reverses it.",
+        "worked_example": "Support forces of a 6 m beam with a 900 N load: 600 N and 300 N, then the largest load for a support limit of 750 N.",
+        "exercises": [
+          {
+            "id": "m01-05.exercise.1",
+            "prompt": "A cable of 34 m is cut into two pieces. One piece is 4 m longer than twice the other. Find both lengths and check them.",
+            "hints": [
+              "Call the shorter piece x and write the longer one in terms of x.",
+              "The two pieces add up to 34 m."
+            ],
+            "solution": "x + (2x + 4) = 34, so 3x = 30. The pieces are 10 m and 24 m. Check: 10 + 24 = 34 and 24 = 2 × 10 + 4. Mastery: an equation, both lengths and a check of both statements.",
+            "outcome_ids": [
+              "M01-05.solve"
+            ]
+          },
+          {
+            "id": "m01-05.exercise.2",
+            "prompt": "A tank starts at 90 °C and cools by 2.5 °C per minute. You may open it once it is at 40 °C or below. Write an inequality for the time t, and solve it.",
+            "hints": [
+              "The temperature after t minutes is 90 − 2.5t.",
+              "You will divide by a negative number."
+            ],
+            "solution": "90 − 2.5t ≤ 40, so −2.5t ≤ −50 and t ≥ 20 minutes. The sign reverses. This assumes a constant cooling rate, which real cooling does not keep. Mastery: the inequality, the reversed sign and the stated assumption.",
+            "outcome_ids": [
+              "M01-05.bound"
+            ]
+          },
+          {
+            "id": "m01-05.exercise.3",
+            "prompt": "For which value of m does the system y = 2x + 1, y = mx + 5 have no solution? What happens for m = 3? Explain both on a graph.",
+            "hints": [
+              "Lines that never meet have the same slope.",
+              "For m = 3, set the two right-hand sides equal."
+            ],
+            "solution": "No solution for m = 2: the lines are parallel and start at 1 and 5. For m = 3: 2x + 1 = 3x + 5 gives x = −4 and y = −7, one crossing point. Mastery: both cases, and an explanation in terms of slope.",
+            "outcome_ids": [
+              "M01-05.interpret",
+              "M01-05.solve"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m01-05.recall.1",
+            "prompt": "What does it mean for a value to be a solution?",
+            "answer": "It makes the equation true when you put it in.",
+            "outcome_ids": [
+              "M01-05.solve"
+            ]
+          },
+          {
+            "id": "m01-05.recall.2",
+            "prompt": "When does an inequality sign reverse?",
+            "answer": "When you multiply or divide both sides by a negative number.",
+            "outcome_ids": [
+              "M01-05.bound"
+            ]
+          },
+          {
+            "id": "m01-05.recall.3",
+            "prompt": "How many solutions can two linear equations in two unknowns have?",
+            "answer": "Exactly one, none, or infinitely many.",
+            "outcome_ids": [
+              "M01-05.interpret"
+            ]
+          },
+          {
+            "id": "m01-05.recall.4",
+            "prompt": "Solving ends in 0 = 7. What does that mean?",
+            "answer": "The equations contradict each other, so there is no solution.",
+            "outcome_ids": [
+              "M01-05.interpret"
+            ]
+          },
+          {
+            "id": "m01-05.recall.5",
+            "prompt": "Describe elimination in one sentence.",
+            "answer": "Add or subtract multiples of the equations so that one unknown disappears.",
+            "outcome_ids": [
+              "M01-05.solve"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why the operating point of a pump and a pipe is the solution of two equations. Say what it would mean if the two curves never crossed. Mastery: both conditions, the crossing point, and a sensible reading of no solution.",
+        "limitations": "Linear equations and inequalities with one or two unknowns. Larger systems and nonlinear equations are left for later.",
+        "connection_ids": [
+          "edge.042",
+          "edge.043",
+          "edge.044",
+          "edge.045"
+        ]
+      }
+    },
+    {
+      "id": "M01-06",
+      "title": "Powers, roots and scientific notation",
+      "prerequisites": [
+        "M01-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 50,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "power.exponent",
+        "power.root",
+        "power.scientific-notation",
+        "power.magnitude"
+      ],
+      "revisited_concepts": [
+        "algebra.expression",
+        "measurement.conversion"
+      ],
+      "source_ids": [
+        "algebra-exponents",
+        "algebra-radicals",
+        "physics-scale",
+        "algebra-real",
+        "physics-units",
+        "si-9"
+      ],
+      "outcomes": [
+        {
+          "id": "M01-06.simplify",
+          "action": "Simplify expressions with integer and fractional exponents.",
+          "level": "apply",
+          "evidence_task": "Simplify four expressions and justify the zero and the negative exponent.",
+          "concept_ids": [
+            "power.exponent",
+            "power.root"
+          ]
+        },
+        {
+          "id": "M01-06.express",
+          "action": "Write and calculate with numbers in scientific notation and SI prefixes.",
+          "level": "apply",
+          "evidence_task": "Convert three quantities and calculate one product and one sum.",
+          "concept_ids": [
+            "power.scientific-notation"
+          ]
+        },
+        {
+          "id": "M01-06.estimate",
+          "action": "Estimate a result with powers of ten and use it to find mistakes.",
+          "level": "critique",
+          "evidence_task": "Estimate one result before calculating it, and find one slip of several powers of ten.",
+          "concept_ids": [
+            "power.magnitude",
+            "power.exponent"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "OpenStax College Algebra 2e §1.2 for exponent rules and scientific notation, §1.3 for roots and fractional exponents; University Physics §1.1 for orders of magnitude; SI Brochure for prefixes; original examples and exercises; see docs/M01_LESSONS_REVIEW.md. The object sizes in the figure are rounded general knowledge, not measured data."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Irrational exponents, exponential functions and logarithms are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can you tell that an answer is a million times too large before you check the details?",
+        "explanation_ref": "src/lessons/m01-06.mdx",
+        "visual_model": "Interactive scale of lengths in powers of ten, from an atom to the Earth.",
+        "equations_and_assumptions": "Rules for powers with the same nonzero base. Square roots of numbers that are not negative. Prefixes stand for powers of ten.",
+        "worked_example": "Reynolds number of a small water pipe in powers of ten: 5 × 10⁴.",
+        "exercises": [
+          {
+            "id": "m01-06.exercise.1",
+            "prompt": "Simplify (3x²)³ · x⁻⁴ and √(16a⁴b), for x ≠ 0 and b ≥ 0. Then explain why x⁰ = 1.",
+            "hints": [
+              "Raise every factor in the bracket to the power 3.",
+              "Think of x³/x³."
+            ],
+            "solution": "27x⁶ · x⁻⁴ = 27x², and √(16a⁴b) = 4a²√b. x³/x³ equals 1, and the quotient rule gives x⁰, so x⁰ must be 1 for x ≠ 0. Mastery: both results and the reason.",
+            "outcome_ids": [
+              "M01-06.simplify"
+            ]
+          },
+          {
+            "id": "m01-06.exercise.2",
+            "prompt": "A wire has a cross-section of 0.5 mm² and carries 40 N. Find the stress in pascals in scientific notation, and then in MPa.",
+            "hints": [
+              "1 mm² = 10⁻⁶ m².",
+              "Stress = force ÷ area."
+            ],
+            "solution": "40/(5 × 10⁻⁷) = 8 × 10⁷ Pa = 80 MPa. Mastery: the area conversion, the exponent and both forms.",
+            "outcome_ids": [
+              "M01-06.express"
+            ]
+          },
+          {
+            "id": "m01-06.exercise.3",
+            "prompt": "Someone calculates the mass of a steel plate, 1 m × 2 m × 5 mm, with density 7800 kg/m³, and gets 78 000 kg. Estimate the mass in powers of ten, and find the likely mistake.",
+            "hints": [
+              "Volume is about 2 × 5 × 10⁻³ m³.",
+              "Compare the two results as a factor."
+            ],
+            "solution": "Volume = 10⁻² m³, so the mass is about 10⁻² × 8 × 10³ = 80 kg, exactly 78 kg. The result is 1000 times too large, which fits using 5 instead of 0.005 for the thickness. Mastery: an estimate, the factor and the likely cause.",
+            "outcome_ids": [
+              "M01-06.estimate",
+              "M01-06.express"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m01-06.recall.1",
+            "prompt": "What does a⁻ⁿ mean?",
+            "answer": "The reciprocal 1/aⁿ, for a not equal to zero.",
+            "outcome_ids": [
+              "M01-06.simplify"
+            ]
+          },
+          {
+            "id": "m01-06.recall.2",
+            "prompt": "Why is a^½ the square root of a?",
+            "answer": "Because a^½ × a^½ must equal a¹.",
+            "outcome_ids": [
+              "M01-06.simplify"
+            ]
+          },
+          {
+            "id": "m01-06.recall.3",
+            "prompt": "When is a number in scientific notation?",
+            "answer": "When it is a × 10ⁿ, with |a| at least 1 and less than 10, and n an integer.",
+            "outcome_ids": [
+              "M01-06.express"
+            ]
+          },
+          {
+            "id": "m01-06.recall.4",
+            "prompt": "How do you add 4 × 10⁵ and 3 × 10⁴?",
+            "answer": "Use the same exponent: 4 × 10⁵ + 0.3 × 10⁵ = 4.3 × 10⁵.",
+            "outcome_ids": [
+              "M01-06.express"
+            ]
+          },
+          {
+            "id": "m01-06.recall.5",
+            "prompt": "Your result is 1000 times too large. What do you check first?",
+            "answer": "Prefixes and units, such as millimetres and metres, or kilo and mega.",
+            "outcome_ids": [
+              "M01-06.estimate"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, estimate how many litres of air are in the room you are in, using only powers of ten and one digit per number. State your assumptions. Mastery: rough dimensions, 1 m³ = 10³ litres, a result with its power of ten, and one statement about uncertainty.",
+        "limitations": "Real powers with integer and simple fractional exponents. Exponential functions and logarithms follow in a later lesson.",
+        "connection_ids": [
+          "edge.046",
+          "edge.047",
+          "edge.048",
+          "edge.049",
+          "edge.050",
+          "edge.051"
+        ]
+      }
     }
   ]
 }

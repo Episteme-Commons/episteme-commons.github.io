@@ -28,7 +28,9 @@ export function evaluate(source,vars={}){
 }
 export const tidy=x=>Number(x.toPrecision(6));
 export const show=x=>String(tidy(x)).replace('-','−');
-export const fill=(text,vars)=>text.replace(/\{([^}]+)\}/g,(_,e)=>show(evaluate(e,vars)));
+// Powers are written as 10^3 or 10^{a} in the banks and shown as 10³.
+const raised=t=>t.replace(/\^([-−]?\d+)/g,(_,n)=>[...n].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]??'⁻').join(''));
+export const fill=(text,vars)=>raised(text.replace(/\{([^}]+)\}/g,(_,e)=>show(evaluate(e,vars))));
 export const close=(x,answer)=>Math.abs(x-answer)<=Math.max(Math.abs(answer)*.005,1e-9);
 // Accepts 1,000 · 0,5 · 1e3 · −4 · 3/4. Returns null when it is not a plain number.
 export function parseNumber(text){

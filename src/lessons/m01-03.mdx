@@ -1,0 +1,63 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### What does a ratio tell you that a difference does not?
+
+A 2 mm error on a 4 mm sheet is serious. The same 2 mm on a 4 m beam hardly matters. The difference is equal in both cases. The **ratio** is not: 2/4 = 0.5 for the sheet, and 2/4000 = 0.0005 for the beam. A ratio compares two amounts by dividing one by the other. When both are in the same unit, the unit cancels.
+
+Say which amount goes on top. Driven teeth to driving teeth, and driving teeth to driven teeth, are different ratios. Each is the reciprocal of the other.
+
+<Ask id="M01-03.q01" />
+
+### Why does a percentage need a “percentage of what”?
+
+Per cent means per hundred, so 35% is the ratio 0.35. A **percentage change** compares the change with the starting value:
+
+<Math tex={String.raw`\text{change}=\frac{\text{new}-\text{old}}{\text{old}}\times 100\%`} display={true}/>
+
+That is why percentages do not simply add up. A fall of 20% followed by a rise of 20% gives 0.8 × 1.2 = 0.96 of the start, because the second 20% is taken from a smaller amount. It is safest to turn each change into a multiplier, and then multiply.
+
+If the quantity is itself a percentage, use **percentage points** for differences. Efficiency going from 40% to 50% is a rise of 10 points, and a relative rise of 25%.
+
+<Ask id="M01-03.q02" />
+
+### When are two quantities proportional?
+
+Two quantities are **proportional** when their ratio stays constant. We write y = kx, and k is the constant of variation. If x doubles, y doubles. You do not need to know k to use this:
+
+<Math tex={String.raw`\frac{y_2}{y_1}=\frac{x_2}{x_1}`} display={true}/>
+
+They are **inversely proportional** when their product stays constant, so y = k/x. If x doubles, y halves. For a fixed power, torque and shaft speed behave this way: a gearbox that cuts the speed raises the torque.
+
+<Ask id="M01-03.q03" />
+
+### Why do areas and volumes run away from lengths?
+
+Many rules in engineering use a power: y = kxⁿ. If x grows by a factor s, then y grows by sⁿ. An area contains two lengths, so it grows by s². A volume contains three, so it grows by s³. Set the scale factor below and compare them.
+
+<Explore id="M01-03" />
+
+This explains why you cannot simply enlarge a design. Make a part twice as big in every direction: its weight grows 8 times, but the cross-section that carries the weight grows only 4 times. The stress from its own weight therefore doubles.
+
+<Ask id="M01-03.q04" />
+
+### Worked engineering example
+
+Water flows through a pipe at 2 m/s. The pipe narrows to half the diameter, and the flow rate stays the same. What is the new speed?
+
+1. **What stays constant?** Flow rate = area × speed. So speed is inversely proportional to area.
+2. **How does the area change?** Area goes with diameter squared: (1/2)² = 1/4.
+3. **So the speed changes by** the inverse factor, 4. The new speed is 4 × 2 = 8 m/s.
+
+You never needed the diameter in millimetres. That is the strength of proportional reasoning: the constants cancel. It assumes full pipes and water that does not compress.
+
+### How do you know the rule really is proportional?
+
+Test it. For y = kx, the ratio y/x must be the same for every pair. A steady rise is not enough: y = 30 + 4x is a straight line, but its ratio changes because it does not start from zero. For the same reason, 40 °C is not “twice as hot” as 20 °C. The zero of the Celsius scale is not the zero of temperature.
+
+A proportional rule is also a model with a range. A spring stretches in proportion to its load only until it starts to deform permanently.
+
+<Ask id="M01-03.q05" />
+
+For more worked cases, read [OpenStax College Algebra §5.8](https://openstax.org/books/college-algebra-2e/pages/5-8-modeling-using-variation) on direct, inverse and joint variation, and [OpenStax Prealgebra §6.2](https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent) on percentage change.

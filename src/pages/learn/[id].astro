@@ -17,13 +17,17 @@ if(authored&&(!content||!ArticleBody))throw new Error('Authored lesson lacks a r
 const index=pilotLessons.findIndex(l=>l.id===lesson.id);
 const prev=pilotLessons[index-1],next=pilotLessons[index+1];
 const edges=relationships.filter(e=>lesson.introduced_concepts.includes(e.from)||lesson.introduced_concepts.includes(e.to));
-const reviewRecord=lesson.id==='F00-03'?'G5_F00-03_REVIEW.md':lesson.id==='F00-01'?'G4_F00-01_REVIEW.md':'G6_PILOT_REVIEW.md';
+const reviewRecord=lesson.id==='F00-03'?'G5_F00-03_REVIEW.md':lesson.id==='F00-01'?'G4_F00-01_REVIEW.md':lesson.id>'M01-02'?'M01_LESSONS_REVIEW.md':'G6_PILOT_REVIEW.md';
 const videos={
  'F00-01':['Lt3FuRpQNmE','Observation vs Inference','Liz Meredith'],
  'F00-02':['DN2KGkJBq9c','Converting units','The Organic Chemistry Tutor'],
  'F00-03':['c2KhOBz3y7s','Checking equations with dimensions','Khan Academy India'],
  'M01-01':['cLP7INqs3JM','Rational and irrational numbers','Khan Academy'],
- 'M01-02':['kvGsIo1TmsM','What is a function?','Khan Academy']
+ 'M01-02':['kvGsIo1TmsM','What is a function?','Khan Academy'],
+ 'M01-03':['92U67CUy9Gc','Direct and inverse variation','Khan Academy'],
+ 'M01-04':['eTSVTTg_QZ4','Rearrange formulas to isolate specific variables','Khan Academy'],
+ 'M01-05':['V7H1oUHXPkg','Solving linear systems by substitution','Khan Academy'],
+ 'M01-06':['trdbaV4TaAo','Introduction to scientific notation','Khan Academy']
 };
 const video=videos[lesson.id];
 const steps=[['lesson','Learn'],['exercises','Practice'],['recall','Recall'],['oral','Interview']];
@@ -31,7 +35,7 @@ const steps=[['lesson','Learn'],['exercises','Practice'],['recall','Recall'],['o
 <Base title={lesson.title}>
  <div class="reader">
   <aside class="reader-sidebar" aria-label="Lesson navigation">
-    <details id="reader-nav"><summary>All five lessons</summary><nav aria-label="Pilot lesson navigation"><ul>{pilotLessons.map(l=><li><a href={lessonHref(l.id)} aria-current={l.id===lesson.id?'page':undefined}><span class="mono">{l.id}</span><span>{l.title}</span></a></li>)}</ul><a href="/curriculum/" class="small back-curriculum">← Full curriculum</a></nav></details>
+    <details id="reader-nav"><summary>All {pilotLessons.length} lessons</summary><nav aria-label="Pilot lesson navigation"><ul>{pilotLessons.map(l=><li><a href={lessonHref(l.id)} aria-current={l.id===lesson.id?'page':undefined}><span class="mono">{l.id}</span><span>{l.title}</span></a></li>)}</ul><a href="/curriculum/" class="small back-curriculum">← Full curriculum</a></nav></details>
   </aside>
   <article class="lesson-article" data-lesson-id={lesson.id}>
     <div class="lesson-meta"><span class="mono muted">Lesson {index+1} of {pilotLessons.length}</span><span class="small muted">{lesson.estimated_minutes} min estimate</span><a class="small" href="#review">Lesson preview</a></div>

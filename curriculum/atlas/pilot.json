@@ -73,6 +73,78 @@
       "locator": "p. 19 of PDF; kelvin and degree Celsius temperature intervals",
       "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0#page=19",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-variation",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§5.8 Modeling Using Variation",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/5-8-modeling-using-variation",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-models",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§2.3 Models and Applications",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-linear",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§2.2 Linear Equations in One Variable",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/2-2-linear-equations-in-one-variable",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-inequalities",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§2.7 Linear Inequalities and Absolute Value Inequalities",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-systems",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§7.1 Systems of Linear Equations: Two Variables",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/7-1-systems-of-linear-equations-two-variables",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-exponents",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§1.2 Exponents and Scientific Notation",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "algebra-radicals",
+      "author": "OpenStax",
+      "title": "College Algebra 2e",
+      "locator": "§1.3 Radicals and Rational Exponents",
+      "url": "https://openstax.org/books/college-algebra-2e/pages/1-3-radicals-and-rational-exponents",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "prealgebra-percent",
+      "author": "OpenStax",
+      "title": "Prealgebra 2e",
+      "locator": "§6.2 Solve General Applications of Percent",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/6-2-solve-general-applications-of-percent",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-scale",
+      "author": "OpenStax",
+      "title": "University Physics Volume 1",
+      "locator": "§1.1 The Scope and Scale of Physics",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/1-1-the-scope-and-scale-of-physics",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -320,6 +392,176 @@
       "definition": "A representation of its input-output pairs on coordinate axes when the inputs and outputs are real numbers.",
       "source_ids": [
         "algebra-functions"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ratio.ratio",
+      "title": "Ratio",
+      "lesson_id": "M01-03",
+      "definition": "The quotient of two amounts, stated in a given order. For amounts in the same unit it has no unit.",
+      "source_ids": [
+        "algebra-variation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ratio.percentage",
+      "title": "Percentage change",
+      "lesson_id": "M01-03",
+      "definition": "The change divided by the starting value, expressed per hundred.",
+      "source_ids": [
+        "prealgebra-percent"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ratio.direct",
+      "title": "Direct proportion",
+      "lesson_id": "M01-03",
+      "definition": "A relationship y = kx in which the ratio y/x is a nonzero constant.",
+      "source_ids": [
+        "algebra-variation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ratio.inverse",
+      "title": "Inverse proportion",
+      "lesson_id": "M01-03",
+      "definition": "A relationship y = k/x in which the product xy is a nonzero constant.",
+      "source_ids": [
+        "algebra-variation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "ratio.power",
+      "title": "Power scaling",
+      "lesson_id": "M01-03",
+      "definition": "A relationship y = kxⁿ: scaling x by a factor s scales y by sⁿ.",
+      "source_ids": [
+        "algebra-variation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "algebra.expression",
+      "title": "Algebraic expression",
+      "lesson_id": "M01-04",
+      "definition": "Numbers and letters combined by operations, whose value depends on the values given to the letters.",
+      "source_ids": [
+        "algebra-real"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "algebra.equivalence",
+      "title": "Equivalent expressions",
+      "lesson_id": "M01-04",
+      "definition": "Expressions that have the same value for every allowed input.",
+      "source_ids": [
+        "algebra-real"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "algebra.rearrangement",
+      "title": "Rearranging an equation",
+      "lesson_id": "M01-04",
+      "definition": "Applying the same allowed operation to both sides so that one chosen variable stands alone.",
+      "source_ids": [
+        "algebra-models"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "algebra.restriction",
+      "title": "Restricted step",
+      "lesson_id": "M01-04",
+      "definition": "A step that is only valid under a condition, such as dividing by an expression that is not zero.",
+      "source_ids": [
+        "algebra-linear"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "equation.solution",
+      "title": "Solution of an equation",
+      "lesson_id": "M01-05",
+      "definition": "A value that makes the equation true when it replaces the unknown.",
+      "source_ids": [
+        "algebra-linear"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "equation.inequality",
+      "title": "Inequality",
+      "lesson_id": "M01-05",
+      "definition": "A statement that orders two expressions. Multiplying or dividing by a negative number reverses the order.",
+      "source_ids": [
+        "algebra-inequalities"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "equation.system",
+      "title": "System of equations",
+      "lesson_id": "M01-05",
+      "definition": "Two or more equations whose solution must satisfy all of them together.",
+      "source_ids": [
+        "algebra-systems"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "equation.solution-count",
+      "title": "Number of solutions",
+      "lesson_id": "M01-05",
+      "definition": "Two linear equations in two unknowns have exactly one solution, none, or infinitely many.",
+      "source_ids": [
+        "algebra-systems"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "power.exponent",
+      "title": "Exponent rules",
+      "lesson_id": "M01-06",
+      "definition": "Rules for powers with the same nonzero base, extended to zero and negative exponents by keeping the pattern of counted factors.",
+      "source_ids": [
+        "algebra-exponents"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "power.root",
+      "title": "Square root",
+      "lesson_id": "M01-06",
+      "definition": "For a ≥ 0, the number √a ≥ 0 whose square is a. It equals a to the power ½.",
+      "source_ids": [
+        "algebra-radicals"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "power.scientific-notation",
+      "title": "Scientific notation",
+      "lesson_id": "M01-06",
+      "definition": "A number written as a × 10ⁿ with 1 ≤ |a| < 10 and n an integer.",
+      "source_ids": [
+        "algebra-exponents"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "power.magnitude",
+      "title": "Order of magnitude",
+      "lesson_id": "M01-06",
+      "definition": "The nearest power of ten to a value, used to compare sizes and check results.",
+      "source_ids": [
+        "physics-scale"
       ],
       "scientific_status": "draft"
     }
@@ -679,6 +921,238 @@
       "source_ids": [
         "science-methods",
         "algebra-functions"
+      ]
+    },
+    {
+      "id": "edge.032",
+      "from": "number.operation",
+      "to": "ratio.ratio",
+      "type": "prerequisite_for",
+      "reason": "A ratio is a division of two amounts.",
+      "conditions": "The second amount must not be zero.",
+      "source_ids": [
+        "algebra-real",
+        "algebra-variation"
+      ]
+    },
+    {
+      "id": "edge.033",
+      "from": "ratio.ratio",
+      "to": "ratio.percentage",
+      "type": "prerequisite_for",
+      "reason": "A percentage is a ratio stated per hundred.",
+      "conditions": "Say which amount counts as the whole.",
+      "source_ids": [
+        "prealgebra-percent"
+      ]
+    },
+    {
+      "id": "edge.034",
+      "from": "ratio.ratio",
+      "to": "ratio.direct",
+      "type": "prerequisite_for",
+      "reason": "Direct proportion means that a ratio stays constant.",
+      "conditions": "Holds only over the range where the ratio has been shown to be constant.",
+      "source_ids": [
+        "algebra-variation"
+      ]
+    },
+    {
+      "id": "edge.035",
+      "from": "ratio.direct",
+      "to": "ratio.inverse",
+      "type": "distinguishes_from",
+      "reason": "Direct proportion keeps the ratio constant. Inverse proportion keeps the product constant.",
+      "conditions": "Both need a nonzero constant.",
+      "source_ids": [
+        "algebra-variation"
+      ]
+    },
+    {
+      "id": "edge.036",
+      "from": "ratio.direct",
+      "to": "ratio.power",
+      "type": "prerequisite_for",
+      "reason": "Power scaling replaces x with a power of x and keeps the same reasoning.",
+      "conditions": "The exponent must stay the same over the range considered.",
+      "source_ids": [
+        "algebra-variation"
+      ]
+    },
+    {
+      "id": "edge.037",
+      "from": "measurement.unit",
+      "to": "ratio.ratio",
+      "type": "relates_to",
+      "reason": "The unit cancels in a ratio of two amounts in the same unit, so the ratio does not depend on the unit chosen.",
+      "conditions": "Fails for scales with a shifted zero, such as degrees Celsius.",
+      "source_ids": [
+        "si-9",
+        "algebra-variation"
+      ]
+    },
+    {
+      "id": "edge.038",
+      "from": "number.operation",
+      "to": "algebra.expression",
+      "type": "prerequisite_for",
+      "reason": "An expression combines letters by the same operations that act on numbers.",
+      "conditions": "The letters stand for real numbers here.",
+      "source_ids": [
+        "algebra-real"
+      ]
+    },
+    {
+      "id": "edge.039",
+      "from": "algebra.expression",
+      "to": "algebra.equivalence",
+      "type": "prerequisite_for",
+      "reason": "Equivalence compares the values of two expressions.",
+      "conditions": "Must hold for every allowed input, not just one tested value.",
+      "source_ids": [
+        "algebra-real"
+      ]
+    },
+    {
+      "id": "edge.040",
+      "from": "algebra.equivalence",
+      "to": "algebra.rearrangement",
+      "type": "prerequisite_for",
+      "reason": "Each rearranging step replaces both sides by equal values.",
+      "conditions": "The operation must be defined for the values involved.",
+      "source_ids": [
+        "algebra-real",
+        "algebra-models"
+      ]
+    },
+    {
+      "id": "edge.041",
+      "from": "algebra.restriction",
+      "to": "algebra.rearrangement",
+      "type": "relates_to",
+      "reason": "Some steps lose or add solutions unless a condition is checked.",
+      "conditions": "Main cases here: division by zero, and squaring both sides.",
+      "source_ids": [
+        "algebra-linear",
+        "algebra-models"
+      ]
+    },
+    {
+      "id": "edge.042",
+      "from": "algebra.rearrangement",
+      "to": "equation.solution",
+      "type": "prerequisite_for",
+      "reason": "Solving isolates the unknown by the same steps as rearranging.",
+      "conditions": "Check the result in the original equation.",
+      "source_ids": [
+        "algebra-models",
+        "algebra-linear"
+      ]
+    },
+    {
+      "id": "edge.043",
+      "from": "equation.solution",
+      "to": "equation.inequality",
+      "type": "distinguishes_from",
+      "reason": "A linear equation usually has one solution. An inequality usually has a range of them.",
+      "conditions": "For linear statements in one unknown.",
+      "source_ids": [
+        "algebra-linear",
+        "algebra-inequalities"
+      ]
+    },
+    {
+      "id": "edge.044",
+      "from": "equation.solution",
+      "to": "equation.system",
+      "type": "prerequisite_for",
+      "reason": "A solution of a system solves each of its equations.",
+      "conditions": "The same values must satisfy all equations at once.",
+      "source_ids": [
+        "algebra-linear",
+        "algebra-systems"
+      ]
+    },
+    {
+      "id": "edge.045",
+      "from": "equation.system",
+      "to": "equation.solution-count",
+      "type": "prerequisite_for",
+      "reason": "The way two lines meet decides how many solutions the system has.",
+      "conditions": "For two linear equations in two unknowns.",
+      "source_ids": [
+        "algebra-systems"
+      ]
+    },
+    {
+      "id": "edge.046",
+      "from": "algebra.expression",
+      "to": "power.exponent",
+      "type": "prerequisite_for",
+      "reason": "Exponent rules rewrite expressions with repeated factors.",
+      "conditions": "The base must be the same, and not zero for zero or negative exponents.",
+      "source_ids": [
+        "algebra-real",
+        "algebra-exponents"
+      ]
+    },
+    {
+      "id": "edge.047",
+      "from": "power.exponent",
+      "to": "power.root",
+      "type": "prerequisite_for",
+      "reason": "A square root is the power ½, chosen so that the exponent rules still hold.",
+      "conditions": "For numbers that are not negative.",
+      "source_ids": [
+        "algebra-exponents",
+        "algebra-radicals"
+      ]
+    },
+    {
+      "id": "edge.048",
+      "from": "power.exponent",
+      "to": "power.scientific-notation",
+      "type": "prerequisite_for",
+      "reason": "Scientific notation uses integer powers of ten.",
+      "conditions": "The front number must be at least 1 and less than 10 in size.",
+      "source_ids": [
+        "algebra-exponents"
+      ]
+    },
+    {
+      "id": "edge.049",
+      "from": "power.scientific-notation",
+      "to": "power.magnitude",
+      "type": "prerequisite_for",
+      "reason": "The exponent shows the size of a number at a glance.",
+      "conditions": "The nearest power of ten also depends on the front number.",
+      "source_ids": [
+        "algebra-exponents",
+        "physics-scale"
+      ]
+    },
+    {
+      "id": "edge.050",
+      "from": "power.exponent",
+      "to": "ratio.power",
+      "type": "relates_to",
+      "reason": "Scaling a quantity by a factor raises that factor to the same power.",
+      "conditions": "For relationships of the form y = kxⁿ.",
+      "source_ids": [
+        "algebra-exponents",
+        "algebra-variation"
+      ]
+    },
+    {
+      "id": "edge.051",
+      "from": "measurement.conversion",
+      "to": "power.scientific-notation",
+      "type": "relates_to",
+      "reason": "SI prefixes name powers of ten, so conversions become changes of exponent.",
+      "conditions": "For units that differ only by a prefix. Powers of units need the factor raised as well.",
+      "source_ids": [
+        "si-9",
+        "algebra-exponents"
       ]
     }
   ]

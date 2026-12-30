@@ -19,6 +19,18 @@ QUESTIONS = [q for b in BANKS for q in b['questions']]
 
 # SI sizes of the units used below.
 CM, MM, KM, LITRE, HOUR, MINUTE = F(1, 100), F(1, 1000), F(1000), F(1, 1000), F(3600), F(60)
+def line_root(f):
+    """Root of a linear function, found from two of its values."""
+    return F(f(F(0))) / (f(F(0)) - f(F(1)))
+
+def tens(x):
+    """The exponent n of an exact power of ten."""
+    n, x = 0, F(x)
+    while x >= 10: n, x = n + 1, x / 10
+    while x < 1: n, x = n - 1, x * 10
+    if x != 1: raise ValueError('not a power of ten')
+    return F(n)
+
 SOLUTIONS = {
     'F00-02.q02': lambda a: a / CM,
     'F00-02.q03': lambda a: a / CM**2,
@@ -54,6 +66,56 @@ SOLUTIONS = {
     'M01-02.q18': lambda a, b: b * b - a,
     'M01-02.q19': lambda a, b, c: c / a - b / a,
     'M01-02.q24': lambda a, b: b - 1 - a - a,
+    # M01-03 to M01-06
+    'M01-03.q01': lambda a, b: 1 / (a / b),
+    'M01-03.q02': lambda a, b: (b / a - 1) * 100,
+    'M01-03.q03': lambda a, b: b / (20 / a),
+    'M01-03.q06': lambda a, b: 100 - (a - b) / a * 100,
+    'M01-03.q07': lambda a: a * F(100, 120),
+    'M01-03.q08': lambda a, b: b - b * (100 - a) / 100,
+    'M01-03.q12': lambda a, b: 1 + (a - b) / b,
+    'M01-03.q14': lambda a, b, c: c - c * b / (a + b),
+    'M01-03.q15': lambda a, b: a / (b / 10),
+    'M01-03.q16': lambda a, b: a / 100 * b * b,
+    'M01-03.q17': lambda a, b, c: 1 / (c / (a * b)),
+    'M01-03.q20': lambda a, b: 1 / (b / a),
+    'M01-03.q22': lambda a, b: b / a**2 * (2 * a)**2,
+    'M01-03.q23': lambda a, b: a * (b / F('0.2')),
+    'M01-04.q01': lambda a, b: 3 * (b + a) - 2 * b,
+    # Coefficients found from values of the expression, not by expanding it.
+    'M01-04.q06': lambda a, b: (a * 2 + b * 2 - 2) - (a + b - 1),
+    'M01-04.q07': lambda a, b: ((1 + a) * (1 + b) - (a - 1) * (b - 1)) / 2,
+    'M01-04.q08': lambda a, b: (0 - a) * (0 + b),
+    'M01-04.q14': lambda a, b, c: a / c - b / c,
+    'M01-04.q15': lambda a, b: (a * 1000) * b / 1000,
+    'M01-04.q16': lambda a, b: a / (b / 1000),
+    'M01-04.q21': lambda a: F(math.isqrt(int(a * a))),
+    'M01-04.q22': lambda a, b, c: (c + a * b) / a,
+    'M01-05.q01': lambda a, b, c: c / a - b / a,
+    'M01-05.q04': lambda a, b: a - (a - b) / 2,
+    'M01-05.q06': lambda a, b, c: line_root(lambda x: a * x - b - (x + c)),
+    'M01-05.q07': lambda a, b, c: line_root(lambda x: x / a + b - c),
+    'M01-05.q08': lambda a, b: line_root(lambda x: 2 * x + (x + b) - a),
+    'M01-05.q09': lambda a, b: line_root(lambda nut: 2 * (b - nut) + nut - a),
+    'M01-05.q10': lambda a, b: line_root(lambda left: left - ((a + b - left) + b)),
+    'M01-05.q14': lambda a: line_root(lambda hot: 80 * hot + 20 * (a - hot) - 50 * a),
+    'M01-05.q15': lambda a, b, c: line_root(lambda t: b + a * t - c),
+    'M01-05.q29': lambda a, b: line_root(lambda t: a * t - b - 2 * t),
+    'M01-05.q30': lambda a: line_root(lambda h: a + 5 * h - 9 * h),
+    'M01-06.q01': lambda a, b: tens(10**int(a) * 10**int(b)),
+    'M01-06.q03': lambda a: tens(a * 10**6 / (a / 100)),
+    'M01-06.q05': lambda a: a * a * a,
+    'M01-06.q06': lambda a, b: tens((10**int(a))**int(b)),
+    'M01-06.q07': lambda a, b: tens(F(10**int(a), 10**int(b))),
+    'M01-06.q14': lambda a: F(round(float(a**3) ** (2 / 3))),
+    'M01-06.q15': lambda a: tens(a / (a / 1000)),
+    'M01-06.q16': lambda a: tens(F(f'0.000{int(a)}') / (a / 10)),
+    'M01-06.q17': lambda a, b: a * 10**5 * b * 10**3 / 10**8,
+    'M01-06.q18': lambda a, b: a * 10**9 / (b * 10**6),
+    'M01-06.q19': lambda a: a * MM / F(1, 10**6),
+    'M01-06.q20': lambda a: a * 10**9 / 10**6,
+    'M01-06.q23': lambda a: a * a * a,
+    'M01-06.q24': lambda a: F(math.isqrt(int(a * a))),
 }
 # (M, L, T, Θ) exponents worked out from definitions.
 def mul(*xs): return tuple(sum(c) for c in zip(*xs))

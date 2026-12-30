@@ -1,6 +1,6 @@
 ---
 const {id}=Astro.props;
-const labels={'F00-02':'A temperature probe samples the water at a single depth in a tank.','F00-03':'The cart travels six metres in two seconds.','M01-01':'One bracket measured against two scales in metres and centimetres.','M01-02':'A temperature model starts at 20 degrees Celsius and rises three degrees per minute.'};
+const labels={'F00-02':'A temperature probe samples the water at a single depth in a tank.','F00-03':'The cart travels six metres in two seconds.','M01-01':'One bracket measured against two scales in metres and centimetres.','M01-02':'A temperature model starts at 20 degrees Celsius and rises three degrees per minute.','M01-03':'A small square plate beside one with sides twice as long.','M01-04':'A level balance with two blocks and a 3 kilogram weight on the left, and an 11 kilogram weight on the right.','M01-05':'Cart A at the start moves at four metres per second. Cart B is twenty metres ahead and moves at two metres per second.','M01-06':'The edge of a thin steel sheet, marked 0.8 millimetres thick.'};
 ---
 <svg viewBox="0 0 480 218" class="model" role="img" aria-label={labels[id]}>
  <defs>
@@ -42,6 +42,31 @@ const labels={'F00-02':'A temperature probe samples the water at a single depth 
   <circle cx="85" cy="167" r="7" fill="var(--accent)"/>
   <path d="M85 167H161V132" stroke="var(--warm)" stroke-width="3" fill="none"/>
   <text x="208" y="157">+3 °C</text>
+ </g>}
+ {id==='M01-03'&&<g stroke="#698296" stroke-width="2">
+  <rect x="62" y="104" width="80" height="80" rx="3" fill={"url(#"+id+"-body)"}/><rect x="232" y="24" width="160" height="160" rx="3" fill={"url(#"+id+"-body)"}/>
+  <path d="M312 24V184M232 104H392" stroke="var(--accent)" stroke-dasharray="6 5"/>
+  <g stroke="none"><text x="102" y="210">1</text><text x="312" y="210">2</text><text x="44" y="150">1</text><text x="412" y="110">2</text></g>
+ </g>}
+ {id==='M01-04'&&<g>
+  <path d="M240 62V186M188 190H292" stroke="var(--muted)" stroke-width="7" stroke-linecap="round"/><path d="M84 62H396" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="240" cy="62" r="9" fill="var(--accent)"/>
+  {[112,368].map(x=><path d={'M'+x+' 62L'+(x-68)+' 150H'+(x+68)+'Z'} stroke="var(--muted)" stroke-width="2" fill="none"/>)}
+  {[50,92].map(x=><g><rect x={x} y="112" width="38" height="38" rx="4" fill="var(--accent)"/><text x={x+19} y="138" style="fill:var(--on-accent)">x</text></g>)}
+  <rect x="134" y="122" width="40" height="28" rx="4" fill={"url(#"+id+"-body)"} stroke="#698296"/><rect x="330" y="98" width="76" height="52" rx="4" fill={"url(#"+id+"-body)"} stroke="#698296"/>
+  <text x="154" y="178">3 kg</text><text x="368" y="178">11 kg</text>
+ </g>}
+ {id==='M01-05'&&<g>
+  <path d="M26 144H454M92 158V185M332 158V185M92 173H332" stroke="var(--muted)" stroke-width="2"/><text x="212" y="203">20 m</text>
+  {[[92,'A','4 m/s',62],[332,'B','2 m/s',34]].map(([x,name,speed,len],i)=><g transform={'translate('+x+' 0)'}>
+   <rect x="-44" y="91" width="88" height="36" rx="6" fill={i?'var(--warm)':'var(--accent)'}/><rect x="-25" y="60" width="50" height="31" fill={"url(#"+id+"-body)"} stroke="var(--muted)"/><text y="83" style="fill:#16283a">{name}</text>
+   {[-23,23].map(cx=><g><circle cx={cx} cy="128" r="16" fill="#23374a"/><circle cx={cx} cy="128" r="8" fill={"url(#"+id+"-body)"}/></g>)}
+   <path d={'M-25 42h'+len+'l-9-6m9 6-9 6'} stroke={i?'var(--warm)':'var(--accent)'} stroke-width="3" fill="none"/><text x="4" y="27">{speed}</text>
+  </g>)}
+ </g>}
+ {id==='M01-06'&&<g>
+  <path d="M60 96L150 40H420L330 96Z" fill={"url(#"+id+"-body)"} stroke="#698296" stroke-width="1.5"/><path d="M60 96H330V108H60Z" fill="#8498aa" stroke="#698296"/><path d="M330 96L420 40V52L330 108Z" fill="#6e869f" stroke="#698296"/>
+  <path d="M40 66V94M40 138V110M34 86l6 8 6-8M34 118l6-8 6 8" stroke="var(--accent)" stroke-width="3" fill="none"/><path d="M26 96H54M26 108H54" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="88" y="160">0.8 mm</text><text x="258" y="160">= ? m</text>
  </g>}
 </svg>
 <style>
