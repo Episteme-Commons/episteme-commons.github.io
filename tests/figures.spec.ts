@@ -34,7 +34,12 @@ const figures=[
  ['p02-03','2','5','The lowest point'],
  ['p02-04','0.5','1','An elastic collision'],
  ['p02-05','1','0.2','times as fast as'],
- ['e03-05','105','180','twice as fast as the centre']
+ ['e03-05','105','180','twice as fast as the centre'],
+ ['e04-01','30','50','Two equal halves'],
+ ['e04-02','0','-250','absolute zero'],
+ ['e04-03','0.2','1.5','Boiling'],
+ ['e04-04','1','0','This is the largest area'],
+ ['e04-05','50','0','Both start with 1 kg']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

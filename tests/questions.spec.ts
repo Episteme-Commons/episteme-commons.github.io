@@ -2,7 +2,7 @@ import {test,expect,type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 import {view,show} from '../src/lib/questions.mjs';
-const lessons=['F00-01','F00-02','F00-03','M01-01','M01-02','M01-03','M01-04','M01-05','M01-06','M01-07','M01-08','M02-01','M02-02','M02-04','M02-05','M02-06','M03-01','M03-02','M03-03','M03-04','M03-05','M03-08','P02-01','P02-02','P02-03','P02-04','P02-05','P02-08','E03-01','E03-02','E03-03','E03-04','E03-05','E03-06','E03-07','E03-08','E03-09','E03-10','E03-11','E03-12'];
+const lessons=['F00-01','F00-02','F00-03','M01-01','M01-02','M01-03','M01-04','M01-05','M01-06','M01-07','M01-08','M02-01','M02-02','M02-04','M02-05','M02-06','M03-01','M03-02','M03-03','M03-04','M03-05','M03-08','P02-01','P02-02','P02-03','P02-04','P02-05','P02-08','E03-01','E03-02','E03-03','E03-04','E03-05','E03-06','E03-07','E03-08','E03-09','E03-10','E03-11','E03-12','E04-01','E04-02','E04-03','E04-04','E04-05'];
 const banks=lessons.map(id=>JSON.parse(fs.readFileSync('curriculum/questions/'+id.toLowerCase()+'.json','utf8')));
 const find=(id:string)=>banks.flatMap(b=>b.questions).find((q:any)=>q.id===id);
 const record=(page:Page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('episteme.questions.v1')??'null'));
@@ -59,7 +59,7 @@ test('a topic: fail, get new questions, pass, retry misses, sit the exam',async(
  await expect(page.locator('[data-summary]')).toContainText('Topic completed');expect((await study(page)).completed).toEqual(['F00-02']);
  await expect(page.getByRole('link',{name:/^Next: Dimensions/})).toBeVisible();
  // Missed questions wait until tomorrow, then clear after two right answers.
- await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('1 of 40 topics completed');
+ await page.goto('/study/');await expect(page.locator('[data-study-count]')).toHaveText('1 of 45 topics completed');
  await expect(page.locator('[data-retry-count]')).toHaveText('0 due · 4 later');await expect(page.locator('.journal-entry')).toHaveCount(3);
  await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('episteme.questions.v1')!);s.missed=s.missed.slice(0,1).map((m:any)=>({...m,due:m.due-1,streak:1}));localStorage.setItem('episteme.questions.v1',JSON.stringify(s))});
  await page.reload();const box=page.locator('[data-retry-box]');

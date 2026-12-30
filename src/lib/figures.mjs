@@ -421,6 +421,52 @@ function roll(a){
  return {svg,label:'A wheel that rolls to the right. A dashed curve shows the path of one point on its rim, and an arrow shows the velocity of this point.',rows:[['Distance rolled',num(r*q)+' m'],['Height of the point',num(r-r*Math.cos(q))+' m'],['Speed of the point',num(sp)+' m/s']],text:a===0||a===360?'The point touches the road. At this moment, it is at rest.':a===180?'At the top, the point is twice as fast as the centre.':'The arrow is at a right angle to the line from the contact point. The wheel turns about it at this moment.'};
 }
 
+function divide(s){
+ const x0=40,w=370,y0=60,h=130,V=2*s/100,m=4*s/100,xw=x0+w*s/100;let svg='';
+ // Fixed, evenly spread dots, so that each part of the tank looks equally full.
+ for(let k=0;k<80;k++){const a=(k*.61803)%1,x=x0+8+(w-16)*(k+.5)/80,y=y0+12+(h-24)*a,L=x<xw;if(Math.abs(x-xw)>6)svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--${L?'warm':'accent'})"/>`}
+ svg+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="6" fill="none" stroke="var(--ink)" stroke-width="4"/>`+line(xw,y0-14,xw,y0+h,'var(--ink)',4)+text(((x0+xw)/2).toFixed(1),214,num(m,1)+' kg')+text(((x0+w+xw)/2).toFixed(1),214,num(4-m,1)+' kg');
+ svg+=text(((x0+xw)/2).toFixed(1),238,'172 kPa')+text(((x0+w+xw)/2).toFixed(1),238,'172 kPa');
+ return {svg,label:'A tank of gas with a wall that divides it into two parts. The mass is written below each part, and the pressure is equal.',rows:[['Volume on the left',num(V,1)+' m³'],['Mass on the left',num(m,1)+' kg'],['Specific volume',num(V/m)+' m³/kg'],['Temperature','300 K']],text:s===50?'Two equal halves. Volume and mass are halved, but v, p and T have not changed.':'Volume and mass are shared out. Specific volume, pressure and temperature are the same on both sides.'};
+}
+
+function warmGas(t){
+ const T=t+273.15,V=2*T/273.15,X=v=>190+(v+273.15)*.4,Y=v=>232-v*42,h=V*38,b=232;
+ let svg=`<path d="M40 40V${b}H130V40" fill="none" stroke="var(--ink)" stroke-width="4"/><rect x="43" y="${(b-h).toFixed(1)}" width="84" height="${(h-2).toFixed(1)}" fill="var(--accent)" fill-opacity=".3"/><rect x="43" y="${(b-h-14).toFixed(1)}" width="84" height="14" fill="var(--muted)"/>`+text(85,262,'helium');
+ svg+=line(X(-273.15),b,440,b,'var(--ink)',1.5)+line(X(-273.15),b,X(-273.15),36,'var(--ink)',1.5)+line(X(-273.15),b,X(-250),Y(2*23.15/273.15),'var(--accent)',2.5,'stroke-dasharray="4 4"')+line(X(-250),Y(2*23.15/273.15),X(300),Y(2*573.15/273.15),'var(--accent)',2.5);
+ for(const v of [-273,0,300])svg+=text(X(v),250,num(v),v===-273?'middle':v===300?'middle':'middle');
+ svg+=text(312,270,'Temperature in °C')+text(X(-273)+8,34,'Volume','start')+line(X(t),b,X(t),Y(V),'var(--muted)',1.5,'stroke-dasharray="4 4"')+`<circle cx="${X(t).toFixed(1)}" cy="${Y(V).toFixed(1)}" r="7" fill="var(--warm)"/>`;
+ return {svg,label:'A cylinder with helium under a loose piston. Beside it, the volume is plotted against the temperature as a straight line that starts at minus 273 °C.',rows:[['Temperature',num(T,0)+' K'],['Volume',num(V)+' L'],['V/T',num(V/T*1000)+' mL/K']],text:t===-250?'Cold and small. The line points to zero volume at −273 °C, absolute zero.':t===275?'About twice the kelvin temperature of 0 °C, so about twice the volume.':'The pressure stays the same. V/T is constant, if T is in kelvin.'};
+}
+
+function boil(q){
+ // 1 kg of water from 20 °C at 100 kPa: hf 417.4, hg 2674.9, h at the start 84 kJ/kg.
+ const Q=q*1000,A=333.4,B=2590.9,Ts=99.6,x=Math.min(1,Math.max(0,(Q-A)/(B-A))),T=Q<A?20+(Ts-20)*Q/A:Q>B?Ts+(Q-B)/2:Ts,X=v=>56+v*.112,Y=v=>204-v*.34,p=[[0,20],[A,Ts],[B,Ts],[3400,Ts+(3400-B)/2]].map(([a,b])=>[X(a),Y(b)]);
+ let svg=line(56,204,444,204,'var(--ink)',1.5)+line(56,204,56,20,'var(--ink)',1.5)+line(56,Y(Ts),X(A),Y(Ts),'var(--muted)',1,'stroke-dasharray="4 4"')+text(48,Y(Ts)+5,'100','end')+text(48,Y(20)+5,'20','end')+text(66,28,'Temperature in °C','start')+`<path d="${path(p)}" fill="none" stroke="var(--accent)" stroke-width="4"/>`+text(X(1460),Y(Ts)-12,'boiling');
+ for(const v of [0,1,2,3])svg+=text(X(v*1000),222,v);svg+=text(444,222,'MJ','end');
+ const w=300;svg+=`<rect x="56" y="244" width="${w}" height="20" fill="var(--accent)" fill-opacity=".45"/>`+(x?`<rect x="${(56+w*(1-x)).toFixed(1)}" y="244" width="${(w*x).toFixed(1)}" height="20" fill="var(--warm)"/>`:'')+text(366,259,x===1?'all vapour':x?num(x*100,0)+'% vapour':'all liquid','start');
+ svg+=`<circle cx="${X(Q).toFixed(1)}" cy="${Y(T).toFixed(1)}" r="8" fill="var(--warm)" stroke="var(--ink)" stroke-width="1.5"/>`;
+ return {svg,label:'The temperature of 1 kg of water plotted against the heat. It rises, stays level at 100 °C during boiling and rises again. A bar shows the share of vapour.',rows:[['Temperature',num(T,0)+' °C'],['State',Q<A?'compressed liquid':Q>B?'superheated vapour':'wet steam'],['Quality',Q<A||Q>B?'not defined':num(x)]],text:Q<A?'The water gets warmer. The piston has hardly moved.':Q>B?'The last drop is gone. Now the temperature rises again.':`Boiling. More heat gives more vapour, but no higher temperature. The volume is already about ${num(1000*(.00104+x*1.693),0)} L.`};
+}
+
+function expand(n){
+ const p1=400,V1=.1,V2=.4,P=v=>p1*(V1/v)**n,p2=P(V2),W=n===1?p1*V1*Math.log(V2/V1):(p2*V2-p1*V1)/(1-n),X=v=>70+v*760,Y=v=>226-v*.44,c=[];for(let k=0;k<=30;k++){const v=V1+(V2-V1)*k/30;c.push([X(v),Y(P(v))])}
+ let svg=`<path d="${path(c)}V226H${X(V1).toFixed(1)}Z" fill="var(--warm)" fill-opacity=".3"/><path d="${path(c)}" fill="none" stroke="var(--accent)" stroke-width="4"/>`+line(70,226,440,226,'var(--ink)',1.5)+line(70,226,70,24,'var(--ink)',1.5);
+ for(const v of [.1,.2,.3,.4])svg+=text(X(v).toFixed(1),244,num(v));svg+=text(440,264,'Volume in m³','end')+text(78,30,'Pressure in kPa','start');
+ for(const v of [100,200,300,400])svg+=text(62,Y(v)+5,v,'end');
+ svg+=`<circle cx="${X(V1)}" cy="${Y(p1)}" r="7" fill="var(--ink)"/><circle cx="${X(V2)}" cy="${Y(p2).toFixed(1)}" r="7" fill="var(--ink)"/>`+text(X(V1)-16,Y(p1)+5,'1')+text(X(V2)+18,(Y(p2)+5).toFixed(1),'2')+text(X(.2),214,'W');
+ return {svg,label:'A pressure–volume diagram with an expansion from 0.1 to 0.4 cubic metres. The area under the curve is the work.',rows:[['Pressure at the end',num(p2,0)+' kPa'],['Work',num(W,1)+' kJ']],text:n===0?'Constant pressure. This is the largest area.':n===1?'pV stays constant. An ideal gas keeps its temperature on this curve.':n>1?'The pressure falls fast, so the gas does less work.':'The pressure falls slowly, so the area is large.'};
+}
+
+function lids(Q){
+ const a=Q/.718,b=Q/1.005,u=.718*b,w=Q-u,B=226;let svg='';
+ const can=(x,h,free,t)=>`<path d="M${x} 60V${B}H${x+80}V60" fill="none" stroke="var(--ink)" stroke-width="4"/><rect x="${x+2}" y="${(B-h).toFixed(1)}" width="76" height="${(h-2).toFixed(1)}" fill="var(--accent)" fill-opacity=".25"/><rect x="${x+2}" y="${(B-h-12).toFixed(1)}" width="76" height="12" fill="var(--muted)"/>`+(free?'':`<path d="M${x-8} ${B-h-18}h20M${x+68} ${B-h-18}h20" stroke="var(--ink)" stroke-width="8"/>`)+text(x+40,B-30,t)+text(x+40,250,free?'free piston':'locked lid');
+ svg+=can(30,96,false,num(300+a,0)+' K')+can(250,96*(1+b/300),true,num(300+b,0)+' K');
+ const bar=(x,p)=>{let y=B,s=line(x-6,B,x+40,B,'var(--ink)',1.5);for(const [v,c] of p){const h=v*1.5;y-=h;if(h>.2)s+=`<rect x="${x}" y="${y.toFixed(1)}" width="34" height="${h.toFixed(1)}" fill="var(--${c})"/>`}return s};
+ svg+=bar(140,[[Q,'accent']])+bar(360,[[u,'accent'],[w,'warm']])+(Q?text(157,(B-Q*1.5-8).toFixed(1),'ΔU')+text(401,(B-u*.75+5).toFixed(1),'ΔU','start')+text(401,(B-u*1.5-w*.75+5).toFixed(1),'W','start'):'');
+ return {svg,label:'Two cylinders with 1 kg of air each get the same heat. One has a locked lid, the other one a free piston. Bars show where the heat goes.',rows:[['Rise with locked lid',num(a,0)+' K'],['Rise with free piston',num(b,0)+' K'],['Work of the piston',num(w,1)+' kJ']],text:Q===0?'Both start with 1 kg of air at 300 K.':'The free piston takes about 29% of the heat as work. So this air gets less hot.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -456,6 +502,11 @@ export const figures={
  'P02-03':{title:'Follow a ball along its track',control:'Position',min:0,max:10,step:.5,start:2,unit:'m',draw:track},
  'P02-04':{title:'From sticking to bouncing',control:'Coefficient of restitution',min:0,max:1,step:.1,start:.5,unit:'',draw:crash},
  'P02-05':{title:'Pull the weights inwards',control:'Distance from the axis',min:.2,max:1,step:.1,start:1,unit:'m',draw:table},
- 'E03-05':{title:'Follow one point of a rolling wheel',control:'Angle turned',min:0,max:360,step:15,start:105,unit:'°',draw:roll}
+ 'E03-05':{title:'Follow one point of a rolling wheel',control:'Angle turned',min:0,max:360,step:15,start:105,unit:'°',draw:roll},
+ 'E04-01':{title:'Divide a tank of gas',control:'Share on the left',min:10,max:90,step:10,start:30,unit:'%',draw:divide},
+ 'E04-02':{title:'Look for absolute zero',control:'Temperature',min:-250,max:300,step:25,start:0,unit:'°C',draw:warmGas},
+ 'E04-03':{title:'Heat 1 kg of water at 100 kPa',control:'Heat added',min:0,max:3.4,step:.1,start:.2,unit:'MJ',draw:boil},
+ 'E04-04':{title:'Same volumes, different work',control:'Exponent n',min:0,max:2,step:.25,start:1,unit:'',draw:expand},
+ 'E04-05':{title:'Locked lid or free piston?',control:'Heat added',min:0,max:100,step:10,start:50,unit:'kJ',draw:lids}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

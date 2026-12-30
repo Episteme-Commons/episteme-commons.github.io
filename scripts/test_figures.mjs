@@ -97,3 +97,15 @@ test('track, carts, turntable and wheel match independent values',()=>{
  const p=t=>[2*t-.5*Math.sin(4*t),.5-.5*Math.cos(4*t)];
  for(const a of [0,45,105,180,300,360]){const t=a*Math.PI/720,h=1e-6,[x1,y1]=p(t-h),[x2,y2]=p(t+h),r=rows('E03-05',a);assert.ok(Math.abs(n(r['Speed of the point'])-Math.hypot(x2-x1,y2-y1)/2/h)<.006);assert.ok(Math.abs(n(r['Distance rolled'])-2*t)<.006)}
 });
+test('tank, helium, boiling water, expansion and lids match independent values',()=>{
+ const n=x=>Number(x.split(' ')[0].replace('−','-'));
+ for(let s=10;s<=90;s+=10){const r=rows('E04-01',s);assert.ok(Math.abs(n(r['Volume on the left'])/n(r['Mass on the left'])-.5)<1e-9);assert.equal(r['Specific volume'],'0.5 m³/kg')}
+ // 172 kPa from pV = mRT with R = 0.287.
+ assert.equal(Math.round(4*.287*300/2),172);
+ for(let t=-250;t<=300;t+=25){const r=rows('E04-02',t);assert.ok(Math.abs(n(r.Temperature)-t-273.15)<.51);assert.ok(Math.abs(n(r.Volume)*273.15-2*(t+273.15))<1.4)}
+ // Enthalpies from IAPWS-IF97 at 100 kPa: 84.0 at 20 °C, 417.4 and 2674.9 at saturation, 3074.5 at 300 °C.
+ for(let k=0;k<=34;k++){const q=k/10,h=84+q*1000,r=rows('E04-03',q);if(h<417.4)assert.equal(r.State,'compressed liquid');else if(h>2674.9)assert.equal(r.State,'superheated vapour');else{assert.equal(r.State,'wet steam');const x=n(r.Quality);assert.ok(Math.abs((1-x)*417.4+x*2674.9-h)<12)}}
+ assert.ok(Math.abs(n(rows('E04-03',3).Temperature)-304.6)<1);
+ for(let e=0;e<=2;e+=.25){let W=0;const m=3000;for(let k=0;k<m;k++){const v=.1+.3*(k+.5)/m;W+=400*Math.pow(.1/v,e)*.3/m}assert.ok(Math.abs(n(rows('E04-04',e).Work)-W)<.06,String(e))}
+ for(let Q=0;Q<=100;Q+=10){const r=rows('E04-05',Q),a=n(r['Rise with locked lid']),b=n(r['Rise with free piston']);assert.ok(Math.abs(a*.718-Q)<.4);assert.ok(Math.abs(b*1.005-Q)<.6);assert.ok(Math.abs(n(r['Work of the piston'])-.287*Q/1.005)<.06)}
+});

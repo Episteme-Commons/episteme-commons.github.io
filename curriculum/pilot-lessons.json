@@ -7391,6 +7391,940 @@
           "edge.201"
         ]
       }
+    },
+    {
+      "id": "E04-01",
+      "title": "Systems, states and properties",
+      "prerequisites": [
+        "P02-03",
+        "F00-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 55,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "thermo.system",
+        "thermo.property",
+        "thermo.state",
+        "thermo.process"
+      ],
+      "revisited_concepts": [
+        "dimension.derived"
+      ],
+      "source_ids": [
+        "thermo-system",
+        "thermo-state",
+        "si-9",
+        "physics-dimensions"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-01.system",
+          "action": "Choose a system and say what crosses its boundary.",
+          "level": "apply",
+          "evidence_task": "Draw the boundary for two machines and name every flow.",
+          "concept_ids": [
+            "thermo.system"
+          ]
+        },
+        {
+          "id": "E04-01.property",
+          "action": "Tell intensive, extensive and specific properties apart and use them.",
+          "level": "apply",
+          "evidence_task": "Find specific volume and absolute pressure from measured values.",
+          "concept_ids": [
+            "thermo.property",
+            "thermo.state"
+          ]
+        },
+        {
+          "id": "E04-01.process",
+          "action": "Describe states, processes and cycles.",
+          "level": "explain",
+          "evidence_task": "Explain which processes can be drawn as a line in a diagram.",
+          "concept_ids": [
+            "thermo.state",
+            "thermo.process"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Y. Yan, Introduction to Engineering Thermodynamics, chapter 1 and glossary; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Reactions, surface effects and the statistical view of properties are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Is a pressure cooker on the stove open or closed?",
+        "explanation_ref": "src/lessons/e04-01.mdx",
+        "visual_model": "Interactive tank with a wall that divides the gas.",
+        "equations_and_assumptions": "v = V/m = 1/ρ. Two independent intensive properties fix the state of a simple substance.",
+        "worked_example": "A gas under a piston of 24 kg has 130 kPa and 0.75 m³/kg.",
+        "exercises": [
+          {
+            "id": "e04-01.exercise.1",
+            "prompt": "Choose a system for each task and say whether it is open or closed: (a) How fast does tea in a cup with a lid cool down? (b) How much power does a wind turbine give? What crosses each boundary?",
+            "hints": [
+              "Ask what is easier to follow: a fixed mass or a fixed region.",
+              "Look for heat, work and mass."
+            ],
+            "solution": "(a) The tea in the cup, a closed system. Heat leaves it. Hardly any work crosses. (b) A fixed region around the rotor, an open system. Air flows in and out, and shaft or electric work leaves. Other choices are possible if you name all flows correctly. Mastery: a clear boundary, open or closed, all important flows.",
+            "outcome_ids": [
+              "E04-01.system"
+            ]
+          },
+          {
+            "id": "e04-01.exercise.2",
+            "prompt": "A tank of 0.8 m³ holds 4 kg of gas. Its gauge shows 350 kPa. The air outside has 100 kPa. Find the density, the specific volume and the absolute pressure. Half of the gas is let out. Which of the three values do you know at once?",
+            "hints": [
+              "Add the outside pressure to the gauge reading.",
+              "The volume of the tank stays the same."
+            ],
+            "solution": "ρ = 4/0.8 = 5 kg/m³, v = 0.2 m³/kg, p = 450 kPa. After half the mass has left: ρ = 2.5 kg/m³ and v = 0.4 m³/kg. The new pressure is not known, because the temperature may have changed. Mastery: all three values with units, both new values and the reason for the gap.",
+            "outcome_ids": [
+              "E04-01.property"
+            ]
+          },
+          {
+            "id": "e04-01.exercise.3",
+            "prompt": "A gas goes through three steps: it is heated in a rigid tank, then it expands slowly at constant pressure, and at last it returns to its first state in a straight line. Sketch this in a p–V diagram. What is the total change of temperature?",
+            "hints": [
+              "A rigid tank gives a vertical line.",
+              "Temperature is a property."
+            ],
+            "solution": "A vertical line upwards, a level line to the right and a sloping line back to the start: a triangle. The total change of temperature is zero, because the state is the same. Mastery: the three lines in the right order, a closed loop and the reason.",
+            "outcome_ids": [
+              "E04-01.process"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-01.recall.1",
+            "prompt": "What makes a system closed?",
+            "answer": "No mass crosses its boundary. Energy may cross it.",
+            "outcome_ids": [
+              "E04-01.system"
+            ]
+          },
+          {
+            "id": "e04-01.recall.2",
+            "prompt": "What is the difference between an extensive and an intensive property?",
+            "answer": "An extensive one grows with the amount. An intensive one does not.",
+            "outcome_ids": [
+              "E04-01.property"
+            ]
+          },
+          {
+            "id": "e04-01.recall.3",
+            "prompt": "What is a specific property?",
+            "answer": "An extensive property divided by the mass, such as v = V/m.",
+            "outcome_ids": [
+              "E04-01.property"
+            ]
+          },
+          {
+            "id": "e04-01.recall.4",
+            "prompt": "What fixes the state of a simple substance?",
+            "answer": "Two independent intensive properties.",
+            "outcome_ids": [
+              "E04-01.property",
+              "E04-01.process"
+            ]
+          },
+          {
+            "id": "e04-01.recall.5",
+            "prompt": "How much does any property change in a full cycle?",
+            "answer": "Not at all.",
+            "outcome_ids": [
+              "E04-01.process"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a friend why “steady” and “equilibrium” do not mean the same. Mastery: one example, the flow that goes on, and what equilibrium would look like in the same example.",
+        "limitations": "Simple substances that can be treated as continuous matter.",
+        "connection_ids": [
+          "edge.231",
+          "edge.232",
+          "edge.233",
+          "edge.234",
+          "edge.235",
+          "edge.236",
+          "edge.237",
+          "edge.239",
+          "edge.246",
+          "edge.247",
+          "edge.251",
+          "edge.257"
+        ]
+      }
+    },
+    {
+      "id": "E04-02",
+      "title": "Temperature, zeroth law, ideal-gas model",
+      "prerequisites": [
+        "E04-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 60,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "thermo.temperature",
+        "thermo.ideal-gas",
+        "thermo.compressibility"
+      ],
+      "revisited_concepts": [
+        "thermo.state",
+        "thermo.property"
+      ],
+      "source_ids": [
+        "physics-heat",
+        "thermo-ideal-gas",
+        "thermo-real-gas",
+        "thermo-state"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-02.temperature",
+          "action": "Explain temperature by equilibrium and use both scales.",
+          "level": "explain",
+          "evidence_task": "Explain why a thermometer works and convert one difference.",
+          "concept_ids": [
+            "thermo.temperature"
+          ]
+        },
+        {
+          "id": "E04-02.gas",
+          "action": "Use the ideal-gas law for changes of state.",
+          "level": "apply",
+          "evidence_task": "Find a mass and a pressure with absolute values.",
+          "concept_ids": [
+            "thermo.ideal-gas"
+          ]
+        },
+        {
+          "id": "E04-02.range",
+          "action": "Decide when the ideal-gas model is good enough.",
+          "level": "critique",
+          "evidence_task": "Judge the model for two gases at given states.",
+          "concept_ids": [
+            "thermo.compressibility",
+            "thermo.ideal-gas"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Y. Yan, Introduction to Engineering Thermodynamics, §3.1 and §3.2; OpenStax University Physics Volume 2, chapter 1 summary; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Other equations of state, gas mixtures and the kinetic theory in detail are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does the pressure in a tyre rise on the motorway, although no air gets in?",
+        "explanation_ref": "src/lessons/e04-02.mdx",
+        "visual_model": "Interactive helium cylinder with its volume plotted against temperature.",
+        "equations_and_assumptions": "pV = mRT with T in kelvin and absolute pressure. Z = pV/(mRT).",
+        "worked_example": "A tank gauge falls from 700 to 604 kPa while the air cools from 60 °C to 20 °C.",
+        "exercises": [
+          {
+            "id": "e04-02.exercise.1",
+            "prompt": "You read 21 °C on a thermometer in room A. Then you read 21 °C with the same thermometer in room B. What does the zeroth law tell you? What must you do before each reading?",
+            "hints": [
+              "Think of the thermometer as body B.",
+              "Equilibrium takes time."
+            ],
+            "solution": "The air in both rooms would be in equilibrium if they were in contact: no heat would flow. Before each reading you must wait until the thermometer has reached equilibrium with the air. Mastery: the law in your own words, the role of the thermometer and the waiting time.",
+            "outcome_ids": [
+              "E04-02.temperature"
+            ]
+          },
+          {
+            "id": "e04-02.exercise.2",
+            "prompt": "A tyre has a gauge pressure of 220 kPa at 15 °C. After a fast drive, the air in it has 50 °C. The volume stays the same and the air outside has 100 kPa. Find the new gauge pressure.",
+            "hints": [
+              "Use absolute pressure and kelvin.",
+              "p is proportional to T."
+            ],
+            "solution": "p₁ = 320 kPa, T₁ = 288 K, T₂ = 323 K. p₂ = 320 × 323/288 ≈ 359 kPa. The gauge shows about 259 kPa. This is why you check tyres when they are cold. Mastery: both absolute values, the ratio and the way back to the gauge value.",
+            "outcome_ids": [
+              "E04-02.gas"
+            ]
+          },
+          {
+            "id": "e04-02.exercise.3",
+            "prompt": "Decide whether the ideal-gas law is good enough: (a) air in a room, (b) steam at 100 bar just above boiling, (c) helium at 10 bar and 20 °C. The critical point of helium is at 5 K and 2.3 bar.",
+            "hints": [
+              "Compare T and p with the critical point.",
+              "A gas far above its critical temperature is hard to turn into a liquid."
+            ],
+            "solution": "(a) Yes: low pressure and far from condensing. (b) No: it is close to becoming a liquid, so use tables. (c) Yes: the pressure is above the critical one, but the temperature is almost 60 times the critical one. Mastery: three decisions, each with a reason about distance or attraction of the molecules.",
+            "outcome_ids": [
+              "E04-02.range"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-02.recall.1",
+            "prompt": "What do two bodies in thermal equilibrium have in common?",
+            "answer": "Their temperature.",
+            "outcome_ids": [
+              "E04-02.temperature"
+            ]
+          },
+          {
+            "id": "e04-02.recall.2",
+            "prompt": "How do you change °C into K?",
+            "answer": "Add 273.15.",
+            "outcome_ids": [
+              "E04-02.temperature"
+            ]
+          },
+          {
+            "id": "e04-02.recall.3",
+            "prompt": "Write the ideal-gas law with the mass.",
+            "answer": "pV = mRT, with absolute p and T in kelvin.",
+            "outcome_ids": [
+              "E04-02.gas"
+            ]
+          },
+          {
+            "id": "e04-02.recall.4",
+            "prompt": "How do you get R for a gas from its molar mass?",
+            "answer": "Divide 8.314 kJ/(kmol·K) by the molar mass.",
+            "outcome_ids": [
+              "E04-02.gas"
+            ]
+          },
+          {
+            "id": "e04-02.recall.5",
+            "prompt": "When is a real gas almost ideal?",
+            "answer": "At low pressure and high temperature, compared with its critical point.",
+            "outcome_ids": [
+              "E04-02.range"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a closed plastic bottle from a warm car gets dents when it lies in a fridge. Mastery: constant mass, falling temperature in kelvin, inside pressure below outside pressure, and what happens to the volume.",
+        "limitations": "Gases far from their critical point, with a fixed mass.",
+        "connection_ids": [
+          "edge.237",
+          "edge.238",
+          "edge.239",
+          "edge.240",
+          "edge.241",
+          "edge.242",
+          "edge.245",
+          "edge.248",
+          "edge.253",
+          "edge.259"
+        ]
+      }
+    },
+    {
+      "id": "E04-03",
+      "title": "Pure substances and phase change",
+      "prerequisites": [
+        "E04-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 70,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "phase.saturation",
+        "phase.quality",
+        "phase.critical-point",
+        "thermo.enthalpy"
+      ],
+      "revisited_concepts": [
+        "thermo.temperature",
+        "thermo.state"
+      ],
+      "source_ids": [
+        "thermo-phase",
+        "thermo-tables",
+        "physics-first-law",
+        "physics-heat",
+        "thermo-state"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-03.phase",
+          "action": "Name the phase of a pure substance and explain boiling.",
+          "level": "explain",
+          "evidence_task": "Explain two everyday effects with the saturation temperature.",
+          "concept_ids": [
+            "phase.saturation",
+            "phase.critical-point"
+          ]
+        },
+        {
+          "id": "E04-03.quality",
+          "action": "Calculate the properties of a mixture of liquid and vapour.",
+          "level": "apply",
+          "evidence_task": "Find quality and masses in one tank.",
+          "concept_ids": [
+            "phase.quality",
+            "phase.saturation"
+          ]
+        },
+        {
+          "id": "E04-03.table",
+          "action": "Find a state in a steam table.",
+          "level": "apply",
+          "evidence_task": "Decide between liquid, mixture and vapour, and go between two rows.",
+          "concept_ids": [
+            "phase.saturation",
+            "thermo.enthalpy"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Y. Yan, Introduction to Engineering Thermodynamics, chapter 2; steam values calculated with IAPWS-IF97; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Mixtures of substances, solid phases in detail and superheated-steam tables are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does boiling water not get hotter when you turn up the flame?",
+        "explanation_ref": "src/lessons/e04-03.mdx",
+        "visual_model": "Interactive heating curve of 1 kg of water at 100 kPa.",
+        "equations_and_assumptions": "x = m_vapour/m_total. v = v_f + x(v_g − v_f). h = u + pv.",
+        "worked_example": "A tank of 0.5 m³ with 2 kg of water at 200 kPa has a quality of 0.28.",
+        "exercises": [
+          {
+            "id": "e04-03.exercise.1",
+            "prompt": "On a mountain, the air pressure is 50 kPa. Water boils there at 81 °C. A climber cooks potatoes in an open pot and turns the stove to full power. Does this help? What would help?",
+            "hints": [
+              "What fixes the temperature of boiling water?",
+              "The pressure can be changed with a lid that is closed tightly."
+            ],
+            "solution": "Full power only makes more steam. The water stays at 81 °C. A pressure cooker helps: with more pressure, the saturation temperature rises. Mastery: the link between pressure and temperature, the role of the extra heat and one good solution.",
+            "outcome_ids": [
+              "E04-03.phase"
+            ]
+          },
+          {
+            "id": "e04-03.exercise.2",
+            "prompt": "A pipe carries wet steam at 1000 kPa with a quality of 0.9. Use h_f = 763 and h_g = 2777 kJ/kg. How much heat per kilogram do you get if it condenses completely to saturated liquid? Compare it with dry saturated steam.",
+            "hints": [
+              "Find h of the wet steam first.",
+              "h = h_f + x(h_g − h_f)."
+            ],
+            "solution": "h = 763 + 0.9 × 2014 = 2576 kJ/kg. Heat: 2576 − 763 = 1813 kJ/kg. Dry steam gives 2014 kJ/kg, so wet steam gives 10% less. Mastery: h of the mixture, the difference and the comparison.",
+            "outcome_ids": [
+              "E04-03.quality",
+              "E04-03.table"
+            ]
+          },
+          {
+            "id": "e04-03.exercise.3",
+            "prompt": "Name the state of water at 200 kPa for (a) T = 90 °C, (b) v = 0.5 m³/kg, (c) h = 2900 kJ/kg. At 200 kPa: T_sat = 120 °C, v_f = 0.00106, v_g = 0.886, h_f = 505, h_g = 2706.",
+            "hints": [
+              "Compare each value with the saturated values.",
+              "Below f, between f and g, or above g?"
+            ],
+            "solution": "(a) Compressed liquid, because it is colder than 120 °C. (b) A mixture, because v lies between both values; x ≈ 0.56. (c) Superheated vapour, because h is above h_g. Mastery: three right states, each with the comparison, and the quality for (b).",
+            "outcome_ids": [
+              "E04-03.table",
+              "E04-03.quality"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-03.recall.1",
+            "prompt": "What happens to the temperature while water boils at constant pressure?",
+            "answer": "It stays constant.",
+            "outcome_ids": [
+              "E04-03.phase"
+            ]
+          },
+          {
+            "id": "e04-03.recall.2",
+            "prompt": "How does the boiling temperature change with pressure?",
+            "answer": "It rises with the pressure.",
+            "outcome_ids": [
+              "E04-03.phase"
+            ]
+          },
+          {
+            "id": "e04-03.recall.3",
+            "prompt": "What is the quality of wet steam?",
+            "answer": "The mass of vapour divided by the total mass.",
+            "outcome_ids": [
+              "E04-03.quality"
+            ]
+          },
+          {
+            "id": "e04-03.recall.4",
+            "prompt": "How do you get v for a mixture?",
+            "answer": "v = v_f + x(v_g − v_f).",
+            "outcome_ids": [
+              "E04-03.quality"
+            ]
+          },
+          {
+            "id": "e04-03.recall.5",
+            "prompt": "You know T and the saturation temperature at your pressure. How do you find the state?",
+            "answer": "Colder means compressed liquid, hotter means superheated vapour, equal means that you need one more property.",
+            "outcome_ids": [
+              "E04-03.table"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a burn from steam is worse than one from boiling water of the same temperature. Mastery: same temperature, the heat of condensation on the skin, and its size compared with the heat from cooling water.",
+        "limitations": "One pure substance in equilibrium.",
+        "connection_ids": [
+          "edge.242",
+          "edge.243",
+          "edge.244",
+          "edge.245",
+          "edge.246",
+          "edge.260",
+          "edge.261"
+        ]
+      }
+    },
+    {
+      "id": "E04-04",
+      "title": "Work and heat",
+      "prerequisites": [
+        "E04-01",
+        "M03-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 65,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "transfer.heat",
+        "transfer.boundary-work",
+        "transfer.polytropic"
+      ],
+      "revisited_concepts": [
+        "integral.definite",
+        "thermo.process",
+        "thermo.system"
+      ],
+      "source_ids": [
+        "physics-heat",
+        "thermo-work",
+        "calculus-integral",
+        "thermo-state",
+        "thermo-system"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-04.heat",
+          "action": "Tell heat, work and internal energy apart and calculate heat.",
+          "level": "explain",
+          "evidence_task": "Name the kind of energy transfer in three examples.",
+          "concept_ids": [
+            "transfer.heat"
+          ]
+        },
+        {
+          "id": "E04-04.work",
+          "action": "Calculate boundary work as an area.",
+          "level": "apply",
+          "evidence_task": "Find the work of one expansion from its curve.",
+          "concept_ids": [
+            "transfer.boundary-work",
+            "transfer.polytropic"
+          ]
+        },
+        {
+          "id": "E04-04.path",
+          "action": "Explain why heat and work depend on the path.",
+          "level": "explain",
+          "evidence_task": "Compare two paths between the same states.",
+          "concept_ids": [
+            "transfer.boundary-work",
+            "transfer.polytropic"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Y. Yan, Introduction to Engineering Thermodynamics, §4.2 and §4.3; OpenStax University Physics Volume 2, chapter 1 summary; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "The laws of conduction, convection and radiation, and surface or electric work in detail, are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Does a hot cup of coffee contain heat?",
+        "explanation_ref": "src/lessons/e04-04.mdx",
+        "visual_model": "Interactive p–V diagram with a changing exponent.",
+        "equations_and_assumptions": "W = ∫p dV. For pVⁿ = constant: W = (p₂V₂ − p₁V₁)/(1 − n), or p₁V₁ ln(V₂/V₁) for n = 1.",
+        "worked_example": "Pressing 1 L of air to 0.2 L takes 0.207 kJ, and 22% less with perfect cooling.",
+        "exercises": [
+          {
+            "id": "e04-04.exercise.1",
+            "prompt": "Name the energy transfer for the food in each case: (a) an oven, (b) a blender, (c) a microwave oven. Does the food contain heat afterwards?",
+            "hints": [
+              "Is there a temperature difference at the boundary?",
+              "Food has internal energy."
+            ],
+            "solution": "(a) Heat, because the hot air and walls are at a higher temperature. (b) Work, from the turning blades. (c) Not heat in the strict sense, because the source of the waves is not hotter than the food; it counts as work. Afterwards the food has more internal energy. It does not contain heat. Mastery: three kinds with a reason and the right word for what is stored.",
+            "outcome_ids": [
+              "E04-04.heat"
+            ]
+          },
+          {
+            "id": "e04-04.exercise.2",
+            "prompt": "A gas expands from 0.02 m³ at 600 kPa to 0.06 m³. The product pV stays constant. Find the final pressure and the work. How does the work compare with an expansion at a constant 600 kPa?",
+            "hints": [
+              "The volume grows to three times its value.",
+              "W = p₁V₁ ln(V₂/V₁)."
+            ],
+            "solution": "p₂ = 200 kPa. W = 12 × ln 3 = 13.2 kJ. At constant pressure: 600 × 0.04 = 24 kJ. The curve falls, so its area is only 55%. Mastery: the pressure, both works and the comparison of areas.",
+            "outcome_ids": [
+              "E04-04.work"
+            ]
+          },
+          {
+            "id": "e04-04.exercise.3",
+            "prompt": "A gas goes from A (100 kPa, 1 m³) to B (300 kPa, 3 m³) on two paths. Path 1: first up at constant volume, then to the right. Path 2: first to the right, then up. Find both works. What is the work for a cycle that goes out on path 1 and back on path 2?",
+            "hints": [
+              "Vertical lines have no area.",
+              "On the way back, the volume shrinks."
+            ],
+            "solution": "Path 1: 300 × 2 = 600 kJ. Path 2: 100 × 2 = 200 kJ. The cycle gives 600 − 200 = 400 kJ, the area of the rectangle. The two states are the same, but the work is not. Mastery: both areas, the sign on the way back and the conclusion about the path.",
+            "outcome_ids": [
+              "E04-04.path",
+              "E04-04.work"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-04.recall.1",
+            "prompt": "What is heat?",
+            "answer": "Energy that crosses a boundary because of a temperature difference.",
+            "outcome_ids": [
+              "E04-04.heat"
+            ]
+          },
+          {
+            "id": "e04-04.recall.2",
+            "prompt": "What does adiabatic mean?",
+            "answer": "No heat crosses the boundary.",
+            "outcome_ids": [
+              "E04-04.heat"
+            ]
+          },
+          {
+            "id": "e04-04.recall.3",
+            "prompt": "How do you find boundary work in a p–V diagram?",
+            "answer": "It is the area under the curve.",
+            "outcome_ids": [
+              "E04-04.work"
+            ]
+          },
+          {
+            "id": "e04-04.recall.4",
+            "prompt": "How much boundary work does a gas in a rigid tank do?",
+            "answer": "None, because its volume does not change.",
+            "outcome_ids": [
+              "E04-04.work"
+            ]
+          },
+          {
+            "id": "e04-04.recall.5",
+            "prompt": "Why is work not a property?",
+            "answer": "It depends on the path, not only on the two end states.",
+            "outcome_ids": [
+              "E04-04.path"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a bicycle pump gets warm. Mastery: work on the air, energy that stays inside at first, the role of speed, and why friction explains only a part.",
+        "limitations": "Slow processes for ∫p dV; closed systems.",
+        "connection_ids": [
+          "edge.247",
+          "edge.248",
+          "edge.249",
+          "edge.250",
+          "edge.251",
+          "edge.252",
+          "edge.253",
+          "edge.254",
+          "edge.255"
+        ]
+      }
+    },
+    {
+      "id": "E04-05",
+      "title": "First law, closed systems",
+      "prerequisites": [
+        "E04-03",
+        "E04-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 75,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "firstlaw.closed",
+        "firstlaw.internal-energy",
+        "firstlaw.specific-heats"
+      ],
+      "revisited_concepts": [
+        "transfer.heat",
+        "transfer.boundary-work",
+        "thermo.ideal-gas",
+        "thermo.enthalpy",
+        "energy.conservation"
+      ],
+      "source_ids": [
+        "thermo-first-law",
+        "physics-first-law",
+        "physics-heat",
+        "thermo-work",
+        "thermo-ideal-gas",
+        "thermo-tables",
+        "physics-energy"
+      ],
+      "outcomes": [
+        {
+          "id": "E04-05.balance",
+          "action": "Write the energy balance of a closed system with the right signs.",
+          "level": "apply",
+          "evidence_task": "Solve one balance with heat, piston work and electric work.",
+          "concept_ids": [
+            "firstlaw.closed"
+          ]
+        },
+        {
+          "id": "E04-05.specific",
+          "action": "Find changes of internal energy and enthalpy.",
+          "level": "explain",
+          "evidence_task": "Explain the two specific heats of a gas and use them.",
+          "concept_ids": [
+            "firstlaw.internal-energy",
+            "firstlaw.specific-heats"
+          ]
+        },
+        {
+          "id": "E04-05.analyse",
+          "action": "Choose a system and solve a complete problem.",
+          "level": "apply",
+          "evidence_task": "Solve one problem in six steps and check it a second way.",
+          "concept_ids": [
+            "firstlaw.closed",
+            "firstlaw.specific-heats"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "C. Y. Yan, Introduction to Engineering Thermodynamics, §4.1, §4.5 and §5.1; OpenStax University Physics Volume 2, chapter 3 summary; original examples and exercises; see docs/THERMODYNAMICS_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Specific heats that change with temperature, chemical energy and systems with mass flow are not covered.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Can you cool a kitchen with an open refrigerator?",
+        "explanation_ref": "src/lessons/e04-05.mdx",
+        "visual_model": "Interactive comparison of a gas under a locked lid and under a piston.",
+        "equations_and_assumptions": "ΔU = Q − W. For an ideal gas Δu = c_vΔT, Δh = c_pΔT and c_p = c_v + R.",
+        "worked_example": "An electric wire with 48 kJ heats 0.5 kg of air by 96 K at constant pressure.",
+        "exercises": [
+          {
+            "id": "e04-05.exercise.1",
+            "prompt": "A gas in a cylinder gets 80 kJ of heat. It expands from 0.1 to 0.3 m³ at a constant 150 kPa. Find ΔU. Then the gas returns to its first state and gives off 60 kJ of heat. How much work crosses the boundary on the way back?",
+            "hints": [
+              "W = pΔV on the way out.",
+              "For the whole cycle, ΔU = 0."
+            ],
+            "solution": "Way out: W = 30 kJ, so ΔU = 50 kJ. Way back: ΔU = −50 kJ and Q = −60 kJ, so W = Q − ΔU = −10 kJ. The surroundings do 10 kJ of work on the gas. Mastery: both balances, the signs and the meaning of the negative value.",
+            "outcome_ids": [
+              "E04-05.balance"
+            ]
+          },
+          {
+            "id": "e04-05.exercise.2",
+            "prompt": "Air (c_v = 0.718, R = 0.287 kJ/(kg·K)) is heated from 20 °C to 80 °C. Find the heat per kilogram at constant volume and at constant pressure. Where does the difference go?",
+            "hints": [
+              "c_p = c_v + R.",
+              "The difference per kilogram is RΔT."
+            ],
+            "solution": "Constant volume: 0.718 × 60 = 43.1 kJ/kg. Constant pressure: 1.005 × 60 = 60.3 kJ/kg. The difference of 17.2 kJ/kg is the work that pushes back the surroundings. Mastery: both values, the difference as RΔT and its meaning.",
+            "outcome_ids": [
+              "E04-05.specific"
+            ]
+          },
+          {
+            "id": "e04-05.exercise.3",
+            "prompt": "A rigid tank of 0.1 m³ holds saturated steam at 200 kPa (v = 0.886 m³/kg, u = 2529 kJ/kg). It cools until u = 1000 kJ/kg. Find the mass and the heat. Is there liquid in the tank at the end?",
+            "hints": [
+              "The volume of the tank does not change, so W = 0.",
+              "v also stays the same."
+            ],
+            "solution": "m = 0.1/0.886 = 0.113 kg. Q = ΔU = 0.113 × (1000 − 2529) ≈ −173 kJ: heat leaves. At the start, every bit of steam was saturated. Cooling at constant v leads into the mixture, so liquid forms on the walls and the pressure falls. Mastery: mass, W = 0, the sign of Q and the reason for the liquid.",
+            "outcome_ids": [
+              "E04-05.analyse"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "e04-05.recall.1",
+            "prompt": "Write the first law for a closed system at rest.",
+            "answer": "ΔU = Q − W, with Q into and W out of the system.",
+            "outcome_ids": [
+              "E04-05.balance"
+            ]
+          },
+          {
+            "id": "e04-05.recall.2",
+            "prompt": "What is ΔU for a full cycle?",
+            "answer": "Zero, so the net work equals the net heat.",
+            "outcome_ids": [
+              "E04-05.balance"
+            ]
+          },
+          {
+            "id": "e04-05.recall.3",
+            "prompt": "What does u of an ideal gas depend on?",
+            "answer": "Only on its temperature.",
+            "outcome_ids": [
+              "E04-05.specific"
+            ]
+          },
+          {
+            "id": "e04-05.recall.4",
+            "prompt": "Why is c_p of a gas larger than c_v?",
+            "answer": "At constant pressure the gas also does work as it expands.",
+            "outcome_ids": [
+              "E04-05.specific"
+            ]
+          },
+          {
+            "id": "e04-05.recall.5",
+            "prompt": "Which property gives the heat at constant pressure?",
+            "answer": "The change of enthalpy, Q = ΔH.",
+            "outcome_ids": [
+              "E04-05.specific",
+              "E04-05.analyse"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why a spray can gets cold while you use it. Mastery: the choice of the system, energy for evaporation or expansion, little time for heat to flow in, and one sign in the balance.",
+        "limitations": "Closed systems without chemical reactions.",
+        "connection_ids": [
+          "edge.254",
+          "edge.255",
+          "edge.256",
+          "edge.257",
+          "edge.258",
+          "edge.259",
+          "edge.260",
+          "edge.261"
+        ]
+      }
     }
   ]
 }

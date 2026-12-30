@@ -593,6 +593,86 @@
       "locator": "§12.3 Rigid Body General Planar Motion",
       "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_(Moore_et_al.)/12%3A_Newton's_Second_Law_for_Rigid_Bodies/12.3%3A_Rigid-Body_General_Planar_Motion",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-system",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "§1.2 System and surroundings; glossary",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/system-and-surroundings/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-state",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "Chapter 1, State, process and cycle; glossary",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/state-process-and-cycle/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-ideal-gas",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "§3.1 Ideal gas and ideal gas equation of state",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/3-1-ideal-gas-and-ideal-gas-equation-of-state/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-real-gas",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "§3.2 Real gas and compressibility factor",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/3-2-real-gas-and-compressibility-factor/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-phase",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "Chapter 2, Phase diagrams",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/phase-diagrams/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-tables",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "Chapter 2, Thermodynamic tables",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/thermodynamic-tables/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-work",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "§4.3 Work",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/4-3-work/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "thermo-first-law",
+      "author": "C. Y. Yan",
+      "title": "Introduction to Engineering Thermodynamics",
+      "locator": "§4.5 The first law of thermodynamics for closed systems",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/4-5-the-first-law-for-closed-system/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-heat",
+      "author": "OpenStax",
+      "title": "University Physics Volume 2",
+      "locator": "Chapter 1 Summary; temperature and heat",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-summary",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics-first-law",
+      "author": "OpenStax",
+      "title": "University Physics Volume 2",
+      "locator": "Chapter 3 Summary; the first law of thermodynamics",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-summary",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -2209,6 +2289,180 @@
       "definition": "Two force equations with the acceleration of the centre of mass, and moments about it equal to Iα.",
       "source_ids": [
         "mechanics-map-plane-motion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "thermo.system",
+      "title": "System and boundary",
+      "lesson_id": "E04-01",
+      "definition": "The part of the world you study, separated from its surroundings by a chosen boundary. Closed systems keep their mass.",
+      "source_ids": [
+        "thermo-system"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "thermo.property",
+      "title": "Property",
+      "lesson_id": "E04-01",
+      "definition": "A quantity that depends only on the present state. Extensive ones grow with the amount, intensive ones do not.",
+      "source_ids": [
+        "thermo-state"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "thermo.state",
+      "title": "State and equilibrium",
+      "lesson_id": "E04-01",
+      "definition": "The condition of a system in equilibrium, fixed for a simple substance by two independent intensive properties.",
+      "source_ids": [
+        "thermo-state"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "thermo.process",
+      "title": "Process and cycle",
+      "lesson_id": "E04-01",
+      "definition": "A change from one state to another; a cycle returns to its first state.",
+      "source_ids": [
+        "thermo-state"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "thermo.temperature",
+      "title": "Temperature",
+      "lesson_id": "E04-02",
+      "definition": "The property that two bodies in thermal equilibrium have in common, counted from absolute zero in kelvin.",
+      "source_ids": [
+        "physics-heat"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "thermo.ideal-gas",
+      "title": "Ideal gas",
+      "lesson_id": "E04-02",
+      "definition": "A model gas that follows pV = mRT, because its molecules take up no room and do not attract each other.",
+      "source_ids": [
+        "thermo-ideal-gas"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "thermo.compressibility",
+      "title": "Compressibility factor",
+      "lesson_id": "E04-02",
+      "definition": "Z = pV/(mRT), which is 1 for an ideal gas and shows how far a real gas is from it.",
+      "source_ids": [
+        "thermo-real-gas"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "phase.saturation",
+      "title": "Saturation",
+      "lesson_id": "E04-03",
+      "definition": "The condition in which liquid and vapour exist together; the pressure then fixes the temperature.",
+      "source_ids": [
+        "thermo-phase"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "phase.quality",
+      "title": "Quality",
+      "lesson_id": "E04-03",
+      "definition": "The mass of vapour divided by the total mass of a mixture of liquid and vapour.",
+      "source_ids": [
+        "thermo-tables"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "phase.critical-point",
+      "title": "Critical point",
+      "lesson_id": "E04-03",
+      "definition": "The state in which saturated liquid and saturated vapour become the same.",
+      "source_ids": [
+        "thermo-phase"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "thermo.enthalpy",
+      "title": "Enthalpy",
+      "lesson_id": "E04-03",
+      "definition": "The property h = u + pv; its change is the heat per kilogram at constant pressure.",
+      "source_ids": [
+        "thermo-tables",
+        "physics-first-law"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "transfer.heat",
+      "title": "Heat",
+      "lesson_id": "E04-04",
+      "definition": "Energy that crosses a boundary because of a temperature difference.",
+      "source_ids": [
+        "physics-heat"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "transfer.boundary-work",
+      "title": "Boundary work",
+      "lesson_id": "E04-04",
+      "definition": "The work ∫p dV of a system whose volume changes; the area under the curve in a p–V diagram.",
+      "source_ids": [
+        "thermo-work"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "transfer.polytropic",
+      "title": "Polytropic process",
+      "lesson_id": "E04-04",
+      "definition": "A process that follows pVⁿ = constant.",
+      "source_ids": [
+        "thermo-work"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "firstlaw.closed",
+      "title": "First law for a closed system",
+      "lesson_id": "E04-05",
+      "definition": "The change of internal energy equals heat in minus work out.",
+      "source_ids": [
+        "thermo-first-law",
+        "physics-first-law"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "firstlaw.internal-energy",
+      "title": "Internal energy",
+      "lesson_id": "E04-05",
+      "definition": "The energy of the motion and attraction of the molecules; for an ideal gas it depends only on temperature.",
+      "source_ids": [
+        "thermo-first-law",
+        "physics-first-law"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "firstlaw.specific-heats",
+      "title": "Specific heats of a gas",
+      "lesson_id": "E04-05",
+      "definition": "The heat per kilogram and kelvin at constant volume, cᵥ, or at constant pressure, cₚ = cᵥ + R.",
+      "source_ids": [
+        "thermo-first-law",
+        "physics-first-law"
       ],
       "scientific_status": "draft"
     }
@@ -4882,6 +5136,368 @@
       "source_ids": [
         "physics-energy",
         "physics-angular-momentum"
+      ]
+    },
+    {
+      "id": "edge.231",
+      "from": "force.free-body",
+      "to": "thermo.system",
+      "type": "relates_to",
+      "reason": "Both start with a clear cut between a body and the rest of the world.",
+      "conditions": "A free body is cut free to count forces, a system to count energy.",
+      "source_ids": [
+        "mechanics-map-fbd",
+        "thermo-system"
+      ]
+    },
+    {
+      "id": "edge.232",
+      "from": "thermo.system",
+      "to": "thermo.property",
+      "type": "prerequisite_for",
+      "reason": "You must know what belongs to the system before you can state its properties.",
+      "conditions": "None beyond the definition.",
+      "source_ids": [
+        "thermo-system",
+        "thermo-state"
+      ]
+    },
+    {
+      "id": "edge.233",
+      "from": "thermo.property",
+      "to": "thermo.state",
+      "type": "prerequisite_for",
+      "reason": "A state is described by its properties.",
+      "conditions": "Equilibrium.",
+      "source_ids": [
+        "thermo-state"
+      ]
+    },
+    {
+      "id": "edge.234",
+      "from": "thermo.state",
+      "to": "thermo.process",
+      "type": "prerequisite_for",
+      "reason": "A process joins two states.",
+      "conditions": "The line in a diagram needs states close to equilibrium.",
+      "source_ids": [
+        "thermo-state"
+      ]
+    },
+    {
+      "id": "edge.235",
+      "from": "dimension.derived",
+      "to": "thermo.property",
+      "type": "prerequisite_for",
+      "reason": "Specific volume, density and pressure have derived units.",
+      "conditions": "Coherent units.",
+      "source_ids": [
+        "thermo-state"
+      ]
+    },
+    {
+      "id": "edge.236",
+      "from": "matter.density",
+      "to": "thermo.property",
+      "type": "relates_to",
+      "reason": "Specific volume is one divided by density.",
+      "conditions": "Uniform substance.",
+      "source_ids": [
+        "thermo-state"
+      ]
+    },
+    {
+      "id": "edge.237",
+      "from": "thermo.state",
+      "to": "thermo.temperature",
+      "type": "prerequisite_for",
+      "reason": "Temperature is defined by equilibrium between bodies.",
+      "conditions": "Thermal contact for a long enough time.",
+      "source_ids": [
+        "physics-heat"
+      ]
+    },
+    {
+      "id": "edge.238",
+      "from": "thermo.temperature",
+      "to": "thermo.ideal-gas",
+      "type": "prerequisite_for",
+      "reason": "The gas law needs the absolute temperature.",
+      "conditions": "Kelvin.",
+      "source_ids": [
+        "physics-heat",
+        "thermo-ideal-gas"
+      ]
+    },
+    {
+      "id": "edge.239",
+      "from": "thermo.property",
+      "to": "thermo.ideal-gas",
+      "type": "prerequisite_for",
+      "reason": "The gas law links three properties, so two of them fix the third.",
+      "conditions": "Equilibrium.",
+      "source_ids": [
+        "thermo-state",
+        "thermo-ideal-gas"
+      ]
+    },
+    {
+      "id": "edge.240",
+      "from": "fluid.gauge-pressure",
+      "to": "thermo.ideal-gas",
+      "type": "relates_to",
+      "reason": "The gas law needs absolute pressure, but a gauge shows a difference.",
+      "conditions": "Add the outside pressure.",
+      "source_ids": [
+        "thermo-ideal-gas"
+      ]
+    },
+    {
+      "id": "edge.241",
+      "from": "thermo.ideal-gas",
+      "to": "thermo.compressibility",
+      "type": "prerequisite_for",
+      "reason": "Z compares a real gas with the ideal one.",
+      "conditions": "Same p, T and mass.",
+      "source_ids": [
+        "thermo-ideal-gas",
+        "thermo-real-gas"
+      ]
+    },
+    {
+      "id": "edge.242",
+      "from": "thermo.temperature",
+      "to": "phase.saturation",
+      "type": "prerequisite_for",
+      "reason": "Each pressure has one boiling temperature.",
+      "conditions": "Between triple point and critical point.",
+      "source_ids": [
+        "physics-heat",
+        "thermo-phase"
+      ]
+    },
+    {
+      "id": "edge.243",
+      "from": "phase.saturation",
+      "to": "phase.quality",
+      "type": "prerequisite_for",
+      "reason": "Quality has a meaning only between saturated liquid and saturated vapour.",
+      "conditions": "Two phases in equilibrium.",
+      "source_ids": [
+        "thermo-phase",
+        "thermo-tables"
+      ]
+    },
+    {
+      "id": "edge.244",
+      "from": "phase.saturation",
+      "to": "phase.critical-point",
+      "type": "prerequisite_for",
+      "reason": "The saturation line ends at the critical point.",
+      "conditions": "Pure substance.",
+      "source_ids": [
+        "thermo-phase"
+      ]
+    },
+    {
+      "id": "edge.245",
+      "from": "phase.critical-point",
+      "to": "thermo.compressibility",
+      "type": "relates_to",
+      "reason": "Real gases differ most from the ideal gas near this point.",
+      "conditions": "Pressure and temperature compared with the critical values.",
+      "source_ids": [
+        "thermo-real-gas"
+      ]
+    },
+    {
+      "id": "edge.246",
+      "from": "thermo.property",
+      "to": "thermo.enthalpy",
+      "type": "prerequisite_for",
+      "reason": "Enthalpy is a combination of three properties, so it is a property too.",
+      "conditions": "None beyond the definition.",
+      "source_ids": [
+        "thermo-state",
+        "thermo-tables"
+      ]
+    },
+    {
+      "id": "edge.247",
+      "from": "thermo.system",
+      "to": "transfer.heat",
+      "type": "prerequisite_for",
+      "reason": "Heat is defined by the boundary it crosses.",
+      "conditions": "A boundary has been chosen.",
+      "source_ids": [
+        "thermo-system",
+        "physics-heat"
+      ]
+    },
+    {
+      "id": "edge.248",
+      "from": "thermo.temperature",
+      "to": "transfer.heat",
+      "type": "relates_to",
+      "reason": "Heat flows because temperatures differ.",
+      "conditions": "Without work, from hot to cold.",
+      "source_ids": [
+        "physics-heat"
+      ]
+    },
+    {
+      "id": "edge.249",
+      "from": "force.work",
+      "to": "transfer.boundary-work",
+      "type": "relates_to",
+      "reason": "The gas pushes the piston with pA over a distance.",
+      "conditions": "Slow process.",
+      "source_ids": [
+        "physics-vectors",
+        "thermo-work"
+      ]
+    },
+    {
+      "id": "edge.250",
+      "from": "integral.definite",
+      "to": "transfer.boundary-work",
+      "type": "prerequisite_for",
+      "reason": "The pressure can change along the way, so small steps are added.",
+      "conditions": "Quasi-equilibrium.",
+      "source_ids": [
+        "calculus-integral",
+        "thermo-work"
+      ]
+    },
+    {
+      "id": "edge.251",
+      "from": "thermo.process",
+      "to": "transfer.boundary-work",
+      "type": "prerequisite_for",
+      "reason": "The work depends on the path of the process.",
+      "conditions": "Quasi-equilibrium.",
+      "source_ids": [
+        "thermo-state",
+        "thermo-work"
+      ]
+    },
+    {
+      "id": "edge.252",
+      "from": "transfer.boundary-work",
+      "to": "transfer.polytropic",
+      "type": "prerequisite_for",
+      "reason": "The exponent decides the shape of the curve and so the area.",
+      "conditions": "pVⁿ stays constant.",
+      "source_ids": [
+        "thermo-work"
+      ]
+    },
+    {
+      "id": "edge.253",
+      "from": "thermo.ideal-gas",
+      "to": "transfer.polytropic",
+      "type": "relates_to",
+      "reason": "With n = 1, an ideal gas keeps its temperature.",
+      "conditions": "Ideal gas.",
+      "source_ids": [
+        "thermo-ideal-gas",
+        "thermo-work"
+      ]
+    },
+    {
+      "id": "edge.254",
+      "from": "transfer.heat",
+      "to": "firstlaw.closed",
+      "type": "prerequisite_for",
+      "reason": "It is one of the two ways to change the energy of a closed system.",
+      "conditions": "Heat in counts as positive.",
+      "source_ids": [
+        "physics-heat",
+        "thermo-first-law"
+      ]
+    },
+    {
+      "id": "edge.255",
+      "from": "transfer.boundary-work",
+      "to": "firstlaw.closed",
+      "type": "prerequisite_for",
+      "reason": "It is the other way, together with shafts and electric currents.",
+      "conditions": "Work out counts as positive.",
+      "source_ids": [
+        "thermo-work",
+        "thermo-first-law"
+      ]
+    },
+    {
+      "id": "edge.256",
+      "from": "energy.conservation",
+      "to": "firstlaw.closed",
+      "type": "prerequisite_for",
+      "reason": "The first law adds heat and internal energy to the conservation of energy.",
+      "conditions": "All forms of energy are counted.",
+      "source_ids": [
+        "physics-energy",
+        "thermo-first-law"
+      ]
+    },
+    {
+      "id": "edge.257",
+      "from": "thermo.property",
+      "to": "firstlaw.internal-energy",
+      "type": "prerequisite_for",
+      "reason": "Internal energy is a property, so its change depends only on the two states.",
+      "conditions": "Equilibrium at both ends.",
+      "source_ids": [
+        "thermo-state",
+        "thermo-first-law"
+      ]
+    },
+    {
+      "id": "edge.258",
+      "from": "firstlaw.internal-energy",
+      "to": "firstlaw.specific-heats",
+      "type": "prerequisite_for",
+      "reason": "cᵥ tells how much the internal energy grows per kelvin.",
+      "conditions": "Ideal gas.",
+      "source_ids": [
+        "thermo-first-law",
+        "physics-first-law"
+      ]
+    },
+    {
+      "id": "edge.259",
+      "from": "thermo.ideal-gas",
+      "to": "firstlaw.specific-heats",
+      "type": "prerequisite_for",
+      "reason": "pv = RT leads to cₚ = cᵥ + R.",
+      "conditions": "Ideal gas.",
+      "source_ids": [
+        "thermo-ideal-gas",
+        "physics-first-law"
+      ]
+    },
+    {
+      "id": "edge.260",
+      "from": "thermo.enthalpy",
+      "to": "firstlaw.specific-heats",
+      "type": "prerequisite_for",
+      "reason": "cₚ tells how much the enthalpy grows per kelvin.",
+      "conditions": "Ideal gas.",
+      "source_ids": [
+        "thermo-tables",
+        "thermo-first-law"
+      ]
+    },
+    {
+      "id": "edge.261",
+      "from": "firstlaw.closed",
+      "to": "thermo.enthalpy",
+      "type": "relates_to",
+      "reason": "At constant pressure, the heat equals the change of enthalpy.",
+      "conditions": "Only boundary work at constant pressure.",
+      "source_ids": [
+        "thermo-first-law",
+        "physics-first-law"
       ]
     }
   ]

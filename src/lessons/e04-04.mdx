@@ -1,0 +1,80 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How does energy get into a closed system?
+
+You can warm your hands at a fire, or you can rub them. The result is the same: warmer hands. But the energy came in two different ways.
+
+- **Heat** Q crosses the boundary because of a **difference in temperature**.
+- **Work** W is every other way, for example a force that moves something, a turning shaft or an electric current.
+
+Both exist only **while** energy crosses the boundary. A body does not contain heat or work. It contains internal energy.
+
+<Ask id="E04-04.q01" />
+
+<Ask id="E04-04.q02" />
+
+### How does heat flow?
+
+There are three ways: **conduction** through matter, **convection** with a moving fluid, and **radiation**, which also crosses empty space.
+
+If a body only gets warmer and does not melt or boil, the heat is
+
+<Math tex={String.raw`Q=m\,c\,\Delta T`} display={true}/>
+
+Water has c ≈ 4.18 kJ/(kg·K), a very high value. A process without heat flow is called **adiabatic**. Good insulation helps, and so does speed, because heat flow needs time. But careful: adiabatic does not mean constant temperature.
+
+### How much work does a gas do?
+
+A gas pushes a piston of the area A with the force pA. The piston moves by ds. So the work is pA·ds, and A·ds is the change of volume. Add up all small steps:
+
+<Math tex={String.raw`W=\int_{V_1}^{V_2}p\,\mathrm dV`} display={true}/>
+
+This is the **area under the curve** in a p–V diagram. In this course, work done **by** the system is positive, and heat **into** the system is positive.
+
+<Ask id="E04-04.q03" />
+
+If the volume does not change, there is no such work, however much the pressure grows. If the volume shrinks, W is negative: the surroundings push.
+
+<Ask id="E04-04.q04" />
+
+<Ask id="E04-04.q05" />
+
+### Why does the path matter?
+
+Many real processes follow pVⁿ = constant. They are called **polytropic**. The number n tells you the kind of process:
+
+| n | Process |
+| --- | --- |
+| 0 | Constant pressure |
+| 1 | pV constant; for an ideal gas, constant temperature |
+| very large | Constant volume |
+
+Let the gas expand from 0.1 to 0.4 m³, always from the same start. Change n and watch the area.
+
+<Explore id="E04-04" />
+
+The same change of volume gives very different work. So work is **not** a property. It belongs to the path, and so does heat. We never write “ΔW”.
+
+The areas have formulas:
+
+<Math tex={String.raw`W=\frac{p_2V_2-p_1V_1}{1-n}\ (n\neq1)\qquad W=p_1V_1\ln\frac{V_2}{V_1}\ (n=1)`} display={true}/>
+
+**A cycle** goes out on one path and back on another. The net work is the area inside the loop. Clockwise means that the machine gives work, as an engine does.
+
+### Worked engineering example
+
+A compressor cylinder takes in 1 L of air at 100 kPa and presses it to 0.2 L. The process follows pV^1.3 = constant. Find the final pressure and the work. How much would you save with perfect cooling, so that pV stays constant?
+
+1. **Final pressure:** p₂ = 100 × (1/0.2)^1.3 = 100 × 8.10 = **810 kPa**.
+2. **Products:** p₁V₁ = 100 × 0.001 = 0.100 kJ, and p₂V₂ = 810 × 0.0002 = 0.162 kJ.
+3. **Work:** W = (0.162 − 0.100)/(1 − 1.3) = **−0.207 kJ**. The minus sign means that you must put this work in.
+4. **With pV constant:** W = 0.100 × ln 0.2 = −0.161 kJ.
+5. **Saving:** 0.046 kJ of 0.207 kJ, about **22%**.
+
+**What do you see?** Hot air pushes back harder. This is why compressors have cooling fins.
+
+**Check:** the average pressure for the first case is 0.207/0.0008 ≈ 260 kPa. It lies between 100 and 810 kPa, closer to the lower end, because the pressure rises steeply only at the end. ✓
+
+For more, read about [heat transfer](https://pressbooks.bccampus.ca/thermo1/chapter/4-2-heat-transfer-across-a-boundary/) and [work](https://pressbooks.bccampus.ca/thermo1/chapter/4-3-work/) in Introduction to Engineering Thermodynamics.
