@@ -1,0 +1,80 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How long does your coffee stay hot?
+
+Until now nothing changed with time. Now a hot body cools down in air. Two things happen: heat travels **inside** the body to its surface, and then the air takes it away.
+
+Which of the two is the slow one? The **Biot number** compares them:
+
+<Math tex={String.raw`Bi=\frac{hL_c}{k}=\frac{\text{resistance inside}}{\text{resistance outside}}\qquad L_c=\frac{V}{A}`} display={true}/>
+
+- Bi < 0.1: the inside is no problem. The body has almost **one temperature**.
+- Bi large: the surface is already cold while the middle is still hot.
+
+<Ask id="E06-04.q01" />
+
+**Be careful:** k is the conductivity of the **solid**, not of the fluid.
+
+### How does a small body cool?
+
+If Bi < 0.1, treat the body as one lump. This is called **lumped capacitance**. The heat that it loses comes from its own store:
+
+<Math tex={String.raw`\rho Vc\,\frac{dT}{dt}=-hA\,(T-T_\infty)`} display={true}/>
+
+This is a simple differential equation. Its solution is
+
+<Math tex={String.raw`\frac{T-T_\infty}{T_0-T_\infty}=e^{-t/\tau}\qquad\tau=\frac{\rho Vc}{hA}`} display={true}/>
+
+τ is the **time constant**. After one τ, 37% of the difference is left. After two 14%, after three 5%.
+
+<Ask id="E06-04.q02" />
+
+It is the same law as for a capacitor that empties through a resistor: τ = R·C, with R = 1/(hA) and the heat store C = ρVc.
+
+<Explore id="E06-04" />
+
+<Ask id="E06-04.q03" />
+
+### What about large bodies?
+
+Now the inside matters. Heat spreads with the **thermal diffusivity**
+
+<Math tex={String.raw`\alpha=\frac{k}{\rho c}`} display={true}/>
+
+in m²/s. It says how fast a temperature change moves through the material. Steel: about 12 mm²/s, water 0.14, wood 0.1.
+
+The time for heat to move through the distance L is about
+
+<Math tex={String.raw`t\approx\frac{L^2}{\alpha}`} display={true}/>
+
+**Twice the thickness needs four times the time.** This is why a big roast takes so long.
+
+<Ask id="E06-04.q04" />
+
+The **Fourier number** Fo = αt/L² measures time in this unit. For Fo > 0.2, the temperature in the middle of a plate, a cylinder or a ball follows one single exponential:
+
+<Math tex={String.raw`\frac{T_m-T_\infty}{T_0-T_\infty}\approx A_1\,e^{-\lambda_1^2Fo}`} display={true}/>
+
+A₁ and λ₁ depend on Bi only. You find them in tables. Older books show the same as curves, the **Heisler charts**.
+
+**At the very beginning** the middle does not feel anything yet. Then a thick wall acts as if it had no end. The change has reached a depth of about 2√(αt).
+
+<Ask id="E06-04.q05" />
+
+### Worked engineering example
+
+Steel balls of 12 mm diameter come out of a furnace with 800 °C. Air of 25 °C cools them with h = 100. When do they reach 100 °C? (ρ = 7800 kg/m³, c = 480 J/(kg·K), k = 40 W/(m·K))
+
+1. **Length:** for a ball, V/A = D/6 = 2 mm.
+2. **Biot number:** 100 × 0.002/40 = 0.005. Far below 0.1, so one lump.
+3. **Time constant:** 7800 × 480 × 0.002/100 = 75 s.
+4. **Ratio:** (100 − 25)/(800 − 25) = 0.0968.
+5. **Time:** t = −75 × ln(0.0968) = **175 s**, about 3 minutes.
+
+**What if you use oil with h = 1000?** Bi = 0.05 is still fine. τ = 7.5 s, so the ball needs only 17 s. This is quenching, and it makes steel hard.
+
+**What if the ball had 120 mm?** In oil, Bi = 0.5. Now the inside is much hotter than the surface. The simple formula would give a time that is too short.
+
+For more, see the MIT notes on [transient heat transfer](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node129.html).

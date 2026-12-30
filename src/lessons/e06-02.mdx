@@ -1,0 +1,75 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Where does the law of the wall come from?
+
+Take a thin slice inside a wall. In a steady state, its temperature does not change. So the heat that enters must leave again, plus any heat q̇ that is made inside (per volume). This gives the **heat equation** for one direction:
+
+<Math tex={String.raw`k\,\frac{d^2T}{dx^2}+\dot q=0`} display={true}/>
+
+Without a source, d²T/dx² = 0. The slope never changes, so T is a **straight line**. This is why Q̇ = kA·ΔT/L is right.
+
+<Ask id="E06-02.q01" />
+
+To find the two constants of the solution, you need two **boundary conditions**:
+
+- the temperature of the surface is known, or
+- the heat flux is known (zero for a well insulated side), or
+- the fluid next to it is known: −k dT/dx = h(T_s − T_∞).
+
+<Ask id="E06-02.q02" />
+
+### Why is a pipe different from a wall?
+
+In a pipe wall, heat flows outwards. The area 2πrL grows on the way. The same heat has more and more room, so the slope of the temperature gets flatter. Fourier's law gives
+
+<Math tex={String.raw`\dot Q=-k\,2\pi rL\,\frac{dT}{dr}`} display={true}/>
+
+Separate the variables and integrate 1/r. You get a **logarithm**:
+
+<Math tex={String.raw`R_{cyl}=\frac{\ln(r_2/r_1)}{2\pi kL}\qquad R_{sphere}=\frac{1}{4\pi k}\left(\frac1{r_1}-\frac1{r_2}\right)`} display={true}/>
+
+<Ask id="E06-02.q03" />
+
+### Can insulation make things worse?
+
+Yes! On a thin wire, more insulation does two things:
+
+- it adds resistance to conduction (good),
+- it makes the outer surface larger, so the air takes away more heat (bad).
+
+The heat loss is largest at the **critical radius**:
+
+<Math tex={String.raw`r_c=\frac kh`} display={true}/>
+
+With k = 0.05 and h = 10, r_c = 5 mm. A normal water pipe is thicker than this, so insulation always helps. A thin electric cable is thinner. There its plastic coat even helps to cool it.
+
+<Explore id="E06-02" />
+
+<Ask id="E06-02.q04" />
+
+### What if the wall makes heat itself?
+
+An electric current heats a plate everywhere. Then T is a **parabola**. With both sides at T_w and the thickness L:
+
+<Math tex={String.raw`T_{max}-T_w=\frac{\dot q\,L^2}{8k}`} display={true}/>
+
+The middle is the hottest. Twice the thickness gives four times the difference.
+
+<Ask id="E06-02.q05" />
+
+### Worked engineering example
+
+A steam pipe has an outer radius of 50 mm and 180 °C. It gets 50 mm of mineral wool (k = 0.045). The room has 20 °C and h = 10. How much heat is lost per metre?
+
+1. **Insulation:** R = ln(100/50)/(2π × 0.045) = 0.693/0.283 = 2.45 m·K/W.
+2. **Air:** R = 1/(10 × 2π × 0.1) = 0.159 m·K/W.
+3. **Loss:** 160/(2.45 + 0.159) = **61 W per metre**.
+4. **Surface:** 20 + 61 × 0.159 = **30 °C**. You can touch it.
+
+**Without insulation:** R = 1/(10 × 2π × 0.05) = 0.318, so 503 W per metre (and radiation comes on top). The wool saves 88%.
+
+**What about another 50 mm?** ln(150/50) = 1.10 gives R = 3.89, and the loss falls to 40 W. The first layer saved 442 W, the second one only 21 W. Each new layer saves less. At some thickness the wool costs more than the heat.
+
+For more, read T. Rodgers, [Heat Transfer notes](https://personalpages.manchester.ac.uk/staff/tom.rodgers/documents/HT_Notes.pdf), chapters 3 and 5.

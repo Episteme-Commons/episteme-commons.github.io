@@ -1,0 +1,77 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### How does heat get from here to there?
+
+Heat always flows from warm to cold. There are three ways.
+
+- **Conduction:** energy passes from particle to particle. The material itself stays in place. Example: the handle of a pan.
+- **Convection:** a moving fluid takes the heat along. Example: wind on your skin.
+- **Radiation:** every surface sends out electromagnetic waves. This works even through empty space. Example: the Sun.
+
+<Ask id="E06-01.q01" />
+
+### How much heat flows?
+
+**Conduction** through a flat wall (law of **Fourier**):
+
+<Math tex={String.raw`\dot Q=kA\,\frac{T_1-T_2}{L}`} display={true}/>
+
+k is the **thermal conductivity** in W/(m·K). Copper has about 400, steel 45, glass 0.8, glass wool 0.04 and resting air 0.025.
+
+**Convection** from a surface to a fluid (law of cooling by **Newton**):
+
+<Math tex={String.raw`\dot Q=hA\,(T_s-T_\infty)`} display={true}/>
+
+h is the **heat transfer coefficient** in W/(m²·K). It is not a property of the fluid alone. It depends on the speed, the shape and the fluid. Calm air: about 5 to 30. Forced water: about 600 to 20 000.
+
+<Ask id="E06-01.q02" />
+
+**Radiation** from a surface:
+
+<Math tex={String.raw`\dot Q=\varepsilon\sigma A\,T^4\qquad\sigma=5.67\cdot10^{-8}\ \mathrm{W/(m^2K^4)}`} display={true}/>
+
+T must be in **kelvin**. The **emissivity** ε lies between 0 and 1. Polished metal has a small one, black paint one close to 1.
+
+### Why do engineers think of electric circuits?
+
+Heat flows like electric current. The temperature difference is the voltage. The **thermal resistance** says how strongly something holds the heat back:
+
+<Math tex={String.raw`\dot Q=\frac{\Delta T}{R}\qquad R_{wall}=\frac{L}{kA}\qquad R_{conv}=\frac1{hA}`} display={true}/>
+
+One after the other (**in series**), resistances add up. The same heat passes through all of them. Side by side (**in parallel**), the heat flows add up.
+
+<Ask id="E06-01.q03" />
+
+Often one resistance is far larger than the others. It decides almost everything. **Look for the largest one first!** To improve the others is a waste of money.
+
+<Explore id="E06-01" />
+
+<Ask id="E06-01.q04" />
+
+For a whole wall, engineers use the **overall coefficient** U, with Q̇ = U·A·ΔT and U = 1/(R·A). A good window has U = 1 W/(m²·K).
+
+### What is the temperature inside the wall?
+
+The heat flow is the same in each layer. So each layer takes a share of the temperature difference that fits its resistance: ΔT₁ = Q̇·R₁. A large resistance has a large drop.
+
+<Ask id="E06-01.q05" />
+
+### Worked engineering example
+
+A window of 1.5 m² has one glass pane of 4 mm (k = 0.8). Inside it is 20 °C (h = 8), outside 0 °C (h = 25). How much heat is lost? How warm is the glass inside?
+
+1. **Inside:** R = 1/(8 × 1.5) = 0.0833 K/W.
+2. **Glass:** R = 0.004/(0.8 × 1.5) = 0.0033 K/W.
+3. **Outside:** R = 1/(25 × 1.5) = 0.0267 K/W.
+4. **Sum:** 0.1133 K/W. So Q̇ = 20/0.1133 = **176 W**.
+5. **Inner surface:** 20 − 176 × 0.0833 = **5.3 °C**.
+
+**What do you see?** The glass itself holds back almost nothing: 3% of the sum. The thin layers of calm air do the work. So a thicker pane is useless.
+
+**What helps?** A second pane with a gap of resting gas. The gap adds a large new resistance.
+
+**Why do such windows get wet?** 5.3 °C is below the dew point of normal room air. You know this from moist air.
+
+For more, read the free [Heat Transfer Textbook](https://ahtt.mit.edu/) by Lienhard and Lienhard, sections 1.3 and 2.3.

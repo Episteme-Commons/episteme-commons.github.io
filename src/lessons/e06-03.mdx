@@ -1,0 +1,83 @@
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Explore from '../components/Explore.astro';
+
+### Why does a motorcycle engine have ribs?
+
+Air takes heat badly. If you cannot raise h, make the **surface** larger. Thin ribs of metal do this. They are called **fins**.
+
+But a fin has a limit. Heat must first travel along the fin, and on the way it leaves through the sides. So the tip is colder than the base. A cold tip gives off little heat.
+
+<Ask id="E06-03.q01" />
+
+### How does the temperature fall along a fin?
+
+Take a short slice. Heat comes in from the base side and leaves in two ways: on towards the tip, and out into the air. The balance gives
+
+<Math tex={String.raw`\frac{d^2\theta}{dx^2}=m^2\theta\qquad\theta=T-T_\infty\qquad m=\sqrt{\frac{hP}{kA}}`} display={true}/>
+
+P is the edge around the fin, A its cross-section. For a flat, thin fin of thickness t, m = √(2h/(kt)).
+
+In the maths lesson on differential equations you met first derivatives only. Here a second derivative stands on the left. We look for functions that keep their shape when you differentiate them twice: falling and growing exponentials. With no heat loss at the tip:
+
+<Math tex={String.raw`\frac{\theta}{\theta_b}=\frac{\cosh m(L-x)}{\cosh mL}\qquad\dot Q=\sqrt{hPkA}\;\theta_b\tanh mL`} display={true}/>
+
+<Ask id="E06-03.q02" />
+
+### How good is a fin?
+
+The **fin efficiency** compares the fin with a perfect one that has the temperature of the base everywhere:
+
+<Math tex={String.raw`\eta=\frac{\tanh mL}{mL}`} display={true}/>
+
+- mL = 0.5: η = 92%. Short and good.
+- mL = 1: η = 76%. Common in practice.
+- mL = 3: η = 33%. The outer part is useless. A longer fin brings nothing more.
+
+<Explore id="E06-03" />
+
+<Ask id="E06-03.q03" />
+
+**Rules for good fins:** use a metal that conducts well, make them thin and many, and put them on the side with the **small** h. In a car radiator, this is the side of the air, not the water.
+
+### What if heat flows in two directions?
+
+Near corners, buried pipes and edges, the lines of heat flow bend. Then the temperature follows the equation of **Laplace**:
+
+<Math tex={String.raw`\frac{\partial^2T}{\partial x^2}+\frac{\partial^2T}{\partial y^2}=0`} display={true}/>
+
+For many shapes somebody has solved it already. The result is a **shape factor** S:
+
+<Math tex={String.raw`\dot Q=S\,k\,(T_1-T_2)`} display={true}/>
+
+A flat wall has S = A/L. A long pipe with the diameter D at the depth z under the ground has S = 2πL/ln(4z/D), if z is much larger than D.
+
+<Ask id="E06-03.q04" />
+
+### How does a computer do it?
+
+It lays a grid over the body. In a square grid without heat sources, the balance of each point says something very simple:
+
+**The temperature of a point is the average of its four neighbours.**
+
+<Math tex={String.raw`T_{m,n}=\tfrac14\,(T_{m+1,n}+T_{m-1,n}+T_{m,n+1}+T_{m,n-1})`} display={true}/>
+
+Guess all values. Then replace each point by the average of its neighbours, again and again. When nothing changes any more, you are done.
+
+<Ask id="E06-03.q05" />
+
+### Worked engineering example
+
+A cooler has flat aluminium fins (k = 200): 1 mm thick, 30 mm long, 1 m wide. The base has 80 °C, the air 20 °C, and h = 50. How much heat does one fin give off?
+
+1. **m** = √(2 × 50/(200 × 0.001)) = 22.4 per metre.
+2. **mL** = 22.4 × 0.03 = 0.67.
+3. **Efficiency:** tanh(0.67)/0.67 = 0.87.
+4. **Area** of both sides: 2 × 0.03 × 1 = 0.06 m².
+5. **Heat:** 0.87 × 50 × 0.06 × 60 = **157 W**.
+
+**Compare:** the small strip of the wall under the fin (1 mm × 1 m) would give off only 3 W. The fin gives 50 times as much.
+
+**What about stainless steel (k = 15)?** m = 81.6, mL = 2.45 and η = 0.40. The same fin gives only 72 W.
+
+For more, see the MIT notes on [heat transfer from a fin](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node128.html).
