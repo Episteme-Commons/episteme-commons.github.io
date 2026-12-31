@@ -1,4 +1,5 @@
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
 
@@ -34,6 +35,8 @@ Push a box of 500 N, with μₛ = 0.4 and μₖ = 0.3. Watch the friction.
 
 Notice what is **not** in the formulas: the area of contact and the speed. This is a simple model for dry, hard surfaces. It fails for oil films, sticky surfaces and soft rubber.
 
+<Lab id="rub-wall" />
+
 ### Which way does friction point?
 
 It points against the sliding that happens or would happen **at the contact**. This is not always against the motion of the body. When you walk, your shoe would slip backwards. So the floor pushes your shoe forwards.
@@ -56,6 +59,8 @@ On a slope with angle θ, the weight pulls along the slope with W sin θ, and N 
 <Math tex={String.raw`\tan\theta\le\mu_s`} display={true}/>
 
 So you can measure μₛ by tilting a board until a block slides.
+
+<Lab id="rub-slope" />
 
 **Slide or tip?** A tall box may tip before it slides. Work out the push for both. The smaller one happens first. For a push at a height h on a box of width b, sliding needs μₛW and tipping needs Wb/(2h).
 

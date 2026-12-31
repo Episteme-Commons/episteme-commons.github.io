@@ -1,5 +1,5 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Explain what the mean and the spread of an area have in common with statistics.
   - Use symmetry in place of integrals.
@@ -8,6 +8,7 @@ goals:
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -27,6 +28,8 @@ Why the last one? Turn the axes with the shape. The largest I would then belong 
 
 <Ask id="E03-04.q59" />
 
+<Lab id="shape-star" />
+
 The sum I<sub>x</sub> + I<sub>y</sub> and the product I<sub>x</sub>I<sub>y</sub> − I<sub>xy</sub>² never change when you turn the axes. They belong to the shape, not to your drawing.
 
 ### Two materials
@@ -43,6 +46,8 @@ Glue steel on aluminium and bend the strip. Flat sections stay flat, so the stra
 
 Books often change the width instead: they draw steel 200/70 = 2.9 times as wide. This is the same sum in a drawing.
 
+<Lab id="shape-glue" />
+
 ### Why not make it infinitely thin?
 
 With a fixed area, I grows without end if you move the area out. Four limits stop you:
@@ -55,6 +60,8 @@ With a fixed area, I grows without end if you move the area out. Four limits sto
 <Ask id="E03-04.q58" />
 
 A **sandwich** plate solves the first three with a light core. The core holds the skins apart, supports them against folding and carries the shear. If you split a plate and move the halves apart by four times its thickness, it becomes 61 times as stiff.
+
+<Lab id="shape-sand" />
 
 ### Open and closed
 
