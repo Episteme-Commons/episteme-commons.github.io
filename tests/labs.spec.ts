@@ -20,11 +20,14 @@ test('a figure moves once by itself when it comes into view',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/learn/e03-08/');const box=lab(page,'beam-build');
  await expect(box.locator('[data-play]')).toHaveText('Play');await box.locator('svg').scrollIntoViewIfNeeded();await expect(box.locator('[data-play]')).toHaveText('Pause');
 });
-test('figures to play with fit a phone and can be read without scripts',async({page,browser,baseURL})=>{
+for(const topic of ['e03-01','e03-02','e03-03','e03-04','e03-05','e03-06','e03-07','e03-08','e03-09','e03-10','e03-11','e03-12','e04-01','e04-02','e04-03','e04-04','e04-05','e04-06','e04-07','e04-08','e04-09','e04-10','e04-11','e04-12','e04-13','e04-14'])
+test('figures of '+topic+' fit a phone at every level',async({page})=>{
  await calm(page);await page.setViewportSize({width:375,height:800});
- for(const topic of ['e03-01','e03-02','e03-03','e03-04','e03-05','e03-06','e03-07','e03-08','e03-09','e03-10','e03-11','e03-12','e04-01','e04-02','e04-03','e04-04','e04-05','e04-06','e04-07','e04-08','e04-09','e04-10','e04-11','e04-12','e04-13','e04-14'])for(const level of [1,2,3,4]){await page.goto('/learn/'+topic+'/#level-'+level);await page.reload();const all=page.locator('[data-lab]:visible');expect(await all.count()).toBeGreaterThan(1);
+ for(const level of [1,2,3,4]){await page.goto('/learn/'+topic+'/#level-'+level);await page.reload();const all=page.locator('[data-lab]:visible');expect(await all.count()).toBeGreaterThan(1);
   for(const f of await all.all()){const b=(await f.boundingBox())!;expect(b.x).toBeGreaterThanOrEqual(0);expect(b.x+b.width).toBeLessThanOrEqual(375)}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)}
+});
+test('figures to play with can be read without scripts',async({browser,baseURL})=>{
  const plain=await browser.newContext({javaScriptEnabled:false,baseURL}),p=await plain.newPage();await p.goto('/learn/e03-08/');
  await expect(lab(p,'beam-cut').locator('svg')).toBeVisible();await expect(lab(p,'beam-cut').locator('[data-play]')).toBeHidden();await expect(lab(p,'beam-cut').locator('[data-say]')).not.toBeEmpty();await plain.close();
 });
