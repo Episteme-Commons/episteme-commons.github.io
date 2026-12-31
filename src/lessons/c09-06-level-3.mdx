@@ -1,0 +1,67 @@
+---
+minutes: 60
+goals:
+  - Use the Routh table with letters and special cases.
+  - Find ranges for one or two gains.
+  - Treat a delay without the Routh test.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Four powers and more
+
+Each new number comes from the two rows above: (left below × right above − left above × right below)/left below.
+
+**Example 1.** s⁴ + 2s³ + 6s² + 4s + K.
+
+| Row | | | |
+| --- | --- | --- | --- |
+| s⁴ | 1 | 6 | K |
+| s³ | 2 | 4 | |
+| s² | 4 | K | |
+| s | 4 − K/2 | | |
+| 1 | K | | |
+
+So 0 &lt; K &lt; **8**. Check with s = jω at the border: 4ω = 2ω³ gives ω² = 2, and K = 6 × 2 − 4 = 8.
+
+<Ask id="C09-06.q44" />
+
+### Two special cases
+
+- **A zero at the start of a row:** put a tiny ε > 0 there and go on. Then look at the signs.
+- **A full row of zeros:** poles lie mirrored around zero. Take the row above as an equation. Its solutions are poles. Take its change (derivative) and go on with these numbers.
+
+### A window for the gain
+
+<Diagram draw="locus" args={{p:'1 / -2 / -5',kmax:'42',span:'8',k:'28',show:'1'}} caption="(s − 1)(s + 2)(s + 5) + K. For K between 10 and 28, all poles lie on the left side." />
+
+**Example 2.** s³ + 6s² + 3s + (K − 10). Last number: K > 10. Middle against outer: 18 > K − 10, so K &lt; 28.
+
+<Ask id="C09-06.q45" />
+
+A loop like this is in danger when its actuator reaches a limit. Then its effective gain falls below 10.
+
+### Not only stable, but quick
+
+You want all poles left of −σ. Put s = z − σ into the equation, multiply out, and test the new one.
+
+**Example 3.** s² + 6s + K with σ = 1: z² + 4z + (K − 5). So K > 5.
+
+### Two gains
+
+With a PI controller on 1/(s + 1)², the lower part is s³ + 2s² + (1 + K)s + K<sub>i</sub>. The rule is
+
+<Math tex={String.raw`0<K_i<2\,(1+K)`} display={true}/>
+
+This is an area in the plane of both gains. More P allows more I, here.
+
+### A delay
+
+e<sup>−sT</sup> is not a fraction, so there is no table. Go to the border instead: the size is 1 and the phase is −180°.
+
+**Example 4.** K·e<sup>−sT</sup>/s: ω = K, and −90° − ωT = −180°. So **K·T = π/2**. For T = 0.2 s, K is at most 7.9.
+
+### Check with the sum of the poles
+
+In sⁿ + a·sⁿ⁻¹ + …, the sum of all poles is −a. If K does not stand in a, this sum stays the same for all K. When two poles go right, others must go left.

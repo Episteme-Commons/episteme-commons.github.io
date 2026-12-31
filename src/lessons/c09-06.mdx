@@ -1,0 +1,72 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Two balls
+
+One ball lies in a bowl. Another one lies on top of a hill. Both lie still. Now touch them.
+
+<Ask id="C09-06.q01" />
+
+This is the idea of **stability**: after a small push, does it come back?
+
+It is the first question for each control loop. Is it quick? Is it exact? These questions come later.
+
+### Look at the poles
+
+Each pole p gives a part e<sup>pt</sup>.
+
+| Poles | After a push |
+| --- | --- |
+| all on the left side | it comes to rest: **stable** |
+| one or more on the right side | it grows: **not stable** |
+| a pair on the line in the middle | it swings for ever: the **border** |
+
+<Ask id="C09-06.q02" />
+
+One bad pole is enough, even if ten others are good.
+
+### A test without calculating poles
+
+The poles of a loop are the solutions of **1 + L = 0**, where L is once around the loop. This is the **characteristic equation**. For many poles, it is hard to solve. But you do not need the poles. You only need to know their side.
+
+**First look at the signs.** For a stable loop, all numbers must have the same sign, and none may be missing.
+
+**With s²**, this is all you need:
+
+<Ask id="C09-06.q03" />
+
+**With s³**, there is one more rule. For s³ + a·s² + b·s + c:
+
+<Math tex={String.raw`a\cdot b>c`} display={true}/>
+
+In words: the product of the two **middle** numbers must be larger than the product of the two **outer** ones.
+
+<Ask id="C09-06.q04" />
+
+This is a small piece of the **Routh test**. The next level shows the full table.
+
+### Gain: a friend with a limit
+
+More gain makes the error small. But the push of the controller always comes a bit late. If it is strong *and* late, it pushes too far. Then it corrects back, again too far.
+
+<Explore id="C09-06" />
+
+<Diagram draw="locus" args={{p:'0 / -2 / -4',kmax:'80',span:'7',show:'1'}} caption="The poles walk while the gain K grows. At K = 48, two of them reach the edge." />
+
+<Ask id="C09-06.q05" />
+
+### Worked engineering example
+
+A small crane drive has the loop s³ + 6s² + 8s + K = 0. K is the gain that you can set.
+
+1. **Signs:** K must be positive.
+2. **Middle against outer:** 6 × 8 = 48 must be larger than 1 × K.
+3. So the loop is stable for K between **0 and 48**.
+4. **At K = 48** it swings for ever. How quickly? The equation then is (s + 6)(s² + 8) = 0. So ω = √8 = 2.8 rad/s, and one swing takes 2.2 s.
+5. **Choose:** half of it or less, K = 20. Then the drive may get more than twice as strong, with a lighter load for example, and the loop is still stable.
+
+Never work close to the border. Machines get old, loads change, and models are never exact.
+
+For more, read [the lecture on Routh and Hurwitz](https://faculty.washington.edu/chx/teaching/fbintro/lec10-routh-hurwitz-stability/) from the University of Washington.

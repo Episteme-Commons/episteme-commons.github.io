@@ -2,7 +2,7 @@
 
 **Status:** draft for learning. No subject expert has reviewed these lessons.
 
-The lessons F00-04 (models, assumptions and falsifiability), C09-01 (systems, signals and feedback) and C09-02 (physical modelling and dynamic balances) were written with AI help. They add 13 concepts, 17 relationships and 4 sources to the atlas. C09-03 (Laplace transforms and transfer functions), C09-04 (block diagrams) and C09-05 (first- and second-order response) add 12 concepts, 16 relationships and 3 sources.
+The lessons F00-04 (models, assumptions and falsifiability), C09-01 (systems, signals and feedback) and C09-02 (physical modelling and dynamic balances) were written with AI help. They add 13 concepts, 17 relationships and 4 sources to the atlas. C09-03 (Laplace transforms and transfer functions), C09-04 (block diagrams) and C09-05 (first- and second-order response) add 12 concepts, 16 relationships and 3 sources. C09-06 (stability), C09-07 (frequency response) and C09-08 (PID control) add 12 concepts, 16 relationships and 3 sources.
 
 ## How it was checked
 
@@ -17,7 +17,7 @@ The lessons F00-04 (models, assumptions and falsifiability), C09-01 (systems, si
 - The values for ovens, rooms and tanks are invented to show the idea.
 - Choice answers and explanations were checked by reading only.
 - The lessons have not been tried with learners.
-- Only C09-03 has a video (3Blue1Brown). For the others, none could be confirmed.
+- C09-03 (3Blue1Brown) and C09-08 (MATLAB) have a video. For the others, none could be confirmed.
 
 ## Levels 2 to 4
 

@@ -1,6 +1,7 @@
 // Interactive lesson figures. Each draw() returns the picture and its caption,
 // so the server can render the starting state and the browser can redraw it.
 import {below} from './questions.mjs';
+import {pidPlan} from './freq.mjs';
 const num=(x,d=2)=>String(Number(x.toFixed(d))).replace('-','−');
 const line=(x1,y1,x2,y2,c='var(--line)',w=1,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
 const text=(x,y,t,anchor='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" ${extra}>${t}</text>`;
@@ -1061,6 +1062,25 @@ function dampedStep(d){
  return {svg,label:'The answer of a system to a jump of the goal.',rows:[['Overshoot',num(over,0)+' %'],['Stays within 2% after',d<.05?'never':num(last,1)+' s']],text:d<.05?'No damping. The system swings for ever.':d<.45?'It is quick, but it goes too far and swings several times.':d<.85?'A good choice: quick, and nearly no overshoot.':d<=1.05?'Just no swing.':'So much damping that it creeps. It is calm, but slow.'};
 }
 
+function growingGain(K){
+ const X=t=>50+t*32.5,P=[],V=[];let a=0,b=0,c=0;const h=.001;for(let i=0;i<=12000;i++){if(i%40===0){V.push(a)}const d=K*(1-a)-8*b-6*c;a+=h*b;b+=h*c;c+=h*d}
+ const Y=v=>114-Math.max(-1.05,Math.min(1.05,(v-1)/1.6))*84;for(let i=0;i<V.length;i++){if(Math.abs(V[i]-1)>1.68)break;P.push([X(i*.04),Y(V[i])])}
+ let svg=line(50,206,440,206,'var(--ink)',3)+line(50,20,50,206,'var(--ink)',3)+line(50,Y(1),440,Y(1),'var(--accent)',2,'stroke-dasharray="8 5"')+`<path d="${path(P)}" fill="none" stroke="var(--warm)" stroke-width="5"/>`+text(42,Y(1)+5,'goal','end')+text(440,230,'time: 12 s','end');
+ return {svg,label:'The answer of a loop to a jump of the goal, for the chosen gain.',rows:[['Gain K',num(K,0)],['Largest gain','48'],['Reserve',K<48?num(48/K,1)+' times':'none']],text:K>48?'Each swing is larger than the one before. The loop is not stable.':K===48?'Just at the border: it swings for ever.':K>24?'It still comes to rest, but it needs many swings.':K>8?'A quick answer with a few swings.':'Calm, but slow.'};
+}
+
+function shakenLag(w){
+ const m=1/Math.hypot(1,w),f=Math.atan(w),X=i=>30+i*1.02,curve=(s,p)=>path(Array.from({length:401},(_,i)=>[X(i),112-78*s*Math.sin(i/400*4*Math.PI-p)]));
+ const svg=line(30,112,440,112,'var(--ink)',2)+`<path d="${curve(1,0)}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="9 6"/><path d="${curve(m,f)}" fill="none" stroke="var(--warm)" stroke-width="5"/>`+text(30,226,'dashed: your hand','start')+text(440,226,'two full swings','end');
+ return {svg,label:'Two swings of the input, and the output of a lag with the time constant 1 s.',rows:[['Frequency',num(w,1)+' rad/s'],['Size',num(m,2)],['Phase','−'+num(f*180/Math.PI,0)+'°']],text:w<.4?'Slow: the output follows nearly without a loss.':w<=2.5?'Near the corner: the output is smaller and comes later.':'Quick: hardly anything gets through, and it is a quarter of a swing late.'};
+}
+
+function addIntegral(g){
+ const p=pidPlan({K:1,T1:5,T2:1,kp:2,ti:g?2/g:0,tmax:30}),X=i=>56+i*1.28,Y=v=>204-v*98,over=Math.max(0,100*p.over),left=g?0:1/3;
+ const svg=line(56,204,440,204,'var(--ink)',3)+line(56,20,56,204,'var(--ink)',3)+line(56,Y(1),440,Y(1),'var(--accent)',2,'stroke-dasharray="8 5"')+`<path d="${path(p.Y.map((v,i)=>[X(i),Y(v)]))}" fill="none" stroke="var(--warm)" stroke-width="5"/>`+text(48,Y(1)+5,'goal','end')+text(440,228,'time: 30 s','end');
+ return {svg,label:'The answer of a loop with a P part and an I part to a jump of the goal.',rows:[['P part','2'],['I part',num(g,1)],['Error at rest',num(left,2)],['Overshoot',num(over,0)+' %']],text:g===0?'P alone: one third of the way is missing for ever.':g<.3?'The I part removes the error, but it takes its time.':g<.9?'A good choice: the error is gone soon.':'Too much: the loop shoots over the goal and swings.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1173,6 +1193,9 @@ export const figures={
  'C09-02':{title:'A wider tank',control:'Floor of the tank',min:1,max:5,step:.5,start:1,unit:'m²',draw:wideTank},
  'C09-03':{title:'Move the pole',control:'Place of the pole',min:-5,max:1,step:.5,start:-.5,unit:'',draw:movingPole},
  'C09-04':{title:'The process gets weak',control:'Loop gain',min:1,max:30,step:1,start:1,unit:'',draw:weakProcess},
- 'C09-05':{title:'Turn the damper',control:'Damping ratio ζ',min:0,max:2,step:.1,start:.1,unit:'',draw:dampedStep}
+ 'C09-05':{title:'Turn the damper',control:'Damping ratio ζ',min:0,max:2,step:.1,start:.1,unit:'',draw:dampedStep},
+ 'C09-06':{title:'Turn up the gain',control:'Gain K',min:4,max:60,step:4,start:8,unit:'',draw:growingGain},
+ 'C09-07':{title:'Shake it slowly, then quickly',control:'Frequency',min:.1,max:10,step:.1,start:.2,unit:'rad/s',draw:shakenLag},
+ 'C09-08':{title:'Add the I part',control:'I part',min:0,max:2,step:.1,start:0,unit:'',draw:addIntegral}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

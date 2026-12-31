@@ -1,0 +1,66 @@
+---
+minutes: 65
+goals:
+  - Set a gain for a wanted phase margin.
+  - Use a lead part.
+  - Use the Nyquist rule, also for unstable processes.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Set the gain for a margin
+
+The gain moves only the size curve, up or down. So:
+
+1. Find the frequency where the phase is −180° + wanted margin.
+2. Read the size there.
+3. Change the gain until this size is 1.
+
+**Example 1.** K/(s(s/5 + 1)), wanted 45°. The phase is −135° at ω = 5. The size there is K/(5·√2). So **K = 7.07**.
+
+<Ask id="C09-07.q45" />
+
+### Resonance
+
+For G = ω<sub>n</sub>²/(s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²) and r = ω/ω<sub>n</sub>:
+
+<Math tex={String.raw`|G|=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}`} display={true}/>
+
+The peak lies at ω<sub>n</sub>√(1 − 2ζ²) and has the height 1/(2ζ√(1 − ζ²)).
+
+<Ask id="C09-07.q44" />
+
+For soft springs under a machine, you want r well above √2. Then less of the shaking gets through: 1/(r² − 1) without damping.
+
+### Lead: buy phase
+
+(αTs + 1)/(Ts + 1) with α > 1 lifts the phase between its two corners. The most is
+
+<Math tex={String.raw`\sin\varphi=\frac{\alpha-1}{\alpha+1}`} display={true}/>
+
+| α | 3 | 4 | 6 | 10 |
+| --- | --- | --- | --- | --- |
+| φ | 30° | 37° | 46° | 55° |
+
+Put this peak at the new crossover. But the lead also lifts the size there by √α, so the crossover moves to the right.
+
+### Nyquist: one curve for all
+
+Draw G(jω) as a curve in the plane. The point **−1** is the border.
+
+<Diagram draw="nyq" args={{k:'4',t:'1 / 1 / 1',span:'4.5',show:'1'}} caption="4/(s + 1)³. The curve crosses the axis at −0.5, on the right of −1. The gain may double." />
+
+<Math tex={String.raw`Z=N+P`} display={true}/>
+
+- P: poles of the **open** loop on the right side.
+- N: turns of the curve around −1, **with** the clock (for −∞ to +∞).
+- Z: poles of the **closed** loop on the right side. It must be 0.
+
+For a normal process, P = 0: the curve must not go around −1. For a process with one bad pole, it must go around −1 once **against** the clock.
+
+**Example 2.** 3/(s − 1): P = 1. The curve is a circle from −3 to 0. It goes around −1 once against the clock. N = −1, so Z = 0: stable. With 0.5/(s − 1), the circle ends at −0.5: N = 0 and Z = 1, not stable.
+
+### Slow swings tell the error
+
+The left end of the size curve gives the error at rest. A flat line at K: error 1/(1 + K). A line with −20 dB: no error for a jump, and v/K<sub>v</sub> for a ramp. K<sub>v</sub> is the size of this line at ω = 1.

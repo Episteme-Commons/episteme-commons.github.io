@@ -1,0 +1,62 @@
+---
+minutes: 60
+goals:
+  - Calculate size and phase from G(jω).
+  - Sketch a Bode plot with straight lines.
+  - Find gain, phase and delay margin.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From G(s) to the swing
+
+Put **s = jω** into the transfer function. You get a complex number:
+
+- its length is the size,
+- its angle is the phase.
+
+**Example 1.** G = 20/(s + 4) at ω = 3: 20/(4 + 3j). The length of 4 + 3j is 5, and its angle is 36.9°. So the size is **4** and the phase **−36.9°**.
+
+<Ask id="C09-07.q31" />
+
+| Box | Size | Phase |
+| --- | --- | --- |
+| K | K | 0° |
+| 1/s | 1/ω | −90° |
+| 1/(τs + 1) | 1/√(1 + ω²τ²) | −atan(ωτ) |
+| τs + 1 | √(1 + ω²τ²) | +atan(ωτ) |
+| e<sup>−sT</sup> | 1 | −ωT (in rad) |
+
+At its natural frequency, a machine with little damping has the size 1/(2ζ).
+
+### Sketch it with straight lines
+
+1. Write each part as (τs + 1). Mark the corners 1/τ.
+2. Start on the left: K or K/s.
+3. At each pole, bend down by 20 dB per factor of 10. At each zero, bend up by 20.
+4. The true curve lies 3 dB below the corner of a lag.
+5. The phase of a lag goes from 0° to −90°. It is −45° at the corner. It needs about one factor of 10 on each side.
+
+<Diagram draw="bode" args={{k:'10',int:'1',t:'0.5 / 0.05',from:'-1',to:'2'}} caption="10/(s(0.5s + 1)(0.05s + 1)). Corners at 2 and 20 rad/s. The slope goes from −20 to −40 to −60 dB." />
+
+<Ask id="C09-07.q32" />
+
+### Read the margins
+
+**Example 2.** K/(s(0.2s + 1)), and the size is 1 at ω = 4. Phase: −90 − atan(0.8) = −128.7°. **Phase margin 51.3°.**
+
+<Ask id="C09-07.q33" />
+
+**Example 3.** 4/(s + 1)³. The phase is −180° if each lag gives −60°: ω = √3. Each lag has the size 0.5, so the size is 4/8 = 0.5. **Gain margin 2.**
+
+**Delay margin.** A phase margin of 60° = 1.047 rad at ω = 5 rad/s allows an extra delay of 1.047/5 = **0.21 s**.
+
+### What good margins mean
+
+| Phase margin | Closed loop |
+| --- | --- |
+| 20° | about 50% overshoot |
+| 45° | about 25% |
+| 60° | about 10% |
+| 70° and more | nearly none |

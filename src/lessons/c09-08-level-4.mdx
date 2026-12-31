@@ -1,0 +1,69 @@
+---
+minutes: 60
+goals:
+  - Say what an I part means in general.
+  - Use two free choices for goal and disturbance.
+  - Answer interview questions about PID.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why the I part works
+
+To cancel a signal for ever, the loop must be able to **make** this signal without an error. 1/s can hold a constant. So it cancels constant disturbances.
+
+This is the **internal model principle**. For a ramp, you need 1/s². For a sine with ω, you need a part with s² + ω².
+
+<Ask id="C09-08.q56" />
+
+### Two tasks, two choices
+
+| Task | Set it with |
+| --- | --- |
+| fight disturbances, stay stable | K<sub>p</sub>, T<sub>i</sub>, T<sub>d</sub> |
+| follow the goal softly | weights for the goal, filter, ramp |
+
+Do the first one first. For a calm loop, the area under the error after a step disturbance is **T<sub>i</sub>/K<sub>p</sub>**. This is one number to compare two tunings.
+
+### Quick against safe
+
+With the calm rule for a process with delay θ, the open loop becomes e<sup>−θs</sup>/((T + θ)s). Only T is free. The phase margin is
+
+<Math tex={String.raw`90^\circ-57.3^\circ\,\frac{\theta}{T+\theta}`} display={true}/>
+
+For T = θ, this is 61°. The gain margin is 3.1.
+
+<Ask id="C09-08.q57" />
+
+### PID in a computer
+
+- It reads the sensor each h seconds. This acts like an extra delay of **h/2**.
+- Choose h so that this costs less than 5° to 10° at the crossover.
+- Filter the sensor signal **before** you sample it.
+- Protect the I part against rounding: a tiny error times a tiny h can be lost.
+
+### Controllers in teams
+
+- **Cascade:** the inner one must stop the sum of the outer one when it reaches its limit.
+- **Override:** two controllers share one valve. The waiting one must follow the real signal.
+- **Feedforward:** acts at once on a disturbance that you can measure. PID repairs the rest.
+
+### When PID is not enough
+
+- a strong resonance near the crossover
+- a long delay compared with the time constant
+- several inputs and outputs that disturb each other
+- hard limits that matter all the time
+
+For these cases, there are state feedback and model predictive control. They come in the next topics.
+
+### Interview questions
+
+Answer aloud first.
+
+1. *Explain PID without a formula.* Now, past, soon.
+2. *Why is D often switched off?* Noise, and little use for processes with one lag.
+3. *How do you see windup in a plot?* The signal stays at its limit long after the output has passed the goal.
+4. *Your PI loop swings. P or I?* Slow swing with a long period: I is too strong. Quick swing: P is too strong.
+5. *What do you ask before you tune?* What the loop is for, what may never happen, and where the limits are.

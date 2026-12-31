@@ -1,0 +1,62 @@
+---
+minutes: 55
+goals:
+  - Find the poles of a loop and what they mean.
+  - Fill in a small Routh table.
+  - Find both limits of a gain.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three kinds of answer
+
+| Real part of the poles | Name | After a push |
+| --- | --- | --- |
+| all negative | stable | back to rest |
+| largest is zero, single poles | border | stays, or swings with the same size |
+| one positive, or a double pole on the edge | not stable | runs away |
+
+A pole at zero is special. A tank without an outlet (1/s) keeps its level after a push. But a steady inflow lets it run over.
+
+<Ask id="C09-06.q31" />
+
+**How quickly does it run away?** A part e<sup>pt</sup> grows by a factor F in the time ln(F)/p. For p = 2 per second, a mistake of 0.01 mm becomes 1 mm in ln(100)/2 = 2.3 s.
+
+### The Routh table
+
+For a·s³ + b·s² + c·s + d:
+
+| Row | | |
+| --- | --- | --- |
+| s³ | a | c |
+| s² | b | d |
+| s | (b·c − a·d)/b | 0 |
+| 1 | d | |
+
+**Count the changes of sign in the first column.** This is the number of poles on the right side.
+
+**Example 1.** s³ + 2s² + 3s + 10. First column: 1, 2, (6 − 10)/2 = −2, 10. The sign changes twice. So **two poles** lie on the right side, although all numbers in the equation are positive.
+
+<Ask id="C09-06.q32" />
+
+### At the border
+
+If the row of s becomes zero, two poles lie on the edge. The row above gives their place: b·s² + d = 0.
+
+<Diagram draw="splane" args={{p:'-3 / 0 3',span:'6',tmax:'8',show:'1'}} caption="s³ + 3s² + 9s + 27: the poles are −3 and ±3j. The loop swings for ever with 3 rad/s." />
+
+### Two limits
+
+**Example 2.** The open loop is K/(s(s + 3)(s + 4)).
+
+1. Lower part: s³ + 7s² + 12s + K.
+2. K must be positive.
+3. 7 × 12 = 84 must be larger than K.
+4. So 0 &lt; K &lt; **84**. At the border, ω = √12 = 3.5 rad/s.
+
+<Ask id="C09-06.q33" />
+
+**Example 3.** A process that runs away: 1/((s − 2)(s + 6)). Lower part: s² + 4s + (K − 12). Here K must be **larger** than 12. Too little gain is the danger.
+
+<Diagram draw="locus" args={{p:'2 / -6',kmax:'40',span:'8',show:'1'}} caption="The bad pole starts at +2. At K = 12, it passes the edge to the good side." />

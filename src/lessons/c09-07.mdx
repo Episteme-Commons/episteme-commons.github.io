@@ -1,0 +1,71 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Shake it and look
+
+A step tells you a lot about a system. There is a second way to ask: **shake it**. First slowly, then more and more quickly.
+
+Hold a rubber band with a weight at its end. Move your hand slowly up and down.
+
+<Ask id="C09-07.q01" />
+
+Now shake quickly.
+
+<Ask id="C09-07.q02" />
+
+A linear system always answers a sine swing with a sine swing of the **same frequency**. Only two things change:
+
+- the **size**: output swing divided by input swing
+- the **phase**: how late it comes, as an angle. A full swing is 360°. Late means minus.
+
+Do this for all frequencies, and you have the **frequency response**.
+
+<Explore id="C09-07" />
+
+### Two curves: the Bode plot
+
+- Above: the size, in **decibels** (dB).
+- Below: the phase, in degrees.
+- To the right: quicker and quicker, with a factor of 10 for each step.
+
+<Ask id="C09-07.q03" />
+
+| Factor | 0.1 | 0.5 | 1 | 2 | 10 | 100 |
+| --- | --- | --- | --- | --- | --- | --- |
+| dB | −20 | −6 | 0 | 6 | 20 | 40 |
+
+Why so strange a scale? Boxes in a row are multiplied. In dB, you just **add**. The phases are added, too.
+
+<Diagram draw="bode" args={{k:'10',t:'1',from:'-2',to:'2'}} caption="10/(s + 1). Up to ω = 1 rad/s, the size stays near 20 dB. Then it falls by 20 dB for each step. The phase goes from 0° to −90°." />
+
+### When does a loop howl?
+
+Follow a swing once around the loop.
+
+<Ask id="C09-07.q04" />
+
+So there is one dangerous point: size **1** and phase **−180°**, both at the same frequency. A good loop stays away from it. How far?
+
+- **Phase margin:** go to the frequency where the size is 1. How many degrees are left to −180°?
+- **Gain margin:** go to the frequency where the phase is −180°. By which factor may the size grow until it is 1?
+
+<Ask id="C09-07.q05" />
+
+<Diagram draw="bode" args={{k:'10',int:'1',t:'0.1 / 0.02',show:'1'}} caption="The left mark: size 1, and 43° are left. The right mark: phase −180°, and the size may still grow 6 times." />
+
+Good numbers for most loops: **phase margin 45° to 60°, gain margin 2 or more**.
+
+### Worked engineering example
+
+A drive has the open loop 5/s, and its sensor has a delay of 0.1 s.
+
+1. **Size 1:** 5/ω = 1, so ω = 5 rad/s.
+2. **Phase of 1/s:** always −90°.
+3. **Phase of the delay:** 5 rad/s × 0.1 s = 0.5 rad = 29° late.
+4. **Sum:** −119°. **Phase margin:** 180 − 119 = **61°**. Good.
+5. **Now the gain is doubled:** ω = 10 rad/s. The delay makes 57°, the sum is −147°. Only **33°** are left. The loop swings more.
+6. **Lesson:** a quicker loop feels each delay more.
+
+For more, read [chapter 6 of Control Systems](https://opentext.ku.edu/controlsystems/chapter/using-frequency-response-to-design-control-systems-bode-plots-nyquist-plots/) by Sara Wilson and Valerie Jardon.
