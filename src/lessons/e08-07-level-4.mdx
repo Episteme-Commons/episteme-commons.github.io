@@ -1,10 +1,11 @@
 ---
-minutes: 45
+minutes: 55
 goals:
   - Separate the errors of people, instruments and parts.
   - Explain hidden errors of form and angle.
   - Judge what a surface does in service.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -22,6 +23,11 @@ A usual rule: the scatter of the measuring should take less than 10% of the tole
 
 **Near the limit.** With an uncertainty of 5 µm and a tolerance of ±25 µm, a reading of 24 can be a bad part. If you must be sure, accept only up to 20. You then lose 20% of the tolerance. Better instruments give the shop more room.
 
+How sure are you? Move the reading towards the limit:
+
+<Lab id="gauge-guard" />
+
+
 **Force.** A ball gets flatter between the jaws by 0.4·F<sup>2/3</sup> µm (10 mm steel). At 5 N this is 1.2 µm. So instruments of high quality press gently, always with the same force.
 
 <Diagram draw="plot" args={{f:'0.4*x^(2/3)',names:'error',xmax:20,ymax:3.2,xl:'force in N',yl:'error in µm',mark:'5 1.17'}} caption="A steel ball of 10 mm between flat jaws." />
@@ -31,6 +37,11 @@ A usual rule: the scatter of the measuring should take less than 10% of the tole
 ### A circle that is not round
 
 A form with **three rounded corners** can have the same width in all directions. Two jaws see a perfect circle. But it does not fit into a ring of this size. Such forms come out of centreless grinding. Find them on a turning table, or in a V-block.
+
+Turn it between two jaws. Then use a V-block:
+
+<Lab id="gauge-lobe" />
+
 
 **Three points always give a circle.** A measuring machine that touches a hole three times cannot see its form. It needs many points.
 
@@ -46,6 +57,11 @@ A form with **three rounded corners** can have the same width in all directions.
 | Seal | direction of the marks, across the leak |
 
 A valley acts as a notch: K<sub>t</sub> = 1 + 2·√(depth/radius). 5 µm deep with a radius of 20 µm: K<sub>t</sub> = **2**.
+
+Make it deeper and sharper:
+
+<Lab id="gauge-notch" />
+
 
 <Ask id="E08-07.q58" />
 

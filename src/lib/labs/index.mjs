@@ -69,5 +69,10 @@ import {beltLabs} from './belt.mjs';
 import {ageLabs} from './age.mjs';
 import {twiceLabs} from './twice.mjs';
 import {sineLabs} from './sine.mjs';
+import {weldLabs} from './weld.mjs';
+import {latheLabs} from './lathe.mjs';
+import {sparkLabs} from './spark.mjs';
+import {gaugeLabs} from './gauge.mjs';
+import {chartLabs} from './chart.mjs';
 // All figures to play with. title, hint, height(W), start, demo(u), draw(state,W), grips(state,W), move(state,id,x,y,W), says(state), goals, presets.
-export const labs={...beamLabs,...bendLabs,...twistLabs,...mohrLabs,...rodLabs,...metalLabs,...stuffLabs,...freeLabs,...restLabs,...rubLabs,...shapeLabs,...goLabs,...sysLabs,...gasLabs,...steamLabs,...workLabs,...lawLabs,...flowLabs,...secondLabs,...entropyLabs,...isenLabs,...exergyLabs,...vapourLabs,...engineLabs,...fridgeLabs,...moistLabs,...filmLabs,...hydroLabs,...driftLabs,...fluxLabs,...thrustLabs,...headLabs,...scaleLabs,...pipeLabs,...lineLabs,...wingLabs,...soundLabs,...wheelLabs,...warmLabs,...coreLabs,...finLabs,...coolLabs,...convLabs,...riseLabs,...rayLabs,...swapLabs,...boilLabs,...massLabs,...linkLabs,...velLabs,...gearLabs,...camLabs,...spinLabs,...vibLabs,...tireLabs,...axleLabs,...ballLabs,...boltLabs,...fitLabs,...castLabs,...formLabs,...chipLabs,...postLabs,...holdLabs,...cubeLabs,...ramLabs,...toothLabs,...beltLabs,...ageLabs,...twiceLabs,...sineLabs};
+export const labs={...beamLabs,...bendLabs,...twistLabs,...mohrLabs,...rodLabs,...metalLabs,...stuffLabs,...freeLabs,...restLabs,...rubLabs,...shapeLabs,...goLabs,...sysLabs,...gasLabs,...steamLabs,...workLabs,...lawLabs,...flowLabs,...secondLabs,...entropyLabs,...isenLabs,...exergyLabs,...vapourLabs,...engineLabs,...fridgeLabs,...moistLabs,...filmLabs,...hydroLabs,...driftLabs,...fluxLabs,...thrustLabs,...headLabs,...scaleLabs,...pipeLabs,...lineLabs,...wingLabs,...soundLabs,...wheelLabs,...warmLabs,...coreLabs,...finLabs,...coolLabs,...convLabs,...riseLabs,...rayLabs,...swapLabs,...boilLabs,...massLabs,...linkLabs,...velLabs,...gearLabs,...camLabs,...spinLabs,...vibLabs,...tireLabs,...axleLabs,...ballLabs,...boltLabs,...fitLabs,...castLabs,...formLabs,...chipLabs,...postLabs,...holdLabs,...cubeLabs,...ramLabs,...toothLabs,...beltLabs,...ageLabs,...twiceLabs,...sineLabs,...weldLabs,...latheLabs,...sparkLabs,...gaugeLabs,...chartLabs};

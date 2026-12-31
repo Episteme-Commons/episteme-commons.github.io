@@ -1,10 +1,11 @@
 ---
-minutes: 45
+minutes: 55
 goals:
   - Explain keyholes, arc blow and narrow gaps.
   - Judge the fatigue life and the stress left in a weld.
   - Choose a process for difficult pairs of metals.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -16,6 +17,11 @@ An arc heats the surface, and the heat must flow down through the metal. So the 
 <Ask id="E08-05.q57" />
 
 **Example 1.** 3 kW on a spot of 0.4 mm: 3/(π × 0.2²) = **23.9 kW/mm²**. This is enough. The seam needs little heat, so the part bends little.
+
+Focus the beam until the metal boils:
+
+<Lab id="weld-key" />
+
 
 **The price:** the gap between the parts must be tiny, and gas can stay in the hole as pores.
 
@@ -35,7 +41,17 @@ So a crack has no waiting time. It only has to grow. That growth depends on E an
 
 **What does not help:** a stronger steel.
 
+See it for yourself:
+
+<Lab id="weld-life" />
+
+
 **Stress relief.** At 600 °C, the yield point of steel falls to a fraction. The metal cannot hold more stress than that. If the yield point falls from 250 to 50 MPa, 80% of the stress is gone. Cool slowly, or new stress comes.
+
+Heat a welded part, then let it cool slowly:
+
+<Lab id="weld-stay" />
+
 
 ### Metals that do not like each other
 

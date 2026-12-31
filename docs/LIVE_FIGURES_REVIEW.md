@@ -87,7 +87,11 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E08-01 Processes, tolerances and fits | 15 | 85 |
 | E08-02 Casting | 14 | 85 |
 | E08-03 Forming | 15 | 87 |
-| E08-04 Cutting metal | 15 | 87 |
+| E08-04 Cutting metal | 21 | 103 |
+| E08-05 Welding and joining | 15 | 97 |
+| E08-06 Sparks, currents and printing | 13 | 89 |
+| E08-07 Measuring | 15 | 88 |
+| E08-08 Quality control | 14 | 88 |
 
 ## Checks
 

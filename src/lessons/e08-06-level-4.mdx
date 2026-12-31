@@ -1,10 +1,11 @@
 ---
-minutes: 45
+minutes: 55
 goals:
   - Explain why ECM is stable and short pulses are clean.
   - Judge when printing pays.
   - Explain stress, grains and pores in printed metal.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -21,6 +22,11 @@ If the ECM gap gets smaller by chance, its resistance falls. More current flows,
 
 With very short pulses, the metal turns into vapour before the rest gets warm. So the edge has no melt and no cracks.
 
+Make the pulse shorter and shorter:
+
+<Lab id="spark-soak" />
+
+
 **Tool wear in EDM** hits the corners first, since each corner takes sparks from three sides. Rough with one tool, then finish with a fresh one. Wire EDM always shows a new piece of wire.
 
 ### Why do printed parts bend?
@@ -33,11 +39,21 @@ Each new layer is hot and wants to shrink. The cold layers below hold it. The st
 
 **Answers:** heat the plate, turn the direction of the laser lines after each layer, and relieve the stress **before** you cut the part off.
 
+Print on a cold and on a hot plate:
+
+<Lab id="spark-curl" />
+
+
 **Grains.** The heat flows down, so the grains grow up through many layers. The part is then stronger in one direction than in another.
 
 **Fatigue** starts at the largest defect near the surface. In a printed part, these are **pores** and the **rough skin**. Hot pressing with gas closes the pores. Machining removes the skin. Without both, the fatigue strength can be less than half of forged metal.
 
 **Powder.** If the grains fill 60% of the volume, melting shrinks the layer. The next one gets thicker powder. In the end, the thickness is t/0.6: 67 µm instead of 40 µm.
+
+Follow the first layers:
+
+<Lab id="spark-powder" />
+
 
 ### Does printing pay?
 

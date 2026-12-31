@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -22,6 +23,11 @@ Two signals tell you to act:
 1. **One point outside** the limits. Chance does this only about 3 times in 1000.
 2. **Eight points in a row on one side** of the centre. The mean has moved.
 
+The mean of this machine moves after hour 10. When do you see it?
+
+<Lab id="chart-limit" />
+
+
 ### Is the process good enough?
 
 "In control" only means: it is steady. A steady process can steadily make bad parts. So compare it with the **tolerance**, that is, with what the customer allows.
@@ -40,6 +46,11 @@ Cp does not see where the mean is. **Cpk** does. It takes the distance to the **
 
 <Explore id="E08-08" />
 
+Now move the mean and change the width:
+
+<Lab id="chart-bell" />
+
+
 Many firms want at least 1.33. If Cpk is much smaller than Cp, just move the mean. This is cheap.
 
 ### May this delivery come in?
@@ -50,7 +61,17 @@ You cannot test all parts, above all if the test destroys them. Take a random sa
 
 By bad luck, a good lot can be sent back (**producer's risk**) or a bad lot can pass (**consumer's risk**).
 
+Draw a sample yourself, more than once:
+
+<Lab id="chart-draw" />
+
+
 But testing does not make quality. Better: find the causes. A **Pareto diagram** sorts them by size. Start with the highest bar.
+
+Find out why the order matters:
+
+<Lab id="chart-rank" />
+
 
 ### Worked engineering example
 

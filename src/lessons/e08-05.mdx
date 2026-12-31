@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -31,11 +32,21 @@ This is the **heat input**. It decides nearly everything: the size of the seam, 
 
 <Explore id="E08-05" />
 
+The plate is 10 mm thick. Look for the setting that melts it through:
+
+<Lab id="weld-arc" />
+
+
 ### What happens beside the seam?
 
 The metal beside the seam does not melt, but it gets hot. This strip is the **heat-affected zone**. Close to the seam, the grains grow. In steel with much carbon, the cold plate then cools it as fast as water does: hard, brittle **martensite** forms. In aluminium that was hardened by heat, the zone gets **soft**.
 
 So a weld often breaks beside the seam.
+
+Go away from the seam, and see how hot the steel became:
+
+<Lab id="weld-zone" />
+
 
 <Ask id="E08-05.q03" />
 
@@ -56,9 +67,18 @@ Ultrasound and X-rays find them without cutting the part.
 - **Friction stir welding:** a turning pin softens the metal and mixes it. Nothing melts.
 - **Brazing and soldering:** only a **filler** melts. It creeps into the narrow gap. Above 450 °C it is called brazing, below it soldering.
 
+Try a spot weld with your own current and time:
+
+<Lab id="weld-spot" />
+
+
 <Ask id="E08-05.q04" />
 
 <Ask id="E08-05.q05" />
+
+Why does a filler creep into a gap? Make the gap narrow and wide:
+
+<Lab id="weld-gap" />
 
 ### Worked engineering example
 

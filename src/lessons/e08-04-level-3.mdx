@@ -1,9 +1,10 @@
 ---
-minutes: 95
+minutes: 125
 goals:
   - Use Merchant’s circle for all forces and stresses.
   - Split the cutting power into shear and friction.
   - Find the cheapest and the fastest cutting speed.
+  - Index a gear blank, and choose a grinding wheel.
 ---
 import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
@@ -102,6 +103,50 @@ Read a line of a program:
 F is the speed along the path. **Smallest step** = pitch of the screw / motor steps for one turn of the screw. **Example.** 5 mm and 500 steps: **10 µm**.
 
 **Holding the part.** A free body has six ways to move. The **3-2-1 rule** stops them with six pins: three below, two at the side, one at the end. A **fixture** only holds the part. A **jig** also guides the tool, as a drill bush does.
+
+### Up or down?
+
+A milling cutter can turn **against** the feed of the part (up milling) or **with** it (down milling). The chip is the same, but the tooth meets it from the other end.
+
+<Lab id="lathe-bite" />
+
+### Forty turns for one
+
+A gear with 28 teeth needs 28 equal steps. A **dividing head** has a worm gear of 40 to 1: forty turns of the crank turn the part once. So each step needs
+
+<Math tex={String.raw`n=\frac{40}{N}\ \text{turns}`} display={true}/>
+
+The crank stops in a ring of holes. 40/28 = 1 + 3/7 = 1 + 9/21: one full turn, and 9 holes further on the ring with 21 holes.
+
+<Lab id="lathe-dial" />
+
+**How gears are made.** A form cutter mills one gap after the other. Its shape is right for only one number of teeth. A **hob** looks like a screw with cutting edges. Cutter and part turn together, and one hob makes all numbers of teeth of its module. A **gear shaper** uses a cutter like a gear that goes up and down. It can also cut inner teeth, and teeth close to a shoulder.
+
+### A wheel full of tools
+
+A grinding wheel has five properties:
+
+| Property | Meaning |
+| --- | --- |
+| Abrasive | aluminium oxide for steel, silicon carbide for cast iron and hard metal, diamond and CBN for the hardest |
+| Grit | a high number means small grains and a smooth face |
+| Grade | how strongly the bond holds the grains: A is soft, Z is hard |
+| Structure | how much room there is for chips |
+| Bond | glass-like, resin, rubber or metal |
+
+A soft part gets a **hard** wheel, a hard part gets a **soft** wheel. Hard steel makes the grains dull quickly, and a soft wheel lets dull grains go. If they stay, the wheel shines: this is **glazing**. If chips fill the gaps, it is **loading**. **Dressing** with a diamond opens the face again.
+
+The thickest chip of one grain is
+
+<Math tex={String.raw`h=\sqrt{\frac{4v}{V\,C\,r}\sqrt{\frac dD}}`} display={true}/>
+
+v and V are the speeds of part and wheel, C is the number of active grains per mm², r is the width of a chip divided by its thickness, d is the depth and D the wheel.
+
+<Lab id="lathe-grit" />
+
+**After grinding:** **honing** moves stone sticks in a cylinder, turning and sliding, and leaves crossed lines that hold oil. **Lapping** rubs with loose grains between two faces and makes them very flat. Both take only some micrometres.
+
+**Easy to cut?** Machinability compares speeds for the same tool life, often 60 min, with a free-cutting steel at 100%. Most of the cutting heat leaves with the chip, and at high speed its share grows to 80% or more.
 
 ### Exam traps
 

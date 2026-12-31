@@ -19663,7 +19663,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 320,
+      "estimated_minutes": 375,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "cutting.chip-ratio",
@@ -19846,7 +19846,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 250,
+      "estimated_minutes": 293,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "joining.heat-input",
@@ -20035,7 +20035,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 230,
+      "estimated_minutes": 270,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "erosion.spark",
@@ -20222,7 +20222,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 230,
+      "estimated_minutes": 286,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "metrology.systematic-error",
@@ -20412,7 +20412,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 235,
+      "estimated_minutes": 275,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "quality.control-chart",

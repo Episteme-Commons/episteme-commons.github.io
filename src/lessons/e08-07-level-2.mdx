@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 77
 goals:
   - Correct readings, and design simple gauges.
   - Measure angles with a sine bar, and threads with wires.
   - Calculate Ra, Rt and the marks of a turning tool.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -30,6 +31,26 @@ For a hole 25 H8 (0 to +33 µm): GO 25.000, NO-GO 25.033 mm.
 
 Gauges have tolerances, too. They are taken from the work tolerance, so the shop gets less.
 
+Divide one tolerance between the shop and the gauges:
+
+<Lab id="gauge-share" />
+
+
+**How much do the gauges take?** A common rule gives each gauge a tolerance of 10% of the work tolerance, inside the zone of the part. The GO gauge enters every good hole, so it wears. It gets an extra room for this, often 5% or more. NO-GO hardly ever enters, so it needs none. **Example:** 40 µm for the hole, 4 µm for each gauge, 2 µm for wear: 30 µm are left for the shop.
+
+### Comparators: only the difference counts
+
+A **comparator** does not measure the whole size. You set it to zero with a gauge block. Then it shows, much enlarged, how far a part is off. So its errors are small.
+
+| Type | How it enlarges |
+| --- | --- |
+| Mechanical (dial, twisted strip) | levers, gears or a strip that turns |
+| Optical | a small mirror turns, and a long beam of light moves by twice the angle |
+| Electrical (LVDT) | a core moves in a coil and changes the voltage |
+| Pneumatic | the gap in front of a nozzle changes the pressure |
+
+**Example.** A mirror stands on a base of 5 mm. The beam is 1 m long. If the part lifts one side by 1 µm, the mirror turns by 0.001/5 = 0.0002 rad. The light moves by 2 × 0.0002 × 1000 mm = 0.4 mm. The magnification is **400**.
+
 ### Angles from lengths
 
 A **sine bar** turns an angle into a height: h = L·sin θ.
@@ -42,9 +63,19 @@ Is the part a little wrong? A dial over its upper face then rises. Rise/way is t
 
 **Threads.** Three wires lie in the grooves. The best wire touches the flanks at the pitch diameter: w = p/(2·cos 30°) = 0.577·p.
 
+Look for the best wire:
+
+<Lab id="gauge-wire" />
+
+
 <Diagram draw="wires" args={{p:'2',w:'1.155'}} caption="Wires in a 60° thread. A micrometer measures over them." />
 
 **Light as a ruler.** An optical flat on a part makes dark stripes. From one stripe to the next, the gap grows by **λ/2**, about 0.3 µm.
+
+Tilt the glass, then make the part hollow:
+
+<Lab id="gauge-stripe" />
+
 
 ### Roughness
 

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -23,11 +24,21 @@ Tool and part sit in oil, very close to each other. The voltage rises until a **
 
 Hardness does not matter. But the part must conduct, and it is slow: often a few hundred mm³ per minute. Milling removes a hundred times more.
 
+Each spark takes a tiny piece. Change its energy:
+
+<Lab id="spark-crater" />
+
+
 A thin **wire** can do the same. It cuts through a block like a cheese wire, with a gap on each side.
 
 <Ask id="E08-06.q02" />
 
 **In ECM**, the part is the plus pole. Its atoms go into the salt water. Faraday's law gives the rate: twice the current, twice the metal. The tool does not wear at all, and there is no heat and no stress.
+
+Try other metals:
+
+<Lab id="spark-ion" />
+
 
 ### When do you choose which?
 
@@ -62,6 +73,11 @@ You need no mould. A hollow, twisted shape costs the same as a block. But each l
 
 <Explore id="E08-06" />
 
+Give the part a slanted side:
+
+<Lab id="spark-slice" />
+
+
 <Ask id="E08-06.q05" />
 
 ### Worked engineering example
@@ -73,5 +89,10 @@ A plastic housing is 60 mm high. Each layer takes 40 s.
 3. **Layers of 0.1 mm:** 600 layers, 6.7 h.
 
 **How many parts pay for a mould?** The print costs 25 €. A mould costs 8000 €, then 1 € per part. 8000/(25 − 1) = 333. Below about **330 parts**, print. Above, buy the mould.
+
+Find the point yourself:
+
+<Lab id="spark-price" />
+
 
 For more, see the lecture notes on [non-traditional machining](https://vssut.ac.in/lecture_notes/lecture1511908626.pdf) of VSSUT.

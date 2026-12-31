@@ -1,10 +1,11 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Find the working point of an arc and its largest power.
   - Calculate cooling, preheat and dilution.
   - Find the stress in welds under pull and torque.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -22,6 +23,11 @@ The power source and the arc each have their own line in a plot of voltage over 
 **Example 1.** U₀ = 80 V, U = 20 + 5·L. Largest power at 40 V, so L = **4 mm**.
 
 **Steep or flat line?** In hand welding, the arc length shakes. A steep line keeps the current constant. With a wire feeder, you want a flat line: a longer arc then takes less current, less wire melts, and the arc gets short again by itself.
+
+Change the length of the arc, as a shaking hand does:
+
+<Lab id="weld-point" />
+
 
 ### How efficient is the heat?
 
@@ -45,6 +51,11 @@ The rate falls with more heat input H, and even faster with a warmer plate T₀.
 
 **Example 2.** From 25 °C to 200 °C: the rate falls by (350/525)² = 0.44. So 200 °C of preheat cuts it to less than a half.
 
+Find a safe setting for a steel that hardens above 30 °C per second:
+
+<Lab id="weld-cool" />
+
+
 **Stainless steel** has its own problem. At 500 to 800 °C, carbon takes chromium out of the steel at the grain edges. The strip that had this temperature rusts. Use steel with less than 0.03% C, or with titanium.
 
 ### Stress in fillet welds
@@ -58,6 +69,11 @@ Take the throat h as the thickness, 0.707 × leg.
 
 **Example 3.** Tube of 60 mm, h = 4 mm, T = 500 N·m: τ = 500 000/(2π × 30² × 4) = **22.1 MPa**.
 
+Why the throat? Turn the cut through the seam and look for the worst one:
+
+<Lab id="weld-plane" />
+
+
 ### Find flaws without breaking the part
 
 | Test | Finds | Limit |
@@ -69,6 +85,11 @@ Take the throat h as the thickness, 0.707 × leg.
 | Eddy current | surface cracks, thin tubes | metals only, small depth |
 
 Ultrasound: depth = speed × time/2. **Example.** 5920 m/s and 10 µs: **29.6 mm**.
+
+Find a flaw with a straight and with a slanted beam:
+
+<Lab id="weld-echo" />
+
 
 ### Exam traps
 

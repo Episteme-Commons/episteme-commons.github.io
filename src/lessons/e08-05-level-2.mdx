@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 73
 goals:
   - Calculate the heat input, the size of the seam and the speed.
   - Judge the zone beside the seam and its cracks.
   - Calculate spot welds, fillet welds and brazed joints.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -27,7 +28,19 @@ A is the cross-section of the seam. u is the heat that melts 1 mm³, about 10 J/
 
 **The wire must fit, too.** What runs in per minute is the wire's cross-section times its speed.
 
+Lay a seam in a corner:
+
+<Lab id="weld-wire" />
+
+
 **Duty cycle.** The parts of a source get hot with I²·time. A source for 300 A at 60% may give I = 300·√0.6 = **232 A** without a break.
+
+Plan ten minutes of work:
+
+<Lab id="weld-duty" />
+
+
+**Two special ways for thick steel.** In **electroslag welding**, the arc only starts the process. Then the current runs through liquid slag, and its resistance gives the heat. The seam stands upright, and one pass can fill a gap in a plate of 100 mm. In **thermit welding**, aluminium powder takes the oxygen from iron oxide. This gives liquid iron and much heat, with no power source. Rails are joined this way.
 
 ### Will the steel crack?
 
@@ -38,6 +51,11 @@ After the weld, the cold plate cools the hot zone fast. Steel with enough carbon
 Below about 0.4%, welding is easy. Above about 0.5 to 0.6%, you must heat the plate first.
 
 <Ask id="E08-05.q32" />
+
+Mix your own steel:
+
+<Lab id="weld-mix" />
+
 
 **Cold cracks** need three things at once: a hard zone, a pull stress and **hydrogen**. Hydrogen comes from water in the coating or on the plate. So dry the electrodes, heat the plate, and let it cool slowly.
 
@@ -56,3 +74,8 @@ Below about 0.4%, welding is easy. Above about 0.5 to 0.6%, you must heat the pl
 **Example 2.** Leg 6 mm, length 120 mm, 100 MPa: F = 0.707 × 6 × 120 × 100 = **50.9 kN**.
 
 **Brazed overlap.** The filler is weaker than the sheet, but its area can be large. Equal strength: L·τ = t·σ. A sheet of 1.5 mm with 300 MPa and a filler of 100 MPa: L = 1.5 × 300/100 = **4.5 mm**.
+
+Which part breaks first?
+
+<Lab id="weld-lap" />
+
