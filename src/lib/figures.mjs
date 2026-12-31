@@ -3,6 +3,7 @@
 import {below} from './questions.mjs';
 import {pidPlan} from './freq.mjs';
 import {statePlan} from './state.mjs';
+import {taylorPlan,gasPlan} from './deep.mjs';
 const num=(x,d=2)=>String(Number(x.toFixed(d))).replace('-','−');
 const line=(x1,y1,x2,y2,c='var(--line)',w=1,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
 const text=(x,y,t,anchor='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" ${extra}>${t}</text>`;
@@ -1094,6 +1095,25 @@ function slowComputer(h){
  return {svg,label:'A tank level with a controller that looks only at the dots.',rows:[['Step time h',num(h,1)+' s'],['Error after each step, times',num(f,1)]],text:h<.45?'The level creeps to the goal without a swing.':h<=.55?'One step, and it is there.':h<.95?'It shoots over in each step, but it gets calmer.':h<=1.05?'It jumps to and fro for ever.':'Each jump is larger than the one before. The loop is not stable.'};
 }
 
+function moreTerms(m){
+ const p=taylorPlan({of:'sin',n:m,at:3}),X=x=>250+x*30,Y=y=>112-y*56,run=f=>{const q=[];for(let i=0;i<=240;i++){const x=-7+14*i/240,y=f(x);if(Math.abs(y)<1.7)q.push([X(x),Y(y)])}return q};
+ const all=run(x=>p.p(x)),svg=line(40,112,460,112,'var(--ink)',2)+line(250,210,250,14,'var(--ink)',2)+`<path d="${path(run(Math.sin))}" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="${path(all)}" fill="none" stroke="var(--warm)" stroke-width="4"/>`+text(X(3.14),134,'π')+text(X(-3.14),134,'−π')+text(258,24,'1.5','start')+text(40,212,'sin x','start')+text(460,212,`degree ${m}`,'end');
+ return {svg,label:'The sine curve and a polynomial that follows it from zero to both sides.',rows:[['Polynomial at x = 3',num(p.near,3)],['Exact: sin 3',num(p.true,3)],['Error',num(Math.abs(p.miss),3)]],text:m<3?'A straight line is good only near zero.':m<7?'It bends with the curve, and then it runs away.':'Now it is good for half a wave on each side.'};
+}
+
+function rareCracks(f){
+ const good=990*f/100,all=9+good,share=9/all;let svg='';const n=Math.round(good),dots=Array.from({length:9+n});
+ dots.forEach((_,i)=>{svg+=`<circle cx="${40+(i%25)*17.5}" cy="${34+Math.floor(i/25)*17.5}" r="6" fill="${i<9?'var(--warm)':'none'}" stroke="${i<9?'var(--warm)':'var(--accent)'}" stroke-width="2"/>`});
+ svg+=text(40,228,'filled: real crack','start')+text(440,228,'empty: false alarm','end');
+ return {svg,label:'All alarms of a test for 1000 parts. Only nine of them are real cracks.',rows:[['Parts with a crack, of 1000','10'],['Real alarms','9'],['False alarms',num(good,1)],['Share of real alarms',num(100*share,1)+'%']],text:share>.6?'Most alarms are real. The test hardly ever cries wolf.':share>.3?'Every second or third alarm is real.':'Most alarms are false, although the test finds nine of ten cracks.'};
+}
+
+function hotCrowd(T){
+ const p=gasPlan({T,M:28}),q=gasPlan({T:300,M:28}),X=v=>50+v*.2,Y=s=>200-s*74e3,cur=g=>path(Array.from({length:101},(_,i)=>[X(i*20),Y(g.share(i*20))]));let svg=line(50,200,460,200,'var(--ink)',2)+line(50,200,50,20,'var(--ink)',2);for(const v of [0,500,1000,1500,2000])svg+=text(X(v),220,String(v));
+ svg+=`<path d="${cur(q)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="7 6"/><path d="${cur(p)}" fill="none" stroke="var(--accent)" stroke-width="5"/>`+line(X(p.rms),200,X(p.rms),Y(p.share(p.rms)),'var(--warm)',4)+text(460,40,'speed in m/s','end')+text(60,30,'share of particles','start');
+ return {svg,label:'The share of nitrogen particles for each speed. The dashed curve belongs to 300 K.',rows:[['Temperature',num(T-273,0)+' °C'],['Typical speed',num(p.rms,0)+' m/s'],['Energy of a particle',num(.0207*T,2)+' × 10⁻²¹ J']],text:T<290?'Cold: most particles are slow, and their speeds are alike.':T<=310?'Room temperature: about as quick as a bullet of a small gun.':'Hot: the curve gets flat and wide. Some particles are very quick.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1211,6 +1231,9 @@ export const figures={
  'C09-07':{title:'Shake it slowly, then quickly',control:'Frequency',min:.1,max:10,step:.1,start:.2,unit:'rad/s',draw:shakenLag},
  'C09-08':{title:'Add the I part',control:'I part',min:0,max:2,step:.1,start:0,unit:'',draw:addIntegral},
  'C09-09':{title:'Add friction to a spring',control:'Friction',min:0,max:4,step:.2,start:0,unit:'',draw:stateSpiral},
- 'C09-10':{title:'Make the computer slower',control:'Step time h',min:.1,max:1.2,step:.1,start:.1,unit:'s',draw:slowComputer}
+ 'C09-10':{title:'Make the computer slower',control:'Step time h',min:.1,max:1.2,step:.1,start:.1,unit:'s',draw:slowComputer},
+ 'M03-10':{title:'Add terms to a polynomial',control:'Degree',min:1,max:13,step:2,start:1,unit:'',draw:moreTerms},
+ 'F00-05':{title:'Look for ten cracked parts',control:'False alarms per 100 good parts',min:0,max:20,step:1,start:5,unit:'',draw:rareCracks},
+ 'P02-07':{title:'Heat a gas',control:'Temperature',min:100,max:1200,step:50,start:300,unit:'K',draw:hotCrowd}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

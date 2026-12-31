@@ -1825,6 +1825,38 @@
       "locator": "Sections 1 to 5: receding horizon, discrete models, limits",
       "url": "https://engineering.purdue.edu/~zak/Second_ed/MPC_handout.pdf",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "calc2-taylor",
+      "author": "OpenStax",
+      "title": "Calculus Volume 2",
+      "locator": "§6.3 Taylor and Maclaurin Series",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "physics2-kinetic",
+      "author": "OpenStax",
+      "title": "University Physics Volume 2",
+      "locator": "§2.2 Pressure, Temperature, and RMS Speed",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "hofler-hill",
+      "author": "Michael Höfler",
+      "title": "The Bradford Hill considerations on causality: a counterfactual perspective",
+      "locator": "Emerging Themes in Epidemiology, 2005: the nine considerations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1291382/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "sep-explanation",
+      "author": "Lauren Ross",
+      "title": "Stanford Encyclopedia of Philosophy",
+      "locator": "20th Century Theories of Scientific Explanation",
+      "url": "https://plato.stanford.edu/entries/scientific-explanation-20th/",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -6954,6 +6986,126 @@
       "definition": "Plan several steps ahead with a model and limits, use the first step, and plan again.",
       "source_ids": [
         "zak-mpc"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "taylor.polynomial",
+      "title": "Taylor polynomial",
+      "lesson_id": "M03-10",
+      "definition": "The polynomial that has the same value and the same first derivatives as a function at one point.",
+      "source_ids": [
+        "calc2-taylor"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "taylor.remainder",
+      "title": "Error of a Taylor polynomial",
+      "lesson_id": "M03-10",
+      "definition": "The part that is left out. Near the point, it is about as large as the next term.",
+      "source_ids": [
+        "calc2-taylor"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "taylor.difference",
+      "title": "Difference formula",
+      "lesson_id": "M03-10",
+      "definition": "An estimate of a derivative from values at close points.",
+      "source_ids": [
+        "calc2-taylor"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "taylor.order",
+      "title": "Order of an error",
+      "lesson_id": "M03-10",
+      "definition": "The power of the step h with which an error falls.",
+      "source_ids": [
+        "calc2-taylor"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.evidence-strength",
+      "title": "Strength of evidence",
+      "lesson_id": "F00-05",
+      "definition": "How much more likely a finding is if the claim is true than if it is false.",
+      "source_ids": [
+        "hofler-hill"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.confounder",
+      "title": "Common cause",
+      "lesson_id": "F00-05",
+      "definition": "A third thing that moves both the supposed cause and the effect.",
+      "source_ids": [
+        "hofler-hill"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.random-assignment",
+      "title": "Random assignment",
+      "lesson_id": "F00-05",
+      "definition": "Chance decides who gets the treatment, so that the groups are alike on average.",
+      "source_ids": [
+        "hofler-hill"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "science.explanation",
+      "title": "Explanation",
+      "lesson_id": "F00-05",
+      "definition": "A statement that shows how a cause leads to the effect.",
+      "source_ids": [
+        "sep-explanation"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matter.kinetic-temperature",
+      "title": "Temperature and motion",
+      "lesson_id": "P02-07",
+      "definition": "The mean energy of the movement of a particle in a gas is (3/2)·k·T.",
+      "source_ids": [
+        "physics2-kinetic"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matter.typical-speed",
+      "title": "Typical speed of particles",
+      "lesson_id": "P02-07",
+      "definition": "The root of the mean of v². In a gas it is √(3RT/M).",
+      "source_ids": [
+        "physics2-kinetic"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matter.phase",
+      "title": "Solid, liquid and gas",
+      "lesson_id": "P02-07",
+      "definition": "Three ways in which particles hold on to each other.",
+      "source_ids": [
+        "physics2-kinetic"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "matter.expansion",
+      "title": "Thermal expansion",
+      "lesson_id": "P02-07",
+      "definition": "Most materials need more room when their particles move more.",
+      "source_ids": [
+        "physics2-kinetic"
       ],
       "scientific_status": "draft"
     }
@@ -15505,6 +15657,216 @@
       "conditions": "Actuator with limits.",
       "source_ids": [
         "zak-mpc"
+      ]
+    },
+    {
+      "id": "edge.757",
+      "from": "derivative.linear-estimate",
+      "to": "taylor.polynomial",
+      "type": "prerequisite_for",
+      "reason": "The tangent is the Taylor polynomial of degree one.",
+      "conditions": "Smooth function.",
+      "source_ids": [
+        "calc2-taylor"
+      ]
+    },
+    {
+      "id": "edge.758",
+      "from": "series.convergence",
+      "to": "taylor.polynomial",
+      "type": "prerequisite_for",
+      "reason": "With all terms, the polynomial becomes a series. It must converge.",
+      "conditions": "Inside the range of convergence.",
+      "source_ids": [
+        "calc2-taylor"
+      ]
+    },
+    {
+      "id": "edge.759",
+      "from": "derivative.rules",
+      "to": "taylor.polynomial",
+      "type": "prerequisite_for",
+      "reason": "The terms need the higher derivatives.",
+      "conditions": "Function has these derivatives.",
+      "source_ids": [
+        "calc2-taylor"
+      ]
+    },
+    {
+      "id": "edge.760",
+      "from": "taylor.polynomial",
+      "to": "taylor.remainder",
+      "type": "prerequisite_for",
+      "reason": "The error is the rest of the series.",
+      "conditions": "Close to the point.",
+      "source_ids": [
+        "calc2-taylor"
+      ]
+    },
+    {
+      "id": "edge.761",
+      "from": "taylor.polynomial",
+      "to": "taylor.difference",
+      "type": "prerequisite_for",
+      "reason": "The formulas come from two expansions.",
+      "conditions": "Small step.",
+      "source_ids": [
+        "calc2-taylor"
+      ]
+    },
+    {
+      "id": "edge.762",
+      "from": "taylor.remainder",
+      "to": "taylor.order",
+      "type": "prerequisite_for",
+      "reason": "The first left-out power of h is the order.",
+      "conditions": "Small step.",
+      "source_ids": [
+        "calc2-taylor"
+      ]
+    },
+    {
+      "id": "edge.763",
+      "from": "derivative.average-rate",
+      "to": "taylor.difference",
+      "type": "relates_to",
+      "reason": "A difference formula is an average rate over a small step.",
+      "conditions": "Small step.",
+      "source_ids": [
+        "calc2-taylor"
+      ]
+    },
+    {
+      "id": "edge.764",
+      "from": "science.evidence",
+      "to": "science.evidence-strength",
+      "type": "prerequisite_for",
+      "reason": "Evidence can speak strongly or weakly for a claim.",
+      "conditions": "Claim and its opposite are named.",
+      "source_ids": [
+        "hofler-hill"
+      ]
+    },
+    {
+      "id": "edge.765",
+      "from": "science.falsifiability",
+      "to": "science.evidence-strength",
+      "type": "relates_to",
+      "reason": "A finding that both sides expect tests nothing.",
+      "conditions": "Claim can fail.",
+      "source_ids": [
+        "hofler-hill"
+      ]
+    },
+    {
+      "id": "edge.766",
+      "from": "science.model",
+      "to": "science.explanation",
+      "type": "distinguishes_from",
+      "reason": "A model can predict without saying why.",
+      "conditions": "Pattern without a cause.",
+      "source_ids": [
+        "sep-explanation"
+      ]
+    },
+    {
+      "id": "edge.767",
+      "from": "science.confounder",
+      "to": "science.random-assignment",
+      "type": "prerequisite_for",
+      "reason": "Chance cuts the link from the common cause to the treatment.",
+      "conditions": "Enough cases.",
+      "source_ids": [
+        "hofler-hill"
+      ]
+    },
+    {
+      "id": "edge.768",
+      "from": "science.random-assignment",
+      "to": "science.explanation",
+      "type": "relates_to",
+      "reason": "A test shows that something works; an explanation shows how.",
+      "conditions": "Both are needed.",
+      "source_ids": [
+        "hofler-hill",
+        "sep-explanation"
+      ]
+    },
+    {
+      "id": "edge.769",
+      "from": "science.inference",
+      "to": "science.confounder",
+      "type": "relates_to",
+      "reason": "A common cause leads to a wrong inference.",
+      "conditions": "Data without a test.",
+      "source_ids": [
+        "hofler-hill"
+      ]
+    },
+    {
+      "id": "edge.770",
+      "from": "energy.kinetic",
+      "to": "matter.kinetic-temperature",
+      "type": "prerequisite_for",
+      "reason": "Temperature measures the mean kinetic energy of particles.",
+      "conditions": "Gas; classical physics.",
+      "source_ids": [
+        "physics2-kinetic"
+      ]
+    },
+    {
+      "id": "edge.771",
+      "from": "matter.kinetic-temperature",
+      "to": "matter.typical-speed",
+      "type": "prerequisite_for",
+      "reason": "From the energy follows the speed.",
+      "conditions": "Same temperature.",
+      "source_ids": [
+        "physics2-kinetic"
+      ]
+    },
+    {
+      "id": "edge.772",
+      "from": "momentum.impulse",
+      "to": "matter.kinetic-temperature",
+      "type": "relates_to",
+      "reason": "Pressure is the sum of very many small impulses.",
+      "conditions": "Ideal gas.",
+      "source_ids": [
+        "physics2-kinetic"
+      ]
+    },
+    {
+      "id": "edge.773",
+      "from": "matter.kinetic-temperature",
+      "to": "matter.phase",
+      "type": "prerequisite_for",
+      "reason": "The state depends on movement against attraction.",
+      "conditions": "Given pressure.",
+      "source_ids": [
+        "physics2-kinetic"
+      ]
+    },
+    {
+      "id": "edge.774",
+      "from": "matter.kinetic-temperature",
+      "to": "matter.expansion",
+      "type": "prerequisite_for",
+      "reason": "More movement needs more room in most solids.",
+      "conditions": "Usual materials.",
+      "source_ids": [
+        "physics2-kinetic"
+      ]
+    },
+    {
+      "id": "edge.775",
+      "from": "matter.kinetic-temperature",
+      "to": "thermo.ideal-gas",
+      "type": "relates_to",
+      "reason": "p·V = N·k·T follows from particles that hit the walls.",
+      "conditions": "Thin gas.",
+      "source_ids": [
+        "physics2-kinetic"
       ]
     }
   ]

@@ -1,0 +1,71 @@
+---
+minutes: 55
+goals:
+  - Solve exam questions with ratios of speeds and masses.
+  - Use degrees of freedom and mix gases.
+  - Combine expansion, stress and phase change.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Think in ratios
+
+Most exam questions need no constants. v goes with √(T/M). So write the ratio first.
+
+<Ask id="P02-07.q46" />
+
+**Example 1.** By how much must T grow so that v doubles? Four times. From 27 °C, this is 1200 K = **927 °C**, not 108 °C.
+
+### Three speeds
+
+| Name | Formula | Ratio |
+| --- | --- | --- |
+| most likely | √(2RT/M) | 1 |
+| mean | √(8RT/(πM)) | 1.128 |
+| rms | √(3RT/M) | 1.225 |
+
+For energy, use the rms speed. For hits on a wall and for flow through a hole, use the mean speed.
+
+<Diagram draw="swarm" args={{T:'300',M:'28',show:'1'}} caption="Nitrogen at 300 K. The peak is at 422 m/s, the mean at 476 m/s, the rms speed at 517 m/s." />
+
+### Pressure from hits
+
+A particle with the speed vₓ hits the same wall of a box again after 2L/vₓ. Each hit gives 2m·vₓ. So the force of one particle is m·vₓ²/L. Add all of them, and share the energy over three directions:
+
+<Math tex={String.raw`p=\tfrac13\,\rho\,\overline{v^2}`} display={true}/>
+
+<Ask id="P02-07.q47" />
+
+### Ways to store energy
+
+Each way to move or turn takes **½kT per particle** on average. A gas with f ways has
+
+<Math tex={String.raw`c_v=\frac f2R,\quad c_p=c_v+R,\quad \gamma=1+\frac2f`} display={true}/>
+
+| Gas | f | γ |
+| --- | --- | --- |
+| He, Ar | 3 | 1.67 |
+| N₂, O₂, air | 5 | 1.40 |
+| water vapour | about 6 | 1.33 |
+
+**Example 2.** 1 mol He at 300 K and 2 mol N₂ at 500 K are mixed in a stiff, insulated tank. Energy stays: T = (1.5 × 300 + 5 × 500)/(1.5 + 5) = **454 K**. The simple mean, 433 K, is wrong.
+
+### A random walk
+
+After N steps of the length λ in random directions, the distance from the start is about λ·√N. So the time for diffusion grows with the **square** of the distance. Ten times as far takes a hundred times as long. This is why parts are carburised for hours to get one millimetre deep.
+
+### Expansion with a twist
+
+- **Two metals:** the difference of the α counts. A gap of 0.5 mm between copper and steel of 1 m needs 0.5/(1000 × 5 × 10⁻⁶) = 100 K.
+- **A gap first:** a rail with a gap g feels no stress until α·L·ΔT = g. After this, σ = E·(α·ΔT − g/L).
+- **Liquid in a tank:** the tank grows, too. What runs out is (β − 3α)·V·ΔT.
+
+**Example 3.** A steel rail of 10 m has a gap of 3 mm and gets 40 K warmer. It wants to grow 12 × 10⁻⁶ × 10 000 × 40 = 4.8 mm. 1.8 mm is held back: σ = 200 000 × 1.8/10 000 = **36 MPa**.
+
+### Traps
+
+- °C in a ratio. Always use kelvin.
+- M in g/mol inside √(3RT/M). Put it in kg/mol.
+- Mean of the squares is not the square of the mean.
+- "The same temperature" means the same **energy**, not the same speed.

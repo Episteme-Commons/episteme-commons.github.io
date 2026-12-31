@@ -1,0 +1,78 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+
+### Would I see it anyway?
+
+<Ask id="F00-05.q01" />
+
+Evidence is a finding that helps you to choose between "true" and "false". So there is one question before all others:
+
+**Would I see the same if the claim were false?**
+
+- Yes, just as likely: the finding is worth **nothing**.
+- Yes, but less likely: the finding is **weak**.
+- Hardly ever: the finding is **strong**.
+
+<Ask id="F00-05.q02" />
+
+### Rare things
+
+A good test can still be wrong most of the time, if it looks for something rare.
+
+<Explore id="F00-05" />
+
+There are so many good parts that even a few false alarms in a hundred bury the real ones.
+
+### Together is not because
+
+Two things change together. There are four possible reasons:
+
+| Picture | Example |
+| --- | --- |
+| A makes B | rain makes the road wet |
+| B makes A | a broken fan "goes with" heat, but the heat broke the fan |
+| C makes both | sun: ice cream and sunburn |
+| chance | with enough data, some curves always look alike |
+
+<Ask id="F00-05.q03" />
+
+<Diagram draw="cause" args={{kind:'common',x:'ice cream',y:'sunburn',z:'sun'}} caption="A common cause. The two things below move together, but there is no arrow between them." />
+
+### How to find a real cause
+
+The best way is to **do** something. Change only one thing, and compare it with a group where you change nothing: the **control group**.
+
+But who comes into which group?
+
+<Ask id="F00-05.q04" />
+
+Chance does not know the age, the owner or the weather. So the two groups are alike on average, even in things that you never thought of.
+
+<Diagram draw="cause" args={{kind:'both',x:'new oil',y:'heat',z:'old age',cut:'1'}} caption="Chance cuts the arrow from the age to the oil. If there is still a difference in heat, the oil made it." />
+
+Sometimes you can not test, for example with smoking. Then look for many signs. The cause comes first. More of the cause gives more of the effect. Many studies in different places agree. There is a way in which it can work. The doctor Austin Bradford Hill wrote down nine such points in 1965.
+
+### What is an explanation?
+
+<Ask id="F00-05.q05" />
+
+- **Prediction:** the tide will be high at 14:10. A table is enough.
+- **Explanation:** the moon pulls the near side of the sea more than the earth, and the earth more than the far side. So there are two hills of water.
+
+An explanation has a **direction**. From the shadow, you can calculate the height of a pole. But the shadow does not make the pole high.
+
+Beware of empty words: "It broke because it was fragile" says nothing new.
+
+### Worked engineering example
+
+Pumps from supplier B fail more often than pumps from supplier A: 12% against 6%. Shall we stop buying B?
+
+1. **Would I see this anyway?** With 50 pumps each, this is 6 against 3 failures. It could be chance.
+2. **More data:** 60 of 500 against 30 of 500. Chance alone is now hard to believe.
+3. **Common cause?** The workshop put B pumps mostly into the hot hall. Heat is bad for seals.
+4. **Compare in equal groups:** hot hall: A 15%, B 14%. Cold hall: A 4%, B 4%. The difference is gone.
+5. **Explanation:** heat makes the seals hard, they leak, and the bearing runs dry. Check: open five failed pumps and look at the seals.
+6. **Decision:** cool the hall, or buy better seals. The supplier is not the cause.
+
+For more, read [the Bradford Hill considerations](https://pmc.ncbi.nlm.nih.gov/articles/PMC1291382/) by Michael Höfler and [theories of scientific explanation](https://plato.stanford.edu/entries/scientific-explanation-20th/) by Lauren Ross.

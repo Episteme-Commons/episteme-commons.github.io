@@ -1,0 +1,70 @@
+---
+minutes: 45
+goals:
+  - Explain where the simple picture of particles fails.
+  - Use the tail of the speeds: rates, leaks and separation.
+  - Answer interview questions about heat and matter.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Energy per particle, not energy
+
+<Ask id="P02-07.q60" />
+
+This is why a spark from a grinder (over 1000 °C) does not burn your hand, but hot soup does.
+
+### The tail rules
+
+Many processes need a particle with at least the energy E: a chemical reaction, a jump of an atom in a metal, the escape from a liquid. Their share is about
+
+<Math tex={String.raw`e^{-E/(RT)}`} display={true}/>
+
+With E = 50 kJ/mol, ten degrees more (300 → 310 K) make it **1.9 times** as likely. The mean energy grows only by 3%. So a small change in the temperature makes a large change in creep, corrosion and curing.
+
+### Separate the inseparable
+
+Uranium-235 and uranium-238 behave the same in chemistry. But as UF₆ gas, their masses are 349 and 352. The light one is quicker by √(352/349) = 1.0043.
+
+<Ask id="P02-07.q61" />
+
+So a plant needs more than a thousand filters in a row. A centrifuge does better: its effect grows with the **difference** of the masses, not with their ratio.
+
+**Slow neutrons.** After many hits with a moderator at 293 K, neutrons get its temperature. Their most likely speed is √(2RT/M) = 2200 m/s. Tables for reactors use this speed.
+
+### When matter gets thin
+
+The Knudsen number Kn = λ/L compares the free path with the size of the thing.
+
+| Kn | What you use |
+| --- | --- |
+| below 0.01 | usual flow equations |
+| 0.01 to 0.1 | the same, but the gas slips at the wall |
+| 0.1 to 10 | in between, hard |
+| above 10 | single particles |
+
+It is large in vacuum chambers, at the edge of space, and in channels of a chip.
+
+**A surprise:** the viscosity of a gas does not depend on its pressure. Fewer particles carry the momentum, but each one carries it further. Only when λ reaches the size of the gap does the friction fall. This is how vacuum gauges work.
+
+### Where the simple picture ends
+
+- **Heat in steps.** A vibration takes energy only in packets h·f. If k·T is much smaller, the vibration stays asleep. So diamond holds only a quarter of 3R at room temperature, and near 0 K each heat capacity goes to zero.
+- **Electrons in a metal** carry current, but they hold hardly any heat. Quantum rules leave only few of them free to take energy.
+- **Real gases** pull on each other. So they cool a little when they expand freely, and they become liquid.
+
+### Why do things expand?
+
+<Diagram draw="plot" args={{f:'1/(x*x*x*x*x*x)/(x*x*x*x*x*x)*4-4/(x*x*x*x*x*x)',xmin:'0.9',xmax:'2.4',ymin:'-1.4',ymax:'1.6',xl:'distance',yl:'energy'}} caption="Energy of two atoms against their distance: a steep wall on the left, a soft slope on the right. With more energy, the mean moves to the right." />
+
+With a perfect spring, the valley would be the same on both sides, and nothing would expand. A deep and narrow valley means a strong bond: a high melting point, a high E **and** a small α. Tungsten and diamond show this.
+
+### Interview questions
+
+Answer aloud first.
+
+- **"What is temperature?"** What two bodies share when no more heat flows between them. In a gas, it is the mean energy of flight.
+- **"Why does a bicycle pump get hot?"** The piston gives speed to the particles that hit it. Friction is only a small part.
+- **"Why do you feel cold on metal, but not on wood, in the same room?"** Metal takes the heat of your hand away more quickly. The temperature is the same.
+- **"How would you find a tiny leak in a vacuum vessel?"** Spray helium outside and look for it inside with a mass spectrometer: small, quick, rare in air and not dangerous.

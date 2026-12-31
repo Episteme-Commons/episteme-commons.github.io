@@ -9,6 +9,7 @@ import {seamPlan,spotPlan,erodePlan,printPlan,sinePlan,roughPlan,wiresPlan,stock
 import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/lib/parts.mjs';
 import {loopPlan as circuitPlan,tankPlan,onoffPlan,springPlan} from '../src/lib/ctrl.mjs';
 import {statePlan,reachPlan,stepPlan,planCart} from '../src/lib/state.mjs';
+import {taylorPlan,gasPlan,groupPlan,causeLinks} from '../src/lib/deep.mjs';
 import {locusPlan,rootsOf,freqPlan,pidPlan} from '../src/lib/freq.mjs';
 import {planePlan,secondPlan,reducePlan} from '../src/lib/resp.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
@@ -538,4 +539,17 @@ test('state figures: poles, reach, steps and plans agree with other ways to calc
  // A plan of the cart against plain search over all pushes from a grid, and the limits over the whole way.
  {const p=planCart({N:3,r:2,umax:1,rho:.5,steps:12});let best=[1e9];const G=Array.from({length:41},(_,i)=>-1+i/20);for(const a of G)for(const b of G){const x2=a,x3=2*a+b,c=4+(x2-2)**2+(x3-2)**2+.5*(a*a+b*b);if(c<best[0])best=[c,a,b]}near(p.plans[0].u[0],best[1],.03);near(p.plans[0].u[1],best[2],.03);assert.ok(p.U.every(u=>Math.abs(u)<=1+1e-9))}
  assert.ok(planCart({N:2,r:40,rho:5}).over>.4&&planCart({N:12,r:40,rho:5}).over<.06);
+});
+test('more terms, rare cracks and hot crowd match other ways to calculate them',()=>{
+ const n=x=>Number(x.replace('−','-').split(/[ %]/)[0]);
+ for(const m of [1,5,9,13]){let t=3,s=3;for(let k=3;k<=m;k+=2){t*=-9/(k*(k-1));s+=t}assert.ok(Math.abs(n(rows('M03-10',m)['Polynomial at x = 3'])-s)<.0006)}
+ for(const f of [0,5,20]){const share=.009/(.009+.99*f/100);assert.ok(Math.abs(n(rows('F00-05',f)['Share of real alarms'])-100*share)<.06)}
+ for(const T of [100,300,1200])assert.ok(Math.abs(n(rows('P02-07',T)['Typical speed'])-Math.sqrt(3*1.380649e-23*T/(28/6.02214e26)))<1);
+});
+test('Taylor, particle and group figures agree with other ways to calculate them',()=>{
+ const near=(a,b,t=1e-3)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`);
+ for(const [of,x] of [['sin',1.2],['cos',1.2],['exp',1.2],['ln',.4],['root',.4],['inv',.4],['atan',.4]]){const p=taylorPlan({of,n:16,at:x});near(p.near,p.true,2e-5);const q=taylorPlan({of,n:2,at:1e-3});near(q.miss,0,1e-8)}
+ {const p=gasPlan({T:500,M:40});let s=0,v1=0,v2=0;const h=1;for(let v=.5;v<5000;v+=h){const w=p.share(v)*h;s+=w;v1+=w*v;v2+=w*v*v}near(s,1);near(v1,p.mean);near(Math.sqrt(v2),p.rms)}
+ {const p=groupPlan({g1:'81 87 / 234 270',g2:'192 263 / 55 80'});near(p.all[0],273/350);near(p.all[1],289/350);assert.ok(p.all[0]<p.all[1]&&p.parts.every(v=>v[0]>v[1]))}
+ assert.deepEqual(causeLinks('both',true),['zy','xy']);
 });

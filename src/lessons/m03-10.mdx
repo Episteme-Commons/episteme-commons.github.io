@@ -1,0 +1,78 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### One place is enough
+
+A calculator can only add and multiply. Still it knows sin, cos and eˣ. How?
+
+Stand on a hill in fog. You know the height at your feet and the slope. So you can guess the height one step further:
+
+<Ask id="M03-10.q01" />
+
+If you also know how the slope **bends**, the guess gets better. This is the idea of Brook Taylor (1715).
+
+<Math tex={String.raw`f(x)\approx f(0)+f'(0)\,x+\frac{f''(0)}{2!}x^2+\frac{f'''(0)}{3!}x^3+\dots`} display={true}/>
+
+For eˣ, all derivatives at 0 are 1. So eˣ ≈ 1 + x + x²/2 + x³/6 + …
+
+<Ask id="M03-10.q02" />
+
+**Why the 2! and 3!?** The polynomial must have the same derivatives as the curve.
+
+<Ask id="M03-10.q03" />
+
+Learn these four by heart:
+
+| Function | Near x = 0 |
+| --- | --- |
+| eˣ | 1 + x + x²/2 + x³/6 + … |
+| sin x | x − x³/6 + x⁵/120 − … |
+| cos x | 1 − x²/2 + x⁴/24 − … |
+| ln(1 + x) | x − x²/2 + x³/3 − … |
+
+In sin and cos, x is in **radians**.
+
+### Watch it grow
+
+<Explore id="M03-10" />
+
+Each new term follows the curve for a bit longer. But far away from 0, each polynomial leaves the curve in the end.
+
+**Another place.** If you know the function at x = a, then write (x − a) in place of x:
+
+<Math tex={String.raw`f(x)\approx f(a)+f'(a)(x-a)+\frac{f''(a)}{2}(x-a)^2`} display={true}/>
+
+### How large is the error?
+
+The quick answer: about as large as **the first term that you left out**.
+
+<Ask id="M03-10.q04" />
+
+This works if the terms get small quickly, so close to the known place.
+
+<Diagram draw="taylor" args={{of:'ln',n:'4',at:'1.5',show:'1'}} caption="ln(1 + x) with four terms. Up to 1 the polynomial follows. After 1, more terms do not help any more." />
+
+### Slopes from a table
+
+Often you have no formula, only values from a sensor. Then turn the idea around: use values to find a slope.
+
+<Ask id="M03-10.q05" />
+
+- **One side:** (f(x + h) − f(x))/h. The error falls with h.
+- **Both sides:** (f(x + h) − f(x − h))/(2h). The error falls with h². Half the step gives only a quarter of the error.
+
+But do not take h too small. A computer keeps about 16 digits. If two values are nearly equal, their difference has only a few good digits left.
+
+### Worked engineering example
+
+A pendulum has the angle 0.5 rad (29°). Its equation has sin θ. Most books use sin θ ≈ θ. Is this good enough?
+
+1. **First term:** sin 0.5 ≈ 0.5.
+2. **Left out:** 0.5³/6 = 0.0208. So the error is about 4%.
+3. **With this term:** 0.5 − 0.0208 = **0.4792**. The next term is 0.5⁵/120 = 0.0003.
+4. **Exact:** 0.4794. Both guesses of the error were right.
+5. **Decision:** for a clock with 5°, θ alone is fine (0.1%). For 29°, take the second term.
+
+For more, read [Taylor and Maclaurin series](https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series) in OpenStax Calculus Volume 2.

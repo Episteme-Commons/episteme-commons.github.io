@@ -1,0 +1,72 @@
+---
+minutes: 45
+goals:
+  - Judge numbers that depend on a model.
+  - Defend a causal claim without a full test.
+  - Discuss what an explanation is, in an interview.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Who tests the tester?
+
+<Ask id="F00-05.q61" />
+
+Before you judge a result, ask five things:
+
+1. How were the cases chosen?
+2. How many things were tried?
+3. Were the rules fixed **before** the data were seen?
+4. What happens in the group without the treatment?
+5. Who would lose if the result were wrong?
+
+### When the model is the weak point
+
+A safety report says: 10⁻⁶ failures per hour. But you are only 99% sure that the model behind it is right. If it is wrong, the rate may be 10⁻³. Then you expect
+
+0.99 × 10⁻⁶ + 0.01 × 10⁻³ ≈ **1.1 × 10⁻⁵**,
+
+eleven times more. The doubt about the model rules, not the number in it. This is why nuclear plants use several systems of **different** kinds. A common cause, such as a flood, can stop five equal pumps at once.
+
+### How sure can you get without a test?
+
+You may not make people smoke by chance. Still, we know that smoking causes cancer. Why? Each other way out was closed:
+
+- the smoking comes years before,
+- more cigarettes give more risk,
+- the risk falls after stopping,
+- the link is the same in many countries, for men and women,
+- a hidden common cause would have to be about as strong as the link itself, and nobody found one,
+- substances in the smoke damage cells in the laboratory.
+
+No single point is a proof. Together, they leave no other story.
+
+<Diagram draw="cause" args={{kind:'both',x:'smoking',y:'cancer',z:'genes?'}} caption="The other story of the 1950s: a gene that makes people smoke and also gives cancer. It would have to be extremely strong." />
+
+### Is there such a thing as a cause?
+
+<Ask id="F00-05.q62" />
+
+Three answers from philosophy:
+
+- **Hume:** we see only that B follows A again and again. The "must" is in our head.
+- **Lewis:** A is a cause of B if B had not happened without A.
+- **Woodward:** A is a cause of B if you could change B by changing A. Causes are handles.
+
+Each one has hard cases. If two shooters hit at the same time, the victim dies also without the first one. So was the first shot no cause?
+
+### What do you want from an explanation?
+
+"Why did the bridge fall?" The wind, the missing calculation and the savings can all be right. An explanation answers a **contrast**: why this bridge and not the one beside it? Why today and not last year? Ask for the contrast first. Then you know which cause to look for.
+
+A deep explanation also **unites**: Newton's law explains apples, tides and the moon with the same few words.
+
+### Interview questions
+
+Answer aloud first.
+
+- **"How do you tell a correlation from a cause?"** Change one thing by chance and compare. If this is not possible: time order, dose, equal groups, a mechanism, and a search for a common cause.
+- **"Your experiment contradicts the theory. What now?"** Repeat it, check the sensor and the assumptions, and look for a test in which both differ most. Only then doubt the theory.
+- **"Is a neural network an explanation?"** It predicts. It explains only as far as one can say what would change if an input were set by hand.
+- **"Tell me about a time when you were wrong."** Say what you believed, which finding changed your mind, and what you do differently now.

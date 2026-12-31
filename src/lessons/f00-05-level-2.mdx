@@ -1,0 +1,75 @@
+---
+minutes: 50
+goals:
+  - Calculate how much a finding changes your belief.
+  - Compare cases inside equal groups.
+  - Test one explanation against another one.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Count, then judge
+
+A test finds 90% of all cracks and gives 5% false alarms. It beeps. "So it is a crack with 90%"? No. You must know how common cracks are.
+
+Take 1000 welds, and count:
+
+| | crack (20) | good (980) |
+| --- | --- | --- |
+| alarm | 18 | 49 |
+| silent | 2 | 931 |
+
+There are 67 alarms, and 18 of them are real: **27%**.
+
+<Ask id="F00-05.q31" />
+
+### Odds make it quick
+
+Write your belief as **odds**: 1 : 4 means one case for it, four against it. Then
+
+<Math tex={String.raw`\text{odds after}=\text{odds before}\times\frac{P(\text{finding}\mid\text{true})}{P(\text{finding}\mid\text{false})}`} display={true}/>
+
+The fraction is the **strength of the evidence**. Around 1 it is worthless. 10 is strong.
+
+**Example 1.** Cracks 2%: odds 2 : 98. Strength: 0.9/0.05 = 18. After the beep: 36 : 98. This is 36/134 = **27%**. The same as above.
+
+### Three ways to fool yourself
+
+- **Regression to the mean.** You pick the worst machine, repair something, and it gets better. A part of its bad day was only bad luck. It would have got better anyway.
+- **Missing reports.** Good results are told, bad ones stay in the drawer.
+- **Survivors.** You see only what is left. In the Second World War, planes came home with holes in the wings. Abraham Wald said: put the armour where there are **no** holes. Planes that were hit there did not come home.
+
+### Chance chooses the groups
+
+With two groups made by chance, the difference of the two shares is the effect.
+
+<Ask id="F00-05.q32" />
+
+**Example 2.** 50 pumps with the new seal: 4 leak. 50 with the old one: 14 leak. Effect: 28% − 8% = **20 percentage points**. Is this chance? The scatter of such a difference is about √(0.28 × 0.72/50 + 0.08 × 0.92/50) = 7.4 points. The effect is 2.7 times as large, so chance alone is unlikely.
+
+### No test possible? Compare equals
+
+In 1986, a study compared two treatments of kidney stones, A and B.
+
+<Diagram draw="groups" args={{g1:'81 87 / 234 270',g2:'192 263 / 55 80',n1:'small stones',n2:'large stones',a:'A',b:'B',show:'1'}} caption="A is better for small stones and for large stones. But in the sum, B looks better: 83% against 78%." />
+
+Why? Doctors gave A mostly to people with large stones, and these are hard to treat. The size is a **common cause**: it steers the choice and the result. This turn is called **Simpson's paradox**. So compare inside equal groups.
+
+But do not compare inside groups made by a common **effect**. If you look only at people in a hospital, two illnesses can seem to be linked, just because each one brings people there.
+
+### Explain step by step
+
+<Ask id="F00-05.q33" />
+
+A mechanism is a chain in which you can check each link. If two explanations fit, look for a finding that they do **not** share.
+
+### Worked example: does the course help?
+
+After a safety course, accidents in the 10 worst teams fell from 60 to 40 per year. The other 90 teams went from 180 to 180.
+
+1. **First look:** −33%. Great?
+2. **Would I see it anyway?** The 10 worst teams were chosen after a bad year. Luck does not repeat.
+3. **Look at old data:** in years without a course, the 10 worst teams fell on average from 60 to 45.
+4. **Effect of the course:** about 5 accidents, not 20.
+5. **Better plan:** take the 20 worst teams, and let chance choose 10 of them for the course.
