@@ -1,5 +1,5 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Use Merchant’s circle for all forces and stresses.
   - Split the cutting power into shear and friction.
@@ -60,6 +60,22 @@ The fastest production always needs a **higher** speed than the cheapest one. A 
 ### The full Taylor equation
 
 V·T<sup>n</sup>·f<sup>a</sup>·d<sup>b</sup> = C, with exponents n < a and b < a in most tests. Solve it for T: the speed has the largest effect, then the feed, then the depth. So to remove more metal: first deeper, then more feed, and speed last.
+
+### Machines that read a program
+
+A CNC machine reads lines like `N20 G01 X60 Y80 F200`.
+
+| Code | Meaning |
+| --- | --- |
+| G00 | fast move without cutting |
+| G01 | straight cut with feed F |
+| G02 / G03 | arc with / against the clock |
+| G90 / G91 | places from the origin / from the last point |
+| M03 / M05 | spindle on / off |
+
+F is the speed along the path. **Smallest step** = pitch of the screw / motor steps for one turn of the screw. **Example.** 5 mm and 500 steps: **10 µm**.
+
+**Holding the part.** A free body has six ways to move. The **3-2-1 rule** stops them with six pins: three below, two at the side, one at the end. A **fixture** only holds the part. A **jig** also guides the tool, as a drill bush does.
 
 ### Exam traps
 

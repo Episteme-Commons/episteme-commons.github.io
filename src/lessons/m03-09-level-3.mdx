@@ -1,5 +1,5 @@
 ---
-minutes: 50
+minutes: 60
 goals:
   - Use damping ratio, envelope and log decrement.
   - Find amplitude and phase of a driven system.
@@ -44,6 +44,18 @@ Slow drive: in step. At resonance: 90° late. Fast drive: 180° late.
 y⁗ − 16y = 0: r = ±2, ±2i. Beam vibrations have this form.
 
 Order 3, r³ + a₂r² + a₁r + a₀: stable if all are positive and a₂·a₁ > a₀ (Routh).
+
+### Powers of x in front (Euler–Cauchy)
+
+x²·y″ + p·x·y′ + q·y = 0. Try y = x<sup>m</sup>:
+
+<Math tex={String.raw`m(m-1)+p\,m+q=0`} display={true}/>
+
+- Two real roots: y = A·x<sup>m₁</sup> + B·x<sup>m₂</sup>.
+- One root twice: y = (A + B·ln x)·x<sup>m</sup>.
+- Roots a ± i·b: y = x<sup>a</sup>·(A·cos(b·ln x) + B·sin(b·ln x)).
+
+With x = e<sup>t</sup>, it becomes an equation with constant numbers. **Example.** x²y″ + x·y′ − 4y = 0: m² = 4, so y = A·x² + B/x². This type gives the stress in thick pipes and turning discs.
 
 ### GATE habits
 

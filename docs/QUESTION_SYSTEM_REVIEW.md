@@ -25,6 +25,8 @@ A topic is taught in up to four levels: 1 Foundations, 2 Core, 3 GATE and BARC, 
 - **Drawings:** a question can name a drawing from `src/lib/diagrams.mjs`. The labels take the numbers of the question.
 - Topics without levels work as before.
 
+The coverage against the BARC test is in [BARC_COVERAGE_REVIEW.md](BARC_COVERAGE_REVIEW.md).
+
 Compared by the author with these questions of the official papers: 2022 ME-2 Q18, Q50 and Q53; 2023 Q26; 2024 Q56 and Q57; 2025 Q22 and Q43; 2026 Q34, Q51 and Q52. No question is copied. The comparison looked at the number of steps, the ideas that must be joined, and the theory that is assumed. Nobody has measured the difficulty with learners. GATE gives about 2.8 minutes for a question on average. The exam here keeps the 72 seconds of the BARC exam.
 
 ## What was checked

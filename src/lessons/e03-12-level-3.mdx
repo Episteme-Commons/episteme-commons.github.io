@@ -1,5 +1,5 @@
 ---
-minutes: 85
+minutes: 95
 goals:
   - Calculate density, slip stress and phase shares.
   - Match each heat treatment to its cooling and its result.
@@ -93,6 +93,16 @@ Corrosion is a battery. It needs a less noble metal, a more noble one, contact b
 | Vessel | low-alloy steel with a stainless layer inside | tough in thick walls, layer against corrosion |
 | Control rods | boron carbide, cadmium alloys, hafnium | absorb neutrons strongly |
 | Moderator | light water, heavy water, graphite | light atoms slow neutrons down |
+
+### Names for planes in a crystal
+
+**Miller indices:** write where the plane cuts the axes, in cell edges. Take the inverse. Make whole numbers. Cuts at 1, 1, ∞ give (1 1 0).
+
+In a cubic cell with edge a, equal planes are this far apart:
+
+<Math tex={String.raw`d=\frac{a}{\sqrt{h^2+k^2+l^2}}`} display={true}/>
+
+**Example.** Iron, a = 0.287 nm, (1 1 0): d = 0.287/1.414 = **0.203 nm**. With Bragg's law, 2d·sin θ = λ, X-rays measure it.
 
 ### Traps that cost marks
 

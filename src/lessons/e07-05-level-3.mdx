@@ -1,5 +1,5 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Balance in two planes with moments.
   - Find what is left in engines with several cylinders.
@@ -54,6 +54,30 @@ For a punch: energy of the stroke minus what the motor gives in the same time.
 <Math tex={String.raw`\sigma=\rho v^2`} display={true}/>
 
 A thin rim only feels its speed v, not its thickness.
+
+### Governors
+
+A flywheel smooths the speed **within** one cycle. A governor holds the mean speed when the **load** changes: it moves the fuel or steam valve.
+
+- **Watt:** h = g/ω². At high speed, h hardly changes.
+- **Porter** (sleeve of mass M, equal arms): h = (m + M)/m · g/ω².
+- **Hartnell:** a spring does the work of the weight.
+
+<Diagram draw="plot" args={{f:'895000/(x*x) / 6*895000/(x*x)',names:'Watt / Porter with M = 5m',xmin:'60',xmax:'240',ymax:'300',xl:'speed in rpm',yl:'height in mm'}} />
+
+**Sensitive** means that a small change of speed moves the sleeve far. **Isochronous** means one speed for all places. Then it hunts.
+
+### Gyroscopes
+
+A turning rotor fights a turn of its axis:
+
+<Math tex={String.raw`M=J\,\omega\,\Omega`} display={true}/>
+
+ω is the spin, Ω the turn of the axis, both in rad/s. M stands at right angles to both.
+
+**Example.** J = 100 kg·m², 3000 rpm, Ω = 0.1 rad/s: M = 100 × 314 × 0.1 = **3.1 kN·m**.
+
+For the direction, draw the spin arrow with the right hand. The rotor needs a moment along the **change** of this arrow. The ship or car feels the opposite one.
 
 ### Exam traps
 

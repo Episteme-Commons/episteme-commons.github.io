@@ -1,5 +1,5 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Find the start of a neck and the tensile strength.
   - Find limits, torque and power in rolling, drawing and extrusion.
@@ -75,6 +75,18 @@ Large x means much springback: strong metal, small E, thin sheet, wide radius.
 The first step may reach a ratio of 1.8 to 2 (reduction 45 to 50%). Then the wall is hard: 25%, 20%, … Soften the metal between them if needed.
 
 Can you leave out the blank holder? A usual rule: yes, if D − d is below about 18 to 20·t.
+
+### Parts from powder
+
+Make powder, mix, press, sinter. **Sintering** heats the part below its melting point. The grains grow together, and the pores get smaller.
+
+The mass stays the same, so the lengths shrink by s:
+
+<Math tex={String.raw`(1-s)^3=\frac{\rho_{green}}{\rho_{sintered}}`} display={true}/>
+
+**Example.** From 6.4 to 7.2 g/cm³: 1 − s = 0.8889<sup>1/3</sup> = 0.9615, so s = **3.8%**.
+
+Good for hard metals, tungsten, bearings with oil in their pores, and small gears without waste. Bad for long, thin parts: friction at the die wall leaves the middle or the far end less dense.
 
 ### Exam traps
 
