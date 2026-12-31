@@ -1,5 +1,5 @@
 ---
-minutes: 85
+minutes: 95
 goals:
   - Use the rope law for belts and band brakes.
   - Solve wedges and screws with the friction angle.
@@ -7,6 +7,7 @@ goals:
   - See the traps in exam questions on friction.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -23,6 +24,8 @@ Look at a small piece of the rope over the angle dθ. The pulls at its two ends 
 **Each piece adds a share of the pull that is already there.** That is why the growth is exponential. θ is in radians: half a turn is π, one turn is 2π. T₁ is always the **larger** pull. It is on the side to which the rope wants to slip.
 
 **Example 1.** μ = 0.3 and three full turns: exp(0.3 × 6π) = exp(5.65) = **286**. A hand with 100 N holds 28.6 kN.
+
+<Lab id="rub-belt" />
 
 <Ask id="E03-03.q44" />
 
@@ -69,6 +72,8 @@ Unroll one turn of a thread. You get a slope with the height of the pitch p and 
 3. Lower: T = 540 × tan 3.80° = **36 N·m**.
 4. η = 0.053/0.174 = **30%**. The screw locks itself, but it wastes 70% of the work.
 
+<Lab id="rub-screw" />
+
 For a triangular thread, the slanted sides press harder. Use μ/cos(half the thread angle).
 
 ### Friction with moments
@@ -78,6 +83,8 @@ Many questions add a moment equation. The normal force then depends on the movem
 - **Car:** speeding up presses the rear wheels, braking the front wheels. Add the force m·a at the centre of mass, against the acceleration. Then take moments about one contact.
 - **Ladder:** the higher the person stands, the more friction is needed.
 - **Sleeve on a post:** a load far out tilts the sleeve. It presses at two places and jams. It locks if x > h/(2μ), for any load.
+
+<Lab id="rub-jam" />
 
 ### Traps that cost marks
 

@@ -1,5 +1,5 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Find the centroid of any area made of parts, also with holes.
   - Find the second moment of T, I and box sections.
@@ -7,6 +7,7 @@ goals:
   - Choose the better section for a beam or a post.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -35,6 +36,8 @@ Most real sections are made of rectangles, circles and triangles. One table solv
 
 You do not need to learn the last one. Split the trapezoid into two triangles. Their centroids lie at h/3 and 2h/3.
 
+<Lab id="shape-hole" />
+
 ### Take away or add up?
 
 A box and an I-section have two mirror lines. All rectangles share one centroid line. Then you can subtract directly, without d.
@@ -53,6 +56,8 @@ A box and an I-section have two mirror lines. All rectangles share one centroid 
 The flanges have 53% of the area and give 79% of I.
 
 <Ask id="E03-04.q33" />
+
+<Lab id="shape-flange" />
 
 ### Polar moment
 
@@ -83,5 +88,7 @@ For a rectangle with a fixed area, I = A·h²/12. So the height counts with its 
 1. Bar: π × 40⁴/64 = 126 × 10³ mm⁴.
 2. Tube: π × (60⁴ − 44.7⁴)/64 = 440 × 10³ mm⁴.
 3. The tube is **3.5 times** as stiff, with the same mass.
+
+<Lab id="shape-tube" />
 
 For more, read [Geometric Properties in Strength of Materials](https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Strength_of_Materials/08%3A_Geometric_Properties).

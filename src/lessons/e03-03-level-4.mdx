@@ -1,5 +1,5 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Explain where the friction law comes from.
   - Tell when the simple law fails.
@@ -7,6 +7,7 @@ goals:
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -24,6 +25,8 @@ Look closer. Real faces are rough. They touch only at the **tops of small peaks*
 **How large is it?** A steel block of 1 kN on steel with H = 2000 MPa touches on only 0.5 mm².
 
 <Ask id="E03-03.q58" />
+
+<Lab id="rub-touch" />
 
 Even if the peaks do not yield but only bend elastically, many peaks of different heights together give nearly the same law.
 
@@ -47,6 +50,8 @@ A door squeals and a violin sings for the same reason. Pull a block slowly with 
 
 This is **stick-slip**. A stiffer drive or a smaller difference between the coefficients makes the jumps shorter. In machine tools, oil with additives and roller guides avoid it.
 
+<Lab id="rub-jump" />
+
 ### Friction on a disc
 
 A clutch, a brake or the end of a shaft rubs at all radii. A ring at r with the pressure p gives dT = μ·p·2πr·dr·r. What is p?
@@ -55,6 +60,8 @@ A clutch, a brake or the end of a shaft rubs at all radii. A ring at r with the 
 - **Worn-in disc:** wear goes with p·v, and v with r. After some time the wear is even, so p·r is constant. For a ring, T = μW(R + r)/2. For a solid disc, T = ½μWR.
 
 Worn-in discs carry a little less, so designers use this smaller value.
+
+<Lab id="rub-clutch" />
 
 <Ask id="E03-03.q59" />
 

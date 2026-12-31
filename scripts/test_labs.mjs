@@ -70,6 +70,12 @@ test('the numbers of the labs agree with formulas by hand',()=>{
  {const f=labs['free-third'].facts({d:0});near(f.B,1.25*40);near(f.A,.375*40);near(f.MB,-10*16/8)}{const f=labs['free-meet'].facts({x:1.7,h:2.6});near(f.Ay/f.Ax,2.6*(4-1.7)/4/1.7)}
  near(labs['rest-lamp'].facts({a:30,b:45}).A,146.4,.1);near(labs['rest-lamp'].facts({a:30,b:45}).B,179.3,.1);near(labs['rest-arch'].facts({h:3}).H,30);near(labs['rest-lift'].facts({q:10}).F,5671,1);
  ['15','15','7.5','-25','30','-7.5','-12.5','10','-12.5'].forEach((v,i)=>near(labs['rest-section'].F[i],Number(v),1e-6));assert.ok(labs['rest-rock'].U({h:1.9},.02)>0&&labs['rest-rock'].U({h:2.1},.02)<0);assert.ok(labs['rest-pole'].U({P:19.9},.02)>0&&labs['rest-pole'].U({P:20.1},.02)<0);
+ // Friction: example values of the lessons, the best angle, and the peaks carry the same area on every face
+ near(labs['rub-climb'].facts({s:0,d:1.5}).h,4.77,.01);near(labs['rub-band'].facts({a:20,P:200}).f,-29,.1);near(labs['rub-band'].facts({a:20,P:0}).hi,288.5,.1);near(labs['rub-belt'].facts({t:3,m:.3}).k,285.7,.1);near(labs['rub-screw'].facts({p:6,m:.12}).eta,.3046,.0005);near(labs['rub-jump'].facts({u:60,k:1}).x,40);
+ near(labs['rub-slant'].P(Math.atan(.5)*180/Math.PI,.5),500*Math.sin(Math.atan(.5)),1e-6);{const k=labs['rub-clutch'];for(const d of [-.02,.02])assert.ok(k.facts({r:1/Math.sqrt(3)}).most>k.facts({r:1/Math.sqrt(3)+d}).most);near(k.facts({r:0}).even,2/3)}
+ // Areas: the sections of the lessons, and the L-profile added up from its two legs
+ near(labs['shape-glue'].facts({a:10,b:20}).y,11.18,.01);near(labs['shape-tube'].facts({D:60}).r,3.5);near(labs['shape-toy'].facts({h:50/Math.SQRT2}).z,0,1e-9);near(labs['shape-strip'].facts({x:1,m:2}).Y,.3);near(labs['shape-axis'].facts({d:30}).far+.72,4*.72);
+ {let A=0,x=0;const L=[[5,50,10,100],[55,5,90,10]];for(const [a,,b,h] of L){A+=b*h;x+=a*b*h}const c=x/A;let I=0,P=0;for(const [a,y,b,h] of L){I+=b*h**3/12+b*h*(y-c)**2;P+=b*h*(a-c)*(y-c)}for(const q of [0,45,135])near(labs['shape-turn'].I(q),(I-P*Math.sin(2*q*Math.PI/180))/1e6,.006)}
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));

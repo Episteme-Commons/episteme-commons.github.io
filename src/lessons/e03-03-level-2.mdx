@@ -1,5 +1,5 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Use the friction angle and the friction cone.
   - Solve blocks on slopes that you pull or push.
@@ -7,6 +7,7 @@ goals:
   - Find the friction that a ladder or a stack needs.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -26,6 +27,8 @@ Along the slope, the weight pulls with W sin θ. Friction can give μ W cos θ. 
 
 **Another picture.** Add the normal force and friction to one force. It leans from the normal line. It can lean by φ at most, in every direction. So all possible forces fill a cone, the **friction cone**. A body rests as long as the needed force stays inside the cone. This saves many equations.
 
+<Lab id="rub-cone" />
+
 ### Pull at a slant
 
 <Diagram draw="push" args={{P:'P',angle:'α',W:'W',mu:'μ'}} />
@@ -41,6 +44,8 @@ If you push down at a slant, both signs change. Then N grows, and the push must 
 <Ask id="E03-03.q33" />
 
 **Which angle is best?** P is smallest where cos α + μ sin α is largest. Its slope is zero at tan α = μ. So pull at the friction angle. On snow, pull almost level. On a rough floor, pull more upwards.
+
+<Lab id="rub-slant" />
 
 ### Up, down or at rest
 
@@ -58,6 +63,8 @@ On a slope with a pull P upwards along it, there are three cases:
 4. With a pull of 200 N, the block rests. Friction is 200 − 171 = 29 N, and it points **down** the slope.
 
 If tan θ is smaller than μ, the second value gets negative. Then the block stays without your help. It **locks itself**.
+
+<Lab id="rub-band" />
 
 ### Slide or tip?
 
@@ -81,6 +88,8 @@ On a slope, the body tips when its centre stands above the lower edge: tan θ = 
 2. Moments about the foot: H × 4 = 200 × 0.75, so H = 37.5 N.
 3. The floor gives N = 200 N and a friction of 37.5 N.
 4. Needed: μ = 37.5/200 = **0.19**.
+
+<Lab id="rub-climb" />
 
 For **stacks**, ask what speeds up each body. A box on a cart is moved by friction alone. Its largest acceleration is μg. If the cart gets faster than this, the box slips.
 
