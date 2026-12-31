@@ -1,0 +1,66 @@
+---
+minutes: 65
+goals:
+  - Calculate step times and filters.
+  - Derive a model in steps and test it.
+  - Find out what a plan can and can not do.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Exact models in steps
+
+For x′ = a·x + b·u with a held input:
+
+<Math tex={String.raw`x_{k+1}=e^{ah}\,x_k+\frac{e^{ah}-1}{a}\,b\,u_k`} display={true}/>
+
+**Example 1.** x′ = −x + u, h = 0.5 s: e<sup>−0.5</sup> = 0.607. So x(k+1) = 0.607·x(k) + **0.393**·u(k). Check at rest: 0.607 + 0.393 = 1.
+
+**Example 2.** A mass, x₁′ = x₂, x₂′ = u:
+
+<Math tex={String.raw`A_d=\begin{pmatrix}1&h\\0&1\end{pmatrix}\qquad B_d=\begin{pmatrix}h^2/2\\h\end{pmatrix}`} display={true}/>
+
+### The largest step
+
+**Example 3.** Tank x′ = u with u = 4·(goal − x). The factor is 1 − 4h. Border −1: **h = 0.5 s**. In continuous time, this loop is stable for each gain.
+
+<Ask id="C09-10.q47" />
+
+### Test two poles without solving
+
+z² + a₁z + a₀ is stable if
+
+- |a₀| &lt; 1, and
+- |a₁| &lt; 1 + a₀.
+
+**Example 4.** z² − 1.2z + 0.5: 0.5 &lt; 1 and 1.2 &lt; 1.5. **Stable.** For a pair of poles, the distance from zero is √a₀ = 0.71.
+
+### Dead-beat
+
+Put all poles at z = 0. Then the goal is reached in n steps, with n states. But the pushes are strong, and a wrong model spoils it.
+
+### Very long plans
+
+For x(k+1) = x + u and the cost x² + r·u² over a very long plan, the price of a state is p·x² with
+
+<Math tex={String.raw`p^2-p-r=0`} display={true}/>
+
+**Example 5.** r = 6: p = 3. The best push is −p/(p + r)·x = −x/3.
+
+<Ask id="C09-10.q48" />
+
+So without limits, MPC with a long plan is just a fixed feedback. **The limits make the difference.**
+
+### Too short a plan
+
+<Diagram draw="mpc" args={{N:'3',r:'40',rho:'5',steps:'30',at:'30'}} caption="A plan of 3 steps. The cart runs far over the goal, since it saw too late that it must brake." />
+
+<Diagram draw="mpc" args={{N:'12',r:'40',rho:'5',steps:'30',at:'30'}} caption="A plan of 12 steps. It brakes in time." />
+
+Two cures:
+
+- a plan that is longer than the time to stop,
+- a rule for its end: the last state must be a safe one.
+
+**Example 6.** x(k+1) = 2x + u with |u| ≤ 6. For x = 5: 4, then 2. For x = 7: 8, then 10. Beyond **x = 6**, no plan helps.

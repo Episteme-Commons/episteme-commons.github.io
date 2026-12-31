@@ -2,6 +2,7 @@
 // so the server can render the starting state and the browser can redraw it.
 import {below} from './questions.mjs';
 import {pidPlan} from './freq.mjs';
+import {statePlan} from './state.mjs';
 const num=(x,d=2)=>String(Number(x.toFixed(d))).replace('-','−');
 const line=(x1,y1,x2,y2,c='var(--line)',w=1,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
 const text=(x,y,t,anchor='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" ${extra}>${t}</text>`;
@@ -1081,6 +1082,18 @@ function addIntegral(g){
  return {svg,label:'The answer of a loop with a P part and an I part to a jump of the goal.',rows:[['P part','2'],['I part',num(g,1)],['Error at rest',num(left,2)],['Overshoot',num(over,0)+' %']],text:g===0?'P alone: one third of the way is missing for ever.':g<.3?'The I part removes the error, but it takes its time.':g<.9?'A good choice: the error is gone soon.':'Too much: the loop shoots over the goal and swings.'};
 }
 
+function stateSpiral(d){
+ const p=statePlan({A:`0 1 / -1 ${-d}`,x0:'1 0',tmax:15}),X=v=>230+v*150,Y=v=>112-v*88,late=Math.hypot(...p.end);
+ const svg=line(60,112,420,112,'var(--ink)',2)+line(230,206,230,18,'var(--ink)',2)+`<path d="${path(p.P.map(q=>[X(q[0]),Y(q[1])]))}" fill="none" stroke="var(--warm)" stroke-width="4"/><circle cx="${X(1)}" cy="112" r="7" fill="var(--accent)"/>`+text(424,104,'place','end')+text(238,20,'speed','start')+text(X(1)+10,130,'start','start');
+ return {svg,label:'The state of a mass on a spring as a curve in the plane of place and speed.',rows:[['Friction',num(d,1)],['Distance from rest after 15 s',num(late,2)]],text:d===0?'No friction: the state goes around for ever.':d<1.9?'With friction, the curve is a spiral into rest.':d<=2.1?'Just no swing: the shortest way to rest.':'Much friction: straight and slow into rest.'};
+}
+
+function slowComputer(h){
+ const f=1-2*h,X=t=>56+t*48,Y=v=>112+Math.max(-1.05,Math.min(1.05,1-v))*78,P=[];let x=0;for(let t=0;t<8-1e-9;t+=h){const v=2*(1-x);P.push([t,x]);const e=Math.min(8,t+h);P.push([e,x+v*(e-t)]);x+=v*h}
+ const seen=P.filter(q=>Math.abs(q[1]-1)<=1.02),svg=line(56,206,440,206,'var(--ink)',3)+line(56,20,56,206,'var(--ink)',3)+line(56,Y(1),440,Y(1),'var(--accent)',2,'stroke-dasharray="8 5"')+`<path d="${path(seen.map(q=>[X(q[0]),Y(q[1])]))}" fill="none" stroke="var(--warm)" stroke-width="5"/>`+P.filter((q,i)=>i%2===0&&Math.abs(q[1]-1)<=1.02).map(q=>`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="6" fill="var(--accent)"/>`).join('')+text(48,Y(1)+5,'goal','end')+text(440,230,'time: 8 s','end');
+ return {svg,label:'A tank level with a controller that looks only at the dots.',rows:[['Step time h',num(h,1)+' s'],['Error after each step, times',num(f,1)]],text:h<.45?'The level creeps to the goal without a swing.':h<=.55?'One step, and it is there.':h<.95?'It shoots over in each step, but it gets calmer.':h<=1.05?'It jumps to and fro for ever.':'Each jump is larger than the one before. The loop is not stable.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1196,6 +1209,8 @@ export const figures={
  'C09-05':{title:'Turn the damper',control:'Damping ratio ζ',min:0,max:2,step:.1,start:.1,unit:'',draw:dampedStep},
  'C09-06':{title:'Turn up the gain',control:'Gain K',min:4,max:60,step:4,start:8,unit:'',draw:growingGain},
  'C09-07':{title:'Shake it slowly, then quickly',control:'Frequency',min:.1,max:10,step:.1,start:.2,unit:'rad/s',draw:shakenLag},
- 'C09-08':{title:'Add the I part',control:'I part',min:0,max:2,step:.1,start:0,unit:'',draw:addIntegral}
+ 'C09-08':{title:'Add the I part',control:'I part',min:0,max:2,step:.1,start:0,unit:'',draw:addIntegral},
+ 'C09-09':{title:'Add friction to a spring',control:'Friction',min:0,max:4,step:.2,start:0,unit:'',draw:stateSpiral},
+ 'C09-10':{title:'Make the computer slower',control:'Step time h',min:.1,max:1.2,step:.1,start:.1,unit:'s',draw:slowComputer}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

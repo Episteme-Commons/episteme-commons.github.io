@@ -1,0 +1,62 @@
+---
+minutes: 60
+goals:
+  - Change between equation, matrices and transfer function.
+  - Find poles, time answers and the state at rest.
+  - Test two states for control and view, and place poles.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From the equation to the matrices
+
+1. Divide by the number in front of the highest change.
+2. Take x₁ = y, x₂ = y′, and so on.
+3. The last row of A holds the numbers of the equation, with a minus sign.
+
+**Example 1.** 2x″ + 6x′ + 10x = u gives x″ = −5x − 3x′ + 0.5u:
+
+<Math tex={String.raw`A=\begin{pmatrix}0&1\\-5&-3\end{pmatrix},\quad B=\begin{pmatrix}0\\0.5\end{pmatrix},\quad C=\begin{pmatrix}1&0\end{pmatrix}`} display={true}/>
+
+<Ask id="C09-09.q31" />
+
+### Back to the transfer function
+
+<Math tex={String.raw`G(s)=C\,(sI-A)^{-1}B`} display={true}/>
+
+For Example 1: G = 0.5/(s² + 3s + 5). The lower part is **det(sI − A)**. So the poles are the eigenvalues of A.
+
+For two states, there is a quick way: **s² − (sum of the diagonal)·s + det A = 0**.
+
+<Ask id="C09-09.q32" />
+
+If you choose other states z = T·x, the matrices change, but poles and G stay the same.
+
+### Movement and rest
+
+- With one state: x(t) = e<sup>at</sup>·x(0). With matrices: x(t) = e<sup>At</sup>·x(0).
+- At rest: 0 = A·x + B·u, so x = −A⁻¹·B·u.
+
+**Example 2.** x′ = −4x + 6u, y = 2x. At rest: x = 1.5u, so the gain is 3.
+
+<Diagram draw="phase" args={{A:'-1 0 / 0 -4',x0:'1 1',tmax:'4',show:'1'}} caption="Two poles, −1 and −4. The quick part (up and down) fades first. Then the state slides along the slow direction." />
+
+### The rank tests
+
+| Question | Matrix | Two states |
+| --- | --- | --- |
+| controllable? | (B, AB, …) | det(B, AB) ≠ 0 |
+| observable? | (C; CA; …) | det(C; CA) ≠ 0 |
+
+**Example 3.** A = (0 1; −3 −4), B = (0, 2). AB = (2, −8). The determinant is 0 × (−8) − 2 × 2 = **−4**: controllable.
+
+<Ask id="C09-09.q33" />
+
+If a part can't be reached but fades by itself, the system is called **stabilisable**. This is often enough.
+
+### Place the poles
+
+Feedback u = −k₁x₁ − k₂x₂ changes the last row of A.
+
+**Example 4.** A free mass: x₁′ = x₂, x₂′ = u. The loop has s² + k₂s + k₁. For two poles at −3: s² + 6s + 9. So **k₁ = 9, k₂ = 6**. This is a PD controller: place and speed.

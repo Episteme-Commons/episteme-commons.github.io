@@ -1809,6 +1809,22 @@
       "locator": "Chapter 10, PID control: three terms, tuning, windup",
       "url": "https://www.cds.caltech.edu/~murray/amwiki/PID_Control.html",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "chen-controllability",
+      "author": "Xu Chen",
+      "title": "Controllability and observability, ME547 linear systems, University of Washington",
+      "locator": "Slides: concepts, rank tests, degrees of controllability",
+      "url": "https://faculty.washington.edu/chx/teaching/me547/2_2_controllability_observability_slides.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "zak-mpc",
+      "author": "S. H. Zak",
+      "title": "Model-based predictive control, Purdue University",
+      "locator": "Sections 1 to 5: receding horizon, discrete models, limits",
+      "url": "https://engineering.purdue.edu/~zak/Second_ed/MPC_handout.pdf",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -6858,6 +6874,86 @@
       "definition": "The sum of the error grows while the actuator is at its limit.",
       "source_ids": [
         "murray-pid"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "state.state",
+      "title": "State of a system",
+      "lesson_id": "C09-09",
+      "definition": "The smallest set of numbers that is needed now to calculate the future.",
+      "source_ids": [
+        "chen-controllability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "state.model",
+      "title": "State-space model",
+      "lesson_id": "C09-09",
+      "definition": "First-order equations with matrices: x′ = A·x + B·u and y = C·x.",
+      "source_ids": [
+        "chen-controllability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "state.controllability",
+      "title": "Controllability",
+      "lesson_id": "C09-09",
+      "definition": "The input can bring the state from each point to each other point.",
+      "source_ids": [
+        "chen-controllability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "state.observability",
+      "title": "Observability",
+      "lesson_id": "C09-09",
+      "definition": "The state can be calculated from the output over some time.",
+      "source_ids": [
+        "chen-controllability"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "digital.sampling",
+      "title": "Sampling and holding",
+      "lesson_id": "C09-10",
+      "definition": "The sensor is read in steps, and the command is held between them.",
+      "source_ids": [
+        "zak-mpc"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "digital.step-model",
+      "title": "Model in steps",
+      "lesson_id": "C09-10",
+      "definition": "A rule that gives the next state from the state and the input now.",
+      "source_ids": [
+        "zak-mpc"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "digital.unit-circle",
+      "title": "Stability in steps",
+      "lesson_id": "C09-10",
+      "definition": "All poles must lie inside the circle with radius one.",
+      "source_ids": [
+        "zak-mpc"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "mpc.receding-horizon",
+      "title": "Model predictive control",
+      "lesson_id": "C09-10",
+      "definition": "Plan several steps ahead with a model and limits, use the first step, and plan again.",
+      "source_ids": [
+        "zak-mpc"
       ],
       "scientific_status": "draft"
     }
@@ -15277,6 +15373,138 @@
       "conditions": "Actuator with a limit.",
       "source_ids": [
         "murray-pid"
+      ]
+    },
+    {
+      "id": "edge.745",
+      "from": "ode.equation",
+      "to": "state.model",
+      "type": "prerequisite_for",
+      "reason": "An equation with high changes is split into several with first changes.",
+      "conditions": "Smooth model.",
+      "source_ids": [
+        "chen-controllability"
+      ]
+    },
+    {
+      "id": "edge.746",
+      "from": "state.state",
+      "to": "state.model",
+      "type": "prerequisite_for",
+      "reason": "The model says how the state changes.",
+      "conditions": "Fixed set of states.",
+      "source_ids": [
+        "chen-controllability"
+      ]
+    },
+    {
+      "id": "edge.747",
+      "from": "matrix.product",
+      "to": "state.model",
+      "type": "prerequisite_for",
+      "reason": "A·x and B·u are matrix products.",
+      "conditions": "Linear system.",
+      "source_ids": [
+        "chen-controllability"
+      ]
+    },
+    {
+      "id": "edge.748",
+      "from": "matrix.eigenvalue",
+      "to": "state.model",
+      "type": "relates_to",
+      "reason": "The eigenvalues of A are the poles.",
+      "conditions": "No hidden parts.",
+      "source_ids": [
+        "chen-controllability"
+      ]
+    },
+    {
+      "id": "edge.749",
+      "from": "transfer.function",
+      "to": "state.model",
+      "type": "relates_to",
+      "reason": "Both describe the same linear system; states also show the inside.",
+      "conditions": "Linear system.",
+      "source_ids": [
+        "chen-controllability"
+      ]
+    },
+    {
+      "id": "edge.750",
+      "from": "matrix.rank",
+      "to": "state.controllability",
+      "type": "prerequisite_for",
+      "reason": "The columns B, AB, … must have full rank.",
+      "conditions": "Linear system with fixed numbers.",
+      "source_ids": [
+        "chen-controllability"
+      ]
+    },
+    {
+      "id": "edge.751",
+      "from": "state.controllability",
+      "to": "state.observability",
+      "type": "distinguishes_from",
+      "reason": "One asks what the input reaches, the other what the output shows.",
+      "conditions": "Same model.",
+      "source_ids": [
+        "chen-controllability"
+      ]
+    },
+    {
+      "id": "edge.752",
+      "from": "state.model",
+      "to": "digital.step-model",
+      "type": "prerequisite_for",
+      "reason": "Over one step with a held input, the model becomes a rule.",
+      "conditions": "Input held between the steps.",
+      "source_ids": [
+        "zak-mpc"
+      ]
+    },
+    {
+      "id": "edge.753",
+      "from": "digital.sampling",
+      "to": "digital.step-model",
+      "type": "prerequisite_for",
+      "reason": "The rule goes from one sample to the next one.",
+      "conditions": "Fixed step time.",
+      "source_ids": [
+        "zak-mpc"
+      ]
+    },
+    {
+      "id": "edge.754",
+      "from": "stability.definition",
+      "to": "digital.unit-circle",
+      "type": "prerequisite_for",
+      "reason": "A pole p becomes e^(p·h): the left side becomes the inside of the circle.",
+      "conditions": "Fixed step time.",
+      "source_ids": [
+        "zak-mpc"
+      ]
+    },
+    {
+      "id": "edge.755",
+      "from": "digital.step-model",
+      "to": "mpc.receding-horizon",
+      "type": "prerequisite_for",
+      "reason": "The plan is calculated with the rule for the steps.",
+      "conditions": "Model is good enough.",
+      "source_ids": [
+        "zak-mpc"
+      ]
+    },
+    {
+      "id": "edge.756",
+      "from": "pid.windup",
+      "to": "mpc.receding-horizon",
+      "type": "relates_to",
+      "reason": "MPC knows the limits in its plan, PID needs an extra trick.",
+      "conditions": "Actuator with limits.",
+      "source_ids": [
+        "zak-mpc"
       ]
     }
   ]

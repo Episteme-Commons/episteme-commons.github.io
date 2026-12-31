@@ -1,0 +1,71 @@
+---
+minutes: 60
+goals:
+  - Choose a step time and a filter.
+  - Change a model into steps and test its poles.
+  - Calculate a small plan by hand.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### False frequencies
+
+With the rate f<sub>s</sub>, a quick signal f looks like |f − f<sub>s</sub>|, if f is near f<sub>s</sub>.
+
+**Example 1.** 90 Hz sampled with 100 Hz looks like **10 Hz**. No program can find out later that this was wrong.
+
+<Ask id="C09-10.q31" />
+
+So put a filter before the sampler. It must be strong at half of the rate.
+
+### What a step costs
+
+Holding acts like a delay of **h/2**. At the crossover ω<sub>c</sub>, it costs the phase ω<sub>c</sub>·h/2 (in rad).
+
+**Example 2.** h = 0.1 s and ω<sub>c</sub> = 2 rad/s: 0.1 rad = **5.7°**. This is fine.
+
+Rule: 10 to 30 steps within the rise time of the loop. Much shorter steps are bad, too: the D part becomes noisy, and small sums get lost.
+
+### From p to z
+
+A part e<sup>pt</sup> becomes (e<sup>ph</sup>)<sup>k</sup> in steps. So
+
+<Math tex={String.raw`z=e^{p\,h}`} display={true}/>
+
+| s-plane | z-plane |
+| --- | --- |
+| left side | inside the circle |
+| zero | 1 |
+| far to the left | near 0 |
+
+<Ask id="C09-10.q32" />
+
+<Diagram draw="zplane" args={{p:'0.8 0.3',steps:'16',show:'1'}} caption="Poles 0.8 ± 0.3j. Distance from zero: 0.85. In each step, this part gets smaller and turns by 21°." />
+
+### A loop in steps
+
+**Example 3.** Tank: x(k+1) = x(k) + 0.5·u(k), with u = K·(goal − x). In each step, the error is multiplied by 1 − 0.5K.
+
+- K = 2: factor 0. It is there in one step.
+- K = 3: factor −0.5. It jumps from side to side and fades.
+- K = 4: factor −1. This is the border.
+
+<Diagram draw="digital" args={{a:'1',b:'0.5',K:'3',r:'10',steps:'8',show:'1'}} caption="K = 3. The level is held between the steps." />
+
+### PI as a program
+
+In each step:
+
+1. error = goal − value
+2. sum = sum + error × h
+3. command = Kp × error + Ki × sum
+4. If the command is beyond a limit, use the limit and take back step 2.
+
+### A plan with one step
+
+**Example 4.** x(k+1) = x + u, x = 8, cost x(k+1)² + u². Set the change to zero: 2(8 + u) + 2u = 0, so **u = −4**.
+
+<Ask id="C09-10.q33" />
+
+A plan with 10 steps has 10 such unknowns. A computer solves it in the same way, but with limits.

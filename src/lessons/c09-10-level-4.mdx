@@ -1,0 +1,64 @@
+---
+minutes: 65
+goals:
+  - Know the traps of real-time control.
+  - Judge simple rules for the change into steps.
+  - Answer interview questions about digital control and MPC.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Time in a real computer
+
+- A step that is **sometimes late** is worse than a slower steady one. The formulas hold for one fixed step.
+- **Rounding:** a tiny error times a tiny step can be zero. Then the I part sleeps.
+- **Hidden swings:** if h = π/ω, the samples always hit the same phase. The system even loses its controllability. A slightly different step repairs it.
+
+<Ask id="C09-10.q61" />
+
+### Three simple rules for s
+
+| Rule | z for a pole p | Danger |
+| --- | --- | --- |
+| forward | 1 + ph | can run away, although p is stable |
+| backward | 1/(1 − ph) | looks calmer than it is |
+| Tustin | (1 + ph/2)/(1 − ph/2) | shifts frequencies |
+
+**Example 1.** p = −5, h = 0.5 s. Exact: 0.08. Forward: **−1.5**, not stable. Backward: 0.29. Tustin: −0.11.
+
+### What makes MPC safe
+
+1. **Actuator limits are hard.** They are physics.
+2. **Output limits are soft.** They may be broken at a high price. Otherwise there may be no plan at all.
+3. **The end of the plan** needs a price or a rule. Then the best cost falls from step to step, and the loop is stable.
+4. **A simple backup controller** takes over if the solver is late.
+
+<Ask id="C09-10.q62" />
+
+<Diagram draw="mpc" args={{N:'12',r:'40',rho:'5',steps:'30',at:'8'}} caption="After 8 steps. In each step, the plan is made again. So an error of the model is corrected." />
+
+### Where it is used
+
+| Use | Why MPC |
+| --- | --- |
+| refineries | many inputs, work close to limits |
+| buildings | the weather is known in advance |
+| drones and rockets | strict limits, quick solvers |
+| power plants | the price of energy changes |
+
+The money comes from the limit: if the scatter of a value is smaller, you can move its mean closer to the limit.
+
+### Learned models
+
+A network can learn the model from data. But the solver looks for the lowest cost, and it finds the places where the model is wrong in a nice way. So stay near the data, keep plans short, and use physics where you know it.
+
+### Interview questions
+
+Answer aloud first.
+
+1. *How do you choose the step time?* 10 to 30 steps in the rise time, and a look at the phase that it costs.
+2. *What is aliasing, and what helps?* Quick looks slow. A filter before the sampler.
+3. *What is the difference between LQR and MPC?* LQR: no limits, a fixed gain. MPC: limits, a new plan in each step.
+4. *Is MPC feedback?* Yes. It measures again before each plan.
+5. *When would you not use it?* A small loop that PI holds well, or no good model.

@@ -1,0 +1,75 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### A row of photos
+
+Nearly all controllers today are computers. A computer does not look all the time. It takes a photo, thinks, acts, and waits.
+
+<Ask id="C09-10.q01" />
+
+**Sampling** means: read the sensor every h seconds. Between two readings, the computer is blind.
+
+<Ask id="C09-10.q02" />
+
+**Holding** means: the actuator keeps the last command until the next one comes. So the push looks like a stair.
+
+**How often?** At least twice for each swing that you want to see. In practice, ten times or more. Quick noise must be filtered out **before** the sampling.
+
+### Life in steps
+
+There is no "change per second" any more. There is only a rule from one step to the next one:
+
+<Math tex={String.raw`x_{k+1}=a\,x_k+b\,u_k`} display={true}/>
+
+<Ask id="C09-10.q03" />
+
+Without an input, each step multiplies x by a.
+
+| a | What you see |
+| --- | --- |
+| 0.5 | it fades |
+| −0.5 | it changes sides and fades |
+| 1 | it stays |
+| 1.1 | it grows |
+
+So the good place for a pole is now **inside the circle with radius 1**.
+
+<Diagram draw="zplane" args={{p:'0.6 0.6',show:'1'}} caption="A pair of poles inside the circle. The row of values swings and fades." />
+
+### A slow computer swings
+
+A tank level x follows x′ = u, and the controller sends u = 2·(goal − x). If it acts all the time, this loop is always calm. Now let it act only every h seconds.
+
+<Explore id="C09-10" />
+
+Each step multiplies the error by 1 − 2h. For h above 1 s, this is below −1: the loop runs away.
+
+<Ask id="C09-10.q04" />
+
+### Look ahead
+
+<Ask id="C09-10.q05" />
+
+PID looks at the error of now and of the past. **Model predictive control** (MPC) looks ahead:
+
+1. Measure the state.
+2. Try many plans for the next N steps on a model. Keep only plans that respect the limits.
+3. Take the best plan, but use **only its first step**.
+4. Go back to 1.
+
+<Diagram draw="mpc" args={{N:'10',r:'40',rho:'5',steps:'30',at:'4'}} caption="A cart after 4 steps. The small dots show the plan: push on, then brake. Below, the push stays within its limits." />
+
+What is a good plan? The one with the lowest **cost**, for example error² + price × push². With the price, you say how much you care about soft pushes.
+
+### Worked engineering example
+
+A tank level must rise by 40 cm. In each step of 10 s, the pump adds u cm, at most 10 cm.
+
+1. **P controller** with K = 0.5: commands 20, then less. The pump can give only 10. So the level goes 10, 20, 30, 35, 37.5 … It creeps at the end.
+2. **K = 1:** 10, 20, 30, **40**. It is there after 4 steps.
+3. **K = 2.2:** 10, 20, 30, 40 as well, if all is exact. But a small error is multiplied by 1 − 2.2 = −1.2 in each step. It **swings up**.
+4. **MPC** plans 10, 10, 10, 10 at once, since it knows the limit. If the pump may change only slowly, it also plans the soft end.
+
+For more, read [the notes on model-based predictive control](https://engineering.purdue.edu/~zak/Second_ed/MPC_handout.pdf) by Stanislaw Żak, Purdue University.
