@@ -53,6 +53,9 @@ test('the numbers of the labs agree with formulas by hand',()=>{
  const tank=labs['mohr-weld'];near(tank.at({q:35,t:0}).s,83.55,.01);near(Math.abs(tank.at({q:35,t:0}).t),23.49,.01);near(tank.at({q:90,t:0}).s,50);
  const [ga,gb,gc]=labs['mohr-gauges'].read(12);near((ga+gc)/2,200);near(Math.hypot((ga-gc)/2,gb-200),400);near(labs['mohr-crack'].facts({a:10,s:150,K:100}).limit,141.5,.1);near(labs['mohr-crack'].facts({a:10,s:150,K:30}).limit,12.73,.01);
  const slow=labs['mohr-grow'].facts({r:80,a:1}),fast=labs['mohr-grow'].facts({r:160,a:1});near(slow.end,4*fast.end,.01);assert.ok(slow.N/fast.N>8&&slow.N/fast.N<9.5);near(labs['mohr-life'].life({k:0,s:540}),3);near(labs['mohr-life'].life({k:0,s:200.0001}),6,.001);
+ // Example values of the lesson on stretched bars
+ near(labs['rod-drop'].facts({h:50,L:1.5}).f,116.5,.1);const hot=labs['rod-bolt'].facts({T:80,A:600});near(hot.s,56);near(hot.b,-28);near(labs['rod-fan'].facts({q:60}).V,48);const end=labs['rod-limit'];near(end.facts({x:5,off:false}).P,60);near(end.facts({x:5,off:true}).V,-18);near(end.facts({x:5,off:true}).O,18);
+ near(labs['rod-heat'].facts({T:60,g:.8}).s,64);near(labs['rod-steps'].facts({a:-50,b:20}).end,-.25+20/60,.001);near(labs['rod-pillar'].at({b:Math.exp(.5)},40),2);near(labs['rod-pillar'].at({b:1},40),3);near(labs['rod-clamp'].facts({P:20,F:40}).b,45);near(labs['rod-walls'].facts({x:.3,g:0}).B,18);
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));
