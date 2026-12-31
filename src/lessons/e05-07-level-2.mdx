@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Find the groups of a problem with the Pi theorem.
   - Say what Re, Fr, We, Ma and Euler number compare.
   - Scale speeds and forces from a model.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -26,6 +27,10 @@ This one curve holds for each smooth sphere in each fluid.
 3. There are n − k groups.
 4. Choose 3 repeating quantities, usually ρ, V, d.
 5. Join each other quantity with them so that all units cancel.
+
+Do step 5 for the viscosity:
+
+<Lab id="dim-unit" />
 
 **Example 1.** Drag F depends on V, d, ρ, μ. n = 5, so 2 groups. F has kg·m/s², and ρV²d² has the same. So F/(ρV²d²). And μ/(ρVd), which is 1/Re. Result: **F/(ρV²d²) = f(Re)**.
 
@@ -49,6 +54,10 @@ The model must have the same shape, and the important group must be equal. Then 
 
 **Under water, in air, in pipes:** same Re. The small model needs a higher speed.
 **With waves:** same Fr. V<sub>model</sub> = V/√scale. The small model is slower.
+
+Compare the waves of a ship and its model:
+
+<Lab id="dim-ship" />
 
 **Example 2.** A ship with 8 m/s, scale 1:16. V = 8/4 = **2 m/s**.
 

@@ -1,10 +1,11 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Calculate friction losses with the friction factor.
   - Add the losses of fittings.
   - Join pipes in series and side by side.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -25,6 +26,10 @@ This is the Moody chart. Typical values lie between 0.01 and 0.05.
 
 With a fixed flow: h ~ f·L·Q²/d⁵. The diameter counts with its fifth power.
 
+Make a piece of the pipe narrow:
+
+<Lab id="pip-chain" />
+
 ### Bends, valves, inlets
 
 <Math tex={String.raw`h=K\,\frac{V^2}{2g}`} display={true}/>
@@ -40,6 +45,10 @@ With a fixed flow: h ~ f·L·Q²/d⁵. The diameter counts with its fifth power.
 
 **Sudden widening:** h = (V₁ − V₂)²/(2g). The outlet into a tank is the case V₂ = 0.
 
+Compare a step with a cone:
+
+<Lab id="pip-wide" />
+
 <Ask id="E05-09.q33" />
 
 **Example 2.** The same loss as a valve with K = 4 comes from L = K·d/f = 4 × 0.05/0.02 = **10 m** of pipe.
@@ -53,5 +62,9 @@ With a fixed flow: h ~ f·L·Q²/d⁵. The diameter counts with its fifth power.
 The pipe needs H = z + K·Q². The pump gives less head when more flows. They meet at one point.
 
 <Diagram draw="plot" args={{f:'37-0.02*x*x / 10+0.01*x*x',names:'pump / pipe',xmax:'60',ymax:'50',xl:'flow in l/s',yl:'head in m'}} />
+
+Move the point where they meet:
+
+<Lab id="pip-meet" />
 
 <Ask id="E05-09.q31" />

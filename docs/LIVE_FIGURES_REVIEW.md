@@ -57,6 +57,13 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E05-03 Motion of fluids | 12 | 96 |
 | E05-04 Balance of mass | 13 | 94 |
 | E05-05 Forces of a flow | 14 | 93 |
+| E05-06 Bernoulli and energy | 14 | 94 |
+| E05-07 Dimensional analysis and models | 12 | 94 |
+| E05-08 Laminar and turbulent flow | 13 | 97 |
+| E05-09 Losses in pipes | 14 | 96 |
+| E05-10 Boundary layers, drag and lift | 13 | 95 |
+| E05-11 Fast flow of gases | 12 | 91 |
+| E05-12 Pumps and turbines | 13 | 97 |
 
 ## Checks
 
@@ -67,4 +74,4 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 ## Limits
 
 - No expert has reviewed the figures or the questions.
-- The other 104 topics do not have live figures yet.
+- The other 97 topics do not have live figures yet.

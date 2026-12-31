@@ -1,10 +1,11 @@
 ---
-minutes: 50
+minutes: 60
 goals:
   - Explain how the layer is controlled in practice.
   - Estimate wind loads, dust and wing drag.
   - Link the layer to heat transfer.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -23,11 +24,19 @@ import Diagram from '../components/Diagram.astro';
 
 A longer tail lowers the pressure drag quickly. Friction then grows slowly. The best length is about 3 to 4 times the width.
 
+Find the best length:
+
+<Lab id="bod-tail" />
+
 <Ask id="E05-10.q58" />
 
 ### Estimates
 
 **Wind on a chimney.** 50 m × 3 m, 30 m/s, C<sub>D</sub> = 0.7: F = 0.7 × 540 × 150 = 57 kN. Moment at the foot: 57 × 25 = **1.4 MN·m**. Check also the vortices: f = 0.2·V/d = 2 Hz. Is this near a natural frequency?
+
+Let the wind blow against the chimney:
+
+<Lab id="bod-tower" />
 
 **Dust.** A grain of 1 µm needs hours to fall 2 m. So it must be caught by filters.
 

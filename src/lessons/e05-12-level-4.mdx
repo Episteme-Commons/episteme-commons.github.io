@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Explain limits of real wheels and stages.
   - Plan pumps for safety and changing demand.
   - Size storage plants and explain transients.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -24,11 +25,20 @@ import Diagram from '../components/Diagram.astro';
 <Ask id="E05-12.q57" />
 
 - **Coolant pumps** have a flywheel: they run on for a minute after a power failure.
+
+Let the pump run on after a power failure:
+
+<Lab id="rot-coast" />
+
 - **A small return line** keeps some flow when the valve is closed. If not, the water boils within minutes.
 - **Several pumps** serve a changing demand near their best point. One more than needed stands ready.
 - **Without a seal:** pumps with the motor in the liquid, or electromagnetic pumps for liquid metal.
 
 **Coming to a stop.** Slow closing: Δh = L·V/(g·t). Fast closing: Δp = ρ·c·V. A surge tank shortens L.
+
+Close the valve:
+
+<Lab id="rot-stroke" />
 
 ### Damage by bubbles
 
@@ -37,6 +47,10 @@ import Diagram from '../components/Diagram.astro';
 ### Storage
 
 E = ρ·g·H·V·η. **Example 2.** 1 million m³ at 300 m with 90%: 2.65 × 10¹² J = **736 MWh**.
+
+Build a lake:
+
+<Lab id="rot-store" />
 
 <Ask id="E05-12.q58" />
 

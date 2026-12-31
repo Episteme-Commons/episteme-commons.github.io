@@ -1,10 +1,11 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Solve the three kinds of pipe problems.
   - Find flows in parallel and mixed pipes.
   - Use pressure lines and equivalent lengths.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -23,6 +24,10 @@ import Diagram from '../components/Diagram.astro';
 
 **Example 1.** Between two tanks: 10 m, L = 500 m, d = 0.1 m, f = 0.02. f·L/d = 100. V = √(1.962) = 1.4 m/s, Q = **11 l/s**.
 
+Find the flow by guessing:
+
+<Lab id="pip-guess" />
+
 ### Parallel pipes
 
 Same head: Q ~ √(d⁵/(f·L)). **Example 2.** Two pipes with 100 and 200 mm, same length and f. Ratio 2<sup>2.5</sup> = 5.66. The wide one takes 85% of the flow.
@@ -35,15 +40,27 @@ Same head: Q ~ √(d⁵/(f·L)). **Example 2.** Two pipes with 100 and 200 mm, s
 
 Write all losses with the speed in the pipe, then use V<sub>jet</sub> = V·(d/d<sub>n</sub>)². A small nozzle slows the water in the pipe. So the pipe costs little, and the jet gets nearly the full head.
 
+Find the best nozzle:
+
+<Lab id="pip-jet" />
+
 ### Lines of energy and pressure
 
 The energy line falls with each loss. The pressure line lies V²/(2g) below it. If the **pipe** lies above the pressure line, the pressure is below that of the air. More than about 7 to 8 m is dangerous: air and vapour come out.
 
 <Diagram draw="pipe" args={{parts:'30 6 / 50 6',egl:'10 8 / 7.4 7',hgl:'8 6 / 6.9 6.6'}} />
 
+Lead a pipe across a hill:
+
+<Lab id="pip-hill" />
+
 ### Two pumps
 
 Side by side: add the flows at equal head. In series: add the heads at equal flow. The new point lies on the curve of the pipe.
+
+Add a second pump:
+
+<Lab id="pip-pair" />
 
 <Ask id="E05-09.q46" />
 

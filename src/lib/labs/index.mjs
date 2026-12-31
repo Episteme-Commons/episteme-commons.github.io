@@ -29,5 +29,12 @@ import {hydroLabs} from './hydro.mjs';
 import {driftLabs} from './drift.mjs';
 import {fluxLabs} from './flux.mjs';
 import {thrustLabs} from './thrust.mjs';
+import {headLabs} from './head.mjs';
+import {scaleLabs} from './scale.mjs';
+import {pipeLabs} from './pipe.mjs';
+import {lineLabs} from './line.mjs';
+import {wingLabs} from './wing.mjs';
+import {soundLabs} from './sound.mjs';
+import {wheelLabs} from './wheel.mjs';
 // All figures to play with. title, hint, height(W), start, demo(u), draw(state,W), grips(state,W), move(state,id,x,y,W), says(state), goals, presets.
-export const labs={...beamLabs,...bendLabs,...twistLabs,...mohrLabs,...rodLabs,...metalLabs,...stuffLabs,...freeLabs,...restLabs,...rubLabs,...shapeLabs,...goLabs,...sysLabs,...gasLabs,...steamLabs,...workLabs,...lawLabs,...flowLabs,...secondLabs,...entropyLabs,...isenLabs,...exergyLabs,...vapourLabs,...engineLabs,...fridgeLabs,...moistLabs,...filmLabs,...hydroLabs,...driftLabs,...fluxLabs,...thrustLabs};
+export const labs={...beamLabs,...bendLabs,...twistLabs,...mohrLabs,...rodLabs,...metalLabs,...stuffLabs,...freeLabs,...restLabs,...rubLabs,...shapeLabs,...goLabs,...sysLabs,...gasLabs,...steamLabs,...workLabs,...lawLabs,...flowLabs,...secondLabs,...entropyLabs,...isenLabs,...exergyLabs,...vapourLabs,...engineLabs,...fridgeLabs,...moistLabs,...filmLabs,...hydroLabs,...driftLabs,...fluxLabs,...thrustLabs,...headLabs,...scaleLabs,...pipeLabs,...lineLabs,...wingLabs,...soundLabs,...wheelLabs};

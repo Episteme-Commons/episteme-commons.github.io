@@ -1,10 +1,11 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Solve laminar flow between walls, also with a moving wall.
   - Tell the kind of flow from measured data.
   - Use power laws and the friction velocity.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -23,9 +24,17 @@ Where the speed is largest, the stress is zero.
 
 **One wall moves:** add the straight line V·y/h. The flow for each metre of width is V·h/2 minus h³·(dp/dx)/(12μ). This is the start of bearing theory.
 
+Pull and push at the same time:
+
+<Lab id="lam-gap" />
+
 **Example 1.** V = 1 m/s, h = 0.1 mm, μ = 0.05 Pa·s. The flow stops at dp/dx = 6μV/h² = 30 MPa/m. So thin films can carry huge loads.
 
 **By weight alone:** put ρ·g·sin α in place of Δp/L.
+
+Let paint run down a wall:
+
+<Lab id="lam-film" />
 
 ### Which kind of flow is it?
 
@@ -36,6 +45,10 @@ Look at how Δp grows when Q doubles:
 | laminar | Q | 2 |
 | turbulent, smooth | Q<sup>1.75</sup> | 3.4 |
 | fully rough | Q² | 4 |
+
+Double the flow at different places of the curve:
+
+<Lab id="lam-loss" />
 
 <Ask id="E05-08.q45" />
 
@@ -54,6 +67,10 @@ Look at how Δp grows when Q doubles:
 ### At the inlet
 
 The profile needs a length to develop: 0.06·Re·d in laminar flow, about 20 to 40·d in turbulent flow. Over this length, the loss is larger.
+
+Walk along the pipe:
+
+<Lab id="lam-inlet" />
 
 ### Exam traps
 

@@ -14131,7 +14131,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 465,
+      "estimated_minutes": 695,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluidlaw.bernoulli",
@@ -14312,7 +14312,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 240,
+      "estimated_minutes": 450,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "similarity.pi-theorem",
@@ -14491,7 +14491,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 235,
+      "estimated_minutes": 445,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "viscous.laminar",
@@ -14676,7 +14676,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 260,
+      "estimated_minutes": 485,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "pipe.friction-factor",
@@ -14860,7 +14860,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 250,
+      "estimated_minutes": 470,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "external.boundary-layer",
@@ -15045,7 +15045,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 255,
+      "estimated_minutes": 480,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "gasflow.mach-number",
@@ -15230,7 +15230,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 470,
+      "estimated_minutes": 710,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "machine.euler-equation",

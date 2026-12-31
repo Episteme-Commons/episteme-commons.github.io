@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Find the thickness of a layer and where it gets turbulent.
   - Calculate drag and falling speed.
   - Find lift, stall speed and glide.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -36,9 +37,17 @@ So δ ~ √x. Over about Re<sub>x</sub> = 500000, the layer gets turbulent and t
 
 **Two parts:** friction along the surface, and pressure: high in front, low in the wake. Blunt bodies have mostly pressure drag, slim ones mostly friction. For slim bodies, A is the wet surface.
 
+Ride against the wind:
+
+<Lab id="bod-bike" />
+
 <Ask id="E05-10.q32" />
 
 **Falling at the end:** drag = weight (minus buoyancy). **Example 1.** 80 kg under 30 m² with C<sub>D</sub> = 1.4: V = √(785/(0.84 × 30)) = **5.6 m/s**.
+
+Fall, then open a parachute:
+
+<Lab id="bod-fall" />
 
 ### Lift
 
@@ -47,6 +56,10 @@ A wing turns air down. F<sub>L</sub> = C<sub>L</sub>·½ρV²·A, across the str
 - Level flight: lift = weight. So C<sub>L</sub>·V² is constant.
 - The largest C<sub>L</sub> gives the lowest speed (stall speed). Flaps raise C<sub>L</sub>.
 - Glide: way/height = lift/drag.
+
+Fly as slowly as you can:
+
+<Lab id="bod-slow" />
 
 **Example 2.** Stall at 50 m/s with C<sub>L</sub> = 1.4. With flaps, 2.1: V = 50 × √(1.4/2.1) = **41 m/s**.
 

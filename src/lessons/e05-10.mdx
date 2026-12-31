@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -20,6 +21,10 @@ So δ grows with √x: at four times the distance, the layer is twice as thick. 
 
 The friction force on one side of a laminar plate of length L is F = C_f · ½ρU² · A with C_f = 1.33/√Re_L.
 
+Walk along a plate:
+
+<Lab id="bod-plate" />
+
 <Ask id="E05-10.q02" />
 
 ### Why does a ball have so much drag?
@@ -35,9 +40,17 @@ So there are two kinds of drag:
 
 C_D comes from tests. Typical values: flat disc 1.1, ball 0.5, modern car 0.25, streamlined body 0.05.
 
+Let the flow leave the wall:
+
+<Lab id="bod-leave" />
+
 <Ask id="E05-10.q03" />
 
 **Why does a golf ball have dimples?** They make the layer turbulent. A turbulent layer has more energy near the surface. So it stays attached for longer, the wake gets smaller, and the drag falls to about a half. More friction, but much less pressure drag!
+
+Test the dimples:
+
+<Lab id="bod-wake" />
 
 ### What holds an aircraft up?
 
@@ -46,6 +59,10 @@ A wing turns the air **downwards**. By Newton's third law, the air pushes the wi
 <Math tex={String.raw`F_L=C_L\cdot\tfrac12\rho V^2\cdot A`} display={true}/>
 
 Here A is the area of the wing seen from above. C_L grows with the **angle of attack**, by about 0.1 per degree. Beyond about 15° the flow separates from the upper side. The lift collapses. This is a **stall**.
+
+Tilt the wing:
+
+<Lab id="bod-wing" />
 
 <Ask id="E05-10.q04" />
 

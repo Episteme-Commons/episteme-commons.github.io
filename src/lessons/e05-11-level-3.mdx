@@ -1,10 +1,11 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Use the area ratio for nozzles that widen.
   - Calculate normal shocks.
   - Find outflow from tanks and flow with friction or heat.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -32,6 +33,10 @@ Lower the pressure outside step by step:
 4. At 0.513: the shock stands at the outlet.
 5. Below: shocks or expansions outside. At 0.094, the jet fits exactly.
 
+Move the shock:
+
+<Lab id="mach-back" />
+
 <Ask id="E05-11.q44" />
 
 ### Normal shock
@@ -41,6 +46,10 @@ A jump within a thousandth of a millimetre. T₀ stays, p₀ falls, entropy grow
 <Math tex={String.raw`M_2^2=\frac{1+0.2M_1^2}{1.4M_1^2-0.2},\qquad \frac{p_2}{p_1}=1+\frac76(M_1^2-1)`} display={true}/>
 
 **Example 1.** M₁ = 2.5: M₂ = √(2.25/8.55) = **0.51**, p₂/p₁ = 1 + 1.167 × 5.25 = **7.1**.
+
+Look at both sides of a shock:
+
+<Lab id="mach-shock" />
 
 <Ask id="E05-11.q45" />
 
@@ -52,9 +61,17 @@ M² = 5·((p₀/p)<sup>0.2857</sup> − 1). Bernoulli is good up to M = 0.3. At 
 
 While it is choked, ṁ ~ p₀. With constant T₀, p₀ falls as e<sup>−t/τ</sup>. For air: τ = V/(0.0404·R·A·√T₀).
 
+Let a tank run empty:
+
+<Lab id="mach-tank" />
+
 ### Friction and heat in a pipe
 
 Both push M towards 1, from below and from above. At M = 1, the pipe is choked. A longer pipe or more heat then lowers the mass flow.
+
+Make a pipe too long:
+
+<Lab id="mach-pipe" />
 
 ### Exam traps
 
