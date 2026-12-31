@@ -738,6 +738,189 @@
       }
     },
     {
+      "id": "F00-05",
+      "title": "Evidence, causation and scientific explanation",
+      "prerequisites": [
+        "F00-04"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 205,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "science.evidence-strength",
+        "science.confounder",
+        "science.random-assignment",
+        "science.explanation"
+      ],
+      "revisited_concepts": [
+        "science.evidence",
+        "science.falsifiability",
+        "science.model"
+      ],
+      "source_ids": [
+        "hofler-hill",
+        "sep-explanation",
+        "science-methods",
+        "sep-popper",
+        "astrom-murray",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "F00-05.evidence",
+          "action": "Say how strongly a finding speaks for a claim.",
+          "level": "explain",
+          "evidence_task": "Judge two findings with the same question.",
+          "concept_ids": [
+            "science.evidence-strength"
+          ]
+        },
+        {
+          "id": "F00-05.cause",
+          "action": "Find out if one thing really makes another one change.",
+          "level": "apply",
+          "evidence_task": "Draw the arrows for one case and plan a test.",
+          "concept_ids": [
+            "science.confounder",
+            "science.random-assignment"
+          ]
+        },
+        {
+          "id": "F00-05.explain",
+          "action": "Tell an explanation from a prediction or an empty word.",
+          "level": "explain",
+          "evidence_task": "Improve one weak explanation.",
+          "concept_ids": [
+            "science.explanation"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "The Bradford Hill considerations (Michael Höfler, 2005) and Stanford Encyclopedia of Philosophy; original examples and exercises; see docs/RESEARCH_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "When does \"after it\" mean \"because of it\"?",
+        "explanation_ref": "src/lessons/f00-05.mdx",
+        "visual_model": "Interactive test for rare cracks.",
+        "equations_and_assumptions": "Ask: would I see the same if the claim were false?",
+        "worked_example": "200 alarms, but only 9 of them real, although the test is good.",
+        "exercises": [
+          {
+            "id": "f00-05.exercise.1",
+            "prompt": "\"We added the new additive in May. In June, the engines needed less oil.\" Give three other reasons, and one test.",
+            "hints": [
+              "What else changes from May to June?",
+              "Think of weather, use and other repairs."
+            ],
+            "solution": "Warmer weather, other trips, a new filter, or an unusual May. Test: chance chooses half of the engines for the additive, all run in the same month. Mastery: three real other causes and a fair group without the additive.",
+            "outcome_ids": [
+              "F00-05.evidence"
+            ]
+          },
+          {
+            "id": "f00-05.exercise.2",
+            "prompt": "Towns with more storks have more babies. Draw the arrows, and say what would happen if you brought more storks.",
+            "hints": [
+              "What do large towns in the country have more of?",
+              "A third box."
+            ],
+            "solution": "Size and kind of the area move both: more roofs and more families. More storks change nothing. Mastery: a common cause with two arrows, no arrow from storks to babies, and the right prediction.",
+            "outcome_ids": [
+              "F00-05.cause"
+            ]
+          },
+          {
+            "id": "f00-05.exercise.3",
+            "prompt": "\"The motor stopped since it had no power any more.\" Turn this into an explanation.",
+            "hints": [
+              "How did the power get lost?",
+              "Name each step that you can check."
+            ],
+            "solution": "For example: dust closed the air slots, the winding got hot, its insulation melted, and the fuse opened. Mastery: a chain of causes, and one check for each step.",
+            "outcome_ids": [
+              "F00-05.explain"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "f00-05.recall.1",
+            "prompt": "What is the key question about a piece of evidence?",
+            "answer": "Would I see the same if the claim were false?",
+            "outcome_ids": [
+              "F00-05.evidence"
+            ]
+          },
+          {
+            "id": "f00-05.recall.2",
+            "prompt": "What is survivorship bias?",
+            "answer": "You see only the cases that are left, not the ones that are gone.",
+            "outcome_ids": [
+              "F00-05.evidence"
+            ]
+          },
+          {
+            "id": "f00-05.recall.3",
+            "prompt": "What is a common cause?",
+            "answer": "A third thing that moves both. It makes a link without an effect.",
+            "outcome_ids": [
+              "F00-05.cause"
+            ]
+          },
+          {
+            "id": "f00-05.recall.4",
+            "prompt": "Why does chance choose the groups?",
+            "answer": "Then the groups are alike on average, also in things that nobody knows.",
+            "outcome_ids": [
+              "F00-05.cause"
+            ]
+          },
+          {
+            "id": "f00-05.recall.5",
+            "prompt": "What does an explanation add to a prediction?",
+            "answer": "It shows how the cause leads to the effect.",
+            "outcome_ids": [
+              "F00-05.explain"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, tell a friend why \"it worked for me\" is weak evidence. Mastery: what happens without it, a control group, and chance.",
+        "limitations": "Simple cases with one main cause.",
+        "connection_ids": [
+          "edge.764",
+          "edge.765",
+          "edge.766",
+          "edge.767",
+          "edge.768",
+          "edge.769"
+        ]
+      }
+    },
+    {
       "id": "M01-01",
       "title": "Numbers and quantities",
       "prerequisites": [
@@ -4997,6 +5180,189 @@
       }
     },
     {
+      "id": "M03-10",
+      "title": "Taylor expansions and numerical approximation",
+      "prerequisites": [
+        "M03-03",
+        "M01-08"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 215,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "taylor.polynomial",
+        "taylor.remainder",
+        "taylor.difference",
+        "taylor.order"
+      ],
+      "revisited_concepts": [
+        "derivative.linear-estimate",
+        "derivative.rules",
+        "series.convergence"
+      ],
+      "source_ids": [
+        "calc2-taylor",
+        "calculus-rules",
+        "algebra-series",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "M03-10.poly",
+          "action": "Build a polynomial that follows a function.",
+          "level": "apply",
+          "evidence_task": "Build two polynomials around a point.",
+          "concept_ids": [
+            "taylor.polynomial"
+          ]
+        },
+        {
+          "id": "M03-10.error",
+          "action": "Say how large the error is.",
+          "level": "apply",
+          "evidence_task": "Estimate one error before you calculate it.",
+          "concept_ids": [
+            "taylor.remainder",
+            "taylor.order"
+          ]
+        },
+        {
+          "id": "M03-10.numer",
+          "action": "Use values at a few points to get slopes and next values.",
+          "level": "apply",
+          "evidence_task": "Find one slope from a table and judge the step.",
+          "concept_ids": [
+            "taylor.difference"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Calculus Volume 2 §6.3 (OpenStax); original examples and exercises; see docs/RESEARCH_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How does a calculator know the sine of an angle?",
+        "explanation_ref": "src/lessons/m03-10.mdx",
+        "visual_model": "Interactive polynomial that follows a sine.",
+        "equations_and_assumptions": "f(x) ≈ f(a) + f′(a)(x − a) + f″(a)(x − a)²/2! + …",
+        "worked_example": "sin 0.5 ≈ 0.5 − 0.5³/6 = 0.4792; exact 0.4794.",
+        "exercises": [
+          {
+            "id": "m03-10.exercise.1",
+            "prompt": "Build the polynomial of degree 2 for f(x) = 1/(1 + x) at x = 0. Test it at x = 0.1.",
+            "hints": [
+              "f′ = −1/(1 + x)².",
+              "f″(0) = 2."
+            ],
+            "solution": "1 − x + x². At 0.1: 0.91; exact 0.9091. Mastery: three derivatives, the division by 2!, and the test.",
+            "outcome_ids": [
+              "M03-10.poly"
+            ]
+          },
+          {
+            "id": "m03-10.exercise.2",
+            "prompt": "You use cos x ≈ 1 − x²/2 up to x = 0.4. Estimate the error before you use a calculator. Then check it.",
+            "hints": [
+              "Which term comes next?",
+              "x⁴/24."
+            ],
+            "solution": "0.4⁴/24 = 0.00107. Real error: 0.92106 − 0.92 = 0.00106. Mastery: the next term, its size, and the check.",
+            "outcome_ids": [
+              "M03-10.error"
+            ]
+          },
+          {
+            "id": "m03-10.exercise.3",
+            "prompt": "A table gives f(0.9) = 2.460, f(1.0) = 2.718, f(1.1) = 3.004. Find the slope at 1 from the right side and from both sides. Which one do you trust?",
+            "hints": [
+              "Divide by 0.1, and by 0.2.",
+              "The function is eˣ."
+            ],
+            "solution": "Right: 2.86. Both sides: 2.72. The exact value is 2.718. The look to both sides has an error with h², the other with h. Mastery: both values and the reason.",
+            "outcome_ids": [
+              "M03-10.numer"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "m03-10.recall.1",
+            "prompt": "What must a Taylor polynomial share with the function?",
+            "answer": "The value and the first derivatives at one point.",
+            "outcome_ids": [
+              "M03-10.poly"
+            ]
+          },
+          {
+            "id": "m03-10.recall.2",
+            "prompt": "Why do we divide by n!?",
+            "answer": "Taking n derivatives of xⁿ gives n!.",
+            "outcome_ids": [
+              "M03-10.poly"
+            ]
+          },
+          {
+            "id": "m03-10.recall.3",
+            "prompt": "How do you guess the error quickly?",
+            "answer": "Look at the first term that you left out.",
+            "outcome_ids": [
+              "M03-10.error"
+            ]
+          },
+          {
+            "id": "m03-10.recall.4",
+            "prompt": "What does \"error of order h²\" mean?",
+            "answer": "Half the step gives a quarter of the error.",
+            "outcome_ids": [
+              "M03-10.error"
+            ]
+          },
+          {
+            "id": "m03-10.recall.5",
+            "prompt": "Why can a very small step be bad on a computer?",
+            "answer": "Two nearly equal numbers lose digits when they are subtracted.",
+            "outcome_ids": [
+              "M03-10.numer"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a friend how you find sin 0.5 with only plus and times. Mastery: point, slope, next terms, and size of the error.",
+        "limitations": "Smooth functions near a known point.",
+        "connection_ids": [
+          "edge.757",
+          "edge.758",
+          "edge.759",
+          "edge.760",
+          "edge.761",
+          "edge.762",
+          "edge.763"
+        ]
+      }
+    },
+    {
       "id": "M04-01",
       "title": "Matrices and linear systems",
       "prerequisites": [
@@ -7608,6 +7974,189 @@
           "edge.478",
           "edge.479",
           "edge.480"
+        ]
+      }
+    },
+    {
+      "id": "P02-07",
+      "title": "Temperature and microscopic matter",
+      "prerequisites": [
+        "P02-03",
+        "F00-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 205,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "matter.kinetic-temperature",
+        "matter.typical-speed",
+        "matter.phase",
+        "matter.expansion"
+      ],
+      "revisited_concepts": [
+        "energy.kinetic",
+        "measurement.unit"
+      ],
+      "source_ids": [
+        "physics2-kinetic",
+        "physics-work",
+        "vim-2012",
+        "si-9",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "P02-07.temp",
+          "action": "Explain temperature with moving particles.",
+          "level": "explain",
+          "evidence_task": "Explain two things from the kitchen with particles.",
+          "concept_ids": [
+            "matter.kinetic-temperature"
+          ]
+        },
+        {
+          "id": "P02-07.speed",
+          "action": "Calculate the energy and the speed of particles.",
+          "level": "apply",
+          "evidence_task": "Find one typical speed and compare two gases.",
+          "concept_ids": [
+            "matter.kinetic-temperature",
+            "matter.typical-speed"
+          ]
+        },
+        {
+          "id": "P02-07.matter",
+          "action": "Explain solids, liquids, gases and expansion.",
+          "level": "explain",
+          "evidence_task": "Explain melting and find one change of length.",
+          "concept_ids": [
+            "matter.phase",
+            "matter.expansion"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "University Physics Volume 2 §2.2 (OpenStax); original examples and exercises; see docs/RESEARCH_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "What is different in a hot thing?",
+        "explanation_ref": "src/lessons/p02-07.mdx",
+        "visual_model": "Interactive share of speeds in a gas.",
+        "equations_and_assumptions": "Mean energy = (3/2)·k·T; v = √(3RT/M).",
+        "worked_example": "Nitrogen at 20 °C: 511 m/s. Helium: 1352 m/s.",
+        "exercises": [
+          {
+            "id": "p02-07.exercise.1",
+            "prompt": "Explain with particles: tea cools when you blow over it, and sugar melts away more quickly in hot tea.",
+            "hints": [
+              "Which particles leave the tea?",
+              "What do quick particles do to sugar?"
+            ],
+            "solution": "The quickest water particles leave; blowing takes them away before they come back. In hot tea, particles hit the sugar harder and more often, and they carry it away more quickly. Mastery: particles, energy, and both effects.",
+            "outcome_ids": [
+              "P02-07.temp"
+            ]
+          },
+          {
+            "id": "p02-07.exercise.2",
+            "prompt": "Find the typical speed of oxygen (32 g/mol) at 300 K. How fast is hydrogen (2 g/mol) at the same temperature?",
+            "hints": [
+              "v = √(3RT/M), M in kg/mol.",
+              "The masses differ by 16."
+            ],
+            "solution": "√(3 × 8.314 × 300/0.032) = 484 m/s. Hydrogen: 4 times as fast, 1934 m/s. Mastery: kg/mol, the root, and the ratio without a new calculation.",
+            "outcome_ids": [
+              "P02-07.speed"
+            ]
+          },
+          {
+            "id": "p02-07.exercise.3",
+            "prompt": "An aluminium window frame is 2.0 m long. α = 23 × 10⁻⁶ 1/K. It goes from −10 °C to 35 °C. How much longer does it get? Explain it with atoms.",
+            "hints": [
+              "ΔT = 45 K.",
+              "α·L·ΔT."
+            ],
+            "solution": "23 × 10⁻⁶ × 2.0 × 45 = 0.00207 m = 2.1 mm. The atoms swing more, and it is easier to part them than to press them together. Mastery: the change of temperature, the length, and the reason.",
+            "outcome_ids": [
+              "P02-07.matter"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "p02-07.recall.1",
+            "prompt": "What does temperature tell about a gas?",
+            "answer": "The mean energy of the movement of its particles.",
+            "outcome_ids": [
+              "P02-07.temp"
+            ]
+          },
+          {
+            "id": "p02-07.recall.2",
+            "prompt": "Why has one particle no temperature?",
+            "answer": "Temperature is a mean over very many particles.",
+            "outcome_ids": [
+              "P02-07.temp"
+            ]
+          },
+          {
+            "id": "p02-07.recall.3",
+            "prompt": "How does the typical speed change with T and M?",
+            "answer": "It goes with √T and with 1/√M.",
+            "outcome_ids": [
+              "P02-07.speed"
+            ]
+          },
+          {
+            "id": "p02-07.recall.4",
+            "prompt": "Where does the pressure of a gas come from?",
+            "answer": "From very many small hits on the walls.",
+            "outcome_ids": [
+              "P02-07.speed"
+            ]
+          },
+          {
+            "id": "p02-07.recall.5",
+            "prompt": "Why does ice keep its temperature while it melts?",
+            "answer": "The energy parts the particles. It does not make them faster.",
+            "outcome_ids": [
+              "P02-07.matter"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a child what is different in hot water and cold water. Mastery: moving particles, mean energy, and one thing that you can see.",
+        "limitations": "Gases that are thin; solids far from melting.",
+        "connection_ids": [
+          "edge.770",
+          "edge.771",
+          "edge.772",
+          "edge.773",
+          "edge.774",
+          "edge.775"
         ]
       }
     },

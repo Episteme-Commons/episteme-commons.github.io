@@ -1,0 +1,82 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Nothing is still
+
+Put a drop of ink into a glass of water. Do not stir. After an hour, all the water has a colour.
+
+<Ask id="P02-07.q01" />
+
+Everything is made of particles: atoms, or molecules made of atoms. They move **all the time**, in each thing, also in a stone.
+
+- In a **solid**, they swing around fixed places.
+- In a **liquid**, they touch each other, but they change places.
+- In a **gas**, they fly freely and hit each other.
+
+### What is temperature?
+
+<Ask id="P02-07.q02" />
+
+Temperature measures the **mean energy of this movement**. If a hot thing touches a cold one, quick particles hit slow ones and give them energy. This is **heat**. It ends when both means are equal.
+
+One particle has a speed, but no temperature. Temperature needs a crowd.
+
+**Kelvin.** At −273.15 °C, the movement is as small as it can be. The kelvin scale starts there. For all formulas with particles, use kelvin.
+
+<Ask id="P02-07.q03" />
+
+### How fast are they?
+
+In a gas, the mean energy of the flight of one particle is
+
+<Math tex={String.raw`\tfrac12 m\overline{v^2}=\tfrac32\,k\,T,\qquad k=1.38\times10^{-23}\ \mathrm{J/K}`} display={true}/>
+
+The kind of the gas is not in it! Light and heavy particles have the same mean energy.
+
+<Ask id="P02-07.q04" />
+
+Solve for the speed. With one mole of particles (R = 8.314 J/(mol·K), M in kg/mol):
+
+<Math tex={String.raw`v=\sqrt{\frac{3RT}{M}}`} display={true}/>
+
+This is the typical speed. Some particles are much slower, and some are much quicker.
+
+<Explore id="P02-07" />
+
+Twice the temperature gives twice the energy, but only √2 = 1.41 times the speed.
+
+**Pressure** comes from the hits on the wall. More particles, or quicker ones, give more pressure: p·V = N·k·T.
+
+### Hold on or let go
+
+Particles also pull on each other. So there is a fight: movement against hold.
+
+| State | Who wins? | You see |
+| --- | --- | --- |
+| solid | hold | own shape |
+| liquid | a draw | own volume, no shape |
+| gas | movement | fills the room |
+
+When ice melts, the energy opens bonds. It does not make the particles faster. So the temperature stays at 0 °C until all ice is gone.
+
+### Hot things need room
+
+<Ask id="P02-07.q05" />
+
+<Math tex={String.raw`\Delta L=\alpha\,L\,\Delta T`} display={true}/>
+
+For steel, α = 12 × 10⁻⁶ 1/K. So a bar of 1 m gets 0.012 mm longer for each degree. This looks small. In a long bridge or a turbine, it decides.
+
+### Worked engineering example
+
+A tank holds helium (4 g/mol), another one nitrogen (28 g/mol). Both are at 20 °C and 1 bar. Why does helium leak much quicker through a tiny hole?
+
+1. **Kelvin:** T = 293 K.
+2. **Energy per particle:** 1.5 × 1.38 × 10⁻²³ × 293 = 6.07 × 10⁻²¹ J, for both.
+3. **Nitrogen:** √(3 × 8.314 × 293/0.028) = **511 m/s**.
+4. **Helium:** √(3 × 8.314 × 293/0.004) = **1352 m/s**.
+5. **Ratio:** √(28/4) = 2.65. Helium hits the hole 2.65 times as often, so it leaks quicker. This is why helium is used to find leaks.
+
+For more, read [pressure, temperature and rms speed](https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed) in OpenStax University Physics Volume 2.

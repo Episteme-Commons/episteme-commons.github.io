@@ -1,0 +1,79 @@
+---
+minutes: 50
+goals:
+  - Calculate with the energy of gases and solids.
+  - Find numbers, speeds and free paths of particles.
+  - Calculate changes of size, thermal stress and melting.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where does the heat go?
+
+In a gas of **single atoms** (helium, argon), all the energy is flight:
+
+<Math tex={String.raw`U=\tfrac32\,nRT,\qquad c_v=\tfrac32R`} display={true}/>
+
+<Ask id="P02-07.q31" />
+
+In a **solid**, each atom also sits on springs. The springs store as much as the movement, so the heat capacity is about 3R = 24.9 J/(mol·K). This is the rule of Dulong and Petit.
+
+**Example 1.** Copper has 63.5 g/mol. c = 24.9/0.0635 = **393 J/(kg·K)**. Measured: 385. Light atoms mean many atoms per kilogram, so aluminium holds more heat per kilogram than lead.
+
+### How many?
+
+<Math tex={String.raw`pV=NkT=nRT,\qquad k=\frac{R}{N_A}`} display={true}/>
+
+<Ask id="P02-07.q32" />
+
+So one cubic centimetre of air holds about 2.4 × 10¹⁹ particles. At the same pressure and temperature, each gas has the same number. This is Avogadro's law.
+
+### How far without a hit?
+
+Two particles with the diameter d hit when their centres come closer than d. So the **mean free path** is
+
+<Math tex={String.raw`\lambda=\frac{kT}{\sqrt2\,\pi d^2 p}`} display={true}/>
+
+| Pressure | λ in air |
+| --- | --- |
+| 1 bar | 0.07 μm |
+| 1 Pa | 7 mm |
+| 10⁻³ Pa | 7 m |
+
+In a good vacuum, particles meet only the walls. Then many usual rules of flow are no longer true.
+
+<Diagram draw="swarm" args={{T:'300',M:'4',vmax:'3500',show:'1'}} caption="Helium at 300 K. The orange line marks the rms speed, 1368 m/s." />
+
+**Leaks.** Through a tiny hole, the flow of particles goes with 1/√M. This is Graham's law. Hydrogen leaks 4 times as quickly as oxygen.
+
+### Things grow
+
+| What | Formula |
+| --- | --- |
+| length | ΔL = α·L·ΔT |
+| area | ΔA = 2α·A·ΔT |
+| volume | ΔV = β·V·ΔT, with β = 3α for solids |
+
+<Ask id="P02-07.q33" />
+
+A hole grows like the material that would fill it. So a hot ring slides over a cold shaft.
+
+**No room to grow?** Then the walls press the bar back, and there is a stress:
+
+<Math tex={String.raw`\sigma=E\,\alpha\,\Delta T`} display={true}/>
+
+**Example 2.** Steel, held at both ends, 50 K warmer: 200 000 × 12 × 10⁻⁶ × 50 = **120 MPa**. It does not depend on the length.
+
+### Melting and boiling
+
+For water: 334 kJ/kg to melt, 2257 kJ/kg to boil, 4.19 kJ/(kg·K) to warm. Boiling needs nearly seven times as much as melting, since now all bonds must open.
+
+### Worked example: ice in a drink
+
+200 g of water at 25 °C, 50 g of ice at 0 °C. What is the final temperature?
+
+1. **Can all the ice melt?** It needs 0.05 × 334 = 16.7 kJ. The water can give 0.2 × 4.19 × 25 = 20.95 kJ. Yes.
+2. **What is left:** 20.95 − 16.7 = 4.25 kJ.
+3. **It warms all 250 g from 0 °C:** 4.25/(0.25 × 4.19) = **4.1 °C**.
+4. **Check:** without the melting, one would get 20 °C. The melting makes the drink cold.

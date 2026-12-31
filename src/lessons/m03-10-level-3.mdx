@@ -1,0 +1,73 @@
+---
+minutes: 55
+goals:
+  - Solve limit and coefficient questions of the GATE kind with series.
+  - Find the best step between cut error and rounding error.
+  - Raise the order of a formula with one more value.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What the exam asks
+
+Three patterns come again and again:
+
+1. **A coefficient.** "The coefficient of (x − 2)⁴ in the series of f": it is f⁗(2)/4!.
+2. **A limit** of the form 0/0. Put in the series, and cancel.
+3. **The order** of a difference formula, or its error for a given polynomial.
+
+<Ask id="M03-10.q47" />
+
+**Example 1.** Limit of (x − sin x)/(x·(1 − cos x)) for x → 0. Top: x³/6. Bottom: x · x²/2 = x³/2. So the limit is **1/3**. With the rule of L'Hôpital, you would need three rounds.
+
+**Example 2.** Coefficient of x⁴ in e^x · cos x. Multiply: 1/24 (from eˣ) − 1/2 · 1/2 (from x²/2 and −x²/2) + 1/24 (from cos) = **−1/6**.
+
+### Check a formula with powers
+
+A formula for f′ has the order p if it is exact for 1, x, x², … up to xᵖ. So test it on these.
+
+(f(x + h) − f(x − h))/(2h) on f = x³ at x = 0: (h³ + h³)/(2h) = h². The exact slope is 0. So the error is h²: order 2.
+
+<Ask id="M03-10.q48" />
+
+**One-sided, order 2.** At a wall you have no point on the other side. Use three points:
+
+<Math tex={String.raw`f'(0)\approx\frac{-3f_0+4f_1-f_2}{2h}`} display={true}/>
+
+Check with f = y²: (0 + 4h² − 4h²)/(2h) = 0. Right!
+
+### The best step
+
+A small h lowers the cut error, but it raises the rounding error, since you divide a small mistake r by h.
+
+<Math tex={String.raw`E(h)=c\,h^2+\frac{r}{h}\ \Rightarrow\ h_{best}=\sqrt[3]{\frac{r}{2c}}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'x*x / 16/x / x*x+16/x',names:'cut / rounding / total',xmin:'0',xmax:'6',ymin:'0',ymax:'40',xl:'step h',yl:'error'}} caption="The total error has a valley. Here it is at h = 2." />
+
+With 16 digits (r ≈ 10⁻¹⁶) and c ≈ 1, the best step is about 4 × 10⁻⁶, not 10⁻¹⁵.
+
+### Two values are better than one
+
+You have the estimate D(h) and D(h/2), both with an error c·h². Then
+
+<Math tex={String.raw`D\approx\frac{4D(h/2)-D(h)}{3}`} display={true}/>
+
+The part with h² is gone. This is **Richardson extrapolation**. For an error of the order p, use 2ᵖ in place of 4, and 2ᵖ − 1 in place of 3.
+
+**Example 3.** Slope of eˣ at 0. h = 0.4: (e^0.4 − e^−0.4)/0.8 = 1.02688. h = 0.2: 1.00668. Joined: (4 × 1.00668 − 1.02688)/3 = **0.99995**. Exact: 1.
+
+### Find the order from numbers
+
+Errors for h, h/2: E₁ and E₂. Then
+
+<Math tex={String.raw`p=\frac{\ln(E_1/E_2)}{\ln 2}`} display={true}/>
+
+In Example 3: 0.02688/0.00668 = 4.02, so p = 2.01. As it should be.
+
+### Traps
+
+- Degrees in a sine series. Always use **radians**.
+- f‴(a) is **3! times** the coefficient.
+- ln(1 + x) at x = 2: the series does not converge.
+- "Order 2" says how the error falls. It does not say that the error is small.

@@ -1,0 +1,70 @@
+---
+minutes: 45
+goals:
+  - Say where a series fails, and why.
+  - Rewrite a formula that loses digits.
+  - Show that a numerical code is right.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Smooth is not enough
+
+<Ask id="M03-10.q62" />
+
+A function that is equal to its Taylor series near a point is called **analytic**. Most formulas in engineering are analytic, but not in all places.
+
+**How far does the series reach?** Up to the nearest bad point, also in the complex plane. 1/(1 + x²) has no trouble on the real line. But at x = ±i, the bottom is zero. So the series around 0 stops at |x| = 1.
+
+<Diagram draw="taylor" args={{of:'atan',n:'9',at:'1.3',show:'1'}} caption="atan x has the slope 1/(1 + x²). Its polynomials also fail beyond 1, although the curve is calm." />
+
+### Digits that vanish
+
+A computer keeps about 16 digits. If you subtract two nearly equal numbers, the first digits cancel, and only the noise at the end is left. This is called **cancellation**.
+
+<Ask id="M03-10.q63" />
+
+| Bad for small x | Good |
+| --- | --- |
+| 1 − cos x | 2 sin²(x/2) |
+| √(1 + x) − 1 | x/(√(1 + x) + 1) |
+| eˣ − 1 | x + x²/2 + …, or `expm1` |
+| b − √(b² − 4c), b large | 4c/(b + √(b² − 4c)) |
+
+### How a chip finds sin x
+
+1. **Reduce:** take away full turns. Use symmetry until x lies between 0 and π/4.
+2. **Polynomial:** about degree 13 gives 16 digits.
+3. **Better than Taylor:** spread the error evenly over the range. This needs fewer terms (minimax or Chebyshev polynomials).
+
+Taylor is perfect at one point. A good library must be good **everywhere**.
+
+### Where engineers use one term
+
+- **Small angles:** sin θ ≈ θ gives the simple pendulum.
+- **Beams:** the curvature w″/(1 + w′²)^1.5 ≈ w″. For a slope of 0.1, the error is 1.5%.
+- **Control:** each linear model is a Taylor polynomial of degree 1 around a working point.
+- **Newton's method:** go along the tangent to zero, and repeat.
+- **Uncertainty:** Δf ≈ f′·Δx.
+
+Each time, the same question: how large is the **next term**?
+
+### Is the code right?
+
+You have a program that solves an equation in steps. How do you show that it is right?
+
+1. Take a case with a known solution.
+2. Run it with h, h/2 and h/4.
+3. Check that the error falls as the theory says: by 4 for order 2.
+
+If it falls only by 2, there is a mistake somewhere, often at the edge. No nice picture can replace this test.
+
+### Interview questions
+
+Answer aloud first.
+
+- **"What is a Taylor series, in one minute?"** A polynomial that copies a function from the data at one point: height, slope, bend and so on. The error is about the next term.
+- **"Why not take a tiny step for a derivative?"** Rounding is divided by the step. There is a best step.
+- **"Can you trust a method of higher order more?"** Only for smooth functions and small steps. At a jump, no order helps.
+- **"Your result changes with the mesh. What do you do?"** Refine it twice, find the order, and estimate the limit with Richardson.

@@ -1,0 +1,82 @@
+---
+minutes: 55
+goals:
+  - Expand a function around any point and combine known series.
+  - Give a strict bound for the error.
+  - Find first and second derivatives from a table and state the order.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Expand where you know the function
+
+<Math tex={String.raw`f(x)\approx f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\frac{f'''(a)}{3!}(x-a)^3`} display={true}/>
+
+Choose a so that you know f(a), and so that a is close to x. For √5, take a = 4.
+
+<Ask id="M03-10.q31" />
+
+**Combine, do not derive.** From a few known series you get many others:
+
+- **Put in:** e^(−x²) = 1 − x² + x⁴/2 − …
+- **Multiply:** sin x · cos x = (x − x³/6)(1 − x²/2) = x − (2/3)x³ + …
+- **Integrate:** 1/(1 + x) = 1 − x + x² − … gives ln(1 + x) = x − x²/2 + x³/3 − …
+
+**Example 1.** Limit of (sin x − x)/x³ for x → 0. Put in the series: (−x³/6 + x⁵/120)/x³ → **−1/6**. No long rules, just the first term that stays.
+
+### A strict bound
+
+Taylor's theorem says: the error of the polynomial of degree n is
+
+<Math tex={String.raw`R_n=\frac{f^{(n+1)}(z)}{(n+1)!}(x-a)^{n+1},\qquad z\ \text{between}\ a\ \text{and}\ x`} display={true}/>
+
+You do not know z. So take the **largest** size M of this derivative on the way:
+
+<Math tex={String.raw`|R_n|\le\frac{M}{(n+1)!}\,|x-a|^{n+1}`} display={true}/>
+
+<Ask id="M03-10.q32" />
+
+**Example 2.** sin x with x − x³/6 up to x = 0.5. The next power is x⁵, and no derivative of the sine is above 1. So the error is at most 0.5⁵/120 = **0.00026**.
+
+If the signs change in turn and the terms fall, it is even easier: the error is smaller than the **first term that you left out**.
+
+<Diagram draw="taylor" args={{of:'sin',n:'3',at:'2',show:'1'}} caption="Degree 3 at x = 2. The bound is 2⁵/120 = 0.27. The real error is 0.24." />
+
+### Does it always converge?
+
+| Series | Works for |
+| --- | --- |
+| eˣ, sin x, cos x | all x |
+| ln(1 + x) | −1 < x ≤ 1 |
+| 1/(1 − x) | −1 < x < 1 |
+| √(1 + x) | −1 ≤ x ≤ 1 |
+
+Outside this range, more terms make it **worse**.
+
+### Derivatives from a table
+
+Write the expansion for one step to the right and one to the left:
+
+f(x + h) = f + h·f′ + h²f″/2 + h³f‴/6 + …
+
+f(x − h) = f − h·f′ + h²f″/2 − h³f‴/6 + …
+
+**Subtract** them: the even parts cancel. **Add** them: the odd parts cancel.
+
+<Math tex={String.raw`f'\approx\frac{f(x+h)-f(x-h)}{2h},\qquad f''\approx\frac{f(x-h)-2f(x)+f(x+h)}{h^2}`} display={true}/>
+
+Both have an error of the **order h²**.
+
+<Ask id="M03-10.q33" />
+
+**Example 3.** A car is at 0, 12 and 28 m at t = 0, 1 and 2 s. At t = 1 s: speed = (28 − 0)/2 = **14 m/s**, acceleration = (0 − 24 + 28)/1 = **4 m/s²**.
+
+### Worked example: a root without a calculator
+
+Find √4.2 to four digits.
+
+1. **Place:** a = 4, step 0.2. f = 2, f′ = 1/4, f″ = −1/32.
+2. **Polynomial:** 2 + 0.05 − 0.04/64 = **2.049375**.
+3. **Bound:** f‴ = (3/8)x^(−5/2), at most 3/256 on the way. Error ≤ 0.0117 × 0.008/6 = 0.000016.
+4. **Exact:** 2.049390. The error is 0.000015.
