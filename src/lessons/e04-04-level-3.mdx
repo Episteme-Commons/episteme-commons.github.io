@@ -1,11 +1,12 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Integrate p·dV for springs, balloons and given curves.
   - Find net work from heats, and heats from work.
   - Find the highest temperature on a straight line.
   - Treat fast processes and cooling with time.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -48,6 +49,8 @@ For an ideal gas:
 
 **Example 2.** Air expands with n = 1.25 and gives 80 kJ. Q = 80 × 0.15/0.4 = **30 kJ**. The other 50 kJ come out of the gas, so it cools.
 
+<Lab id="work-pay" />
+
 ### The straight line
 
 <Diagram draw="path" args={{from:'400 0.1',go:'line 100 0.4'}} />
@@ -56,13 +59,19 @@ Both ends have p·V = 40 kJ, so the same temperature. In the middle, p·V = 250 
 
 This has a surprise: the gas first takes in heat. Later, on the same line, it gives heat off, although it still expands. The change comes where the line touches a curve without heat flow: there, −k·p/V equals the slope of the line.
 
+<Lab id="work-line" />
+
 ### Fast processes
 
 If a weight is suddenly taken off, the gas has no single pressure. Use what is known **outside**: W = p<sub>outside</sub>·ΔV. A formula with p·V<sup>k</sup> gives a wrong result.
 
+<Lab id="work-burst" />
+
 ### Cooling with time
 
 If a body loses heat in proportion to its difference to the room, this difference falls as e<sup>−t/τ</sup>. The time τ = m·c/(h·A) is large for heavy bodies with a small surface.
+
+<Lab id="work-tea" />
 
 ### Exam traps
 

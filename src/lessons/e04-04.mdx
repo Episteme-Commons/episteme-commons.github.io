@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -10,6 +11,8 @@ You can warm your hands at a fire, or you can rub them. The result is the same: 
 - **Work** W is every other way, for example a force that moves something, a turning shaft or an electric current.
 
 Both exist only **while** energy crosses the boundary. A body does not contain heat or work. It contains internal energy.
+
+<Lab id="work-joule" />
 
 <Ask id="E04-04.q01" />
 
@@ -32,6 +35,8 @@ A gas pushes a piston of the area A with the force pA. The piston moves by ds. S
 <Math tex={String.raw`W=\int_{V_1}^{V_2}p\,\mathrm dV`} display={true}/>
 
 This is the **area under the curve** in a p–V diagram. In this course, work done **by** the system is positive, and heat **into** the system is positive.
+
+<Lab id="work-slice" />
 
 <Ask id="E04-04.q03" />
 
@@ -62,6 +67,8 @@ The areas have formulas:
 <Math tex={String.raw`W=\frac{p_2V_2-p_1V_1}{1-n}\ (n\neq1)\qquad W=p_1V_1\ln\frac{V_2}{V_1}\ (n=1)`} display={true}/>
 
 **A cycle** goes out on one path and back on another. The net work is the area inside the loop. Clockwise means that the machine gives work, as an engine does.
+
+<Lab id="work-loop" />
 
 ### Worked engineering example
 

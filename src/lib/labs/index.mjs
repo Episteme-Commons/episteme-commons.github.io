@@ -13,5 +13,8 @@ import {goLabs} from './go.mjs';
 import {sysLabs} from './sys.mjs';
 import {gasLabs} from './gas.mjs';
 import {steamLabs} from './steam.mjs';
+import {workLabs} from './work.mjs';
+import {lawLabs} from './law.mjs';
+import {flowLabs} from './flow.mjs';
 // All figures to play with. title, hint, height(W), start, demo(u), draw(state,W), grips(state,W), move(state,id,x,y,W), says(state), goals, presets.
-export const labs={...beamLabs,...bendLabs,...twistLabs,...mohrLabs,...rodLabs,...metalLabs,...stuffLabs,...freeLabs,...restLabs,...rubLabs,...shapeLabs,...goLabs,...sysLabs,...gasLabs,...steamLabs};
+export const labs={...beamLabs,...bendLabs,...twistLabs,...mohrLabs,...rodLabs,...metalLabs,...stuffLabs,...freeLabs,...restLabs,...rubLabs,...shapeLabs,...goLabs,...sysLabs,...gasLabs,...steamLabs,...workLabs,...lawLabs,...flowLabs};

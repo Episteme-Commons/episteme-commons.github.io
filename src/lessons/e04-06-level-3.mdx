@@ -1,11 +1,12 @@
 ---
-minutes: 85
+minutes: 95
 goals:
   - Calculate filling and emptying of tanks.
   - Analyse turbines with several outlets and cooled compressors.
   - Find the quality of wet steam with a valve.
   - Use nozzle efficiency and spray cooling.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -28,6 +29,10 @@ m₁ = 0, no heat, no work: m₂u₂ = m₂h<sub>pipe</sub>. For an ideal gas,
 
 Air of 300 K gives 420 K, at any pressure. Where does the energy come from? The air behind pushes each kilogram into the tank with the work p·v.
 
+Fill the tank. Then start with air inside:
+
+<Lab id="flow-fill" />
+
 <Ask id="E04-06.q44" />
 
 **If the tank already holds gas,** write U = p·V/(k − 1):
@@ -44,6 +49,10 @@ Follow the gas that **stays**. It expands slowly and pushes the rest out. Withou
 
 T₂ = T₁·(p₂/p₁)<sup>(k−1)/k</sup>
 
+Let the air out fast or slowly:
+
+<Lab id="flow-empty" />
+
 ### Emptying at constant temperature
 
 A pump takes the volume V̇ per second out of the volume V. Then the mass falls like e<sup>−V̇t/V</sup>. To reach 1/10 takes 2.3·V/V̇. To reach 1/100 takes twice as long.
@@ -57,6 +66,10 @@ A pump takes the volume V̇ per second out of the volume V. Then the mass falls 
 - Sum: **15.5 MW**
 
 Always ask: how much passes **here**?
+
+Move the side door:
+
+<Lab id="flow-bleed" />
 
 ### How do you measure the quality of wet steam?
 

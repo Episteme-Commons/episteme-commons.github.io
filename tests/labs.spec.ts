@@ -22,7 +22,7 @@ test('a figure moves once by itself when it comes into view',async({page})=>{
 });
 test('figures to play with fit a phone and can be read without scripts',async({page,browser,baseURL})=>{
  await calm(page);await page.setViewportSize({width:375,height:800});
- for(const topic of ['e03-01','e03-02','e03-03','e03-04','e03-05','e03-06','e03-07','e03-08','e03-09','e03-10','e03-11','e03-12','e04-01','e04-02','e04-03'])for(const level of [1,2,3,4]){await page.goto('/learn/'+topic+'/#level-'+level);await page.reload();const all=page.locator('[data-lab]:visible');expect(await all.count()).toBeGreaterThan(1);
+ for(const topic of ['e03-01','e03-02','e03-03','e03-04','e03-05','e03-06','e03-07','e03-08','e03-09','e03-10','e03-11','e03-12','e04-01','e04-02','e04-03','e04-04','e04-05','e04-06'])for(const level of [1,2,3,4]){await page.goto('/learn/'+topic+'/#level-'+level);await page.reload();const all=page.locator('[data-lab]:visible');expect(await all.count()).toBeGreaterThan(1);
   for(const f of await all.all()){const b=(await f.boundingBox())!;expect(b.x).toBeGreaterThanOrEqual(0);expect(b.x+b.width).toBeLessThanOrEqual(375)}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)}
  const plain=await browser.newContext({javaScriptEnabled:false,baseURL}),p=await plain.newPage();await p.goto('/learn/e03-08/');

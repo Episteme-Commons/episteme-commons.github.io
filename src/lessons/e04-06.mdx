@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -18,6 +19,10 @@ In steady flow, as much comes out as goes in:
 
 <Math tex={String.raw`\sum\dot m_{\text{in}}=\sum\dot m_{\text{out}}`} display={true}/>
 
+Make the pipe narrow and watch the distance between the dots:
+
+<Lab id="flow-pipe" />
+
 <Ask id="E04-06.q01" />
 
 <Ask id="E04-06.q02" />
@@ -30,6 +35,10 @@ A kilogram that enters brings its internal energy u. But the fluid behind it mus
 
 This is the real reason why engineers love enthalpy. The flow work is already inside, and W only counts the **shaft** and electric work.
 
+Push one kilogram through the boundary yourself:
+
+<Lab id="flow-push" />
+
 <Ask id="E04-06.q03" />
 
 ### What is the energy balance?
@@ -39,6 +48,10 @@ For one inlet and one outlet in steady flow:
 <Math tex={String.raw`\dot Q-\dot W=\dot m\left[(h_2-h_1)+\frac{c_2^2-c_1^2}{2}+g(z_2-z_1)\right]`} display={true}/>
 
 **Watch the units.** h is in kJ/kg, but c²/2 comes out in J/kg. Divide by 1000. You will see that speed and height often hardly matter: 45 m/s is only 1 kJ/kg, and so is a height of 100 m.
+
+Compare the terms with your own numbers:
+
+<Lab id="flow-small" />
 
 <Ask id="E04-06.q04" />
 
@@ -62,6 +75,10 @@ All rows assume steady flow with hardly any heat loss. Do not learn the table by
 <Ask id="E04-06.q05" />
 
 **A pump is cheap.** An ideal machine in steady flow needs the work ∫v dp. Water has a tiny v, so pumping needs little work. Pressing a gas to the same pressure needs far more.
+
+Compare both areas:
+
+<Lab id="flow-pump" />
 
 ### Worked engineering example
 

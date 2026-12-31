@@ -1,11 +1,12 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Calculate the work of the four simple processes.
   - Use p·Vⁿ = constant for real processes.
   - Read the net work of a cycle from its area.
   - Balance heat with melting, friction and electric work.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -36,6 +37,8 @@ The larger n, the steeper the curve, and the smaller the area. To find n from tw
 
 **Example 1.** 300 kPa and 0.2 m³ expand with n = 1.25 to 0.5 m³. p₂ = 300 × 0.4<sup>1.25</sup> = 95.4 kPa. W = (60 − 47.7)/0.25 = **49 kJ**. With p·V constant, it would be 55 kJ.
 
+<Lab id="work-poly" />
+
 <Ask id="E04-04.q32" />
 
 ### The way matters
@@ -58,11 +61,15 @@ They all count as W, since they can be turned completely into lifting a load. A 
 
 A piston under the open air pushes the air away. The gas gives p₀·ΔV + m·g·Δh. Only the second part is useful for you.
 
+<Lab id="work-air" />
+
 ### Heat balances
 
 1. Check first: is there enough heat to melt or to boil everything?
 2. Then write: heat given = heat taken.
 
 **Example 2.** 1 kg of ice at 0 °C in 5 kg of water at 30 °C. The water can give 5 × 4.18 × 30 = 627 kJ down to 0 °C. Melting needs 333 kJ. So all ice melts. T = (627 − 333)/(6 × 4.18) = **11.7 °C**.
+
+<Lab id="work-ice" />
 
 For more, read about [heat transfer](https://pressbooks.bccampus.ca/thermo1/chapter/4-2-heat-transfer-across-a-boundary/) and [work](https://pressbooks.bccampus.ca/thermo1/chapter/4-3-work/) in Introduction to Engineering Thermodynamics.

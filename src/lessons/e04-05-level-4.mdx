@@ -1,11 +1,12 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Judge when the model of an ideal gas and of “no heat” holds.
   - Explain specific heats by the motion of molecules.
   - Estimate energies of daily life and of nuclear power.
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -24,6 +25,10 @@ A molecule can store energy in several ways: it flies, it rotates, its atoms vib
 
 **Quanta:** a way of motion joins only if the impacts are strong enough. So c falls to zero near absolute zero, and hot gases store more than cold ones. The classical theory could not explain this. It was one of the doors to quantum physics.
 
+Heat hydrogen from near zero and watch the steps:
+
+<Lab id="law-quanta" />
+
 ### Real gases
 
 For an ideal gas, U depends only on T. In a real gas, molecules attract each other. If they move apart, they lose speed. So U also depends on the volume. This matters at high pressure and close to boiling. For air in a room, you can forget it.
@@ -35,6 +40,10 @@ It means that no heat crosses the boundary **during the process**. Good insulati
 ### The energy of a warm room
 
 <Ask id="E04-05.q57" />
+
+
+
+<Lab id="law-room" />
 
 This surprises many experts. The air of the room holds U = p·V/(k − 1), at any temperature. You heat to replace what leaves through the walls, and to change the state of the air, not its energy.
 

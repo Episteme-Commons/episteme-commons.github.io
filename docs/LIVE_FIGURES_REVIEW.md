@@ -41,6 +41,9 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E04-01 systems, states and properties | 12 | 112 |
 | E04-02 temperature and the ideal gas | 13 | 107 |
 | E04-03 boiling water and steam | 12 | 106 |
+| E04-04 work and heat | 12 | 101 |
+| E04-05 first law, closed systems | 13 | 107 |
+| E04-06 first law, flows | 13 | 99 |
 
 ## Checks
 
@@ -51,4 +54,4 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 ## Limits
 
 - No expert has reviewed the figures or the questions.
-- The other 120 topics do not have live figures yet.
+- The other 117 topics do not have live figures yet.

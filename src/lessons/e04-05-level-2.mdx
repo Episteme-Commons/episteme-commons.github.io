@@ -1,11 +1,12 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Use the first law for each step of a process.
   - Get heat and work from a p–V diagram.
   - Choose between c_v and c_p, also when they change with temperature.
   - Choose the system so that the solution gets short.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -17,6 +18,10 @@ import Diagram from '../components/Diagram.astro';
 The area under the line is the work. Two ways between the same states have different areas, so different work. But ΔU is the same. So the heat must also differ.
 
 **Example 1.** On way A, Q = 90 kJ and W = 35 kJ. Then ΔU = 55 kJ. On way B, W = 20 kJ. So Q = 55 + 20 = **75 kJ**.
+
+Pull the corner and look for the number that does not change:
+
+<Lab id="law-ways" />
 
 **A cycle** ends where it started: the sum of all ΔU is zero. So the sum of Q equals the sum of W. Fill in a table with Q, W and ΔU for each step. One missing number per line can be found.
 
@@ -52,6 +57,10 @@ If c<sub>p</sub> grows with temperature, integrate:
 
 If it grows evenly, just take the value at the mean temperature.
 
+Watch the area under c. It is the heat:
+
+<Lab id="law-cp" />
+
 ### Choose a clever system
 
 Two tanks are connected, and gas flows between them. If you take only one tank, energy crosses its boundary with the gas. If you take **both**, nothing crosses. Then U is constant, and you are done in one line.
@@ -59,6 +68,10 @@ Two tanks are connected, and gas flows between them. If you take only one tank, 
 <Ask id="E04-05.q32" />
 
 **Example 3.** 1 kg of air with 300 K and 3 kg with 500 K mix in insulated tanks: T = (300 + 1500)/4 = **450 K**.
+
+Try other masses and temperatures:
+
+<Lab id="law-mix" />
 
 ### Common slips
 
