@@ -1,10 +1,11 @@
 ---
-minutes: 45
+minutes: 55
 goals:
   - Handle groups that cannot all be equal.
   - Estimate unknown quantities from units.
   - Plan a model test and its limits.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -23,13 +24,25 @@ Other tricks: pressure tunnels (large ρ), very cold nitrogen (small ν), stretc
 
 **Example 1: the size of a blast.** R can depend only on E, t and ρ. One group: R⁵ρ/(E·t²). Tests show that it is about 1. So E ≈ ρR⁵/t². A few photos with a time and a scale gave away the energy of a bomb.
 
+Fit the energy yourself:
+
+<Lab id="dim-blast" />
+
 **Example 2: walking speed.** Legs swing like a pendulum. Fr = V²/(gL) ≈ 1 is the limit: with L = 0.9 m, V = √(9.81 × 0.9) = **3 m/s**. Faster than this, you must run.
+
+Walk on other planets:
+
+<Lab id="dim-walk" />
 
 ### Size matters
 
 Weight goes with L³, area with L². So stress goes with L. Large animals need thick legs, large machines need strong frames.
 
 <Diagram draw="plot" args={{f:'x*x*x / x*x / x',names:'weight / area / stress',xmin:'1',xmax:'3',ymax:'27',xl:'times larger',yl:'factor'}} />
+
+Let an animal grow:
+
+<Lab id="dim-beast" />
 
 **Low Re:** no inertia. Bacteria stop at once. A motion that repeats itself backwards gives nothing.
 

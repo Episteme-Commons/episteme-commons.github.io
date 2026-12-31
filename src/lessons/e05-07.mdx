@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -19,6 +20,10 @@ Now count the basic dimensions: mass, length and time. These are 3. The **Buckin
 <Math tex={String.raw`\text{number of groups}=n-j=5-3=2`} display={true}/>
 
 Two groups without a unit are enough. Ten tests give you one curve that is true for every ball, in air, water or honey.
+
+Watch 45 tests come together:
+
+<Lab id="dim-fold" />
 
 <Ask id="E05-07.q02" />
 
@@ -42,6 +47,10 @@ Most of them compare two forces.
 
 <Math tex={String.raw`\begin{array}{ll}Re=\dfrac{\rho VL}{\mu}&\text{inertia against viscosity: nearly every flow}\\[2ex]Fr=\dfrac{V}{\sqrt{gL}}&\text{inertia against gravity: waves, ships}\\[2ex]Ma=\dfrac{V}{c}&\text{speed against sound: fast gases}\\[2ex]We=\dfrac{\rho V^2L}{\sigma}&\text{inertia against surface tension: drops}\end{array}`} display={true}/>
 
+From a bacterium to a ship:
+
+<Lab id="dim-force" />
+
 <Ask id="E05-07.q04" />
 
 ### When does a model behave like the original?
@@ -55,6 +64,10 @@ Then the force coefficient is the same too, and you can calculate the real force
 <Explore id="E05-07" />
 
 **The trouble:** a car model of one fifth of the size needs five times the wind speed for the same Reynolds number. This can get close to the speed of sound, and then the Mach number is wrong. With ships, Reynolds and Froude even ask for opposite things. Ship builders keep the Froude number and correct the friction by calculation.
+
+Choose a model for the wind tunnel:
+
+<Lab id="dim-tunnel" />
 
 <Ask id="E05-07.q05" />
 

@@ -156,6 +156,60 @@ f=L['eng-step'].facts({n:1,x:1});near(f.eta,1-300/1200*10**(2/7),.001);near(L['e
  near(labs['mom-turn'].facts({q:60}).F,100);near(labs['mom-plate'].facts({v:10,d:20}).F,31.42);near(labs['mom-nose'].facts({d:50}).R,500*(16-1)*(.02/(Math.PI*.0025))**2*Math.PI*.0025-20*3*.02/(Math.PI*.0025),.5);near(labs['mom-chase'].facts({u:10,k:0}).P,4);near(labs['mom-chase'].facts({u:15,k:1}).P,6.75);near(labs['mom-bend'].facts({q:90,p:100,v:6}).F,Math.SQRT2*1360,.1);
  near(labs['mom-cup'].facts({x:.5,q:180}).e,1);near(labs['mom-step'].facts({d:113.137}).dp,9,.001);{const g=labs['mom-gate'].facts({h:2,a:.4});near(g.V*g.V/2+9.81*2,g.v*g.v/2+9.81*.4,1e-6);near(g.F,9.81*1.6**3/(2*2.4),.01)}{const p=labs['mom-prop'].facts({A:.5,v:20});near(1.2*.5*(20+p.w/2)*p.w,1000,1e-6)}
  near(labs['mom-wind'].facts({r:1/3}).c,16/27,1e-9);near(labs['mom-rocket'].facts({b:1-Math.exp(-2),c:3}).v,6);{const h=labs['mom-hammer'],s={c:.1,v:2};near(h.p(1,.5,s),2.4);near(h.p(1,1.5,s),-2.4);near(h.p(0,.7,s),0,1e-9);near(h.p(1,1,{c:2,v:2}),1.2)}
+ // Bernoulli: shares, Pitot, energy line, heads, lift, reach, siphon, Venturi, pump and pipe, bend, notch, gauge, suction, best flow
+ near(labs['ber-pay'].facts({z:1,d:50}).p,58-128-9.81);near(labs['ber-pitot'].facts({v:2}).h,.2039);near(labs['ber-line'].facts({Q:20,H:16}).end,12+16-40*(.02/(Math.PI*.0025))**2/19.62);near(labs['ber-way'].facts({a:1,b:4,p:60,q:20}).A,7.116);near(labs['ber-reach'].facts({z:.5,H:1}).x,1);near(labs['ber-siphon'].facts({t:1,e:4}).p,101.3-49.05);
+ {const f=labs['ber-throat'].facts({d:50,Q:10});near(f.h,15*f.V**2/19.62)}{const f=labs['ber-match'].facts({k:2,w:1});near(40-.006*f.Q**2,10+.007*f.Q**2,1e-9)}near(labs['ber-curve'].facts({r:2,k:0}).B,8);near(labs['ber-curve'].facts({r:2,k:1}).p,6);near(labs['ber-weir'].facts({h:.2,k:0}).Q,79.2,.2);near(labs['ber-weir'].facts({h:.2,k:1}).Q,8/15*.6*4.4294*.2**2.5*1000,.05);near(labs['ber-ice'].facts({z:0,b:0}).v,100,.05);near(labs['ber-suck'].facts({z:3,T:20}).pv,2.34,.01);near(labs['ber-suck'].facts({z:3,T:100}).pv,101.3,.6);near(labs['ber-best'].facts({q:1,d:400}).P,0);
+ // Groups and models: units of the Reynolds number, ratios, tunnel, ship, pendulum, scaling, friction line, vortices, blast, walking, size
+ {const u=labs['dim-unit'].facts({a:1,b:1,c:1});near(Math.abs(u.kg)+Math.abs(u.m)+Math.abs(u.s),0)}near(labs['dim-force'].facts({l:0,v:0}).re,1e6,1);near(labs['dim-tunnel'].facts({x:5,p:5}).v,30);near(labs['dim-ship'].facts({v:2.5,x:16}).fr,10/Math.sqrt(981));near(labs['dim-swing'].facts({l:1,g:2}).T,2.006);near(labs['dim-law'].facts({x:25,k:1}).P,3.5);
+ {const t=labs['dim-tow'].facts({V:8,x:25});near(t.sf/(512e2*1500)*1e3,1.55,.03);near(t.sw/t.mw,25**3,1)}near(labs['dim-sing'].facts({V:11,d:5}).f,440);near(labs['dim-blast'].facts({e:14}).R(25),139,.6);near(labs['dim-walk'].facts({l:.9,v:3,g:2}).max,2.971);near(labs['dim-beast'].facts({x:10,b:1}).s,1);near(labs['dim-beast'].facts({x:10,b:0}).s,10);
+  { const p=id=>labs['lam-'+id], F=(id,st)=>p(id).facts(st);
+  near(F('dye',{v:.23,d:10,k:2}).re,2300,1); near(F('plug',{r:.5}).tau,20); near(F('plug',{r:Math.SQRT1_2}).u,1);
+  near(F('plug',{r:.5}).push,F('plug',{r:.5}).tau*F('plug',{r:.5}).A); // pressure and friction balance
+  near(F('four',{r:.9,k:1}).q,.6561,1e-6); near(F('four',{r:1,k:4}).q,.25,1e-6);
+  near(F('flat',{re:3}).mid,2,1e-9); near(F('layer',{y:0}).u,1,.01); near(F('layer',{y:2}).u,Math.log(100)/.41+5,.4);
+  near(F('duct',{a:20}).d,4*100/50,1e-9);
+  near(F('gap',{p:-1}).q,0,1e-9); near(F('gap',{p:-1}).up,4,1e-9); near(F('gap',{p:-1/3}).low,0,1e-9);
+  near(F('loss',{q:3,k:0}).two,2,1e-6); near(F('loss',{q:4,k:0}).two,2**1.75,1e-6);
+  near(F('inlet',{x:0,re:1000}).L,60,1e-9); near(F('film',{h:.2,a:90}).u,1200*9.81*4e-8/4*1000,1e-9);
+  // Bingham core: 10 Pa of 25 Pa at the wall
+  near(F('mud',{p:1,y:10}).c,.4,1e-9); near(F('warm',{v:5,h:.06}).P,p('warm').heat({v:5,h:.06},F('warm',{v:5,h:.06}).T),.01);
+  near(F('whirl',{e:0,v:0}).k,.0316,1e-3); }
+  { const F=(id,st)=>labs['pip-'+id].facts(st);
+  near(F('moody',{re:3,k:4}).f,.064,1e-9); near(F('moody',{re:5,k:0}).f,.018,.0002); // Moody chart, smooth, Re = 100 000
+  near(F('moody',{re:7.9,k:3}).f,(2*Math.log10(370))**-2,.0002); near(F('drop',{v:2,d:50}).h,8.155,.01);
+  near(F('parts',{k:4,L:20}).m,2.5,1e-9); near(F('wide',{D:2,a:90}).K,.5625,1e-9);
+  near(F('side',{d:200,L:1}).r,2**2.5,1e-6); near(F('chain',{x:.5,d:50}).h,16.5,1e-6);
+  near(F('meet',{k:0,z:10}).q,30,1e-6); near(F('meet',{k:0,z:10}).h,19,1e-6);
+  const c=labs['pip-cost'].facts({d:150,e:1}); near(c.s,c.best,.3); near(F('cost',{d:150,e:4}).b/c.b,4**(1/6),1e-9);
+  const V=F('guess',{v:1,H:10}).V; near(labs['pip-guess'].need(V),10,.01);
+  const d=(1/40)**.25; near(F('jet',{d}).eff,2/3,1e-9); near(F('hill',{z:6,v:2}).p,16-25*.20387-6,.01);
+  near(F('pair',{m:1,r:.03}).q,28.284,.01); near(F('pair',{m:2,r:.03}).h,.03*60/.09,1e-6);
+  near(F('slow',{q:.5,z:0}).nn,.5,1e-9); near(F('slow',{q:.5,z:0}).hp,.25,1e-9);
+  near(F('loop',{q:40,r:4}).a,F('loop',{q:40,r:4}).b,1e-9); }
+  { const F=(id,st)=>labs['bod-'+id].facts(st);
+  near(F('plate',{x:.15,u:10}).d,5*150/Math.sqrt(1e5),1e-9); near(F('plate',{x:.4,u:10}).d/F('plate',{x:.1,u:10}).d,2,1e-9);
+  near(F('miss',{k:0,d:6}).F,.12,1e-9); near(F('miss',{k:1,d:30}).H,2.5,1e-9); near(F('leave',{p:12}).slope,0,1e-9);
+  near(F('fall',{t:20,A:30*1.4}).vt,5.58,.01); near(F('sink',{d:-1,k:0}).v,(7800-900)*9.81*1e-8/1.8,1e-6); // Stokes
+  near(F('bike',{v:10,k:0}).F,33,1e-9); near(F('slow',{v:70,k:0,h:0}).vs,57.1,.1);
+  near(F('polar',{v:Math.sqrt(4000),m:1}).a,F('polar',{v:Math.sqrt(4000),m:1}).b,1e-9);
+  near(F('spin',{w:5,v:25}).S,.1382,1e-3); near(F('tower',{v:30,d:3}).M,1.4,.03); }
+  { const F=(id,st)=>labs['mach-'+id].facts(st); // tables for air
+  near(F('cone',{v:680.6,T:15}).mu,30,.1); near(F('stop',{M:2,T:250}).T0,450,1e-9); near(F('stop',{M:1,T:250}).r,1.893,.001);
+  near(F('laval',{x:.35}).p,.528,.001); near(F('choke',{b:.1,T:300}).m,.0404*50/Math.sqrt(300),.001); near(F('choke',{b:.1,T:300}).r,1,.001);
+  const b=F('back',{b:.7}); near(b.p1,.937,.001); near(b.p2,.513,.001); near(b.p3,.094,.001);
+  near(F('shock',{M:2}).p,4.5,1e-9); near(F('shock',{M:2}).M2,.5774,1e-4); near(F('shock',{M:2}).k,.7209,1e-4); near(F('shock',{M:3}).k,.3283,1e-4);
+  near(F('tank',{t:0,d:3}).l,.0404*Math.PI/4*9e-6*1e6/Math.sqrt(300)*1000,.05); near(F('pipe',{L:6,M:.3}).max,5.2993*2.5,.01);
+  near(F('bub',{a:0,p:1}).c,1480,1e-6); near(F('bub',{a:.5,p:1}).c,Math.sqrt(1.4e5/(1000*.25)),.2);
+  near(F('ramp',{k:1,d:10}).steps[0].b,31.85,.05); near(F('ramp',{k:0,d:10}).p,.499,.001); // oblique shock chart, M = 2.5, 10 degrees
+  }
+  { const p=id=>labs['rot-'+id],F=(id,st)=>p(id).facts(st);
+  near(F('tri',{cu:12,cm:5,u:19}).H,23.24,.01); near(F('lean',{b:90,q:1}).H,25*25/9.81,1e-6); near(F('lean',{b:30,q:.8}).H,25*(25-4/Math.tan(Math.PI/6))/9.81,1e-6);
+  const b=F('best',{k:0,m:1}); near(b.H,50-.03*b.q**2,1e-6); near(F('similar',{m:.5,d:2}).Q,4,1e-9); near(F('similar',{m:.5,d:2}).P,4,1e-9);
+  near(F('pick',{h:2,q:-1}).N,1450*Math.sqrt(.1)/10**1.5,1e-6); near(F('suck',{h:0,T:20}).v,2.339/9.81,.001); near(F('suck',{h:0,T:80}).v,47.4/9.81,.02);
+  near(F('cup',{x:.5,b:180}).e,1,1e-9); near(F('cup',{x:.46,b:165}).e,2*.46*.54*1.9659,1e-3);
+  near(F('stage',{x:Math.cos(Math.PI/9)/2,r:0}).e,Math.cos(Math.PI/9)**2,1e-9); near(F('stage',{x:Math.cos(Math.PI/9),r:1}).w,Math.cos(Math.PI/9)**2,1e-9);
+  near(F('tube',{D:2,h:2}).lost,1.75**2/19.62,1e-9); near(F('stroke',{t:1,L:800}).h,1200*2/9.81,1e-6); near(F('stroke',{t:10,L:800}).h,800*2/9.81/10*2,1e-6);
+  near(F('store',{H:300,V:1}).E,.736,.001); near(p('surge').h(.6),Math.max(p('surge').h(.55),p('surge').h(.6),p('surge').h(.65)),1e-9); near(F('coast',{t:3,J:3}).q,.5,1e-9); }
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -15,6 +16,10 @@ Both obey one law. The torque is the change of angular momentum per second. With
 - u = ωr is the speed of the blade.
 - c_u is the part of the water's speed in the direction of the rotation.
 - 1 is the inlet and 2 the outlet. If the water enters without rotation, the last part is zero.
+
+Draw the speeds yourself:
+
+<Lab id="rot-tri" />
 
 <Ask id="E05-12.q01" />
 
@@ -39,6 +44,10 @@ They cross at the **operating point**. There the pump gives just what the pipe n
 
 <Explore id="E05-12" />
 
+Find the best point:
+
+<Lab id="rot-best" />
+
 ### What if you change the speed?
 
 For the same pump at a new speed n:
@@ -61,6 +70,10 @@ The **specific speed** compares machines:
 - Medium value: mixed flow. For turbines: **Francis**.
 - Large value (little head, much flow): an **axial** wheel like a ship's propeller. For turbines: **Kaplan**.
 
+Choose the wheel:
+
+<Lab id="rot-pick" />
+
 ### Why must a pump not suck too hard?
 
 In the inlet the pressure is low. If it falls below the vapour pressure, bubbles form. They collapse on the blades and destroy them. This is **cavitation**. So the head above vapour pressure at the inlet must be larger than the pump needs:
@@ -68,6 +81,10 @@ In the inlet the pressure is low. If it falls below the vapour pressure, bubbles
 NPSH available > NPSH required.
 
 <Math tex={String.raw`NPSH_a=\frac{p_{atm}-p_v}{\rho g}-h_{suction}-h_{loss}`} display={true}/>
+
+Lift the pump until it fails:
+
+<Lab id="rot-suck" />
 
 <Ask id="E05-12.q05" />
 

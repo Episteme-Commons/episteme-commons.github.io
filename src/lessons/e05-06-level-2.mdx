@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Say when Bernoulli holds, and why.
   - Find speeds from pressures and heights.
   - Use heads with pumps, turbines and losses.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -48,6 +49,10 @@ Power of the water: P = ρ·g·Q·H. A pump needs P/η from its motor. A turbine
 
 **Example 2.** 20 l/s, 30 m up, 4 m loss: H = 34 m, P = 9.81 × 0.02 × 34 = **6.7 kW**.
 
+Choose the height and the pipe:
+
+<Lab id="ber-lift" />
+
 Losses draw a falling line along the pipe:
 
 <Diagram draw="plot" args={{f:'12-12*x/80',names:'head',xmax:'80',ymax:'12',xl:'distance in m',yl:'head in m'}} />
@@ -57,3 +62,7 @@ Losses draw a falling line along the pipe:
 ### Which way does it flow?
 
 Towards the smaller **total** head. Not always downwards, and not always towards the smaller pressure.
+
+Try to make water run uphill, or towards a higher pressure:
+
+<Lab id="ber-way" />

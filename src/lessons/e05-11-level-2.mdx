@@ -1,10 +1,11 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Find Mach number and stagnation values.
   - Say how the area changes the speed below and above Mach 1.
   - Decide if a nozzle is choked, and find its flow.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -46,6 +47,10 @@ Lower the pressure outside. The flow grows until the throat has M = 1. Then p*/p
 
 <Diagram draw="nozzle" args={{pb:'0.528'}} />
 
+Lower the pressure outside:
+
+<Lab id="mach-choke" />
+
 <Ask id="E05-11.q31" />
 
 A lower pressure outside changes nothing more. For air in SI units:
@@ -53,5 +58,9 @@ A lower pressure outside changes nothing more. For air in SI units:
 <Math tex={String.raw`\dot m=0.0404\,\frac{p_0A}{\sqrt{T_0}}`} display={true}/>
 
 **Example 2.** 500 kPa, 300 K, 1 cm²: ṁ = 0.0404 × 500000 × 0.0001/17.3 = **0.117 kg/s**.
+
+Compare Bernoulli with the truth:
+
+<Lab id="mach-pitot" />
 
 Always use absolute pressures.

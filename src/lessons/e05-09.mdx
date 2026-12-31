@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -12,6 +13,10 @@ Water rubs along the wall of a pipe. The pump must pay for this. Dimensional ana
 - V²/(2g) is the head of the motion.
 - f is the **friction factor**, a number without a unit, often between 0.01 and 0.05.
 
+Watch the pressure fall:
+
+<Lab id="pip-drop" />
+
 <Ask id="E05-09.q01" />
 
 ### Where do you find f?
@@ -23,6 +28,10 @@ Water rubs along the wall of a pipe. The pump must pay for this. Dimensional ana
 <Math tex={String.raw`\frac1{\sqrt f}=-2\log_{10}\!\left(\frac{\varepsilon/D}{3.7}+\frac{2.51}{Re\sqrt f}\right)`} display={true}/>
 
 At a very high Re the second part vanishes. Then only the roughness counts, and f stays constant. So the loss grows with V².
+
+Read the chart yourself:
+
+<Lab id="pip-moody" />
 
 <Ask id="E05-09.q02" />
 
@@ -38,6 +47,10 @@ Typical values of K: sharp inlet 0.5, outlet into a tank 1, bend 0.3, open globe
 
 **Why is K = 1 at an outlet?** The jet mixes with the water at rest. All its energy of motion is lost.
 
+Put a part into the pipe:
+
+<Lab id="pip-parts" />
+
 <Ask id="E05-09.q03" />
 
 ### What if the pipe is not round?
@@ -50,6 +63,10 @@ Use the **hydraulic diameter** D_h = 4A/P. A is the area of the flow, and P is t
 - **In parallel** (side by side): the same loss, and the flows add up.
 
 It is like electric resistors. But here the loss grows with Q², not with Q.
+
+Let the water choose its way:
+
+<Lab id="pip-side" />
 
 <Ask id="E05-09.q04" />
 

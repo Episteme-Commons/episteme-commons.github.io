@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Decide between laminar and turbulent flow in any channel.
   - Find speed, stress and loss in laminar pipe flow.
   - Describe the layers near a wall in turbulent flow.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -16,6 +17,10 @@ Re = V·d/ν. In pipes: below 2300 laminar, above about 4000 turbulent, in betwe
 <Math tex={String.raw`d_h=\frac{4\cdot\text{area}}{\text{wetted edge}}`} display={true}/>
 
 A square: d<sub>h</sub> = its side. A gap between two pipes: D − d. With a fixed Q, Re = 4Q/(π·ν·d): a narrow pipe has the **larger** Re.
+
+Change the shape of a channel:
+
+<Lab id="lam-duct" />
 
 <Ask id="E05-08.q32" />
 
@@ -48,6 +53,10 @@ Whirls carry fast fluid to the wall and slow fluid away from it. So the profile 
 | below 5 | viscous layer | u/u* = y⁺ |
 | 5 to 30 | in between | – |
 | above 30 | log layer | u/u* = 2.5·ln y⁺ + 5.5 |
+
+Walk away from the wall:
+
+<Lab id="lam-layer" />
 
 **Example 2.** τ = 2.5 Pa in water: u* = √0.0025 = **0.05 m/s**. The viscous layer is 5 × 10⁻⁶/0.05 = **0.1 mm** thick.
 

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -14,6 +15,10 @@ a is the **speed of sound**. This is how fast a small pressure change travels. I
 - M < 1: **subsonic**. The air in front "hears" the body and makes room.
 - M > 1: **supersonic**. The news cannot run ahead. Shock waves form.
 
+Fly past the speed of sound:
+
+<Lab id="mach-cone" />
+
 <Ask id="E05-11.q01" />
 
 ### How hot does the air get when you stop it?
@@ -23,6 +28,10 @@ Bring the flow to rest without heat. All energy of motion becomes enthalpy. The 
 <Math tex={String.raw`\frac{T_0}{T}=1+\frac{\gamma-1}2M^2\qquad\frac{p_0}{p}=\left(\frac{T_0}{T}\right)^{\gamma/(\gamma-1)}`} display={true}/>
 
 The first comes from the energy balance. The second also needs a flow without losses (isentropic). For air (γ = 1.4) the first is simply 1 + 0.2 M².
+
+Stop a stream of air:
+
+<Lab id="mach-stop" />
 
 <Ask id="E05-11.q02" />
 
@@ -37,6 +46,10 @@ You know that a narrower pipe makes water faster. For a gas, mass conservation w
 - **M = 1:** only possible where dA = 0, in the **throat**.
 
 This is why rocket nozzles first get narrow and then wide. It is the nozzle of **de Laval**.
+
+Walk through the nozzle:
+
+<Lab id="mach-laval" />
 
 <Ask id="E05-11.q03" />
 

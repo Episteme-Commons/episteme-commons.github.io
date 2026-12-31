@@ -1,10 +1,11 @@
 ---
-minutes: 50
+minutes: 60
 goals:
   - Weigh energy costs against pipe costs.
   - Balance networks and cooling systems.
   - Find causes of noise, damage and lost flow.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -15,6 +16,10 @@ A wide pipe costs more once. A narrow pipe costs more each hour. The sum has a f
 
 <Diagram draw="plot" args={{f:'20*x/100 / 60*exp(-5*ln(x/100)) / 20*x/100+60*exp(-5*ln(x/100))',names:'pipe / energy / sum',xmin:'100',xmax:'250',ymax:'80',xl:'diameter in mm',yl:'cost per year'}} />
 
+Find the cheapest pipe:
+
+<Lab id="pip-cost" />
+
 <Ask id="E05-09.q58" />
 
 **Example 1.** A friction power of 20 kW all year at 0.1 € per kWh costs **17 500 €**. 10% more diameter saves 38% of it.
@@ -22,6 +27,10 @@ A wide pipe costs more once. A narrow pipe costs more each hour. The sum has a f
 ### Control of the flow
 
 **Valve:** adds loss, and the pump works against it. **Speed:** lowers the curve of the pump. Without height, half of the flow needs 1/8 of the power.
+
+Compare both ways of control:
+
+<Lab id="pip-slow" />
 
 <Ask id="E05-09.q57" />
 
@@ -34,6 +43,10 @@ At each knot, in = out. Around each loop, Σh = 0. Guess flows that fit the knot
 <Math tex={String.raw`\Delta Q=-\frac{\sum h}{2\sum|h/Q|}`} display={true}/>
 
 Repeat until the loops close (Hardy Cross). Programs solve all loops at once.
+
+Close a loop by hand:
+
+<Lab id="pip-loop" />
 
 **Share the flow among many branches:** give each branch the same total length (reverse return) or a valve to balance. In a reactor core, plates with holes at the inlet do this.
 

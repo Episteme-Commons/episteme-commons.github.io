@@ -1,10 +1,11 @@
 ---
-minutes: 50
+minutes: 60
 goals:
   - Tell right from wrong reasons for lift and suction.
   - Judge errors of speed gauges.
   - Plan the head of pumps and power plants.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -21,6 +22,10 @@ Bernoulli links pressure and speed. It does not say which came first. A wing lif
 
 A Pitot tube measures p<sub>total</sub> − p<sub>static</sub>. In thin air, the same speed gives less pressure. V = V<sub>shown</sub>·√(1.225/ρ).
 
+Fly up, then block the tube:
+
+<Lab id="ber-ice" />
+
 <Ask id="E05-06.q57" />
 
 **Compressible flow:** up to a Mach number of 0.3, the error in the density is below 5%.
@@ -33,11 +38,19 @@ A pump does not pull water. The air pushes it. What is left above the vapour pre
 
 **Example 1.** 101.3 kPa, 20 °C (2.3 kPa), z = 3 m, loss 0.5 m: 10.1 − 3.5 = **6.6 m**. With hot water, the pump must stand below the tank. This is why the feed pump of a power plant is in the cellar, under a high tank.
 
+Raise the pump and heat the water:
+
+<Lab id="ber-suck" />
+
 ### How much loss is good?
 
 With a given pipe, the largest power comes when a third of the head is lost.
 
 <Diagram draw="plot" args={{f:'2.598*x*(1-x*x)',names:'power',xmax:'1',ymax:'1.2',xl:'flow / largest flow',yl:'power / best power',mark:'0.577 1'}} />
+
+Look for the best flow:
+
+<Lab id="ber-best" />
 
 But a third of the energy is a lot. Real pipes are wider and lose 5 to 10%. Compare the cost of steel with the value of the energy.
 

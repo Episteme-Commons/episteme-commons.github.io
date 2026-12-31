@@ -1,10 +1,11 @@
 ---
-minutes: 45
+minutes: 55
 goals:
   - Judge flow in cracks, films, porous ground and small channels.
   - Explain liquids that change with shear.
   - Explain how friction in turbulent flow can be lowered.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -12,6 +13,10 @@ import Diagram from '../components/Diagram.astro';
 ### Where laminar flow rules today
 
 **Bearings and seals.** Power loss in a centred bearing: P = μ·V²·(π·d·L)/h. The oil gets hot and thin, so solve for heat and flow together.
+
+Let the bearing find its temperature:
+
+<Lab id="lam-warm" />
 
 **Cracks.** Q ~ h³·Δp/(μ·L). Hot water has a small μ, so leaks grow with temperature. Nuclear plants use the rule "leak before break": a crack must leak clearly before it can grow fast.
 
@@ -24,6 +29,10 @@ import Diagram from '../components/Diagram.astro';
 <Diagram draw="plot" args={{f:'1-x*x / 1-x*x*x*x*x',names:'water / thins out',xmax:'1',ymax:'1.1',xl:'r/R',yl:'speed / largest speed'}} />
 
 Blood and paint get thinner when sheared: the profile is flatter. Mud and tooth paste have a yield stress: the core moves like a plug. To start such a pipe, Δp/L must exceed 2·τ<sub>y</sub>/R.
+
+Push mud through a pipe:
+
+<Lab id="lam-mud" />
 
 <Ask id="E05-08.q57" />
 
@@ -40,6 +49,10 @@ Blood and paint get thinner when sheared: the profile is flatter. Mud and tooth 
 ### The smallest whirls
 
 Large whirls break into smaller ones, down to η = (ν³/ε)<sup>1/4</sup>. In a kitchen mixer, this is about 0.03 mm. A full computation must show them all. Its grid needs about Re<sup>9/4</sup> points. For a ship or a reactor core, this is far out of reach. So we use models of turbulence.
+
+Stir a bowl:
+
+<Lab id="lam-whirl" />
 
 ### Interview questions
 

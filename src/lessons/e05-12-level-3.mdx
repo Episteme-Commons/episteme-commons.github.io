@@ -1,10 +1,11 @@
 ---
-minutes: 90
+minutes: 100
 goals:
   - Use velocity triangles with blade angles.
   - Find operating points, NPSH and scaled machines.
   - Work with specific speed and stages.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -18,6 +19,10 @@ The water leaves along the blade. β is the angle between blade and edge:
 **Example 1.** u = 30 m/s, c<sub>m</sub> = 4 m/s, β = 30°. c<sub>u</sub> = 30 − 6.93 = 23.1 m/s. H = 30 × 23.1/9.81 = **71 m**.
 
 <Diagram draw="vel" args={{u:'30',cu:'23.1',cm:'4'}} />
+
+Turn the blades:
+
+<Lab id="rot-lean" />
 
 <Ask id="E05-12.q45" />
 
@@ -38,6 +43,10 @@ Backward blades (β < 90°): H falls with Q. Radial: H stays. Forward: H grows, 
 Set pump = system: A − B·Q² = z + K·Q². Is it stable? The curve of the system must be steeper than that of the pump. If not, the flow surges.
 
 <Diagram draw="plot" args={{f:'60-4*x*x / 20+6*x*x',names:'pump / system',xmax:'4',ymax:'80',xl:'flow',yl:'head in m',mark:'2 44'}} />
+
+Look for the point where the flow swings:
+
+<Lab id="rot-surge" />
 
 **NPSH offered:** (p<sub>in</sub> − p<sub>v</sub>)/(ρg) + V²/(2g), with absolute pressures and the vapour pressure at the real temperature.
 
@@ -66,6 +75,10 @@ The **degree of reaction** is the drop of enthalpy in the moving blades over the
 
 One wheel for the full drop of a boiler would turn too fast. So the drop is shared: many pressure stages, or two moving rows behind one nozzle (Curtis).
 
+Compare the two stages:
+
+<Lab id="rot-stage" />
+
 ### The draft tube
 
 A widening tube leads the water from a Francis or Kaplan wheel down to the lower level. It wins back the height above the water and most of the speed. At its top, the pressure is below the air pressure:
@@ -73,6 +86,10 @@ A widening tube leads the water from a Francis or Kaplan wheel down to the lower
 <Math tex={String.raw`\frac{p}{\rho g}=-h-\frac{V_1^2-V_2^2}{2g}`} display={true}/>
 
 Too low a pressure means cavitation. This limits the height h.
+
+Widen the tube:
+
+<Lab id="rot-tube" />
 
 ### Exam traps
 

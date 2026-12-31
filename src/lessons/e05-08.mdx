@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -14,6 +15,10 @@ The **Reynolds number** tells which one to expect. For a round pipe:
 <Math tex={String.raw`Re=\frac{\rho VD}{\mu}=\frac{VD}{\nu}`} display={true}/>
 
 Below about 2300 the flow in a pipe is laminar. Above about 4000 it is usually turbulent. In between, it can change back and forth.
+
+Repeat the famous experiment:
+
+<Lab id="lam-dye" />
 
 <Ask id="E05-08.q01" />
 
@@ -33,6 +38,10 @@ So the stress grows evenly from zero in the middle to its largest value at the w
 
 The speed in the middle is **twice** the average speed.
 
+Choose the plug yourself:
+
+<Lab id="lam-plug" />
+
 <Ask id="E05-08.q03" />
 
 ### How much flows through?
@@ -43,6 +52,10 @@ Add up all rings of the pipe. This is the law of Hagen and Poiseuille:
 
 Look at the fourth power. Half the radius lets only 1/16 of the flow pass. This is why a slightly narrowed blood vessel is so dangerous.
 
+Make the vessel narrower:
+
+<Lab id="lam-four" />
+
 <Ask id="E05-08.q04" />
 
 ### What changes in a turbulent flow?
@@ -50,6 +63,10 @@ Look at the fourth power. Half the radius lets only 1/16 of the flow pass. This 
 Eddies carry fast fluid to the wall and slow fluid to the middle. So the profile gets **flat** in the middle and very steep at the wall. A steep profile means more friction. In return, heat and dye mix much better.
 
 <Explore id="E05-08" />
+
+Compare the two profiles:
+
+<Lab id="lam-flat" />
 
 There is no simple formula for turbulent flow. You split the velocity into an average and a fluctuation, u = ū + u′. The fluctuations act like an extra stress. Engineers use measurements and models for it.
 
