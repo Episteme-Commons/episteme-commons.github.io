@@ -12,6 +12,7 @@ import {statePlan,reachPlan,stepPlan,planCart} from '../src/lib/state.mjs';
 import {taylorPlan,gasPlan,groupPlan,causeLinks} from '../src/lib/deep.mjs';
 import {sievePlan,factorPlan,budgetPlan,bitsPlan,gridsPlan} from '../src/lib/research.mjs';
 import {rootsPlan,zigzagPlan,marchPlan,rodPlan,stencilPlan} from '../src/lib/solve.mjs';
+import {boxesPlan,frontPlan,tunePlan,wigglePlan,cutPlan,rangesPlan} from '../src/lib/model.mjs';
 import {locusPlan,rootsOf,freqPlan,pidPlan} from '../src/lib/freq.mjs';
 import {planePlan,secondPlan,reducePlan} from '../src/lib/resp.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
@@ -588,4 +589,22 @@ test('solver figures: roots, rounds, steps, rod and grid point agree with other 
  {const p=rodPlan({v:'0 / 1 / 0',r:.2,n:5});near(p.V.at(-1)[1],.6**5)}{const p=rodPlan({v:'0 / 1 / 0',r:.2,n:5,way:'back'});near(p.V.at(-1)[1],1.4**-5)}
  {const p=rodPlan({v:'100 / 0 / 0 / 0 / 0',r:5,n:200,way:'back'});near(p.V.at(-1)[2],50,1e-6)}
  near(stencilPlan({v:'100 / 20 / 40 / 60',add:5}).mid,60);
+});
+test('front, knob, flexible curve and cut axis match other ways to calculate them',()=>{
+ const n=x=>Number(x.replace('−','-').split(/[ %]/)[0]);
+ assert.equal(rows('R10-07',100)['Highest value'],'1');assert.equal(rows('R10-07',100)['Cells in the blur'],'0');assert.ok(n(rows('R10-07',50)['Way of the front'])===10);
+ {const P=[[1,8.3],[2,6.6],[4,4.6],[6,2.9],[8,2.1]];for(const s of [10,20,40])assert.ok(Math.abs(P.reduce((a,[x,y])=>a+(y-10*Math.E**(-s*x/100))**2,0)-n(rows('R10-08',s)['Sum of squares']))<.006)}
+ assert.ok(n(rows('R10-09',6)['Error on used points'])<.005&&n(rows('R10-09',6)['Error on hidden points'])>1);
+ assert.equal(n(rows('R10-10',950)['The new bar looks']),3);assert.equal(rows('R10-10',0)['Real ratio'],'1.02');
+});
+test('model figures: cells keep the total, the front keeps its amount, fits agree with formulas',()=>{
+ const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`);
+ {const p=boxesPlan({q:'100 / 80 / 70 / 50',s:'5'});near(p.total,100-50+15);near(p.net[1],15)}
+ for(const way of ['up','high']){const p=frontPlan({C:.4,n:10,way});near(p.U.at(-1).reduce((a,b)=>a+b,0),6+.4*10,1e-6)}
+ {const p=frontPlan({C:.5,n:3});near(p.U[3][6],1-.5**3);near(p.U[3][8],.5**3)}
+ {const p=frontPlan({C:.5,n:20,way:'high'});assert.ok(p.most<=1+1e-9&&p.least>=-1e-9&&p.width<frontPlan({C:.5,n:20}).width)}
+ near(tunePlan({d:'1 3 / 2 11',f:'p*x',pmin:0,pmax:10}).best,5,1e-6);
+ {const p=wigglePlan({d:'0 1 / 1 3 / 2 4',m:1});near(p.F(0),2.6667-1.5,1e-4);near(p.F(2)-p.F(0),3,1e-9)}
+ {const d='0 0 / 1 0 / 2 6';near(wigglePlan({d,m:1,l:2}).w[1],6/(2+2));near(wigglePlan({d,m:2}).train,0,1e-9)}
+ near(cutPlan({v:'96 / 98',from:95}).seen,3);near(rangesPlan({m:'10 / 12',u:'0.6 / 0.8'}).z,2);
 });

@@ -1,0 +1,62 @@
+---
+minutes: 55
+goals:
+  - Find the balance between a stiff and a flexible model.
+  - Do cross-validation and read its numbers.
+  - Say how much an inverse problem makes errors grow, and calm it with λ.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two ways to be wrong
+
+The error on new data has three parts:
+
+- **Bias:** the model is too stiff and misses the true form.
+- **Variance:** the model is too flexible. With other data, you would get a very different curve.
+- **Noise:** the part that nobody can predict.
+
+More flexibility lowers the first part and raises the second one. The best model has the smallest **sum**. More data lower the variance, but not the bias.
+
+<Ask id="R10-09.q31" />
+
+### Models that are linear in their weights
+
+Many models are a sum of fixed functions with free weights: y = w₀ + w₁·x + w₂·x² + … . The curve is bent, but the weights appear only with the power one. So least squares gives one system of linear equations:
+
+<Math tex={String.raw`(X^TX)\,w=X^Ty`} display={true}/>
+
+Each row of X is one point, each column is one function.
+
+**Ridge** adds a punishment for large weights:
+
+<Math tex={String.raw`\sum (y_i-f_i)^2+\lambda\sum w_j^2,\qquad (X^TX+\lambda I)\,w=X^Ty`} display={true}/>
+
+For one weight, y = w·x, this gives w = Σxy/(Σx² + λ). A larger λ pulls w towards zero.
+
+**Example 1.** Σxy = 30, Σx² = 10. λ = 0: w = 3. λ = 5: w = **2**. λ = 20: w = **1**.
+
+Punishing needs a fair scale: first bring all inputs to a similar size, and do not punish the constant w₀.
+
+### Cross-validation
+
+Split the data into K groups. Fit K times, and leave out another group each time. The mean of the K hidden errors tells you which λ or which degree to take.
+
+<Ask id="R10-09.q32" />
+
+At the very end, use a third set that you have **never** touched, to say how good the chosen model is.
+
+<Diagram draw="wiggle" args={{d:'0 1 / 1 2.6 / 2 2.4 / 3 4.4 / 4 4 / 5 5.8 / 6 5.6',t:'0.5 1.6 / 2.5 3.3 / 5.5 5.8',m:'6',l:'0.5',xmax:'6',ymax:'8',show:'1'}} caption="Still degree 6, but with a punishment for large weights. The curve is calm, and the open points are close to it." />
+
+### Going back makes errors grow
+
+A forward model A turns a cause x into an effect y. If the weakest direction has the gain s_min and the strongest one s_max, then
+
+<Math tex={String.raw`\text{error of the cause}\le\frac{\text{error of the effect}}{s_{min}},\qquad \kappa=\frac{s_{max}}{s_{min}}`} display={true}/>
+
+κ is the **condition number**. κ = 1000 means: an error of 0.1% can become 100%.
+
+<Ask id="R10-09.q33" />
+
+**Example 2.** Heat pulses at a wall reach a deep sensor very weakly. A pulse of 1 s arrives with only 1% of its height. With a noise of 0.1 K, the pulse is only known to ±10 K. A slow change over an hour arrives with 90%, and is known to ±0.11 K.

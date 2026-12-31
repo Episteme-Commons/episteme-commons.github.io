@@ -1921,6 +1921,38 @@
       "locator": "The 1D diffusion equation: slides of the open book",
       "url": "https://hplgit.github.io/fdm-book/doc/pub/diffu/html/slides_diffu-1.html",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "cfd-direct-volume",
+      "author": "C. J. Greenshields and H. G. Weller",
+      "title": "Notes on Computational Fluid Dynamics: General Principles",
+      "locator": "§4.1 The finite volume concept",
+      "url": "https://doc.cfd.direct/notes/cfd-general-principles/the-finite-volume-concept",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "preston-think-before-fit",
+      "author": "S. Preston, R. D. Wilkinson, R. H. Clayton, M. J. Chappell and G. R. Mirams",
+      "title": "Think before you fit: parameter identifiability, sensitivity and uncertainty in systems biology models",
+      "locator": "Structural and practical identifiability",
+      "url": "https://arxiv.org/html/2508.18853v1",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "edinburgh-mlpr-regularization",
+      "author": "University of Edinburgh, School of Informatics",
+      "title": "Machine Learning and Pattern Recognition: lecture notes 2020",
+      "locator": "Linear regression, overfitting, and regularization",
+      "url": "https://mlpr.inf.ed.ac.uk/2020/notes/w1d_linear_regression_regularization.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "mensh-kording-ten-rules",
+      "author": "B. Mensh and K. Kording",
+      "title": "Ten simple rules for structuring papers",
+      "locator": "All ten rules",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5619685/",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -7410,6 +7442,166 @@
       "definition": "New values come directly from old ones, without solving a system.",
       "source_ids": [
         "langtangen-diffusion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "volumes.face-flux",
+      "title": "Flow through a face",
+      "lesson_id": "R10-07",
+      "definition": "The amount that passes a face of a cell in each second.",
+      "source_ids": [
+        "cfd-direct-volume"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "volumes.conservation",
+      "title": "Conservation in a scheme",
+      "lesson_id": "R10-07",
+      "definition": "What leaves one cell enters its neighbour, so nothing gets lost.",
+      "source_ids": [
+        "cfd-direct-volume"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "volumes.upwind",
+      "title": "Upwind value",
+      "lesson_id": "R10-07",
+      "definition": "A flow carries the value of the cell from which it comes.",
+      "source_ids": [
+        "cfd-direct-volume"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "volumes.numerical-diffusion",
+      "title": "Numerical diffusion",
+      "lesson_id": "R10-07",
+      "definition": "A blur of sharp fronts that comes from the method, not from nature.",
+      "source_ids": [
+        "cfd-direct-volume"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "inference.calibration",
+      "title": "Calibration",
+      "lesson_id": "R10-08",
+      "definition": "Unknown numbers of a model are set so that it agrees with measurements.",
+      "source_ids": [
+        "preston-think-before-fit"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "inference.identifiability",
+      "title": "Identifiability",
+      "lesson_id": "R10-08",
+      "definition": "The data can fix the value of a parameter.",
+      "source_ids": [
+        "preston-think-before-fit"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "inference.sensitivity",
+      "title": "Sensitivity of a model",
+      "lesson_id": "R10-08",
+      "definition": "How much the output changes when a parameter changes.",
+      "source_ids": [
+        "preston-think-before-fit"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "inference.independent-test",
+      "title": "Test with new data",
+      "lesson_id": "R10-08",
+      "definition": "A model is judged with data that did not help to set it.",
+      "source_ids": [
+        "preston-think-before-fit"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "datamodel.overfitting",
+      "title": "Overfitting",
+      "lesson_id": "R10-09",
+      "definition": "A flexible model also learns the noise of its data.",
+      "source_ids": [
+        "edinburgh-mlpr-regularization"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "datamodel.cross-validation",
+      "title": "Cross-validation",
+      "lesson_id": "R10-09",
+      "definition": "Each group of the data is hidden once and used as a test.",
+      "source_ids": [
+        "edinburgh-mlpr-regularization"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "datamodel.inverse-problem",
+      "title": "Inverse problem",
+      "lesson_id": "R10-09",
+      "definition": "The cause is searched from its measured effect.",
+      "source_ids": [
+        "edinburgh-mlpr-regularization"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "datamodel.regularization",
+      "title": "Regularization",
+      "lesson_id": "R10-09",
+      "definition": "A punishment for wild answers makes a weak problem calm.",
+      "source_ids": [
+        "edinburgh-mlpr-regularization"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "communication.claim",
+      "title": "Claim and evidence",
+      "lesson_id": "R10-10",
+      "definition": "A statement is judged by its comparison, its method and its range.",
+      "source_ids": [
+        "mensh-kording-ten-rules"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "communication.honest-figure",
+      "title": "Honest figure",
+      "lesson_id": "R10-10",
+      "definition": "A picture that shows size, scatter and units as they are.",
+      "source_ids": [
+        "mensh-kording-ten-rules"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "communication.single-message",
+      "title": "One main message",
+      "lesson_id": "R10-10",
+      "definition": "A text is built around one statement that the reader keeps.",
+      "source_ids": [
+        "mensh-kording-ten-rules"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "communication.structure",
+      "title": "Context, content, conclusion",
+      "lesson_id": "R10-10",
+      "definition": "Each part says why, then what, and then what it means.",
+      "source_ids": [
+        "mensh-kording-ten-rules"
       ],
       "scientific_status": "draft"
     }
@@ -16523,6 +16715,215 @@
       "conditions": "One dimension, equal nodes.",
       "source_ids": [
         "langtangen-diffusion"
+      ]
+    },
+    {
+      "id": "edge.808",
+      "from": "fluidlaw.control-volume",
+      "to": "volumes.face-flux",
+      "type": "prerequisite_for",
+      "reason": "Each cell is a small control volume with faces.",
+      "conditions": "Cells that fill the body.",
+      "source_ids": [
+        "cfd-direct-volume"
+      ]
+    },
+    {
+      "id": "edge.809",
+      "from": "conduction.heat-equation",
+      "to": "volumes.face-flux",
+      "type": "prerequisite_for",
+      "reason": "The slope between two cells gives the heat that passes their face.",
+      "conditions": "Conduction.",
+      "source_ids": [
+        "cfd-direct-volume"
+      ]
+    },
+    {
+      "id": "edge.810",
+      "from": "volumes.face-flux",
+      "to": "volumes.conservation",
+      "type": "prerequisite_for",
+      "reason": "Both neighbours use the same number for their joint face.",
+      "conditions": "One value for each face.",
+      "source_ids": [
+        "cfd-direct-volume"
+      ]
+    },
+    {
+      "id": "edge.811",
+      "from": "fluidlaw.continuity",
+      "to": "volumes.conservation",
+      "type": "prerequisite_for",
+      "reason": "Mass is kept in each cell and in total.",
+      "conditions": "No leaks at the faces.",
+      "source_ids": [
+        "cfd-direct-volume"
+      ]
+    },
+    {
+      "id": "edge.812",
+      "from": "volumes.upwind",
+      "to": "volumes.numerical-diffusion",
+      "type": "prerequisite_for",
+      "reason": "The upwind value is calm, but it smears a sharp front.",
+      "conditions": "First-order upwind.",
+      "source_ids": [
+        "cfd-direct-volume"
+      ]
+    },
+    {
+      "id": "edge.813",
+      "from": "numerics.discretisation",
+      "to": "volumes.upwind",
+      "type": "prerequisite_for",
+      "reason": "The value at a face must be made from values in the cells.",
+      "conditions": "Values are stored in the cells.",
+      "source_ids": [
+        "cfd-direct-volume"
+      ]
+    },
+    {
+      "id": "edge.814",
+      "from": "chance.least-squares",
+      "to": "inference.calibration",
+      "type": "prerequisite_for",
+      "reason": "The best parameter has the smallest sum of squares.",
+      "conditions": "Errors of equal size.",
+      "source_ids": [
+        "preston-think-before-fit"
+      ]
+    },
+    {
+      "id": "edge.815",
+      "from": "inference.calibration",
+      "to": "inference.independent-test",
+      "type": "distinguishes_from",
+      "reason": "One sets the numbers, the other one judges the result.",
+      "conditions": "Two separate sets of data.",
+      "source_ids": [
+        "preston-think-before-fit"
+      ]
+    },
+    {
+      "id": "edge.816",
+      "from": "inference.sensitivity",
+      "to": "inference.identifiability",
+      "type": "prerequisite_for",
+      "reason": "Without an effect on the output, a parameter can not be found.",
+      "conditions": "Same measured output.",
+      "source_ids": [
+        "preston-think-before-fit"
+      ]
+    },
+    {
+      "id": "edge.817",
+      "from": "numerics.validation",
+      "to": "inference.independent-test",
+      "type": "prerequisite_for",
+      "reason": "A fair comparison with the world needs new cases.",
+      "conditions": "Uncertainties are known.",
+      "source_ids": [
+        "preston-think-before-fit"
+      ]
+    },
+    {
+      "id": "edge.818",
+      "from": "taylor.polynomial",
+      "to": "datamodel.overfitting",
+      "type": "relates_to",
+      "reason": "A high degree is flexible enough to follow noise.",
+      "conditions": "Few points with noise.",
+      "source_ids": [
+        "edinburgh-mlpr-regularization"
+      ]
+    },
+    {
+      "id": "edge.819",
+      "from": "datamodel.overfitting",
+      "to": "datamodel.cross-validation",
+      "type": "prerequisite_for",
+      "reason": "Hidden points make overfitting visible.",
+      "conditions": "Groups are independent.",
+      "source_ids": [
+        "edinburgh-mlpr-regularization"
+      ]
+    },
+    {
+      "id": "edge.820",
+      "from": "inference.identifiability",
+      "to": "datamodel.inverse-problem",
+      "type": "prerequisite_for",
+      "reason": "Two causes with the same effect can not be told apart.",
+      "conditions": "Same measured effect.",
+      "source_ids": [
+        "preston-think-before-fit"
+      ]
+    },
+    {
+      "id": "edge.821",
+      "from": "datamodel.inverse-problem",
+      "to": "datamodel.regularization",
+      "type": "prerequisite_for",
+      "reason": "Going back makes errors grow, so wild answers are punished.",
+      "conditions": "Some knowledge about the cause.",
+      "source_ids": [
+        "edinburgh-mlpr-regularization"
+      ]
+    },
+    {
+      "id": "edge.822",
+      "from": "science.evidence-strength",
+      "to": "communication.claim",
+      "type": "prerequisite_for",
+      "reason": "A claim is only as strong as the evidence behind it.",
+      "conditions": "The method is reported.",
+      "source_ids": [
+        "mensh-kording-ten-rules"
+      ]
+    },
+    {
+      "id": "edge.823",
+      "from": "chance.uncertainty",
+      "to": "communication.claim",
+      "type": "prerequisite_for",
+      "reason": "A difference must be compared with the uncertainty.",
+      "conditions": "Uncertainties are known.",
+      "source_ids": [
+        "mensh-kording-ten-rules"
+      ]
+    },
+    {
+      "id": "edge.824",
+      "from": "chance.uncertainty",
+      "to": "communication.honest-figure",
+      "type": "prerequisite_for",
+      "reason": "A picture must show how certain a value is.",
+      "conditions": "More than one run.",
+      "source_ids": [
+        "mensh-kording-ten-rules"
+      ]
+    },
+    {
+      "id": "edge.825",
+      "from": "research.question",
+      "to": "communication.single-message",
+      "type": "prerequisite_for",
+      "reason": "The main message is the answer to the question.",
+      "conditions": "One main question.",
+      "source_ids": [
+        "mensh-kording-ten-rules"
+      ]
+    },
+    {
+      "id": "edge.826",
+      "from": "communication.single-message",
+      "to": "communication.structure",
+      "type": "prerequisite_for",
+      "reason": "Each part serves the one message.",
+      "conditions": "One main message.",
+      "source_ids": [
+        "mensh-kording-ten-rules"
       ]
     }
   ]

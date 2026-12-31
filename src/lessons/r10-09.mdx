@@ -1,0 +1,56 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Let the data find the rule
+
+Sometimes you have no formula from physics, but you have many measurements. Then you can take a flexible curve and let it learn from the points. This is a **data-driven model**.
+
+How flexible should it be?
+
+<Ask id="R10-09.q01" />
+
+Each measurement has a bit of chance in it, the **noise**. A very flexible curve also learns the noise. This is called **overfitting**. It is like a student who learns the answers by heart, but not the subject.
+
+<Diagram draw="wiggle" args={{d:'0 1 / 1 2.6 / 2 2.4 / 3 4.4 / 4 4 / 5 5.8 / 6 5.6',t:'0.5 1.6 / 2.5 3.3 / 5.5 5.8',m:'6',xmax:'6',ymax:'8',show:'1'}} caption="The curve hits all black points. But the open points, which it has never seen, lie far away from it." />
+
+### Keep some points away
+
+You can not see overfitting in the points that you used. So hide some points before you start. Fit with the others. Then test with the hidden ones.
+
+<Ask id="R10-09.q02" />
+
+<Ask id="R10-09.q03" />
+
+<Explore id="R10-09" />
+
+If you have few points, take turns. Each group is hidden once. This is **cross-validation**.
+
+### From the effect back to the cause
+
+A doctor sees the shadow of a bone and thinks about the bone. An engineer hears a machine and thinks about the damage. To go from effect to cause is an **inverse problem**.
+
+<Ask id="R10-09.q04" />
+
+Inverse problems are hard for one reason: small errors in the effect can make large errors in the cause.
+
+<Ask id="R10-09.q05" />
+
+The cure is to add what you know: the cause is smooth, or not too large. We punish wild answers. This is called **regularization**:
+
+<Math tex={String.raw`\text{misfit}+\lambda\,(\text{size of the answer})^2\;\to\;\text{smallest}`} display={true}/>
+
+### Worked engineering example
+
+A wall is 0.2 m thick. A sensor inside sits 0.05 m from the inner side and shows 60.0 °C. The outer side has 30.0 °C. How hot is the inner side? The wall is at rest, so the temperature is a straight line.
+
+1. **Slope:** from 0.05 m to 0.2 m the temperature falls by 30 K in 0.15 m. That is 200 K/m.
+2. **Go back to the inner side:** 60 + 200 × 0.05 = **70 °C**.
+3. **Now with an error:** the sensor shows 0.5 K too much. Slope: 30.5/0.15 = 203.3 K/m. Inner side: 60.5 + 10.2 = 70.7 °C.
+4. **Compare:** an error of 0.5 K became 0.67 K. It grew by 0.2/0.15 = **1.33**.
+5. **Deeper sensor:** at 0.15 m, the factor is 0.2/0.05 = **4**. The same error becomes 2 K.
+
+So put the sensor close to the place that you want to know.
+
+For more, read [linear regression, overfitting, and regularization](https://mlpr.inf.ed.ac.uk/2020/notes/w1d_linear_regression_regularization.html), notes from the University of Edinburgh.

@@ -1,0 +1,63 @@
+---
+minutes: 50
+goals:
+  - Check a claim with numbers: comparison, range and rates.
+  - Choose and repair a chart.
+  - Write an abstract and a results part.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Check the numbers yourself
+
+Take a pencil, and do three small sums for each claim.
+
+**1. Absolute and relative.** "Halves the failures" can mean from 40% to 20%, or from 0.02% to 0.01%. The useful number is the **difference**, and its inverse: how many parts must I treat to save one?
+
+**Example 1.** Failures fall from 5% to 4%. Relative: −20%. Absolute: 1 point. One saved part for each 1/0.01 = **100** parts.
+
+<Ask id="R10-10.q31" />
+
+**2. Is it more than chance?** z = |x − y|/√(u² + v²). Below about 2: not clear.
+
+**3. How many tries?** With 20 tests at the 5% level, one false alarm is expected, even if nothing is true. The chance for at least one is 1 − 0.95²⁰ = **64%**.
+
+And look at what kind of study it is:
+
+| Study | It can show |
+|---|---|
+| one case | that a thing is possible |
+| look at existing data | that two things go together |
+| test with chance groups | that one thing causes the other |
+| many studies together | how sure we are in total |
+
+### The right chart
+
+- Compare amounts: **bars from zero**.
+- Change over time: a **line**.
+- Two quantities: **points**.
+- Range over many powers of ten: a **log axis**, and say so.
+- Few numbers: a **table**, or just a sentence.
+
+<Ask id="R10-10.q32" />
+
+<Diagram draw="cut" args={{v:'201 / 207',names:'old / new',from:'200',max:'210',yl:'power in kW'}} caption="The new pump looks seven times as strong. It gives 3% more. The axis starts at 200." />
+
+**Example 2.** On a log axis, equal steps mean equal **factors**. From 10 to 100 is as far as from 100 to 1000. A straight line there means: always the same percentage of growth.
+
+### Six sentences for an abstract
+
+1. **Context:** why does it matter?
+2. **Gap:** what was not known?
+3. **What we did,** in one line.
+4. **What we found,** with number and range.
+5. **What it means.**
+6. **Where it ends.**
+
+<Ask id="R10-10.q33" />
+
+The same order works for each paragraph: the first sentence says what it is about, the last one says what to remember. In the results part, each paragraph starts with the finding, not with the figure.
+
+- Weak: "Fig. 3 shows the results of the tests."
+- Strong: "Above 60 °C, the glue loses half of its strength (Fig. 3)."

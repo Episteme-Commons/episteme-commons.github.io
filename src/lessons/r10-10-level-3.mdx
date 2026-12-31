@@ -1,0 +1,64 @@
+---
+minutes: 55
+goals:
+  - Judge a study with numbers: power, many tests, hidden choices.
+  - Show uncertainty and size without tricks.
+  - Plan a paper, a talk and an answer to a reviewer.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### How often is a "clear" result true?
+
+A test has the false alarm rate α = 5% and the power 80%. Of 1000 new ideas, 100 are true.
+
+- True ones found: 80.
+- False alarms: 5% of 900 = 45.
+- So of 125 clear results, only 80 are true: **64%**.
+
+With a power of only 20%, it is 20 of 65: **31%**. Small studies do not only miss effects. Their positive results are also less often true.
+
+<Ask id="R10-10.q44" />
+
+### Many tests
+
+If you test m things, use α/m for each one (**Bonferroni**), or say that you were only searching, and test the find again with new data.
+
+**Signs of trouble in a paper**
+
+- The number of runs is missing, or it changes from figure to figure.
+- "Typical results are shown." Typical for whom?
+- Points were removed, and no rule was given before.
+- The control is weak: a new method, well tuned, against an old one, not tuned.
+- Only p-values, no size of the effect.
+
+### Size, not only "clear"
+
+With very many runs, each tiny difference becomes clear. So always give the **size** with its range, and compare it with what matters in practice.
+
+**Example.** Efficiency +0.05 ± 0.01 points: z = 5, very clear, and useless. +3 ± 2 points: z = 1.5, not clear, but worth a larger test.
+
+<Diagram draw="ranges" args={{m:'0.5 / 3',u:'0.1 / 2',k:'2',names:'A / B',min:'-2',max:'8',xl:'gain in points, with 95% range'}} caption="A is certain, but small. B is uncertain, but it may be large. Both facts belong into the text." />
+
+### Error bars: which ones?
+
+The same data can have three kinds of bars. For n runs with the scatter s:
+
+- **s:** how much single runs differ.
+- **s/√n:** how exact the mean is.
+- **about 2s/√n:** the 95% range of the mean.
+
+A bar without a label can mean any of these. For n = 16, the first one is **4 times** as long as the second one.
+
+<Ask id="R10-10.q45" />
+
+### Plan before you write
+
+1. Write the message in one sentence.
+2. Choose 3 to 5 figures that prove it. Write their titles as findings.
+3. Put one sentence under each figure: this is your results part.
+4. Now write the method, so that others can repeat it.
+5. Then the introduction: from the wide field to the gap.
+6. Discussion: answer, limits, meaning.
+7. Title and abstract last, but with the most care.

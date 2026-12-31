@@ -1,0 +1,63 @@
+---
+minutes: 45
+goals:
+  - Find hidden mistakes in a data-driven study.
+  - Choose λ with a reason.
+  - Decide when physics, data or both should lead.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Too good to be true
+
+A model predicts bearing faults with 99.8%. Before you celebrate, look for **leakage**: information from the test has slipped into the training.
+
+- **Same machine in both sets.** The model knows the machine, not the fault.
+- **Scaling before splitting.** The mean of all data already contains the test data.
+- **A sensor from the future.** The repair date is one of the inputs.
+- **Tuning on the test set.** Each look at it uses it up.
+
+And look at the counts. If only 1 of 500 bearings fails, a "model" that always says "good" is right in 99.8%.
+
+<Ask id="R10-09.q57" />
+
+### Which λ?
+
+- **Cross-validation:** the smallest hidden error. Good for predictions.
+- **The noise is known:** do not fit better than the noise. Choose λ so that the misfit is about n·σ². This is the **discrepancy principle**.
+- **L-curve:** plot misfit against size of the answer. Take the corner.
+- **Bayes:** noise σ, expected size of the weights τ. Then λ = σ²/τ². A punishment is nothing else than knowledge that you had before.
+
+<Ask id="R10-09.q58" />
+
+### Physics, data, or both?
+
+| | Physics model | Data model |
+|---|---|---|
+| Needs | laws, few parameters | many examples |
+| Outside of the data | often still good | mostly bad |
+| Unknown effects | misses them | can learn them |
+| Speed | may be slow | very fast |
+
+Good mixes:
+
+- **Learn the rest:** physics first, and data only for the difference.
+- **Fast copy (surrogate):** train on 200 slow simulations, then ask it a million times. It is never better than the simulation behind it.
+- **Build in the rules:** use numbers without units as inputs, or punish a broken balance.
+
+**Example.** Heat transfer in a tube: raw inputs are u, D, ρ, µ, c, k. Six numbers need a huge test plan. With Re and Pr there are only two. A small table is enough, and it also holds for other liquids.
+
+### Honest sharpening
+
+A deconvolved picture or a calculated heat flux always looks smooth, because **you** made it smooth. So say how fine the details are that the data can really show, and test it: put a known sharp pulse into the model, add noise, go back, and look how wide it comes out.
+
+### Interview questions
+
+Answer aloud first.
+
+- **"What is overfitting, and how do you see it?"** Small error on used data, large error on new data.
+- **"What does ridge do?"** It punishes large weights: a little bias for much less variance.
+- **"Why are inverse problems hard?"** Weak patterns are divided by small gains, so the noise explodes.
+- **"Your model has 99% accuracy. What do you ask?"** How rare is the event, how were the data split, what has leaked?
+- **"When would you not use machine learning?"** Few data, use outside of the tested range, or a good law at hand.

@@ -6,6 +6,7 @@ import {statePlan} from './state.mjs';
 import {taylorPlan,gasPlan} from './deep.mjs';
 import {factorPlan} from './research.mjs';
 import {rootsPlan,marchPlan,rodPlan} from './solve.mjs';
+import {frontPlan,tunePlan,wigglePlan} from './model.mjs';
 const num=(x,d=2)=>String(Number(x.toFixed(d))).replace('-','−');
 const line=(x1,y1,x2,y2,c='var(--line)',w=1,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
 const text=(x,y,t,anchor='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" ${extra}>${t}</text>`;
@@ -1155,6 +1156,32 @@ function warmNodes(s){
  return {svg,label:'Temperatures in nine nodes of a rod after twelve steps.',rows:[['Hottest inner node',num(hi,1)+' °C'],['Coldest node',num(lo,1)+' °C']],text:r<=.5?(r<.25?'Slow and smooth.':'Each node stays between its neighbours.'):lo<-1||hi>100?'The swings grow: hotter than the hot end, or colder than the cold one.':'Above 1/2, the first small waves appear.'};
 }
 
+function carriedFront(s){
+ const p=frontPlan({C:String(s/100),n:'20'}),U=p.U.at(-1),X=i=>90+i*11.8,Y=v=>160-Math.max(-.5,Math.min(1.6,v))*80,x=X(Math.min(30,6+p.shift)),bad=p.most>1.001||p.least<-.001;
+ const svg=line(80,Y(0),450,Y(0),'var(--muted)',2)+text(74,Y(1)+5,'hot','end')+text(74,Y(0)+5,'cold','end')+U.map((v,i)=>`<rect x="${X(i).toFixed(1)}" y="${Math.min(Y(v),Y(0)).toFixed(1)}" width="10" height="${Math.max(1,Math.abs(Y(v)-Y(0))).toFixed(1)}" fill="${v>1.001||v<-.001?'var(--warm)':'var(--accent)'}" fill-opacity=".7"/>`).join('')+line(x,Y(0),x,Y(1.1),'var(--ink)',3,'6 5')+text(x,Y(1.18),'true front')+text(262,216,'cells of the pipe after 20 steps');
+ return {svg,label:'A hot front that was carried through a row of cells.',rows:[['Way of the front',num(p.shift,1)+' cells'],['Cells in the blur',bad?'no clear front':String(p.width)],['Highest value',p.most>99?'above 99':num(p.most,2)]],text:s===100?'Exactly one cell in each step: the front stays sharp.':s>100?'The flow jumps over a cell in each step. The values explode.':'The front has a blur, but it stays calm.'};
+}
+
+const KNOB={d:'1 8.3 / 2 6.6 / 4 4.6 / 6 2.9 / 8 2.1',f:'10*exp(0-p*x)',pmin:'0.05',pmax:'0.6'};
+function knob(s){
+ const t=tunePlan(KNOB),k=s/100,S=t.S(k),X=x=>90+x*35,Y=y=>184-y*15,pts=Array.from({length:81},(_,i)=>[X(i/8),Y(t.F(i/8,k))]);
+ const svg=line(90,184,450,184,'var(--ink)',2)+line(90,184,90,24,'var(--ink)',2)+t.D.map(([x,y])=>line(X(x),Y(y),X(x),Y(t.F(x,k)),'var(--warm)',4)).join('')+`<path d="${path(pts)}" fill="none" stroke="var(--accent)" stroke-width="5"/>`+t.D.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y).toFixed(1)}" r="7" fill="var(--ink)"/>`).join('')+text(450,212,'time in minutes','end')+text(98,24,'warmth above the room','start');
+ return {svg,label:'Five measured points and a cooling curve with one knob.',rows:[['Knob k',num(k,2)+' per minute'],['Sum of squares',num(S,2)],['Largest miss',num(Math.max(...t.D.map(([x,y])=>Math.abs(y-t.F(x,k)))),2)]],text:Math.abs(k-t.best)<.012?'This is the best place. The small rest is noise.':k<t.best?'The curve cools too slowly. Turn the knob up.':'The curve cools too fast. Turn the knob down.'};
+}
+
+const WIGGLY={d:'0 1 / 1 2.6 / 2 2.4 / 3 4.4 / 4 4 / 5 5.8 / 6 5.6',t:'0.5 1.6 / 2.5 3.3 / 5.5 5.8'};
+function flexible(s){
+ const p=wigglePlan(WIGGLY,s),X=x=>90+x*58,Y=y=>184-y*19,pts=Array.from({length:121},(_,i)=>[X(i/20),Y(p.F(i/20))]);
+ const svg=line(90,184,450,184,'var(--ink)',2)+line(90,184,90,24,'var(--ink)',2)+p.T.map(([x,y])=>line(X(x),Y(y),X(x),Y(p.F(x)),'var(--warm)',4)).join('')+`<path d="${path(pts)}" fill="none" stroke="var(--accent)" stroke-width="5"/>`+p.D.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y).toFixed(1)}" r="7" fill="var(--ink)"/>`).join('')+p.T.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y).toFixed(1)}" r="8" fill="var(--panel)" stroke="var(--warm)" stroke-width="4"/>`).join('')+text(270,212,'black: used points, open: hidden points');
+ return {svg,label:'A curve through used points, and hidden points beside it.',rows:[['Free numbers',String(s+1)],['Error on used points',num(p.train,2)],['Error on hidden points',num(p.test,2)]],text:s===6?'All used points are hit exactly, but the hidden ones are far away. The curve has learned the noise.':s<=2?'A calm curve. It misses each point a bit, but it is good for new ones.':'More bends. Watch both errors.'};
+}
+
+function cutAxis(s){
+ const lo=s/10,v=[96,98],hi=100,Y=t=>184-(t-lo)/(hi-lo)*150;
+ const svg=line(130,184,410,184,'var(--ink)',2)+line(130,184,130,26,'var(--ink)',2)+text(122,Y(100)+5,'100%','end')+text(122,189,num(lo,1)+'%','end')+v.map((t,i)=>`<rect x="${170+i*120}" y="${Y(t).toFixed(1)}" width="80" height="${(184-Y(t)).toFixed(1)}" fill="${i?'var(--warm)':'var(--accent)'}" fill-opacity=".75"/>`+text(210+i*120,210,i?'new':'old')).join('');
+ return {svg,label:'Two bars over an axis that starts at a value you choose.',rows:[['Old and new','96% and 98%'],['The new bar looks',num((98-lo)/(96-lo),2)+' times as high'],['Real ratio',num(98/96,2)]],text:s===0?'The axis starts at zero. The bars tell the truth.':(98-lo)/(96-lo)>1.5?'A small gain looks huge. Always read the axis first.':'The gain looks a bit larger than it is.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1281,6 +1308,10 @@ export const figures={
  'R10-03':{title:'Build a circle from straight lines',control:'Halvings of the step',min:2,max:7,step:1,start:2,unit:'',draw:straightCircle},
  'R10-04':{title:'Hunt the root with tangents',control:'Start value in hundredths',min:100,max:400,step:10,start:400,unit:'',draw:rootHunt},
  'R10-05':{title:'Make the step longer',control:'Step in tenths of a minute',min:5,max:50,step:5,start:5,unit:'',draw:coolSteps},
- 'R10-06':{title:'Push r above one half',control:'r in hundredths',min:10,max:70,step:5,start:40,unit:'',draw:warmNodes}
+ 'R10-06':{title:'Push r above one half',control:'r in hundredths',min:10,max:70,step:5,start:40,unit:'',draw:warmNodes},
+ 'R10-07':{title:'Let the flow carry the front',control:'Courant number in hundredths',min:10,max:130,step:10,start:50,unit:'',draw:carriedFront},
+ 'R10-08':{title:'Turn the knob until it fits',control:'k in hundredths per minute',min:5,max:60,step:1,start:40,unit:'',draw:knob},
+ 'R10-09':{title:'Make the curve more flexible',control:'Degree of the curve',min:1,max:6,step:1,start:1,unit:'',draw:flexible},
+ 'R10-10':{title:'Move the start of the axis',control:'Start of the axis in tenths of a percent',min:0,max:950,step:10,start:950,unit:'',draw:cutAxis}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

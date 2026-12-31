@@ -1,0 +1,51 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Turn the knob until it fits
+
+A model often has a number that you do not know: a friction factor, a heat loss, a stiffness. You measure, and then you turn this number until the model agrees with the points. This is **calibration**.
+
+<Diagram draw="tune" args={{d:'1 8.3 / 2 6.6 / 4 4.6 / 6 2.9 / 8 2.1',f:'10*exp(0-p*x)',p:'0.35',pmin:'0.05',pmax:'0.6',xmax:'10',ymax:'10',xl:'time in minutes',yl:'y',name:'k',show:'1'}} caption="Points and the best curve. No curve hits all points, since each measurement has a small error." />
+
+But what is "the best"? Take the distance of each point from the curve. Square it, so that plus and minus do not cancel. Add all squares.
+
+<Math tex={String.raw`S=\sum (\text{measured}-\text{model})^2`} display={true}/>
+
+The best knob setting has the smallest sum S.
+
+<Ask id="R10-08.q01" />
+
+<Ask id="R10-08.q02" />
+
+<Explore id="R10-08" />
+
+### Can the data tell you at all?
+
+A friend says: "The product of two numbers is 12." Which numbers? 3 and 4, or 2 and 6? You can not know. More careful listening does not help. You need **another kind** of information.
+
+<Ask id="R10-08.q03" />
+
+A number that the data can fix is called **identifiable**. So ask before you measure: does the curve change when I turn this knob? And could another knob make the same change?
+
+<Ask id="R10-08.q04" />
+
+### Test it with something new
+
+A model that fits the points you used has only passed a test with known questions. A real test uses **new** points, best from another case. This is **validation**.
+
+<Ask id="R10-08.q05" />
+
+### Worked engineering example
+
+A heater warms a room. The model says: temperature rise = P/G. P is the power, and G is the unknown heat loss in W/K. You measure a rise of 9.8 K at 500 W, and 20.4 K at 1000 W.
+
+1. **Write it with one knob:** rise = b × P, with b = 1/G.
+2. **Smallest squares:** b = (500 × 9.8 + 1000 × 20.4)/(500² + 1000²) = 25,300/1,250,000 = **0.02024 K/W**.
+3. **So** G = 1/0.02024 = **49.4 W/K**.
+4. **Look at the rest:** 9.8 − 10.12 = −0.32 K and 20.4 − 20.24 = +0.16 K. That is small.
+5. **Test with a new case:** at 1500 W the model says 30.4 K. You measure 30.1 K. Good!
+6. **Say the limits:** tested from 500 to 1500 W, with closed windows.
+
+For more, read [Think before you fit](https://arxiv.org/html/2508.18853v1) by Preston and others.
