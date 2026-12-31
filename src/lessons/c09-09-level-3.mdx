@@ -1,0 +1,61 @@
+---
+minutes: 65
+goals:
+  - Work with models of three states and hidden parts.
+  - Judge movements from eigenvalues and eigenvectors.
+  - Design feedback, observer and a simple optimal controller.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Hidden parts
+
+G(s) = (s + 2)/((s + 2)(s + 5)) looks like 1/(s + 5). But inside, the mode with −2 still exists. It is not controllable or not observable.
+
+- If the hidden pole is on the left side, it fades. You do not see it.
+- If it is on the right side, something runs away inside, while the output looks calm.
+
+A model without hidden parts is called **minimal**. Then: number of states = number of poles.
+
+### Eigenvectors are directions
+
+On an eigenvector, the state moves straight to zero or away from it.
+
+<Diagram draw="phase" args={{A:'0 1 / 4 0',x0:'-1 1.9',span:'2',tmax:'3',show:'1'}} caption="Poles +2 and −2. The state first comes near to rest along one direction, and then runs away along the other one." />
+
+<Ask id="C09-09.q47" />
+
+**Equal poles** can give a part t·e<sup>pt</sup>. It rises first. **Nearly parallel eigenvectors** do the same: the state grows for a while, although all poles are on the left side.
+
+### Place poles for a process that runs away
+
+**Example 1.** A = (0 1; 6 1), B = (0, 1). The process: s² − s − 6, poles 3 and −2.
+
+1. Feedback: s² − (1 − k₂)s − (6 − k₁).
+2. Wanted poles −2 and −3: s² + 5s + 6.
+3. k₂ − 1 = 5, so **k₂ = 6**. k₁ − 6 = 6, so **k₁ = 12**.
+
+<Ask id="C09-09.q48" />
+
+### Calculate what you do not measure
+
+An **observer** is a copy of the model that is corrected by the sensor:
+
+<Math tex={String.raw`\hat x'=A\hat x+Bu+L\,(y-C\hat x)`} display={true}/>
+
+The mistake follows e′ = (A − LC)·e. So you choose L in the same way as K.
+
+**Example 2.** x′ = 2x, y = x. The mistake has the pole 2 − L. For −10: **L = 12**.
+
+The poles of the full loop are those of the feedback **and** those of the observer. This is the **separation principle**.
+
+### Prices instead of poles
+
+Where should the poles lie? The **LQR** asks another question: what does an error cost, and what does a push cost?
+
+<Math tex={String.raw`J=\int_0^\infty\left(q\,x^2+r\,u^2\right)dt`} display={true}/>
+
+**Example 3.** x′ = x + u, q = 3, r = 1. The best k solves k² − 2k − 3 = 0, so **k = 3**. The loop has the pole 1 − 3 = −2.
+
+A higher price for the error gives a quicker loop. A higher price for the push gives a softer one.

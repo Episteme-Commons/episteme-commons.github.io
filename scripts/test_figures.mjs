@@ -8,6 +8,7 @@ import {chartPlan,regionPlan,netPlan,tablePlan,blocksPlan,updownPlan} from '../s
 import {seamPlan,spotPlan,erodePlan,printPlan,sinePlan,roughPlan,wiresPlan,stockPlan,jobsPlan,linePlan,cashPlan} from '../src/lib/shop.mjs';
 import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/lib/parts.mjs';
 import {loopPlan as circuitPlan,tankPlan,onoffPlan,springPlan} from '../src/lib/ctrl.mjs';
+import {statePlan,reachPlan,stepPlan,planCart} from '../src/lib/state.mjs';
 import {locusPlan,rootsOf,freqPlan,pidPlan} from '../src/lib/freq.mjs';
 import {planePlan,secondPlan,reducePlan} from '../src/lib/resp.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
@@ -522,4 +523,19 @@ test('stability figures: gain limits, margins and PID loops agree with other way
  {const p=pidPlan({K:1,T1:5,kp:4,ti:5,tmax:10});near(p.Y[150],1-Math.exp(-4),.004)}
  {const o={K:1,T1:10,kp:10,ti:3,umax:1.5,umin:0,tmax:40},a=pidPlan(o),b=pidPlan({...o,aw:1});assert.ok(a.over>.2&&b.over<.05&&Math.max(...a.U)<=1.5)}
  near(pidPlan({K:1,T1:0,kp:2,D:.1,tmax:20}).end,1);
+});
+test('spiral of the state and slow computer match other ways to calculate them',()=>{
+ const n=x=>Number(x.replace('−','-').split(' ')[0]);
+ for(const d of [0,.6,3]){let x=1,v=0;const h=1e-4;for(let i=0;i<150000;i++){v+=h*(-x-d*v);x+=h*v}assert.ok(Math.abs(n(rows('C09-09',d)['Distance from rest after 15 s'])-Math.hypot(x,v))<.006)}
+ for(const h of [.2,.5,.8,1.2]){const e=1-n(rows('C09-10',h)['Error after each step, times']);assert.ok(Math.abs(e-2*h)<.051)}
+});
+test('state figures: poles, reach, steps and plans agree with other ways to calculate them',()=>{
+ const near=(a,b,t=1e-3)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`);
+ {const p=statePlan({A:'0 1 / -4 -2',tmax:3});near(p.poles[0][0],-1);near(p.poles[0][1],Math.sqrt(3));const w=Math.sqrt(3);near(p.end[0],Math.exp(-3)*(Math.cos(3*w)+Math.sin(3*w)/w),1e-3)}
+ {const p=statePlan({A:'-1 0 / 0 -3',x0:'2 2',B:'1 0',u:1,tmax:2});near(p.end[0],1+Math.exp(-2));near(p.end[1],2*Math.exp(-6))}
+ near(reachPlan({A:'0 1 / -2 -3',B:'0 1'}).det,-1);near(reachPlan({A:'0 1 / 0 2',B:'1 2'}).det,0);
+ {const p=stepPlan({a:1,b:.5,K:3,r:10,steps:3});assert.deepEqual(p.X,[0,15,7.5,11.25]);near(p.f,-.5)}near(stepPlan({a:.5,b:1,u:3,x0:20,steps:30}).X[30],6);
+ // A plan of the cart against plain search over all pushes from a grid, and the limits over the whole way.
+ {const p=planCart({N:3,r:2,umax:1,rho:.5,steps:12});let best=[1e9];const G=Array.from({length:41},(_,i)=>-1+i/20);for(const a of G)for(const b of G){const x2=a,x3=2*a+b,c=4+(x2-2)**2+(x3-2)**2+.5*(a*a+b*b);if(c<best[0])best=[c,a,b]}near(p.plans[0].u[0],best[1],.03);near(p.plans[0].u[1],best[2],.03);assert.ok(p.U.every(u=>Math.abs(u)<=1+1e-9))}
+ assert.ok(planCart({N:2,r:40,rho:5}).over>.4&&planCart({N:12,r:40,rho:5}).over<.06);
 });

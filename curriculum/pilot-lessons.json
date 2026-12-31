@@ -22251,6 +22251,377 @@
           "edge.744"
         ]
       }
+    },
+    {
+      "id": "C09-09",
+      "title": "State-space modelling and controllability",
+      "prerequisites": [
+        "C09-06",
+        "M04-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 255,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "state.state",
+        "state.model",
+        "state.controllability",
+        "state.observability"
+      ],
+      "revisited_concepts": [
+        "ode.equation",
+        "matrix.eigenvalue",
+        "matrix.rank",
+        "stability.definition"
+      ],
+      "source_ids": [
+        "chen-controllability",
+        "calculus-ode",
+        "mit-eigen",
+        "ila-rank",
+        "washington-routh",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "C09-09.model",
+          "action": "Write a system with states and matrices.",
+          "level": "apply",
+          "evidence_task": "Write a mass on a spring in the form with A, B and C.",
+          "concept_ids": [
+            "state.state",
+            "state.model"
+          ]
+        },
+        {
+          "id": "C09-09.move",
+          "action": "Follow the state over time.",
+          "level": "apply",
+          "evidence_task": "Find poles and the next step of one state.",
+          "concept_ids": [
+            "state.model"
+          ]
+        },
+        {
+          "id": "C09-09.reach",
+          "action": "Check if you can steer and see all states.",
+          "level": "apply",
+          "evidence_task": "Test one system with two states.",
+          "concept_ids": [
+            "state.controllability",
+            "state.observability"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Controllability and observability (Xu Chen, University of Washington); original examples and exercises; see docs/CONTROL_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "What do you have to know now to calculate the future?",
+        "explanation_ref": "src/lessons/c09-09.mdx",
+        "visual_model": "Interactive plane of place and speed.",
+        "equations_and_assumptions": "x′ = A·x + B·u, y = C·x. Controllable (two states): det(B, AB) is not zero.",
+        "worked_example": "Cart with spring: poles −1 ± 1.73j, det = −0.25, controllable.",
+        "exercises": [
+          {
+            "id": "c09-09.exercise.1",
+            "prompt": "A mass of 1 kg hangs on a spring with 9 N/m. The damper has 6 N·s/m. The force u pushes, and the place is measured. Write A, B and C.",
+            "hints": [
+              "x₂ is the speed.",
+              "x₂′ = u − 9x₁ − 6x₂."
+            ],
+            "solution": "A = (0 1; −9 −6), B = (0; 1), C = (1 0). Mastery: right states, both rows of A, and the meaning of C.",
+            "outcome_ids": [
+              "C09-09.model"
+            ]
+          },
+          {
+            "id": "c09-09.exercise.2",
+            "prompt": "Take this system. Find its poles, and say what the state does after a push. Then go one step of 0.1 s from (1, 0) without a force.",
+            "hints": [
+              "s² + 6s + 9 = 0.",
+              "The change is (0, −9)."
+            ],
+            "solution": "Double pole at −3: it comes back without a swing. Next state: (1, −0.9). Mastery: poles from A, the words for the movement, and one step.",
+            "outcome_ids": [
+              "C09-09.move"
+            ]
+          },
+          {
+            "id": "c09-09.exercise.3",
+            "prompt": "B = (1, 2) and A = (0 1; 0 2). Is the system controllable? What does your answer mean?",
+            "hints": [
+              "A·B = (2, 4).",
+              "Compare the directions."
+            ],
+            "solution": "AB = 2·B, so both lie on one line: not controllable. The input can move the state only along the direction (1, 2). Mastery: AB, the determinant 0, and the meaning.",
+            "outcome_ids": [
+              "C09-09.reach"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "c09-09.recall.1",
+            "prompt": "What is a state?",
+            "answer": "The smallest set of numbers that you need now to calculate the future.",
+            "outcome_ids": [
+              "C09-09.model"
+            ]
+          },
+          {
+            "id": "c09-09.recall.2",
+            "prompt": "What do A, B and C describe?",
+            "answer": "Own change, push of the input, view of the sensor.",
+            "outcome_ids": [
+              "C09-09.model"
+            ]
+          },
+          {
+            "id": "c09-09.recall.3",
+            "prompt": "Where do you find the poles of a state-space model?",
+            "answer": "They are the eigenvalues of A.",
+            "outcome_ids": [
+              "C09-09.move"
+            ]
+          },
+          {
+            "id": "c09-09.recall.4",
+            "prompt": "What does controllable mean in one sentence?",
+            "answer": "With the input, each state can be reached from each other state.",
+            "outcome_ids": [
+              "C09-09.reach"
+            ]
+          },
+          {
+            "id": "c09-09.recall.5",
+            "prompt": "What helps if you can not measure all states?",
+            "answer": "An observer, if the system is observable.",
+            "outcome_ids": [
+              "C09-09.reach"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain with a trolley and a hanging load what states are, and why one motor can control both. Mastery: four states, the path of the push, and the test.",
+        "limitations": "Linear systems with fixed numbers.",
+        "connection_ids": [
+          "edge.745",
+          "edge.746",
+          "edge.747",
+          "edge.748",
+          "edge.749",
+          "edge.750",
+          "edge.751",
+          "edge.752"
+        ]
+      }
+    },
+    {
+      "id": "C09-10",
+      "title": "Discrete control and introductory MPC",
+      "prerequisites": [
+        "C09-08",
+        "C09-09",
+        "M03-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 255,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "digital.sampling",
+        "digital.step-model",
+        "digital.unit-circle",
+        "mpc.receding-horizon"
+      ],
+      "revisited_concepts": [
+        "state.model",
+        "pid.windup",
+        "derivative.optimisation"
+      ],
+      "source_ids": [
+        "zak-mpc",
+        "chen-controllability",
+        "murray-pid",
+        "calculus-optimisation",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "C09-10.sample",
+          "action": "Choose how often a controller looks.",
+          "level": "apply",
+          "evidence_task": "Choose a step time for one process.",
+          "concept_ids": [
+            "digital.sampling"
+          ]
+        },
+        {
+          "id": "C09-10.step",
+          "action": "Calculate a loop step by step.",
+          "level": "apply",
+          "evidence_task": "Follow one loop over three steps and judge it.",
+          "concept_ids": [
+            "digital.step-model",
+            "digital.unit-circle"
+          ]
+        },
+        {
+          "id": "C09-10.plan",
+          "action": "Say how a predictive controller works.",
+          "level": "explain",
+          "evidence_task": "Explain plan, first step and new plan with one car.",
+          "concept_ids": [
+            "mpc.receding-horizon"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Model-based predictive control (S. H. Zak, Purdue University); original examples and exercises; see docs/CONTROL_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "What changes when a computer closes the loop?",
+        "explanation_ref": "src/lessons/c09-10.mdx",
+        "visual_model": "Interactive loop with a longer and longer step time.",
+        "equations_and_assumptions": "x(k+1) = a·x(k) + b·u(k). Stable if all poles lie inside the circle with radius 1.",
+        "worked_example": "Tank with K = 1: 40 cm in 4 steps of at most 10 cm.",
+        "exercises": [
+          {
+            "id": "c09-10.exercise.1",
+            "prompt": "A vibration has 25 Hz. Name the lowest sampling rate, a good one, and what must stand before the sampler.",
+            "hints": [
+              "More than two samples in each swing.",
+              "Practice: about ten."
+            ],
+            "solution": "Lowest: 50 Hz. Good: about 250 Hz. Before it, a filter that removes quicker noise. Mastery: both rates and the reason for the filter.",
+            "outcome_ids": [
+              "C09-10.sample"
+            ]
+          },
+          {
+            "id": "c09-10.exercise.2",
+            "prompt": "A loop follows x(k+1) = x(k) + 0.5·u(k) with u = 3·(10 − x). Start at x = 0. Find three steps, the factor of the error, and say if it is stable.",
+            "hints": [
+              "First command: 30.",
+              "Factor: 1 − 1.5."
+            ],
+            "solution": "x = 15, 7.5, 11.25. The error is multiplied by −0.5: stable, with a change of side in each step. Mastery: three values, the factor, and the rule with the circle.",
+            "outcome_ids": [
+              "C09-10.step"
+            ]
+          },
+          {
+            "id": "c09-10.exercise.3",
+            "prompt": "Explain model predictive control with a driver on a road with curves. What are the model, the horizon, the limits and the cost?",
+            "hints": [
+              "What does the driver see?",
+              "What does the driver do after one metre?"
+            ],
+            "solution": "Model: how the car answers to the wheel. Horizon: the road that the driver sees. Limits: lane and grip. Cost: comfort and time. After each short step, the driver looks and plans again. Mastery: four parts and the new plan.",
+            "outcome_ids": [
+              "C09-10.plan"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "c09-10.recall.1",
+            "prompt": "What does a digital controller know between two samples?",
+            "answer": "Nothing new.",
+            "outcome_ids": [
+              "C09-10.sample"
+            ]
+          },
+          {
+            "id": "c09-10.recall.2",
+            "prompt": "Which delay does holding add on average?",
+            "answer": "One half of a step.",
+            "outcome_ids": [
+              "C09-10.sample"
+            ]
+          },
+          {
+            "id": "c09-10.recall.3",
+            "prompt": "Where must the poles of a digital loop lie?",
+            "answer": "Inside the circle with radius one.",
+            "outcome_ids": [
+              "C09-10.step"
+            ]
+          },
+          {
+            "id": "c09-10.recall.4",
+            "prompt": "Why does MPC use only the first step of its plan?",
+            "answer": "Then it measures again, so it can correct mistakes.",
+            "outcome_ids": [
+              "C09-10.plan"
+            ]
+          },
+          {
+            "id": "c09-10.recall.5",
+            "prompt": "What is the main strength of MPC?",
+            "answer": "It knows the limits already in the plan.",
+            "outcome_ids": [
+              "C09-10.plan"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain to a car driver what sampling, holding and planning ahead mean. Mastery: photos, stairs, plan, first step, new plan.",
+        "limitations": "Linear models in steps; level 1 has no noise.",
+        "connection_ids": [
+          "edge.752",
+          "edge.753",
+          "edge.754",
+          "edge.755",
+          "edge.756"
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,57 @@
+---
+minutes: 65
+goals:
+  - Choose good states and know the limits of a model.
+  - Judge loops beyond a plain yes or no.
+  - Answer interview questions about state space.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A model is a choice
+
+- **States should mean something:** pressure, level, temperature. Then other people can check the model.
+- **Leave out what is very quick** or very small. But a quick part that you left out can swing up in a loop with high gain (**spillover**).
+- **Data alone** gives you a model with states that have no clear meaning. Input and output still fit.
+- **Linear models** hold near one working point. A and B are slopes there.
+
+<Ask id="C09-09.q61" />
+
+### More than yes or no
+
+The rank test says yes or no. Real life asks: how hard is it?
+
+**Example 1.** To move x from 1 to 0 in T seconds with x′ = u, the least effort (integral of u²) is 1/T. Half the time costs twice the effort. If a mass must also stop, half the time costs eight times the effort.
+
+<Ask id="C09-09.q62" />
+
+<Diagram draw="reach" args={{A:'-1 0 / 0 -1.1',B:'1 1',show:'1'}} caption="Two tanks with nearly the same speed. The arrows are not quite parallel. In theory, each state can be reached. In practice, it needs huge pushes." />
+
+### Eigenvalues can lie
+
+If A changes with time, the eigenvalues at each moment do not decide. Such a system can run away, although all of them are negative at all times.
+
+A safe way is an energy: V = xᵀPx with AᵀP + PA = −Q. For one state and x′ = −3x: 2 × 3 × p = 1, so p = 1/6.
+
+### Kalman's idea
+
+A guess from the model has the variance P. A sensor has the variance R. Mix both:
+
+<Math tex={String.raw`K=\frac{P}{P+R}\qquad P_{\text{new}}=\frac{P\,R}{P+R}`} display={true}/>
+
+**Example 2.** P = 3, R = 1: the sensor gets the weight 0.75. The new variance is 0.75, smaller than both. A poor sensor still helps.
+
+### A warning about LQR and observers
+
+LQR with all states measured has a phase margin of at least 60°. With an observer in between, this promise is gone. So always check the margins of the real loop, too.
+
+### Interview questions
+
+Answer aloud first.
+
+1. *What is a state?* What you must know now to calculate the future.
+2. *Why state space and not transfer functions?* Many inputs and outputs, inner values, computers.
+3. *Controllable but useless. How?* The needed pushes are too large.
+4. *What does an observer need?* A model, the input, the output, and observability.
+5. *How quick should the observer be?* Quicker than the feedback, but slow enough for the noise.

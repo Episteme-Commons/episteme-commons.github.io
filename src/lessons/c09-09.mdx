@@ -1,0 +1,82 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### One photo is not enough
+
+A photo shows a ball in the air. Where will it be in one second? You can't say. It may go up or down.
+
+<Ask id="C09-09.q01" />
+
+**The state** is the smallest set of numbers that you need now to calculate the future. For the ball: place and speed.
+
+<Ask id="C09-09.q02" />
+
+How do you find the states of a machine? **Count the stores of energy.** A spring gives one, a moving mass gives one, a tank gives one.
+
+### Two small equations instead of one large one
+
+A mass with a spring and a damper follows m·x″ + b·x′ + k·x = F. Take x₁ = place and x₂ = speed:
+
+- x₁′ = x₂
+- x₂′ = (F − k·x₁ − b·x₂)/m
+
+Now each equation has only a first change. A computer can go on in small steps:
+
+<Ask id="C09-09.q03" />
+
+### The same with matrices
+
+Put both numbers into one column x. Then
+
+<Math tex={String.raw`x'=A\,x+B\,u\qquad y=C\,x`} display={true}/>
+
+<Math tex={String.raw`A=\begin{pmatrix}0&1\\-k/m&-b/m\end{pmatrix}\quad B=\begin{pmatrix}0\\1/m\end{pmatrix}\quad C=\begin{pmatrix}1&0\end{pmatrix}`} display={true}/>
+
+| Matrix | Its question |
+| --- | --- |
+| A | How does the state change by itself? |
+| B | What does the input push? |
+| C | What does the sensor see? |
+
+<Ask id="C09-09.q04" />
+
+This form stays the same for 2 states and for 200.
+
+### A movement is a curve
+
+Draw the place to the right and the speed upwards. One point is one state. Over time, the point moves along a curve.
+
+<Explore id="C09-09" />
+
+<Diagram draw="phase" args={{A:'0 1 / -1 -0.4',tmax:'14',n1:'place',n2:'speed',show:'1'}} caption="A mass on a spring with a little friction. The state runs in a spiral to rest. On the right: place (solid) and speed (dashed) over time." />
+
+**The poles** of the system are the eigenvalues of A. So you know the test already: all real parts must be negative.
+
+### Can I steer it? Can I see it?
+
+Two questions come before each controller.
+
+<Ask id="C09-09.q05" />
+
+- **Controllable:** the input can bring the state from each point to each other point.
+- **Observable:** from the output over some time, you can calculate the full state.
+
+For the first question, there is a quick test. A push moves the state along B. Then the system itself turns it: A·B. If both arrows point in different directions, you can reach each point of the plane.
+
+<Diagram draw="reach" args={{A:'0 1 / -2 -3',B:'0 1',n1:'place',n2:'speed',show:'1'}} caption="A force changes only the speed (B). But the speed then changes the place (AB). Two directions: controllable." />
+
+<Diagram draw="reach" args={{A:'-1 0 / 0 -1',B:'1 1',show:'1'}} caption="Two equal tanks, filled by one pump. Both arrows lie on one line. You can't make the levels different." />
+
+### Worked engineering example
+
+A cart of 2 kg hangs on a spring with 8 N/m. The damper has 4 N·s/m. A motor pushes with the force u, and a sensor measures the place.
+
+1. **States:** place x₁ and speed x₂.
+2. **Equations:** x₁′ = x₂ and x₂′ = −4·x₁ − 2·x₂ + 0.5·u.
+3. **Poles:** s² + 2s + 4 = 0, so s = −1 ± 1.73j. Stable, with a swing that dies out.
+4. **Controllable?** B = (0, 0.5) and A·B = (0.5, −1). The determinant is 0 × (−1) − 0.5 × 0.5 = −0.25. It is **not zero: yes**.
+5. **Observable?** The sensor shows the place. Its change over time gives the speed. **Yes.**
+
+For more, read [the slides on controllability and observability](https://faculty.washington.edu/chx/teaching/me547/2_2_controllability_observability_slides.pdf) by Xu Chen, University of Washington.
