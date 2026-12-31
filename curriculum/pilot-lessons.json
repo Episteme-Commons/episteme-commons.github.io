@@ -9849,7 +9849,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 340,
+      "estimated_minutes": 605,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "beam.bending-stress",

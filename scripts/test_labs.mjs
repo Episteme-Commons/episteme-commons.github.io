@@ -28,7 +28,7 @@ for(const [id,lab] of Object.entries(labs)){
   const open=new Set(lab.goals.keys()),W=680,H=lab.height(W),see=s=>{for(const i of open)if(lab.goals[i].done(s))open.delete(i)};
   const spots=(s,g,n)=>Array.from({length:n+1},(_,i)=>[[W*i/n,g.y],[g.x,H*i/n]]).flat().map(([x,y])=>lab.move(s,g.id,x,y,W));
   let level=[lab.start,...(lab.presets??[]).map(([,p])=>({...lab.start,...p}))];level.forEach(see);
-  for(let depth=0;depth<3&&open.size;depth++){const next=new Map();for(const s of level)for(const g of lab.grips(s,W))for(const q of spots(s,g,depth?80:240)){see(q);if(next.size<900)next.set(JSON.stringify(q),q)}level=[...next.values()]}
+  for(let depth=0;depth<3&&open.size;depth++){const next=new Map();for(const s of level)for(const g of lab.grips(s,W))for(const q of spots(s,g,depth?(level.length<700?160:80):480)){see(q);if(next.size<900)next.set(JSON.stringify(q),q)}level=[...next.values()]}
   assert.deepEqual([...open].map(i=>lab.goals[i].text),[]);
  });
 }
@@ -39,6 +39,11 @@ test('the numbers of the labs agree with formulas by hand',()=>{
  const [x,m]=labs['beam-crane'].best(3);near(x,5.5,.06);near(m,60*5.5*5.5/12,.1);
  const back=labs['beam-back'].facts({L:8,m:[16,24,12]});assert.deepEqual(back.V,[8,4,-6,-6]);assert.deepEqual(back.P,[4,10,0]);
  const rope=labs['beam-cable'].facts(labs['beam-cable'].start);near(rope.top[1],(10*7+5*3)/10*3,.02);near(rope.H,12.75,.02);
- const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));
+ const tee=labs['bend-tee'].facts({B:100,H:100});near(tee.yb,80);near(tee.I/1e6,5.333,.001);near(tee.low,90);
+ near(labs['bend-slide'].facts({shape:0,y:0}).t,1.5*60000/7200);near(labs['bend-slide'].facts({shape:1,y:0}).t,60000*88875/(8932500*10));
+ const sag=l=>-Math.min(...l.Y.map(p=>p[1]));near(sag(labs['bend-chain'].lines({kind:0,p:2})),10*64/(48*2),.01);near(sag(labs['bend-chain'].lines({kind:1,p:4})),10*64/(3*2),.01);
+ near(labs['bend-pair'].facts({t:5,n:20}).plate,100);near(labs['bend-prop'].facts({R:9}).sag,0);near(labs['bend-prop'].facts({R:9}).wall,-12);near(labs['bend-prop'].facts({R:9}).span,6.75);
+ near(labs['bend-log'].facts({b:1/Math.sqrt(3)}).S,1,1e-6);near(labs['bend-log'].facts({b:.5}).I,1,1e-6);near(labs['bend-yield'].facts({k:2}).m,1.375);near(labs['bend-yield'].facts({k:1e4,off:true}).stress(1),-.5,.001);
+ near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));
  near(number(/= ([\d.]+) kN·m/.exec(labs['beam-spread'].says({L:4,c:2}))[1]),15);
 });

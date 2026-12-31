@@ -7,6 +7,7 @@ goals:
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -26,6 +27,8 @@ import Diagram from '../components/Diagram.astro';
 
 **How much does shear add?** For a rectangular cantilever, the ratio of shear sag to bending sag is about 0.78(h/L)² in steel. At L = 5h, it is 3%. At L = 2h, it is 20%. Sandwich panels have soft cores, so there it is never small. The theory with shear is named after **Timoshenko**.
 
+<Lab id="bend-short" />
+
 ### Into yielding
 
 Increase M beyond first yield. The outer layers stay at σy, and the elastic core shrinks. At the end, two blocks of ±σy remain:
@@ -37,6 +40,8 @@ Increase M beyond first yield. The outer layers stay at σy, and the elastic cor
 For an I-section, the ratio is only about 1.14: the flanges already work fully, so little is left. A solid circle has 1.7.
 
 **Unload it.** Subtract the elastic stress for Mp. At the edge: σy − 1.5σy = −0.5σy. The bar stays bent and stressed. Shops use this: they bend a bar a little too far, because it springs back.
+
+<Lab id="bend-yield" />
 
 **Collapse.** At Mp, the section turns like a rusty hinge. A simple beam needs one hinge to fail. A clamped beam needs three: P = 8Mp/L, twice as much as a simple beam. At first yield, the clamped beam also carries 8My/L, because all three moments are PL/8. So here nothing moves around. With an **even** load, it does: first yield at 12My/L², collapse at 16Mp/L².
 

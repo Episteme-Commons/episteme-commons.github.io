@@ -22,6 +22,13 @@ E03-08 has 11 of them: two in level 1 and three in each of the other levels. All
 
 The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 to 4. The 75 new ones are new kinds of problems, not old ones with new numbers. Most are in levels 2 and 3. Level 1 may now hold more than 30 questions.
 
+## Topics so far
+
+| Topic | Live figures | Questions |
+| --- | --- | --- |
+| E03-08 shear force and bending moment | 11 | 146 |
+| E03-09 bending stress and sag | 10 | 137 |
+
 ## Checks
 
 - `scripts/test_labs.mjs`: clean drawings at 300 and 680 pixels, handles inside the frame, every task reachable, and key numbers against formulas by hand.
@@ -31,4 +38,4 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 ## Limits
 
 - No expert has reviewed the figures or the questions.
-- The other 134 topics do not have live figures yet.
+- The other 133 topics do not have live figures yet.
