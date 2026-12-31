@@ -9,5 +9,6 @@ import {freeLabs} from './free.mjs';
 import {restLabs} from './rest.mjs';
 import {rubLabs} from './rub.mjs';
 import {shapeLabs} from './shape.mjs';
+import {goLabs} from './go.mjs';
 // All figures to play with. title, hint, height(W), start, demo(u), draw(state,W), grips(state,W), move(state,id,x,y,W), says(state), goals, presets.
-export const labs={...beamLabs,...bendLabs,...twistLabs,...mohrLabs,...rodLabs,...metalLabs,...stuffLabs,...freeLabs,...restLabs,...rubLabs,...shapeLabs};
+export const labs={...beamLabs,...bendLabs,...twistLabs,...mohrLabs,...rodLabs,...metalLabs,...stuffLabs,...freeLabs,...restLabs,...rubLabs,...shapeLabs,...goLabs};

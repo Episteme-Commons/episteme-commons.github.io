@@ -1,5 +1,5 @@
 ---
-minutes: 90
+minutes: 100
 goals:
   - Solve crank and rod mechanisms at one moment.
   - Find the friction that rolling needs, with the right sign.
@@ -7,6 +7,7 @@ goals:
   - Find hinge forces and the point for a soft blow.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -25,6 +26,8 @@ Take a crank r, a rod l and a piston.
 The first way is the fastest in an exam.
 
 <Ask id="E03-05.q45" />
+
+<Lab id="go-crank" />
 
 **Do not use C for accelerations.** C is at rest only for a moment. The lowest point of a rolling wheel has the acceleration v²/r upwards.
 
@@ -56,6 +59,8 @@ Do not guess. Choose a direction, solve, and look at the sign.
 
 At this last height, the pull alone gives the right mix of shift and turn. A billiard ball needs 1.4r. This is why the cushions of the table are higher than the centre of the ball.
 
+<Lab id="go-spool" />
+
 ### Slip first, roll later
 
 A ball or disc starts with v₀ and no turn. Friction slows the shift and speeds up the turn, until v = ωr. Take the angular momentum about a point of the floor. Friction has no moment there:
@@ -66,6 +71,8 @@ Disc: ⅔v₀. Ball: 5/7 v₀. **Energy is not conserved here**, but you did not
 
 The same idea works for a clutch: I₁ω₁ = (I₁ + I₂)ω. The lost energy does not depend on the clutch.
 
+<Lab id="go-skid" />
+
 ### Hinge forces
 
 **Example 2.** A rod with the weight W falls from the level position about a hinge at its end.
@@ -74,6 +81,8 @@ The same idea works for a clutch: I₁ω₁ = (I₁ + I₂)ω. The lost energy d
 2. **At the bottom:** ω² = 3g/L. The middle needs m·ω²·L/2 = 1.5W to the hinge. The hinge carries **2.5W**.
 
 Use this order: energy gives ω, moments about the hinge give α, and the force equation of the centre of mass gives the hinge force.
+
+<Lab id="go-fall" />
 
 ### The point for a soft blow
 

@@ -76,6 +76,10 @@ test('the numbers of the labs agree with formulas by hand',()=>{
  // Areas: the sections of the lessons, and the L-profile added up from its two legs
  near(labs['shape-glue'].facts({a:10,b:20}).y,11.18,.01);near(labs['shape-tube'].facts({D:60}).r,3.5);near(labs['shape-toy'].facts({h:50/Math.SQRT2}).z,0,1e-9);near(labs['shape-strip'].facts({x:1,m:2}).Y,.3);near(labs['shape-axis'].facts({d:30}).far+.72,4*.72);
  {let A=0,x=0;const L=[[5,50,10,100],[55,5,90,10]];for(const [a,,b,h] of L){A+=b*h;x+=a*b*h}const c=x/A;let I=0,P=0;for(const [a,y,b,h] of L){I+=b*h**3/12+b*h*(y-c)**2;P+=b*h*(a-c)*(y-c)}for(const q of [0,45,135])near(labs['shape-turn'].I(q),(I-P*Math.sin(2*q*Math.PI/180))/1e6,.006)}
+ // Motion: ladder of the lesson, crank against a small difference, loop of the slipping ball, energy and angular momentum of the thrown book
+ near(labs['go-slide'].facts({d:3,p:.5}).v,1.25);near(labs['go-slide'].facts({d:3,p:.5}).top,1.5);near(labs['go-skid'].facts({t:2,k:.5}).v,14/3);near(labs['go-fall'].facts({q:0}).F,.25);near(labs['go-race'].facts({k:1,t:1}).roll,labs['go-race'].facts({k:1,t:1}).block/2);
+ {const c=labs['go-crank'],h=.01;near(c.facts({q:50}).v,-(c.facts({q:50+h}).x-c.facts({q:50-h}).x)/(2*h*Math.PI/180)*10,1e-5);const I=[4.25,9.25,13],p=labs['go-book'].facts({a:1,t:0}).p,sum=(v,k)=>v.w.reduce((t,w,i)=>t+I[i]**k*w*w,0);for(const k of [1,2])near(sum(p.at(-1),k)/sum(p[0],k),1,1e-3)}
+ {const c=labs['go-chimney'];let M=0;const x=.4;for(let i=0;i<2000;i++){const v=x+(1-x)*(i+.5)/2000;M+=(v-x)*(1.5*v-1)*(1-x)/2000}near(M*27,c.facts({x}).M,1e-4)}
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));
