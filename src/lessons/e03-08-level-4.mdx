@@ -1,5 +1,5 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Say what the internal forces really are, and what the rules need.
   - Link beams, cables and arches with one equation.
@@ -8,6 +8,7 @@ goals:
 ---
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
+import Lab from '../components/Lab.astro';
 import Diagram from '../components/Diagram.astro';
 
 ### What is a shear force, really?
@@ -24,7 +25,11 @@ The rules q = −V′ and V = M′ need **only balance**. They hold for steel, c
 
 **What do point loads hide?** A real load acts on a length c. The shear does not jump. It changes steeply over c, and the peak of M is a little rounder: PL/4 becomes PL/4 − Pc/8. For short beams, this helps.
 
+<Lab id="beam-spread" />
+
 ### Beam, cable and arch: one equation
+
+<Lab id="beam-cable" />
 
 A cable carries no moment. Cut it at x. The moment from all loads and end forces must be zero:
 
@@ -44,6 +49,8 @@ So a cable takes the **shape of the moment line** of a simple beam with the same
 4. The insight: M = force × height. A beam has its height inside the section. A cable or arch borrows it from the shape.
 
 ### Influence lines
+
+<Lab id="beam-influence" />
 
 A moment line shows M at **all** places for **one** place of the load. An influence line shows M at **one** place for **all** places of the load. They look alike and are easy to confuse.
 

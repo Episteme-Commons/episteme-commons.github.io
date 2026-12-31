@@ -1,6 +1,6 @@
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
-import Explore from '../components/Explore.astro';
+import Lab from '../components/Lab.astro';
 
 ### What happens inside a beam?
 
@@ -10,6 +10,10 @@ Take the part to the left of the cut. It must be in balance too. The right part 
 
 - a force along the cut, the **shear force V**. It stops the two sides from sliding past each other.
 - a moment, the **bending moment M**. It stops the left part from turning.
+
+<Lab id="beam-cut" />
+
+Move the cut past the person. V jumps, but M does not. Before you read on, say why.
 
 <Ask id="E03-08.q01" />
 
@@ -47,11 +51,9 @@ The change of M between two points is the **area** under the V diagram.
 
 <Ask id="E03-08.q04" />
 
-Move a load of 400 N along a beam of 4 m.
+<Lab id="beam-build" />
 
-<Explore id="E03-08" />
-
-The peak of M sits under the load, where V jumps from plus to minus. It is highest when the load stands in the middle.
+Watch the walker. The blue area behind it grows, and M grows by the same amount. Where V is zero, nothing is added: M has its top.
 
 <Ask id="E03-08.q05" />
 
