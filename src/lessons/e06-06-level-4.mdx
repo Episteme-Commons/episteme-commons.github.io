@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Explain cooling without pumps in reactors.
   - Design fins and coolers for calm air.
   - Judge smoke, layers and rooms.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -18,6 +19,11 @@ After a shutdown, a reactor makes some percent of its heat. If the cold end lies
 - Result: V ~ P<sup>1/3</sup>. More heat gives more flow.
 
 What can stop it? Gas at the highest point, layers of warm water at the wrong place, a valve that stays closed.
+
+Run a loop without a pump:
+
+<Lab id="nat-loop" />
+
 
 <Ask id="E06-06.q57" />
 
@@ -33,9 +39,19 @@ The two layers of neighbouring fins need room. The best gap for the total heat i
 
 Hotter fins may stand closer. A taller cooler needs a wider gap.
 
+Find the best gap yourself:
+
+<Lab id="nat-fins" />
+
+
 ### Layers and plumes
 
 A plume pulls in air on its way up. It gets larger and colder. If the air above is already warm, the plume stops there and spreads. This holds for smoke in halls, for hydrogen under a roof and for warm water in a tank.
+
+Watch the smoke of a fire in a hall:
+
+<Lab id="nat-plume" />
+
 
 **Without gravity**, nothing rises. In orbit, a laptop needs a fan, and a flame is a ball.
 

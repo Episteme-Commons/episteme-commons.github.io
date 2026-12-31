@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Use Fick's law for layers.
   - Turn a heat formula into one for matter.
   - Link evaporation with its heat.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -24,6 +25,11 @@ D in air: about 25 mm²/s. In water: 0.002. In solids: far less.
 
 **Through a layer:** J = D·Δc/L. **In time:** the depth grows with √(D·t).
 
+A glass of water shows both laws:
+
+<Lab id="mass-cup" />
+
+
 <Diagram draw="plot" args={{f:'1.5*sqrt(x)',names:'depth',xmin:'0',xmax:'36',ymax:'11',xl:'time in h',yl:'depth in mm'}} />
 
 <Ask id="E06-10.q31" />
@@ -36,6 +42,11 @@ The same flow, the same formula, other letters:
 
 For vapour in air, Le is about 0.85. So h<sub>m</sub> = h/(ρc) is a good first guess.
 
+Compare both layers:
+
+<Lab id="mass-twin" />
+
+
 <Ask id="E06-10.q32" />
 
 **Example 1.** h = 12 W/(m²·K) in air: h<sub>m</sub> = 12/1200 = **0.01 m/s**.
@@ -47,6 +58,11 @@ The flow of vapour is J = h<sub>m</sub>·(ρ_w − ρ_air). ρ_w is the vapour d
 <Ask id="E06-10.q33" />
 
 **Example 2.** h<sub>m</sub> = 0.01 m/s, 17 g/m³ at the water, 9 in the air. J = 0.08 g/(m²·s). Heat: 0.08 × 2450 = **196 W/m²**.
+
+Now take a whole pool:
+
+<Lab id="mass-pool" />
+
 
 **Wet-bulb temperature:** a wet body cools until the air brings as much heat as the vapour takes away.
 

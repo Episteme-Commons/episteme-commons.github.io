@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Weigh heat transfer against pump power.
   - Explain jets, films and blunt noses.
   - Know where the usual formulas fail.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -22,6 +23,11 @@ All tricks for a large h make the layer thin or break it up:
 
 **The price is pressure.** In a turbulent pipe, h ~ u<sup>0.8</sup>, but the power ~ u<sup>2.8</sup>.
 
+A pipe in cross flow has good and bad places:
+
+<Lab id="cv-round" />
+
+
 <Diagram draw="plot" args={{f:'exp(0.8*ln(x)) / exp(2.8*ln(x))',names:'h / pump power',xmin:'0.5',xmax:'2',ymax:'7',xl:'speed, as a multiple of the start',yl:'as a multiple of the start'}} />
 
 <Ask id="E06-05.q57" />
@@ -32,7 +38,17 @@ A turbine blade stands in gas that is hotter than its melting point. Inside, air
 
 **Balance of a thin wall:** T = (h<sub>g</sub>·T<sub>g</sub> + h<sub>c</sub>·T<sub>c</sub>)/(h<sub>g</sub> + h<sub>c</sub>).
 
+Keep the blade alive with little air:
+
+<Lab id="cv-blade" />
+
+
 **Very fast flow** heats itself up in the layer. Use the recovery temperature T + r·u²/(2c) in place of the air temperature. A blunt nose keeps the shock and the hot gas away from the wall.
+
+Fly fast enough to need another metal:
+
+<Lab id="cv-fast" />
+
 
 ### Where the formulas fail
 
@@ -43,6 +59,11 @@ A turbine blade stands in gas that is hotter than its melting point. Inside, air
 - **Parallel channels:** the flow goes where the resistance is small, not where the heat is.
 
 Most formulas for h have an error of 10 to 25%. So a design has a margin, and an important part is tested.
+
+See where such formulas come from:
+
+<Lab id="cv-fit" />
+
 
 ### Interview questions
 

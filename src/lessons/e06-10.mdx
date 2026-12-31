@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -22,9 +23,19 @@ Vapour in air: D = 25 mm²/s. Salt in water: only 0.0015 mm²/s! In liquids, dif
 
 For a thin layer in a steady state: j = D·(c₁ − c₂)/L. You can use resistances again.
 
+Dry a wet cloth:
+
+<Lab id="mass-layer" />
+
+
 <Ask id="E06-10.q02" />
 
 The time to cross a distance is L²/D, just as with heat. Vapour needs about 7 minutes for 10 cm of calm air. Sugar needs more than half a year for 10 cm of calm water.
+
+Watch the molecules on their way:
+
+<Lab id="mass-walk" />
+
 
 ### What if the fluid moves?
 
@@ -62,6 +73,11 @@ Evaporation needs heat: h_fg for each kilogram. The surface takes it from the ai
 <Math tex={String.raw`h\,(T_\infty-T_s)=h_m\,h_{fg}\,(c_s-c_\infty)`} display={true}/>
 
 The heat that comes in equals the heat for the evaporation. The surface then has the **wet-bulb temperature**. You met it with moist air. Now you know why it exists.
+
+Look for the balance yourself:
+
+<Lab id="mass-wet" />
+
 
 <Explore id="E06-10" />
 

@@ -1,10 +1,11 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Handle special cases of LMTD: equal ends, zones, given area.
   - Use ε–NTU for sizing and part load.
   - Find the side that is worth a change.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -24,6 +25,11 @@ Each task starts with Q from the stream whose data are complete.
 - **Several zones** (cool, condense, cool further): one LMTD for each zone.
 - **Constant U is assumed.** If U changes in a straight line with ΔT, take the crossed product of U and ΔT.
 
+A condenser is the most common special case:
+
+<Lab id="hx-cond" />
+
+
 **Example 1.** Hot 120 → 70, cold 30 → 80 °C in counterflow. Ends: 40 and 40 K. Mean: 40 K. Q = 300 kW, U = 600: A = **12.5 m²**.
 
 ### ε–NTU for counterflow
@@ -41,6 +47,11 @@ The lower two curves hold for C<sub>r</sub> = 1. Parallel flow never passes 50% 
 ### Which side?
 
 1/(UA) = 1/(h<sub>i</sub>·A<sub>i</sub>) + R<sub>wall</sub> + 1/(η·h<sub>o</sub>·A<sub>o</sub>). Improve the largest term.
+
+Find the largest term and improve it:
+
+<Lab id="hx-chain" />
+
 
 **U belongs to an area:** U<sub>i</sub>·A<sub>i</sub> = U<sub>o</sub>·A<sub>o</sub>.
 

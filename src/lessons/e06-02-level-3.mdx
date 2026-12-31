@@ -1,10 +1,11 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Combine films and layers on pipes.
   - Find the place and height of the largest temperature.
   - Solve bodies whose area changes along the way.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -24,6 +25,11 @@ Up to k/h, the larger surface wins. Then the layer wins. Far beyond, the loss fa
 **Example 1.** r₁ = 30, r₂ = 70 mm, k = 0.04, h<sub>o</sub> = 10, pipe 200 °C, air 20 °C. Below: 21.2 + 1.43 = 22.6. Q/L = 2π × 180/22.6 = **50 W/m**. Surface: 20 + 180 × 1.43/22.6 = 31 °C.
 
 The better insulation belongs inside, where the area is small.
+
+Swap the layers:
+
+<Lab id="cd-order" />
+
 
 ### Sources: the four common cases
 
@@ -47,6 +53,11 @@ If no heat leaves through the sides, Q is constant and
 <Math tex={String.raw`Q\int\frac{dx}{A(x)}=k\,\Delta T`} display={true}/>
 
 Pipe and ball are only two cases of this rule: A = 2πrL and A = 4πr².
+
+Change the shape of the bar:
+
+<Lab id="cd-cone" />
+
 
 **k changes in a straight line with T:** use k at the mean of both end temperatures.
 

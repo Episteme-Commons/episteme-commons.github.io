@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Use σT⁴, emissivity and the law of the peak.
   - Find view factors with three simple rules.
   - Calculate the exchange between plates and in a room.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -24,6 +25,11 @@ A handy form: E<sub>b</sub> = 5.67·(T/100)⁴ W/m².
 <Ask id="E06-07.q32" />
 
 **Good receivers are good senders** at the same wavelength (Kirchhoff). For sunlight and for heat radiation, the same paint can behave differently.
+
+A small hole is the best receiver, and so the best sender:
+
+<Lab id="ray-hole" />
+
 
 ### Who sees whom?
 
@@ -54,6 +60,11 @@ Both surfaces send, and both throw a part back.
 <Ask id="E06-07.q33" />
 
 **Shields:** N thin sheets with the same ε as the plates cut the heat to 1/(N + 1).
+
+A thermos lives from this. Improve it:
+
+<Lab id="ray-flask" />
+
 
 **Example 2.** Plates with 600 and 300 K, ε = 0.5. The sum is 3. q = 5.67 × (1296 − 81)/3 = **2.3 kW/m²**. One shield with ε = 0.5 halves it.
 

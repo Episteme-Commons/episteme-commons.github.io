@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -12,6 +13,11 @@ Which of the two is the slow one? The **Biot number** compares them:
 
 - Bi < 0.1: the inside is no problem. The body has almost **one temperature**.
 - Bi large: the surface is already cold while the middle is still hot.
+
+See the difference in a plate:
+
+<Lab id="tr-bi" />
+
 
 <Ask id="E06-04.q01" />
 
@@ -28,6 +34,11 @@ This is a simple differential equation. Its solution is
 <Math tex={String.raw`\frac{T-T_\infty}{T_0-T_\infty}=e^{-t/\tau}\qquad\tau=\frac{\rho Vc}{hA}`} display={true}/>
 
 τ is the **time constant**. After one τ, 37% of the difference is left. After two 14%, after three 5%.
+
+Cool a steel ball:
+
+<Lab id="tr-lump" />
+
 
 <Ask id="E06-04.q02" />
 
@@ -51,6 +62,11 @@ The time for heat to move through the distance L is about
 
 **Twice the thickness needs four times the time.** This is why a big roast takes so long.
 
+Cook one:
+
+<Lab id="tr-roast" />
+
+
 <Ask id="E06-04.q04" />
 
 The **Fourier number** Fo = αt/L² measures time in this unit. For Fo > 0.2, the temperature in the middle of a plate, a cylinder or a ball follows one single exponential:
@@ -60,6 +76,11 @@ The **Fourier number** Fo = αt/L² measures time in this unit. For Fo > 0.2, th
 A₁ and λ₁ depend on Bi only. You find them in tables. Older books show the same as curves, the **Heisler charts**.
 
 **At the very beginning** the middle does not feel anything yet. Then a thick wall acts as if it had no end. The change has reached a depth of about 2√(αt).
+
+Follow the heat into the wall:
+
+<Lab id="tr-deep" />
+
 
 <Ask id="E06-04.q05" />
 

@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Judge real fins: shape, contact, cost, dust.
   - Use fins to measure k or to find bridges of cold.
   - Check a computer model.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -12,6 +13,11 @@ import Diagram from '../components/Diagram.astro';
 ### The best shape and the real shape
 
 For the least mass, each cross-section should carry the same flux. This gives a parabola with a sharp tip. A triangle comes close. A flat sheet needs more metal, but it costs least.
+
+Compare the shapes:
+
+<Lab id="fin-shape" />
+
 
 <Ask id="E06-03.q56" />
 
@@ -21,6 +27,11 @@ For the least mass, each cross-section should carry the same flux. This gives a 
 
 **Without a fan**, the warm air itself is the pump. The fins must stand upright, with gaps of 6 to 10 mm.
 
+Find the best gap:
+
+<Lab id="fin-calm" />
+
+
 ### Fins that nobody wanted
 
 - A balcony plate that sticks out of a house is a fin into the winter.
@@ -28,6 +39,11 @@ For the least mass, each cross-section should carry the same flux. This gives a 
 - A sensor wire cools its own tip.
 
 Break the metal path, or make it long and thin.
+
+Cut the path in a balcony:
+
+<Lab id="fin-balcony" />
+
 
 <Diagram draw="fin" args={{m:'31',L:'100'}} />
 
@@ -39,6 +55,11 @@ Measure the excess at two places of a long rod. From the ratio you get m, and fr
 
 1. **Energy balance:** heat in = heat out + heat made.
 2. **Finer grid:** three grids, with a steady trend. Extrapolate to an endlessly fine one.
+
+See how it works with a fin:
+
+<Lab id="fin-fine" />
+
 3. **Known case:** a wall or a fin with a formula.
 4. **Inputs:** h is often known only to 20%. Then ten digits in T mean nothing.
 

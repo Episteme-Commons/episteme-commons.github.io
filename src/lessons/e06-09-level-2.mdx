@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Read the boiling curve and name its regimes.
   - Calculate evaporation and h in nucleate boiling.
   - Explain film condensation and its resistance.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -30,6 +31,11 @@ The values are typical for water at 1 bar.
 
 A bubble takes the latent heat with it and pulls colder water to the wall. Each one starts at a small scratch that holds a rest of gas.
 
+Help a bubble to be born:
+
+<Lab id="boil-seed" />
+
+
 <Ask id="E06-09.q32" />
 
 **In nucleate boiling**, q grows about with ΔT<sub>e</sub>³.
@@ -43,6 +49,11 @@ A bubble takes the latent heat with it and pulls colder water to the wall. Each 
 Steam condenses on a wall that is colder than its boiling point. The water forms a film. All the heat must pass it by conduction: h = k/δ.
 
 - Short vertical walls and level tubes have thin films: large h.
+
+Compare upright and level tubes:
+
+<Lab id="boil-lay" />
+
 - Drops leave the wall free: 5 to 10 times better, but hard to keep.
 - A little air in the steam blocks the way.
 

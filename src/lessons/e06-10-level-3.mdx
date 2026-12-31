@@ -1,10 +1,11 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Find the wet-bulb point and drying times.
   - Correct for Stefan flow and split molecules.
   - Use the analogy to measure h and to find bottlenecks.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -31,6 +32,11 @@ The air cannot enter the water. So the whole gas moves away from the surface:
 
 At 20 °C, the correction is 1%. At 80 °C, the flow is about 35% above the simple law.
 
+Heat the water and compare:
+
+<Lab id="mass-push" />
+
+
 <Ask id="E06-10.q45" />
 
 ### In solids
@@ -38,6 +44,11 @@ At 20 °C, the correction is 1%. At 80 °C, the flow is about 35% above the simp
 - **Hydrogen in metals** splits into atoms: the flow goes with √p.
 - **Gases in plastics:** the flow goes with p.
 - **Carbon in steel:** depth ~ √(D·t), and D grows fast with T.
+
+Compare steel and plastic:
+
+<Lab id="mass-sieve" />
+
 
 **Example 1.** 1 mm needs 6 h at 920 °C. 2 mm need **24 h**.
 
@@ -47,9 +58,19 @@ m·h<sub>fg</sub> = h·A·(T<sub>air</sub> − T<sub>w</sub>)·t, as long as the
 
 **Drops:** d² falls evenly with time. Twice the size lives four times as long.
 
+Follow a falling drop:
+
+<Lab id="mass-drop" />
+
+
 ### The bottleneck
 
 1/k<sub>total</sub> = 1/h<sub>m</sub> + 1/k_reaction. The smaller of both rules. A test: change the speed of the flow. If the output changes, h<sub>m</sub> rules.
+
+Try this test:
+
+<Lab id="mass-neck" />
+
 
 ### Exam traps
 

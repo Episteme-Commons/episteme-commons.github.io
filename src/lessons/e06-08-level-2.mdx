@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Close the energy balance and find outlet temperatures.
   - Use the LMTD for area and heat.
   - Use NTU and effectiveness when outlets are unknown.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -37,6 +38,11 @@ The difference changes along the wall. Its true mean is
 
 ΔT₁ and ΔT₂ are the differences **at the two ends**. F = 1 for pure counterflow and when one fluid boils or condenses.
 
+See when F gets too small:
+
+<Lab id="hx-pass" />
+
+
 **Example 1.** Counterflow, hot 95 → 45, cold 15 → 55 °C. Ends: 40 and 30 K. LMTD = 10/ln(4/3) = **34.8 K**. With U = 500 and Q = 100 kW: A = 5.75 m².
 
 ### When the outlets are unknown
@@ -57,6 +63,11 @@ The difference changes along the wall. Its true mean is
 ### Dirt
 
 Each layer of dirt adds a resistance: 1/U = 1/U<sub>clean</sub> + R<sub>f</sub>.
+
+Now use a device at home, for fresh air in winter:
+
+<Lab id="hx-fresh" />
+
 
 ### Common mistakes
 

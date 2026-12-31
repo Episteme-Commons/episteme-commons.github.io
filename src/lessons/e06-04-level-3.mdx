@@ -1,10 +1,11 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Solve lumped tasks with ovens, heaters and sensors.
   - Choose between lumped, one-term and thick body.
   - Combine plates to bars and use erf.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -27,7 +28,17 @@ For Bi = 10, the skin is cold early, and the middle stays hot for long.
 
 **In a ramp:** the reading runs behind by τ. The error is τ·dT/dt.
 
+Follow a thermometer in an oven:
+
+<Lab id="tr-ramp" />
+
+
 **In a furnace on a belt:** t = length/speed.
+
+Set the belt:
+
+<Lab id="tr-belt" />
+
 
 **Example 1.** τ = 200 s, 25 °C into 400 °C, 300 s: T = 400 − 375·e<sup>−1.5</sup> = **316 °C**.
 
@@ -55,6 +66,11 @@ Useful: erf(0.477) = 0.5. So half of the change has arrived when x² = 0.91·αt
 ### More dimensions
 
 A long square bar is the product of two plates. A short cylinder is the product of a long rod and a plate. Multiply the shares of the excess, not the temperatures.
+
+Cool a long bar:
+
+<Lab id="tr-bar" />
+
 
 ### Exam traps
 

@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Name the three ways of heat and add those that act side by side.
   - Build a resistance for each layer and each air film.
   - Find the temperature at any depth of a wall.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -18,6 +19,11 @@ import Diagram from '../components/Diagram.astro';
 | radiation | q = ε·σ·(T₁⁴ − T₂⁴) | about 6 at room temperature |
 
 Ways that act side by side are added: air and radiation both take heat from the same surface. Ways that follow each other are in series.
+
+Conduction also explains what your hand feels:
+
+<Lab id="way-touch" />
+
 
 <Ask id="E06-01.q32" />
 
@@ -33,7 +39,17 @@ Each step has a resistance for 1 m²: L/k for a layer, 1/h for a film of air.
 
 **Example 1.** A window with one pane: 4 mm of glass, h = 8 and 25. R = 0.125 + 0.004 + 0.04 = 0.169. U = **5.9**. The glass has only 2% of the resistance. The air films do the work.
 
+Now add a second pane:
+
+<Lab id="way-pane" />
+
+
 **Different parts side by side** (wall and window): add U·A for each part.
+
+Change the window and the wall:
+
+<Lab id="way-side" />
+
 
 ### The temperature inside the wall
 

@@ -15417,7 +15417,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 250,
+      "estimated_minutes": 475,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "heat.conduction",
@@ -15607,7 +15607,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 255,
+      "estimated_minutes": 480,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "conduction.heat-equation",
@@ -15790,7 +15790,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 255,
+      "estimated_minutes": 480,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fin.fin",
@@ -15974,7 +15974,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 250,
+      "estimated_minutes": 475,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "transient.biot-number",
@@ -16159,7 +16159,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 255,
+      "estimated_minutes": 480,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "convection.thermal-layer",
@@ -16345,7 +16345,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 245,
+      "estimated_minutes": 470,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "convection.natural",
@@ -16522,7 +16522,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 255,
+      "estimated_minutes": 480,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "radiation.black-body",
@@ -16702,7 +16702,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 255,
+      "estimated_minutes": 480,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "exchanger.counterflow",
@@ -16881,7 +16881,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 245,
+      "estimated_minutes": 470,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "boiling.curve",
@@ -17060,7 +17060,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 250,
+      "estimated_minutes": 475,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "mass.diffusion",
