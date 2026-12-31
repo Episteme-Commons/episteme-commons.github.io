@@ -1,0 +1,34 @@
+# Live figures in the lessons
+
+Record of 31 December 2026. It covers the first topic with live figures, shear force and bending moment (E03-08).
+
+## Why
+
+A count of all 135 lessons showed that level 1 had about one figure with a slider in each lesson. Levels 2 to 4 had only still pictures next to the text. The moving figures were in the questions, not in the teaching. The design references in `MASTER_SPECIFICATION.md` (Ciechanowski, Distill, 3Blue1Brown, Seeing Theory, PhET, Brilliant) ask for more: the reader should learn by acting on the figure.
+
+The specification allowed at most ten interactive labs for the first version. The project owner has asked for live figures in the topics themselves, so this limit no longer applies.
+
+## What a live figure is
+
+- The reader drags handles on the drawing itself. Arrow keys do the same. A Play button runs it.
+- It moves once by itself when it comes into view. This does not happen if the reader's system asks for less motion.
+- One sentence below the figure explains the present state with its numbers.
+- Two or three small tasks are ticked when the reader reaches them. The automatic run ticks nothing.
+- Without scripts, the first state and its sentence stay on the page.
+
+E03-08 has 11 of them: two in level 1 and three in each of the other levels. All are drawn by this project's own code. Nothing is copied from the references.
+
+## More questions
+
+The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 to 4. The 75 new ones are new kinds of problems, not old ones with new numbers. Most are in levels 2 and 3. Level 1 may now hold more than 30 questions.
+
+## Checks
+
+- `scripts/test_labs.mjs`: clean drawings at 300 and 680 pixels, handles inside the frame, every task reachable, and key numbers against formulas by hand.
+- `tests/labs.spec.ts`: pointer, arrow keys, Play, start buttons, automatic run, phone width, and the page without scripts.
+- Every number question is solved a second time by another method in `scripts/test_questions.py`.
+
+## Limits
+
+- No expert has reviewed the figures or the questions.
+- The other 134 topics do not have live figures yet.

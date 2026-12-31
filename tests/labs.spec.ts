@@ -1,0 +1,30 @@
+import {test,expect,type Page} from '@playwright/test';
+const lab=(page:Page,id:string)=>page.locator(`[data-lab="${id}"]`),calm=(page:Page)=>page.emulateMedia({reducedMotion:'reduce'});
+test('a handle follows the pointer and the arrow keys, and a task is ticked only by the reader',async({page})=>{
+ await calm(page);await page.goto('/learn/e03-08/');const box=lab(page,'beam-cut'),grip=box.locator('[data-grip=cut]');
+ await box.scrollIntoViewIfNeeded();await expect(box.locator('[data-say]')).toContainText('only the support acts');await expect(box.locator('[data-done]')).toHaveCount(0);
+ await grip.scrollIntoViewIfNeeded();const at=(await grip.locator('.dot').boundingBox())!,frame=(await box.locator('svg').boundingBox())!;
+ await page.mouse.move(at.x+at.width/2,at.y+at.height/2);await page.mouse.down();await page.mouse.move(frame.x+frame.width*.85,at.y,{steps:6});await page.mouse.up();
+ await expect(box.locator('[data-say]')).toContainText('the person down');await expect(box.locator('[data-goal]').first()).toHaveAttribute('data-done','');
+ const now=Number(await grip.getAttribute('aria-valuenow'));await grip.focus();await page.keyboard.press('ArrowLeft');await page.keyboard.press('ArrowLeft');
+ expect(Number(await grip.getAttribute('aria-valuenow'))).toBeLessThan(now);
+});
+test('Play runs and pauses the figure, and presets change the beam',async({page})=>{
+ await calm(page);await page.goto('/learn/e03-08/#level-2');const box=lab(page,'beam-box'),go=box.locator('[data-play]'),say=box.locator('[data-say]');
+ await box.scrollIntoViewIfNeeded();const before=await say.textContent();await go.click();await expect(go).toHaveText('Pause');await expect(say).not.toHaveText(before!);
+ await go.click();await expect(go).toHaveText('Play');const still=await say.textContent();await page.waitForTimeout(300);await expect(say).toHaveText(still!);
+ await expect(box.locator('[data-done]')).toHaveCount(0);
+ await box.getByRole('button',{name:'Couple'}).click();await expect(say).toContainText('Move the couple');await expect(box.getByRole('button',{name:'Couple'})).toHaveAttribute('aria-pressed','true');
+});
+test('a figure moves once by itself when it comes into view',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/learn/e03-08/');const box=lab(page,'beam-build');
+ await expect(box.locator('[data-play]')).toHaveText('Play');await box.locator('svg').scrollIntoViewIfNeeded();await expect(box.locator('[data-play]')).toHaveText('Pause');
+});
+test('figures to play with fit a phone and can be read without scripts',async({page,browser,baseURL})=>{
+ await calm(page);await page.setViewportSize({width:375,height:800});
+ for(const level of [1,2,3,4]){await page.goto('/learn/e03-08/#level-'+level);await page.reload();const all=page.locator('[data-lab]:visible');expect(await all.count()).toBeGreaterThan(1);
+  for(const f of await all.all()){const b=(await f.boundingBox())!;expect(b.x).toBeGreaterThanOrEqual(0);expect(b.x+b.width).toBeLessThanOrEqual(375)}
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)}
+ const plain=await browser.newContext({javaScriptEnabled:false,baseURL}),p=await plain.newPage();await p.goto('/learn/e03-08/');
+ await expect(lab(p,'beam-cut').locator('svg')).toBeVisible();await expect(lab(p,'beam-cut').locator('[data-play]')).toBeHidden();await expect(lab(p,'beam-cut').locator('[data-say]')).not.toBeEmpty();await plain.close();
+});

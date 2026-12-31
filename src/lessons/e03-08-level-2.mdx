@@ -1,5 +1,5 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Draw both lines for mixed loads by using areas, without long equations.
   - Find the peak from the point where the shear is zero.
@@ -8,7 +8,16 @@ goals:
 ---
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
+import Lab from '../components/Lab.astro';
 import Diagram from '../components/Diagram.astro';
+
+### Play first
+
+Predict the shape of both lines before you move a load. Then check.
+
+<Lab id="beam-box" />
+
+Copper marks the stretched side of the beam, and blue the pressed side. Where M is zero, the colour is gone.
 
 ### Two rules that draw the diagram
 
@@ -42,6 +51,8 @@ The second way to read them is with areas. **The moment changes by the area unde
 
 ### Loads that grow evenly
 
+<Lab id="beam-hill" />
+
 Replace a triangle by its area, qL/2. It acts at a **third** of the length from its high side. Use this for reactions and for the free part after a cut. But do not replace the load before you cut. Only the part on the free side counts.
 
 <Ask id="E03-08.q31" />
@@ -71,9 +82,9 @@ Two peaks exist, so check both. **Peaks lie where the shear is zero or jumps thr
 
 A **couple** does not change the shear line, but the moment line jumps by its size. The reactions form a pair: couple/length.
 
-An **inner hinge** passes on a force but no moment. So start with the part that hangs on the hinge. It works like a simple beam. Then put its force, turned around, on the other part.
+<Lab id="beam-hinge" />
 
-<Diagram draw="beam" args={{L:5,sup:'wall:0,inner:2,roller:5',P:'3.5:P',dim:'0-2:a,2-5:b'}} />
+An **inner hinge** passes on a force but no moment. So start with the part that hangs on the hinge. It works like a simple beam. Then put its force, turned around, on the other part.
 
 ### Four quick checks
 

@@ -96,13 +96,13 @@ function beam(args){
  const v0=frame(240,'V'),m0=frame(345,'M'),unit=force+'·m',peak=r.M.reduce((a,b)=>Math.abs(b[1])>Math.abs(a[1])+1e-9?b:a),pos=r.M.reduce((a,b)=>b[1]>a[1]?b:a),neg=r.M.reduce((a,b)=>b[1]<a[1]?b:a);
  const push=u=>r.reactions.map(({x,force:f,moment:m})=>{const y=f>=0?1:-1,big=Math.abs(f)>1e-9;return (big?arrow(X(x),y>0?108+44*u+8:92-44*u-8,X(x),y>0?108:92,BLUE):'')+(told&&big?fade(u,text(X(x)+(X(x)>250?-10:10),y>0?148:58,say(Math.abs(f)),X(x)>250?'end':'start',BLUE)):'')+(Math.abs(m)>1e-9?fade(u,curl(X(x),100,24,m>0?30:150,m>0?-210:390,BLUE)):'')}).join('');
  const mark=(p,Y)=>dot(X(p[0]),Y(p[1]),WARM)+(told?text(X(p[0])+(X(p[0])>280?-6:X(p[0])<80?6:0),Y(p[1])+(p[1]<0?18:-9),say(p[1]),X(p[0])>280?'end':X(p[0])<80?'start':'middle',WARM):'');
- const ends=[...new Set([pos,neg])].filter(p=>Math.abs(p[1])>.02*Math.abs(peak[1])),names=r.reactions.map(s=>say(Math.abs(s.force))+' '+force+(s.force<0?' downwards':''));
+ const ends=[...new Set([pos,neg])].filter(p=>Math.abs(p[1])>.02*Math.abs(peak[1])),other=ends.find(p=>p[1]*peak[1]<0),names=r.reactions.map(s=>say(Math.abs(s.force))+' '+force+(s.force<0?' downwards':''));
  const wall=r.reactions.find(s=>Math.abs(s.moment)>1e-9),end=(p)=>p[0]<1e-6?'at the left end':p[0]>L-1e-6?'at the right end':'at '+say(p[0])+' m';
  return {size:[380,190],label:still.label,load:u=>still.svg+bent(u),stepSize:[380,412],steps:[
-  {say:told?`The supports push back with ${names.join(' and ')}${wall?`, and the clamp holds with ${say(Math.abs(wall.moment))} ${unit}`:''}.`:'The supports push back, so that all forces and moments balance.',draw:u=>still.svg+push(u)},
+  {say:told?names.every(t=>/^0 /.test(t))&&!wall?'The supports have nothing to carry. The loads balance each other.':`The supports push back with ${names.join(', ').replace(/, ([^,]*)$/,' and $1')}${wall?`, and the clamp holds with ${say(Math.abs(wall.moment))} ${unit}`:''}.`:'The supports push back, so that all forces and moments balance.',draw:u=>still.svg+push(u)},
   {say:'Walk along the beam. A point load makes the shear jump, and a spread load makes it slope.',draw:u=>still.svg+push(1)+v0+area(upTo(r.V,L*u),X,Yv,BLUE)+line(X(L*u),110,X(L*u),285,MUTED,1,dash)},
   {say:'The moment changes by the area under the shear line.',draw:u=>still.svg+push(1)+v0+area(r.V,X,Yv,BLUE)+m0+area(upTo(r.M,L*u),X,Ym,WARM)+line(X(L*u),200,X(L*u),390,MUTED,1,dash)},
-  {say:told?`The largest moment is ${say(Math.abs(peak[1]))} ${unit}, ${end(peak)}.${ends.length>1?` With the other sign, it reaches ${say(Math.abs(ends.find(p=>p!==peak)[1]))} ${unit}, ${end(ends.find(p=>p!==peak))}.`:''}`:'The moment has its peak where the shear changes its sign, or at a clamp.',draw:u=>still.svg+push(1)+v0+area(r.V,X,Yv,BLUE)+m0+area(r.M,X,Ym,WARM)+fade(u,ends.map(p=>mark(p,Ym)).join(''))+bent(u)}]};
+  {say:told?`The largest moment is ${say(Math.abs(peak[1]))} ${unit}, ${end(peak)}.${other?` With the other sign, it reaches ${say(Math.abs(other[1]))} ${unit}, ${end(other)}.`:''}`:'The moment has its peak where the shear changes its sign, or at a clamp.',draw:u=>still.svg+push(1)+v0+area(r.V,X,Yv,BLUE)+m0+area(r.M,X,Ym,WARM)+fade(u,ends.map(p=>mark(p,Ym)).join(''))+bent(u)}]};
 }
 
 // ---- Shafts and bars in a row

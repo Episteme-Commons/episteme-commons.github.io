@@ -1,5 +1,5 @@
 ---
-minutes: 85
+minutes: 95
 goals:
   - Place supports so that the peak moment is as small as possible.
   - Find the worst place of loads that move.
@@ -8,15 +8,16 @@ goals:
 ---
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
+import Lab from '../components/Lab.astro';
 import Diagram from '../components/Diagram.astro';
 
 ### Where should the supports go?
 
+<Lab id="beam-feet" />
+
 A beam with an even load rests on two supports, each at the distance x from its end. Moving them inwards lowers the moment in the middle but raises it over the supports. The best place makes both **equal**:
 
 <Math tex={String.raw`\frac{qx^2}2=\frac q2\left(\frac L2-x\right)^2-\frac{qx^2}2\;\Rightarrow\;\frac L2-x=\sqrt2\,x\;\Rightarrow\;x=0.207\,L`} display={true}/>
-
-<Diagram draw="beam" args={{L:10,sup:'hinge:2.07,roller:7.93',q:'0-10:q',dim:'0-2.07:x,2.07-7.93:L − 2x,7.93-10:x'}} />
 
 **Example 1.** L = 10 m, q = 4 kN/m.
 
@@ -40,6 +41,8 @@ Between two equal loads, V = 0 and M = Pa everywhere. Shear does not disturb the
 
 ### Loads that move
 
+<Lab id="beam-crane" />
+
 A crane runs over a beam. Where is the worst place? Under one of the wheels, because M peaks at a point load. Move the crane by x and set the derivative to zero. The result is a simple rule:
 
 **The middle of the beam must lie halfway between this wheel and the resultant of all wheels.**
@@ -53,6 +56,8 @@ A crane runs over a beam. Where is the worst place? Under one of the wheels, bec
 5. Check: with the heavy wheel in the middle, it is 25 × 6 = 150. The peak is flat, so a small error of place costs little.
 
 ### From the moment line back to the load
+
+<Lab id="beam-back" />
 
 Take the derivative twice. If M = ax − bx³, then V = a − 3bx² and q = 6bx. So the load grows evenly. A kink in M means a point load. A jump in M means a couple.
 
