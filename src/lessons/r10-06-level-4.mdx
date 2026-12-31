@@ -1,0 +1,56 @@
+---
+minutes: 50
+goals:
+  - Plan a heat calculation before you open the program.
+  - Choose between explicit and implicit, differences and elements.
+  - Find the mistakes that a nice picture hides.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Before you open the program
+
+Three estimates by hand:
+
+1. **How long does it take?** t ≈ L²/α. Steel, 60 mm: 3600/12 = **300 s**.
+2. **How deep does it reach?** δ ≈ √(α·t). After 1 s: 3.5 mm. So the grid at the wall must be below 1 mm.
+3. **What will the end be?** Balance of heat: what goes in must come out.
+
+Now you know the size of the grid, the time step and the answer to about 30%.
+
+<Ask id="R10-06.q55" />
+
+### Explicit or implicit?
+
+**Example.** Steel part, 3D, Δx = 0.5 mm. Explicit limit: Δt ≤ Δx²/(6α) = 0.25/72 = **3.5 ms**. One hour needs a million steps. Implicit steps of 10 s: 360 steps. Each one is dearer, but it still wins by far.
+
+For a wave or a crash, it is the other way round: the interesting things happen as fast as the wave, so small steps are needed anyway.
+
+<Ask id="R10-06.q56" />
+
+### Differences, volumes, elements
+
+- **Finite differences:** replace derivatives at nodes. Simple, for boxes.
+- **Finite volumes:** balance what flows through the faces of each cell. Nothing gets lost. Usual for flows.
+- **Finite elements:** simple functions on small pieces of any shape. Usual for solids.
+
+For a rod with equal pieces, all three give nearly the same equations.
+
+### What a nice picture hides
+
+- **A wrong unit.** α in mm²/s and lengths in m. The picture looks fine, the time is wrong by a million.
+- **An open level.** All edges insulated: the temperature has no fixed level, or there is no state at rest at all.
+- **A too easy test.** A plane wall gives a straight line, and this is exact on each grid. Test with a curved answer, such as sin(πx)·e^(−π²αt).
+- **A too coarse corner.** Near an inner corner, the heat flow goes to infinity. Its value never settles, but the total heat does. Ask for the total.
+
+<Diagram draw="plot" args={{f:'3.46*x^0.5',xmin:'0',xmax:'60',ymin:'0',ymax:'30',xl:'time in s',yl:'depth in mm'}} caption="How deep the heat reaches in steel. The first second is the hardest one for the grid." />
+
+### Interview questions
+
+Answer aloud first.
+
+- **"What are the three kinds of equations?"** Heat spreads, waves travel, Laplace is at rest. Then say what each one needs at the edges.
+- **"Why is r limited?"** Above 1/2, the old value has a negative weight, and the shortest wave grows.
+- **"What is numerical diffusion?"** The error of the upwind difference acts like a real diffusion.
+- **"How do you know that your heat calculation is right?"** Balance, three grids, a case with a formula, and an estimate by hand.

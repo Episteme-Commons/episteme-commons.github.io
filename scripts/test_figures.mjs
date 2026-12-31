@@ -11,6 +11,7 @@ import {loopPlan as circuitPlan,tankPlan,onoffPlan,springPlan} from '../src/lib/
 import {statePlan,reachPlan,stepPlan,planCart} from '../src/lib/state.mjs';
 import {taylorPlan,gasPlan,groupPlan,causeLinks} from '../src/lib/deep.mjs';
 import {sievePlan,factorPlan,budgetPlan,bitsPlan,gridsPlan} from '../src/lib/research.mjs';
+import {rootsPlan,zigzagPlan,marchPlan,rodPlan,stencilPlan} from '../src/lib/solve.mjs';
 import {locusPlan,rootsOf,freqPlan,pidPlan} from '../src/lib/freq.mjs';
 import {planePlan,secondPlan,reducePlan} from '../src/lib/resp.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
@@ -568,4 +569,23 @@ test('research figures: sieve, factors, budget, digits and grids agree with othe
  for(const x of [.1,.3,.625]){const p=bitsPlan({x,n:20});assert.equal(p.D.join(''),x.toString(2).slice(2,22).padEnd(20,'0'))}
  {const h=x=>7+.3*x**1.6,p=gridsPlan({f:[1,2,4].map(h).join(' / ')});near(p.p,1.6,1e-6);near(p.f0,7,1e-6)}
  {const p=gridsPlan({f:'0.97050 / 0.96854 / 0.96178'});near(p.p,1.78618,1e-4);near(p.f0,.9713003,1e-5)}
+});
+test('root hunt, cooling steps and warm nodes match other ways to calculate them',()=>{
+ const n=x=>Number(x.replace('−','-').split(/[ %]/)[0]);
+ for(const s of [120,250,400]){let x=s/100;for(let i=0;i<2;i++)x=(2*x**3+2)/(3*x*x-2);assert.ok(Math.abs(n(rows('R10-04',s)['After 2 steps'])-x)<6e-5)}
+ for(const s of [5,20,50]){const r=rows('R10-05',s);assert.ok(Math.abs(20+70*n(r['Factor per step'])-n(r['After the first step']))<.4)}
+ for(const s of [10,50]){const r=rows('R10-06',s);assert.ok(n(r['Hottest inner node'])<100&&n(r['Coldest node'])>=0)}
+ assert.ok(n(rows('R10-06',70)['Coldest node'])<-1);
+});
+test('solver figures: roots, rounds, steps, rod and grid point agree with other ways to calculate them',()=>{
+ const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`);
+ near(rootsPlan({f:'x*x-2',x0:2,n:5}).last,Math.SQRT2);near(rootsPlan({f:'x*x-2',way:'secant',lo:1,hi:2,n:8}).last,Math.SQRT2);
+ {const p=rootsPlan({f:'x*x-2',way:'halve',lo:1,hi:2,n:12});near(p.last,Math.SQRT2,1e-3);for(const s of p.S)assert.ok(s.p2<=Math.SQRT2&&s.q2>=Math.SQRT2)}
+ for(const way of ['seidel','jacobi']){const p=zigzagPlan({m:'4 1 9 / 1 3 5',way,n:40});near(p.P.at(-1)[0],2);near(p.P.at(-1)[1],1);near(4*p.sol[0]+p.sol[1],9)}
+ const end=(way,n)=>marchPlan({g:'0-y',y0:1,h:1/n,n,way}).P.at(-1)[1],err=(way,n)=>end(way,n)-Math.exp(-1);
+ for(const [way,p] of [['euler',1],['back',1],['heun',2],['rk4',4]])near(Math.log2(err(way,20)/err(way,40)),p,.08);
+ near(end('euler',10),.9**10);near(end('back',10),1.1**-10,1e-6);
+ {const p=rodPlan({v:'0 / 1 / 0',r:.2,n:5});near(p.V.at(-1)[1],.6**5)}{const p=rodPlan({v:'0 / 1 / 0',r:.2,n:5,way:'back'});near(p.V.at(-1)[1],1.4**-5)}
+ {const p=rodPlan({v:'100 / 0 / 0 / 0 / 0',r:5,n:200,way:'back'});near(p.V.at(-1)[2],50,1e-6)}
+ near(stencilPlan({v:'100 / 20 / 40 / 60',add:5}).mid,60);
 });

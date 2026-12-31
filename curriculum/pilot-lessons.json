@@ -23722,6 +23722,557 @@
           "edge.791"
         ]
       }
+    },
+    {
+      "id": "R10-04",
+      "title": "Root finding and numerical linear systems",
+      "prerequisites": [
+        "R10-03",
+        "M04-01"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 230,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "numerics.bisection",
+        "numerics.newton",
+        "numerics.pivoting",
+        "numerics.iteration"
+      ],
+      "revisited_concepts": [
+        "taylor.polynomial",
+        "matrix.elimination",
+        "numerics.rounding"
+      ],
+      "source_ids": [
+        "openstax-newton",
+        "netlib-templates",
+        "calc2-taylor",
+        "algebra-elimination",
+        "nasa-grid",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "R10-04.find",
+          "action": "Close in on a root by halving.",
+          "level": "apply",
+          "evidence_task": "Find one root to two digits.",
+          "concept_ids": [
+            "numerics.bisection"
+          ]
+        },
+        {
+          "id": "R10-04.newton",
+          "action": "Use the tangent to find a root quickly.",
+          "level": "apply",
+          "evidence_task": "Do two steps of Newton by hand.",
+          "concept_ids": [
+            "numerics.newton"
+          ]
+        },
+        {
+          "id": "R10-04.system",
+          "action": "Solve linear equations directly or in rounds.",
+          "level": "apply",
+          "evidence_task": "Solve one system in both ways.",
+          "concept_ids": [
+            "numerics.pivoting",
+            "numerics.iteration"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Calculus Volume 1 §4.9 (OpenStax) and Templates for the Solution of Linear Systems (Barrett et al.); original examples and exercises; see docs/RESEARCH_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How does a computer solve what you can not solve by a formula?",
+        "explanation_ref": "src/lessons/r10-04.mdx",
+        "visual_model": "Interactive tangent that hunts for a root.",
+        "equations_and_assumptions": "x − f/f′; keep the half with the change of sign",
+        "worked_example": "Pipe flow: 2Q² + 0.5Q = 180 gives Q = 9.36 L/s.",
+        "exercises": [
+          {
+            "id": "r10-04.exercise.1",
+            "prompt": "Find the root of x³ = 10 between 2 and 3 with three halvings. In which range does it lie at the end?",
+            "hints": [
+              "f = x³ − 10.",
+              "2.5³ = 15.6, so keep the left half."
+            ],
+            "solution": "2.5: positive; 2.25: 11.4, positive; 2.125: 9.6, negative. So 2.125 to 2.25. The true value is 2.154. Mastery: three signs, and the right half each time.",
+            "outcome_ids": [
+              "R10-04.find"
+            ]
+          },
+          {
+            "id": "r10-04.exercise.2",
+            "prompt": "Do two steps of Newton for x² = 7 from x = 3. How many digits are right?",
+            "hints": [
+              "new = (x + 7/x)/2.",
+              "First: 2.6667."
+            ],
+            "solution": "Second: (2.6667 + 2.6250)/2 = 2.6458. The true value is 2.64575: five digits after two steps. Mastery: both steps and the comparison.",
+            "outcome_ids": [
+              "R10-04.newton"
+            ]
+          },
+          {
+            "id": "r10-04.exercise.3",
+            "prompt": "Solve 5x + y = 11 and x + 4y = 6 by elimination, then with two rounds from x = y = 0, using new values at once.",
+            "hints": [
+              "Exact: multiply the second equation by 5.",
+              "Round 1: x = 2.2, y = 0.95."
+            ],
+            "solution": "19y = 19, so y = 1 and x = 2. Rounds: (2.2, 0.95), then (2.01, 0.9975). Mastery: the exact answer, both rounds, and why it works here: the diagonal is large.",
+            "outcome_ids": [
+              "R10-04.system"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "r10-04.recall.1",
+            "prompt": "What must be true at the start of a bisection?",
+            "answer": "The function has different signs at the two ends.",
+            "outcome_ids": [
+              "R10-04.find"
+            ]
+          },
+          {
+            "id": "r10-04.recall.2",
+            "prompt": "Why is bisection safe?",
+            "answer": "The root always stays inside the range.",
+            "outcome_ids": [
+              "R10-04.find"
+            ]
+          },
+          {
+            "id": "r10-04.recall.3",
+            "prompt": "When does Newton fail?",
+            "answer": "When the tangent is flat, or the start is far away.",
+            "outcome_ids": [
+              "R10-04.newton"
+            ]
+          },
+          {
+            "id": "r10-04.recall.4",
+            "prompt": "Why do you swap rows?",
+            "answer": "So that you never divide by a very small number.",
+            "outcome_ids": [
+              "R10-04.system"
+            ]
+          },
+          {
+            "id": "r10-04.recall.5",
+            "prompt": "When do you solve in rounds?",
+            "answer": "For very large systems with many zeros and a large diagonal.",
+            "outcome_ids": [
+              "R10-04.system"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain with one sketch how Newton finds a root, and one case where it fails. Mastery: tangent, axis, new point, and the flat tangent.",
+        "limitations": "Smooth functions; systems with one solution.",
+        "connection_ids": [
+          "edge.792",
+          "edge.793",
+          "edge.794",
+          "edge.795",
+          "edge.796",
+          "edge.797"
+        ]
+      }
+    },
+    {
+      "id": "R10-05",
+      "title": "Numerical integration and ODE time stepping",
+      "prerequisites": [
+        "R10-03",
+        "M03-08"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 225,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "numerics.quadrature",
+        "numerics.time-stepping",
+        "numerics.stability",
+        "numerics.stiffness"
+      ],
+      "revisited_concepts": [
+        "numerics.convergence",
+        "ode.initial-value",
+        "integral.net-change",
+        "taylor.order"
+      ],
+      "source_ids": [
+        "openstax-quadrature",
+        "langtangen-diffusion",
+        "nasa-grid",
+        "calculus-ode",
+        "calculus-integral-key",
+        "calc2-taylor",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "R10-05.area",
+          "action": "Find an area from single values.",
+          "level": "apply",
+          "evidence_task": "Find the way from five measured speeds.",
+          "concept_ids": [
+            "numerics.quadrature"
+          ]
+        },
+        {
+          "id": "R10-05.step",
+          "action": "Follow a change through time in steps.",
+          "level": "apply",
+          "evidence_task": "Do three steps of Euler for one process.",
+          "concept_ids": [
+            "numerics.time-stepping"
+          ]
+        },
+        {
+          "id": "R10-05.stable",
+          "action": "Choose a step that does not explode.",
+          "level": "explain",
+          "evidence_task": "Find the largest stable step for one process.",
+          "concept_ids": [
+            "numerics.stability",
+            "numerics.stiffness"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Calculus Volume 2 §3.6 (OpenStax) and Finite Difference Computing with PDEs (Langtangen, Linge); original examples and exercises; see docs/RESEARCH_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How do you predict the future from the speed of now?",
+        "explanation_ref": "src/lessons/r10-05.mdx",
+        "visual_model": "Interactive cooling curve with steps of any length.",
+        "equations_and_assumptions": "new = old + h · speed; stable for h < 2/k",
+        "worked_example": "Motor cools from 80 °C: 53.8 °C with two steps, exact 56.4 °C.",
+        "exercises": [
+          {
+            "id": "r10-05.exercise.1",
+            "prompt": "Speeds at 0, 1, 2, 3 and 4 s: 0, 4, 7, 9 and 10 m/s. Find the way with straight tops, and with Simpson.",
+            "hints": [
+              "Ends count half.",
+              "Simpson: 1, 4, 2, 4, 1."
+            ],
+            "solution": "Straight: 0 + 4 + 7 + 9 + 5 = 25 m. Simpson: (0 + 16 + 14 + 36 + 10)/3 = 25.3 m. Mastery: both weights, and the reason why the first one is too small: the curve bends down.",
+            "outcome_ids": [
+              "R10-05.area"
+            ]
+          },
+          {
+            "id": "r10-05.exercise.2",
+            "prompt": "A tank empties with 20% of its content per minute, starting with 50 L. Do three steps of one minute.",
+            "hints": [
+              "Speed = 0.2 × content.",
+              "First: 40 L."
+            ],
+            "solution": "50 → 40 → 32 → 25.6 L. Exact: 50·e^(−0.6) = 27.4 L. Euler falls too fast. Mastery: three steps, the exact value and the direction of the error.",
+            "outcome_ids": [
+              "R10-05.step"
+            ]
+          },
+          {
+            "id": "r10-05.exercise.3",
+            "prompt": "A sensor follows the temperature with k = 4 per second. Which steps are stable for Euler? Which ones do not swing?",
+            "hints": [
+              "Factor 1 − k·h.",
+              "Size below 1."
+            ],
+            "solution": "Stable below 2/4 = 0.5 s; without swinging below 1/4 = 0.25 s. Mastery: the factor, both limits, and what you see in between.",
+            "outcome_ids": [
+              "R10-05.stable"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "r10-05.recall.1",
+            "prompt": "How do you find an area from measured values?",
+            "answer": "Join them with straight lines and add the strips.",
+            "outcome_ids": [
+              "R10-05.area"
+            ]
+          },
+          {
+            "id": "r10-05.recall.2",
+            "prompt": "What does Simpson use in place of straight lines?",
+            "answer": "Parabolas through three points.",
+            "outcome_ids": [
+              "R10-05.area"
+            ]
+          },
+          {
+            "id": "r10-05.recall.3",
+            "prompt": "What is one step of Euler?",
+            "answer": "New value = old value + step × speed now.",
+            "outcome_ids": [
+              "R10-05.step"
+            ]
+          },
+          {
+            "id": "r10-05.recall.4",
+            "prompt": "How do you see that a step is too long?",
+            "answer": "Halve it: the answer still changes much.",
+            "outcome_ids": [
+              "R10-05.step"
+            ]
+          },
+          {
+            "id": "r10-05.recall.5",
+            "prompt": "What does unstable mean?",
+            "answer": "Errors grow from step to step.",
+            "outcome_ids": [
+              "R10-05.stable"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how a computer predicts the cooling of a cup of tea, and why the step must not be too long. Mastery: speed now, step, new value, and the swinging.",
+        "limitations": "Smooth processes; one unknown at first.",
+        "connection_ids": [
+          "edge.798",
+          "edge.799",
+          "edge.800",
+          "edge.801",
+          "edge.802",
+          "edge.803",
+          "edge.807"
+        ]
+      }
+    },
+    {
+      "id": "R10-06",
+      "title": "PDEs and discretisation",
+      "prerequisites": [
+        "R10-05",
+        "M03-07"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 230,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "pde.equation",
+        "pde.boundary-condition",
+        "numerics.discretisation",
+        "numerics.explicit-scheme"
+      ],
+      "revisited_concepts": [
+        "multivariable.partial",
+        "taylor.difference",
+        "numerics.stability"
+      ],
+      "source_ids": [
+        "langtangen-diffusion",
+        "calc3-partial",
+        "calc2-taylor",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "R10-06.grid",
+          "action": "Turn a smooth field into numbers on a grid.",
+          "level": "apply",
+          "evidence_task": "Write the slope and the bend at one node.",
+          "concept_ids": [
+            "numerics.discretisation",
+            "pde.equation"
+          ]
+        },
+        {
+          "id": "R10-06.march",
+          "action": "Follow heat in a rod step by step.",
+          "level": "apply",
+          "evidence_task": "Do two time steps by hand.",
+          "concept_ids": [
+            "numerics.explicit-scheme"
+          ]
+        },
+        {
+          "id": "R10-06.steady",
+          "action": "Find a field at rest from its edges.",
+          "level": "apply",
+          "evidence_task": "Find two unknown temperatures in a plate.",
+          "concept_ids": [
+            "pde.boundary-condition"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Finite Difference Computing with PDEs (Langtangen, Linge); original examples and exercises; see docs/RESEARCH_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How do you put a temperature field into a computer?",
+        "explanation_ref": "src/lessons/r10-06.mdx",
+        "visual_model": "Interactive rod whose nodes look at their neighbours.",
+        "equations_and_assumptions": "T_new = T + r·(left − 2T + right), r ≤ 1/2; at rest: mean of the neighbours",
+        "worked_example": "Steel rod, r = 0.3: 50 °C, then 62 °C in the first node.",
+        "exercises": [
+          {
+            "id": "r10-06.exercise.1",
+            "prompt": "Nodes 2 mm apart have 80, 65 and 60 °C. Find the slope and the bend (divided by the distance squared) in the middle.",
+            "hints": [
+              "Slope over 4 mm.",
+              "80 − 130 + 60 = 10."
+            ],
+            "solution": "Slope: (60 − 80)/4 = −5 K/mm. Bend: 10/4 = 2.5 K/mm². The bend is positive, so the middle warms up. Mastery: both values with units, and the sign in words.",
+            "outcome_ids": [
+              "R10-06.grid"
+            ]
+          },
+          {
+            "id": "r10-06.exercise.2",
+            "prompt": "A rod: 100, 0, 0, 0 °C, ends fixed. Do two steps with r = 0.5.",
+            "hints": [
+              "Each node becomes the mean of its neighbours.",
+              "After step 1: 100, 50, 0, 0."
+            ],
+            "solution": "After step 2: 100, 50, 25, 0. In the end: 100, 66.7, 33.3, 0. Mastery: both steps, and the straight line at rest.",
+            "outcome_ids": [
+              "R10-06.march"
+            ]
+          },
+          {
+            "id": "r10-06.exercise.3",
+            "prompt": "A 2 × 1 plate has two inner nodes A and B. A sees 100, 50, 0 and B. B sees 0, 0, 50 and A. Find both.",
+            "hints": [
+              "4A = 150 + B.",
+              "4B = 50 + A."
+            ],
+            "solution": "16A = 600 + 50 + A, so A = 43.3 and B = 23.3 °C. Mastery: two equations, the solution, and the check: both lie between 0 and 100.",
+            "outcome_ids": [
+              "R10-06.steady"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "r10-06.recall.1",
+            "prompt": "What is a node?",
+            "answer": "A place of the grid where a value is stored.",
+            "outcome_ids": [
+              "R10-06.grid"
+            ]
+          },
+          {
+            "id": "r10-06.recall.2",
+            "prompt": "How do you write the bend at a node?",
+            "answer": "Left minus two times middle plus right, divided by the distance squared.",
+            "outcome_ids": [
+              "R10-06.grid"
+            ]
+          },
+          {
+            "id": "r10-06.recall.3",
+            "prompt": "What is the limit for r in the simple method?",
+            "answer": "One half.",
+            "outcome_ids": [
+              "R10-06.march"
+            ]
+          },
+          {
+            "id": "r10-06.recall.4",
+            "prompt": "What do you get at rest in a plate without sources?",
+            "answer": "Each point is the mean of its four neighbours.",
+            "outcome_ids": [
+              "R10-06.steady"
+            ]
+          },
+          {
+            "id": "r10-06.recall.5",
+            "prompt": "What must you know about the edges?",
+            "answer": "One rule for each edge: value, flow, or a mix.",
+            "outcome_ids": [
+              "R10-06.steady"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how heat moves through a rod in a computer, using only neighbours. Mastery: nodes, left and right, r, and the state at rest.",
+        "limitations": "Constant material; equal distances of the nodes.",
+        "connection_ids": [
+          "edge.804",
+          "edge.805",
+          "edge.806",
+          "edge.807"
+        ]
+      }
     }
   ]
 }

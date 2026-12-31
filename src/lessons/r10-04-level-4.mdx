@@ -1,0 +1,66 @@
+---
+minutes: 50
+goals:
+  - Choose a method for a real problem by its cost.
+  - Explain what robust solvers do.
+  - Read the warnings of a linear solver.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Count values, not steps
+
+One value of f may be a formula, or a simulation of ten minutes. So count the values.
+
+| Method | New values per step | Steps for 10 digits, about |
+|---|---|---|
+| Bisection | 1 | 33 |
+| Secant | 1 | 7 |
+| Newton | f and f′ | 5 |
+
+If f′ costs as much as f, the secant method often wins. If f′ is nearly free, Newton wins.
+
+<Ask id="R10-04.q60" />
+
+### How robust solvers work
+
+- **Keep a safe range.** Try a fast step. If it leaves the range or gains too little, halve. This is Brent's method.
+- **Damp Newton.** If |f| grows, take one half of the step, then a quarter.
+- **Go in small stages.** Is the full load too hard? Solve for 10% of it, and use the answer as the start for 20%.
+- **Scale the unknowns.** A pressure of 10⁷ Pa beside a length of 10⁻³ m makes trouble. Use units in which all numbers are near 1.
+
+### Large systems
+
+A model with 2 million unknowns, 60 numbers per row:
+
+- full matrix: 4 × 10¹² numbers, 32 000 GB. Impossible.
+- only the numbers that are not zero: 1.2 × 10⁸, about **1 GB** (or 1.5 GB with their places).
+
+Two ways to solve it:
+
+- **Direct and sparse:** safe, good for many right sides, but during elimination zeros become numbers (fill-in). For 3D models, this eats the memory.
+- **Iterative:** conjugate gradients with a good preconditioner. Little memory, but it can be slow if the condition is bad.
+
+<Ask id="R10-04.q61" />
+
+### Residual and error
+
+The residual r = b − A·x is easy to calculate. The error is not. The link:
+
+<Math tex={String.raw`\frac{\|\Delta x\|}{\|x\|}\le\kappa(A)\,\frac{\|r\|}{\|b\|}`} display={true}/>
+
+<Diagram draw="zigzag" args={{m:'1 1 6 / 1 1.3 6.6',max:'7',n:'4',x0:'0',y0:'0',show:'1'}} caption="Nearly parallel lines: many points nearly fulfil both equations, but they lie far from the crossing." />
+
+### "Matrix is singular"
+
+In mechanics this means: something can move without a force. Look for a missing support, a part that is not connected, or a material with zero stiffness. In heat problems: all edges are insulated, so the level of the temperature is open.
+
+### Interview questions
+
+Answer aloud first.
+
+- **"Newton or bisection?"** Fast against safe. Good programs join both.
+- **"Why not use the inverse?"** More work, more memory, more rounding, and it is full even if A is sparse.
+- **"Your Newton solver does not converge. What do you do?"** Better start, damping, load in stages, check the Jacobian against differences.
+- **"What does the condition number tell you?"** How much errors in the data grow in the answer.
