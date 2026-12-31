@@ -1,5 +1,5 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Find the stretch of stepped and tapered bars and of a rod under its own weight.
   - Handle thermal stress with gaps and walls that give way.
@@ -7,6 +7,7 @@ goals:
   - Build one equation of shape for each unknown that balance cannot give.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -24,6 +25,8 @@ The formula FL/(EA) needs a constant force, area and material. If one of them ch
 2. First part: −30 000 × 300/(300 × 200 000) = −0.15 mm.
 3. Second part: 20 000 × 500/(200 × 200 000) = +0.25 mm.
 4. Sum: **+0.10 mm**.
+
+<Lab id="rod-steps" />
 
 The mistake to avoid: do not use the outer force of a part. Use the force **inside** it.
 
@@ -60,6 +63,8 @@ A temperature change makes a stress only if something **blocks** the growth. Ask
 3. σ = 70 000 × 1.27/1500 = **59 MPa** of pressing.
 4. If the free growth were smaller than the gap, the stress would be zero, not negative.
 
+<Lab id="rod-heat" />
+
 ### Two materials side by side
 
 A steel core and a concrete column between the same plates change by the **same length**. So the strain is equal, and each part takes a force in line with its EA:
@@ -84,6 +89,8 @@ A rod is fixed at both ends and loaded in between. Balance gives one equation, R
 The left part gets longer by R₁a/(EA), the right part shorter by R₂b/(EA). Both are equal, so R₁ = Pb/L. The wall that is **closer** to the load takes **more**.
 
 <Ask id="E03-07.q32" />
+
+<Lab id="rod-walls" />
 
 **A recipe for all such problems.** Draw each part free. Write the balance. Count the missing equations. Write one equation of shape for each. Then put F·L/(EA) and α·ΔT·L into the shape.
 

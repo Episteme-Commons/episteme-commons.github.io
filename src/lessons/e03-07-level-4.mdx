@@ -1,5 +1,5 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Compare the force method and the displacement method, and see why computers use one.
   - Derive displacements from energy.
@@ -7,6 +7,7 @@ goals:
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -36,6 +37,10 @@ Two strong results follow:
 1. To find a movement where no load acts, add a small helper load Q, take the derivative, and then set Q = 0.
 2. For an extra support that does not move, the derivative with respect to its force is zero. So nature chooses the forces with the **least energy**. Try it on the rod between two walls: U = (R₁²a + (P − R₁)²b)/(2EA). Setting dU/dR₁ = 0 gives R₁ = Pb/L again.
 
+**A second use of these ideas:** give a tower the same stress at every height. Each slice must then carry the weight above it, so the area grows like A = A₀e<sup>γx/σ</sup>. Try to find this shape by hand.
+
+<Lab id="rod-pillar" />
+
 ### What happens after yield?
 
 Take the three rods with θ = 60°. All yield at the force Y.
@@ -56,6 +61,8 @@ To find the limit, you need only balance, not the stiffnesses. This is why ducti
 - slanted rods: Y − 0.4Y = **+0.6Y**
 
 Check the balance without a load: −0.6 + 2 × 0.6 × 0.5 = 0. These are **residual stresses**. Load it again, and it stays elastic up to 2Y. The system has adapted itself.
+
+<Lab id="rod-limit" />
 
 ### Blocked warmth beyond the simple rod
 

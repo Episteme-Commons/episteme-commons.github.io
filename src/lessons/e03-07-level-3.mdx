@@ -1,5 +1,5 @@
 ---
-minutes: 100
+minutes: 110
 goals:
   - Find stresses from sudden and falling loads.
   - Solve bolts in tubes and joints of two materials that warm up.
@@ -7,6 +7,7 @@ goals:
   - Pick the short way, and avoid the usual traps.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -30,6 +31,8 @@ A slow load grows from zero. A falling load brings energy with it. Set the work 
 
 <Ask id="E03-07.q43" />
 
+<Lab id="rod-drop" />
+
 ### Two materials, one bolt
 
 A steel bolt runs through a tube of another metal. If both get warmer, the tube wants to grow more. **They must end at the same length.** So one force F stretches the bolt and presses the tube:
@@ -48,6 +51,8 @@ The length has dropped out. The same equation works for a nut that is tightened.
 4. Check: the hotter-growing part must be pressed.
 
 **In a row or side by side?** Side by side, the *difference* of the expansions counts. In a row between walls, the *sum* counts, and the stress is the same if the areas are equal.
+
+<Lab id="rod-bolt" />
 
 ### The shape gives the missing equation
 
@@ -70,9 +75,13 @@ The length has dropped out. The same equation works for a nut that is tightened.
 
 <Ask id="E03-07.q44" />
 
+<Lab id="rod-fan" />
+
 ### Why does preload help?
 
 A tight bolt already carries the preload. An outer force F then pulls the plates apart. The plates get relief, and the bolt feels only its share by stiffness: the stiffness of the bolt divided by the sum of both stiffnesses. With stiff plates, this is often 10% to 30%. So the stress in the bolt hardly swings, and fatigue is much slower. This holds only while the plates still touch.
+
+<Lab id="rod-clamp" />
 
 ### The energy in a rod
 

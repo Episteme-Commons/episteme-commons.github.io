@@ -7,7 +7,7 @@ const disc=(x,y,r,c=BLUE,o=.14,s=INK)=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n
 const J=d=>PI*d**4/32,turnOf=(T,L,d)=>T*1e3*L*1e3/(80000*J(d))/rad; // degrees, for T in N·m, L in m, d in mm
 // A shaft from the side with lines along its surface. angles gives the turn in degrees at each x (0 to 1).
 function side(x0,x1,y,R,turn,color=WARM){let o=rect(x0,y-R,x1-x0,2*R,BLUE,.1);for(let a=-150;a<=180;a+=30){const p=[];for(let i=0;i<=30;i++){const b=(a+turn(i/30))*rad;if(Math.cos(b)>0)p.push([mix(x0,x1,i/30),y-R*Math.sin(b)]);else if(p.length){o+=p.length>1?pathOf(p,color,1.5):'';p.length=0}}if(p.length>1)o+=pathOf(p,color,1.5)}return o}
-const hatch=(x,y,h,left=true)=>line(x,y-h,x,y+h,INK,4)+Array.from({length:7},(_,i)=>line(x+(left?-9:9),y-h+(i+.8)*h/3.4,x,y-h+(i+.2)*h/3.4,MUTED,1.3)).join('');
+export const hatch=(x,y,h,left=true)=>line(x,y-h,x,y+h,INK,4)+Array.from({length:7},(_,i)=>line(x+(left?-9:9),y-h+(i+.8)*h/3.4,x,y-h+(i+.2)*h/3.4,MUTED,1.3)).join('');
 
 const gridLab={
  title:'Twist a shaft',hint:'Turn the end of the shaft. Drag the mark inwards to look inside.',height:()=>270,start:{T:300,r:20},demo:u=>({T:600*Math.sin(2*PI*u),r:20}),
