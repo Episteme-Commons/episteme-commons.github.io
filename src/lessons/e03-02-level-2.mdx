@@ -1,5 +1,5 @@
 ---
-minutes: 85
+minutes: 95
 goals:
   - Balance forces at a point with angles, and use Lami’s rule.
   - Replace spread loads and couples when you look for support forces.
@@ -7,6 +7,7 @@ goals:
   - Count unknowns and equations of a truss.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -27,6 +28,8 @@ Here α₁ is the angle between the **other two** forces. This is the usual mist
 1. F₁ = 200 × sin 135°/sin 105° = **146 N**.
 2. F₂ = 200 × sin 120°/sin 105° = **179 N**.
 3. Check upright: 146 × sin 30° + 179 × sin 45° = 73 + 127 = 200. ✓
+
+<Lab id="rest-lamp" />
 
 ### Spread loads and couples
 
@@ -60,6 +63,8 @@ A truss is built from straight bars. We assume that the joints are hinges and th
 
 **Make sense of it.** The truss works like a high beam. The upper bars are pressed, the lower ones are pulled.
 
+<Lab id="rest-truss" />
+
 ### Is the truss just stiff enough?
 
 A truss with j joints gives 2j equations. The unknowns are b bar forces and r support forces.
@@ -71,6 +76,8 @@ A truss with j joints gives 2j equations. The unknowns are b bar forces and r su
 - More: at least one bar or support is spare. You must also ask how much the bars stretch.
 
 **Why 2j − 3?** Start with one triangle: 3 joints, 3 bars. Every new joint needs two new bars. So b = 3 + 2(j − 3) = 2j − 3.
+
+<Lab id="rest-frame" />
 
 <Ask id="E03-02.q33" />
 

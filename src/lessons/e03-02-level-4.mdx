@@ -1,5 +1,5 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Judge from energy whether a balance is stable.
   - Explain when balance alone is not enough, and why.
@@ -7,6 +7,7 @@ goals:
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -26,6 +27,8 @@ For weight and springs, use the potential energy U. If x describes the position:
 
 So it is stable for **h < 2R**. The material and the weight do not matter.
 
+<Lab id="rest-rock" />
+
 <Ask id="E03-02.q59" />
 
 **Example 2: the first model of buckling.** A rigid bar of length L stands on a hinge. A spring k holds the top. The energy for a small tilt is
@@ -35,6 +38,8 @@ So it is stable for **h < 2R**. The material and the weight do not matter.
 The first part is the spring, the second the sinking load. The sum changes its sign at **P = kL**. Below this load, the upright bar is stable. Above it, a tiny push is enough. Euler’s column is the same idea with a bending beam instead of the spring.
 
 This also shows a limit of our method. We usually write the balance for the shape **before** loading. In a slender column, the small movement itself makes the moment. Then you must use the moved shape.
+
+<Lab id="rest-pole" />
 
 ### When balance is not enough
 

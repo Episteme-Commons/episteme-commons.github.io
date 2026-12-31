@@ -1,5 +1,5 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Choose the body so that the wanted force appears.
   - Cut ropes, pulleys and connected bodies correctly.
@@ -7,6 +7,7 @@ goals:
   - Use the rule for three forces, and test a finished diagram.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -25,6 +26,8 @@ Often you need both. The first diagram gives the motion, the second one the inne
 2. Second block alone: only the first one pushes it. C = 5 × 5 = **25 N**.
 3. Check with the first block: 40 − 25 = 15 N, and 3 × 5 = 15 N.
 
+<Lab id="free-push" />
+
 <Ask id="E03-01.q33" />
 
 ### Ropes and pulleys
@@ -32,6 +35,8 @@ Often you need both. The first diagram gives the motion, the second one the inne
 A rope can only **pull**, along its own line. If the pulley has no mass and no friction, the pull is the same on both sides.
 
 Do not draw a force “around the pulley”. Cut the rope on **both** sides. Each cut shows one pull.
+
+<Lab id="free-pulley" />
 
 <Ask id="E03-01.q32" />
 
@@ -65,12 +70,16 @@ Replace a spread load by one force. Its size is the **area** of the load figure.
 
 This works for the reactions. For the inner forces at a cut, replace only the part of the load on your side of the cut.
 
+<Lab id="free-spread" />
+
 ### Two forces, three forces
 
 - **Two forces** in balance lie on one line. So a light bar with a pin at each end pulls or pushes along its own line.
 - **Three forces** in balance meet at one point, or they are parallel. If two lines are known, the crossing gives you the third.
 
 Why? Take moments about the crossing of two lines. Both have no arm there. So the third may not have one either.
+
+<Lab id="free-meet" />
 
 <Ask id="E03-01.q31" />
 

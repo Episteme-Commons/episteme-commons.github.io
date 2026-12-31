@@ -8362,7 +8362,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 270,
+      "estimated_minutes": 510,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "force.free-body",
@@ -8549,7 +8549,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 315,
+      "estimated_minutes": 595,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "equilibrium.conditions",

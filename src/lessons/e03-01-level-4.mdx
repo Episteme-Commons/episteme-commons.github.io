@@ -1,5 +1,5 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Explain what a cut means, for any part of the world.
   - Tell when statics alone cannot give the forces.
@@ -7,6 +7,7 @@ goals:
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -27,6 +28,8 @@ A good choice makes a hard question short. A person in a lift, a bird in a box, 
 A beam on three supports is safe, but statics cannot give its reactions. The missing equation comes from the **shape after bending**. So stiffness, gaps and heat now decide the forces.
 
 <Ask id="E03-01.q58" />
+
+<Lab id="free-third" />
 
 **Good side:** if one support fails, the others take over. **Bad side:** if one support sinks by a millimetre, or the beam gets warm, forces appear without any load.
 
@@ -58,6 +61,8 @@ Normally you draw the forces on the **unloaded** shape, because parts move littl
 3. **Soft bodies:** rubber, membranes, tissue.
 
 **Example.** A light rope over 20 m carries 200 N in the middle and sags by 0.2 m. sin θ ≈ 0.2/10 = 0.02, so T = 100/0.02 = **5000 N**. If it sags half as much, the pull doubles.
+
+<Lab id="free-flat" />
 
 ### Inertia forces
 
