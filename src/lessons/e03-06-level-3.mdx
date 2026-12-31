@@ -1,5 +1,5 @@
 ---
-minutes: 90
+minutes: 100
 goals:
   - Find the hidden stress on slanted joints, bolt heads and blocked faces.
   - Treat strains that are blocked in one or two directions.
@@ -7,6 +7,7 @@ goals:
   - Avoid the usual traps with areas, energies and units.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -26,6 +27,8 @@ On a slanted joint, two things change at once: the area gets larger, and only a 
 4. The smaller one decides: **31.3 kN**, by shear.
 
 A trap: the angle may be given to the axis or to the cross-section. Test it: a joint straight across the bar must give no shear.
+
+<Lab id="stuff-scarf" />
 
 <Ask id="E03-06.q43" />
 
@@ -48,6 +51,8 @@ If a wall blocks a strain, it adds a stress. **Write the condition as an equatio
 1. Factor: (1.49 × 0.02)/0.51 = 0.0584.
 2. Strain: 0.0584 × 2/5 = **2.3%**. Without the pocket, it would be 40%.
 3. The insight: soft rubber in a pocket acts nearly like a rigid block, because its volume hardly changes. Engineers use this in bridge bearings.
+
+<Lab id="stuff-pocket" />
 
 ### True stress and true strain
 
@@ -77,6 +82,8 @@ This is the condition of **Considère**. Many metals follow σ = Kεⁿ. Then nK
 2. True stress there: 800 × 0.25<sup>0.25</sup> = 566 MPa.
 3. The area has shrunk by the factor e<sup>−0.25</sup> = 0.779. So S = 566 × 0.779 = **441 MPa**.
 4. Check: the nominal strength must be smaller than the true stress. It is.
+
+<Lab id="stuff-neck" />
 
 ### Energy in a bar
 

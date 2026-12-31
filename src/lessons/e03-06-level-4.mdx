@@ -1,5 +1,5 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Explain stiffness and strength from atoms, bonds and dislocations.
   - Say why two constants are enough, and which values thermodynamics allows.
@@ -7,6 +7,7 @@ goals:
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -18,6 +19,8 @@ It is not a law of nature like the balance of forces. It is a **first approximat
 
 So the force is linear for small steps. The curve of the valley gives k, and k gives E: roughly E ≈ k/r₀. A deep, narrow valley means a stiff material with a high melting point. The valley is not symmetric. This is why solids grow when they get warm.
 
+<Lab id="stuff-valley" />
+
 <Ask id="E03-06.q56" />
 
 ### Why are metals so weak?
@@ -25,6 +28,8 @@ So the force is linear for small steps. The curve of the valley gives k, and k g
 Slide one plane of atoms over the next. A simple estimate gives a needed shear stress of about G/(2π), for iron more than 10 GPa. Real iron crystals yield at a tiny share of this. For years, nobody knew why. In 1934, Orowan, Polanyi and Taylor gave the same answer: **dislocations**. The plane does not slip at once. A line defect moves through it, row by row.
 
 This turns the question around. A metal is not weak because of its bonds. It is weak because dislocations move easily. So you make it stronger if you **block** them: with other atoms, small particles, other dislocations, grain boundaries, or the damage from neutrons.
+
+<Lab id="stuff-line" />
 
 <Ask id="E03-06.q57" />
 

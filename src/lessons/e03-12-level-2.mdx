@@ -1,5 +1,5 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Read the steel part of the iron-carbon diagram with the lever rule.
   - Compare crystal cells and find the size of the atoms in them.
@@ -7,6 +7,7 @@ goals:
   - Choose a material for stiffness, cold or wet places.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -25,6 +26,8 @@ Most metals build one of two cubes.
 **Count the atoms:** a corner belongs to 8 cells, a face to 2. For fcc: 8/8 + 6/2 = 4.
 
 Why does this matter? Fcc metals have many dense planes, so dislocations slide easily, also in the cold. Bcc metals become brittle when they get cold.
+
+<Lab id="metal-cell" />
 
 ### Two phases and the lever rule
 
@@ -51,6 +54,8 @@ It is a balance like a seesaw: the share of a phase belongs to the **opposite** 
 2. Just above 727 °C, it holds 0.77%. Its share is (0.40 − 0.02)/(0.77 − 0.02) = **51%**.
 3. At 727 °C, this part turns into pearlite. The other 49% are ferrite.
 
+<Lab id="metal-iron" />
+
 <Ask id="E03-12.q31" />
 
 ### Four ways to stop dislocations
@@ -68,6 +73,8 @@ A metal yields when dislocations move. **Everything that stops them makes the me
 
 The first way costs ductility. Heat brings it back in three stages: recovery, **new grains**, and grain growth. Stop before the third.
 
+<Lab id="metal-soft" />
+
 ### Choose by the job
 
 For each job, find the right mix of properties. Fix what is given, and let the free size disappear.
@@ -77,6 +84,8 @@ For each job, find the right mix of properties. Fix what is given, and let the f
 - Plate with a free thickness: ∛E/ρ.
 
 <Ask id="E03-12.q33" />
+
+<Lab id="metal-chart" />
 
 Steel, aluminium and titanium have nearly the same E/ρ. But as a plate, light materials win. So aircraft skins are not made of steel.
 

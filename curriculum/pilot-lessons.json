@@ -9292,7 +9292,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 320,
+      "estimated_minutes": 600,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "solid.normal-stress",
@@ -10409,7 +10409,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 545,
+      "estimated_minutes": 820,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "material.grain",
