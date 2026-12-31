@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Find the temperature along a fin with mL.
   - Calculate efficiency and total heat of a finned wall.
   - Write the balance for a point of a grid.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -38,6 +39,11 @@ Example 1: η = 0.61/0.71 = **0.86**.
 
 **Effectiveness** is another number: heat with the fin over heat without it. It must be well above 1.
 
+Look for a case in which a fin is useless:
+
+<Lab id="fin-use" />
+
+
 <Ask id="E06-03.q32" />
 
 **Where do fins belong?** On the side with the small h: air, not water.
@@ -51,6 +57,11 @@ For odd shapes, cut the body into cells. In a steady state, a point inside is th
 <Ask id="E06-03.q33" />
 
 **With time**, each step moves a point towards the mean of its neighbours. The step must be small: Fo = αΔt/Δx² ≤ ¼ in 2D, ≤ ½ in 1D.
+
+Make the time step too large:
+
+<Lab id="fin-step" />
+
 
 ### Common mistakes
 

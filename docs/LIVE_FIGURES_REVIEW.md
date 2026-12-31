@@ -64,6 +64,16 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E05-10 Boundary layers, drag and lift | 13 | 95 |
 | E05-11 Fast flow of gases | 12 | 91 |
 | E05-12 Pumps and turbines | 13 | 97 |
+| E06-01 The three ways of heat | 14 | 89 |
+| E06-02 Steady conduction | 11 | 91 |
+| E06-03 Fins and grids | 15 | 89 |
+| E06-04 Heating and cooling in time | 14 | 89 |
+| E06-05 Heat and moving fluids | 14 | 91 |
+| E06-06 Heat and rising air | 13 | 89 |
+| E06-07 Radiation | 12 | 89 |
+| E06-08 Heat exchangers | 12 | 90 |
+| E06-09 Boiling and condensing | 13 | 87 |
+| E06-10 Coupled heat and mass transfer | 14 | 92 |
 
 ## Checks
 
@@ -74,4 +84,4 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 ## Limits
 
 - No expert has reviewed the figures or the questions.
-- The other 97 topics do not have live figures yet.
+- The other 87 topics do not have live figures yet.

@@ -1,10 +1,11 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Calculate draught and loops that run by themselves.
   - Scale h with ΔT, height and angle.
   - Treat gaps, cavities and mixed flow.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -18,6 +19,11 @@ Still air insulates well: h = k/L. A wider gap is better, until the air starts t
 <Ask id="E06-06.q44" />
 
 **Heated from below:** the air moves from Ra = 1708 on. **Heated from above:** it stays calm.
+
+Find the best gap for a window:
+
+<Lab id="nat-window" />
+
 
 ### How h changes
 
@@ -33,6 +39,11 @@ Short pieces with a sideways step have new thin layers.
 
 **Inclined plates:** use g·cos θ, with θ from the vertical.
 
+Now a level layer. Heat it from below, then from above:
+
+<Lab id="nat-cell" />
+
+
 ### Draught and loops
 
 A column of height H with lighter fluid gives
@@ -42,6 +53,11 @@ A column of height H with lighter fluid gives
 In a steady state, it equals the friction K·V².
 
 **Example 1.** Chimney 30 m, gas 200 °C, air 10 °C with 1.25 kg/m³. ρ_gas = 1.25 × 283/473 = 0.748. Δp = 0.502 × 9.81 × 30 = **148 Pa**.
+
+Build your own chimney:
+
+<Lab id="nat-chimney" />
+
 
 **With a given power P:** ΔT ~ P/V, so V³ ~ P. Eight times the power gives twice the flow.
 

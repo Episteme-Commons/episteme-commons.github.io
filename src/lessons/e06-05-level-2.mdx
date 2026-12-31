@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Explain h with the layer at the wall.
   - Choose Re, Pr and Nu and use a given formula.
   - Calculate heat and outlet temperature in a pipe.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -44,6 +45,11 @@ Laminar plate, mean value: Nu = 0.664·Re<sup>0.5</sup>·Pr<sup>1/3</sup>.
 
 **Example 1.** Air, 3 m/s, L = 0.5 m, ν = 15 × 10⁻⁶: Re = 100 000. Nu = 0.664 × 316 × 0.888 = 186. h = 186 × 0.026/0.5 = **9.7 W/(m²·K)**.
 
+A new edge starts a new thin layer. Fins of coolers use this:
+
+<Lab id="cv-cut" />
+
+
 ### In a pipe
 
 **Laminar, far from the inlet:** Nu = 3.66 (constant wall temperature) or 4.36 (constant flux). The speed does not appear.
@@ -53,6 +59,11 @@ Laminar plate, mean value: Nu = 0.664·Re<sup>0.5</sup>·Pr<sup>1/3</sup>.
 <Ask id="E06-05.q33" />
 
 **The water gets warmer:** Q = m·c·(T<sub>out</sub> − T<sub>in</sub>). With constant flux, its temperature rises in a straight line.
+
+Heat a pipe evenly and watch the wall:
+
+<Lab id="cv-flux" />
+
 
 ### Common mistakes
 

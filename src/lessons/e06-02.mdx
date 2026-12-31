@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -18,6 +19,11 @@ To find the two constants of the solution, you need two **boundary conditions**:
 - the heat flux is known (zero for a well insulated side), or
 - the fluid next to it is known: −k dT/dx = h(T_s − T_∞).
 
+Bend the curve and see what the slice has to do:
+
+<Lab id="cd-slice" />
+
+
 <Ask id="E06-02.q02" />
 
 ### Why is a pipe different from a wall?
@@ -29,6 +35,11 @@ In a pipe wall, heat flows outwards. The area 2πrL grows on the way. The same h
 Separate the variables and integrate 1/r. You get a **logarithm**:
 
 <Math tex={String.raw`R_{cyl}=\frac{\ln(r_2/r_1)}{2\pi kL}\qquad R_{sphere}=\frac{1}{4\pi k}\left(\frac1{r_1}-\frac1{r_2}\right)`} display={true}/>
+
+Compare the three shapes:
+
+<Lab id="cd-pipe" />
+
 
 <Ask id="E06-02.q03" />
 
@@ -45,6 +56,11 @@ The heat loss is largest at the **critical radius**:
 
 With k = 0.05 and h = 10, r_c = 5 mm. A normal water pipe is thicker than this, so insulation always helps. A thin electric cable is thinner. There its plastic coat even helps to cool it.
 
+Find the largest loss:
+
+<Lab id="cd-crit" />
+
+
 <Explore id="E06-02" />
 
 <Ask id="E06-02.q04" />
@@ -56,6 +72,11 @@ An electric current heats a plate everywhere. Then T is a **parabola**. With bot
 <Math tex={String.raw`T_{max}-T_w=\frac{\dot q\,L^2}{8k}`} display={true}/>
 
 The middle is the hottest. Twice the thickness gives four times the difference.
+
+Heat the plate yourself:
+
+<Lab id="cd-heat" />
+
 
 <Ask id="E06-02.q05" />
 

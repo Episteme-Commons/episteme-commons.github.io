@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -11,6 +12,11 @@ In a **heat exchanger**, two fluids pass each other with a wall between them. He
 
 In counterflow, the cold fluid leaves where the hot fluid enters. So it can get warmer than the hot fluid at its own outlet. In parallel flow this can never happen.
 
+Turn one stream round and see it:
+
+<Lab id="hx-flow" />
+
+
 <Ask id="E06-08.q01" />
 
 ### First tool: the energy balance
@@ -21,6 +27,11 @@ What the hot fluid loses, the cold one gains:
 
 The product C = ṁc is the **capacity rate**. The fluid with the smaller C changes its temperature more.
 
+Open and close both valves:
+
+<Lab id="hx-balance" />
+
+
 <Ask id="E06-08.q02" />
 
 ### How large must it be?
@@ -30,6 +41,11 @@ The heat passes the wall with Q̇ = U·A·ΔT. But ΔT changes along the way. Th
 <Math tex={String.raw`\Delta T_{lm}=\frac{\Delta T_1-\Delta T_2}{\ln(\Delta T_1/\Delta T_2)}\qquad\dot Q=UA\,\Delta T_{lm}`} display={true}/>
 
 ΔT₁ and ΔT₂ are the differences at the **two ends** of the device. If both are equal, take just this value.
+
+Drag both ends of the curve:
+
+<Lab id="hx-mean" />
+
 
 For the same four temperatures, counterflow has the larger LMTD. So it needs less area. For more complex types, multiply by a correction factor F below 1.
 
@@ -49,6 +65,11 @@ NTU stands for **number of transfer units**. It is the size of the device compar
 
 With equal capacity rates, this becomes ε = NTU/(1 + NTU). If one fluid boils or condenses, C_r = 0 and ε = 1 − e^(−NTU) for every type.
 
+Look for the size that is worth its money:
+
+<Lab id="hx-size" />
+
+
 <Ask id="E06-08.q04" />
 
 **When do you use which?** All temperatures known, area wanted: LMTD. Area known, temperatures wanted: NTU.
@@ -56,6 +77,11 @@ With equal capacity rates, this becomes ε = NTU/(1 + NTU). If one fluid boils o
 ### What makes it worse with time?
 
 Lime, rust and algae cover the wall. This is **fouling**. It adds a resistance, and U falls. Plan extra area, or clean the device.
+
+Choose the right time for cleaning:
+
+<Lab id="hx-dirt" />
+
 
 <Ask id="E06-08.q05" />
 

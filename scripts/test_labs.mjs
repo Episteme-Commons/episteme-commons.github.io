@@ -210,6 +210,73 @@ f=L['eng-step'].facts({n:1,x:1});near(f.eta,1-300/1200*10**(2/7),.001);near(L['e
   near(F('stage',{x:Math.cos(Math.PI/9)/2,r:0}).e,Math.cos(Math.PI/9)**2,1e-9); near(F('stage',{x:Math.cos(Math.PI/9),r:1}).w,Math.cos(Math.PI/9)**2,1e-9);
   near(F('tube',{D:2,h:2}).lost,1.75**2/19.62,1e-9); near(F('stroke',{t:1,L:800}).h,1200*2/9.81,1e-6); near(F('stroke',{t:10,L:800}).h,800*2/9.81/10*2,1e-6);
   near(F('store',{H:300,V:1}).E,.736,.001); near(p('surge').h(.6),Math.max(p('surge').h(.55),p('surge').h(.6),p('surge').h(.65)),1e-9); near(F('coast',{t:3,J:3}).q,.5,1e-9); }
+  { const F=(id,st)=>labs['way-'+id].facts(st),SB=5.67e-8;
+  near(F('three',{T:120,v:5}).a,2500,1e-6); near(F('three',{T:226.85,v:0}).r,.9*SB*(500**4-293.15**4),.01); near(F('wall',{m:2,L:100}).q,160,1e-9); near(F('chain',{a:1,b:2,c:3}).d[2],15,1e-9);
+  near(F('touch',{m:2,T:0}).t,1.3*34/2.9,1e-9); near(F('pane',{g:0,z:0}).U,1/(.125+.008+.04),1e-3); near(F('pane',{g:10,z:0}).nu,1,1e-9); near(F('house',{w:100,To:-10}).ts,20-30/(.125+.25+2.5+.04)/8,1e-9);
+  near(F('side',{a:20,u:.5}).q,1.3*4*25+.5*16*25,1e-9); near(F('dew',{p:0,f:50}).Td,9.27,.03); near(F('dew',{p:1,f:50}).q,F('dew',{p:0,f:50}).q,1e-9); near(F('hr',{T:26.85,e:.9}).hr,4*.9*SB*296.6**3,.02);
+  { const T=F('sense',{h:40,s:0}).T+273.15; near(40*(673.15-T),.8*SB*(T**4-473.15**4),.01); } { const s=F('sun',{a:.7,v:2}); near(s.up+s.down,560,1e-9); }
+  near(F('foil',{p:-3,m:0}).rad/F('foil',{p:-3,m:9}).rad,10,1e-9); near(F('foil',{p:5,m:0}).gas,.017*216/.02,.5); near(F('cost',{L:12,c:8}).best,Math.sqrt(.04*128/300)*100,1e-9); { const a=F('cost',{L:13.064,c:8}); near(a.heat,a.ins,.02); }
+  { const s=F('fuel',{q:20,h:10}); near(s.Tc-s.Ts,20000/(12*Math.PI),1e-6); near(s.gap,20000/(Math.PI*82),1e-6); } }
+  { const F=(id,st)=>labs['cd-'+id].facts(st),P=Math.PI;
+  near(F('slice',{b:0,x:30}).qin,800,1e-9); { const s=F('slice',{b:20,x:40}); near(s.net,s.src*.01,1e-6); }
+  near(F('pipe',{g:1,r:40}).T,50,1e-9); near(F('pipe',{g:2,r:40}).T,100/3,1e-9); near(F('crit',{r1:2,r:10,h:10}).q,2*P*60/(10*Math.log(5)+10),1e-9);
+  { const s=F('heat',{L:20,c:1}); near(s.Tm,70,1e-3); near(s.xm,10,1e-3); near(s.q1+s.q2,200,1e-6); } { const s=F('heat',{L:20,c:0}); near(s.Tm-s.T1,100,.01); } { const s=F('heat',{L:30,c:.4}); near(s.q2*1e3,8000*(s.T2-40),1); }
+  near(F('rod',{R:5,m:1}).d,20000/(12*P),1e-6); near(F('rod',{R:9,m:1}).d,20000/(12*P),1e-6); near(F('order',{o:0,t:30}).q,2*P*180/(Math.log(2)/.03+Math.log(1.5)/.09+100/90),1e-6);
+  near(F('cone',{a:4,x:50}).Q,5*3/Math.log(4),1e-9); near(F('cone',{a:3,x:50}).T,100*(1-Math.log(2)/Math.log(3)),1e-9); near(F('decay',{t:Math.log10(86400),p:1}).f,.0050,.0003); near(F('ground',{z:1,k:1}).R,Math.log(20)/(2*P),1e-3);
+  near(F('grain',{a:45,m:3}).g,Math.atan(.5)*180/P,1e-9); near(F('dam',{L:2,g:100}).d,20,1e-9); }
+  { const F=(id,st)=>labs['fin-'+id].facts(st);
+  near(F('rod',{k:2,L:30}).Q,.8697*50*.06*60,.6); near(F('rod',{k:0,L:30}).e,.402,.002); near(F('long',{x:1}).e,.7616,1e-4); near(F('side',{a:1,w:1}).q,60/(1/3000+1/40),1e-6);
+  { const g=F('grid',{r:20,t:100}); near(g.end,40,1e-6); near(g.A[1][2]*4,100+g.A[1][1]+g.A[1][3]+g.A[2][2],.01); } { const c=F('corner',{x:12,k:50}); near(c.flat,c.ideal,.08); if(!(c.corner<c.flat-2))throw Error('corner'); }
+  near(F('ends',{c:3,L:60}).s,2*Math.tanh(Math.sqrt(800)*.03),1e-9); near(F('ends',{c:2,L:60}).s,F('ends',{c:2,L:60}).corr,.002); near(F('wax',{k:97.5,h:10}).c/F('wax',{k:97.5,h:10}).u,2,1e-9); near(F('pocket',{L:50,k:0}).err,100/Math.cosh(Math.sqrt(80/.015)*.05),1e-9);
+  near(F('use',{h:4,t:5,k:1}).e,Math.sqrt(2),1e-9); near(F('step',{f:50,k:1}).T[1],50,1e-9); near(F('shape',{f:2,x:Math.sqrt(2)}).e,.5,1e-9); near(F('shape',{f:1,x:1}).e,1.5906/2.2796,1e-3);
+  { const f=F('fine',{p:7}); near(f.v,Math.tanh(2),.01); near(f.two,Math.tanh(2),1e-3); } { const b=F('balcony',{b:0,T:-10}); near(b.q,.4*b.mi*(20-b.edge),1e-9); } }
+  { const F=(id,st)=>labs['tr-'+id].facts(st);
+  near(F('lump',{t:0,d:12,h:100}).tau,74.88,1e-6); { const s=F('bi',{b:0,m:50}); near(s.Fo,Math.log(1.119/.5)/.740,.003); near(s.skin/s.mid,Math.cos(.8603),1e-3); }
+  near(F('deep',{m:1,t:2}).half,.954*Math.sqrt(1200),1e-9); near(F('roast',{m:8,t:60}).done/F('roast',{m:1,t:60}).done,4,1e-9); { const f=F('roast',{m:2,t:60}); near(F('roast',{m:2,t:f.done}).mid,60,.5); }
+  near(F('map',{b:1,f:0}).one,1.262*Math.exp(-2.042),.002); near(F('map',{b:-2,f:1.8}).exact,Math.exp(-.01*10**1.8),.01); near(F('ramp',{t:30,r:1,m:0}).err,30,1e-9); near(F('ramp',{t:15.9155,r:1,m:1}).left,Math.SQRT1_2,1e-4);
+  near(F('belt',{v:20,T:400}).e,25+375*(1-Math.exp(-1)),1e-9); near(F('ground',{t:0,z:0}).d,Math.sqrt(.6*31.5576/Math.PI),1e-9); { const b=F('bar',{t:20,r:1}); near(b.mid,b.one**2,1e-12); }
+  { const e=F('fire',{c:30,t:0}).end; near(e,900/(4*.2385*.6)/60,.05); } near(F('cast',{t:35,d:120}).A,.5,1e-9); near(F('cast',{t:35,d:120}).b,140,1e-9); near(F('flash',{t:104,L:3,m:1}).B,.5,.01); near(F('core',{w:60,q:60}).t,50,1e-9);
+  if(!(F('shock',{d:-60,L:10}).s>F('shock',{d:-60,L:2}).s))throw Error('shock'); }
+  // Forced convection, by hand
+  { const F=(id,st)=>labs['cv-'+id].facts(st);
+    near(F('layer',{u:1,x:60}).h,.332*.026/.6*Math.sqrt(.6/15.7e-6)*.892,.01); near(F('pr',{p:3}).r,10,1e-9); near(F('tube',{u:1.5,d:20}).h,6940,60);
+    near(F('along',{a:1,m:.2}).out,70.7,.2); near(F('flux',{q:40,m:.2}).out,29.02,.02); near(F('flux',{q:40,m:.2}).gap,8.89,.01);
+    near(F('change',{u:2,d:1}).h,1.741,.001); near(F('change',{u:2,d:1}).P,6.964,.001); near(F('twin',{c:4,p:0}).h,60.6,.2);
+    const p=F('plate',{x:50,u:10}); near(p.mean/p.h,2,.06); near(p.xc,.785,1e-9); near(F('cut',{k:4,u:5}).h/F('cut',{k:1,u:5}).h,2,.08);
+    near(F('fast',{M:2,z:11}).Tr,97.7,.2); near(F('blade',{a:0,c:0}).Tm,1500,2); near(F('chill',{u:0,j:0}).skin,18.3,.1); near(F('chill',{u:0,j:0}).feel,-5,1e-9);
+    assert.ok(F('fit',{a:1.22,b:2.42}).rms<.06); }
+  // Free convection, by hand
+  { const F=(id,st)=>labs['nat-'+id].facts(st);
+    near(F('lift',{T:100}).r,.946,.001); near(F('wall',{L:5,d:20}).Ra,9.81*20/300*.125/3.6e-10,1e4); near(F('wall',{L:5,d:20}).h,3.77,.03); near(F('wall',{L:20,d:20}).h,F('wall',{L:30,d:20}).h,1e-9);
+    near(F('window',{x:4,d:20}).U,1/(.125+1/23+1/10.75),1e-9); near(F('cell',{L:10,d:10}).Ra,9.81*10/300*1e-6/3.6e-10,1e-6); assert.equal(F('cell',{L:16,d:-10}).on,false);
+    near(F('chimney',{H:30,T:200}).p,(1.247-1.247*283.15/473.15)*9.81*30,1e-9); near(F('loop',{P:80,H:4}).m/F('loop',{P:10,H:4}).m,2,1e-9);
+    near(F('fan',{u:0,d:20}).Nu,F('fan',{u:0,d:20}).N,1e-9); near(F('heater',{T:60,e:90}).r,.9*5.67e-8*(333.15**4-293.15**4),1e-6); near(F('heater',{T:60,e:90}).c,184,4); near(F('lake',{T:4}).s,999.975,.001);
+    const b=labs['nat-fins'].best(40),Ra=9.81*40/320*.001/3.6e-10; near(b,2.7*100/Ra**.25,1.5); }
+  // Radiation, by hand
+  { const F=(id,st)=>labs['ray-'+id].facts(st),S=5.67e-8;
+    near(F('colour',{t:3}).E,56700,1); near(F('colour',{t:Math.log10(5800)}).vis,.37,.02); near(F('fire',{d:35,T:1000}).F,1/101,1e-9); near(F('pipes',{r:40,e:0}).here,.4,1e-3); { let m=0; const R=.4,d=.3; for(let i=0;i<720;i++){ const D=Math.hypot(1-d*Math.cos(i*Math.PI/360),d*Math.sin(i*Math.PI/360)); m+=R/D/720 } near(m,.4,.05); }
+    near(F('strings',{s:0,h:10}).F,Math.SQRT2-1,1e-9); near(F('shield',{k:0,e:80}).q,14515,2); near(F('shield',{k:1,e:5}).R,40.5,1e-9); near(F('shield',{k:1,e:5}).q,537.6,.5); near(F('shield',{k:3,e:80}).part,.25,1e-9);
+    { const T=F('sun',{a:60,e:90}).T+273.15; near(8*(T-293)+.9*S*(T**4-293**4),540,.01); } near(F('hole',{b:60,e:50}).eff,.8,1e-9); { const T=F('probe',{h:60,k:0}).T; near(60*(1000-T),.8*S*(T**4-700**4),.1); }
+    near(F('earth',{e:0,r:30}).T,-18.3,.3); near(F('earth',{e:78,r:30}).T,15,1); near(F('net',{e:50,k:15}).R,1+1+(1/.3-1)/1.5,1e-9); near(F('flask',{e:2,p:10}).rad,.09/99*S*(368**4-293**4),1e-9); near(F('sky',{a:0,c:100}).d,0,1e-6); }
+  // Heat exchangers, by hand
+  { const F=(id,st)=>labs['hx-'+id].facts(st);
+    near(F('flow',{N:15,p:1}).e,(1-Math.exp(-2.7))/1.8,1e-9); { const f=F('flow',{N:20,p:0}); near(f.T(1)[0],f.ho,1e-6); near(f.T(1)[1],20,1e-6); near(100-f.ho,(f.co-20)/.8,1e-9); const d1=100-f.co,d2=f.ho-20; near((100-f.ho)/((d1-d2)/Math.log(d1/d2)),2,1e-6); }
+    near(F('mean',{a:80,b:20}).lm,43.28,.01); near(F('mean',{a:40,b:40}).lm,40,1e-9); near(F('size',{N:40,c:10}).k,.8,1e-9); near(F('size',{N:20,c:5}).k,(1-Math.exp(-1))/(1-.5*Math.exp(-1)),1e-9);
+    { const f=F('balance',{h:20,c:40}); near(2*(100-f.ho),4*(f.co-20),1e-9); } near(F('dirt',{d:100,v:10}).U(1e6),625,1e-6); near(F('chain',{i:30,o:30,f:1}).U,1/(.002+.001/15),1e-9); near(F('fresh',{T:-9,e:50}).in,6,1e-9);
+    near(F('cost',{N:20,s:90}).best,2,1e-9); { const f=F('cond',{T:15,m:50}); near(f.r,9.57,.01); near(f.p,37,2); near(F('cond',{T:15,m:50}).Ts-f.out,f.t,1e-9); } near(F('pass',{h:60,c:60}).F,Math.SQRT2/Math.log((2-.5*(2-Math.SQRT2))/(2-.5*(2+Math.SQRT2))),1e-6); near(F('fault',{d:0,b:0}).Q,1,1e-9);
+    { const f=F('pinch',{m:60,p:60}); near(600*(600-f.out)/1000,f.Q[0]+f.Q[1]+f.Q[2],1e-9); } }
+  // Boiling and condensing, by hand
+  { const F=(id,st)=>labs['boil-'+id].facts(st);
+    near(F('curve',{l:Math.log10(30)}).q,1200,2); near(F('burn',{g:2,f:0}).T,12,3); assert.ok(F('burn',{g:3.1,f:1}).T>900); assert.ok(F('drop',{T:220}).t>65&&F('drop',{T:160}).t<1.5);
+    near(F('film',{d:10,L:5}).h,7690,10); near(F('film',{d:10,L:5}).m,61,1); near(F('lay',{l:1,k:1}).h/F('lay',{l:0,k:1}).h,.729/.943*80**.25,1e-6); near(F('lay',{l:1,k:16}).h/F('lay',{l:1,k:1}).h,.5,1e-9);
+    near(F('air',{a:0,p:0}).T,39,.6); near(F('air',{a:10,p:0}).h,5000,1e-6); near(F('seed',{l:0,d:5}).p,118,1e-9); near(F('limit',{p:1,g:100}).q,1260,40); near(F('limit',{p:1,g:16}).q/F('limit',{p:1,g:100}).q,.632,.001);
+    { const f=F('tube',{q:80,G:10}); near(f.X(f.dry),.75,1e-9); } near(F('flood',{t:148,v:25}).front,1,1e-9); { const f=F('rod',{P:100,m:100}); near(f.c(f.at)/f.q(f.at),f.min,1e-9); assert.ok(f.at>.55); } }
+  // Matter that spreads, by hand
+  { const F=(id,st)=>labs['mass-'+id].facts(st);
+    near(F('walk',{l:2,m:0}).s,70.7,.1); near(F('layer',{L:10,c:13}).J,90,1e-6); near(F('wet',{T:20,r:40}).w,20.1,.1); { const f=F('wet',{T:F('wet',{T:20,r:40}).w,r:40}); near(f.i,f.o,.01); }
+    near(F('twin',{c:3,e:4}).k,.1,1e-9); near(F('twin',{c:0,e:4}).Sh,66.4,1e-6); near(F('pool',{T:28,r:100}).m,0,1e-9); near(F('pool',{T:25,r:50}).cs,23,.1); near(F('cup',{L:10,r:50}).v,1.86,.02);
+    near(F('push',{T:80}).k,1.354,.003); near(F('sieve',{p:100,t:10,m:0}).F,1,1e-9); { const a=F('drop',{d:50,r:40}),b=F('drop',{d:100,r:40}); near(b.t/a.t,4,1e-9); near(b.z/a.z,16,1e-9); }
+    near(F('neck',{u:0,T:400}).k,5,1e-9); near(F('tower',{w:20,N:Math.log(2)}).o,30,1e-9); assert.equal(F('vap',{z:0,r:50}).wet,0); near(F('blow',{b:1,G:2030}).w,30+2000/Math.E,1e-6); near(F('boom',{m:1000,x:21}).c,14.63,.01); }
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));

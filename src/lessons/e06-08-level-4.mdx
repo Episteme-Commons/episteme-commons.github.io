@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Find the pinch in steam generators.
   - Weigh area, dirt, pressure loss and safety.
   - Read faults from measured temperatures.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,6 +20,11 @@ A real steam generator does not have these smooth lines. Water first warms, then
 - Small pinch: more steam, but the area grows without limit.
 
 Usual values: 5 to 15 K behind gas turbines.
+
+Design the boiler:
+
+<Lab id="hx-pinch" />
+
 
 <Ask id="E06-08.q57" />
 
@@ -42,12 +48,22 @@ Often R<sub>f</sub> grows fast and then ends at a limit: R = R<sub>∞</sub>·(1
 | wheel or stones | very hot or cheap | a little mixing |
 | loop with water | no contact of the streams | lower ε |
 
+And how large should it be? Let the money decide:
+
+<Lab id="hx-cost" />
+
+
 ### Finding a fault
 
 1. Does the energy balance close?
 2. Calculate UA from the data and compare it with the clean value.
 3. UA slowly falls: dirt. Suddenly falls: gas in the shell, a blocked pass, a bypass that is open.
 4. Pressure loss grows, too: dirt or blocking. Pressure loss falls: bypass.
+
+Bring in the faults yourself:
+
+<Lab id="hx-fault" />
+
 
 ### Interview questions
 

@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Estimate times in fires, accidents and casting.
   - See where the lumped way fails.
   - Explain how α and h are measured.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -16,6 +17,11 @@ Fire heats the skin at once. The steel bars inside are safe for a while. The tim
 <Diagram draw="plot" args={{f:'x*x/(4*0.2275*0.6)/60',names:'time to 500 °C',xmin:'0',xmax:'60',ymax:'110',xl:'cover of concrete in mm',yl:'time in min'}} />
 
 This is a rough model: skin at 1000 °C from the start, no water in the concrete. Water makes the real time longer.
+
+Let the fire burn:
+
+<Lab id="tr-fire" />
+
 
 <Ask id="E06-04.q57" />
 
@@ -32,6 +38,11 @@ This is a rough model: skin at 1000 °C from the start, no water in the concrete
 
 Without cooling, m·c·dT/dt = P. This simple line gives the time that is left. **Example.** 60 MJ/K, 60 MW, 900 K up to damage: 900 s, or 15 minutes. So the first minutes must work without people.
 
+Change the heat and the water:
+
+<Lab id="tr-core" />
+
+
 ### Casting
 
 The mould takes heat like a thick body: flux ~ 1/√t. So the solid layer grows with √t, and
@@ -40,9 +51,23 @@ The mould takes heat like a thick body: flux ~ 1/√t. So the solid layer grows 
 
 This is Chvorinov's rule. A riser needs a larger V/A than the part.
 
+Choose the riser:
+
+<Lab id="tr-cast" />
+
+
 ### Measuring α
 
 A flash heats the front of a disc. The back rises to half of its final value after t = 0.139·L²/α. No energy and no absolute temperature are needed. Only a clock and the thickness.
+
+Do the test:
+
+<Lab id="tr-flash" />
+
+
+Shock a glass pane with hot or with cold water:
+
+<Lab id="tr-shock" />
 
 ### Interview questions
 
@@ -51,4 +76,5 @@ Answer aloud first.
 1. **Why can a thick shaft not be hardened through?** For large Bi, its middle cools with L²/α, whatever the bath does.
 2. **Why does the skin of a fuel rod get hotter after a loss of cooling, even at zero power?** The heat stored in the hot middle spreads to the skin.
 3. **Which is more dangerous for glass, heating or cooling?** Cooling: the skin is pulled.
+
 4. **How would you find h without a flux meter?** Heat a small copper ball, let it cool, and read τ.

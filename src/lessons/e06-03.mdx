@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -18,6 +19,11 @@ Take a short slice. Heat comes in from the base side and leaves in two ways: on 
 
 P is the edge around the fin, A its cross-section. For a flat, thin fin of thickness t, m = √(2h/(kt)).
 
+Make the fin longer and watch its tip:
+
+<Lab id="fin-rod" />
+
+
 In the maths lesson on differential equations you met first derivatives only. Here a second derivative stands on the left. We look for functions that keep their shape when you differentiate them twice: falling and growing exponentials. With no heat loss at the tip:
 
 <Math tex={String.raw`\frac{\theta}{\theta_b}=\frac{\cosh m(L-x)}{\cosh mL}\qquad\dot Q=\sqrt{hPkA}\;\theta_b\tanh mL`} display={true}/>
@@ -34,11 +40,21 @@ The **fin efficiency** compares the fin with a perfect one that has the temperat
 - mL = 1: η = 76%. Common in practice.
 - mL = 3: η = 33%. The outer part is useless. A longer fin brings nothing more.
 
+Find a good length:
+
+<Lab id="fin-long" />
+
+
 <Explore id="E06-03" />
 
 <Ask id="E06-03.q03" />
 
 **Rules for good fins:** use a metal that conducts well, make them thin and many, and put them on the side with the **small** h. In a car radiator, this is the side of the air, not the water.
+
+Try both sides:
+
+<Lab id="fin-side" />
+
 
 ### What if heat flows in two directions?
 
@@ -52,6 +68,11 @@ For many shapes somebody has solved it already. The result is a **shape factor**
 
 A flat wall has S = A/L. A long pipe with the diameter D at the depth z under the ground has S = 2πL/ln(4z/D), if z is much larger than D.
 
+A wall also has two directions where it meets another wall:
+
+<Lab id="fin-corner" />
+
+
 <Ask id="E06-03.q04" />
 
 ### How does a computer do it?
@@ -63,6 +84,11 @@ It lays a grid over the body. In a square grid without heat sources, the balance
 <Math tex={String.raw`T_{m,n}=\tfrac14\,(T_{m+1,n}+T_{m-1,n}+T_{m,n+1}+T_{m,n-1})`} display={true}/>
 
 Guess all values. Then replace each point by the average of its neighbours, again and again. When nothing changes any more, you are done.
+
+Run the rounds yourself:
+
+<Lab id="fin-grid" />
+
 
 <Ask id="E06-03.q05" />
 

@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Explain boiling safety in reactors.
   - Judge ways to raise the critical flux.
   - Explain condensers with air, heat pipes and floods.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -23,6 +24,11 @@ Two different ends of good cooling:
 - **BWR:** the film of water dries out. One watches the critical power of the bundle.
 
 The hottest place decides, not the mean.
+
+Look for the most dangerous place:
+
+<Lab id="boil-rod" />
+
 
 <Diagram draw="boil" args={{mark:'10 normal work / 30 limit'}} />
 
@@ -43,11 +49,21 @@ The targets of fusion devices need 10 MW/m². They use all four.
 
 Water comes from below. In front of the water, steam with drops cools a little. At the front, the tube gets wet again, once it falls below about 400 °C. At 30 mm/s, 3.7 m take two minutes.
 
+Flood a hot core:
+
+<Lab id="boil-flood" />
+
+
 ### Condensers with air
 
 Air lowers the partial pressure of steam, so it condenses at a lower temperature. It also forms a layer at the tubes. A pump takes it out at the coldest place.
 
 **Heat pipe:** boil, flow, condense, return through a wick. Limits: the wick, the speed of sound, boiling in the wick.
+
+Tilt a heat pipe:
+
+<Lab id="boil-pipe" />
+
 
 ### Interview questions
 

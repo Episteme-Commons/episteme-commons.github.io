@@ -1,10 +1,11 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Solve walls with a dew point, sun or contact.
   - Find the resistance that is worth a change.
   - Combine air and radiation at one surface.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -16,6 +17,11 @@ Humid air makes drops where a surface is colder than its dew point. So find the 
 <Diagram draw="wall" args={{in:'18',out:'-6',layers:'240 0.9 brick / 60 0.035 foam',level:'9'}} />
 
 With the foam outside, the brick stays warm and dry. With the foam inside, the dew point lies in the foam, and the brick behind it is cold.
+
+Move the insulation through the wall:
+
+<Lab id="way-dew" />
+
 
 <Ask id="E06-01.q44" />
 
@@ -35,17 +41,32 @@ For small differences, radiation gets its own h:
 
 At 300 K and ε = 0.9, h<sub>r</sub> = 5.5. This is as much as calm air gives.
 
+See how both grow with the temperature:
+
+<Lab id="way-hr" />
+
+
 **A sensor in a gas** exchanges heat with the gas and with the colder walls. Balance:
 
 <Math tex={String.raw`h_c(T_{gas}-T)=h_r(T-T_{wall})`} display={true}/>
 
 So it shows less than the gas has. A shield and a faster stream help.
 
+Try both cures:
+
+<Lab id="way-sense" />
+
+
 ### Heat from outside at the surface
 
 Sun on a wall: the surface takes up α·I. **Example 2.** α = 0.7, I = 600, h = 20, air 25 °C. T = 25 + 420/20 = **46 °C**.
 
 If heat starts between two layers, it splits: more takes the way with less resistance.
+
+Paint the roof:
+
+<Lab id="way-sun" />
+
 
 ### Two-dimensional walls
 

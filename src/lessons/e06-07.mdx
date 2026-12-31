@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -20,6 +21,11 @@ T is in kelvin. Double the temperature, and the radiation becomes 16 times as la
 
 The Sun (5800 K) is strongest at 0.5 µm, in visible light. A person (300 K) is strongest at 10 µm. Heat cameras look for this.
 
+Heat a body and watch its colour:
+
+<Lab id="ray-colour" />
+
+
 <Ask id="E06-07.q02" />
 
 ### What do real surfaces do?
@@ -31,6 +37,11 @@ They send out less: E = εσT⁴ with the **emissivity** ε. Of the radiation th
 A good receiver is also a good sender. At the same wavelength, ε = α. This is the law of **Kirchhoff**. A **gray** surface has the same ε for all wavelengths.
 
 **Be careful with colours:** white paint throws back sunlight, but at 10 µm it is almost black! So a white roof stays cool: it takes in little and sends out much.
+
+Choose a surface and put it in the sun:
+
+<Lab id="ray-sun" />
+
 
 <Ask id="E06-07.q03" />
 
@@ -46,6 +57,11 @@ The first is called **reciprocity**. The second says: in a closed room, all radi
 
 A flat surface cannot see itself: F₁₁ = 0.
 
+See this for two long pipes:
+
+<Lab id="ray-pipes" />
+
+
 <Ask id="E06-07.q04" />
 
 ### How much heat passes in the end?
@@ -56,7 +72,17 @@ Both surfaces send. Only the difference counts. Think again of resistances. For 
 
 For a small body in large surroundings it is simply Q̇ = ε₁A₁σ(T₁⁴ − T₂⁴).
 
+Sit down at a fire:
+
+<Lab id="ray-fire" />
+
+
 A thin shiny sheet between the plates is a **radiation shield**. It adds resistance and holds back most of the heat.
+
+Hang up some foils:
+
+<Lab id="ray-shield" />
+
 
 <Explore id="E06-07" />
 

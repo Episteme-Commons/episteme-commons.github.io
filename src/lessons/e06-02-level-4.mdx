@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Explain decay heat and the limit of fuel in kW per metre.
   - Judge insulation of wires, pipes and supports.
   - Use the heat equation in the ground and in materials with a grain.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -32,6 +33,11 @@ After a shutdown, the fission products go on making heat:
 
 These are typical values. For 3000 MW, one day after shutdown, 18 MW remain. This would boil away about 8 kg of water each second.
 
+Let the time pass:
+
+<Lab id="cd-decay" />
+
+
 <Ask id="E06-02.q58" />
 
 **Fuel in kW per metre.** ΔT = q'/(4πk) holds for each radius. With k = 3 and 40 kW/m, the drop is about 1060 K. In a careful calculation, k falls with T, so one uses the integral of k·dT up to the melting point.
@@ -40,9 +46,19 @@ These are typical values. For 3000 MW, one day after shutdown, 18 MW remain. Thi
 
 A pipe in endless ground has no steady state. The resistance grows with ln(t). A plane at the surface with constant temperature fixes this: R = ln(4z/d)/(2πk).
 
+Dig the pipe deeper:
+
+<Lab id="cd-ground" />
+
+
 ### Materials with a grain
 
 Wood, graphite, carbon fibre and packs of sheets have different k along and across. Then heat does not flow straight down the slope of T. In a battery cell, k is 30 along the foils and 1 across them.
+
+Turn the grain:
+
+<Lab id="cd-grain" />
+
 
 ### Interview questions
 

@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Choose insulation for walls, tanks and vacuum.
   - Judge a measured U-value.
   - Explain heat paths in fuel, chips and clothes.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,6 +20,11 @@ From the fuel to the water, the heat passes the fuel, a gas gap, the tube and a 
 | tube, 0.6 mm of zirconium alloy | 28 000 | 35 K |
 | gas gap | 5000 to 40 000 | 25 to 200 K |
 
+Follow the heat from the fuel to the water:
+
+<Lab id="way-fuel" />
+
+
 <Ask id="E06-01.q56" />
 
 ### Insulation without matter
@@ -31,6 +37,11 @@ Gas carries heat even in small pores. Three steps go further:
 
 Each step costs more, and each can be spoiled by a hole or a bridge.
 
+Try steps 2 and 3:
+
+<Lab id="way-foil" />
+
+
 <Ask id="E06-01.q57" />
 
 ### The best thickness
@@ -40,6 +51,11 @@ Costs of heat fall with 1/L, costs of insulation rise with L. The sum is lowest 
 <Math tex={String.raw`L_{best}=\sqrt{\frac{k\,C_{heat}}{C_{ins}}}`} display={true}/>
 
 The curve is flat near its lowest point. So a bit too thick costs little and is safe against rising prices.
+
+Find the lowest point:
+
+<Lab id="way-cost" />
+
 
 ### Can you trust a measured U-value?
 

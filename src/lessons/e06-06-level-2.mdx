@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Explain what lifts warm air and how strong it is.
   - Use Ra and Nu for walls and plates.
   - Decide if free or forced flow rules.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -20,6 +21,11 @@ T is in kelvin. For air at 300 K, β = 0.0033 1/K.
 <Ask id="E06-06.q32" />
 
 Water is special: between 0 and 4 °C it gets denser when it warms.
+
+Cool a lake from above:
+
+<Lab id="nat-lake" />
+
 
 ### Grashof and Rayleigh
 
@@ -43,6 +49,11 @@ This curve holds for a wall 20 K warmer than air. Above Ra = 10⁹, the layer ge
 | level, hot side down | 0.27·Ra<sup>1/4</sup> | 10⁵ to 10¹⁰ |
 
 Then h = Nu·k/L. For a level plate, L = area/edge length.
+
+All these formulas need gravity. Take it away:
+
+<Lab id="nat-orbit" />
+
 
 <Ask id="E06-06.q33" />
 

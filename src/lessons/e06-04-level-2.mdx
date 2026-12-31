@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Use the lumped formula and its time constant.
   - Decide with Bi if it is allowed.
   - Use Fo and simple charts when the inside lags behind.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -57,11 +58,21 @@ After Fo = 0.2, one term is enough: middle = A·e<sup>−ζ²·Fo</sup>. A and �
 
 This table is for a plate of thickness 2L, cooled on both sides.
 
+Which model fits where? Drag the point:
+
+<Lab id="tr-map" />
+
+
 <Ask id="E06-04.q31" />
 
 ### Very thick bodies
 
 At the start, the far side does not matter. The change reaches a depth of about √(12αt). Four times the time gives twice the depth.
+
+The seasons travel down in the same way:
+
+<Lab id="tr-ground" />
+
 
 ### Common mistakes
 

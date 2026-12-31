@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Read the heat equation as a balance.
   - Solve pipes, balls and the critical radius.
   - Find the hottest point of a body with a heat source.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -47,9 +48,19 @@ All the heat must leave through the surface. For a plate of half thickness L and
 
 **Example 2.** Plate of 10 mm, q̇ = 20 MW/m³, k = 20. L = 5 mm. ΔT = 20 × 10⁶ × 0.005²/40 = **12.5 K**. The surface gives 100 kW/m² on each side.
 
+A rod is different from a plate:
+
+<Lab id="cd-rod" />
+
+
 ### Common mistakes
 
 - The full thickness in q̇L²/(2k). Use half, if both sides are cooled.
 - log₁₀ instead of ln.
 - The formula of the pipe for a ball.
+
+Concrete makes heat while it sets. Choose the thickness of one pour:
+
+<Lab id="cd-dam" />
+
 - "More insulation is always better": not below the critical radius.

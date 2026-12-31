@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -7,6 +8,11 @@ import Explore from '../components/Explore.astro';
 No fan is on, but the air moves. Warm air expands. It gets lighter than the cold air around it, and **buoyancy** pushes it up. You know this force from fluid statics. Cold air flows in from below. This is **natural convection**.
 
 It needs two things: a difference in density, and gravity. In a space station there is no natural convection. A candle flame there is a small ball!
+
+Heat the air and see when it carries a load:
+
+<Lab id="nat-lift" />
+
 
 <Ask id="E06-06.q01" />
 
@@ -21,6 +27,11 @@ The **Grashof number** compares buoyancy with viscous forces:
 <Math tex={String.raw`Gr=\frac{g\beta\,(T_s-T_\infty)\,L^3}{\nu^2}`} display={true}/>
 
 It plays the role that Re has in forced flow. Note the L³: the size counts most.
+
+See how a layer climbs up a wall:
+
+<Lab id="nat-wall" />
+
 
 <Ask id="E06-06.q02" />
 
@@ -43,6 +54,11 @@ At about Ra = 10⁹ the flow on a vertical plate becomes turbulent. In the first
 
 **Why is "hot side down" so bad?** The warm air cannot rise. It is trapped under the plate and must creep to the edge.
 
+Turn a warm plate:
+
+<Lab id="nat-turn" />
+
+
 <Explore id="E06-06" />
 
 <Ask id="E06-06.q04" />
@@ -54,6 +70,11 @@ Compare buoyancy with the inertia of the forced flow: Gr/Re².
 - Much smaller than 1: forced convection wins.
 - About 1: both count.
 - Much larger than 1: natural convection wins.
+
+Let a fan and the lift compete:
+
+<Lab id="nat-fan" />
+
 
 Typical values of h in air are only 3 to 30 W/(m²·K). So **radiation** is often just as large. Never forget it here!
 
@@ -72,6 +93,11 @@ A flat radiator is 0.5 m high. Its surface is 1 m² and has 60 °C, the room 20 
 7. **Radiation:** 0.9 × 5.67·10⁻⁸ × (333⁴ − 293⁴) = **250 W**.
 
 **What do you see?** The "radiator" gives off more by radiation than by convection. Together it is 430 W.
+
+Change this radiator:
+
+<Lab id="nat-heater" />
+
 
 **How do real radiators give more?** They have hidden fins between two plates. Warm air rises through them as in a chimney.
 

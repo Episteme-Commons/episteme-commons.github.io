@@ -1,10 +1,11 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Handle plates with laminar and turbulent parts.
   - Use correlations with their limits and scale results.
   - Find wall and outlet temperatures in pipes.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,11 +20,21 @@ At Re of about 500 000, whirls bring fresh fluid to the wall. h jumps up and the
 
 **Local and mean value.** If h ~ x<sup>−n</sup>, the mean over the length is 1/(1 − n) times the end value: 2 for laminar, 1.25 for turbulent.
 
+Move the probe along the plate:
+
+<Lab id="cv-plate" />
+
+
 ### Friction tells about heat
 
 <Math tex={String.raw`St\,Pr^{2/3}=\frac{c_f}{2},\qquad St=\frac{h}{\rho c\,u}`} display={true}/>
 
 **Example 1.** c<sub>f</sub> = 0.004, air at 20 m/s: h = 0.002/0.79 × 1.2 × 1005 × 20 = **61 W/(m²·K)**.
+
+Friction and heat change together:
+
+<Lab id="cv-twin" />
+
 
 ### Changing one thing in a turbulent pipe
 
@@ -36,6 +47,11 @@ h ~ u<sup>0.8</sup>/d<sup>0.2</sup>. For a fixed mass flow, u ~ 1/d², so h ~ d<
 | twice the diameter, same flow | × 0.29 |
 
 In laminar flow, only the diameter counts.
+
+Try the table yourself:
+
+<Lab id="cv-change" />
+
 
 <Ask id="E06-05.q45" />
 

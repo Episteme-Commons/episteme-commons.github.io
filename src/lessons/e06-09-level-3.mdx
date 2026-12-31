@@ -1,10 +1,11 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Scale nucleate boiling and critical flux.
   - Follow a hot part through quenching.
   - Use the results of the film theory for walls and tubes.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,6 +20,11 @@ A red-hot part goes the other way: film first, then the film breaks, then violen
 
 The slow film stage at the start and the fast stage after it bend parts and make cracks. So one stirs the bath or uses oil.
 
+Quench a steel plate:
+
+<Lab id="boil-quench" />
+
+
 ### The two boiling formulas
 
 **Nucleate (Rohsenow):** q = C·ΔT<sub>e</sub>³. C depends on the liquid and on the pair liquid/wall.
@@ -31,6 +37,11 @@ The slow film stage at the start and the fast stage after it bend parts and make
 - g<sup>1/4</sup>: in low gravity, less heat.
 - Pressure: rises up to about p<sub>crit</sub>/3, then falls.
 
+Find the best pressure:
+
+<Lab id="boil-limit" />
+
+
 **Film boiling:** h = h<sub>film</sub> + ¾·h<sub>r</sub>.
 
 **Example 1.** Heater 20 mm × 400 mm, q<sub>max</sub> = 1200 kW/m², factor 2: P = 600 × 0.0251 = **15 kW**.
@@ -38,6 +49,11 @@ The slow film stage at the start and the fast stage after it bend parts and make
 ### In a tube
 
 Bubbles, then slugs, then a thin film of water at the wall with steam in the middle: h is very large. When the film dries out, the wall gets hot.
+
+Heat such a tube until its end dries out:
+
+<Lab id="boil-tube" />
+
 
 ### Film condensation (Nusselt)
 

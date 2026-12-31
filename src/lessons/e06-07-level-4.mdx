@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Explain cold roofs, collectors and the warm Earth.
   - Use view factors in detectors, bundles and furnaces.
   - Judge radiation in gases, vacuum flasks and casks.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -15,9 +16,19 @@ Sunlight arrives at 0.3 to 2.5 µm. A roof sends at 5 to 30 µm. Air lets heat p
 
 A surface that is white for the sun and black in this window can get colder than the air at noon.
 
+Build such a roof:
+
+<Lab id="ray-sky" />
+
+
 <Ask id="E06-07.q57" />
 
 **The Earth:** it takes up 0.7 × 1361/4 = 238 W/m². As a black ball it would have 255 K. Gases with bands in the infrared hold heat back: the ground has 288 K.
+
+Change the air of the Earth:
+
+<Lab id="ray-earth" />
+
 
 ### Gases radiate, too
 

@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Explain hydrogen, tritium and corrosion in plants.
   - Calculate water losses of cooling towers.
   - Use evaporation in shields, dryers and houses.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -12,6 +13,11 @@ import Diagram from '../components/Diagram.astro';
 ### Hydrogen in a closed building
 
 Hot zirconium and steam make hydrogen. It is light, gathers under the roof and burns from 4% in air. From about 13 to 18%, the flame can turn into a detonation.
+
+Try it in a small reactor building:
+
+<Lab id="mass-boom" />
+
 
 Answers of the engineers: inert gas in small containments, plates with platinum that burn it without a flame, fans, filtered release.
 
@@ -22,6 +28,11 @@ Answers of the engineers: inert gas in small containments, plates with platinum 
 ### Cooling towers
 
 The limit is the wet-bulb temperature, not the air temperature. About 80% of the heat leaves as vapour.
+
+Build a tower:
+
+<Lab id="mass-tower" />
+
 
 <Ask id="E06-10.q57" />
 
@@ -37,9 +48,19 @@ In fast, whirling water, the protecting oxide of steel is carried off. The wall 
 
 Gas that leaves the wall pushes the hot layer away. h falls by the factor ln(1 + B)/B. Heat shields of capsules char and give off gas. Turbine blades blow air through holes.
 
+Let a wall sweat:
+
+<Lab id="mass-blow" />
+
+
 ### Vapour in walls and pipes
 
 Vapour goes from the side with the higher vapour pressure to the lower. So the tight layer belongs on the **warm** side: inside in a cold winter, outside on a cold pipe.
+
+Find the right place for the foil:
+
+<Lab id="mass-vap" />
+
 
 ### Interview questions
 
