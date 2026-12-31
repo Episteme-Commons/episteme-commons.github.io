@@ -1,11 +1,12 @@
 ---
-minutes: 100
+minutes: 110
 goals:
   - Find the compression or pressure ratio that gives the most work.
   - Calculate gas turbines with losses, regeneration, intercooling and reheat.
   - Analyse dual, Stirling and combined cycles.
   - Find the power of an engine from its mean effective pressure.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -25,6 +26,10 @@ This holds for Otto **and** Brayton. Only the way from temperature to ratio diff
 
 - Otto: r = (T₂/T₁)<sup>1/(k−1)</sup>, power 2.5 for air
 - Brayton: r<sub>p</sub> = (T₂/T₁)<sup>k/(k−1)</sup>, power 3.5 for air
+
+Search for the largest loop:
+
+<Lab id="eng-best" />
 
 <Ask id="E04-12.q46" />
 
@@ -52,6 +57,10 @@ T<sub>x</sub> = T₂ + ε(T₄ − T₂)
 
 In Example 1 with ε = 80%: T<sub>x</sub> = 783 K. The heat falls to 1.005 × 617 = 620 kJ/kg, and η rises to **43%**. The work does not change.
 
+Move along the curve:
+
+<Lab id="eng-regen" />
+
 <Ask id="E04-12.q48" />
 
 For the ideal cycle with a perfect regenerator, η = 1 − (T₁/T₃)·r<sub>p</sub><sup>(k−1)/k</sup>. Now a **low** ratio is good.
@@ -62,6 +71,10 @@ For the ideal cycle with a perfect regenerator, η = 1 − (T₁/T₃)·r<sub>p<
 
 Intercooling and reheat alone raise the work but lower the efficiency: both make the regenerator more useful. With all three and many stages, the cycle comes close to the Carnot limit. This limit case is called the **Ericsson cycle**.
 
+Add the stages one by one:
+
+<Lab id="eng-step" />
+
 ### Dual and Stirling cycles
 
 <Diagram draw="gas" args={{kind:'dual',r:'14',ra:'1.5',rc:'1.5'}} />
@@ -71,6 +84,10 @@ Modern engines burn partly at constant volume, partly at constant pressure. This
 <Diagram draw="gas" args={{kind:'stirling',r:'4',t:'3'}} />
 
 The **Stirling cycle** has two isotherms and two lines of constant volume. A regenerator stores the heat of the cooling step and gives it back. If it is perfect, all heat from outside goes in at T<sub>max</sub>, and the cycle reaches the Carnot efficiency.
+
+Improve the heat store:
+
+<Lab id="eng-stir" />
 
 ### Combined cycle
 
@@ -99,6 +116,10 @@ A four-stroke engine has one working stroke in **two** turns, a two-stroke engin
 | Specific fuel consumption | fuel per hour / BP |
 
 **Example.** BP = 30 kW, 7.5 kg/h of fuel with 43 MJ/kg. The fuel gives 89.6 kW. Efficiency = **33.5%**. Consumption = 7500/30 = **250 g/kWh**.
+
+Now run an engine yourself:
+
+<Lab id="eng-bench" />
 
 **Morse test:** cut off one cylinder at the same speed. The loss of brake power is the indicated power of this cylinder.
 

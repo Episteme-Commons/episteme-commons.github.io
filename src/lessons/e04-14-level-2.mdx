@@ -1,11 +1,12 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Average gas mixtures by mass and by molecules.
   - Find dew points and the amount of water in a room.
   - Draw heating, cooling, mixing and evaporation in the chart.
   - Calculate water and heat for each process.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -31,6 +32,10 @@ To change from mass to molecules, divide each mass by its molar mass.
 
 **When does it drip?** Compare p<sub>v</sub> with the saturation pressure at the **coldest** surface. This gives the highest humidity without a wet window.
 
+Test it at a window:
+
+<Lab id="wet-pane" />
+
 **Where is the dew point?** Move to the left in the chart until you meet the border.
 
 <Ask id="E04-14.q31" />
@@ -46,9 +51,17 @@ This is an air conditioner: cool, let the water drip off, and heat again.
 - **Evaporating water into the air:** up to the left. The air pays the heat, about 2.4 K for each g/kg.
 - **Blowing in steam:** almost straight up. The steam brings its heat along.
 
+Set both steps of the machine:
+
+<Lab id="wet-cool" />
+
 <Ask id="E04-14.q33" />
 
 <Diagram draw="air" args={{from:'38 8',go:'spray 24'}} />
+
+Try the wet mat in different climates:
+
+<Lab id="wet-mat" />
 
 ṁ always means the flow of **dry** air, because this flow does not change.
 

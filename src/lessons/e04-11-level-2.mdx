@@ -1,11 +1,12 @@
 ---
-minutes: 85
+minutes: 95
 goals:
   - Follow the steam cycle in the T–s diagram.
   - Find the state at the turbine outlet from tables.
   - Calculate a cycle with a real turbine and a real pump.
   - Go from the cycle to steam, coal and cooling water.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -56,11 +57,19 @@ With η<sub>T</sub> = 85%, Example 1 gives 1057 kJ/kg and h₄ = 2366 kJ/kg. Now
 
 Take the mean temperatures of heat in and heat out, in kelvin.
 
+Watch the three pieces of the heat:
+
+<Lab id="ran-mean" />
+
 <Ask id="E04-11.q32" />
 
 - **Superheat:** heat goes in hotter, and the outlet gets drier.
 - **Higher boiler pressure:** boiling gets hotter, but the outlet gets wetter.
 - **Lower condenser pressure:** heat goes out colder, but the outlet gets wetter and larger.
+
+What is the lowest condenser pressure? Ask the river:
+
+<Lab id="ran-river" />
 
 ### From the cycle to the plant
 
@@ -71,5 +80,9 @@ Take the mean temperatures of heat in and heat out, in kelvin.
 **Overall efficiency** = boiler × cycle × shaft and generator.
 
 **Example 2.** 90% × 42% × 97% = 37%. A plant of 600 MW then needs 1640 MW from the fuel. With 24 MJ/kg, it burns 68 kg/s of coal. About 160 MW go up the chimney, and about 860 MW go into the condenser.
+
+Try your own plant:
+
+<Lab id="ran-chain" />
 
 For more, read about [steam power cycles](https://people.ohio.edu/urieli/thermo/Applied/Chapt.7_11/Chapter8a.html) by Israel Urieli and [Rankine cycles](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node65.html) in the MIT notes on thermodynamics.

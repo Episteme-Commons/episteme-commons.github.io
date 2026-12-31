@@ -1,11 +1,12 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Follow the cooling cycle in the T–s diagram.
   - Find the vapour share behind the valve.
   - Calculate cooling, work, mass flow and COP from tables.
   - Compare a real machine with the Carnot limit.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -40,6 +41,10 @@ The liquid of 40 °C is too hot for the low pressure. A part evaporates at once 
 
 <Ask id="E04-13.q31" />
 
+Look into the pipe behind the valve:
+
+<Lab id="ref-flash" />
+
 **Subcooling** the liquid before the valve makes less flash vapour. You get more cooling for the same work.
 
 ### The real compressor
@@ -54,6 +59,10 @@ A real compressor needs more work: w = (h₂ₛ − h₁)/η. The cooling per ki
 - Volume flow at the inlet: V = m·v₁. It decides the size of the compressor.
 
 A colder evaporator hurts twice: the vapour is thinner, and the span is larger.
+
+Make the evaporator colder:
+
+<Lab id="ref-size" />
 
 **One ton of refrigeration** (1 TR) is 3.517 kW of cooling.
 

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -33,6 +34,10 @@ The machine is the same in both cases. The heat pump also counts the work, becau
 
 <Math tex={String.raw`\mathrm{COP}_{\text{heat pump}}=\mathrm{COP}_{\text{fridge}}+1`} display={true}/>
 
+Heat a house with it:
+
+<Lab id="ref-home" />
+
 <Ask id="E04-13.q04" />
 
 ### What decides the COP?
@@ -43,6 +48,10 @@ Engineers draw this cycle in a p–h diagram, because you can read all heats and
 
 <Explore id="E04-13" />
 
+Now move both lines yourself:
+
+<Lab id="ref-loop" />
+
 <Ask id="E04-13.q05" />
 
 So here is what helps in daily life:
@@ -51,6 +60,10 @@ So here is what helps in daily life:
 - Leave room for air behind the refrigerator.
 - Remove the ice from the evaporator.
 - Heat a house with large, lukewarm surfaces, not with small, hot radiators.
+
+See what a few millimetres of ice do:
+
+<Lab id="ref-ice" />
 
 **Refrigerants:** the old CFCs destroyed the ozone layer. Their followers, such as R134a, do not, but they are strong greenhouse gases. So many new machines use propane, isobutane or CO₂.
 

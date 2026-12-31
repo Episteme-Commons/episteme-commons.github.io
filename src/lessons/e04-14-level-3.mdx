@@ -1,11 +1,12 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Find the water that drips out of compressed air.
   - Size the air flow for heat and moisture.
   - Use the bypass factor and balance a cooling tower.
   - Find dew points of flue gases and the entropy of mixing.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -15,6 +16,10 @@ import Diagram from '../components/Diagram.astro';
 ω = 0.622·p<sub>v</sub>/(p − p<sub>v</sub>) holds for every total pressure. Compress moist air: p<sub>v</sub> = y·p grows, but the limit p<sub>g</sub>(T) stays. So compressed air is almost always full after cooling.
 
 <Ask id="E04-14.q45" />
+
+Press and cool:
+
+<Lab id="wet-press" />
 
 **Example 1.** Air at 100 kPa with p<sub>v</sub> = 2 kPa is pressed to 600 kPa and cooled to 25 °C (p<sub>g</sub> = 3.17 kPa). Before: 622 × 2/98 = 12.7 g/kg. After: 622 × 3.17/596.8 = 3.3 g/kg. So **9.4 g/kg** drip out.
 
@@ -40,6 +45,10 @@ The **sensible heat factor** is sensible heat/(sensible + latent heat). It gives
 
 **Example 2.** 15 kW and 4 kW, ΔT = 8 K: ṁ = 15/(1.02 × 8) = 1.84 kg/s. Δω = 1.6 g/s/1.84 = **0.87 g/kg**. The factor is 15/19 = 0.79.
 
+Fill the hall:
+
+<Lab id="wet-hall" />
+
 ### Real coolers
 
 Part of the air never touches the cold tubes. This share is the **bypass factor** b:
@@ -48,6 +57,10 @@ Part of the air never touches the cold tubes. This share is the **bypass factor*
 
 The air leaves as a mixture: b parts old air, 1 − b parts full air at the temperature of the surface. With several rows of tubes, b falls as bⁿ.
 
+Add rows of tubes:
+
+<Lab id="wet-pass" />
+
 ### Which way does the point move?
 
 Air near a wet surface moves **straight towards** the point of full air at the temperature of the water. So:
@@ -55,6 +68,10 @@ Air near a wet surface moves **straight towards** the point of full air at the t
 - Water colder than the dew point: the air gets drier.
 - Water between dew point and air: colder and moister.
 - Water warmer than the air: warmer and moister.
+
+Drag the water:
+
+<Lab id="wet-lake" />
 
 A **cooling tower** uses the last two. Its balance is ṁ_w·c·ΔT ≈ ṁ_a·Δh, and the lost water is ṁ_a·Δω. About 1% of the water evaporates for each 6 K. The water can fall below the air temperature, but never below the **wet-bulb** temperature.
 

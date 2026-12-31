@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -23,6 +24,10 @@ The results are too good. But they show how the design changes the efficiency.
 
 The key number is the **compression ratio** r = V₁/V₂.
 
+Turn the engine by hand:
+
+<Lab id="eng-otto" />
+
 <Ask id="E04-12.q01" />
 
 <Ask id="E04-12.q02" />
@@ -36,6 +41,10 @@ For r = 10 and k = 1.4 this gives 60%. Real petrol engines reach about 35 to 40%
 **Diesel cycle:** only air is compressed, so it cannot knock. Ratios of 15 to 20 are possible. The air gets so hot that the injected fuel burns by itself. In the model, this heat goes in at **constant pressure**, while the piston already moves down. At the same ratio, the diesel cycle would be a little worse than the Otto cycle. It wins because its ratio is higher.
 
 <Ask id="E04-12.q03" />
+
+Let the fuel burn for a longer time:
+
+<Lab id="eng-diesel" />
 
 ### What happens in a gas turbine?
 

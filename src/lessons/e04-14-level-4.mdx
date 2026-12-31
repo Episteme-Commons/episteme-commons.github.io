@@ -1,11 +1,12 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Explain clouds, fog and warm mountain winds.
   - Judge steam and gas in a closed containment.
   - Explain the least work of separation.
   - Compare ways to dry and cool air.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -20,6 +21,10 @@ There, the cloud begins. Condensing water gives off heat, so the air then cools 
 
 **Example.** 28 °C with a dew point of 16 °C: clouds from **1500 m**.
 
+Move the cloud:
+
+<Lab id="wet-cloud" />
+
 <Ask id="E04-14.q56" />
 
 ### Fog from two clear airs
@@ -27,6 +32,10 @@ There, the cloud begins. Condensing water gives off heat, so the air then cools 
 <Diagram draw="air" args={{from:'2 4',go:'mix 34 30',wmax:'36'}} />
 
 The border bends upwards. So the straight mixing line can cross it, although both ends lie below. This is the cloud in front of your mouth and behind a plane.
+
+Look at your own breath:
+
+<Lab id="wet-fog" />
 
 Tiny drops need more than 100%, because their curved surface lets water escape. Dust helps, because it gives a larger surface to start with.
 
@@ -46,6 +55,10 @@ Mixing happens by itself. To undo it, you need at least
 <Math tex={String.raw`w_{\min}=RT\,\ln\frac1y`} display={true}/>
 
 for a small amount taken from a large mixture. For CO₂ from the air, this is about 440 kJ/kg, from a chimney about 120 kJ/kg. Real plants need several times as much.
+
+Compare a chimney with the air:
+
+<Lab id="wet-sort" />
 
 For two samples of the **same** gas, nothing is mixed, and the entropy does not change. This is Gibbs' paradox. Equal molecules cannot be told apart.
 

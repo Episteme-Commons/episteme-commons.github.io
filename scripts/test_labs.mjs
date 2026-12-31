@@ -1,4 +1,6 @@
 // The figures to play with inside the lessons: they stay readable at every place, and their numbers agree with formulas by hand.
+import {pg,om,dew,full,heat,wetBulb} from '../src/lib/labs/moist.mjs';
+import {FLUIDS,sat} from '../src/lib/labs/fridge.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -114,6 +116,23 @@ test('the numbers of the labs agree with formulas by hand',()=>{
 f=L['isen-stage'].facts({N:2,m:0,e:85});near(f.all,(20**(2/7)-1)/((1+(20**(1/7)-1)/.85)**2-1),.001);f=L['isen-cool'].facts({m:12**.5,e:100,r:12});near(f.w1,f.w2);near(f.w,2*301.5*(12**(1/7)-1));f=L['isen-turbo'].facts({r:10,T:1300,e:90});near(f.w,1.005*300*(10**(2/7)-1)/.85);near(f.left,10*(f.S/1300)**4,.001);near(L['isen-bottle'].facts({p:100,q:1}).x,.2**(1/1.4),.001);near(L['isen-piston'].facts({c:5,r:6}).e,1.05-.05*6**(1/1.3),.001)}
 {const L=labs;near(L['exg-fall'].facts({a:1000,b:500}).s,1);near(L['exg-house'].facts({w:0,o:273}).e,20/293,.001);let q=0;for(let T=290.05;T<360;T+=.1)q+=.418*(1-290/T);near(L['exg-slice'].facts({T:360,k:3}).a,q,.05);let f=L['exg-tank'].facts({r:3});let w=0;for(let i=0;i<2e4;i++){const v=1+2*(i+.5)/2e4;w+=(300/v-100)*2/2e4}near(f.w,w,.05);near(L['exg-tank'].facts({r:0}).w,100);near(L['exg-cold'].facts({T:100}).x,2);f=L['exg-turb'].facts({a:1100,d:90});near(f.S,659,1);near(f.x,300*1.005*Math.log(f.T/f.S),.1);
 f=L['exg-exch'].facts({N:1,c:1});near(f.q,100);near(f.h,400);near(f.loss,290*Math.log(400*400/150000),.001);f=L['exg-mix'].facts({h:80});near(f.m*70,3000,.01);f=L['exg-chain'].facts({m:520,e:85,c:308});near(30+4+f.g+f.t+f.k+f.w,100);near(f.q+f.w,90);near(L['exg-gap'].facts({T:100,d:20}).x,300*(1/80-1/100),.001);near(L['exg-sep'].facts({x:-1,e:20}).w,5.743,.01);near(L['exg-cost'].facts({A:20*Math.sqrt(10),p:10}).m,L['exg-cost'].facts({A:20*Math.sqrt(10),p:10}).l)}
+{const L=labs;let f=L['ran-build'].facts({b:275.6,T:500,k:45.81});near(f.eta,.384,.002);near(f.x,.831,.002);f=L['ran-reheat'].facts({q:3,T:500});near(f.eta,.408,.001);near(f.o.x,.95,.004);f=L['ran-feed'].facts({q:Math.log10(500)});near(f.y,.178,.001);near(f.eta,.421,.001);f=L['ran-mean'].facts({p:Math.log10(8000),T:500});near(f.eta,(3399-2130)/(3399-192),.002);f=L['ran-chain'].facts({b:90,c:42,g:97});near(f.F,1636,1);near(f.st+f.co+f.sh+600,f.F);near(L['ran-combi'].facts({g:40,s:35}).t,61);
+f=L['ran-nuc'].facts({q:1,T:0});near(f.x1,.70,.005);f=L['ran-pinch'].facts({q:Math.log10(2500),d:20});near(550*(600-f.out)/f.m,3552-167.5,6);near(550*(600-f.T-20),f.m*(f.q2*1000/f.m));near(L['ran-decay'].facts({t:Math.log10(3600),P:3000}).q,39,1);near(L['ran-creep'].facts({T:612,w:30}).h,5e4);f=L['ran-load'].facts({p:8,w:0});near(f.eta,.394,.002);f=L['ran-river'].facts({r:15,m:50});near(4.18*50*(f.out-15),f.h4-f.h1,3)}
+{const L=labs;let f=L['eng-otto'].facts({r:9,q:900});near(f.w,526,1);near(f.pm,687,2);near(L['eng-diesel'].facts({r:16,c:2}).eta,.614,.002);f=L['eng-loss'].facts({r:9,c:84,t:88});near(f.T2,612,1);f=L['eng-best'].facts({a:600,T:1200});near(f.w,f.max);near(f.r,2**3.5);f=L['eng-peak'].facts({p:6,q:1000});near(f.o.p3,6000,1);near(f.d.p3,6000,1);f=L['eng-regen'].facts({r:12,x:.8});const t=1300-1300*(1-12**(-2/7))*.88,c=300+300*(12**(2/7)-1)/.85;near(f.q,1.005*(1300-c-.8*(t-c)),.1);
+f=L['eng-step'].facts({n:1,x:1});near(f.eta,1-300/1200*10**(2/7),.001);near(L['eng-stir'].facts({T:900,x:1,v:3}).eta,2/3);f=L['eng-bench'].facts({M:120,N:2000});near(f.BP,25.13);near(f.sfc,3600/(43*f.eta),.1);f=L['eng-knock'].facts({r:12,o:91,N:2000});near(f.f,5)}
+ // Refrigeration: table points and energy balance, ice, house, flash, size, two stages, air, three temperatures, winter, gaps, cold, fluids.
+ {const f=labs['ref-loop'].facts({a:-20,b:40});near(f.q,386.6-256.4,.2);near(f.h2,429.1,.3);near(f.h2-f.h3,f.q+f.w);near(f.carnot,253.15/60)}
+ near(labs['ref-ice'].facts({d:3}).gap,14);near(labs['ref-home'].facts({o:0,r:35}).c,.45*313.15/45);near(labs['ref-flash'].facts({b:40,u:10}).x,(241.7-173.6)/213,.003)
+ {const f=labs['ref-size'].facts({a:-10,e:100});near(f.V,3600*10/(392.7-256.4)*.0999,.3);const t=labs['ref-two'].facts({m:2.4});near(t.q+t.w1+t.w2,t.m2*(t.q+t.w1-t.m2*0)/t.m2+t.w2,1e-6);assert.ok(t.T2<t.T1)}
+ {const f=labs['ref-air'].facts({r:4,e:100}),g=4**(2/7);near(f.T4,310/g);near(f.cop,1/(g-1),.001);near(labs['ref-heat'].facts({g:90,o:35,c:7}).max,(1-308.15/363.15)*280.15/28)}
+ {const f=labs['ref-year'].facts({o:-15,P:8});near(f.max,8*.67);near(f.b,8.75-5.36);near(labs['ref-gap'].facts({A:2}).c,.6*251/48);near(labs['ref-deep'].facts({t:Math.log10(75),k:1}).w,3)}
+ for(const [,p1,p2] of FLUIDS)assert.ok(p2>p1);near(sat(0).hf,200,.01);near(sat(40).p,1016.6,1)
+ // Mixtures and moist air: Dalton, table values, lesson example, window, press, hall, tubes, wet bulb, cloud, work of sorting.
+ near(labs['wet-share'].facts({a:40,b:60,V:1}).p,100*8.314*.3,.01);near(pg(20),2.339,.01);near(pg(30),4.247,.02);near(dew(pg(12)),12,1e-6);near(om(.6*4.25),16.06,.02)
+ {const f=labs['wet-cool'].facts({a:12,b:20});near(f.q,71.2-34.1,.3);near(f.water,16.1-8.7,.15);near(f.phi,1.40/2.34,.005)}
+ near(labs['wet-pane'].facts({f:50,o:-5,U:5.8}).Ts,20-5.8/7.7*25);{const f=labs['wet-press'].facts({p:600,T:25});near(f.w2,622*3.17/596.8,.03);near(f.w1-f.w2,f.drip)}
+ {const f=labs['wet-hall'].facts({n:100,T:16});near(f.m,12.5/8.16);near(f.d*f.m*2.5,5.5)}near(labs['wet-pass'].facts({t:10,n:3}).T,10+.216*20);{const t=wetBulb(30,10);near(heat(t,full(t)),heat(30,10),.001);near(wetBulb(20,full(20)),20,.001)}
+ near(labs['wet-cloud'].facts({T:28,d:16}).z,1.5);near(labs['wet-room'].facts({o:0,a:0}).phi,.611/2.487,.01);near(labs['wet-sort'].facts({y:Math.log10(.12),e:100}).w,56.69*Math.log(1/.12),.05);near(labs['wet-lake'].facts({t:14}).dw,0,.1);near(labs['wet-fog'].facts({o:2,m:50}).M.T,18)
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));
