@@ -1,0 +1,64 @@
+---
+minutes: 60
+goals:
+  - Use a small loop for damping.
+  - Use Mason’s formula for loops that do not touch.
+  - Find errors of process, sensor and load.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Which error does a loop repair?
+
+| Trouble | What is left at the output |
+| --- | --- |
+| process weaker by x% | about x/(1 + L) % |
+| load behind the process | 1/(1 + L) of it |
+| load in front of the process | P/(1 + L) of it |
+| **sensor wrong by x%** | nearly all of it: x·L/(1 + L) % |
+
+So put your money into the sensor.
+
+<Ask id="C09-04.q45" />
+
+### A small loop for the speed
+
+A position drive K/(s(s + a)) in a loop has ω<sub>n</sub> = √K and ζ = a/(2√K). More gain means less damping.
+
+Now measure the speed as well, and take b·s·y away in front of the process. The lower part gets
+
+<Math tex={String.raw`s^2+(a+K\,b)\,s+K`} display={true}/>
+
+The damping grows, and ω<sub>n</sub> stays.
+
+**Example 1.** K = 100, a = 4. Alone: ζ = 0.2. We want 0.7: 4 + 100b = 14, so **b = 0.1**.
+
+<Diagram draw="resp" args={{wn:'10',d:'0.7',show:'1'}} caption="With the small loop: ζ = 0.7 and only 4.6% overshoot. Without it, the overshoot would be 53%." />
+
+<Ask id="C09-04.q46" />
+
+### Mason’s formula
+
+For a large picture, you can write down the result at once:
+
+<Math tex={String.raw`\frac yr=\frac{\sum_k P_k\,\Delta_k}{\Delta},\qquad \Delta=1-\sum L_i+\sum L_iL_j-\dots`} display={true}/>
+
+- P<sub>k</sub>: each way forward from r to y.
+- L<sub>i</sub>: each loop, once around, **with its sign**.
+- L<sub>i</sub>L<sub>j</sub>: only for loops that do **not** touch.
+- Δ<sub>k</sub>: the Δ of what does not touch the way P<sub>k</sub>.
+
+**Example 2.** One way forward with 24. Two loops, −3 and −5, that do not touch each other. Both touch the way. Δ = 1 + 3 + 5 + 15 = 24, so y/r = **1**.
+
+If the loops touched each other: Δ = 9, and y/r = 2.67.
+
+### To a loop with the way back 1
+
+The usual rules for the error at rest need H = 1. For another H, use
+
+<Math tex={String.raw`G'=\frac{G}{1+G\,(H-1)}`} display={true}/>
+
+### Boxes that feel each other
+
+A block diagram has a silent rule: a box does not feel the next one. Two tanks with free fall between them follow it. Two tanks with a pipe at the bottom do not: the level of the second one pushes back. Then write the balances again, and do not multiply.

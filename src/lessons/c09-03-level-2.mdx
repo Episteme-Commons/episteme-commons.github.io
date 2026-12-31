@@ -1,0 +1,76 @@
+---
+minutes: 55
+goals:
+  - Find transforms with the integral and the table.
+  - Read start value, final value and time constants from a fraction.
+  - Split a fraction into parts and read the poles.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Where the table comes from
+
+The Laplace transform is an area:
+
+<Math tex={String.raw`F(s)=\int_0^\infty f(t)\,e^{-st}\,dt`} display={true}/>
+
+You multiply the signal by a curve that dies out. Then you measure the area under the result. A larger s looks only at the start of the signal. A small s looks at the whole signal.
+
+<Ask id="C09-03.q31" />
+
+| Signal | Transform |
+| --- | --- |
+| step 1 | 1/s |
+| ramp t | 1/s² |
+| e<sup>−at</sup> | 1/(s + a) |
+| t·e<sup>−at</sup> | 1/(s + a)² |
+| sin ωt | ω/(s² + ω²) |
+| cos ωt | s/(s² + ω²) |
+| change of y | sY − y(0) |
+| f, later by T | e<sup>−sT</sup>F |
+
+**Example 1.** y′ + 2y = 0 with y(0) = 6. Transform: sY − 6 + 2Y = 0, so Y = 6/(s + 2). The table gives y = **6e<sup>−2t</sup>**. The start value came in by itself.
+
+### Both ends of the curve
+
+You often need only the start and the end. For this, you don't have to go back to time:
+
+<Math tex={String.raw`y(0^+)=\lim_{s\to\infty}sY(s),\qquad y(\infty)=\lim_{s\to0}sY(s)`} display={true}/>
+
+For a step of height u, sY = G(s)·u. So the end value is G(0)·u.
+
+**The rule for the end needs one check:** all poles of sY must lie on the left side.
+
+<Ask id="C09-03.q32" />
+
+**Example 2.** A mass of 2 kg on a spring of 200 N/m with a damper of 8 N·s/m. From 2x″ + 8x′ + 200x = F:
+
+<Math tex={String.raw`\frac XF=\frac{1}{2s^2+8s+200}`} display={true}/>
+
+A force of 10 N moves it by 10/200 = **50 mm** in the end. At the start it does not move at all, since s² grows without end.
+
+### Split it
+
+A long fraction is a sum of simple ones. For poles that are all different, use the **cover-up rule**: cover one factor, and put its pole into the rest.
+
+**Example 3.** 
+
+<Math tex={String.raw`\frac{12}{s(s+3)}=\frac As+\frac B{s+3}`} display={true}/>
+
+- Cover s, put s = 0: A = 12/3 = 4.
+- Cover s + 3, put s = −3: B = 12/(−3) = −4.
+- So y = **4 − 4e<sup>−3t</sup>**.
+
+Check: y(0) = 0 and y(∞) = 4.
+
+### Poles of a square equation
+
+For s² + bs + c, write the full square: (s + b/2)² + (c − b²/4).
+
+- c below b²/4: two real poles.
+- c above b²/4: a pair −b/2 ± jω, with ω² = c − b²/4.
+
+<Diagram draw="splane" args={{p:'-2 5',span:'8',tmax:'3',show:'1'}} caption="s² + 4s + 29 has the poles −2 ± 5j. The answer swings with 5 rad/s and fades with e^(−2t)." />
+
+<Ask id="C09-03.q33" />

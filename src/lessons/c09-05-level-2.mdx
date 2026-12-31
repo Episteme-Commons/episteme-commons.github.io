@@ -1,0 +1,72 @@
+---
+minutes: 55
+goals:
+  - Calculate values and times of a first-order answer.
+  - Find ωn, ζ and the swing of a second-order system.
+  - Use the rules for overshoot, peak, rise and settling.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### First order with numbers
+
+For any start and any end:
+
+<Math tex={String.raw`y(t)=y_\text{end}+(y_\text{start}-y_\text{end})\,e^{-t/\tau}`} display={true}/>
+
+Think of it like this: **the distance to the end fades.**
+
+**Example 1.** A part of 200 °C cools in air of 20 °C, with τ = 5 min. After 8 min: 20 + 180 × e<sup>−1.6</sup> = 20 + 36 = **56 °C**.
+
+<Ask id="C09-05.q31" />
+
+Three ways to find τ from a curve:
+
+1. The time at 63%.
+2. The slope at the start: it meets the final value at τ.
+3. The missing part on a log scale: a straight line with the slope −1/τ. This way uses all points.
+
+### Second order: two numbers
+
+<Math tex={String.raw`G(s)=\frac{K\,\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}`} display={true}/>
+
+The poles are −ζω<sub>n</sub> ± jω<sub>d</sub>, with
+
+<Math tex={String.raw`\omega_d=\omega_n\sqrt{1-\zeta^2}`} display={true}/>
+
+- **ζω<sub>n</sub>** (real part): how quickly the swings fade.
+- **ω<sub>d</sub>** (j part): how quickly it swings.
+- **ω<sub>n</sub>** (distance from zero): the scale of time.
+- **ζ** (angle): the shape.
+
+<Diagram draw="splane" args={{p:'-3 4',span:'6',tmax:'2',show:'1'}} caption="Poles −3 ± 4j: ωn = 5 rad/s, ζ = 3/5 = 0.6, ωd = 4 rad/s." />
+
+<Ask id="C09-05.q32" />
+
+### Four rules for the curve
+
+| Number | Rule |
+| --- | --- |
+| overshoot | e<sup>−πζ/√(1 − ζ²)</sup> |
+| time of the peak | π/ω<sub>d</sub> |
+| settling time (2%) | about 4/(ζω<sub>n</sub>) |
+| rise time (10 to 90%) | about 1.8/ω<sub>n</sub> |
+
+The first two are exact. The last two are rough guesses.
+
+| ζ | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.7 |
+| --- | --- | --- | --- | --- | --- | --- |
+| overshoot | 53% | 37% | 25% | 16% | 9.5% | 4.6% |
+
+**Example 2.** s² + 6s + 25. ω<sub>n</sub> = 5, ζ = 0.6. Overshoot 9.5%, peak after π/4 = 0.79 s, settling time 4/3 = 1.33 s.
+
+### Backwards
+
+From a measured overshoot, you get ζ. With q = ln(1/overshoot):
+
+<Math tex={String.raw`\zeta=\frac{q}{\sqrt{\pi^2+q^2}}`} display={true}/>
+
+Then the time of the peak gives ω<sub>d</sub>. So one curve gives you the whole model.
+
+<Ask id="C09-05.q33" />

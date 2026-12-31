@@ -1761,6 +1761,30 @@
       "locator": "Chapter 3 System Modeling: mechanical, electrical, thermal and fluid systems",
       "url": "https://opentext.ku.edu/controlsystems/chapter/system-modeling",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "zywno-laplace",
+      "author": "M. Zywno",
+      "title": "Introduction to Control Systems, Toronto Metropolitan University",
+      "locator": "§1.4 Laplace Transforms: table, transfer functions, poles and zeros, final value",
+      "url": "https://pressbooks.library.torontomu.ca/controlsystems/chapter/1-4-laplace-transforms/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "chen-blocks",
+      "author": "X. Chen",
+      "title": "ME 545 Introduction to Control Theory, University of Washington",
+      "locator": "Lecture 2, Block Diagram Simplification",
+      "url": "https://faculty.washington.edu/chx/teaching/fbintro/lec02-block-diagram-simplification/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "kansas-response",
+      "author": "S. Wilson and V. Jardon",
+      "title": "Control Systems, University of Kansas",
+      "locator": "Chapter 4: transient response, block diagrams, poles and steady-state values",
+      "url": "https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -6570,6 +6594,126 @@
       "definition": "Double input gives double output, and effects of several inputs add up.",
       "source_ids": [
         "kansas-modeling"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "transfer.laplace",
+      "title": "Laplace transform",
+      "lesson_id": "C09-03",
+      "definition": "Another form of a signal, in which a change over time becomes a factor s.",
+      "source_ids": [
+        "zywno-laplace"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "transfer.function",
+      "title": "Transfer function",
+      "lesson_id": "C09-03",
+      "definition": "Output divided by input in the s form, with a start at zero.",
+      "source_ids": [
+        "zywno-laplace"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "transfer.pole",
+      "title": "Pole",
+      "lesson_id": "C09-03",
+      "definition": "A value of s that makes the lower part of a transfer function zero.",
+      "source_ids": [
+        "zywno-laplace"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "transfer.zero",
+      "title": "Zero",
+      "lesson_id": "C09-03",
+      "definition": "A value of s that makes the upper part of a transfer function zero.",
+      "source_ids": [
+        "zywno-laplace"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "blocks.series-parallel",
+      "title": "Boxes in a row and side by side",
+      "lesson_id": "C09-04",
+      "definition": "In a row, gains are multiplied; side by side, they are added.",
+      "source_ids": [
+        "chen-blocks"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "blocks.closed-loop",
+      "title": "Closed-loop formula",
+      "lesson_id": "C09-04",
+      "definition": "Forward gain divided by one plus the loop gain.",
+      "source_ids": [
+        "chen-blocks"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "blocks.loop-gain",
+      "title": "Loop gain",
+      "lesson_id": "C09-04",
+      "definition": "What a signal is multiplied by in one trip around the loop.",
+      "source_ids": [
+        "chen-blocks"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "blocks.superposition",
+      "title": "Superposition of inputs",
+      "lesson_id": "C09-04",
+      "definition": "The effects of goal and disturbance are found one by one and added.",
+      "source_ids": [
+        "chen-blocks"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "response.first-order",
+      "title": "First-order response",
+      "lesson_id": "C09-05",
+      "definition": "An answer to a step that creeps to its final value with one time constant.",
+      "source_ids": [
+        "kansas-response"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "response.second-order",
+      "title": "Second-order response",
+      "lesson_id": "C09-05",
+      "definition": "An answer to a step of a system with two stores; it may swing.",
+      "source_ids": [
+        "kansas-response"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "response.damping-ratio",
+      "title": "Damping ratio",
+      "lesson_id": "C09-05",
+      "definition": "The number that tells if and how strongly a second-order system swings.",
+      "source_ids": [
+        "kansas-response"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "response.specifications",
+      "title": "Overshoot, rise and settling time",
+      "lesson_id": "C09-05",
+      "definition": "Numbers that describe the shape of a step response.",
+      "source_ids": [
+        "kansas-response"
       ],
       "scientific_status": "draft"
     }
@@ -14637,6 +14781,182 @@
       "conditions": "Small changes.",
       "source_ids": [
         "astrom-murray"
+      ]
+    },
+    {
+      "id": "edge.713",
+      "from": "ode.characteristic",
+      "to": "transfer.pole",
+      "type": "relates_to",
+      "reason": "The poles are the roots of the characteristic equation.",
+      "conditions": "Linear equation with fixed numbers.",
+      "source_ids": [
+        "zywno-laplace"
+      ]
+    },
+    {
+      "id": "edge.714",
+      "from": "model.linearity",
+      "to": "transfer.function",
+      "type": "prerequisite_for",
+      "reason": "Only a linear model has a transfer function.",
+      "conditions": "Fixed numbers, start at zero.",
+      "source_ids": [
+        "zywno-laplace"
+      ]
+    },
+    {
+      "id": "edge.715",
+      "from": "model.balance",
+      "to": "transfer.function",
+      "type": "prerequisite_for",
+      "reason": "The balance in the s form gives the transfer function.",
+      "conditions": "Linear balance.",
+      "source_ids": [
+        "zywno-laplace"
+      ]
+    },
+    {
+      "id": "edge.716",
+      "from": "transfer.laplace",
+      "to": "transfer.function",
+      "type": "prerequisite_for",
+      "reason": "Both signals are written in the s form and divided.",
+      "conditions": "Start at zero.",
+      "source_ids": [
+        "zywno-laplace"
+      ]
+    },
+    {
+      "id": "edge.717",
+      "from": "transfer.function",
+      "to": "transfer.pole",
+      "type": "prerequisite_for",
+      "reason": "The lower part of the fraction gives the poles.",
+      "conditions": "No common factors.",
+      "source_ids": [
+        "zywno-laplace"
+      ]
+    },
+    {
+      "id": "edge.718",
+      "from": "transfer.zero",
+      "to": "transfer.pole",
+      "type": "distinguishes_from",
+      "reason": "Zeros come from the upper part, poles from the lower part.",
+      "conditions": "Same transfer function.",
+      "source_ids": [
+        "zywno-laplace"
+      ]
+    },
+    {
+      "id": "edge.719",
+      "from": "model.time-constant",
+      "to": "transfer.pole",
+      "type": "relates_to",
+      "reason": "A real pole −1/τ belongs to the time constant τ.",
+      "conditions": "First-order part.",
+      "source_ids": [
+        "zywno-laplace"
+      ]
+    },
+    {
+      "id": "edge.720",
+      "from": "transfer.function",
+      "to": "blocks.series-parallel",
+      "type": "prerequisite_for",
+      "reason": "The boxes hold transfer functions, and these are multiplied or added.",
+      "conditions": "A box does not load the one before it.",
+      "source_ids": [
+        "chen-blocks"
+      ]
+    },
+    {
+      "id": "edge.721",
+      "from": "blocks.loop-gain",
+      "to": "blocks.closed-loop",
+      "type": "prerequisite_for",
+      "reason": "The lower part of the formula is one plus the loop gain.",
+      "conditions": "Minus sign in the way back.",
+      "source_ids": [
+        "chen-blocks"
+      ]
+    },
+    {
+      "id": "edge.722",
+      "from": "control.feedback",
+      "to": "blocks.closed-loop",
+      "type": "prerequisite_for",
+      "reason": "The formula describes a loop with feedback.",
+      "conditions": "Linear boxes.",
+      "source_ids": [
+        "chen-blocks"
+      ]
+    },
+    {
+      "id": "edge.723",
+      "from": "model.linearity",
+      "to": "blocks.superposition",
+      "type": "prerequisite_for",
+      "reason": "Effects may be added only in a linear system.",
+      "conditions": "No limit is reached.",
+      "source_ids": [
+        "chen-blocks"
+      ]
+    },
+    {
+      "id": "edge.724",
+      "from": "transfer.pole",
+      "to": "response.first-order",
+      "type": "prerequisite_for",
+      "reason": "One real pole gives a creeping answer.",
+      "conditions": "Pole on the left side.",
+      "source_ids": [
+        "kansas-response"
+      ]
+    },
+    {
+      "id": "edge.725",
+      "from": "ode.damping-cases",
+      "to": "response.second-order",
+      "type": "prerequisite_for",
+      "reason": "The three cases of damping give three shapes of the answer.",
+      "conditions": "Two equal or different roots.",
+      "source_ids": [
+        "kansas-response"
+      ]
+    },
+    {
+      "id": "edge.726",
+      "from": "response.damping-ratio",
+      "to": "response.second-order",
+      "type": "prerequisite_for",
+      "reason": "The damping ratio decides if the answer swings.",
+      "conditions": "Second order.",
+      "source_ids": [
+        "kansas-response"
+      ]
+    },
+    {
+      "id": "edge.727",
+      "from": "response.second-order",
+      "to": "response.specifications",
+      "type": "prerequisite_for",
+      "reason": "Peak, rise and settling are read from the curve.",
+      "conditions": "Answer to a step.",
+      "source_ids": [
+        "kansas-response"
+      ]
+    },
+    {
+      "id": "edge.728",
+      "from": "oscillation.simple-harmonic",
+      "to": "response.second-order",
+      "type": "relates_to",
+      "reason": "Without damping, the answer is a pure swing.",
+      "conditions": "Damping ratio zero.",
+      "source_ids": [
+        "kansas-response"
       ]
     }
   ]

@@ -1,0 +1,73 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Ask a system with a jump
+
+You want to know a system. So give it a **step**: the input jumps and stays. Then watch. Most systems answer in one of two ways.
+
+### Way 1: it creeps
+
+<Ask id="C09-05.q01" />
+
+This is a **first-order** system. It has one store.
+
+<Math tex={String.raw`y(t)=K\,\left(1-e^{-t/\tau}\right)`} display={true}/>
+
+- K tells **where** it stops.
+- τ tells **how fast** it goes.
+
+| After | Done |
+| --- | --- |
+| τ | 63% |
+| 2τ | 86% |
+| 3τ | 95% |
+
+<Ask id="C09-05.q02" />
+
+### Way 2: it swings
+
+<Ask id="C09-05.q03" />
+
+To swing, a system needs two things: something that keeps moving (a mass) and something that pulls back (a spring). This is a **second-order** system.
+
+The **damping ratio** ζ tells you how it swings:
+
+| ζ | Answer |
+| --- | --- |
+| 0 | swings for ever |
+| 0.2 | many swings |
+| 0.7 | fast, nearly no overshoot |
+| 1 | just no swing |
+| above 1 | creeps |
+
+<Explore id="C09-05" />
+
+<Ask id="C09-05.q04" />
+
+### Read the curve
+
+<Diagram draw="resp" args={{wn:'2',d:'0.3',show:'1'}} caption="The peak lies 37% above the final value. After the time Ts, the curve stays in the narrow band." />
+
+- **Overshoot:** how far the peak lies above the final value, in percent.
+- **Rise time:** from 10% to 90% on the way up.
+- **Settling time** Ts: after this, the output stays within 2%.
+- **Error at rest:** the goal minus the final value.
+
+<Ask id="C09-05.q05" />
+
+### Worked engineering example
+
+A robot arm gets the command to move by 40 mm. The first peak is at 50 mm. The arm comes to rest at 40 mm. The peaks are 0.5 s apart, and after 1.6 s the arm stays within 2%.
+
+1. **Overshoot:** (50 − 40)/40 = **25%**.
+2. **Error at rest:** zero.
+3. **One swing:** 0.5 s, so 2 swings per second.
+4. **Settling time:** 1.6 s, so about three swings.
+5. **Is this good?** For throwing parts into a box, yes. For putting a glass on a table, no: the arm goes 10 mm too far, and the glass hits the table.
+6. **What to do?** Make the correction weaker, or add damping. Then the arm swings less.
+
+The same arm can be good or bad. The task decides.
+
+For more, read [chapter 4 of Control Systems](https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error) by Sara Wilson and Valerie Jardon.

@@ -8,6 +8,7 @@ import {chartPlan,regionPlan,netPlan,tablePlan,blocksPlan,updownPlan} from '../s
 import {seamPlan,spotPlan,erodePlan,printPlan,sinePlan,roughPlan,wiresPlan,stockPlan,jobsPlan,linePlan,cashPlan} from '../src/lib/shop.mjs';
 import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/lib/parts.mjs';
 import {loopPlan as circuitPlan,tankPlan,onoffPlan,springPlan} from '../src/lib/ctrl.mjs';
+import {planePlan,secondPlan,reducePlan} from '../src/lib/resp.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
 import {nozzlePlan} from '../src/lib/flow.mjs';
 // The four interactive lesson figures: known values and every slider position.
@@ -483,4 +484,20 @@ test('control figures: loop, tank, thermostat and spring agree with direct steps
  {let h=.4;const dt=1e-3;for(let i=0;i<120/dt;i++)h+=(.03-h/50)/2*dt;near(tankPlan({A:2,q:.03,R:50,h0:.4}).at(120),h,1e-4)}
  {const p=onoffPlan({lo:19,hi:21,To:5,max:35,tau:60});let T=19,t=0;const dt=1e-3;while(T<21){T+=(35-T)/60*dt;t+=dt}near(p.up,t,1e-3);t=0;while(T>19){T+=(5-T)/60*dt;t+=dt}near(p.down,t,1e-3);near(p.duty,p.up/p.period)}
  {const p=springPlan({m:2,k:200,c:8,F:20}),P=p.path(3),s=p.z*p.w,w=Math.sqrt(p.w**2-s*s);for(const i of [40,133,400]){const t=3*i/400;near(P[i],.1*(1-Math.exp(-s*t)*(Math.cos(w*t)+s/w*Math.sin(w*t))),1e-6)}}
+});
+test('Moving pole, weak process and damper match small steps in time',()=>{
+ const n=x=>Number(x.replace('−','-').split(' ')[0]);
+ {let y=1;for(let i=0;i<1e5;i++)y+=1*y*1e-5;assert.ok(Math.abs(n(rows('C09-03',1)['After 1 s'])-y)<.006)}assert.equal(rows('C09-03',-4)['Time constant'],'0.25 s');
+ for(const L of [1,7,30]){const run=G=>{let y=0;for(let i=0;i<20000;i++)y+=.001*(G*(100-y)-y);return y},r=rows('C09-04',L);assert.ok(Math.abs(n(r['Output, new process'])-run(L))<.06);assert.ok(Math.abs(n(r['Output, half as strong'])-run(L/2))<.06)}
+ for(const d of [.1,.5,1,1.6]){let x=0,v=0,top=0,last=0;const h=1e-4;for(let i=0;i<4e5;i++){v+=h*(4*(1-x)-4*d*v);x+=h*v;top=Math.max(top,x);if(Math.abs(x-1)>.02)last=i*h}const r=rows('C09-05',d);assert.ok(Math.abs(n(r['Overshoot'])-100*(top-1)*(top>1))<.6);assert.ok(Math.abs(n(r['Stays within 2% after'])-last)<.07,`${d} ${last}`)}
+});
+test('response figures: poles, second-order steps and block diagrams agree with direct steps',()=>{
+ const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`);
+ // (s + 1)² + 4 times s + 3, final value 1: three first-order equations with small steps.
+ {const q=planePlan({p:'-1 2 / -3'}),k=15;let a=0,b=0,c=0;const h=1e-5;for(let i=0;i<1.5/h;i++){const d=k-(5*c+11*b+15*a);a+=h*b;b+=h*c;c+=h*d}near(q.y(1.5),a,1e-4);near(q.y(40),1,1e-6);assert.ok(q.calm)}
+ {const q=planePlan({p:'-1 / -1'});near(q.y(2),1-3*Math.exp(-2),1e-3)}
+ {const q=planePlan({p:'-2',z:'1'});near(q.y(0),-2,1e-9);near(q.y(30),1,1e-9);assert.ok(!planePlan({p:'0.3 3'}).calm)}
+ for(const [wn,d] of [[10,.2],[2,.7],[4,1.5],[3,1]]){const p=secondPlan({wn,d,K:3});let x=0,v=0,top=0;const h=1e-5;for(let i=0;i<p.T/h;i++){v+=h*(wn*wn*(3-x)-2*d*wn*v);x+=h*v;top=Math.max(top,x)}near(p.y(p.T),x,1e-3);if(d<1){near(3*(1+p.over),top,1e-3);near(p.y(p.peak),top,1e-3)}}
+ {const p=reducePlan({kind:'inner',a:2,b:10,c:3,h:.4,k:1});let y=0,z=0;for(let i=0;i<40000;i++){z+=.001*(10*(2*(1-y)-.4*z)-z);y+=.0005*(3*z-y)}near(p.all,y,1e-4);near(p.inner,2)}
+ {let y=0;for(let i=0;i<40000;i++)y+=.001*(2*(4*(1-y)+.5)-y);near(reducePlan({kind:'feed',c:4,b:2,f:.5}).all,y,1e-6)}near(reducePlan({kind:'par',a:3,b:5}).all,8);
 });

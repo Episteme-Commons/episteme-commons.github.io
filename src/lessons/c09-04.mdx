@@ -1,0 +1,69 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### A picture that you can calculate with
+
+A real machine has many parts. A **block diagram** shows each part as a box and each signal as an arrow. The nice thing: you can calculate with the picture.
+
+**In a row: multiply.**
+
+<Ask id="C09-04.q01" />
+
+**Side by side: add.**
+
+<Ask id="C09-04.q02" />
+
+<Diagram draw="reduce" args={{kind:'par',a:'A',b:'B'}} caption="The same signal goes into A and B. The outputs are added: A + B." />
+
+Two signs you must know:
+
+- A **circle** adds or takes away signals.
+- A **dot** lets you read the same signal twice. It is information, not water, so nothing gets less.
+
+### The loop
+
+One formula is worth learning by heart:
+
+<Math tex={String.raw`\frac{y}{r}=\frac{\text{forward}}{1+\text{once around}}=\frac{G}{1+G\,H}`} display={true}/>
+
+This holds for a minus sign in the way back.
+
+<Ask id="C09-04.q03" />
+
+Why? The output is y = G·(r − H·y). Bring all y to one side: y·(1 + G·H) = G·r.
+
+<Ask id="C09-04.q04" />
+
+<Explore id="C09-04" />
+
+### A loop inside a loop
+
+<Diagram draw="reduce" args={{kind:'inner',a:'A',b:'B',c:'C',h:'H',k:'K'}} caption="The small loop with B and H is inside. The large loop goes through K." />
+
+<Ask id="C09-04.q05" />
+
+Then go on: one box for the small loop, one box for the row, one box for the large loop.
+
+### Two inputs
+
+A loop often has two inputs: the goal and a disturbance. Look at one at a time and set the other one to zero. At the end, add both results. This is **superposition**. It works because the boxes are linear.
+
+### Worked engineering example
+
+A drive has a small loop for the current and a large loop for the speed.
+
+- The amplifier has the gain 20, and the way back in the small loop has 0.45.
+- Before it stands a speed controller with 3, after it a motor with 2.
+- The speed goes back with the factor 1.
+
+1. **Small loop:** 20/(1 + 20 × 0.45) = 20/10 = **2**.
+2. **Row:** 3 × 2 × 2 = **12**.
+3. **Large loop:** 12/(1 + 12) = **0.92**.
+4. The goal is 500 rpm, so the speed is 461 rpm. 39 rpm are missing.
+5. **The amplifier gets old** and has only 10. Small loop: 10/5.5 = 1.82. Row: 10.9. Large loop: 0.916. The speed is 458 rpm.
+
+The amplifier lost one half, and the speed lost less than 1%. That is what loops are for.
+
+For more, read [the lecture on block diagrams](https://faculty.washington.edu/chx/teaching/fbintro/lec02-block-diagram-simplification/) by Xu Chen, University of Washington.

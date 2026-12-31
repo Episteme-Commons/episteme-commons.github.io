@@ -1,0 +1,66 @@
+---
+minutes: 60
+goals:
+  - Solve an equation with start values in the s form.
+  - Handle ramps, delays and double poles.
+  - Know when the rule for the final value fails.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The full way, once
+
+1. Transform the equation, with start values.
+2. Solve for Y.
+3. Split it into parts.
+4. Go back with the table.
+
+**Example 1.** G = 10/((s + 2)(s + 5)), step of 1:
+
+<Math tex={String.raw`Y=\frac{10}{s(s+2)(s+5)}=\frac1s-\frac{5/3}{s+2}+\frac{2/3}{s+5}`} display={true}/>
+
+So y = 1 − 1.667e<sup>−2t</sup> + 0.667e<sup>−5t</sup>. Two quick checks: y(0) = 1 − 1.667 + 0.667 = 0. The slope at the start is 3.333 − 3.333 = 0.
+
+<Ask id="C09-03.q46" />
+
+### A double pole
+
+Two equal poles give a factor t:
+
+<Math tex={String.raw`\frac{1}{(s+a)^2}\;\to\;t\,e^{-at}`} display={true}/>
+
+For the split, you need one part for each power:
+
+<Math tex={String.raw`\frac{4}{s(s+2)^2}=\frac1s-\frac1{s+2}-\frac2{(s+2)^2}`} display={true}/>
+
+So y = 1 − (1 + 2t)e<sup>−2t</sup>. This is the quickest answer without a swing.
+
+### The trap in many exams
+
+The rule for the final value gives a number for **every** fraction. It is only true if the signal comes to rest.
+
+<Ask id="C09-03.q47" />
+
+- Pole on the right side: no final value.
+- Pair on the edge, such as 1/(s² + 4): it swings for ever. No final value.
+- One pole at zero in sY: the signal is a ramp.
+
+### Ramp at the input
+
+A ramp r = v·t goes into 1/(τs + 1). After a long time, the output runs in parallel and is **v·τ** too low.
+
+<Diagram draw="plot" args={{f:'0.5*x / 0.5*x-5*(1-exp(0-x/10))',names:'oven / thermometer',xmax:'50',ymax:'25',xl:'t in s',yl:'rise in °C'}} caption="The oven rises by 0.5 °C each second. A thermometer with 10 s shows 5 °C too little." />
+
+### Delay or lag?
+
+| | Pure delay | Lag |
+| --- | --- | --- |
+| Transfer function | e<sup>−sT</sup> | 1/(Ts + 1) |
+| Example | pipe, conveyor belt | tank, thermometer |
+| Shape | stays the same | gets soft |
+| First sign | after T | at once |
+
+A delay has no poles. That is why it can't be split into parts. For slow signals, you can use e<sup>−sT</sup> ≈ (1 − sT/2)/(1 + sT/2).
+
+**Example 2.** From a test: a step of 5 V gives 60 rad/s in the end, and 63% are done after 0.25 s. K = 12, τ = 0.25 s. So G = 12/(0.25s + 1) = **48/(s + 4)**.

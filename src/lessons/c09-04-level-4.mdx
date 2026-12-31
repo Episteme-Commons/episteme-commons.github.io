@@ -1,0 +1,66 @@
+---
+minutes: 60
+goals:
+  - Explain the limits of feedback with S and T.
+  - Choose between feedback, feedforward, cascade and model.
+  - Answer interview questions about loops.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### One equation with a long shadow
+
+<Math tex={String.raw`S=\frac1{1+L},\qquad T=\frac L{1+L},\qquad S+T=1`} display={true}/>
+
+- S: which part of a disturbance is left.
+- T: which part of the goal arrives, and also **which part of the sensor noise**.
+
+You can't make both small at the same speed of change. So each controller is a choice: at which speeds do you trust the sensor?
+
+<Diagram draw="plot" args={{f:'x/sqrt(x*x+9) / 3/sqrt(x*x+9)',names:'S: disturbance / T: goal and noise',xmax:'20',ymax:'1.15',xl:'ω in rad/s',yl:'part'}} caption="L = 3/s. Slow troubles are removed, and quick noise is ignored. Both curves cross near 3 rad/s." />
+
+<Ask id="C09-04.q57" />
+
+### Four ways to get better
+
+| Idea | What it does | What it needs |
+| --- | --- | --- |
+| more gain | smaller error | no delay, little noise |
+| feedforward | acts before the error comes | a good model |
+| cascade | repairs trouble early, inside | a second sensor, a quick inner loop |
+| two controllers in one | treats goal and disturbance in different ways | care in tuning |
+
+**Feedforward and feedback multiply their errors.** With a model that is right to 10% and a loop gain of 9, the error is 10% × 1/10 = **1%**.
+
+<Ask id="C09-04.q58" />
+
+### Choose the answer first
+
+You want y/r = T. Then the controller follows from it:
+
+<Math tex={String.raw`C=\frac{T}{P\,(1-T)}`} display={true}/>
+
+**Example 1.** P = 2/(5s + 1), and T shall be 1/(λs + 1). Then C = (5s + 1)/(2λs). This is a **PI controller**: gain 5/(2λ), and integral time 5 s. The only free number is λ, the wanted speed.
+
+The formula divides by P. So P may have no zeros on the right side, and a delay must stay in T.
+
+### Two loops that disturb each other
+
+With two outputs, one loop changes the gain that the other one sees. The **relative gain** is this change:
+
+<Math tex={String.raw`\lambda=\frac{1}{1-\frac{g_{12}\,g_{21}}{g_{11}\,g_{22}}}`} display={true}/>
+
+- λ near 1: good, tune both alone.
+- λ much larger than 1: both loops fight.
+- λ below 0: pair the other way round.
+
+### Interview questions
+
+Answer aloud first.
+
+1. *Why not make the loop gain endless?* Delays, noise and limits of the actuator.
+2. *Why a cascade?* Trouble in the inner part is repaired before the outer output feels it.
+3. *What can feedback never repair?* A wrong sensor.
+4. *What does feedforward need?* A measured disturbance and a model.
+5. *Your actuator is at its limit. What is your loop now?* Open. The formulas no longer hold.

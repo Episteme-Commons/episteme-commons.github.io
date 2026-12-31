@@ -1,0 +1,59 @@
+---
+minutes: 60
+goals:
+  - Say why the transform works at all.
+  - Know hidden poles, zeros on the right side and models at a working point.
+  - Answer interview questions about transfer functions.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Why e<sup>st</sup>?
+
+Put e<sup>st</sup> into any linear system with fixed numbers. Out comes the same e<sup>st</sup>, only with another size. And this size is G(s).
+
+So e<sup>st</sup> is for such a system what a pure tone is for a room. The transform splits each signal into these tones. Each one is treated alone, and all are added at the end.
+
+<Ask id="C09-03.q59" />
+
+The **poles** are special: for them, a signal can live without any input. They are the system's own movements.
+
+### What a fraction can hide
+
+A transfer function shows only what you can move from the input **and** see at the output.
+
+- **Pole and zero cancel on the left side:** harmless, but it can leave a slow tail.
+- **They cancel on the right side:** inside, something grows. The output looks fine until something breaks.
+
+<Diagram draw="plot" args={{f:'1-0.09*exp(0-x) / 1-exp(0-x)',names:'zero close to the pole / no zero',xmax:'6',ymax:'1.15',xl:'t in s',yl:'output'}} caption="Same pole at −1. A zero at −1.1 makes its part small. But the last 9% still need a long time." />
+
+### Zeros on the right side
+
+Such a system first goes the wrong way.
+
+<Ask id="C09-03.q60" />
+
+**Example 1.** A boiler gets more cold water. The bubbles fall together, and the level sinks at first. Later it rises. A quick controller sees the level sink and adds even more water. So there is a hard limit for the speed: the loop must be slower than the zero.
+
+### Each model has its place
+
+A real valve, a real drag and a real pendulum are not linear. You take the slope at the working point:
+
+<Math tex={String.raw`\Delta q=\left.\frac{dq}{dh}\right|_{h_0}\Delta h`} display={true}/>
+
+**Example 2.** A tank with 2 m² and q = 4√h. At 16 m, the slope is 4/(2 × 4) = 0.5. So τ = 2/0.5 = 4 min. At 1 m, the slope is 2, and τ = 1 min. One tank, two transfer functions.
+
+### What can be built
+
+A fraction with more zeros than poles would answer a jump with an endless peak. No machine does that. So a real controller with a "D" part always has a filter pole, too.
+
+### Interview questions
+
+Answer aloud first.
+
+1. *What is a transfer function, in one sentence?* The factor by which a linear system changes the signal e<sup>st</sup>.
+2. *When can't you use one?* With limits, bent curves over a large range, or numbers that change with time.
+3. *What do you see first in G(s)?* The gain at s = 0, the poles nearest to the edge, and zeros on the right side.
+4. *Why does a delay make trouble?* It has no poles to cancel, and the push always comes too late.
+5. *You cancel an unstable pole. What does your boss see?* A nice curve on the screen, and later a broken machine.

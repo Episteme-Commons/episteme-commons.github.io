@@ -21158,6 +21158,552 @@
           "edge.712"
         ]
       }
+    },
+    {
+      "id": "C09-03",
+      "title": "Laplace transforms and transfer functions",
+      "prerequisites": [
+        "C09-02",
+        "M03-09"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 235,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "transfer.laplace",
+        "transfer.function",
+        "transfer.pole",
+        "transfer.zero"
+      ],
+      "revisited_concepts": [
+        "model.linearity",
+        "model.time-constant",
+        "ode.characteristic"
+      ],
+      "source_ids": [
+        "zywno-laplace",
+        "kansas-modeling",
+        "calc3-second-order",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "C09-03.idea",
+          "action": "Say what the s form does with a change over time.",
+          "level": "explain",
+          "evidence_task": "Turn one balance into the s form.",
+          "concept_ids": [
+            "transfer.laplace"
+          ]
+        },
+        {
+          "id": "C09-03.transfer",
+          "action": "Read gain and time constant from a transfer function.",
+          "level": "apply",
+          "evidence_task": "Find gain, time constant and final value of one motor.",
+          "concept_ids": [
+            "transfer.function"
+          ]
+        },
+        {
+          "id": "C09-03.poles",
+          "action": "Say from the poles how a system behaves.",
+          "level": "apply",
+          "evidence_task": "Sort four systems by their poles.",
+          "concept_ids": [
+            "transfer.pole",
+            "transfer.zero"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Introduction to Control Systems (Zywno), §1.4; original examples and exercises; see docs/CONTROL_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How can one fraction tell you what a motor will do?",
+        "explanation_ref": "src/lessons/c09-03.mdx",
+        "visual_model": "Interactive answer of a system whose pole moves.",
+        "equations_and_assumptions": "Change over time → multiply by s. K/(τs + 1). A pole p gives e^(pt).",
+        "worked_example": "40/(0.5s + 2): gain 20, time constant 0.25 s, pole −4.",
+        "exercises": [
+          {
+            "id": "c09-03.exercise.1",
+            "prompt": "A room follows 200 × (change of T) = 5·u − T, with the heater signal u. Write the transfer function T/u. Find the gain and the time constant.",
+            "hints": [
+              "Change of T becomes s·T.",
+              "Bring all T to one side."
+            ],
+            "solution": "200·s·T + T = 5·u, so T/u = 5/(200s + 1). Gain 5, time constant 200 s. Mastery: the step with s, the fraction, and both numbers.",
+            "outcome_ids": [
+              "C09-03.idea"
+            ]
+          },
+          {
+            "id": "c09-03.exercise.2",
+            "prompt": "A pump has the transfer function 30/(2s + 5). Find the gain, the time constant and the final value for a step of 4.",
+            "hints": [
+              "Divide by 5.",
+              "Put s = 0 for the final value."
+            ],
+            "solution": "6/(0.4s + 1): gain 6, time constant 0.4 s, final value 24. Mastery: three numbers and the check with s = 0.",
+            "outcome_ids": [
+              "C09-03.transfer"
+            ]
+          },
+          {
+            "id": "c09-03.exercise.3",
+            "prompt": "Four systems have the poles −0.1; −5; +2; and −1 ± 8j. Say for each one: calm or not, fast or slow, swinging or not.",
+            "hints": [
+              "Look at the sign first.",
+              "Then look for j."
+            ],
+            "solution": "−0.1: calm, slow. −5: calm, fast. +2: grows without end. −1 ± 8j: swings quickly and dies out with 1 s. Mastery: four right answers with a reason from e^(pt).",
+            "outcome_ids": [
+              "C09-03.poles"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "c09-03.recall.1",
+            "prompt": "What does a factor s stand for?",
+            "answer": "One change over time.",
+            "outcome_ids": [
+              "C09-03.idea"
+            ]
+          },
+          {
+            "id": "c09-03.recall.2",
+            "prompt": "What does a factor 1/s stand for?",
+            "answer": "Adding up over time.",
+            "outcome_ids": [
+              "C09-03.idea"
+            ]
+          },
+          {
+            "id": "c09-03.recall.3",
+            "prompt": "How do you find the gain at rest?",
+            "answer": "Put s = 0.",
+            "outcome_ids": [
+              "C09-03.transfer"
+            ]
+          },
+          {
+            "id": "c09-03.recall.4",
+            "prompt": "Where do you find the poles?",
+            "answer": "Set the lower part of the fraction to zero.",
+            "outcome_ids": [
+              "C09-03.poles"
+            ]
+          },
+          {
+            "id": "c09-03.recall.5",
+            "prompt": "What does a pole on the right side do?",
+            "answer": "Its part grows without end.",
+            "outcome_ids": [
+              "C09-03.poles"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain why the poles tell more about a system than its gain. Mastery: e^(pt), left and right side, the pair with ±j, and the slowest pole.",
+        "limitations": "Linear systems with fixed numbers and one input.",
+        "connection_ids": [
+          "edge.713",
+          "edge.714",
+          "edge.715",
+          "edge.716",
+          "edge.717",
+          "edge.718",
+          "edge.719",
+          "edge.720",
+          "edge.724"
+        ]
+      }
+    },
+    {
+      "id": "C09-04",
+      "title": "Block diagrams and feedback interconnections",
+      "prerequisites": [
+        "C09-03"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 230,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "blocks.series-parallel",
+        "blocks.closed-loop",
+        "blocks.loop-gain",
+        "blocks.superposition"
+      ],
+      "revisited_concepts": [
+        "transfer.function",
+        "control.feedback",
+        "control.disturbance"
+      ],
+      "source_ids": [
+        "chen-blocks",
+        "zywno-laplace",
+        "astrom-murray",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "C09-04.rules",
+          "action": "Combine boxes in a row and side by side.",
+          "level": "apply",
+          "evidence_task": "Turn one picture with three boxes into one box.",
+          "concept_ids": [
+            "blocks.series-parallel"
+          ]
+        },
+        {
+          "id": "C09-04.loop",
+          "action": "Use the formula of the closed loop.",
+          "level": "apply",
+          "evidence_task": "Find output, error and loop gain of one loop.",
+          "concept_ids": [
+            "blocks.closed-loop",
+            "blocks.loop-gain"
+          ]
+        },
+        {
+          "id": "C09-04.reduce",
+          "action": "Make a picture with two loops or two inputs simpler.",
+          "level": "apply",
+          "evidence_task": "Reduce one drive with two loops.",
+          "concept_ids": [
+            "blocks.superposition"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "ME 545, Lecture 2, Block Diagram Simplification; Control Systems (Kansas), §4.3; original examples and exercises; see docs/CONTROL_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How do you calculate a machine with two loops inside each other?",
+        "explanation_ref": "src/lessons/c09-04.mdx",
+        "visual_model": "Interactive loop whose process loses half of its strength.",
+        "equations_and_assumptions": "Row: multiply. Side by side: add. Loop: G/(1 + G·H).",
+        "worked_example": "Small loop 20/(1 + 9) = 2, row 3 × 2 × 2 = 12, large loop 12/13.",
+        "exercises": [
+          {
+            "id": "c09-04.exercise.1",
+            "prompt": "Two boxes with 4 and 6 are side by side and added. Behind them stands a box with 0.5. Find the single box. What comes out for the input 8?",
+            "hints": [
+              "Add first.",
+              "Then multiply."
+            ],
+            "solution": "(4 + 6) × 0.5 = 5. Output 40. Mastery: the order of the two steps and the result.",
+            "outcome_ids": [
+              "C09-04.rules"
+            ]
+          },
+          {
+            "id": "c09-04.exercise.2",
+            "prompt": "A loop has G = 24 and H = 1. The goal is 100. Find the output, the error and the loop gain. What changes with H = 0.5?",
+            "hints": [
+              "24/25.",
+              "With H = 0.5 the loop gain is 12."
+            ],
+            "solution": "Output 96, error 4, loop gain 24. With H = 0.5: 24/13 × 100 = 184.6. The loop makes the reading equal to the goal: 0.5 × 184.6 = 92.3. Mastery: all numbers and the reason for the large output.",
+            "outcome_ids": [
+              "C09-04.loop"
+            ]
+          },
+          {
+            "id": "c09-04.exercise.3",
+            "prompt": "A small loop has the box 9 and the way back 1. Before it stands a controller with 10, and the outer way back is 1. Find y/r. What does a disturbance of 2 at the output do?",
+            "hints": [
+              "Small loop: 0.9.",
+              "Row: 9."
+            ],
+            "solution": "9/(1 + 9) = 0.9. A disturbance at the output is divided by 1 + 9: 0.2. Mastery: both loops in the right order, and one input at a time.",
+            "outcome_ids": [
+              "C09-04.reduce"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "c09-04.recall.1",
+            "prompt": "How do you combine boxes in a row?",
+            "answer": "Multiply them.",
+            "outcome_ids": [
+              "C09-04.rules"
+            ]
+          },
+          {
+            "id": "c09-04.recall.2",
+            "prompt": "What does a dot in a line do with the signal?",
+            "answer": "Both lines carry the full signal.",
+            "outcome_ids": [
+              "C09-04.rules"
+            ]
+          },
+          {
+            "id": "c09-04.recall.3",
+            "prompt": "What is the formula of the closed loop?",
+            "answer": "Forward gain divided by one plus the loop gain.",
+            "outcome_ids": [
+              "C09-04.loop"
+            ]
+          },
+          {
+            "id": "c09-04.recall.4",
+            "prompt": "With which loop do you begin?",
+            "answer": "With the innermost one.",
+            "outcome_ids": [
+              "C09-04.reduce"
+            ]
+          },
+          {
+            "id": "c09-04.recall.5",
+            "prompt": "How do you deal with two inputs?",
+            "answer": "One at a time, then add.",
+            "outcome_ids": [
+              "C09-04.reduce"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, derive y/r = G/(1 + G·H) aloud from the picture. Mastery: the error, one trip around the loop, and the step in which y is collected.",
+        "limitations": "Linear boxes that do not load each other.",
+        "connection_ids": [
+          "edge.720",
+          "edge.721",
+          "edge.722",
+          "edge.723"
+        ]
+      }
+    },
+    {
+      "id": "C09-05",
+      "title": "First- and second-order response",
+      "prerequisites": [
+        "C09-03",
+        "M03-09"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 235,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "response.first-order",
+        "response.second-order",
+        "response.damping-ratio",
+        "response.specifications"
+      ],
+      "revisited_concepts": [
+        "transfer.pole",
+        "model.time-constant",
+        "ode.damping-cases"
+      ],
+      "source_ids": [
+        "kansas-response",
+        "zywno-laplace",
+        "kansas-modeling",
+        "calc3-second-order",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "C09-05.first",
+          "action": "Find final value and speed of a first-order system.",
+          "level": "apply",
+          "evidence_task": "Predict one thermometer over time.",
+          "concept_ids": [
+            "response.first-order"
+          ]
+        },
+        {
+          "id": "C09-05.second",
+          "action": "Say when a system swings and what damping does.",
+          "level": "explain",
+          "evidence_task": "Compare three dampers of one door.",
+          "concept_ids": [
+            "response.second-order",
+            "response.damping-ratio"
+          ]
+        },
+        {
+          "id": "C09-05.read",
+          "action": "Read overshoot, rise time, settling time and error from a curve.",
+          "level": "apply",
+          "evidence_task": "Read all four from one measured curve.",
+          "concept_ids": [
+            "response.specifications"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Control Systems (University of Kansas), chapter 4; original examples and exercises; see docs/CONTROL_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "Why does one door close softly while another one bangs?",
+        "explanation_ref": "src/lessons/c09-05.mdx",
+        "visual_model": "Interactive step answer with a changing damping ratio.",
+        "equations_and_assumptions": "First order: K(1 − e^(−t/τ)). Damping ratio ζ: below 1 it swings.",
+        "worked_example": "Arm: 40 mm goal, 50 mm peak: 25% overshoot.",
+        "exercises": [
+          {
+            "id": "c09-05.exercise.1",
+            "prompt": "A thermometer with the time constant 6 s goes from 20 °C into water of 80 °C. What does it show after 6 s and after 18 s?",
+            "hints": [
+              "63% and 95%.",
+              "Of the change of 60 °C."
+            ],
+            "solution": "20 + 0.63 × 60 = 58 °C, and 20 + 0.95 × 60 = 77 °C. Mastery: the change, both percentages, and the start value.",
+            "outcome_ids": [
+              "C09-05.first"
+            ]
+          },
+          {
+            "id": "c09-05.exercise.2",
+            "prompt": "Three dampers give a door ζ = 0.1, 0.7 and 3. Describe each door. Which one do you buy for a hospital?",
+            "hints": [
+              "Below 1: swings.",
+              "Far above 1: slow."
+            ],
+            "solution": "0.1 swings many times. 0.7 closes quickly with a tiny overshoot. 3 creeps for a long time. For a hospital: about 0.7 to 1, quiet and still quick. Mastery: three shapes and a reason.",
+            "outcome_ids": [
+              "C09-05.second"
+            ]
+          },
+          {
+            "id": "c09-05.exercise.3",
+            "prompt": "A step response has the final value 8, the first peak 10 at 0.6 s, the next peak at 1.8 s. The goal was 8.5. Find the overshoot, the time of one swing and the error at rest.",
+            "hints": [
+              "Compare the peak with 8.",
+              "From peak to peak."
+            ],
+            "solution": "25%, 1.2 s, and 0.5. Mastery: percent of the final value, one full swing, and goal minus final value.",
+            "outcome_ids": [
+              "C09-05.read"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "c09-05.recall.1",
+            "prompt": "How much is done after one time constant?",
+            "answer": "63%.",
+            "outcome_ids": [
+              "C09-05.first"
+            ]
+          },
+          {
+            "id": "c09-05.recall.2",
+            "prompt": "What does a system need in order to swing?",
+            "answer": "A store for motion and something that pulls back.",
+            "outcome_ids": [
+              "C09-05.second"
+            ]
+          },
+          {
+            "id": "c09-05.recall.3",
+            "prompt": "Which ζ stands for the border between swinging and creeping?",
+            "answer": "ζ = 1.",
+            "outcome_ids": [
+              "C09-05.second"
+            ]
+          },
+          {
+            "id": "c09-05.recall.4",
+            "prompt": "What is the overshoot compared with?",
+            "answer": "With the final value.",
+            "outcome_ids": [
+              "C09-05.read"
+            ]
+          },
+          {
+            "id": "c09-05.recall.5",
+            "prompt": "What is the error at rest?",
+            "answer": "The goal minus the final value.",
+            "outcome_ids": [
+              "C09-05.read"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, describe a step response to somebody on the phone, so that they can draw it. Mastery: final value, peak, time of the peak, swing, and settling time.",
+        "limitations": "Answers to a step, start at rest.",
+        "connection_ids": [
+          "edge.724",
+          "edge.725",
+          "edge.726",
+          "edge.727",
+          "edge.728"
+        ]
+      }
     }
   ]
 }

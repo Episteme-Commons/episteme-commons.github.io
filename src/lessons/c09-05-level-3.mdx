@@ -1,0 +1,61 @@
+---
+minutes: 60
+goals:
+  - Choose a gain for a wanted damping.
+  - Combine steps, ramps and swings.
+  - Identify a model from a curve.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Design: gain against damping
+
+The process K/(s(s + a)) in a loop with H = 1 gives s² + as + K. So
+
+<Math tex={String.raw`\omega_n=\sqrt K,\qquad \zeta=\frac{a}{2\sqrt K}`} display={true}/>
+
+| K | ω<sub>n</sub> | ζ | Settling time |
+| --- | --- | --- | --- |
+| a²/4 | a/2 | 1 | about 12/a |
+| a²/2 | 0.71a | 0.71 | 8/a |
+| a² | a | 0.5 | 8/a |
+| 4a² | 2a | 0.25 | 8/a |
+
+Look at the last column. More gain does **not** make the loop settle earlier. The real part stays −a/2. You only get more swings.
+
+<Ask id="C09-05.q45" />
+
+### The same shape at another speed
+
+ζ decides the shape. ω<sub>n</sub> only squeezes the time axis.
+
+<Diagram draw="resp" args={{wn:'4',d:'0.5',show:'1'}} caption="ωn = 4 rad/s, ζ = 0.5: peak 16% at 0.91 s, settling time 2 s. For ωn = 8 rad/s, all times are half as long." />
+
+<Ask id="C09-05.q46" />
+
+### Follow a ramp
+
+For a steady motion v·t, the loop K/(s(s + a)) lags behind by
+
+<Math tex={String.raw`e=\frac{v}{K/a}=\frac{2\zeta}{\omega_n}\,v`} display={true}/>
+
+So a small error asks for a large K, and good damping asks for a small K. This conflict is the reason for better controllers.
+
+**Example 1.** a = 4, K = 16, v = 10 mm/s: e = 10 × 4/16 = **2.5 mm**, with ζ = 0.5.
+
+### Swings and pulses
+
+- **Swing at the input:** a first-order system lets the part 1/√(1 + ω²τ²) pass.
+- **Pulse:** a step up and, later, a step down. Add both answers.
+- **Many peaks:** ζ = δ/√(4π² + δ²), with δ = ln(x₁/x₂) for one full swing.
+
+### Which poles count?
+
+A pole that lies more than 5 to 10 times further left than the others is gone before you see it. Leave it out, but keep the gain at rest.
+
+**Example 2.** 200/((s² + 2s + 10)(s + 20)). Gain at rest: 200/200 = 1. The simple model is **10/(s² + 2s + 10)**, not 200/(s² + 2s + 10).
+
+### Zeros change the start
+
+(2s + 1)/(s + 1) jumps to 2 and falls to 1. So "first order never overshoots" is only right **without a zero**.
