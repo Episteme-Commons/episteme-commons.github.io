@@ -1,0 +1,56 @@
+---
+minutes: 60
+goals:
+  - Know what a linear test can and can not promise.
+  - Check a loop for wrong numbers.
+  - Answer interview questions about stability.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What you have really shown
+
+All poles on the left side, at one working point. This means: **small** pushes die out. It says nothing about
+
+- large pushes,
+- other working points,
+- limits of the actuator,
+- numbers that change with time.
+
+<Ask id="C09-06.q56" />
+
+<Diagram draw="plot" args={{f:'-x+x^3.0/9',names:'change of x',xmin:'-4',xmax:'4',ymin:'-5',ymax:'5',xl:'x',yl:'change of x'}} caption="Change of x = −x + x³/9. Near zero, it always goes back. Beyond ±3, it runs away. The linear model sees only the slope at zero." />
+
+### An argument with energy
+
+For a pendulum with friction, the energy is never below zero and always falls while it moves. So it must come to rest. You need no solution.
+
+**Lyapunov** made a general method of this: find any function that is positive away from the goal and always falls. Then the goal is stable. The hard part is to find it.
+
+### Limit cycles
+
+Chatter, squeaking brakes and a relay in a heater all swing with a **fixed size**. From below, the swing grows. From above, it shrinks. No linear system does this. Its cause is always a bend: a limit, play, or friction.
+
+### Wrong numbers
+
+No model is exact. So test the worst mix.
+
+**Example 1.** s³ + 5s² + 6s + 12 with 20% on each number. Worst: 4 × 4.8 = 19.2 against 14.4. Still stable, with a reserve of 1.33. Without errors, it was 30/12 = 2.5.
+
+<Ask id="C09-06.q57" />
+
+### When the computer lies
+
+- **Roots of long equations** are very sensitive. For (s + 1)¹² + 10⁻¹², the roots move by 0.1. Work with the matrix of the system.
+- **Steps that are too large** make a calm system swing up on the screen. For x′ = −a·x and the simplest method, h must stay below 2/a.
+
+### Interview questions
+
+Answer aloud first.
+
+1. *What does stable mean?* After a small push, the system comes back to rest.
+2. *All numbers of the equation are positive. Is it stable?* For s² yes. From s³ on, you need the Routh test.
+3. *Can feedback make a stable process unstable?* Yes, with too much gain or delay.
+4. *Can too little gain be the problem?* Yes, for a process that runs away by itself.
+5. *Your loop is stable in the model but swings in the plant. Where do you look?* Delay, a larger process gain, a sticking valve, a limit.

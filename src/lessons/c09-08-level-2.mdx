@@ -1,0 +1,60 @@
+---
+minutes: 60
+goals:
+  - Calculate the signals of P, I and D.
+  - Tune a loop with simple rules.
+  - Set filter, limits and hand control.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three parts with numbers
+
+The usual form is
+
+<Math tex={String.raw`u=K_p\left(e+\frac1{T_i}\int e\,dt+T_d\,\frac{de}{dt}\right)`} display={true}/>
+
+- **T<sub>i</sub>**, the integral time: with a steady error, the I part is as large as the P part after T<sub>i</sub>.
+- **T<sub>d</sub>**, the derivative time: how far ahead the controller looks.
+
+**Example 1.** K<sub>p</sub> = 2, T<sub>i</sub> = 4 s, steady error 3. After 6 s: P = 6, I = 6 × 6/4 = 9. Together **15**.
+
+<Ask id="C09-08.q31" />
+
+As transfer functions: PI is K<sub>p</sub>(T<sub>i</sub>s + 1)/(T<sub>i</sub>s). It has a pole at zero and a zero at −1/T<sub>i</sub>.
+
+**Two forms.** Some makers use K<sub>p</sub>, K<sub>i</sub> and K<sub>d</sub>. Then K<sub>i</sub> = K<sub>p</sub>/T<sub>i</sub> and K<sub>d</sub> = K<sub>p</sub>·T<sub>d</sub>. Always check which one you have.
+
+### Tune by calculation
+
+For a process K/(τs + 1), take **T<sub>i</sub> = τ**. The zero of the controller cancels the slow pole. What is left is K<sub>p</sub>K/(τs), and the closed loop is a simple lag with the time constant T:
+
+<Math tex={String.raw`K_p=\frac{\tau}{K\,T}`} display={true}/>
+
+**Example 2.** K = 2, τ = 20 s, wanted T = 5 s: K<sub>p</sub> = 20/10 = **2**, T<sub>i</sub> = 20 s.
+
+<Diagram draw="pid" args={{K:'2',T1:'20',kp:'2',ti:'20',tmax:'40'}} caption="Example 2: no overshoot, and 63% of the way after 5 s. The actuator gets a kick at the start." />
+
+<Ask id="C09-08.q32" />
+
+### Tune by the border
+
+Ziegler and Nichols (1942): turn up P alone until the loop swings for ever. Note the gain K<sub>u</sub> and the time T<sub>u</sub> of one swing.
+
+| | K<sub>p</sub> | T<sub>i</sub> | T<sub>d</sub> |
+| --- | --- | --- | --- |
+| P | 0.5 K<sub>u</sub> | | |
+| PI | 0.45 K<sub>u</sub> | T<sub>u</sub>/1.2 | |
+| PID | 0.6 K<sub>u</sub> | T<sub>u</sub>/2 | T<sub>u</sub>/8 |
+
+Take this as a first guess. It swings too much for most tasks.
+
+### Things that the formula forgets
+
+- **Filter for D:** time constant T<sub>d</sub>/10 or so. Without it, noise shakes the actuator.
+- **D on the measured value:** a jump of the goal then gives no kick.
+- **Limits:** stop the I part while the actuator is at its end.
+- **Hand to automatic:** set the I part so that the signal does not jump.
+
+<Ask id="C09-08.q33" />

@@ -1,0 +1,64 @@
+---
+minutes: 65
+goals:
+  - Know which limits no controller can beat.
+  - Judge a loop by its distance from −1.
+  - Answer interview questions about frequency response.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three limits that you can't tune away
+
+1. **A delay T** turns the phase by ωT. So the crossover must stay below about 1/T.
+2. **A zero at +z** costs 2·atan(ω/z). So the crossover must stay below about z/2.
+3. **A pole at +p** needs a quick loop: the crossover must lie above about 2p.
+
+If a process has a fast bad pole *and* a long delay, no controller helps. Change the machine.
+
+<Ask id="C09-07.q56" />
+
+### The waterbed
+
+<Math tex={String.raw`\int_0^\infty\ln|S(j\omega)|\,d\omega=\pi\sum p_i`} display={true}/>
+
+S is the part of a disturbance that is left. p<sub>i</sub> are the bad poles of the open loop. The rule holds if the open loop has at least two more poles than zeros.
+
+So for a normal process, the area is zero. What you win at low frequencies, you lose at others. You can only choose **where**.
+
+<Ask id="C09-07.q57" />
+
+### Slope and phase belong together
+
+Without delay and without parts on the right side, a slope of −20 dB per factor of 10 belongs to −90°, and −40 dB to −180°. So a good loop crosses 0 dB with −20 dB and keeps this slope for some distance to both sides.
+
+### One number instead of two
+
+Both margins look at one point each. The curve can still pass close to −1 between them. So take the shortest distance from −1:
+
+<Math tex={String.raw`M_s=\max|S|=\frac{1}{\text{shortest distance}}`} display={true}/>
+
+| M<sub>s</sub> | Gain margin at least | Phase margin at least |
+| --- | --- | --- |
+| 1.4 | 3.5 | 42° |
+| 1.7 | 2.4 | 34° |
+| 2.0 | 2.0 | 29° |
+
+<Diagram draw="nyq" args={{k:'0.9',int:'1',D:'0.6',span:'2',show:'1'}} caption="0.9·e^(−0.6s)/s. The circle has the radius 1. The angle to the axis is the phase margin, about 59°." />
+
+### Measure it
+
+- Add a small sine from outside, wait, and compare. Do not use the normal signals of a closed loop alone: the feedback mixes cause and effect.
+- Do it with two sizes. If the result changes, the machine is not linear.
+- New frequencies at the output are a sign of play, friction or a limit.
+
+### Interview questions
+
+Answer aloud first.
+
+1. *What is a phase margin, in words?* The extra lateness that the loop can take at the frequency where the size is 1.
+2. *Why not trust the gain margin alone?* A delay changes the phase and not the size.
+3. *Why is a delay worse than a lag?* Its phase falls without end, and its size does not fall.
+4. *You need twice the speed. What do you check?* Phase at the new crossover, noise, and resonances above it.
+5. *Your loop rings at 40 Hz only on some days. Why?* The gain or a resonance has moved. Look at load and temperature.

@@ -1785,6 +1785,30 @@
       "locator": "Chapter 4: transient response, block diagrams, poles and steady-state values",
       "url": "https://opentext.ku.edu/controlsystems/chapter/transient-response-stability-and-steady-state-error",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "washington-routh",
+      "author": "University of Washington",
+      "title": "Introduction to feedback control, lecture notes",
+      "locator": "Lecture 10, Routh-Hurwitz stability: classes of stability, coefficient checks, table, gain range",
+      "url": "https://faculty.washington.edu/chx/teaching/fbintro/lec10-routh-hurwitz-stability/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "kansas-frequency",
+      "author": "S. Wilson and V. Jardon",
+      "title": "Control Systems, University of Kansas",
+      "locator": "Chapter 6: frequency response and Bode plots",
+      "url": "https://opentext.ku.edu/controlsystems/chapter/using-frequency-response-to-design-control-systems-bode-plots-nyquist-plots/",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "murray-pid",
+      "author": "K. J. Åström and R. M. Murray",
+      "title": "Feedback Systems, companion pages",
+      "locator": "Chapter 10, PID control: three terms, tuning, windup",
+      "url": "https://www.cds.caltech.edu/~murray/amwiki/PID_Control.html",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -6714,6 +6738,126 @@
       "definition": "Numbers that describe the shape of a step response.",
       "source_ids": [
         "kansas-response"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "stability.definition",
+      "title": "Stability",
+      "lesson_id": "C09-06",
+      "definition": "After a small push, the system comes back to rest.",
+      "source_ids": [
+        "washington-routh"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "stability.characteristic",
+      "title": "Characteristic equation of a loop",
+      "lesson_id": "C09-06",
+      "definition": "One plus the loop gain, set to zero; its solutions are the poles.",
+      "source_ids": [
+        "washington-routh"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "stability.routh",
+      "title": "Routh test",
+      "lesson_id": "C09-06",
+      "definition": "A table that counts the poles on the right side without finding them.",
+      "source_ids": [
+        "washington-routh"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "stability.gain-limit",
+      "title": "Limit of the gain",
+      "lesson_id": "C09-06",
+      "definition": "The gain at which poles of the loop reach the edge.",
+      "source_ids": [
+        "washington-routh"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "frequency.response",
+      "title": "Frequency response",
+      "lesson_id": "C09-07",
+      "definition": "Size and phase of the output for a sine swing at each frequency.",
+      "source_ids": [
+        "kansas-frequency"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "frequency.bode",
+      "title": "Bode plot",
+      "lesson_id": "C09-07",
+      "definition": "Size in decibels and phase in degrees over a log scale of the frequency.",
+      "source_ids": [
+        "kansas-frequency"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "frequency.gain-margin",
+      "title": "Gain margin",
+      "lesson_id": "C09-07",
+      "definition": "The factor by which the gain may grow until the loop swings for ever.",
+      "source_ids": [
+        "kansas-frequency"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "frequency.phase-margin",
+      "title": "Phase margin",
+      "lesson_id": "C09-07",
+      "definition": "The angle that is left to −180° at the frequency where the size is one.",
+      "source_ids": [
+        "kansas-frequency"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "pid.terms",
+      "title": "P, I and D",
+      "lesson_id": "C09-08",
+      "definition": "Three parts that look at the error now, in the past and soon.",
+      "source_ids": [
+        "murray-pid"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "pid.integral-action",
+      "title": "Integral action",
+      "lesson_id": "C09-08",
+      "definition": "The sum of the error, which removes the error at rest.",
+      "source_ids": [
+        "murray-pid"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "pid.tuning",
+      "title": "Tuning of a controller",
+      "lesson_id": "C09-08",
+      "definition": "Choosing the strength of the three parts for a process and a task.",
+      "source_ids": [
+        "murray-pid"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "pid.windup",
+      "title": "Windup",
+      "lesson_id": "C09-08",
+      "definition": "The sum of the error grows while the actuator is at its limit.",
+      "source_ids": [
+        "murray-pid"
       ],
       "scientific_status": "draft"
     }
@@ -14957,6 +15101,182 @@
       "conditions": "Damping ratio zero.",
       "source_ids": [
         "kansas-response"
+      ]
+    },
+    {
+      "id": "edge.729",
+      "from": "transfer.pole",
+      "to": "stability.definition",
+      "type": "prerequisite_for",
+      "reason": "All poles must lie on the left side.",
+      "conditions": "Linear system.",
+      "source_ids": [
+        "washington-routh"
+      ]
+    },
+    {
+      "id": "edge.730",
+      "from": "blocks.closed-loop",
+      "to": "stability.characteristic",
+      "type": "prerequisite_for",
+      "reason": "The lower part of the closed loop is set to zero.",
+      "conditions": "Linear loop.",
+      "source_ids": [
+        "washington-routh"
+      ]
+    },
+    {
+      "id": "edge.731",
+      "from": "ode.characteristic",
+      "to": "stability.characteristic",
+      "type": "relates_to",
+      "reason": "It is the same equation as for the differential equation of the loop.",
+      "conditions": "Fixed numbers.",
+      "source_ids": [
+        "washington-routh"
+      ]
+    },
+    {
+      "id": "edge.732",
+      "from": "stability.characteristic",
+      "to": "stability.routh",
+      "type": "prerequisite_for",
+      "reason": "The table is filled with the numbers of the characteristic equation.",
+      "conditions": "Real numbers, positive first number.",
+      "source_ids": [
+        "washington-routh"
+      ]
+    },
+    {
+      "id": "edge.733",
+      "from": "stability.routh",
+      "to": "stability.gain-limit",
+      "type": "prerequisite_for",
+      "reason": "The table with a letter K gives the largest gain.",
+      "conditions": "Loop with one gain.",
+      "source_ids": [
+        "washington-routh"
+      ]
+    },
+    {
+      "id": "edge.734",
+      "from": "blocks.loop-gain",
+      "to": "stability.gain-limit",
+      "type": "relates_to",
+      "reason": "More loop gain makes errors small, but it has a limit.",
+      "conditions": "Loop with lags or delay.",
+      "source_ids": [
+        "washington-routh"
+      ]
+    },
+    {
+      "id": "edge.735",
+      "from": "oscillation.resonance",
+      "to": "frequency.response",
+      "type": "relates_to",
+      "reason": "Resonance is a peak in the frequency response.",
+      "conditions": "Little damping.",
+      "source_ids": [
+        "kansas-frequency"
+      ]
+    },
+    {
+      "id": "edge.736",
+      "from": "transfer.function",
+      "to": "frequency.response",
+      "type": "prerequisite_for",
+      "reason": "Put s = jω into the transfer function.",
+      "conditions": "Stable linear system.",
+      "source_ids": [
+        "kansas-frequency"
+      ]
+    },
+    {
+      "id": "edge.737",
+      "from": "frequency.response",
+      "to": "frequency.bode",
+      "type": "prerequisite_for",
+      "reason": "The plot shows size and phase for all frequencies.",
+      "conditions": "Log scale.",
+      "source_ids": [
+        "kansas-frequency"
+      ]
+    },
+    {
+      "id": "edge.738",
+      "from": "frequency.bode",
+      "to": "frequency.gain-margin",
+      "type": "prerequisite_for",
+      "reason": "It is read where the phase is −180°.",
+      "conditions": "Open loop without poles on the right side.",
+      "source_ids": [
+        "kansas-frequency"
+      ]
+    },
+    {
+      "id": "edge.739",
+      "from": "frequency.bode",
+      "to": "frequency.phase-margin",
+      "type": "prerequisite_for",
+      "reason": "It is read where the size is one.",
+      "conditions": "Open loop without poles on the right side.",
+      "source_ids": [
+        "kansas-frequency"
+      ]
+    },
+    {
+      "id": "edge.740",
+      "from": "frequency.gain-margin",
+      "to": "frequency.phase-margin",
+      "type": "distinguishes_from",
+      "reason": "One is a factor for the gain, the other one an angle for more delay.",
+      "conditions": "Same loop.",
+      "source_ids": [
+        "kansas-frequency"
+      ]
+    },
+    {
+      "id": "edge.741",
+      "from": "response.damping-ratio",
+      "to": "frequency.phase-margin",
+      "type": "relates_to",
+      "reason": "Roughly, the damping ratio is the phase margin in degrees divided by 100.",
+      "conditions": "Second-order loop, up to about 70°.",
+      "source_ids": [
+        "kansas-frequency"
+      ]
+    },
+    {
+      "id": "edge.742",
+      "from": "control.error",
+      "to": "pid.terms",
+      "type": "prerequisite_for",
+      "reason": "All three parts are made from the error.",
+      "conditions": "Loop with feedback.",
+      "source_ids": [
+        "murray-pid"
+      ]
+    },
+    {
+      "id": "edge.743",
+      "from": "pid.terms",
+      "to": "pid.tuning",
+      "type": "prerequisite_for",
+      "reason": "Tuning sets the strength of each part.",
+      "conditions": "Known task.",
+      "source_ids": [
+        "murray-pid"
+      ]
+    },
+    {
+      "id": "edge.744",
+      "from": "pid.integral-action",
+      "to": "pid.windup",
+      "type": "prerequisite_for",
+      "reason": "Only a controller that adds up can collect too much.",
+      "conditions": "Actuator with a limit.",
+      "source_ids": [
+        "murray-pid"
       ]
     }
   ]

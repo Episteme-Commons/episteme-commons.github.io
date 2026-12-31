@@ -111,7 +111,10 @@ const figures=[
  ['c09-02','1','5','A wide tank is slow'],
  ['c09-03','-0.5','1','grows without end'],
  ['c09-04','1','30','you hardly notice it'],
- ['c09-05','0.1','2','it creeps']
+ ['c09-05','0.1','2','it creeps'],
+ ['c09-06','8','60','not stable'],
+ ['c09-07','0.2','10','hardly anything gets through'],
+ ['c09-08','0','2','shoots over the goal']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

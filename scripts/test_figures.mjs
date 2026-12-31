@@ -8,6 +8,7 @@ import {chartPlan,regionPlan,netPlan,tablePlan,blocksPlan,updownPlan} from '../s
 import {seamPlan,spotPlan,erodePlan,printPlan,sinePlan,roughPlan,wiresPlan,stockPlan,jobsPlan,linePlan,cashPlan} from '../src/lib/shop.mjs';
 import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/lib/parts.mjs';
 import {loopPlan as circuitPlan,tankPlan,onoffPlan,springPlan} from '../src/lib/ctrl.mjs';
+import {locusPlan,rootsOf,freqPlan,pidPlan} from '../src/lib/freq.mjs';
 import {planePlan,secondPlan,reducePlan} from '../src/lib/resp.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
 import {nozzlePlan} from '../src/lib/flow.mjs';
@@ -500,4 +501,25 @@ test('response figures: poles, second-order steps and block diagrams agree with 
  for(const [wn,d] of [[10,.2],[2,.7],[4,1.5],[3,1]]){const p=secondPlan({wn,d,K:3});let x=0,v=0,top=0;const h=1e-5;for(let i=0;i<p.T/h;i++){v+=h*(wn*wn*(3-x)-2*d*wn*v);x+=h*v;top=Math.max(top,x)}near(p.y(p.T),x,1e-3);if(d<1){near(3*(1+p.over),top,1e-3);near(p.y(p.peak),top,1e-3)}}
  {const p=reducePlan({kind:'inner',a:2,b:10,c:3,h:.4,k:1});let y=0,z=0;for(let i=0;i<40000;i++){z+=.001*(10*(2*(1-y)-.4*z)-z);y+=.0005*(3*z-y)}near(p.all,y,1e-4);near(p.inner,2)}
  {let y=0;for(let i=0;i<40000;i++)y+=.001*(2*(4*(1-y)+.5)-y);near(reducePlan({kind:'feed',c:4,b:2,f:.5}).all,y,1e-6)}near(reducePlan({kind:'par',a:3,b:5}).all,8);
+});
+test('Growing gain, shaken lag and I part match other ways to calculate them',()=>{
+ const n=x=>Number(x.replace('−','-').replace('°','').split(' ')[0]);
+ assert.equal(rows('C09-06',12)['Reserve'],'4 times');assert.equal(rows('C09-06',52)['Reserve'],'none');
+ for(const w of [.3,1,4]){let y=0,top=0,late=0;const h=1e-4;for(let i=0;i<60/w/h;i++){const t=i*h;y+=h*(Math.sin(w*t)-y);if(t>50/w&&y>top){top=y;late=t}}const r=rows('C09-07',w);assert.ok(Math.abs(n(r['Size'])-top)<.006);const f=((late*w*180/Math.PI-90)%360+360)%360;assert.ok(Math.abs(n(r['Phase'])+f)<1.5,`${w} ${f}`)}
+ for(const g of [0,.5,1.5]){let a=0,y=0,s=0,top=0;const h=1e-3;for(let i=0;i<200000;i++){const e=1-y;s+=h*e;a+=h*(2*e+g*s-a)/5;y+=h*(a-y);top=Math.max(top,y)}const r=rows('C09-08',g);assert.ok(Math.abs(n(r['Error at rest'])-(1-y))<.006);if(g)assert.ok(Math.abs(n(r['Overshoot'])-100*Math.max(0,top-1))<.7)}
+});
+test('stability figures: gain limits, margins and PID loops agree with other ways to calculate them',()=>{
+ const near=(a,b,t=1e-3)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`);
+ // Routh: s³ + (a + b)s² + ab·s + K reaches the edge at K = ab(a + b).
+ for(const [a,b] of [[2,4],[1,7],[3,3]]){const q=locusPlan({p:`0 / -${a} / -${b}`,kmax:4*a*b*(a+b)/3});near(q.edge,a*b*(a+b));assert.ok(q.calm(.9*q.edge)&&!q.calm(1.1*q.edge))}
+ {const q=locusPlan({p:'1 / -4',kmax:20});near(q.edge,4);assert.ok(q.start&&q.calm(6))}
+ for(const r of rootsOf([1,6,11,6]))near((r[0]+1)*(r[0]+2)*(r[0]+3),0,1e-6);near(rootsOf([1,2,5])[0][0],-1,1e-9);
+ {const p=freqPlan({k:4,t:'1 / 1 / 1'});near(p.wp,Math.sqrt(3));near(p.gm,2);near(p.mag(p.wc),1);near(p.pm,180-3*Math.atan(Math.sqrt(4**(2/3)-1))*180/Math.PI)}
+ {const p=freqPlan({k:5,int:1,D:.1});near(p.wc,5);near(p.pm,90-.5*180/Math.PI);near(p.wp,5*Math.PI);near(p.gm,Math.PI)}
+ {const p=freqPlan({k:1,wn:5,d:.1});near(p.mag(5),5);near(p.phase(5),-90);assert.ok(p.phase(500)<-179)}
+ near(pidPlan({K:2,T1:5,T2:1,kp:2,tmax:60}).end,.8);near(pidPlan({K:1,T1:5,T2:1,kp:2,ti:5,tmax:120}).end,1);
+ // Pole and zero cancel for ti = T1: y = 1 − e^(−kp·K·t/T1).
+ {const p=pidPlan({K:1,T1:5,kp:4,ti:5,tmax:10});near(p.Y[150],1-Math.exp(-4),.004)}
+ {const o={K:1,T1:10,kp:10,ti:3,umax:1.5,umin:0,tmax:40},a=pidPlan(o),b=pidPlan({...o,aw:1});assert.ok(a.over>.2&&b.over<.05&&Math.max(...a.U)<=1.5)}
+ near(pidPlan({K:1,T1:0,kp:2,D:.1,tmax:20}).end,1);
 });

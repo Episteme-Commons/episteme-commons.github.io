@@ -1,0 +1,68 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Three helpers
+
+More than nine of ten controllers in factories are of this kind: PID. It has three helpers. Each one looks at the error in its own way.
+
+Think of driving a car in the middle of a lane.
+
+<Ask id="C09-08.q01" />
+
+**P looks at now.** It is quick and simple. But alone, it often leaves an error. To hold a car against the wind, the wheel must be turned. P turns it only if there is an error.
+
+<Ask id="C09-08.q02" />
+
+**I looks at the past.** It adds up the error over time. It stops only when the error is zero. Then it holds the wheel just where it is needed.
+
+<Ask id="C09-08.q03" />
+
+**D looks ahead.** It sees how quickly the error changes and brakes in time.
+
+<Math tex={String.raw`u=\underbrace{K_p\,e}_{\text{now}}+\underbrace{K_i\int e\,dt}_{\text{past}}+\underbrace{K_d\,\frac{de}{dt}}_{\text{soon}}`} display={true}/>
+
+<Ask id="C09-08.q04" />
+
+### What each helper does to the loop
+
+| More of | Good | Bad |
+| --- | --- | --- |
+| P | quicker, smaller error | swings |
+| I | no error at rest | slow swings, windup |
+| D | calmer | trembles with noise |
+
+<Explore id="C09-08" />
+
+<Diagram draw="pid" args={{K:'1',T1:'5',T2:'1',kp:'2',tmax:'25'}} caption="P alone. The output stops at 0.67, although the goal is 1." />
+
+<Diagram draw="pid" args={{K:'1',T1:'5',T2:'1',kp:'2',ti:'5',tmax:'25'}} caption="P and I. The output reaches the goal, and the actuator stays at the needed value." />
+
+### How to tune by hand
+
+1. Take a small P. Make a small step of the goal and look.
+2. Make P larger until the answer is quick but still calm.
+3. Add I, a little at a time, until the error goes away in good time.
+4. Add D only if the loop swings and the sensor is quiet.
+
+Change one thing at a time. Write it down.
+
+### The trap: limits
+
+Each real actuator has an end. A heater can't give more than 100%.
+
+<Ask id="C09-08.q05" />
+
+<Diagram draw="pid" args={{K:'1',T1:'10',kp:'10',ti:'3',umax:'1.5',umin:'0',aw2:'1',tmax:'40'}} caption="Blue: the sum grows while the heater is at its limit, and the output shoots over. Orange: the sum stops at the limit." />
+
+### Worked engineering example
+
+A room needs 30% heating power to stay at 20 °C. The controller has P: 10% for each °C.
+
+1. **P alone:** 30% needs an error of 3 °C. The room stays at **17 °C**.
+2. **Stronger P:** 30% for each °C. The error is 1 °C, so 19 °C. But the room now swings.
+3. **P with I:** the I part grows as long as an error is left. In the end, it holds the 30% alone. The error is **zero**.
+4. **In the morning**, the room has 12 °C. The controller asks for much more than 100%. The I part must wait. If not, the room gets 25 °C before it comes back.
+
+For more, read [the chapter on PID control](https://www.cds.caltech.edu/~murray/amwiki/PID_Control.html) of Feedback Systems by Karl Johan Åström and Richard Murray.

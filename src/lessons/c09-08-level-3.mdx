@@ -1,0 +1,63 @@
+---
+minutes: 60
+goals:
+  - Tune processes with delay.
+  - Place the poles of a PI loop.
+  - Find the reasons for bad loops.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A process with delay
+
+From a step test you get gain K, time constant τ and delay θ. Two rules for PI:
+
+| Rule | K<sub>p</sub> | T<sub>i</sub> | Style |
+| --- | --- | --- | --- |
+| Ziegler–Nichols | 0.9·τ/(K·θ) | θ/0.3 | quick, swings |
+| calm (T = θ) | 0.5·τ/(K·θ) | τ, but not more than 8θ | small overshoot |
+
+**Example 1.** K = 0.5, τ = 12 s, θ = 3 s. Calm rule: K<sub>p</sub> = 0.5 × 12/1.5 = **4**, T<sub>i</sub> = 12 s.
+
+<Diagram draw="pid" args={{K:'0.5',T1:'12',D:'3',kp:'4',ti:'12',tmax:'60',dist:'0.5'}} caption="Example 1. At 0 s, a new goal. At 30 s, a disturbance at the input of the process." />
+
+<Ask id="C09-08.q44" />
+
+The ratio θ/τ tells how hard the process is. Below 0.2 it is easy. Above 1, a PI controller can only be slow.
+
+### Place the poles
+
+PI on K/(τs + 1) gives
+
+<Math tex={String.raw`\tau s^2+(1+KK_p)\,s+\frac{KK_p}{T_i}=0`} display={true}/>
+
+Two gains, two poles: you can choose both.
+
+**Example 2.** K = 1, τ = 1, wanted ζ = 1 with K<sub>p</sub> = 4: s² + 5s + 4/T<sub>i</sub> needs 4/T<sub>i</sub> = 6.25. So T<sub>i</sub> = **0.64 s**.
+
+There is still a small overshoot. It comes from the zero of the controller. Cure: let the P part look at b·r − y with b below 1, for example 0.5.
+
+### The actuator sets the speed
+
+At full power, a heater needs the time −τ·ln(1 − goal/end value). No tuning is quicker.
+
+<Ask id="C09-08.q45" />
+
+### Anti-windup with a way back
+
+Send the difference between real and wanted signal back into the I part, through 1/T<sub>t</sub>. At the limit, the sum rests at a small distance. A common choice is a T<sub>t</sub> between T<sub>d</sub> and T<sub>i</sub>.
+
+<Diagram draw="pid" args={{K:'1',T1:'10',kp:'10',ti:'3',umax:'1.5',umin:'0',aw2:'1',tmax:'40'}} caption="Blue: without anti-windup, 37% too high. Orange: with it." />
+
+### Find the fault
+
+| What you see | Look at |
+| --- | --- |
+| slow swing, signal like a triangle | sticking valve |
+| swing only at high load | process gain has grown |
+| signal trembles | D part, filter, noise |
+| large overshoot after start | windup |
+| last 10% very slow | T<sub>i</sub> too long |
+
+**Test:** put the controller on hand. If the swing stops, the loop makes it. If it goes on, it comes from outside.
