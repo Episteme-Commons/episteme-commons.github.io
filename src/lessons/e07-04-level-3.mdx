@@ -1,10 +1,11 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Calculate peak speed and acceleration for each law.
   - Check spring force and jump.
   - Choose base circle, roller and offset.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -33,6 +34,11 @@ The braking grows with ω². So each spring has a highest speed. A lighter follo
 
 **Example 1.** m = 0.25 kg, F = 60 N. Largest braking: 240 m/s². If a = 0.06·ω², ω = **63 rad/s** = 604 rev/min.
 
+Find the highest speed of a valve:
+
+<Lab id="cam-jump" />
+
+
 ### The size of the cam
 
 Take the steepest point of the lift. For harmonic motion, it lies near s = h/2 with ds/dθ = π·h/(2β).
@@ -45,6 +51,11 @@ Take the steepest point of the lift. For harmonic motion, it lies near s = h/2 w
 
 It helps the rise and harms the return.
 
+Move the guide:
+
+<Lab id="cam-offset" />
+
+
 ### Undercut
 
 The roller centre runs on the **pitch curve**. The cam surface lies one roller radius inside.
@@ -52,9 +63,19 @@ The roller centre runs on the **pitch curve**. The cam surface lies one roller r
 - Hump: ρ_cam = ρ_path − r<sub>roller</sub>. It must stay above zero.
 - Hollow part: the roller must be smaller than the hollow.
 
+Watch the nose of the cam:
+
+<Lab id="cam-under" />
+
+
 <Ask id="E07-04.q45" />
 
 **Flat follower:** no hollow parts are possible. The contact point wanders by ds/dθ to the side.
+
+See the point move:
+
+<Lab id="cam-flat" />
+
 
 ### Exam traps
 

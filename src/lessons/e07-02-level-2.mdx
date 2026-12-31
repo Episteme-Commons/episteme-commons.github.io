@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Find velocities with centres and relative motion.
   - Split accelerations into their parts.
   - Use Kennedy’s rule.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -12,6 +13,11 @@ import Diagram from '../components/Diagram.astro';
 ### Two points of one link
 
 The length of a link stays the same. So the velocity of B relative to A can only stand **at a right angle to AB**:
+
+See the triangle change:
+
+<Lab id="vel-poly" />
+
 
 <Math tex={String.raw`\vec v_B=\vec v_A+\vec v_{BA},\qquad v_{BA}=\omega\cdot AB`} display={true}/>
 
@@ -25,11 +31,21 @@ At each moment, a link turns about one point. Draw a line at a right angle to th
 
 **Example 1.** v<sub>A</sub> = 3 m/s, IA = 0.6 m, IB = 0.4 m. ω = 5 rad/s. v<sub>B</sub> = **2 m/s**.
 
+Find the centre while the mechanism runs:
+
+<Lab id="vel-centre" />
+
+
 <Ask id="E07-02.q32" />
 
 ### Kennedy's rule
 
 n links have n·(n − 1)/2 centres. Any three links have their three centres **in one line**.
+
+Follow the centre of crank and rocker:
+
+<Lab id="vel-ken" />
+
 
 For links 2 and 4 with the frame 1:
 

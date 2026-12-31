@@ -1,10 +1,11 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Solve special positions quickly.
   - Find speeds and accelerations in slider and lever drives.
   - Count and use centres in exam tasks.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -33,6 +34,11 @@ With the pin distance d and the crank r, the lever has
 - in the inner position: ω·r/(d − r), fast and the other way,
 - zero where crank and lever form a right angle.
 
+Turn the crank through all positions:
+
+<Lab id="vel-lever" />
+
+
 <Ask id="E07-02.q44" />
 
 ### Coriolis in this drive
@@ -48,6 +54,11 @@ The block slides in the lever, and the lever turns. The part 2·ω<sub>lever</su
 Parts at a right angle add with Pythagoras.
 
 **Example 2.** Block at 0.4 m on a rod with ω = 5 rad/s, sliding out with 1.5 m/s. Inwards: 10. Across: 15. Total: √325 = **18.0 m/s²**.
+
+Change the numbers of this example:
+
+<Lab id="vel-parts" />
+
 
 ### Angular acceleration of the rod
 

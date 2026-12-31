@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Size a shaft for bending and torque.
   - Check a key for shear and crushing and find its length.
   - Choose and calculate a coupling.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -28,9 +29,19 @@ Use T<sub>e</sub> with the allowed **shear** stress (ductile), M<sub>e</sub> wit
 
 **Example 1.** 20 kW at 600 rev/min, M = 400 N·m, 45 MPa allowed. T = 20 000/62.8 = 318 N·m. T<sub>e</sub> = 511 N·m. d³ = 57 800 mm³, d = **38.7 mm**, so take 40 mm.
 
+Now a shaft with a belt:
+
+<Lab id="axle-belt" />
+
+
 ### Hollow shafts
 
 The strength against torque goes with (D⁴ − d⁴)/D. With d/D = 0.6, a hollow shaft keeps 87% of the strength with 64% of the mass.
+
+Drill a shaft hollow:
+
+<Lab id="axle-hollow" />
+
 
 ### The key, step by step
 
@@ -45,6 +56,11 @@ F = 2T/d. Shear on w·l, crushing on (h/2)·l. Calculate the length for both and
 ### Couplings by numbers
 
 For bolts in shear on a radius R: T = z·(πd²/4)·τ·R. A larger radius helps twice: more arm and room for more bolts.
+
+Design a flange:
+
+<Lab id="axle-flange" />
+
 
 <Ask id="E07-08.q33" />
 
@@ -61,3 +77,8 @@ For bolts in shear on a radius R: T = z·(πd²/4)·τ·R. A larger radius helps
 <Diagram draw="plot" args={{f:'cos(30)/(1-(sin(30)*cos(57.2958*x))*(sin(30)*cos(57.2958*x)))',names:'ω₂/ω₁',xmax:6.283,ymin:0.6,ymax:1.4,xl:'angle of the first shaft in rad',yl:'speed ratio at 30°'}} caption="The second shaft slows down from 1.15 to 0.87. Then it speeds up again. This happens twice per turn." />
 
 The ratio runs between cos β and 1/cos β. At 30°, this is 0.87 to 1.15. The mean is 1. Two joints cancel this if both angles are equal and the two forks of the middle shaft lie in one plane.
+
+Try it, right and wrong:
+
+<Lab id="axle-double" />
+

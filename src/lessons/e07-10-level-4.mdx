@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Explain why bolts lose their preload and how to keep it.
   - Choose between bolts, welds, rivets and glue.
   - Design brakes that fail to the safe side.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -17,6 +18,11 @@ Two different things have one name:
 - **Turning loose:** the joint **slides** sideways to and fro. In that moment, the friction in the thread has no direction left to hold, and the nut creeps.
 
 The best cure for both is a **high preload and a long bolt**. A long bolt is a soft spring, so 10 µm of settling matter less. Simple spring washers are flat long before the preload is reached, so they do nothing.
+
+Let a joint settle:
+
+<Lab id="bolt-settle" />
+
 
 <Ask id="E07-10.q56" />
 
@@ -37,11 +43,21 @@ About 65% break at the first thread in the nut, 20% where the thread ends, 15% u
 
 For a weld under changing load, the strength of the steel hardly counts. A long joint is not better in the same way: glue and long bolt rows carry most of the load at their **ends**.
 
+Look at the glue:
+
+<Lab id="bolt-glue" />
+
+
 ### Brakes as heat machines
 
 A brake must take up the energy at once and get rid of it later. For a single stop, the **mass** of the disc counts. For a long descent, the **air flow** counts: P = m·g·v·sin(slope).
 
 **Example.** A truck of 40 t rolls down 6% at 20 m/s. P = 40 000 × 9.81 × 20 × 0.06 = **470 kW**. This is why trucks also brake with the engine or with magnets.
+
+Drive this truck:
+
+<Lab id="bolt-descent" />
+
 
 <Diagram draw="shoe" args={{F:'300',a:'600',b:'250',c:'60',mu:'0.3',way:'-1',on:2}} />
 

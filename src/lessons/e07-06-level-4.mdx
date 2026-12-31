@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Handle two masses, spring mass and absorbers.
   - Recognise vibration that feeds itself.
   - Choose a cure for a real machine.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,6 +20,11 @@ Two free masses with one spring swing against each other:
 
 **Rayleigh:** guess a shape and compare the energies. A spring adds a third of its own mass, a cantilever 0.236 of its mass at the end. The result is always a bit too high.
 
+Back to the two free masses:
+
+<Lab id="vib-two" />
+
+
 ### The absorber
 
 A small mass on a spring, tuned to ω. It swings so that its spring force cancels the exciting force. The machine rests.
@@ -26,6 +32,11 @@ A small mass on a spring, tuned to ω. It swings so that its spring force cancel
 <Diagram draw="plot" args={{f:'1/sqrt((1-x*x)*(1-x*x)+0.0004) / sqrt((1-x*x)*(1-x*x)+0.0001)/sqrt(((1-x*x)*(1.2-x*x)-0.2)*((1-x*x)*(1.2-x*x)-0.2)+0.0004)',names:'alone / absorber',xmin:'0',xmax:'1.35',ymin:'0',ymax:'10',xl:'ω/ωₙ',yl:'swing'}} />
 
 One peak becomes two. So a pure absorber fits only a machine with a **constant speed**. With damping in the absorber, both peaks get low. Towers use masses of hundreds of tonnes for this.
+
+Tune one:
+
+<Lab id="vib-absorber" />
+
 
 <Ask id="E07-06.q57" />
 
@@ -39,6 +50,11 @@ In resonance, an outer force swings. In a self-excited vibration, **a steady sou
 - oil whirl in plain bearings
 
 The sign: the tone stays near a natural frequency, even when the speed changes.
+
+Raise the wind:
+
+<Lab id="vib-self" />
+
 
 <Ask id="E07-06.q56" />
 

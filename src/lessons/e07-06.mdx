@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -14,6 +15,11 @@ You know mx″ + bx′ + kx = 0. Two numbers tell you all about it:
 
 ζ is the **damping ratio**: the damping divided by the critical one. Steel structures have about 0.01, a car suspension about 0.3.
 
+Let one swing:
+
+<Lab id="vib-free" />
+
+
 With damping, it swings a little slower: ω_d = ω_n√(1 − ζ²). For small ζ, you do not notice it.
 
 <Ask id="E07-06.q01" />
@@ -23,6 +29,11 @@ With damping, it swings a little slower: ω_d = ω_n√(1 − ζ²). For small �
 <Math tex={String.raw`\delta=\ln\frac{x_1}{x_2}=\frac{2\pi\zeta}{\sqrt{1-\zeta^2}}\approx2\pi\zeta`} display={true}/>
 
 Over n swings, use δ = (1/n)·ln(x₁/x₁₊ₙ).
+
+Read it from the peaks:
+
+<Lab id="vib-peaks" />
+
 
 <Ask id="E07-06.q02" />
 
@@ -40,6 +51,11 @@ A force F₀ sin ωt pushes. After a while, the machine swings with **the freque
 
 With ζ = 0.05, the swing at resonance is ten times the static sag. **Damping helps a lot near resonance, and hardly anywhere else.**
 
+Go through the resonance yourself:
+
+<Lab id="vib-force" />
+
+
 <Ask id="E07-06.q03" />
 
 ### How much of the force reaches the floor?
@@ -49,6 +65,11 @@ This is what the neighbours care about. The **transmissibility** T is the force 
 <Math tex={String.raw`T=\sqrt{\frac{1+(2\zeta r)^2}{(1-r^2)^2+(2\zeta r)^2}}`} display={true}/>
 
 All curves pass through one point: at **r = √2**, T = 1 for any damping. Below it, springs make things **worse**. Only above it do they isolate.
+
+See how much gets through:
+
+<Lab id="vib-floor" />
+
 
 <Explore id="E07-06" />
 
@@ -67,6 +88,11 @@ The centre of mass of a disc is never exactly on the axle. The shaft bends out a
 <Math tex={String.raw`\omega_c=\sqrt{\frac km}=\sqrt{\frac g{\delta_{st}}}`} display={true}/>
 
 δ_st is the sag of the shaft under the weight of the disc. It is the same number as the natural frequency. Turbines often run **above** it. They pass it quickly. There the disc turns around its own centre of mass and runs calmly.
+
+Turn the shaft faster:
+
+<Lab id="vib-shaft" />
+
 
 <Ask id="E07-06.q05" />
 

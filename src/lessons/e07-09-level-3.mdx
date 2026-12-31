@@ -1,10 +1,11 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Handle changing loads and other reliabilities.
   - Use the Sommerfeld number and the heat of a film.
   - Design a spring backwards, also for a falling mass.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,6 +20,11 @@ The shares q<sub>i</sub> are shares of the **turns**, not of the time. At differ
 
 **Example 1.** 1 hour at 1000 rev/min with 10 kN, 3 hours at 500 rev/min with 4 kN. Turns: 60 000 and 90 000, so 0.4 and 0.6. P = (0.4 × 1000 + 0.6 × 64)<sup>1/3</sup> = **7.6 kN**.
 
+Mix two loads:
+
+<Lab id="ball-mix" />
+
+
 <Diagram draw="plot" args={{f:'450/(x*x*x)',names:'life',xmin:2,xmax:8,ymax:60,xl:'load P in kN',yl:'life in 1000 h'}} caption="Half of the load gives eight times the life." />
 
 <Ask id="E07-09.q44" />
@@ -29,9 +35,19 @@ L<sub>10</sub> allows one failure in ten. For 95%, multiply the life by 0.62. Fo
 
 The lives spread widely (Weibull, slope 1.5 or less). The middle bearing lives about four to five times as long as L<sub>10</sub>.
 
+Let 100 bearings run:
+
+<Lab id="ball-chance" />
+
+
 ### The film and its heat
 
 Friction power: H = f·W·v with v = π·d·N. This heat warms the oil, the oil gets thinner, S falls. So one guesses a temperature, finds S and f, calculates the heat, and repeats until the guess fits.
+
+Watch the bearing do this by itself:
+
+<Lab id="ball-oil" />
+
 
 **Example 2.** W = 8 kN, f = 0.005, d = 80 mm, N = 25 per second. v = 6.28 m/s. H = 40 × 6.28 = **251 W**.
 
@@ -55,6 +71,11 @@ The torque of a shaft in the centre follows from the film law τ = μ·v/c on th
 For h = 0 this gives 2δ: a load that is put on suddenly acts twice.
 
 **Example 3.** δ = 2 mm, h = 75 mm. x = 2 + √(4 + 300) = **19.4 mm**. The force is almost ten times the weight.
+
+Drop other masses:
+
+<Lab id="ball-drop" />
+
 
 ### Exam traps
 

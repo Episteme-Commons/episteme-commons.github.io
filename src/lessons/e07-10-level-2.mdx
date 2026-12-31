@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Find the forces in a bolted joint with preload.
   - Compare the ways to fail of rivets and welds.
   - Calculate clutches, band brakes and brake heat.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -25,6 +26,11 @@ The bars show the forces at P = 60 kN. The parts have separated, so the bolt is 
 
 **What is written on a bolt?** Class 8.8: S<sub>ut</sub> = 800 MPa and S<sub>y</sub> = 0.8 × 800 = 640 MPa. Use the **stress area** of the thread, not π·d²/4.
 
+What makes C large or small?
+
+<Lab id="bolt-share" />
+
+
 ### Rivets: three ways to fail
 
 | Way | Force per pitch |
@@ -42,6 +48,11 @@ n is the number of rivets per pitch. Efficiency = smallest value/(p·t·σ<sub>t
 1. Direct share: P/n for each bolt, in the direction of the force.
 2. Turning share: F = M·r/Σr², at right angles to the line to the centre.
 3. Add the arrows. Bolts on the side of the load get the largest sum.
+
+Move the force:
+
+<Lab id="bolt-group" />
+
 
 <Ask id="E07-10.q32" />
 
@@ -62,3 +73,8 @@ T₁/T₂ = e<sup>μθ</sup> with θ in radians. Torque = (T₁ − T₂)·r. Th
 **Example 2.** T₁ = 4 kN, θ = 270° = 4.71 rad, μ = 0.25. T₂ = 4·e<sup>−1.18</sup> = 1.23 kN. With r = 0.2 m, the torque is **554 N·m**.
 
 A brake turns ½·m·v² into heat. Twice the speed means four times the heat.
+
+Stop a car:
+
+<Lab id="bolt-stop" />
+

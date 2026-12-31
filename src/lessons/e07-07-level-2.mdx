@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Combine stresses and find n by von Mises and Tresca.
   - Correct the endurance limit of a real part.
   - Use Goodman and Soderberg for a changing load.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -27,6 +28,11 @@ This is **von Mises**. **Tresca** looks at the largest shear stress: n = S<sub>y
 
 **Example 1.** σ = 80 MPa, τ = 50 MPa, S<sub>y</sub> = 300 MPa. σ<sub>v</sub> = √(6400 + 7500) = 118 MPa. n = **2.5**. Tresca: √(80² + 4 × 50²) = 128 MPa, n = 2.3.
 
+Compare both rules:
+
+<Lab id="tire-mises" />
+
+
 ### From the polished rod to your part
 
 The test rod is small, polished and bent. Your part is not. Multiply the factors one after the other:
@@ -43,6 +49,11 @@ Where do the factors come from? From many tests, put into short formulas:
 
 **Example 2.** S<sub>ut</sub> = 600 MPa, d = 30 mm, machined, 99%. k<sub>a</sub> = 0.83, k<sub>b</sub> = 0.86. S<sub>e</sub> = 0.83 × 0.86 × 0.81 × 300 = **173 MPa**. Little more than half of the first guess is left.
 
+Is a stronger steel worth its price?
+
+<Lab id="tire-strong" />
+
+
 ### The notch in fatigue
 
 K<sub>f</sub> = 1 + q·(K<sub>t</sub> − 1). Look up K<sub>t</sub> for the shape and q for the material and the radius. Use K<sub>f</sub> on the **amplitude**. For a ductile part, you may leave the mean stress without it.
@@ -52,6 +63,11 @@ K<sub>f</sub> = 1 + q·(K<sub>t</sub> − 1). Look up K<sub>t</sub> for the shap
 <Diagram draw="cycle" args={{top:'180 MPa',low:'20 MPa',mean:'mean 100',hi:180,lo:20}} />
 
 σ<sub>m</sub> = (180 + 20)/2 = 100 MPa. σ<sub>a</sub> = (180 − 20)/2 = 80 MPa. Think of each as a **share** of its own limit:
+
+Take other cycles apart:
+
+<Lab id="tire-wave" />
+
 
 <Math tex={String.raw`\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_{ut}}=\frac1n`} display={true}/>
 

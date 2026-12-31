@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Count the freedoms of mechanisms with pins, slides and rolling contacts.
   - Sort four-bars with the Grashof rule.
   - Find the limits and the time ratio of a linkage.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -45,6 +46,11 @@ If this holds, the shortest link can turn fully against the others. What you get
 
 If the rule does not hold, no link turns fully: a triple rocker.
 
+Build your own four-bar:
+
+<Lab id="link-four" />
+
+
 **Example 2.** 30, 70, 80, 100 mm. S + L = 130, P + Q = 150. It holds. If the 30 mm link is hinged to the frame, it is the crank.
 
 <Ask id="E07-01.q33" />
@@ -63,9 +69,19 @@ Between both limits, the crank turns through two different angles. At constant s
 
 **Example 3.** Slow stroke 216°. Fast: 144°. q = **1.5**.
 
+See where the time goes:
+
+<Lab id="link-quick" />
+
+
 ### How well does it push?
 
 The **transmission angle** μ stands between coupler and rocker. At 90°, the full force turns the rocker. Below about 40°, much of it only loads the pins.
+
+Look at the push:
+
+<Lab id="link-mu" />
+
 
 ### Common mistakes
 

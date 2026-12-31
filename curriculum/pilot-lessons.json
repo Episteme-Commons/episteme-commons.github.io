@@ -17241,7 +17241,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 240,
+      "estimated_minutes": 450,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "mechanism.link-joint",
@@ -17422,7 +17422,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 255,
+      "estimated_minutes": 470,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "mechanism.relative-velocity",
@@ -17609,7 +17609,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 260,
+      "estimated_minutes": 485,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "gear.law",
@@ -17794,7 +17794,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 215,
+      "estimated_minutes": 410,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "cam.program",
@@ -17975,7 +17975,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 455,
+      "estimated_minutes": 685,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "balance.static",
@@ -18160,7 +18160,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 260,
+      "estimated_minutes": 480,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "vibration.damping-ratio",
@@ -18347,7 +18347,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 265,
+      "estimated_minutes": 490,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "design.stress-concentration",
@@ -18532,7 +18532,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 255,
+      "estimated_minutes": 475,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "shaft.equivalent-torque",
@@ -18715,7 +18715,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 260,
+      "estimated_minutes": 480,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "bearing.rating-life",
@@ -18908,7 +18908,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 270,
+      "estimated_minutes": 495,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "joint.preload",

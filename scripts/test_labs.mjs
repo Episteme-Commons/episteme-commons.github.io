@@ -277,6 +277,61 @@ f=L['eng-step'].facts({n:1,x:1});near(f.eta,1-300/1200*10**(2/7),.001);near(L['e
     near(F('twin',{c:3,e:4}).k,.1,1e-9); near(F('twin',{c:0,e:4}).Sh,66.4,1e-6); near(F('pool',{T:28,r:100}).m,0,1e-9); near(F('pool',{T:25,r:50}).cs,23,.1); near(F('cup',{L:10,r:50}).v,1.86,.02);
     near(F('push',{T:80}).k,1.354,.003); near(F('sieve',{p:100,t:10,m:0}).F,1,1e-9); { const a=F('drop',{d:50,r:40}),b=F('drop',{d:100,r:40}); near(b.t/a.t,4,1e-9); near(b.z/a.z,16,1e-9); }
     near(F('neck',{u:0,T:400}).k,5,1e-9); near(F('tower',{w:20,N:Math.log(2)}).o,30,1e-9); assert.equal(F('vap',{z:0,r:50}).wet,0); near(F('blow',{b:1,G:2030}).w,30+2000/Math.E,1e-6); near(F('boom',{m:1000,x:21}).c,14.63,.01); }
+  // Mechanisms, by hand
+  { const F=(id,st)=>labs['link-'+id].facts(st);
+    assert.equal(F('count',{k:2,p:0,r:0}).M,2); near(F('wiper',{a:20,t:0}).w,33.3,.1); near(F('wiper',{a:40,t:0}).w,70,.6); near(F('slide',{r:40,t:180}).x,90,1e-9); near(F('slide',{r:40,t:90}).e,1,1e-9);
+    assert.equal(F('four',{a:40,b:90,c:80}).k,'crank-rocker'); assert.equal(F('four',{a:120,b:130,c:120}).k,'double crank'); near(F('quick',{b:Math.sqrt(5400),t:0}).q,1,1e-9); near(F('mu',{d:80,t:0}).m,47,.1); near(F('mu',{d:80,t:180}).m,73,.5);
+    near(F('offset',{e:0,t:0}).h,80,1e-9); near(F('offset',{e:60,t:0}).h,95.4,.1); near(F('shaper',{r:50,t:0}).q,2,1e-9); near(F('toggle',{b:45,F:100}).P,50,1e-9); near(F('design',{w:60,d:100}).r,30,1e-9); near(F('hold',{k:4,T:100}).s,240,1e-9); near(F('arm',{p:0,q:90}).r,122.07,.01);
+    for(const st of [{a:20,t:77},{a:44,t:200}]){const f=F('wiper',st).f;near(Math.hypot(f.B[0]-f.A[0],f.B[1]-f.A[1]),80,1e-9);near(Math.hypot(f.B[0]-100,f.B[1]),70,1e-9);} }
+  // Velocities and accelerations, by hand
+  { const F=(id,st)=>labs['vel-'+id].facts(st);
+    near(F('spin',{w:4,a:30}).r,17,1e-9); near(F('ladder',{t:45}).v,1,1e-9); near(F('wheel',{r:100,p:270}).v,0,1e-6); near(F('wheel',{r:100,p:0}).v,14.142,.001); near(F('piston',{t:0,N:3000}).a,6580,2); near(F('piston',{t:90,N:3000}).v,15.708,.001);
+    near(F('disc',{w:2,v:1.5}).c,6,1e-9); { const e=1e-4,f=F('centre',{t:75}),g=F('centre',{t:75+e}); near(f.w4,(g.ps-f.ps)/(e*Math.PI/180),1e-3); near(f.w3,(g.ph-f.ph)/(e*Math.PI/180),1e-3); const k=F('ken',{t:75}); near(k.w4,k.x/(k.x-100),1e-9); const p=F('poly',{t:75}); near(p.ab,80*Math.abs(p.w3),1e-9); }
+    near(F('lever',{t:0,d:2.5}).w,1/3.5,1e-9); near(F('lever',{t:180,d:2.5}).w,-1/1.5,1e-9); near(F('parts',{r:.4,w:5,v:1.5}).t,18.03,.01); near(F('steer',{i:30,o:30}).best,23.41,.02); near(F('arm',{q:180}).w,.4,1e-9); near(F('shake',{m:4,t:180}).s,-.75,1e-9); near(F('press',{t:90,T:200}).F,4,1e-9); }
+  // Gears, by hand
+  { const F=(id,st)=>labs['gear-'+id].facts(st);
+    near(F('pair',{a:20,b:50}).i,2.5,1e-9); near(F('string',{u:180/Math.PI}).R,Math.SQRT2,1e-9); near(F('planet',{h:0}).i,4,1e-9); near(F('planet',{h:1}).i,4/3,1e-9); near(F('planet',{h:2}).i,-3,1e-9); near(F('train',{b:50,d:72}).i,10,1e-9);
+    near(F('force',{T:40,a:20,b:0}).r,364,.1); near(F('apart',{e:0}).al,20,1e-9); near(F('apart',{e:0}).eps,1.61,.01); near(F('apart',{e:4}).al,Math.acos(100/104*Math.cos(Math.PI/9))*180/Math.PI,1e-9); near(F('contact',{z:20,a:20}).eps,1.557,.002);
+    near(F('cut',{z:12,x:0}).u,.298,.001); assert.equal(F('cut',{z:18,x:0}).u,0); near(F('lever',{s:500,r:-100}).c,80,1e-9); near(F('line',{a:20,c:16}).i,12,1e-9); near(F('best',{i:6,J:36}).a,1,1e-9); near(F('best',{i:12,J:36}).a,.8,1e-9); near(F('hybrid',{e:0,v:60}).g,-4680,1e-9); assert.equal(F('hunt',{a:13,b:36,t:35}).hit,36); assert.equal(F('hunt',{a:12,b:36,t:35}).hit,3); }
+  // Cams, by hand
+  { const F=(id,st)=>labs['cam-'+id].facts(st);
+    near(F('turn',{h:18,t:55}).s,9,1e-9); near(F('prog',{u:90,o:60,b:90,N:300}).ms,50,1e-9); near(F('force',{k:3,N:600,b:90}).F,.3*6.283*32,.01); near(F('size',{r:36,b:90}).up,29.2,.5); near(F('side',{t:55,r:28}).a,Math.atan(18*2/(110*Math.PI/180)/37)*180/Math.PI,1e-9);
+    near(F('jump',{N:1800,F:100,m:.2}).lo,-81.3,1); near(F('flat',{e:10,t:90}).x,10,1e-9); near(F('under',{o:6,r:24}).m,14.3,.1); near(F('jam',{f:45,b:50,u:.1}).q,.3,1e-9); near(F('nose',{N:300,r:10}).s,Math.sqrt((500-.15*.0246*(10*Math.PI)**2)*113000/(Math.PI*12)*.2),1e-9);
+    near(F('offset',{e:0,r:28}).up,32.4,.1); assert.ok(F('spring',{k:3,p:8}).amp<F('spring',{k:1,p:7}).amp); }
+  // Balancing and flywheels, by hand
+  { const F=(id,st)=>labs['spin-'+id].facts(st);
+    near(F('wheel',{m:20,v:108}).F,.02*.2*1e4,1e-9); near(F('disc',{m:50,r:100,a:Math.atan2(-4,-3)*180/Math.PI}).R,0,1e-6); near(F('couple',{d:200,N:3000,c:0}).B,.005*314.159**2/2,.01); near(F('piston',{l:4,t:0}).F,1.25,1e-9); near(F('fly',{J:1,p:1}).dE,600*.551,.1);
+    near(F('part',{c:50,t:70}).max,.5,1e-9); for(const [e,p,q] of [[0,1,1],[1,0,2],[2,0,0],[3,0,4],[4,0,0]]){const f=F('engine',{e,t:0});near(f.p,p,1e-9);near(f.s,q,1e-9)}
+    near(F('size',{N:150/Math.PI*10,C:4,D:1}).J,800/(2500*.04),1e-6); near(F('planes',{z:200,L:600}).b,5,1e-9); assert.equal(F('areas',{a:40,b:80,c:20}).D,100); near(F('rim',{k:0,D:1,N:3000/Math.PI}).s,7200*2500/1e6,1e-6); near(F('gov',{N:60,M:0}).h,9.81/(4*Math.PI**2)*1000,1e-6); near(Math.abs(F('gyro',{N:3000,w:18/Math.PI}).M),3.1416,.001); near(F('trial',{m:12,a:250}).v,0,1e-9); near(F('store',{k:0,s:0,q:100}).e,.5*600e6/7850/3600,1e-9); }
+  // Vibrations, by hand
+  { const F=(id,st)=>labs['vib-'+id].facts(st);
+    near(F('free',{m:4,k:400,z:0}).T,.2*Math.PI,1e-9); near(F('peaks',{z:46,c:1}).x,.7487,.002); near(F('force',{r:1,z:5}).M,10,1e-9); near(F('floor',{r:Math.SQRT2,z:37}).T,1,1e-9); near(F('floor',{r:4,z:0}).T,1/15,1e-9); near(F('shaft',{v:50,d:1}).c,99.05,.01);
+    near(F('springs',{a:3,b:6,w:1}).k,2,1e-9); near(F('door',{z:100,t:.5}).y,3*Math.exp(-2),1e-9); near(F('door',{z:99.99,t:.5}).y,3*Math.exp(-2),1e-3); near(F('door',{z:100.01,t:.5}).y,3*Math.exp(-2),1e-3);
+    { const p=F('phase',{r:1.7,z:20}); near(Math.hypot(p.k-p.m,p.c),1,1e-9); } near(F('mount',{N:1200,d:6.83}).T,.1,.001); near(F('beam',{w:1,L:1000,m:32}).f,Math.sqrt(1000)/2/Math.PI,1e-6); near(F('unbalance',{r:2,z:0}).q,4/3,1e-9);
+    { const d=F('discs',{a:.3,b:.7}); assert.ok(d.dun<d.ex); const e=F('discs',{a:.5,b:.5}); near(e.dun,e.ex,1e-6); near(e.f1,Math.sqrt(48*200e9*Math.PI*.02**4/64/10)/2/Math.PI,1e-6); }
+    near(F('two',{a:2,b:6,p:0}).m,1.5,1e-9); near(F('absorber',{r:1,u:10,z:0}).q,0,1e-3); near(F('absorber',{r:.8,u:10,z:0}).q,.36/(.1296-.064),1e-6); assert.ok(F('self',{v:18,g:100}).A<.12); assert.ok(F('self',{v:40,g:100}).A>.3); }
+  // Fatigue, by hand
+  { const F=(id,st)=>labs['tire-'+id].facts(st);
+    near(F('hole',{p:80,k:1}).s(1),240,1e-9); near(F('life',{a:250,c:3}).N/1000,127,1.5); near(F('life',{a:540,c:3}).N,1000,5); near(F('miner',{a:40,b:5,y:1}).D,.09,1e-9); near(F('factors',{k:2,d:30,r:2}).S,173,2.5);
+    near(F('notch',{r:40,S:600}).kt,1.604,.002); near(F('notch',{r:40,S:600}).q,.84,.01); near(F('goodman',{m:100,a:80}).n,1/(.4+1/6),1e-9); near(F('mises',{s:80,t:50}).v,117.9,.1); near(F('wave',{h:180,l:20}).n,1.765,.001);
+    near(F('line',{q:Math.round(100/3*3)/3,g:100}).G,300,1e-6); near(F('brittle',{a:100,b:300}).n,1,1e-9); near(F('rules',{m:300,k:2}).a,150,1e-9); near(F('shaft',{M:300,T:400,d:32}).a,1.6*32*300e3/(Math.PI*32**3),1e-9); near(1/F('scatter',{m:310,a:18,b:24}).p,741,3); near(F('power',{q:107,k:10}).L,.508,.001); assert.equal(F('crack',{y:12,t:4}).c,12); }
+  // Shafts, by hand
+  { const F=(id,st)=>labs['axle-'+id].facts(st);
+    near(F('power',{P:10,N:955,i:5}).U,500,1e-9); near(F('both',{M:375,T:500,d:43}).t,40,.1); near(F('turn',{q:180,M:300}).s,47.75,.01); near(F('key',{T:500,l:60}).t,26.5,.1); near(F('key',{T:500,l:60}).c,82.3,.1); near(F('joint',{b:30,t:0}).r,1/Math.cos(Math.PI/6),1e-9); near(F('joint',{b:30,t:90}).r,Math.cos(Math.PI/6),1e-9);
+    near(F('belt',{a:4000,b:1500,x:200}).M,550,1e-9); near(F('hollow',{c:60,k:0}).t,.8704,1e-9); near(F('flange',{z:4,b:10,R:60}).T,4*78.54*60*60/1e6,.001); near(F('double',{a:30,b:30,p:0}).d,0,1e-9); near(F('double',{a:30,b:30,p:1}).hi,1/Math.cos(Math.PI/6)**2,1e-6); near(F('planes',{a:300,b:400,d:40}).M,500,1e-9);
+    near(F('soft',{d:40,T:300}).q,.855,.001); near(F('fuse',{l:63,t:100}).K/F('fuse',{l:63,t:100}).S,63/(20*Math.PI),1e-9); near(F('swing',{k:50,J:4,N:1000}).f,39.79,.01); near(F('heat',{h:500,t:50,o:0}).e,.3,1e-9); { const w=1000*Math.PI/30,b=5*Math.PI/180; near(F('fast',{b:5,N:1000}).T,.02*w*w*Math.sin(b)**2,.01); } }
+  // Bearings and springs, by hand
+  { const F=(id,st)=>labs['ball-'+id].facts(st);
+    near(F('life',{P:3,C:30,N:1000}).h,1e9/6e4,1e-6); near(F('type',{k:0,a:4,b:2}).P,5.24,1e-9); near(F('start',{N:1800,P:1.2,u:20}).f,.00987,1e-5); near(F('spring',{d:40,D:32,F:150}).k,7.715,.001); near(F('spring',{d:40,D:32,F:150}).t,226.1,.2); near(F('catalogue',{h:15,N:1200,P:5}).C,51.3,.05);
+    { const f=F('film',{N:1500,W:6,u:20}); near((f.S*.25),(1-f.e**2)**2/(Math.PI*f.e*Math.sqrt(Math.PI**2*(1-f.e**2)+16*f.e**2)),1e-6); } near(F('index',{c:80,F:150}).m,226.1,.2); near(F('mix',{a:10,q:40,b:4}).P,7.597,.002); near(F('chance',{t:10,z:1}).r,.9,1e-4); near(F('drop',{m:4,h:0,k:2}).q,2,1e-9);
+    { const f=F('oil',{N:1500,k:20}); near(f.g(f.t),20*(f.t-20),25); } near(F('pad',{p:4,W:20}).h,50,1e-9); near(F('whirl',{N:5000,c:3000}).w,2400,1e-9); near(F('waves',{k:40,m:100,N:1000}).f,Math.sqrt(4e5)/2,1e-9); }
+  // Bolts, joints and brakes, by hand
+  { const F=(id,st)=>labs['bolt-'+id].facts(st);
+    near(F('preload',{F:40,P:30,C:20}).b,46,1e-9); near(F('preload',{F:40,P:30,C:20}).m,16,1e-9); near(F('preload',{F:40,P:60,C:20}).b,60,1e-9);
+    near(F('rivet',{p:60,d:20}).s,28.27,.01); near(F('clutch',{o:120,i:80,F:2}).w,120,1e-9); near(F('clutch',{o:120,i:80,F:2}).e,121.6,1e-9); near(F('rope',{a:270,m:25,H:123}).T,399.6,.2);
+    { const f=F('group',{e:300,b:80,W:10}); near(f.turn,13.258,.001); near(f.max,Math.hypot(9.375,9.375+2.5),1e-3); } near(F('stop',{v:72,m:1000,d:20}).T,20,1e-9); near(F('pulse',{F:36,P:16,C:25}).a,23.72,.01);
+    { const f=F('screw',{l:6,m:15,W:10}); near(f.T,36.9,.1); near(f.q,.259,.001); } near(F('shoe',{c:60,m:30,w:0}).N,775.9,.1); near(F('slip',{a:20,b:20,T:100}).Q,20,1e-9); near(F('cone',{a:30,m:25}).T,50,1e-9);
+    near(F('settle',{L:100,z:0}).F,30,1e-9); { const m=F('glue',{l:25,G:500}); near(m.r,2.363/Math.tanh(2.363),.002); } near(F('descent',{s:6,v:20,e:0}).P,470.9,.1); }
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));

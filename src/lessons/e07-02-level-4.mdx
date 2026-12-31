@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Turn speeds into forces.
   - Judge inertia loads and special positions.
   - Use centres to read a design.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -17,6 +18,11 @@ Without losses, power in = power out:
 
 So a picture of velocities is also a picture of forces. Where the output is slow, it is strong. Where it stops, it can carry any load without help from the motor.
 
+A press uses this:
+
+<Lab id="vel-press" />
+
+
 <Ask id="E07-02.q56" />
 
 ### Inertia at high speed
@@ -26,6 +32,11 @@ Forces from mass grow with n². At 6000 rev/min, a piston feels more than 1000 g
 <Diagram draw="plot" args={{f:'cos(x)+0.3*cos(2*x) / cos(x)+0.15*cos(2*x)',names:'short rod / long rod',xmin:'0',xmax:'360',ymin:'-1.5',ymax:'1.5',xl:'crank angle in °',yl:'a/(r·ω²)'}} />
 
 A long rod brings the curve close to a pure cosine. The rest shakes with twice the speed.
+
+Change the length of the rod:
+
+<Lab id="vel-shake" />
+
 
 **A model for the rod:** split its mass into two points. The part at the piston moves to and fro. The part at the crank turns.
 
@@ -41,6 +52,11 @@ A long rod brings the curve close to a pure cosine. The rest shakes with twice t
 
 A robot arm that is fully stretched cannot move its hand further along the arm. Near this position, small steps of the hand need large joint speeds. The control must plan around it.
 
+Stretch the arm:
+
+<Lab id="vel-arm" />
+
+
 The same position is useful for locks: landing gear, clamps, folding tables.
 
 ### Centres in design
@@ -48,6 +64,11 @@ The same position is useful for locks: landing gear, clamps, folding tables.
 - **Steering:** all wheels should roll about one point. So the inner wheel turns more.
 - **Car suspension:** the centre of the wheel carrier decides how much the body leans.
 - **Artificial knee:** the centre lies high when the leg is straight, so the leg cannot fold by itself.
+
+Try to steer without rubbing tyres:
+
+<Lab id="vel-steer" />
+
 
 ### Interview questions
 

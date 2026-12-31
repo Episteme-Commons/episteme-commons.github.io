@@ -1,10 +1,11 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Count mechanisms with special joints and extra links.
   - Find length ranges for a wanted type.
   - Calculate worst transmission angle, stroke and time ratio.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -26,6 +27,11 @@ Three lengths are given, the fourth is x. x can be the shortest, the longest, or
 
 **Example 1.** 50, 70, 100 and x, with x as the longest: 50 + x ≤ 170, so 100 ≤ x ≤ 120. In between: 50 + 100 ≤ 70 + x, so 80 ≤ x ≤ 100. As the shortest: x + 100 ≤ 120, so x ≤ 20.
 
+Move the fourth length:
+
+<Lab id="link-range" />
+
+
 ### The worst angle
 
 <Diagram draw="bar4" args={{a:'25',b:'75',c:'55',d:'80',t:'40',show:'mu'}} />
@@ -46,6 +52,11 @@ The line of the slider passes the crank shaft at the distance e. Both ends are r
 
 **Example 2.** r = 30, l = 100, e = 40. √(16 900 − 1600) − √(4900 − 1600) = 123.7 − 57.4 = **66.3 mm**. Without offset: 60 mm.
 
+Now shift the slide:
+
+<Lab id="link-offset" />
+
+
 ### Crank and slotted lever
 
 A shaper has the crank r and the pin distance d. The lever turns back where it touches the crank circle. There, crank and lever form a right angle.
@@ -53,6 +64,11 @@ A shaper has the crank r and the pin distance d. The lever turns back where it t
 <Math tex={String.raw`\sin\varphi=\frac rd,\qquad q=\frac{180^\circ+2\varphi}{180^\circ-2\varphi}`} display={true}/>
 
 If the frame is **shorter** than the crank, the lever turns fully: the Whitworth drive.
+
+Drive the lever:
+
+<Lab id="link-shaper" />
+
 
 **Example 3.** r/d = 0.4: φ = 23.6°. q = 227.2/132.8 = **1.71**.
 

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -16,7 +17,17 @@ Two gears act like two smooth wheels that roll on each other without slipping. T
 
 z is the number of teeth. The ratio must stay the same **at every moment**, not only on average. Otherwise the gears shake. This is the **law of gearing**.
 
+Choose two gears and turn them:
+
+<Lab id="gear-pair" />
+
+
 Most teeth have the form of an **involute**: the curve that the end of a string draws when you unwind it from a circle. Two involutes always push along one straight line. So the ratio stays constant, **even if the axles are a little too far apart**.
+
+Unwind such a string:
+
+<Lab id="gear-string" />
+
 
 <Ask id="E07-03.q02" />
 
@@ -45,6 +56,11 @@ The force on a tooth has two parts. The part along the rim does the work, the ot
 
 One pair should not go far above 10:1. Better take two stages.
 
+And the gears in between? Test them:
+
+<Lab id="gear-idle" />
+
+
 <Ask id="E07-03.q04" />
 
 ### How does a planetary gear work?
@@ -64,6 +80,11 @@ The minus sign says that sun and ring turn in opposite directions, seen from the
 <Ask id="E07-03.q05" />
 
 Several planets share the load. That is why such a gear is small and strong. You find it in wheel hubs, screwdrivers and automatic gearboxes.
+
+Hold each part once:
+
+<Lab id="gear-planet" />
+
 
 ### Which other gears are there?
 

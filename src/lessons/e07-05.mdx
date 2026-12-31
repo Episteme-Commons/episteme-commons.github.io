@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -12,6 +13,11 @@ A mass m at the distance r from the axle needs the force
 
 to stay on its circle. The axle must give this force, and its direction turns with the wheel. **Twice the speed gives four times the force.**
 
+Drive the car:
+
+<Lab id="spin-wheel" />
+
+
 <Ask id="E07-05.q01" />
 
 ### How do you balance a disc?
@@ -21,6 +27,11 @@ The forces are arrows. Their sum must be zero. ω² is the same for all masses, 
 <Math tex={String.raw`\sum m\,\vec r=0`} display={true}/>
 
 This is **static balance**: the centre of mass lies on the axle. The test is easy. Put the wheel on a level axle. If it always stops with the same side down, it is out of balance.
+
+Balance this disc:
+
+<Lab id="spin-disc" />
+
 
 <Ask id="E07-05.q02" />
 
@@ -36,6 +47,11 @@ So a long rotor needs a second condition, with the distance l along the shaft:
 
 This is **dynamic balance**. For it you need **two planes** for the weights. A thin disc needs only one.
 
+See why a long rotor needs more:
+
+<Lab id="spin-couple" />
+
+
 <Ask id="E07-05.q03" />
 
 ### And a piston?
@@ -46,6 +62,11 @@ A piston goes up and down. Its force has one direction, but it changes all the t
 
 - The **primary force** changes once per turn.
 - The **secondary force** changes twice per turn and is smaller by the factor n = l/r.
+
+Add the two waves:
+
+<Lab id="spin-piston" />
+
 
 A weight on the crank turns. It can cancel the up and down part, but it creates a new force sideways. So a single cylinder is only **partly** balanced, often by about half.
 
@@ -62,6 +83,11 @@ The **coefficient of fluctuation** tells how much the speed changes:
 <Math tex={String.raw`C_s=\frac{\omega_\text{max}-\omega_\text{min}}{\omega_\text{mean}}\qquad\Delta E=I\omega^2C_s`} display={true}/>
 
 ΔE is the largest swing in energy during one cycle. You read it from the diagram of the torque against the angle: it is an **area** between the torque and its mean.
+
+See the flywheel at work:
+
+<Lab id="spin-fly" />
+
 
 - A generator needs about 0.003 or so, a pump 0.03 and a stone crusher 0.2 is fine.
 - **A fast flywheel can be small**, because ω stands squared. So put it on the fast shaft.

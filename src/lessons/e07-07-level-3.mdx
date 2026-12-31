@@ -1,10 +1,11 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Decide whether fatigue or yielding limits a part.
   - Calculate a finite life from the S-N line.
   - Solve combined bending and torsion with a mean stress.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -17,6 +18,11 @@ Goodman guards against cracks. The line σ<sub>a</sub> + σ<sub>m</sub> = S<sub>
 
 If both stresses grow together, the load point moves on a line through zero with the slope σ<sub>a</sub>/σ<sub>m</sub>. If this line is steeper than the one through the corner, fatigue decides.
 
+Follow such a line:
+
+<Lab id="tire-line" />
+
+
 <Ask id="E07-07.q44" />
 
 ### Brittle parts with pressure and pull
@@ -24,6 +30,11 @@ If both stresses grow together, the load point moves on a line through zero with
 Brittle metals bear much more pressure than pull. Coulomb-Mohr for σ₁ > 0 > σ₃:
 
 <Math tex={String.raw`\frac{\sigma_1}{S_{ut}}-\frac{\sigma_3}{S_{uc}}=\frac1n`} display={true}/>
+
+Load cast iron:
+
+<Lab id="tire-brittle" />
+
 
 ### A finite life
 
@@ -49,6 +60,11 @@ A turning shaft with steady loads has σ<sub>a</sub> from the bending and τ<sub
 
 **Example 2.** K<sub>f</sub>·σ<sub>a</sub> = 100, τ<sub>m</sub> = 60, S<sub>e</sub> = 220, S<sub>ut</sub> = 700, S<sub>y</sub> = 450 MPa. σ<sub>m</sub>' = 104 MPa. 100/220 + 104/700 = 0.603. n = **1.66**. First cycle: √(100² + 104²) = 144 MPa, n = 3.1. Fatigue decides.
 
+Choose the diameter:
+
+<Lab id="tire-shaft" />
+
+
 ### Which rule for the mean stress?
 
 | Rule | Equation (n = 1) | Use |
@@ -57,6 +73,11 @@ A turning shaft with steady loads has σ<sub>a</sub> from the bending and τ<sub
 | Goodman | σ<sub>a</sub>/S<sub>e</sub> + σ<sub>m</sub>/S<sub>ut</sub> = 1 | usual, exams |
 | Gerber | σ<sub>a</sub>/S<sub>e</sub> + (σ<sub>m</sub>/S<sub>ut</sub>)² = 1 | explains tests |
 | ASME ellipse | (σ<sub>a</sub>/S<sub>e</sub>)² + (σ<sub>m</sub>/S<sub>y</sub>)² = 1 | shafts |
+
+Compare the four rules:
+
+<Lab id="tire-rules" />
+
 
 ### Exam traps
 

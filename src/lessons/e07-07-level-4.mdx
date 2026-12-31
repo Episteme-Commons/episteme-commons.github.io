@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Judge what a safety factor covers and what it hides.
   - Explain scatter, overloads and very long lives.
   - Defend a choice between rules for the mean stress.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,6 +20,11 @@ Let load and strength both scatter. The part fails when a weak piece meets a hig
 
 z = 3 means about 1 failure in 740. z = 2 means 1 in 44. **Less scatter helps as much as more metal.** This is the reason for quality control.
 
+Change only the scatter:
+
+<Lab id="tire-scatter" />
+
+
 ### Failure that S<sub>y</sub> does not see
 
 - **Brittle fracture:** a crack, a thick wall and cold. Use the toughness.
@@ -32,6 +38,11 @@ z = 3 means about 1 failure in 740. z = 2 means 1 in 44. **Less scatter helps as
 
 With b = −0.1, the life goes with the tenth power of the stress. 7% more stress halves the life. So a life of "2 million cycles" is a rough size, not a number.
 
+See how steep this is:
+
+<Lab id="tire-power" />
+
+
 <Diagram draw="plot" args={{f:'100*exp(0-10*ln(x))',names:'life in %',xmin:1,xmax:1.3,ymin:0,ymax:100,xl:'real stress / planned stress',yl:'life in % of the plan'}} caption="With 7% more stress, half of the life is gone. With 26% more, only a tenth is left." />
 
 <Ask id="E07-07.q57" />
@@ -44,6 +55,11 @@ Miner's rule adds shares and knows no order. In truth, a pull overload leaves a 
 
 - **Safe life:** calculate the life, divide by a factor, then throw the part away, even if it looks good.
 - **Damage tolerant:** accept that cracks exist. Calculate how fast they grow, and inspect so often that you see each crack twice before it gets dangerous.
+
+Plan the checks:
+
+<Lab id="tire-crack" />
+
 
 Aircraft use both. A nuclear plant adds a third: leak before break. A crack must first cause a small leak that you can notice.
 

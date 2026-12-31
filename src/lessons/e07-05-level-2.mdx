@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Balance weights in one plane and see the need for two.
   - Name primary and secondary forces of a piston.
   - Size a flywheel.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -40,9 +41,19 @@ The first part is **primary**, with the speed of the engine. The second part is 
 
 Both swing along the cylinder. A weight on the crank gives a turning force. It can only move a part of the shaking into the cross direction.
 
+Try to stop the shaking:
+
+<Lab id="spin-part" />
+
+
 <Ask id="E07-05.q32" />
 
 **Four in line:** the primary forces cancel, the secondary forces add.
+
+Compare the engines:
+
+<Lab id="spin-engine" />
+
 
 ### The flywheel
 
@@ -51,6 +62,11 @@ It stores energy when the moment is above the mean, and gives it back later.
 <Math tex={String.raw`\Delta E=J\,\omega^2C_s=2E\,C_s,\qquad C_s=\frac{\omega_{max}-\omega_{min}}{\omega_{mean}}`} display={true}/>
 
 **Example 2.** ΔE = 800 J, ω = 50 rad/s, C<sub>s</sub> = 4%: J = 800/(2500 × 0.04) = **8 kg·m²**.
+
+Find a light flywheel for this swing:
+
+<Lab id="spin-size" />
+
 
 <Ask id="E07-05.q33" />
 

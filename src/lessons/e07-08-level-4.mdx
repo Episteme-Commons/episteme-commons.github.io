@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Read a broken shaft and name the cause.
   - Choose joints for changing torque.
   - Judge fast and hot shafts.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -48,11 +49,21 @@ A shaft above its critical speed runs calmly, since it turns about its centre of
 
 The torque from an uneven joint grows with ω² and with sin²β. At low speed, a farm machine can work at 30°. A car wheel needs a joint with constant speed: its balls always lie in the plane that halves the angle.
 
+Compare a tractor and a car:
+
+<Lab id="axle-fast" />
+
+
 <Ask id="E07-08.q57" />
 
 ### Heat moves everything
 
 Steel grows by 12 µm per metre and kelvin. A pump foot of 0.5 m that gets 50 K warmer rises by 0.3 mm. This is ten times the allowed error of a fast coupling. So align for the **hot** state, and measure again after one day of work.
+
+Line up a warm pump:
+
+<Lab id="axle-heat" />
+
 
 ### Interview questions
 

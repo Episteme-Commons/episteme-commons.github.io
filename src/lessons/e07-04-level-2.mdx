@@ -1,10 +1,11 @@
 ---
-minutes: 50
+minutes: 60
 goals:
   - Read a cam program.
   - Compare laws of motion by speed and acceleration.
   - Find the pressure angle and the size of the cam.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -16,6 +17,11 @@ Unroll the cam: the angle goes to the right, the lift goes up. A usual program i
 <Diagram draw="cam" args={{h:'18',r0:'28',rise:'110',top:'50',back:'100',law:'harmonic',t:'70'}} />
 
 Time comes from the speed: t = β/ω.
+
+Write your own program:
+
+<Lab id="cam-prog" />
+
 
 <Ask id="E07-04.q32" />
 
@@ -34,6 +40,11 @@ Lift h during the angle β, at the speed ω:
 
 **Example 1.** h = 20 mm, β = 90°, ω = 40 rad/s, harmonic. v<sub>max</sub> = 1.57 × 0.02 × 40/1.571 = **0.8 m/s**. a<sub>max</sub> = 4.93 × 0.02 × 1600/2.467 = **64 m/s²**.
 
+What does this do to the force?
+
+<Lab id="cam-force" />
+
+
 <Ask id="E07-04.q31" />
 
 ### The pressure angle
@@ -43,6 +54,11 @@ It stands between the push of the cam and the way of the follower.
 <Math tex={String.raw`\tan\varphi=\frac{ds/d\theta}{r_b+s}`} display={true}/>
 
 The slope ds/dθ is in mm per **radian**. Large φ means a large side force, F·tan φ. Rods in a guide: φ up to 30°. Swinging levers: up to 45°.
+
+Follow it through one turn:
+
+<Lab id="cam-side" />
+
 
 <Ask id="E07-04.q33" />
 

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -34,6 +35,11 @@ This is the formula of **Grübler and Kutzbach**. M is the **mobility**.
 
 **The formula only counts. It does not see the shape.** Three equal parallel bars between two beams give M = 0, but the thing moves. The third bar does the same as the other two.
 
+Push five mechanisms and compare with the count:
+
+<Lab id="link-count" />
+
+
 ### Which bar can turn all the way?
 
 The **four-bar linkage** is the simplest closed chain: a frame, two bars at the frame and a **coupler** between them. Call the shortest bar S, the longest L, and the others P and Q. At least one bar can make full turns if
@@ -56,6 +62,11 @@ If the condition holds, it matters **which link you hold fixed**. The lengths st
 
 If the condition does not hold, every version is a double rocker.
 
+Hold one link after the other:
+
+<Lab id="link-invert" />
+
+
 <Ask id="E07-01.q04" />
 
 ### And with a slider?
@@ -65,6 +76,11 @@ Replace one pin by a slide and you get the **slider-crank**. It has four links a
 ### Where does it get stuck?
 
 When crank and coupler lie in one line, a push on the other end cannot turn the crank. This is a **dead centre**. Engines need a flywheel to get past it. A locking plier uses it on purpose.
+
+Find the dead centre:
+
+<Lab id="link-slide" />
+
 
 The **transmission angle** μ stands between the coupler and the output bar. At 90° the push works fully. Designers often keep it above about 40°. At small angles, most of the force only loads the pins.
 
@@ -81,5 +97,10 @@ A wiper: frame 100 mm, crank 20 mm, coupler 80 mm, rocker 70 mm. Check the mobil
 5. **Swing:** 69.5° − 36.2° = **33°**.
 
 **How do you get a larger swing?** Take a longer crank. With 40 mm it is 70°. But at 50 mm the condition only just holds, and beyond that the motor jams.
+
+Now drive the wiper yourself:
+
+<Lab id="link-wiper" />
+
 
 For more, see the notes on [mechanisms](https://www.u.arizona.edu/~pen/ame352/Notes%20PDF/1%20Fundamentals.pdf) of the University of Arizona.
