@@ -1,0 +1,69 @@
+---
+minutes: 45
+goals:
+  - Turn an idea into a hypothesis that can fail.
+  - Search the literature with a plan, and judge the search with two numbers.
+  - Prepare a study so that another person can repeat it.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From an idea to a hypothesis
+
+An idea is wide: "Coating X is good." A **hypothesis** is narrow and can fail. Build it in four steps:
+
+1. **Case.** What do you look at? Valves of steel, 20 mm wide.
+2. **Change.** What do you do? Coat them with X, or leave them bare.
+3. **Result.** What do you measure? Cycles until the leak is above 1 mL per hour.
+4. **Limit.** Which result would make you say "no"? Less than 30% more cycles.
+
+The limit must be fixed before the test. If you choose it later, you will find a limit that fits your wish.
+
+<Ask id="R10-01.q31" />
+
+**Does the measured result fit the question?** You ask if a course helps people learn, but you measure how much they like it. The number is easy to get, but it answers another question. This is the most common weak point of a study.
+
+### Search with a plan
+
+1. Write down the parts of your question: valve, coating, wear.
+2. Find other words for each part: coating, layer, film.
+3. Join other words with OR, and parts with AND: (coating OR layer OR film) AND valve AND wear.
+4. Write down the date, the data base, and the number of papers found.
+5. Look at the sources of the best papers, and at the papers that cite them. This is the **snowball** method.
+
+Two numbers judge a search:
+
+<Math tex={String.raw`\text{recall}=\frac{\text{good papers found}}{\text{all good papers}}\qquad \text{precision}=\frac{\text{good papers found}}{\text{all papers found}}`} display={true}/>
+
+<Diagram draw="sieve" args={{v:'240 / 90 / 30',names:'found / title fits / text fits',ask:'1'}} caption="Each step drops papers. Write down how many, and why." />
+
+**Example 1.** There are 40 good papers. Your search gives 200, and 30 of them are good. Recall: 30/40 = **75%**. Precision: 30/200 = **15%**.
+
+<Ask id="R10-01.q32" />
+
+More words with OR raise the recall, but you must read more. For a thesis, a high recall is worth the work.
+
+### Read in three rounds
+
+- **Round 1, five minutes:** title, summary, headings, figures, last part. Do I need this paper?
+- **Round 2, one hour:** read all, but skip the proofs. What is the claim, and which figure carries it?
+- **Round 3, some hours:** try to do the work again in your head. What was left unsaid?
+
+Most papers get only round 1. Write three lines about each paper: claim, method, weak point.
+
+### Make it repeatable
+
+**Reproduce** means: same data and same program give the same result. **Replicate** means: new data give the same result.
+
+For the first one, one folder must hold four things: the raw data, the program with its version, the settings, and a list of steps. Never change the raw data. Let a program do each step, not your hand.
+
+For the second one, others need the method in all details, also what did not work.
+
+<Ask id="R10-01.q33" />
+
+**When do two results agree?** Divide the difference by the joint uncertainty:
+
+<Math tex={String.raw`z=\frac{|x_1-x_2|}{\sqrt{u_1^2+u_2^2}}`} display={true}/>
+
+**Example 2.** 10.0 ± 0.3 and 10.8 ± 0.4: z = 0.8/0.5 = **1.6**. Below 2, so there is no conflict.

@@ -1,0 +1,69 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Chance is your friend
+
+You test a glue at two temperatures. Something else can change while you test: the day, the batch, the person.
+
+<Ask id="R10-02.q01" />
+
+Three rules protect you:
+
+- **Repeat**, to see how much the results scatter by themselves.
+- **Mix the order by chance**, so that hidden changes hit all settings alike.
+- **Block**, if you know what disturbs you. Two batches? Test all settings in each batch, and compare inside the batch.
+
+### Change more than one thing
+
+"Change only one thing at a time" sounds careful. But it can miss the best.
+
+A **factor** is what you change. Its **levels** are the values, for example low and high. In a **factorial** test, you try all combinations. Two factors with two levels make four tests: the corners of a square.
+
+<Ask id="R10-02.q02" />
+
+The **main effect** of a factor is the mean of its effects at all levels of the other one.
+
+<Diagram draw="factors" args={{y:'20 / 26 / 22 / 32',A:'heat',B:'pressure',unit:'strength',show:'1'}} caption="Strength of a glue at the four corners. On the right, the same four numbers as two lines." />
+
+If the lines are parallel, each factor does its own work. If not, there is an **interaction**.
+
+<Ask id="R10-02.q03" />
+
+<Explore id="R10-02" />
+
+### Where does the doubt come from?
+
+Each result has an **uncertainty**. A budget lists its sources, all in the unit of the result.
+
+<Math tex={String.raw`u=\sqrt{u_1^2+u_2^2+u_3^2+\dots}`} display={true}/>
+
+Why squares? The parts do not all have their worst day at the same time.
+
+<Ask id="R10-02.q04" />
+
+<Diagram draw="budget" args={{v:'0.3 / 1.2 / 0.1 / 0.4',names:'sensor / place / reading / scatter',unit:'K',show:'1'}} caption="A budget of a temperature. The joint value is only a bit larger than the largest part." />
+
+The largest part rules. A smaller part can nearly be forgotten.
+
+<Ask id="R10-02.q05" />
+
+**Repeats help only against scatter.** The mean of n readings scatters √n times less. But a sensor that shows 1 K too much does so each time.
+
+### Worked engineering example
+
+A glue shall be strong. Factors: heat (60 or 90 °C) and pressure (1 or 3 bar). Results in MPa, each a mean of three samples:
+
+| | 60 °C | 90 °C |
+| --- | --- | --- |
+| **1 bar** | 20 | 26 |
+| **3 bar** | 22 | 32 |
+
+1. **Effect of heat:** 6 at 1 bar, 10 at 3 bar. Mean: **8 MPa**.
+2. **Effect of pressure:** 2 at 60 °C, 6 at 90 °C. Mean: **4 MPa**.
+3. **Interaction:** half of the difference, (10 − 6)/2 = **2 MPa**. Heat helps more under pressure.
+4. **Uncertainty:** a single sample scatters by 1.5 MPa. A mean of three: 1.5/√3 = 0.87 MPa. A difference of two means: √2 × 0.87 = 1.2 MPa. A main effect uses all four corners: **0.87 MPa**.
+5. **Decision:** heat and pressure are clear. The interaction of 2 MPa is about 2.3 times its uncertainty: likely, but repeat it.
+
+For more, read [choosing an experimental design](https://itl.nist.gov/div898/handbook/pri/section3/pri3.htm) in the NIST/SEMATECH handbook.

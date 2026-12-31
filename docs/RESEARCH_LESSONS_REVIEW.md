@@ -19,3 +19,12 @@ The lessons M03-10 (Taylor expansions and numerical approximation), F00-05 (evid
 - The particles in the moving figure are far too large, and they do not hit each other.
 - Worked examples and the answers of choice questions were checked by the AI author only.
 - Study times are estimates. Nobody has measured them.
+
+## Research question, experiment design, numerical errors (R10-01 to R10-03)
+
+- Four levels each: 12 concepts, 16 relationships and 4 sources added to the atlas.
+- Figures in `src/lib/research.mjs`: search sieve, two-level plan with interaction lines, uncertainty budget, binary digits, results on refined grids. Two of them take the answer by a slider (binary digits, value at step zero).
+- Sources: National Academies 2019 on reproducibility and replicability, Keshav on reading papers, the NIST/SEMATECH handbook on experiment design, and the NASA Glenn page on grid convergence. They were used as links for further reading. Their full texts were not compared line by line with the lessons.
+- The numbers of the 1991 clock error (24 binary digits, 100 hours, 0.34 s) are the widely published ones. They were recalculated here, but the official report was not read for this review.
+- All number questions are solved a second time by another method in `scripts/test_questions.py`.
+- No independent expert has reviewed these lessons.

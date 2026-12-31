@@ -1857,6 +1857,38 @@
       "locator": "20th Century Theories of Scientific Explanation",
       "url": "https://plato.stanford.edu/entries/scientific-explanation-20th/",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nasem-reproducibility",
+      "author": "National Academies of Sciences, Engineering, and Medicine",
+      "title": "Reproducibility and Replicability in Science",
+      "locator": "Executive Summary, 2019",
+      "url": "https://www.nationalacademies.org/read/25303/chapter/2",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "keshav-paper",
+      "author": "S. Keshav",
+      "title": "How to Read a Paper",
+      "locator": "The three-pass approach and the literature survey",
+      "url": "https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nist-doe",
+      "author": "NIST/SEMATECH",
+      "title": "e-Handbook of Statistical Methods",
+      "locator": "§5.3 Choosing an experimental design",
+      "url": "https://itl.nist.gov/div898/handbook/pri/section3/pri3.htm",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "nasa-grid",
+      "author": "NASA Glenn Research Center, NPARC Alliance",
+      "title": "CFD Verification and Validation Web Site",
+      "locator": "Tutorial: Examining Spatial (Grid) Convergence",
+      "url": "https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -7106,6 +7138,126 @@
       "definition": "Most materials need more room when their particles move more.",
       "source_ids": [
         "physics2-kinetic"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "research.question",
+      "title": "Research question",
+      "lesson_id": "R10-01",
+      "definition": "A question that names the case, the change and the measured result, and that has no answer yet.",
+      "source_ids": [
+        "keshav-paper"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "research.literature",
+      "title": "Literature search",
+      "lesson_id": "R10-01",
+      "definition": "A planned way to find and judge what is already known.",
+      "source_ids": [
+        "keshav-paper"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "research.reproducibility",
+      "title": "Reproducibility",
+      "lesson_id": "R10-01",
+      "definition": "Others get the same result from the same data and the same steps.",
+      "source_ids": [
+        "nasem-reproducibility"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "research.replicability",
+      "title": "Replicability",
+      "lesson_id": "R10-01",
+      "definition": "A new study with its own data finds the same thing.",
+      "source_ids": [
+        "nasem-reproducibility"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "research.factorial",
+      "title": "Factorial experiment",
+      "lesson_id": "R10-02",
+      "definition": "All combinations of the levels of several factors are tested.",
+      "source_ids": [
+        "nist-doe"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "research.interaction",
+      "title": "Interaction",
+      "lesson_id": "R10-02",
+      "definition": "The effect of one factor depends on the level of another one.",
+      "source_ids": [
+        "nist-doe"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "research.blocking",
+      "title": "Blocking",
+      "lesson_id": "R10-02",
+      "definition": "Settings are compared inside groups that are alike, for example one batch.",
+      "source_ids": [
+        "nist-doe"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "research.budget",
+      "title": "Uncertainty budget",
+      "lesson_id": "R10-02",
+      "definition": "A list of all parts of an uncertainty in one unit, joined by the sum of squares.",
+      "source_ids": [
+        "nist-doe"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.rounding",
+      "title": "Rounding error",
+      "lesson_id": "R10-03",
+      "definition": "The error because a computer keeps only a limited number of digits.",
+      "source_ids": [
+        "nasa-grid"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.convergence",
+      "title": "Order of convergence",
+      "lesson_id": "R10-03",
+      "definition": "The power of the step with which the error of a method falls.",
+      "source_ids": [
+        "nasa-grid"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.verification",
+      "title": "Verification",
+      "lesson_id": "R10-03",
+      "definition": "Checking that the equations are solved right.",
+      "source_ids": [
+        "nasa-grid"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.validation",
+      "title": "Validation",
+      "lesson_id": "R10-03",
+      "definition": "Checking against reality that they are the right equations.",
+      "source_ids": [
+        "nasa-grid"
       ],
       "scientific_status": "draft"
     }
@@ -15867,6 +16019,182 @@
       "conditions": "Thin gas.",
       "source_ids": [
         "physics2-kinetic"
+      ]
+    },
+    {
+      "id": "edge.776",
+      "from": "science.hypothesis",
+      "to": "research.question",
+      "type": "prerequisite_for",
+      "reason": "A hypothesis is a possible answer to the question.",
+      "conditions": "Question can be tested.",
+      "source_ids": [
+        "keshav-paper"
+      ]
+    },
+    {
+      "id": "edge.777",
+      "from": "science.falsifiability",
+      "to": "research.question",
+      "type": "prerequisite_for",
+      "reason": "The question must allow an answer that you do not like.",
+      "conditions": "Empirical question.",
+      "source_ids": [
+        "keshav-paper"
+      ]
+    },
+    {
+      "id": "edge.778",
+      "from": "research.literature",
+      "to": "research.question",
+      "type": "relates_to",
+      "reason": "Reading shows what is still open.",
+      "conditions": "Search is planned.",
+      "source_ids": [
+        "keshav-paper"
+      ]
+    },
+    {
+      "id": "edge.779",
+      "from": "science.evidence-strength",
+      "to": "research.replicability",
+      "type": "prerequisite_for",
+      "reason": "A result found again by others is stronger evidence.",
+      "conditions": "Independent study.",
+      "source_ids": [
+        "nasem-reproducibility"
+      ]
+    },
+    {
+      "id": "edge.780",
+      "from": "research.reproducibility",
+      "to": "research.replicability",
+      "type": "distinguishes_from",
+      "reason": "Same data and steps, or new data.",
+      "conditions": "Terms as in the report of 2019.",
+      "source_ids": [
+        "nasem-reproducibility"
+      ]
+    },
+    {
+      "id": "edge.781",
+      "from": "science.random-assignment",
+      "to": "research.factorial",
+      "type": "prerequisite_for",
+      "reason": "Chance decides the order of the tests.",
+      "conditions": "Enough tests.",
+      "source_ids": [
+        "nist-doe"
+      ]
+    },
+    {
+      "id": "edge.782",
+      "from": "research.question",
+      "to": "research.factorial",
+      "type": "prerequisite_for",
+      "reason": "The question decides the factors and the measured result.",
+      "conditions": "Clear question.",
+      "source_ids": [
+        "nist-doe"
+      ]
+    },
+    {
+      "id": "edge.783",
+      "from": "research.factorial",
+      "to": "research.interaction",
+      "type": "prerequisite_for",
+      "reason": "Only tests of all combinations show an interaction.",
+      "conditions": "At least two factors.",
+      "source_ids": [
+        "nist-doe"
+      ]
+    },
+    {
+      "id": "edge.784",
+      "from": "science.confounder",
+      "to": "research.blocking",
+      "type": "prerequisite_for",
+      "reason": "A block holds a disturbing thing constant.",
+      "conditions": "The thing is known.",
+      "source_ids": [
+        "nist-doe"
+      ]
+    },
+    {
+      "id": "edge.785",
+      "from": "chance.propagation",
+      "to": "research.budget",
+      "type": "relates_to",
+      "reason": "The parts are carried over to the result.",
+      "conditions": "Small uncertainties.",
+      "source_ids": [
+        "nist-doe"
+      ]
+    },
+    {
+      "id": "edge.786",
+      "from": "measurement.uncertainty",
+      "to": "research.budget",
+      "type": "prerequisite_for",
+      "reason": "Each part is an uncertainty in the same unit.",
+      "conditions": "Independent parts.",
+      "source_ids": [
+        "nist-doe"
+      ]
+    },
+    {
+      "id": "edge.787",
+      "from": "taylor.order",
+      "to": "numerics.convergence",
+      "type": "prerequisite_for",
+      "reason": "The order comes from the first left-out term.",
+      "conditions": "Smooth solution.",
+      "source_ids": [
+        "nasa-grid"
+      ]
+    },
+    {
+      "id": "edge.788",
+      "from": "taylor.difference",
+      "to": "numerics.rounding",
+      "type": "relates_to",
+      "reason": "A small step makes the rounding error large.",
+      "conditions": "Limited digits.",
+      "source_ids": [
+        "nasa-grid"
+      ]
+    },
+    {
+      "id": "edge.789",
+      "from": "numerics.convergence",
+      "to": "numerics.verification",
+      "type": "prerequisite_for",
+      "reason": "The right order is the best sign of a right program.",
+      "conditions": "Known solution or three grids.",
+      "source_ids": [
+        "nasa-grid"
+      ]
+    },
+    {
+      "id": "edge.790",
+      "from": "science.validity-range",
+      "to": "numerics.validation",
+      "type": "prerequisite_for",
+      "reason": "Each comparison holds only for a range.",
+      "conditions": "Test and model describe the same case.",
+      "source_ids": [
+        "nasa-grid"
+      ]
+    },
+    {
+      "id": "edge.791",
+      "from": "numerics.verification",
+      "to": "numerics.validation",
+      "type": "distinguishes_from",
+      "reason": "Solve the equations right, or solve the right equations.",
+      "conditions": "Do the first one first.",
+      "source_ids": [
+        "nasa-grid"
       ]
     }
   ]

@@ -1,0 +1,67 @@
+---
+minutes: 60
+goals:
+  - Find effects in a plan with three factors.
+  - Know what a fraction of a plan costs.
+  - Say which part of a budget repeats can lower.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three factors, eight tests
+
+Write the plan with − and + signs. A changes in each line, B in each second line, C in each fourth:
+
+| Test | A | B | C | Result |
+|---|---|---|---|---|
+| 1 | − | − | − | 10 |
+| 2 | + | − | − | 18 |
+| 3 | − | + | − | 12 |
+| 4 | + | + | − | 20 |
+| 5 | − | − | + | 14 |
+| 6 | + | − | + | 22 |
+| 7 | − | + | + | 16 |
+| 8 | + | + | + | 24 |
+
+For each effect: add the results with +, subtract those with −, and divide by 4 (half of the tests). For an interaction, multiply the signs of its factors.
+
+**Example 1.** A: (18 + 20 + 22 + 24 − 10 − 12 − 14 − 16)/4 = 32/4 = **8**. B: (12 + 20 + 16 + 24 − 10 − 18 − 14 − 22)/4 = **2**. C = **4**. All interactions are 0.
+
+<Ask id="R10-02.q45" />
+
+**As a model.** With x = −1 for low and +1 for high, the factor in front of x is one **half** of the effect, since x goes over 2 steps: y = 17 + 4·x₁ + 1·x₂ + 2·x₃.
+
+### Only a part of the plan
+
+Seven factors need 2⁷ = 128 tests. But interactions of three and more factors are mostly small. So test only a half or a quarter of the corners, chosen by a rule such as C = A·B.
+
+The price: with C = A·B, the effect of C and the interaction AB always come together. They are **aliased**. You can only see their sum.
+
+<Ask id="R10-02.q46" />
+
+### How many tests?
+
+To see a difference d between two groups, with 80% success and a limit of 5%:
+
+<Math tex={String.raw`n\approx 16\left(\frac{s}{d}\right)^2\ \text{for each group}`} display={true}/>
+
+**Example 2.** s = 6 and d = 4: 16 × 2.25 = **36** for each group. If you first lower the scatter to 3, you need only **9**. Better measuring often beats more measuring.
+
+### Repeats do not cure a shift
+
+The scatter of a mean falls with 1/√n. The error of the sensor does not:
+
+<Math tex={String.raw`u=\sqrt{u_{sensor}^2+\frac{s^2}{n}}`} display={true}/>
+
+<Diagram draw="plot" args={{f:'(0.25+4/x)^0.5 / 0.5+0*x',names:'joint / sensor alone',xmin:'1',xmax:'40',ymin:'0',ymax:'2.2',xl:'number of readings',yl:'uncertainty in K'}} caption="After about 16 readings, more of them hardly help." />
+
+Both parts are equal at n = (s/u)². Here (2/0.5)² = 16.
+
+**A repeat is not a replicate.** Ten readings of one setup show only the scatter of the reading. Set up everything again to see the scatter of the whole test.
+
+### Differences
+
+If two values are independent, the uncertainty of their difference grows, while the difference is small. 100 ± 0.3 minus 95 ± 0.4 is 5 ± 0.5: **10%**.
+
+But if the same sensor measures both, its shift cancels out. So use one sensor for both, or swap two sensors half way.

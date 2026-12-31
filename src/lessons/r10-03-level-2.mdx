@@ -1,0 +1,64 @@
+---
+minutes: 50
+goals:
+  - Find where a formula loses digits, and repair it.
+  - Calculate the order from two errors.
+  - Name the checks for a program.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### How a computer stores a number
+
+A number is a sum of halves, quarters, eighths and so on, times a power of 2. The usual kind has 53 binary digits. This gives about **16 decimal digits**, with a relative rounding error of about 10⁻¹⁶.
+
+<Diagram draw="bits" args={{x:'0.1',n:'8',show:'1'}} caption="0.1 has no end in binary digits. So it is always a bit wrong." />
+
+0.5, 0.25 and 0.3125 are exact. 0.1 is not. So never ask if two calculated numbers are equal. Ask if their difference is small enough.
+
+### Where the digits go
+
+**Subtracting two nearly equal numbers** throws the leading digits away. The rounding error stays, but the result is small.
+
+**Example 1.** x² − 200x + 1 = 0. The small root is 100 − √9999. With 6 digits: 100.000 − 99.9950 = 0.0050. Only two digits are left. Better: small root = 1/(large root) = 1/199.995 = **0.00500013**.
+
+**Example 2.** 1 − cos x for a small x. Better: 2·sin²(x/2). The formula is the same in mathematics, but it does not subtract.
+
+<Ask id="R10-03.q31" />
+
+**Adding a small number to a very large one** loses the small one. So add small numbers first.
+
+### Cut error and order
+
+We replace a slope by a difference, and a curve by short lines. The error falls with the step h:
+
+<Math tex={String.raw`e(h)\approx C\,h^p`} display={true}/>
+
+p is the **order**. If you halve h, the error is divided by 2ᵖ. From two errors:
+
+<Math tex={String.raw`p=\frac{\ln(e_1/e_2)}{\ln(h_1/h_2)}`} display={true}/>
+
+**Example 3.** e = 0.08 with h = 0.2, and e = 0.01 with h = 0.1. Ratio 8 = 2³. So p = **3**.
+
+<Ask id="R10-03.q32" />
+
+**Get rid of the first error term.** For a halved step:
+
+<Math tex={String.raw`f(0)\approx f_{fine}+\frac{f_{fine}-f_{coarse}}{2^p-1}`} display={true}/>
+
+**Example 4.** Order 2, coarse 5.40, fine 5.10: 5.10 + (−0.30)/3 = **5.00**.
+
+**The price.** In 2D, half the step means 4 times the cells. In 3D, 8 times.
+
+### Three questions, three words
+
+- **Is the program right?** Code verification. Compare with an exact answer, and check the order.
+- **Is this calculation fine enough?** Solution verification. Refine the grid, and give an error.
+- **Is it the right model?** Validation. Compare with a test.
+
+Do them in this order. If the program is wrong, a good fit to a test is only luck.
+
+<Ask id="R10-03.q33" />
+
+**Checks that cost nothing:** units, signs, balance of mass and energy, symmetry, a simple case by hand, and an extreme case (zero load gives zero stress).

@@ -10,6 +10,7 @@ import {boltPlan,jointPlan,shoePlan,clutchPlan,coilPlan,journalAt} from '../src/
 import {loopPlan as circuitPlan,tankPlan,onoffPlan,springPlan} from '../src/lib/ctrl.mjs';
 import {statePlan,reachPlan,stepPlan,planCart} from '../src/lib/state.mjs';
 import {taylorPlan,gasPlan,groupPlan,causeLinks} from '../src/lib/deep.mjs';
+import {sievePlan,factorPlan,budgetPlan,bitsPlan,gridsPlan} from '../src/lib/research.mjs';
 import {locusPlan,rootsOf,freqPlan,pidPlan} from '../src/lib/freq.mjs';
 import {planePlan,secondPlan,reducePlan} from '../src/lib/resp.mjs';
 import {wallPlan,slabAt,swapPlan} from '../src/lib/heat.mjs';
@@ -552,4 +553,19 @@ test('Taylor, particle and group figures agree with other ways to calculate them
  {const p=gasPlan({T:500,M:40});let s=0,v1=0,v2=0;const h=1;for(let v=.5;v<5000;v+=h){const w=p.share(v)*h;s+=w;v1+=w*v;v2+=w*v*v}near(s,1);near(v1,p.mean);near(Math.sqrt(v2),p.rms)}
  {const p=groupPlan({g1:'81 87 / 234 270',g2:'192 263 / 55 80'});near(p.all[0],273/350);near(p.all[1],289/350);assert.ok(p.all[0]<p.all[1]&&p.parts.every(v=>v[0]>v[1]))}
  assert.deepEqual(causeLinks('both',true),['zy','xy']);
+});
+test('drawer, last corner and straight circle match other ways to calculate them',()=>{
+ const n=x=>Number(x.replace('−','-').split(/[ %]/)[0]);
+ for(const s of [0,50,100])assert.ok(Math.abs(n(rows('R10-01',s)['Share with an effect that a reader sees'])-3000/(30+.7*s))<.6);
+ for(const y of [8,26,50]){const r=rows('R10-02',y);assert.equal(n(r['Effect of speed, hot'])-n(r['Effect of speed, cold']),y-26);assert.equal(n(r['Interaction (half the difference)']),(y-26)/2)}
+ let s=Math.SQRT2;for(let k=2;k<=7;k++){const sides=2**k;assert.ok(Math.abs(n(rows('R10-03',k)['Length / diameter'])-sides*s/2)<1e-5);s=Math.sqrt(2-Math.sqrt(4-s*s))}
+});
+test('research figures: sieve, factors, budget, digits and grids agree with other ways to calculate them',()=>{
+ const near=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} ${b}`);
+ assert.deepEqual(sievePlan({v:'100 / 40 / 10'}).drop,[60,30]);
+ {const p=factorPlan({y:'20 / 30 / 24 / 50'}),at=(a,b)=>p.mean+a*p.A/2+b*p.B/2+a*b*p.AB/2;near(at(-1,-1),20);near(at(1,-1),30);near(at(-1,1),24);near(at(1,1),50)}
+ {const p=budgetPlan({v:'3 / 4 / 12'});near(p.total,13);near(p.share.reduce((a,b)=>a+b),1)}
+ for(const x of [.1,.3,.625]){const p=bitsPlan({x,n:20});assert.equal(p.D.join(''),x.toString(2).slice(2,22).padEnd(20,'0'))}
+ {const h=x=>7+.3*x**1.6,p=gridsPlan({f:[1,2,4].map(h).join(' / ')});near(p.p,1.6,1e-6);near(p.f0,7,1e-6)}
+ {const p=gridsPlan({f:'0.97050 / 0.96854 / 0.96178'});near(p.p,1.78618,1e-4);near(p.f0,.9713003,1e-5)}
 });

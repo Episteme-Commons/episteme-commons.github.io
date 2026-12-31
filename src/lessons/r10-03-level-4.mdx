@@ -1,0 +1,56 @@
+---
+minutes: 45
+goals:
+  - Explain how tiny errors have caused large failures.
+  - Defend a simulation in front of critical people.
+  - Know the limits: chaos, corners and new ranges.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### A tenth of a second
+
+A defence system counted time in tenths of a second. 0.1 has no end in binary digits, and it was cut after 24 of them. The error of each count was about 9.5 × 10⁻⁸ s. After 100 hours, there were 3.6 million counts:
+
+<Math tex={String.raw`3.6\times10^6\times 9.5\times10^{-8}=0.34\ \text{s}`} display={true}/>
+
+A rocket flies more than 500 m in this time. In 1991, one was missed, and 28 people died.
+
+<Diagram draw="plot" args={{f:'0.00342*x',xmin:'0',xmax:'100',ymin:'0',ymax:'0.4',xl:'hours since the start',yl:'error of the clock in s'}} caption="A small error with always the same sign grows with each step." />
+
+**What to learn:** errors with changing signs grow like √N, errors with one sign grow like N. Count whole steps, and multiply once. And: the system was tested for some hours only, but used for 100. It was outside of its validated range.
+
+### Two computers, two results
+
+(a + b) + c is not exactly a + (b + c) on a computer. With many cores, the order of the sums can change in each run. A difference in the 14th digit is normal. A difference in the 3rd digit is not: then the problem is badly conditioned, chaotic, or the program has a mistake.
+
+<Ask id="R10-03.q59" />
+
+**Chaos.** In the weather, a small error doubles every one to three days. 32 digits instead of 16 only move the limit by some weeks. So give up the single path, and calculate many runs with slightly different starts. Their spread is the forecast.
+
+### The number is a small one
+
+The drag of a body is often the difference of two large pressure sums. If each has 0.1% error and they cancel to 1%, the result has more than 10% error. Look for a form of the formula that has the small number directly.
+
+### The honest report
+
+1. Equations and what they leave out.
+2. Edges and inputs, with their uncertainty.
+3. Three grids, observed order, error range.
+4. When the solver stopped, and the balance of mass and energy.
+5. Comparison with a test that was not used for tuning.
+6. The range in which all this holds.
+
+<Ask id="R10-03.q60" />
+
+**If the model misses the test** although the grid is fine: first check how the test was really built. Then look for physics that was left out. Then look at the material laws. Turn no constant before you know the reason.
+
+### Interview questions
+
+Answer aloud first.
+
+- **"Verification or validation?"** Do we solve the equations right? Do we solve the right equations?
+- **"How do you know that your grid is fine enough?"** Three grids, observed order, and an error range for the value that matters.
+- **"Can a wrong model fit the data?"** Yes, by tuning, or when two mistakes cancel out. Test it on something new.
+- **"Why not simply use a tiny step?"** Work grows fast, and rounding grows with the number of steps.
