@@ -24,7 +24,9 @@ test('all authored lessons can be completed in sequence and remain after reload'
   const items=await page.evaluate(id=>JSON.parse(localStorage.getItem('episteme.questions.v1')!).closings[id].active.items,id);
   for(const item of items){
    const v:any=view(bank.questions.find((q:any)=>q.id===item.id),item);
-   if(v.kind==='number')await page.locator('[data-question]').getByRole('textbox').fill(show(v.answer));
+   // Some answers are set with the slider under the figure, not typed.
+   if(v.act)await page.locator('[data-question]').getByRole('slider').fill(String(v.answer));
+   else if(v.kind==='number')await page.locator('[data-question]').getByRole('textbox').fill(show(v.answer));
    else await page.locator('[data-question] .q-option').nth(v.options.findIndex((o:any)=>o.right)).click();
    await page.locator('[data-next]').click();
   }
