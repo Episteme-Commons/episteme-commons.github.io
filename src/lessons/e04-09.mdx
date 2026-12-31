@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -24,6 +25,10 @@ You know the state at the inlet and the pressure at the outlet. The missing seco
 
 Here k = c_p/c_v. For air k = 1.4, so the exponent (k − 1)/k is 0.286. Use kelvin. This is a polytropic process with n = k. Its curve in a p–v diagram is steeper than the one for constant temperature, because the gas gets colder as it expands.
 
+Press a gas without heat and without losses:
+
+<Lab id="isen-three" />
+
 <Ask id="E04-09.q02" />
 
 ### How do real machines differ?
@@ -33,6 +38,10 @@ Friction and whirls generate entropy. The real process starts at the same state 
 <Math tex={String.raw`\eta_{\text{turbine}}=\frac{h_1-h_2}{h_1-h_{2s}}\qquad\eta_{\text{compressor}}=\frac{h_{2s}-h_1}{h_2-h_1}`} display={true}/>
 
 <Ask id="E04-09.q03" />
+
+Drag the real outlet and compare both machines:
+
+<Lab id="isen-real" />
 
 **Why is one fraction upside down?** A turbine gives work, and the real one gives **less**. A compressor needs work, and the real one needs **more**. In both cases the smaller number is on top, so the efficiency stays below 100%.
 
@@ -47,6 +56,10 @@ Follow the steam in an h–s diagram. It enters at 6 MPa and 500 °C and leaves 
 <Explore id="E04-09" />
 
 Losses make the outlet steam drier. This is no comfort for the lost work, but too many water drops would damage the blades. So engineers watch the quality at the outlet.
+
+Now change the outlet pressure as well:
+
+<Lab id="isen-steam" />
 
 **Other devices:** for a pump, the perfect work is v(p₂ − p₁). For a nozzle, compare the kinetic energies. A throttle valve has no perfect version: it works only by friction.
 

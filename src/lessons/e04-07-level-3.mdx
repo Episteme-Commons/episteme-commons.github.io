@@ -1,11 +1,12 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Combine engines and heat pumps.
   - Solve machines with three temperatures.
   - Use the inequality of Clausius.
   - Find the best temperature when two effects compete.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -20,6 +21,10 @@ Two ideal engines share the way from T<sub>H</sub> to T<sub>L</sub>. The tempera
 | Same work | (T<sub>H</sub> + T<sub>L</sub>)/2 |
 
 **Why?** Along the chain, Q/T stays constant. So the work of each engine is proportional to its difference in temperature. The efficiency depends on the ratio.
+
+Move the cut between the engines:
+
+<Lab id="second-row" />
 
 <Ask id="E04-07.q45" />
 
@@ -38,6 +43,10 @@ The second line is the **inequality of Clausius**. For any cycle, the sum of Q/T
 
 **Example 2.** An engine takes 1000 kJ at 1000 K and gives off 450 kJ at 300 K. Sum: 1 − 1.5 = −0.5 kJ/K. It is possible but real. The lost work is 300 × 0.5 = 150 kJ.
 
+Plan a plant that gives work and heat for houses. The entropy tells you what is possible:
+
+<Lab id="second-three" />
+
 <Ask id="E04-07.q44" />
 
 ### An engine drives a heat pump
@@ -47,6 +56,8 @@ The second line is the **inequality of Clausius**. For any cycle, the sum of Q/T
 Follow the energy step by step: heat → work → more heat. Then add the waste heat of the engine, if it goes to the same place.
 
 **Example 3.** 1 kJ at 1000 K. The engine gives 0.7 kJ of work and 0.3 kJ to the room. The heat pump turns 0.7 kJ into 7 kJ. The room gets **7.3 kJ**.
+
+<Lab id="second-chain" />
 
 If heat drives a refrigerator, multiply both factors: (1 − T₀/T<sub>H</sub>)·T<sub>L</sub>/(T₀ − T<sub>L</sub>).
 
@@ -59,6 +70,10 @@ Heat needs a gap to flow. So the engine sees a colder flame and a warmer river. 
 Often two effects compete: a hot solar collector loses more heat, but a cold one gives a poor engine. Write the product, take the derivative, set it to zero. The answer often holds a square root:
 
 T<sub>best</sub> = √(T₀·T<sub>max</sub>), where T<sub>max</sub> is the temperature at which the collector loses everything.
+
+Find the top of the black curve:
+
+<Lab id="second-sun" />
 
 ### Exam traps
 

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -22,6 +23,10 @@ We write T₀ and p₀ for the temperature and the pressure of the surroundings.
 
 The factor 1 − T₀/T is the Carnot limit. So heat is worth more at a higher temperature.
 
+Try it with 100 kJ of heat:
+
+<Lab id="exg-grade" />
+
 <Ask id="E04-10.q02" />
 
 Compare the energy and the exergy of 1 kg of water. The room has 20 °C. Also try water that is **colder** than the room.
@@ -35,6 +40,10 @@ Energy is conserved, but exergy is not. Every irreversible process **destroys** 
 <Math tex={String.raw`W_{\text{lost}}=T_0\,S_{\text{gen}}`} display={true}/>
 
 This is the Gouy–Stodola theorem. It turns the abstract number S_gen into something you can pay for: kilojoules of lost work.
+
+Watch it for heat that flows from a hot body to a colder one:
+
+<Lab id="exg-fall" />
 
 <Ask id="E04-10.q03" />
 
@@ -51,6 +60,10 @@ The **second-law efficiency** compares what you do with the best that is possibl
 An electric heater has a first-law efficiency of 100%. But a room at 20 °C needs very little exergy. If it is 0 °C outside, a perfect heat pump would need only 7% of the electric power. So the second-law efficiency of the heater is 7%.
 
 <Ask id="E04-10.q05" />
+
+Compare four ways to do the same job:
+
+<Lab id="exg-house" />
 
 **The rule for practice:** match the quality of the source to the quality that the task needs. Do not warm a room with electric arcs or flames, if waste heat would do.
 

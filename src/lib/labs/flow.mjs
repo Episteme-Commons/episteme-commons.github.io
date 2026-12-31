@@ -7,7 +7,7 @@ const {line,arrow,text,pathOf,n,INK,BLUE,WARM,MUTED,dash}=pen;
 const rnd=(i,j)=>{const v=Math.sin((i+1)*12.9898+(j+1)*78.233)*43758.5453;return v-Math.floor(v)};
 const tint=t=>`color-mix(in srgb, ${WARM} ${n(100*clamp(t,0,1))}%, ${BLUE})`;
 // Axes with numbers. xs and ys are the values that get a label.
-const axes=(W,y0,h,x0,x1,v0,v1,xs,ys,xl,yl)=>{const X=x=>PAD+(x-x0)/(x1-x0)*(W-2*PAD),Y=v=>y0-(v-v0)/(v1-v0)*h;return {X,Y,ix:p=>x0+(p-PAD)/(W-2*PAD)*(x1-x0),iy:p=>v0+(y0-p)/h*(v1-v0),svg:line(PAD,y0,W-PAD+8,y0,INK,1.6)+line(PAD,y0,PAD,y0-h-8,INK,1.6)+xs.map(x=>text(X(x),y0+20,x,'middle',MUTED)).join('')+ys.map(v=>text(PAD-6,Y(v)+5,v,'end',MUTED)).join('')+text(W-14,y0+42,xl,'end',MUTED)+text(PAD+8,y0-h-6,yl,'start',MUTED)}};
+export const axes=(W,y0,h,x0,x1,v0,v1,xs,ys,xl,yl)=>{const X=x=>PAD+(x-x0)/(x1-x0)*(W-2*PAD),Y=v=>y0-(v-v0)/(v1-v0)*h;return {X,Y,ix:p=>x0+(p-PAD)/(W-2*PAD)*(x1-x0),iy:p=>v0+(y0-p)/h*(v1-v0),svg:line(PAD,y0,W-PAD+8,y0,INK,1.6)+line(PAD,y0,PAD,y0-h-8,INK,1.6)+xs.map(x=>text(X(x),y0+20,num(x),'middle',MUTED)).join('')+ys.map(v=>text(PAD-6,Y(v)+5,num(v),'end',MUTED)).join('')+text(W-14,y0+42,xl,'end',MUTED)+text(PAD+8,y0-h-6,yl,'start',MUTED)}};
 
 const pipeLab={
  title:'The same mass at every place',hint:'Drag the narrow part. Drag the speed at the inlet.',height:()=>370,start:{d:60,c:2},demo:u=>({d:snap(mix(100,40,wave(u)),2),c:2}),

@@ -1,11 +1,12 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Combine energy balance and entropy balance in one problem.
   - Find the best possible work between two bodies.
   - Handle a changing specific heat and the way p·vⁿ.
   - Calculate cycles from their shape in the T–s diagram.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -24,6 +25,10 @@ Mixing up both is the most common mistake here.
 **Example 1.** 1 kg of water goes from 300 to 400 K under pressure, in a bath of 400 K. Water: 4.18·ln(4/3) = 1.203. Bath: −418/400 = −1.045. New: **0.158 kJ/K**.
 
 With a first bath of 350 K, the sum is 0.083 kJ/K, about half. More baths, smaller gaps, less loss. This is why good heat exchangers have small gaps.
+
+Add baths one by one:
+
+<Lab id="ent-bath" />
 
 <Ask id="E04-08.q44" />
 
@@ -52,6 +57,10 @@ Heat at constant pressure goes in along a curve:
 3. Heat out: 300 × 1.104 = 331 kJ/kg.
 4. η = 1 − 331/603 = **45%**. Carnot would reach 67%.
 
+Drag the top corner and compare with Carnot:
+
+<Lab id="ent-loop" />
+
 If a side is straight, use the trapezium: mean temperature times Δs.
 
 ### Two tools that save time
@@ -72,6 +81,10 @@ Two tests, always both:
 2. Is S<sub>gen</sub> ≥ 0?
 
 **Example 3.** A box takes 1 kg/s of air at 300 K and 200 kPa. It gives off half at 400 K and half at 200 K, both at 100 kPa. Energy: the mean is 300 K, fine. Entropy: 0.5 × 1.005·ln(400 × 200/300²) + 0.287·ln 2 = −0.059 + 0.199 > 0. It is possible.
+
+Test this tube:
+
+<Lab id="ent-tube" />
 
 ### Exam traps
 

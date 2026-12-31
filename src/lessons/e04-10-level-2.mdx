@@ -1,11 +1,12 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Calculate the exergy of heat, of a flow and of a tank.
   - Find the exergy that a process destroys.
   - Rate a machine with the second-law efficiency.
   - Say why cold and vacuum also have value.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -25,11 +26,19 @@ import Diagram from '../components/Diagram.astro';
 
 <Diagram draw="ts" args={{from:'300 0',go:'c4.18 370 / s 300 / T 0',tmin:'280',tmax:'390'}} />
 
+Now add up the pieces yourself:
+
+<Lab id="exg-slice" />
+
 The area between the curve and the level line at T₀ is the exergy. The rest, below this line, must go to the surroundings.
 
 **Example 1.** 200 kg of water at 350 K, T₀ = 290 K. Energy: 200 × 4.18 × 60 = 50.2 MJ. Useless part: 290 × 836 × ln(350/290) = 45.6 MJ. Exergy: **4.6 MJ**, or 9%.
 
 <Ask id="E04-10.q32" />
+
+The tank has a surprise. Drag the pressure below 1 bar:
+
+<Lab id="exg-tank" />
 
 ### Two ways to the loss
 
@@ -64,6 +73,9 @@ The rule is always: what you want, divided by what you pay, both as exergy.
 
 - **Cold has exergy.** Heat Q that enters at T < T₀ is worth Q·(T₀/T − 1).
 - **Vacuum has exergy.** The atmosphere can push into it.
+
+<Lab id="exg-cold" />
+
 
 Exergy is never negative for a body or a tank. Any difference to the surroundings can drive something.
 
