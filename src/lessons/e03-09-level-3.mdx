@@ -7,6 +7,7 @@ goals:
   - Find the best section for strength, stiffness or mass.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -23,6 +24,8 @@ Wood and steel are joined, so they have the **same strain** at the same height. 
 3. The thin plates carry two thirds of the moment.
 
 If the plates lie on top or below, the axis may move. Then find the centroid of the changed section first.
+
+<Lab id="bend-pair" />
 
 ### Nails, glue and welds
 
@@ -46,6 +49,8 @@ Take one support away. The beam sags there. The support must push it back to zer
 4. Largest moment in the span: where V = 0, at 9/6 = 1.5 m from the roller: 9 × 1.5/2 = 6.75 kN·m.
 
 EI has dropped out. It returns if the support is a spring or if it settles.
+
+<Lab id="bend-prop" />
 
 <Ask id="E03-09.q44" />
 
@@ -78,6 +83,8 @@ If EI changes along the beam, integration gets long. Two rules help:
 <Ask id="E03-09.q45" />
 
 From a round log with the diameter d, the **strongest** beam has b² = d²/3. The **stiffest** has b = d/2. They differ, because Z and I weigh the height differently.
+
+<Lab id="bend-log" />
 
 For equal length and equal stiffness, compare the mass:
 

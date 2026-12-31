@@ -3,9 +3,9 @@
 import {solveBeam} from '../beam.mjs';
 import {pen} from '../pen.mjs';
 const {line,arrow,curl,text,pathOf,n,INK,BLUE,WARM,MUTED,dash}=pen;
-const PAD=46,YV=256,YM=400,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),snap=(x,s)=>Number((Math.round(x/s)*s).toFixed(6)),mix=(a,b,u)=>a+(b-a)*u;
+export const PAD=46;const YV=256,YM=400;export const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),snap=(x,s)=>Number((Math.round(x/s)*s).toFixed(6)),mix=(a,b,u)=>a+(b-a)*u;
 export const num=(x,d=1)=>{const v=Number(x.toFixed(d));return String(v===0?0:v).replace('-','−')};
-const scaleX=(L,W)=>[v=>PAD+v*(W-2*PAD)/L,x=>(x-PAD)*L/(W-2*PAD)];
+export const scaleX=(L,W)=>[v=>PAD+v*(W-2*PAD)/L,x=>(x-PAD)*L/(W-2*PAD)];
 // The value of a line [[x,y],…] at x. side −1 takes the value just left of a jump.
 export function valueAt(pts,x,side=-1){
  let r=pts[0][1];
@@ -15,18 +15,18 @@ export function valueAt(pts,x,side=-1){
 }
 export const peaks=M=>({hi:M.reduce((a,b)=>b[1]>a[1]+1e-9?b:a),lo:M.reduce((a,b)=>b[1]<a[1]-1e-9?b:a)});
 const until=(pts,x)=>[...pts.filter(p=>p[0]<x-1e-9),[x,valueAt(pts,x)]];
-const solve=s=>solveBeam({L:s.L,supports:s.sup,P:(s.P??[]).filter(p=>Math.abs(p[1])>1e-9),M:s.C??[],q:(s.q??[]).filter(q=>q[1]-q[0]>1e-6)});
-const glow=(x,y,c)=>`<circle cx="${n(x)}" cy="${n(y)}" r="5.5" fill="${c}"/>`;
+export const solve=s=>solveBeam({L:s.L,supports:s.sup,P:(s.P??[]).filter(p=>Math.abs(p[1])>1e-9),M:s.C??[],q:(s.q??[]).filter(q=>q[1]-q[0]>1e-6)});
+export const glow=(x,y,c)=>`<circle cx="${n(x)}" cy="${n(y)}" r="5.5" fill="${c}"/>`;
 const fillTo=(pts,X,Y,c,o=.2)=>pts.length<2?'':`<path d="M${n(X(pts[0][0]))} ${n(Y(0))}${pts.map(p=>`L${n(X(p[0]))} ${n(Y(p[1]))}`).join('')}L${n(X(pts.at(-1)[0]))} ${n(Y(0))}Z" fill="${c}" fill-opacity="${o}"/>`;
 // The beam as a bent strip. The stretched side is copper and the pressed side blue, stronger where the moment is larger.
-function strip(r,X,y,flex,big,from=0,to=Infinity,shift=0){
+export function strip(r,X,y,flex,big,from=0,to=Infinity,shift=0){
  const s=r.sag.filter(p=>p[0]>=from-1e-9&&p[0]<=to+1e-9),Y=v=>y-28*Math.tanh(v*flex/28),mid=s.map(p=>[X(p[0])+shift,Y(p[1])]);
  let o=`<path d="M${mid.map(p=>n(p[0])+' '+n(p[1]-7)).join('L')}L${[...mid].reverse().map(p=>n(p[0])+' '+n(p[1]+7)).join('L')}Z" fill="var(--panel)" stroke="${INK}" stroke-width="1.6"/>`;
  for(let i=1;i<s.length;i++){const m=valueAt(r.M,(s[i][0]+s[i-1][0])/2)/big,a=Math.min(.95,Math.abs(m));if(a<.03)continue;const [p,q]=[mid[i-1],mid[i]];
   for(const [d,c] of [[-5,m>0?BLUE:WARM],[5,m>0?WARM:BLUE]])o+=`<path d="M${n(p[0])} ${n(p[1]+d)}L${n(q[0]+.4)} ${n(q[1]+d)}" stroke="${c}" stroke-width="3.4" stroke-opacity="${a.toFixed(2)}"/>`}
  return {svg:o,at:v=>{let i=s.findIndex(p=>p[0]>=v-1e-9);if(i<0)i=s.length-1;return Y(i?mix(s[i-1][1],s[i][1],clamp((v-s[i-1][0])/(s[i][0]-s[i-1][0]||1),0,1)):s[0][1])}};
 }
-const foot=(kind,x,y)=>kind==='wall'?`<path d="M${n(x)} ${y-34}V${y+34}" stroke="${INK}" stroke-width="4"/>`+[-30,-18,-6,6,18,30].map(d=>line(x-(x<100?9:-9),y+d+7,x,y+d-3,MUTED,1.3)).join('')
+export const foot=(kind,x,y)=>kind==='wall'?`<path d="M${n(x)} ${y-34}V${y+34}" stroke="${INK}" stroke-width="4"/>`+[-30,-18,-6,6,18,30].map(d=>line(x-(x<100?9:-9),y+d+7,x,y+d-3,MUTED,1.3)).join('')
  :kind==='inner'?`<circle cx="${n(x)}" cy="${n(y)}" r="7" fill="var(--paper)" stroke="${INK}" stroke-width="2.4"/>`
  :`<path d="M${n(x)} ${y+8}l-12 20h24Z" fill="${MUTED}" fill-opacity=".35" stroke="${INK}" stroke-width="1.6"/>`+(kind==='roller'?`<circle cx="${n(x-6)}" cy="${y+33}" r="4" fill="none" stroke="${INK}" stroke-width="1.5"/><circle cx="${n(x+6)}" cy="${y+33}" r="4" fill="none" stroke="${INK}" stroke-width="1.5"/>`:line(x-17,y+29,x+17,y+29,INK,1.6));
 const tall=(p,k)=>18+Math.min(62,Math.abs(p)*k);
@@ -45,19 +45,19 @@ function scene(s,r,W,o){
  return {svg:out,at:b.at,X};
 }
 // One of the two lines below the beam. top is a fixed value, so the reader sees the line grow.
-function chart(pts,X,W,y0,h,top,c,name,unit,o={}){
+export function chart(pts,X,W,y0,h,top,c,name,unit,o={}){
  const Y=v=>y0-clamp(v/top,-1.25,1.25)*h,to=o.to??Infinity,shown=to===Infinity?pts:until(pts,to);
  let s=line(PAD,y0,W-PAD,y0,MUTED,1.2)+text(PAD-8,y0+5,name,'end',c)+text(PAD+16,y0-h-(o.gap??16),unit,'start',MUTED);
  if(to!==Infinity)s+=pathOf(pts.map(p=>[X(p[0]),Y(p[1])]),c,1.4,'stroke-opacity=".35" '+dash);
  return {svg:s+fillTo(shown,X,Y,c,o.fill??.2)+pathOf(shown.map(p=>[X(p[0]),Y(p[1])]),c,2.6),Y};
 }
-const tag=(x,y,t,c,W)=>{const w=t.length*8+12,l=clamp(x-w/2,2,W-w-2);return `<rect x="${n(l)}" y="${n(y-15)}" width="${w}" height="21" rx="5" fill="var(--paper)" stroke="${c}" stroke-width="1.2"/>`+text(l+w/2,y,t,'middle',c)};
+export const tag=(x,y,t,c,W)=>{const w=t.length*8+12,l=clamp(x-w/2,2,W-w-2);return `<rect x="${n(l)}" y="${n(y-15)}" width="${w}" height="21" rx="5" fill="var(--paper)" stroke="${c}" stroke-width="1.2"/>`+text(l+w/2,y,t,'middle',c)};
 const both=(s,r,W,o)=>{ // the lines of V and M with their peaks
  const [X]=scaleX(s.L,W),yv=YV,ym=YM,V=chart(r.V,X,W,yv,o.hv??38,o.v,BLUE,'V','Shear force in '+(o.unit??'kN'),{to:o.to}),M=chart(r.M,X,W,ym,o.hm??48,o.m,WARM,'M','Bending moment in '+(o.unit??'kN')+'·m',{to:o.to,fill:.16,gap:28});
  let t=V.svg+M.svg;if(o.peaks!==false){const {hi,lo}=peaks(r.M);for(const p of [hi,lo])if(Math.abs(p[1])>.02*o.m)t+=glow(X(p[0]),M.Y(p[1]),WARM)+tag(X(p[0]),M.Y(p[1])+(p[1]>0?-12:24),num(p[1]),WARM,W)}
  return {svg:t,V,M,X};
 };
-const grip=(id,x,y,label,value)=>({id,x,y,label,value});
+export const grip=(id,x,y,label,value)=>({id,x,y,label,value});
 const tailOf=(s,b,i,k)=>{const [v,p]=s.P[i];return [b.X(v),b.at(v)-9-tall(p,k)-2]};
 const pull=(y,at,k)=>Math.max(0,(at-9-y-18)/k); // from the height of the arrow's end back to its force
 const put=(l,i,v)=>l.map((a,j)=>j===i?v:a);

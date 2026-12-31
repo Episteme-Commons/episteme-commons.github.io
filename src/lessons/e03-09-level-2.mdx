@@ -7,6 +7,7 @@ goals:
   - Size a beam by strength and by sag.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -41,6 +42,8 @@ No force means that the sum of y·dA is zero. So **the neutral axis goes through
 
 The usual mistake is to forget A·d². Here it is two thirds of the answer.
 
+<Lab id="bend-tee" />
+
 ### Shear stress in beams
 
 If M changes along the beam, the pulls on both sides of a slice differ. Cut the slice along its length. The difference must pass through this cut as a shear stress:
@@ -58,6 +61,8 @@ A′ is the area **outside** the cut, ȳ′ is the distance of its centroid from
 
 At the outer edge, τ is zero. At the axis, σ is zero and τ is largest. For long beams, bending decides. For short beams, and for wood along its grain, check the shear.
 
+<Lab id="bend-slide" />
+
 ### From the moment to the sag
 
 For small slopes, the curvature is the second derivative of the sag. So EI·v″ = M (v upwards). Integrate twice. The supports give the two constants.
@@ -68,6 +73,10 @@ For small slopes, the curvature is the second derivative of the sag. So EI·v″
 2. EI·v′ = −P(Lx − x²/2) + C₁. At the wall, the slope is zero, so C₁ = 0.
 3. EI·v = −P(Lx²/2 − x³/6) + C₂. At the wall, v = 0, so C₂ = 0.
 4. At the tip: **slope PL²/(2EI)** and **sag PL³/(3EI)**.
+
+Watch the two integrations. Each line is the area under the line above it.
+
+<Lab id="bend-chain" />
 
 <Ask id="E03-09.q32" />
 

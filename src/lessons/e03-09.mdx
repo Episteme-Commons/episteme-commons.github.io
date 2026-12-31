@@ -1,4 +1,5 @@
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
 
@@ -7,6 +8,8 @@ import Explore from '../components/Explore.astro';
 Bend a rubber eraser. The outer side gets longer, and the inner side gets shorter. Somewhere in between lies a layer that keeps its length. It is called the **neutral axis**.
 
 Assume that flat sections of the beam stay flat and only tilt against each other. Then the strain grows in a straight line with the distance y from the neutral axis. In the elastic range, the stress does the same.
+
+<Lab id="bend-fibres" />
 
 <Ask id="E03-09.q01" />
 
@@ -58,6 +61,10 @@ This is a differential equation, and you only have to integrate twice. The first
 | On end supports, even load q | 5qL⁴/(384EI) |
 
 Look at the powers. The stress grows only with L, but the sag grows with L³. So long beams usually sag too much before they get too weak.
+
+The section matters as much as the length. Try it:
+
+<Lab id="bend-size" />
 
 <Explore id="E03-09" />
 
