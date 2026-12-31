@@ -1,5 +1,5 @@
 ---
-minutes: 85
+minutes: 93
 goals:
   - Test each assumption behind σ = My/I.
   - Follow a beam into yielding and collapse, and find what stays.
@@ -17,7 +17,7 @@ import Diagram from '../components/Diagram.astro';
 | --- | --- | --- |
 | long beam | height near the length | shear adds sag, sections warp |
 | straight beam | hooks, rings | higher stress on the inner side |
-| bending about a main axis | Z- and L-sections | it also sags sideways |
+| bending about a main axis | Z- and L-sections | it also sags sideways (**unsymmetrical bending**) |
 | load through the shear centre | channels | it twists |
 | Hooke’s law | beyond yield | the stress gets even |
 | small slope | thin strips | the arm gets shorter, the strip gets stiffer |
@@ -58,6 +58,16 @@ Here m is the moment line of a load of 1 at the place and in the direction of th
 <Ask id="E03-09.q57" />
 
 **Maxwell:** the effect of a load at A on B equals the effect of the same load at B on A.
+
+**Why is this true?** Load the beam twice, in a different order. f₁₂ is the movement at 1 from a load of 1 at 2.
+
+1. First P₁, then P₂. The work is ½P₁²f₁₁ + ½P₂²f₂₂ + P₁·P₂f₁₂. The last part has no ½, because P₁ is already there in full while P₂ moves it.
+2. First P₂, then P₁: the same, but with P₂·P₁f₂₁.
+3. The end is the same, and an elastic body does not remember the order. So f₁₂ = f₂₁.
+
+It also holds for a mix: the angle at A from a force of 1 at B equals the movement at B from a couple of 1 at A. In the laboratory, you can leave the gauge in one place and move the load instead.
+
+<Lab id="hold-swap" />
 
 **Least energy:** the true shape has the least total energy. A guessed shape is stiffer than nature. For a simple beam with a middle load, guess v = a·sin(πx/L). The result is δ = 2PL³/(π⁴EI) = PL³/(48.7EI). The true value is PL³/(48EI). This is an error of only 1.4%, and on the low side, as the theorem says.
 

@@ -1,10 +1,11 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Size a riser from the modulus and from the volume.
   - Calculate the filling time and the shape of a sprue.
   - Find the size of a pattern.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -36,6 +37,11 @@ Useful moduli:
 
 β is the loss as a liquid and during freezing, 3% to 7%. (More exactly, the riser loses volume itself.) For chunky castings, the time decides. For thin, wide ones, the volume decides.
 
+Which rule decides?
+
+<Lab id="cast-rules" />
+
+
 **Example 1.** A steel plate of 300 × 200 × 30 mm. V = 1800 cm³, A = 1500 cm². M = 1.2 cm. Riser: 1.44 cm = d/6, so d = **86 mm**. Its volume is 500 cm³. With β = 4%, you need 1800 × 0.04/0.14 = 514 cm³. So take **90 mm**.
 
 ### Filling
@@ -48,6 +54,11 @@ From the surface of the metal in the cup down to the lower end of the sprue: v =
 
 Both heights count from the **surface of the metal**.
 
+Shape the sprue:
+
+<Lab id="cast-taper" />
+
+
 <Diagram draw="plot" args={{f:'sqrt(50/x)',names:'needed area',xmin:50,xmax:300,ymax:1,xl:'way down from the surface in mm',yl:'area/area at the top'}} caption="The falling stream gets thinner. A tapered sprue follows it, so no air gets in." />
 
 <Ask id="E08-02.q32" />
@@ -56,6 +67,11 @@ Both heights count from the **surface of the metal**.
 
 - **1 : 2 : 2, unpressurized:** the sprue is the choke. Slow and calm. For aluminium.
 - **1 : 0.75 : 0.5, pressurized:** the gates are the choke. Always full, but fast. For iron.
+
+Change the gates:
+
+<Lab id="cast-gate" />
+
 
 ### Shrinking and the pattern
 

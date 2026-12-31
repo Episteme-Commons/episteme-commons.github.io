@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -19,6 +20,11 @@ The **true strain** compares each small step with the present size:
 <Math tex={String.raw`\varepsilon=\int_{h}^{h_0}\frac{dh}{h}=\ln\frac{h_0}{h}`} display={true}/>
 
 Now the steps add up: ln 2 + ln 2 = ln 4. As the volume is constant, A·h = A₀·h₀, you can also use the areas: ε = ln(A/A₀).
+
+Press in two steps:
+
+<Lab id="form-steps" />
+
 
 ### How strong must you press?
 
@@ -43,6 +49,11 @@ n is between 0.1 and 0.5. A large n means strong hardening. The mean value on th
 
 Large rolls and rough rolls bite better. This is why hot mills have large, rough rolls.
 
+Roll a plate:
+
+<Lab id="form-roll" />
+
+
 <Explore id="E08-03" />
 
 The plate gets thinner, but hardly wider. So it must get **longer**, and it leaves faster than it came in.
@@ -65,9 +76,24 @@ The plate gets thinner, but hardly wider. So it must get **longer**, and it leav
 
 The hole in the die is a little larger than the punch. If you want the **disc** (blanking), the die has the right size. If you want the **hole** (piercing), the punch has it.
 
+Punch a disc:
+
+<Lab id="form-cut" />
+
+
 **Bend it.** The outer side is stretched, the inner side is pressed. After the bend, it **springs back**. So you bend a bit too far. A strong metal with a small E springs back most.
 
+Bend a sheet:
+
+<Lab id="form-spring" />
+
+
 **Draw it.** Deep drawing pulls a round disc into a cup, for a pan or a can. The **drawing ratio** is D/d, blank to punch. Above about 2, the bottom tears off. Too little pressure on the edge gives folds, called **wrinkles**.
+
+Draw a cup:
+
+<Lab id="form-cup" />
+
 
 <Ask id="E08-03.q05" />
 

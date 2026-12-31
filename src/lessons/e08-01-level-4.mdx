@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Explain form and position tolerances and their gain.
   - Calculate a press fit.
   - Judge a process for a special part.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -22,7 +23,17 @@ A datum should be the face that also locates the part in the machine. Otherwise 
 
 **Round zones.** A position of ±0.1 mm in x and y is a square. Its corner is 0.14 mm away. A round zone with a diameter of 0.28 mm treats all directions alike and has 57% more area.
 
+Compare both zones:
+
+<Lab id="fit-zone" />
+
+
 **Bonus.** A bolt hole with more clearance may sit less exactly. The maximum material condition gives this bonus to each part.
+
+Earn the bonus:
+
+<Lab id="fit-bonus" />
+
 
 <Ask id="E08-01.q56" />
 
@@ -37,6 +48,11 @@ d is the joint, D the outer diameter of the hub. The hub has its largest pull at
 <Math tex={String.raw`\sigma_\theta=p\,\frac{D^2+d^2}{D^2-d^2}`} display={true}/>
 
 The joint passes on the torque T = μ·p·π·d·L·d/2.
+
+Design a press fit:
+
+<Lab id="fit-press" />
+
 
 **Example.** d = 50, D = 100 mm, δ = 40 µm: p = 60 MPa and σ<sub>θ</sub> = 100 MPa. With L = 60 mm and μ = 0.12: T = **1.7 kN·m**, without a key.
 

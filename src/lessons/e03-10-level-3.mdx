@@ -1,10 +1,11 @@
 ---
-minutes: 100
+minutes: 125
 goals:
   - Solve shafts that are clamped at both ends or made of two materials.
   - Compare solid shafts and tubes by ratios.
   - Use the shear flow in closed thin tubes.
   - Handle belts, gears, wrenches and pressure with torsion.
+  - Find effective lengths, slenderness and buckling loads by Euler and Rankine.
 ---
 import Ask from '../components/Ask.astro';
 import Lab from '../components/Lab.astro';
@@ -84,6 +85,50 @@ Books use two short cuts. They follow from Mohr’s circle:
 - equal **moment** (largest pull): ½(M + √(M² + T²))
 
 Use the first for ductile steel, the second for brittle material.
+
+### Columns with other ends
+
+Any column buckles in pieces of a sine. Find the length of one **half wave**, from one point without moment to the next. This is the **effective length** Le. Put it in place of L.
+
+| Ends | Le | Load, compared with hinged ends |
+| --- | --- | --- |
+| hinged and hinged | L | 1 |
+| clamped and free | 2L | ¼ |
+| clamped and clamped | L/2 | 4 |
+| clamped and hinged | about 0.7L (often L/√2) | 2 |
+
+<Lab id="post-ends" />
+
+### Slenderness, and where Euler stops
+
+Write I = A·k², where k is the radius of gyration. Then the stress at buckling is
+
+<Math tex={String.raw`\sigma_E=\frac{P_E}A=\frac{\pi^2E}{(L_e/k)^2}`} display={true}/>
+
+Le/k is the **slenderness**. Always use the smallest k. For a short bar, this stress grows without limit, but the material yields first. So Euler holds only if σE stays below the yield stress: Le/k must be above π√(E/σy). For steel with 200 GPa and 250 MPa, this is **89**.
+
+<Lab id="post-slender" />
+
+### Rankine: one formula for all lengths
+
+Real bars near this limit fail below both values. Rankine joined the two failures:
+
+<Math tex={String.raw`\frac1P=\frac1{P_c}+\frac1{P_E}\qquad\Rightarrow\qquad P=\frac{\sigma_c\,A}{1+a\,(L_e/k)^2}`} display={true}/>
+
+Pc = σc·A crushes a very short bar. In theory, a = σc/(π²E). Books give measured values of σc and a, for example 320 MPa and 1/7500 for soft steel. Use the values in the question.
+
+**Example 4.** A steel tube has D = 100 mm and d = 80 mm. It is 4 m long, clamped below and hinged above. σc = 320 MPa, a = 1/7500, E = 200 GPa. Find the safe load for a factor of 3.
+
+1. A = π(100² − 80²)/4 = 2827 mm². k = √(D² + d²)/4 = 32.0 mm.
+2. Le = 4000/√2 = 2828 mm. (Le/k)² = 7805.
+3. Rankine: 320 × 2827/(1 + 7805/7500) = 443 kN. Safe load: **148 kN**.
+4. Compare with Euler: π² × 200 000 × 2827/7805 = 715 kN. The slenderness is 88, so Euler no longer holds here, and he promises 61% too much.
+
+**Solid or hollow?** At the same area, a tube has more I. The gain is (1 + c²)/(1 − c²), with c = d/D.
+
+<Lab id="post-hollow" />
+
+**The shortest bar for Euler** is a common question. Set σE equal to the stress limit, find Le/k, and turn it into L with the ends given.
 
 ### Traps that cost marks
 

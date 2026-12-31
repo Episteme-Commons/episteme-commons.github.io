@@ -56,5 +56,12 @@ import {tireLabs} from './tire.mjs';
 import {axleLabs} from './axle.mjs';
 import {ballLabs} from './ball.mjs';
 import {boltLabs} from './bolt.mjs';
+import {fitLabs} from './fit.mjs';
+import {castLabs} from './cast.mjs';
+import {formLabs} from './form.mjs';
+import {chipLabs} from './chip.mjs';
+import {postLabs} from './post.mjs';
+import {holdLabs} from './hold.mjs';
+import {cubeLabs} from './cube.mjs';
 // All figures to play with. title, hint, height(W), start, demo(u), draw(state,W), grips(state,W), move(state,id,x,y,W), says(state), goals, presets.
-export const labs={...beamLabs,...bendLabs,...twistLabs,...mohrLabs,...rodLabs,...metalLabs,...stuffLabs,...freeLabs,...restLabs,...rubLabs,...shapeLabs,...goLabs,...sysLabs,...gasLabs,...steamLabs,...workLabs,...lawLabs,...flowLabs,...secondLabs,...entropyLabs,...isenLabs,...exergyLabs,...vapourLabs,...engineLabs,...fridgeLabs,...moistLabs,...filmLabs,...hydroLabs,...driftLabs,...fluxLabs,...thrustLabs,...headLabs,...scaleLabs,...pipeLabs,...lineLabs,...wingLabs,...soundLabs,...wheelLabs,...warmLabs,...coreLabs,...finLabs,...coolLabs,...convLabs,...riseLabs,...rayLabs,...swapLabs,...boilLabs,...massLabs,...linkLabs,...velLabs,...gearLabs,...camLabs,...spinLabs,...vibLabs,...tireLabs,...axleLabs,...ballLabs,...boltLabs};
+export const labs={...beamLabs,...bendLabs,...twistLabs,...mohrLabs,...rodLabs,...metalLabs,...stuffLabs,...freeLabs,...restLabs,...rubLabs,...shapeLabs,...goLabs,...sysLabs,...gasLabs,...steamLabs,...workLabs,...lawLabs,...flowLabs,...secondLabs,...entropyLabs,...isenLabs,...exergyLabs,...vapourLabs,...engineLabs,...fridgeLabs,...moistLabs,...filmLabs,...hydroLabs,...driftLabs,...fluxLabs,...thrustLabs,...headLabs,...scaleLabs,...pipeLabs,...lineLabs,...wingLabs,...soundLabs,...wheelLabs,...warmLabs,...coreLabs,...finLabs,...coolLabs,...convLabs,...riseLabs,...rayLabs,...swapLabs,...boilLabs,...massLabs,...linkLabs,...velLabs,...gearLabs,...camLabs,...spinLabs,...vibLabs,...tireLabs,...axleLabs,...ballLabs,...boltLabs,...fitLabs,...castLabs,...formLabs,...chipLabs,...postLabs,...holdLabs,...cubeLabs};

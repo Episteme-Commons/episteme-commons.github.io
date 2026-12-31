@@ -5003,7 +5003,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 360,
+      "estimated_minutes": 220,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "ode.characteristic",
@@ -5188,7 +5188,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 380,
+      "estimated_minutes": 230,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "taylor.polynomial",
@@ -8362,7 +8362,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 510,
+      "estimated_minutes": 310,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "force.free-body",
@@ -8549,7 +8549,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 595,
+      "estimated_minutes": 355,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "equilibrium.conditions",
@@ -8733,7 +8733,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 565,
+      "estimated_minutes": 335,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "friction.static",
@@ -8919,7 +8919,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 555,
+      "estimated_minutes": 335,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "section.centroid",
@@ -9103,7 +9103,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 590,
+      "estimated_minutes": 360,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "body.plane-motion",
@@ -9292,7 +9292,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 600,
+      "estimated_minutes": 360,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "solid.normal-stress",
@@ -9481,7 +9481,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 845,
+      "estimated_minutes": 355,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "solid.axial-stretch",
@@ -9664,7 +9664,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 570,
+      "estimated_minutes": 345,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "beam.shear-force",
@@ -9849,7 +9849,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 605,
+      "estimated_minutes": 388,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "beam.bending-stress",
@@ -10037,7 +10037,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 590,
+      "estimated_minutes": 425,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "torsion.shear-stress",
@@ -10221,7 +10221,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 995,
+      "estimated_minutes": 460,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "stress.principal",
@@ -10409,7 +10409,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 820,
+      "estimated_minutes": 350,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "material.grain",
@@ -10593,7 +10593,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 435,
+      "estimated_minutes": 270,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "thermo.system",
@@ -10781,7 +10781,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 460,
+      "estimated_minutes": 285,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "thermo.temperature",
@@ -10965,7 +10965,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 765,
+      "estimated_minutes": 335,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "phase.saturation",
@@ -11153,7 +11153,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 525,
+      "estimated_minutes": 320,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "transfer.heat",
@@ -11341,7 +11341,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 545,
+      "estimated_minutes": 335,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "firstlaw.closed",
@@ -11531,7 +11531,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 550,
+      "estimated_minutes": 335,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "flow.steady",
@@ -11722,7 +11722,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 550,
+      "estimated_minutes": 335,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "secondlaw.heat-engine",
@@ -11917,7 +11917,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 565,
+      "estimated_minutes": 345,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "entropy.entropy",
@@ -12100,7 +12100,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 825,
+      "estimated_minutes": 355,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "isentropic.process",
@@ -12288,7 +12288,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 520,
+      "estimated_minutes": 315,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "exergy.exergy",
@@ -12470,7 +12470,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 605,
+      "estimated_minutes": 365,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "steam.rankine",
@@ -12657,7 +12657,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 875,
+      "estimated_minutes": 375,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "gascycle.air-standard",
@@ -12851,7 +12851,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 575,
+      "estimated_minutes": 345,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "refrigeration.vapour-compression",
@@ -13033,7 +13033,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 480,
+      "estimated_minutes": 300,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "moistair.partial-pressure",
@@ -13218,7 +13218,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 440,
+      "estimated_minutes": 275,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluid.fluid",
@@ -13406,7 +13406,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 470,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluid.manometer",
@@ -13583,7 +13583,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 445,
+      "estimated_minutes": 280,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "flow.eulerian",
@@ -13766,7 +13766,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 445,
+      "estimated_minutes": 275,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluidlaw.control-volume",
@@ -13953,7 +13953,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 480,
+      "estimated_minutes": 300,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluidlaw.momentum-balance",
@@ -14131,7 +14131,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 695,
+      "estimated_minutes": 315,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluidlaw.bernoulli",
@@ -14312,7 +14312,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 450,
+      "estimated_minutes": 280,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "similarity.pi-theorem",
@@ -14491,7 +14491,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 445,
+      "estimated_minutes": 275,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "viscous.laminar",
@@ -14676,7 +14676,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 485,
+      "estimated_minutes": 300,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "pipe.friction-factor",
@@ -14860,7 +14860,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 470,
+      "estimated_minutes": 290,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "external.boundary-layer",
@@ -15045,7 +15045,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 480,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "gasflow.mach-number",
@@ -15230,7 +15230,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 710,
+      "estimated_minutes": 310,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "machine.euler-equation",
@@ -15417,7 +15417,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 475,
+      "estimated_minutes": 290,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "heat.conduction",
@@ -15607,7 +15607,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 480,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "conduction.heat-equation",
@@ -15790,7 +15790,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 480,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fin.fin",
@@ -15974,7 +15974,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 475,
+      "estimated_minutes": 290,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "transient.biot-number",
@@ -16159,7 +16159,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 480,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "convection.thermal-layer",
@@ -16345,7 +16345,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 470,
+      "estimated_minutes": 285,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "convection.natural",
@@ -16522,7 +16522,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 480,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "radiation.black-body",
@@ -16702,7 +16702,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 480,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "exchanger.counterflow",
@@ -16881,7 +16881,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 470,
+      "estimated_minutes": 285,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "boiling.curve",
@@ -17060,7 +17060,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 475,
+      "estimated_minutes": 290,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "mass.diffusion",
@@ -17241,7 +17241,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 450,
+      "estimated_minutes": 280,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "mechanism.link-joint",
@@ -17422,7 +17422,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 470,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "mechanism.relative-velocity",
@@ -17609,7 +17609,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 485,
+      "estimated_minutes": 300,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "gear.law",
@@ -17794,7 +17794,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 410,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "cam.program",
@@ -17975,7 +17975,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 685,
+      "estimated_minutes": 305,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "balance.static",
@@ -18160,7 +18160,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 480,
+      "estimated_minutes": 300,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "vibration.damping-ratio",
@@ -18347,7 +18347,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 490,
+      "estimated_minutes": 300,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "design.stress-concentration",
@@ -18532,7 +18532,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 475,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "shaft.equivalent-torque",
@@ -18715,7 +18715,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 480,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "bearing.rating-life",
@@ -18908,7 +18908,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 495,
+      "estimated_minutes": 300,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "joint.preload",
@@ -19096,7 +19096,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 255,
+      "estimated_minutes": 295,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "process.family",
@@ -19283,7 +19283,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 265,
+      "estimated_minutes": 300,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "casting.chvorinov",
@@ -19473,7 +19473,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 505,
+      "estimated_minutes": 325,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "forming.true-strain",
@@ -19663,7 +19663,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 495,
+      "estimated_minutes": 320,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "cutting.chip-ratio",
@@ -19846,7 +19846,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 425,
+      "estimated_minutes": 250,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "joining.heat-input",
@@ -20035,7 +20035,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 225,
+      "estimated_minutes": 230,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "erosion.spark",
@@ -20598,7 +20598,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 250,
+      "estimated_minutes": 245,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "planning.forecast",
@@ -20788,7 +20788,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 260,
+      "estimated_minutes": 255,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "planning.linear-program",

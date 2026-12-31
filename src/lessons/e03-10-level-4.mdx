@@ -1,10 +1,11 @@
 ---
-minutes: 90
+minutes: 105
 goals:
   - Explain why the simple formula belongs to round sections only.
   - Compare closed and open thin sections, and use the soap film picture.
   - Follow a shaft into yielding, shocks and whirling.
   - Answer open questions aloud, as in a BARC or PhD interview.
+  - Explain why real columns fail below the Euler load.
 ---
 import Ask from '../components/Ask.astro';
 import Lab from '../components/Lab.astro';
@@ -71,6 +72,24 @@ Cut a helical spring. The section carries a torque FD/2 and a force F. The energ
 Derive it in three lines: the wire has the length πDn, it twists by TL/(GJ), and the end moves by D/2 times this angle. On the inner side, direct shear and the short fibres raise the stress.
 
 <Lab id="twist-coil" />
+
+### Real columns are crooked
+
+Euler’s bar is perfectly straight. A real bar has a small bow a₀ from the start. The load makes it larger:
+
+<Math tex={String.raw`a=\frac{a_0}{1-P/P_E}\qquad\sigma_\text{max}=\frac PA+\frac{P\,a}Z`} display={true}/>
+
+So a real column does not jump at the Euler load. It bends more and more, and its inner side yields **before**. The Euler load is a limit that it never reaches.
+
+**Example.** A steel bar of 60 mm and 2 m is hinged. PE = 314 kN. It starts with a bow of only 4 mm. At 232 kN, the bow has grown to 4/(1 − 0.739) = 15.3 mm. The stress is 82 + 168 = **250 MPa**. The bar is lost at 74% of the Euler load.
+
+<Lab id="post-crook" />
+
+**Where does Rankine’s a come from?** Divide Pc by PE: σc·A·Le²/(π²E·A·k²) = [σc/(π²E)]·(Le/k)². So the formula contains nothing but the two limits. Measured values of a are larger or smaller, because they also carry the bows and the stresses from rolling. For soft steel, theory gives 320/(π² × 200 000) = 1/6170, and tests gave 1/7500.
+
+**A column that is free at its top.** Count v from the top, which has moved aside by δ. Then EI·v″ = P(δ − v), with v = 0 and v′ = 0 at the foot. The solution is v = δ(1 − cos κx). At the top, v = δ, so cos κL = 0 and κL = π/2. This gives π²EI/(4L²). Try it on paper.
+
+**Three more ways to buckle:** a thin wall folds locally, a narrow beam turns over sideways, and a thin tank dents under pressure from outside. In each one, stiffness and shape decide, not strength.
 
 ### Six interview questions
 

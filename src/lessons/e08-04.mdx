@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -21,6 +22,11 @@ With the **rake angle** α, by which the face of the tool leans back, the shear 
 <Math tex={String.raw`\tan\varphi=\frac{r\cos\alpha}{1-r\sin\alpha}`} display={true}/>
 
 **A large shear angle is good.** The shear zone is short, the chip is thin, and the force is small. You get it with a larger rake angle and with less friction. Merchant's model says φ = 45° + α/2 − β/2, where tan β is the friction coefficient.
+
+Move the shear plane:
+
+<Lab id="chip-cards" />
+
 
 Why not a very large rake angle? The edge gets thin and breaks.
 
@@ -50,6 +56,11 @@ Each metal needs a certain energy per volume, the **specific energy** u: about 1
 
 Nearly all of this power becomes **heat**. The chip carries most of it away.
 
+Set up a lathe:
+
+<Lab id="chip-lathe" />
+
+
 <Ask id="E08-04.q03" />
 
 ### How long does a tool live?
@@ -64,6 +75,11 @@ C is the speed for a life of one minute. n is about 0.1 for high-speed steel, 0.
 
 **A small n is cruel.** With n = 0.25, T goes with 1/V⁴. Twice the speed leaves one sixteenth of the life.
 
+Raise the speed:
+
+<Lab id="chip-taylor" />
+
+
 <Explore id="E08-04" />
 
 <Ask id="E08-04.q04" />
@@ -71,6 +87,11 @@ C is the speed for a life of one minute. n is about 0.1 for high-speed steel, 0.
 **So which speed is the best?** Slow: the machine and the worker cost much per part. Fast: you change tools all the time. The cheapest speed lies between. If a machine is dear, go faster.
 
 **The surface** gets smooth with a small feed and a large nose radius R of the tool. The height of the marks is about f²/(8R).
+
+Look at the marks:
+
+<Lab id="chip-marks" />
+
 
 <Ask id="E08-04.q05" />
 

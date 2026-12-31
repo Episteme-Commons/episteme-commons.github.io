@@ -332,6 +332,39 @@ f=L['eng-step'].facts({n:1,x:1});near(f.eta,1-300/1200*10**(2/7),.001);near(L['e
     { const f=F('group',{e:300,b:80,W:10}); near(f.turn,13.258,.001); near(f.max,Math.hypot(9.375,9.375+2.5),1e-3); } near(F('stop',{v:72,m:1000,d:20}).T,20,1e-9); near(F('pulse',{F:36,P:16,C:25}).a,23.72,.01);
     { const f=F('screw',{l:6,m:15,W:10}); near(f.T,36.9,.1); near(f.q,.259,.001); } near(F('shoe',{c:60,m:30,w:0}).N,775.9,.1); near(F('slip',{a:20,b:20,T:100}).Q,20,1e-9); near(F('cone',{a:30,m:25}).T,50,1e-9);
     near(F('settle',{L:100,z:0}).F,30,1e-9); { const m=F('glue',{l:25,G:500}); near(m.r,2.363/Math.tanh(2.363),.002); } near(F('descent',{s:6,v:20,e:0}).P,470.9,.1); }
+  // Processes, tolerances and fits, by hand
+  { const F=(id,st)=>labs['fit-'+id].facts(st);
+    near(F('cost',{q:30,F:10,V:2}).a,10.2,1e-9); near(F('cost',{q:30,F:10,V:2}).b,12,1e-9); near(F('cost',{q:30,F:10,V:2}).x,1225,1e-9); near(F('grade',{t:15,D:40}).it,7,0); near(F('pairs',{H:21,e:-7,T:13}).hi,41,1e-9); near(F('row',{z:3,t:10}).T,.3,1e-9);
+    near(F('letter',{l:3,g:1,h:2}).hi,50,1e-9); near(F('letter',{l:9,g:1,h:2}).hi,-18,1e-9); near(F('sort',{g:4,H:24,S:24}).v,12,1e-9); near(F('chain',{a:10,b:-5,c:-5}).g,.5,1e-9); near(F('setup',{q:20,a:5,t:30}).A,3.5,1e-9);
+    near(F('heat',{d:80,D:100,T:100}).g,120,1e-9); near(F('random',{z:9,t:10}).sq,.3,1e-9); near(F('check',{p:20,b:40,c:5}).d,10,1e-9); near(F('three',{q:30,F:30}).c[1],14000,1e-9); near(F('zone',{x:10,y:10}).r,.1414,1e-4); near(F('bonus',{h:104,e:10}).left,.1,1e-9);
+    { const f=F('press',{d:40,D:100,L:60}); near(f.p,63,1e-9); near(f.s,105,1e-9); near(f.T,1.781,.001); } }
+  // Casting, by hand
+  { const F=(id,st)=>labs['cast-'+id].facts(st);
+    near(F('freeze',{t:40,w:200,m:0}).M,1600/1120,1e-9); near(F('riser',{d:120,t:40,u:0}).er,9.4,1e-9); near(F('sprue',{h:200,A:500,V:2}).t,2.019,.001); near(F('pattern',{L:300,a:3,k:0}).p,309.978,1e-6);
+    near(F('rules',{t:30,w:200,b:4}).d2,75.9,.1); near(F('taper',{h:150,c:50,r:50}).p,0,1e-9); near(F('gate',{g:20,h:200}).vg,.9905,1e-4); near(F('shape',{q:10,k:0}).M,F('shape',{q:10,k:0}).d/5,1e-9); near(F('skin',{b:100,t:4,k:0}).s,50,1e-9);
+    near(F('below',{h:300,t:0}).q,2,1e-9); near(F('core',{k:2,V:2,h:100}).c,109.9,.1); near(F('mush',{r:60,g:20}).w,30,1e-9); near(F('arms',{q:0}).l,50,1e-9); near(F('feed',{t:20,L:200,c:0}).bad,110,1e-9); }
+  // Forming, by hand
+  { const F=(id,st)=>labs['form-'+id].facts(st);
+    near(F('steps',{a:20,b:10}).t,Math.log(4),1e-9); near(F('roll',{d:50,R:500,m:10}).v,1.25,1e-9); near(F('roll',{d:50,R:500,m:10}).L,50,1e-9); near(F('cut',{d:30,t:20,s:250}).F,47.12,.01); near(F('spring',{b:90,Y:400,R:20}).K,4e-6*8*.25-.03*2+1,.001);
+    near(F('cup',{D:100,p:0}).h,37.5,1e-9); near(F('press',{h:30,m:15}).F,1040,1); near(F('wire',{r:50,k:0}).u,Math.LN2,1e-9); near(F('flat',{a:90,R:10,t:20}).b,17.28,.01); near(F('neck',{q:25,k:25}).max,385.5,.2);
+    near(F('slant',{S:2,K:50}).F,50,1e-9); near(F('push',{w:1,d:50,x:50}).p,108.13,.01); near(F('powder',{g:64,e:72}).s,.0385,1e-4); near(F('rate',{m:80,e:0}).r,.98,1e-9); near(F('limit',{a:20,b:0}).th,-16.67,.01);
+    { const f=F('hill',{d:20,m:20,h:10}); near(f.at(0),1,1e-9); near(f.at(f.L),1,1e-9); } }
+  // Cutting metal, by hand
+  { const F=(id,st)=>labs['chip-'+id].facts(st);
+    near(F('cards',{f:30,a:0}).r,Math.tan(Math.PI/6),1e-9); near(F('lathe',{N:750,f:20,d:3}).P,4.24,.01); near(F('taylor',{V:150,k:25}).T,16,1e-9); near(F('marks',{f:20,R:8}).h,6.25,1e-9); near(F('rub',{c:1000,t:500,a:0}).m,.5,1e-9);
+    near(F('tests',{a:60,b:10}).k,.2263,1e-4); near(F('mill',{N:200,z:4,f:10}).F,80,1e-9); { const f=F('circle',{c:1200,t:600,f:22}); near(Math.hypot(f.s,f.n),f.R,1e-6); near(Math.hypot(f.F,f.N),f.R,1e-6); } near(F('least',{b:36,a:10,f:20}).best,32,1e-9);
+    near(F('best',{V:100,t:3,e:5}).T,24,1e-9); near(F('more',{v:200,f:100,d:100}).T,30/32,1e-9); near(F('code',{m:1,x:30,y:40}).L,50,1e-9); near(F('edge',{t:80,r:20}).min,6,1e-9); near(F('sag',{L:100,d:20,s:0}).w,42.44,.01);
+    near(Math.min(...Array.from({length:60},(_,i)=>F('lobes',{N:1500+20*i,b:1}).l)),20000/2000*2*.03*1.03,.01); }
+ { // Loads beside the middle, columns, clamped beams, stress in three directions
+  const F=(id,st)=>labs[id].facts(st);
+  near(F('post-off',{e:40,b:300/2,P:120}).hi,8*(1+1.6),1e-9);near(F('post-kern',{x:20,y:0}).lo,0,1e-12);near(F('post-kern',{x:60,y:0}).part,1/3,1e-6);
+  near(F('post-strut',{L:25,d:40}).Pe,39.69,.01);near(F('post-ends',{k:4,L:4}).Pe/F('post-ends',{k:1,L:4}).Pe,16,1e-9);near(F('post-slender',{l:160,S:250}).lim,88.86,.01);
+  near(F('post-crook',{P:20,a:4}).max,232,.6);near(F('post-hollow',{k:60,L:4}).x,1.36/.64,1e-9);
+  near(F('hold-bracket',{a:8,x:13}).top,11.61,.01);near(F('hold-bracket',{a:6,x:12}).top,12*216/48/4,1e-9);near(F('hold-ends',{c:20,k:2}).zero,4*.21132,1e-4);near(F('hold-ends',{c:20,k:1}).zero,1,1e-9);
+  near(F('hold-swap',{a:5,b:5}).one,1,1e-9);near(F('hold-swap',{a:2,b:7}).one,F('hold-swap',{a:2,b:7}).two,1e-12);
+  const c=F('cube-cut',{t:45,p:0});near(c.s,40,1e-9);near(c.tau,60,1e-9);
+  const r=F('cube-roots',{z:-20,t:30,v:0}).r;near(r[0],50+Math.sqrt(1800),1e-6);near(r[2],-20,1e-6);near(F('cube-hooke',{x:10,y:0,z:3}).e[2],0,1e-9);
+ }
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));

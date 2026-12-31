@@ -1,10 +1,11 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Design a fit from a wanted range of clearance.
   - Compare three processes and count bad parts.
   - Add tolerances by worst case and by squares.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -35,6 +36,11 @@ To slide a ring over a thicker shaft, you need
 
 with the interference δ and some room s for handling. An aluminium hub on a steel shaft loses its grip when it gets hot, because aluminium grows twice as much.
 
+Heat a ring:
+
+<Lab id="fit-heat" />
+
+
 ### Random errors
 
 In the worst case, all errors point the same way. With many parts, this hardly happens. If the errors are **independent and centred**, their squares add:
@@ -42,6 +48,11 @@ In the worst case, all errors point the same way. With many parts, this hardly h
 <Math tex={String.raw`T_\text{total}=\sqrt{T_1^2+T_2^2+\dots}`} display={true}/>
 
 For n equal parts, this is T·√n instead of T·n.
+
+Build many chains:
+
+<Lab id="fit-random" />
+
 
 <Diagram draw="plot" args={{f:'0.1*x / 0.1*sqrt(x)',names:'worst case / squares',xmax:16,ymax:1.6,xl:'number of parts',yl:'error in mm'}} caption="Parts with ±0.1 mm. With 16 parts, the likely error is only a quarter of the worst case." />
 
@@ -53,7 +64,17 @@ For n equal parts, this is T·√n instead of T·n.
 
 Each process is a line. The cheapest one is the lowest line at your N. Find **all** crossings, and drop a process that is never the lowest.
 
+Look for the lowest line:
+
+<Lab id="fit-three" />
+
+
 **Bad parts.** If a share p is rejected at the end, one good part costs c/(1 − p). If a step rejects parts, you also lose all the money spent before it. So check **before** a dear step.
+
+Choose the place of the check:
+
+<Lab id="fit-check" />
+
 
 ### The order of the steps
 

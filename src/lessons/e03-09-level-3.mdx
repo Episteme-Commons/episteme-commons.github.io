@@ -1,10 +1,11 @@
 ---
-minutes: 95
+minutes: 125
 goals:
   - Solve beams of two materials and built-up beams with nails.
   - Find reactions of beams with too many supports from the sag.
   - Use the moment-area rules and springs side by side.
   - Find the best section for strength, stiffness or mass.
+  - Use Macaulay’s brackets, fixed beams and beams of uniform strength.
 ---
 import Ask from '../components/Ask.astro';
 import Lab from '../components/Lab.astro';
@@ -13,7 +14,7 @@ import Diagram from '../components/Diagram.astro';
 
 ### Two materials in one beam
 
-Wood and steel are joined, so they have the **same strain** at the same height. The stress follows E. A trick makes it simple: replace the steel by wood that is **n = E(steel)/E(wood) times wider**. Keep all heights. Use the normal formula, and multiply the steel stress by n at the end.
+Wood with steel plates is called a **flitched beam**. Wood and steel are joined, so they have the **same strain** at the same height. The stress follows E. A trick makes it simple: replace the steel by wood that is **n = E(steel)/E(wood) times wider**. Keep all heights. Use the normal formula, and multiply the steel stress by n at the end.
 
 **Example 1.** Wood of 100 × 200 mm has a steel plate of 5 × 200 mm on each side. n = 20, M = 10 kN·m.
 
@@ -60,6 +61,54 @@ Useful results: both ends clamped with an even load give qL²/12 at the ends, qL
 
 <Ask id="E03-09.q69" />
 
+### One line for all loads: Macaulay
+
+With a load in the span, M has one formula left of it and another one right of it. You would need four constants. **Macaulay** found a shorter way: write one line for M, with brackets that count only if they are positive.
+
+**Example 3.** A simple beam of 6 m carries 12 kN at 4 m from the left. EI = 4000 kN·m². Find the largest sag.
+
+1. Left reaction: 12 × 2/6 = 4 kN. So EI·v″ = 4x − 12⟨x − 4⟩.
+2. Integrate twice, and **do not open the bracket**: EI·v = 4x³/6 − 12⟨x − 4⟩³/6 + C₁x + C₂.
+3. v = 0 at x = 0. The bracket is off there, so C₂ = 0.
+4. v = 0 at x = 6: 144 − 16 + 6C₁ = 0, so C₁ = −21.33.
+5. The slope is zero in the longer part: 2x² = 21.33, so x = 3.27 m.
+6. EI·v = 23.2 − 69.7 = −46.4 kN·m³. The sag is **11.6 mm**.
+
+<Lab id="hold-bracket" />
+
+The powers follow the load: a couple M₀ at a gives M₀⟨x − a⟩⁰, a force gives ⟨x − a⟩¹, and an even load from a gives q⟨x − a⟩²/2. If an even load **ends** before the beam does, let it run on and add an opposite load from there.
+
+### Fixed beams: both ends clamped
+
+A fixed beam is also called **encastré** or built-in. Take a simple beam and add a moment at each end, just large enough to bring the end slope back to zero.
+
+For an even load, the slope of the simple beam is qL³/(24EI). A moment M at both ends turns them back by ML/(2EI). Equal: **M = qL²/12**. For a load in the middle, PL²/16 = ML/2 gives **M = PL/8**.
+
+| Load | At the clamps | In the middle | Sag |
+| --- | --- | --- | --- |
+| P in the middle | PL/8 | PL/8 | PL³/(192EI) |
+| even load q | qL²/12 | qL²/24 | qL⁴/(384EI) |
+| P at a, with b = L − a | Pab²/L² and Pa²b/L² | | |
+
+The moment changes its sign at the **points of contraflexure**: at L/4 from the ends for the load in the middle, and at 0.211L for the even load. The beam has no bending there, so a joint can sit there.
+
+<Lab id="hold-ends" />
+
+If one clamp sinks by δ, both ends get the extra moment 6EIδ/L². So a stiff fixed beam suffers more from a bad foundation than a simple beam, which does not notice it at all.
+
+### Beams of uniform strength
+
+An even beam is fully stressed at one section only. In a beam of **uniform strength**, every section reaches the same stress. So Z must follow M along the beam. Z = bh²/6 gives two ways:
+
+- same height: the **width** follows M
+- same width: the **height** follows √M
+
+For a simple beam with a load in the middle, M = Px/2 up to the middle. So the width grows evenly from zero, or the height grows as √x. Leaf springs use the first way: cut the wide diamond into strips, and stack them.
+
+<Lab id="hold-taper" />
+
+**What does it cost?** With the same middle section, the first shape needs half of the metal and sags 1.5 times as much. The second needs two thirds and sags twice as much. Near the supports, M is small but V is not, so keep some metal for the shear.
+
 ### Beams as springs
 
 A beam has a stiffness, k = P/δ: 3EI/L³ for a cantilever and 48EI/L³ for a simple beam. Parts that move **together** share the load by stiffness. Parts that carry **the same force** one after the other add their sags.
@@ -71,7 +120,7 @@ If EI changes along the beam, integration gets long. Two rules help:
 1. The slope changes between A and B by the **area** of M/(EI) between them.
 2. The distance of B from the tangent at A is the **moment of this area about B**.
 
-**Example 3.** A cantilever has 2EI in its inner half and EI in its outer half. A load P acts at the tip.
+**Example 4.** A cantilever has 2EI in its inner half and EI in its outer half. A load P acts at the tip.
 
 1. Moment: PL at the wall, PL/2 halfway, zero at the tip.
 2. Outer half: a triangle with the area PL²/(8EI), and its centroid is L/3 from the tip. It gives PL³/(24EI).

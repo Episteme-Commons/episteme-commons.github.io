@@ -1,10 +1,11 @@
 ---
-minutes: 85
+minutes: 95
 goals:
   - Use Merchant’s circle for all forces and stresses.
   - Split the cutting power into shear and friction.
   - Find the cheapest and the fastest cutting speed.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -29,6 +30,11 @@ The tool pushes the chip with one force **R**. You can split it in three ways, a
 
 **Example 1.** α = 0°, t₀ = 0.2, t<sub>c</sub> = 0.5, w = 3 mm, F<sub>c</sub> = 1200, F<sub>t</sub> = 600 N. r = 0.4, φ = 21.8°. F<sub>s</sub> = 1114 − 223 = 891 N. Area 1.616 mm². τ<sub>s</sub> = **552 MPa**. μ = 0.5.
 
+Turn the shear plane in the circle:
+
+<Lab id="chip-circle" />
+
+
 ### Where does the power go?
 
 The speeds form a triangle, too:
@@ -40,6 +46,11 @@ F<sub>c</sub>·V = F<sub>s</sub>·V<sub>s</sub> + F·V<sub>c</sub>. Usually, 2/3
 **Check of example 1** with V = 2 m/s: total 2400 W. Friction 600 × 0.8 = 480 W. Shear 891 × 2/cos 21.8° = 1920 W. Sum: 2400 W.
 
 **Thin cuts need more energy per volume.** The edge is round and ploughs. So u rises as t₀ falls. Grinding is the extreme case.
+
+Why this shear angle and no other? Merchant looked for the smallest force:
+
+<Lab id="chip-least" />
+
 
 ### The cheapest speed
 
@@ -57,9 +68,19 @@ t<sub>t</sub> is the time to change a tool, C<sub>t</sub> the price of an edge, 
 
 The fastest production always needs a **higher** speed than the cheapest one. A good choice lies between both.
 
+Find the cheapest speed:
+
+<Lab id="chip-best" />
+
+
 ### The full Taylor equation
 
 V·T<sup>n</sup>·f<sup>a</sup>·d<sup>b</sup> = C, with exponents n < a and b < a in most tests. Solve it for T: the speed has the largest effect, then the feed, then the depth. So to remove more metal: first deeper, then more feed, and speed last.
+
+Compare speed, feed and depth:
+
+<Lab id="chip-more" />
+
 
 ### Machines that read a program
 
@@ -72,6 +93,11 @@ A CNC machine reads lines like `N20 G01 X60 Y80 F200`.
 | G02 / G03 | arc with / against the clock |
 | G90 / G91 | places from the origin / from the last point |
 | M03 / M05 | spindle on / off |
+
+Read a line of a program:
+
+<Lab id="chip-code" />
+
 
 F is the speed along the path. **Smallest step** = pitch of the screw / motor steps for one turn of the screw. **Example.** 5 mm and 500 steps: **10 µm**.
 

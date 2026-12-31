@@ -1,10 +1,11 @@
 ---
-minutes: 140
+minutes: 150
 goals:
   - Find the state of stress hidden in a shaft, a vessel or a strain rosette.
   - Use all five classic failure theories, and know which one a question asks for.
   - Join bending, torque, notches and mean stress in one fatigue check.
   - Spot the usual traps, and choose the short way when the clock runs.
+  - Tell plane stress from plane strain, and find the third stress.
 ---
 import Ask from '../components/Ask.astro';
 import Lab from '../components/Lab.astro';
@@ -48,6 +49,21 @@ Then draw the circle, and use Hooke’s law solved for the stresses:
 <Ask id="E03-11.q84" />
 
 <Lab id="mohr-gauges" />
+
+### Plane stress or plane strain?
+
+In three directions, each strain gets three parts:
+
+<Math tex={String.raw`\varepsilon_x=\frac1E\left[\sigma_x-\nu(\sigma_y+\sigma_z)\right]\qquad\gamma_{xy}=\frac{\tau_{xy}}G`} display={true}/>
+
+The other directions follow by changing the letters. Two cases need only a plane drawing:
+
+- **Plane stress:** σz = 0. A thin sheet, free on both faces. It still changes its thickness: εz = −ν(σx + σy)/E.
+- **Plane strain:** εz = 0. A long body that cannot stretch along z, such as a dam, a tunnel or a long roller. Then **σz = ν(σx + σy)**. It is not zero.
+
+**Example.** In a long steel part with ν = 0.3, σx = 120 MPa and σy = −20 MPa. No strain along z is possible. So σz = 0.3 × 100 = **30 MPa**. As the principal stresses, use 120, 30 and −20.
+
+<Lab id="cube-hooke" />
 
 ### Example 2: a weld on a tank
 

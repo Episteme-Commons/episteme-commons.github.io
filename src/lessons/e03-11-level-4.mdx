@@ -1,10 +1,11 @@
 ---
-minutes: 100
+minutes: 125
 goals:
   - Build the topic from two ideas, balance and turning, without a formula sheet.
   - Say what each rule assumes, and show a case where it fails.
   - Connect stress to matrices, materials, cracks and nuclear engineering.
   - Answer open questions aloud, as in a BARC or PhD interview.
+  - Find invariants, principal stresses and a normal from a full stress matrix.
 ---
 import Ask from '../components/Ask.astro';
 import Lab from '../components/Lab.astro';
@@ -49,6 +50,37 @@ So von Mises **cannot** see pressure. That is not a detail of the formula. It is
 3. Von Mises: 80 + 40 = **120 MPa**, three times the shear stress. Tresca gives the same.
 4. The insight: this is a simple pull of 120 MPa along the diagonal, plus a pressure of 40 MPa from all sides. No formula for a plate shows you that.
 
+### Do it with numbers: from the matrix to the principal stresses
+
+For three directions, there is no single circle. But three numbers stay the same in every frame, the **invariants**:
+
+<Math tex={String.raw`\begin{aligned}I_1&=\sigma_x+\sigma_y+\sigma_z\\I_2&=\sigma_x\sigma_y+\sigma_y\sigma_z+\sigma_z\sigma_x-\tau_{xy}^2-\tau_{yz}^2-\tau_{xz}^2\\I_3&=\det\boldsymbol\sigma\end{aligned}`} display={true}/>
+
+The principal stresses are the roots of **λ³ − I₁λ² + I₂λ − I₃ = 0**.
+
+**Example 2.** In MPa: σx = 10, σy = 25, σz = 55, τxy = 50, τyz = 40, τxz = −10.
+
+1. **Force on a cut.** Take n = (0, 0.6, 0.8). Each row times n: t = (30 − 8, 15 + 32, 24 + 44) = (22, 47, 68). This is **Cauchy’s formula**.
+2. Along the normal: σ = 0.6 × 47 + 0.8 × 68 = **82.6 MPa**. In the cut: τ = √(22² + 47² + 68² − 82.6²) = **22.2 MPa**.
+3. **Invariants.** I₁ = 90. I₂ = 250 + 1375 + 550 − 2500 − 1600 − 100 = −2025. I₃ = −182 250.
+4. **Roots.** λ³ − 90λ² − 2025λ + 182 250 = 0. Try 90: it fits. What remains is λ² = 2025. So the principal stresses are **90, 45 and −45 MPa**. Check: their sum is 90.
+5. **Direction for 90.** Solve (σ − 90·I)n = 0. The first two rows are −80a + 50b − 10c = 0 and 50a − 65b + 40c = 0. They give a : b : c = 1 : 2 : 2, so n = (1, 2, 2)/3.
+6. **Split.** The mean stress is 30 MPa. The deviator has 60, 15 and −75 MPa. The largest shear stress is (90 + 45)/2 = 67.5 MPa.
+
+<Lab id="cube-roots" />
+
+<Lab id="cube-cut" />
+
+### Strain is a matrix too
+
+Let u, v and w be the movements of a point along x, y and z. Strain is how they **change** from place to place:
+
+<Math tex={String.raw`\varepsilon_x=\frac{\partial u}{\partial x}\qquad\varepsilon_y=\frac{\partial v}{\partial y}\qquad\gamma_{xy}=\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}`} display={true}/>
+
+The other directions follow in the same way. In the strain matrix, the places beside the diagonal hold **γ/2**. Only then does it turn like the stress matrix.
+
+**Example 3.** u = (3x² + 2y)·10⁻⁴ and v = (4x + y²)·10⁻⁴, with x and y in metres. At x = 1, y = 2: εx = 6x = 6, εy = 2y = 4 and γxy = 2 + 4 = 6, all in 10⁻⁴. A movement that is the same everywhere, or a pure turn, gives no strain.
+
 ### Where do the rules break?
 
 A rule is only as good as its assumptions. For each one, know a case where it fails.
@@ -77,7 +109,7 @@ The crack runs when K reaches the **fracture toughness** <Math tex={String.raw`K
 
 <Lab id="mohr-crack" />
 
-**Example 2: leak or burst?** The wall of a pressure vessel is 12 mm thick and carries a hoop stress of 150 MPa. A crack along the axis slowly grows through the wall. Take Y = 1.
+**Example 4: leak or burst?** The wall of a pressure vessel is 12 mm thick and carries a hoop stress of 150 MPa. A crack along the axis slowly grows through the wall. Take Y = 1.
 
 1. New steel, <Math tex={String.raw`K_{Ic}`} /> = 100 MPa·√m: the critical half length is a = (100/150)²/π = 0.141 m = **141 mm**.
 2. A crack that has just gone through the wall is a few wall thicknesses long. It is far below 141 mm. So the vessel **leaks** first, and you notice it in time. Engineers call this [leak before break](https://www.nrc.gov/reading-rm/basic-ref/glossary/leak-before-break.html).
