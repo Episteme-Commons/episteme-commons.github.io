@@ -1,5 +1,5 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Find velocities with a shift and a turn, or with the instantaneous centre.
   - Find moments of inertia of rods, discs and other axes.
@@ -7,6 +7,7 @@ goals:
   - Use energy for turning bodies.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -38,6 +39,8 @@ At each moment, a turning body has one point C with zero velocity. If you know C
 
 If both velocities are parallel and at a right angle to the line between the points, compare their sizes. C lies where the speed would be zero.
 
+<Lab id="go-slide" />
+
 ### Moments of inertia
 
 I tells you how hard it is to start a turn. Mass far from the axis counts with the square of its distance.
@@ -50,6 +53,8 @@ I tells you how hard it is to start a turn. Mass far from the axis counts with t
 | Thin rod, length L | mL²/12 |
 
 For another parallel axis, add m·d². A rod about its end: mL²/12 + m(L/2)² = **mL²/3**. The radius of gyration i is defined by I = m·i².
+
+<Lab id="go-swing" />
 
 ### The equations of motion
 
@@ -67,6 +72,8 @@ For another parallel axis, add m·d². A rod about its end: mL²/12 + m(L/2)² =
 4. Check: friction may be at most μN. With N = 100 N, you need μ ≥ 0.2.
 
 **A pulley with mass.** Now the pulls on both sides differ: (T₁ − T₂)·r = I·α. For a solid disc, it acts like an extra mass of half the pulley mass at the rope.
+
+<Lab id="go-drum" />
 
 ### Energy
 
