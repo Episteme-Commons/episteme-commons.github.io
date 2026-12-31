@@ -1,0 +1,49 @@
+---
+minutes: 60
+goals:
+  - Calculate ridge weights, R² and leave-one-out errors.
+  - Use gradient steps and count the weights of a network.
+  - Solve small inverse problems and find the size of their errors.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The numbers of a fit
+
+<Math tex={String.raw`R^2=1-\frac{\sum (y_i-f_i)^2}{\sum (y_i-\bar y)^2}`} display={true}/>
+
+R² = 0 means: not better than the mean. On **new** data, R² can also be negative.
+
+**Leave one out** with the mean as the model: if you leave out point i, its error grows from r to r·n/(n − 1).
+
+**Example 1.** Points 2, 4, 9. Mean 5, residual of the last one 4. Without it, the mean is 3, and the error is 6 = 4 × 3/2.
+
+<Ask id="R10-09.q44" />
+
+### Learning in steps
+
+For large models, nobody solves the system at once. **Gradient descent** goes downhill in small steps:
+
+<Math tex={String.raw`w_{new}=w-\eta\,\frac{dS}{dw}`} display={true}/>
+
+For S = c·(w − w*)², the slope is 2c·(w − w*). Each step multiplies the error by (1 − 2cη). So it is stable for η < 1/c. This is the same rule as for time steps in a cooling problem!
+
+**Counting weights.** A layer with n inputs and m outputs has n·m weights and m constants: m·(n + 1).
+
+**Example 2.** 4 inputs, 10 hidden units, 1 output: 10 × 5 + 1 × 11 = **61** numbers. With 50 measured points, this can learn all of them by heart.
+
+### Inverse problems in numbers
+
+Write the cause as a sum of patterns. Pattern i comes through with the gain sᵢ. Going back divides by sᵢ. Ridge changes this to a filter:
+
+<Math tex={String.raw`x_i=\frac{s_i}{s_i^2+\lambda}\,y_i=\underbrace{\frac{s_i^2}{s_i^2+\lambda}}_{\text{filter}}\cdot\frac{y_i}{s_i}`} display={true}/>
+
+- Strong patterns (s² ≫ λ) pass: the filter is about 1.
+- Weak patterns (s² ≪ λ) are cut off: the filter is about 0.
+
+<Ask id="R10-09.q45" />
+
+**Example 3.** Gains 1 and 0.01; noise 0.02. Without λ, the weak pattern gets an error of 0.02/0.01 = **2**. With λ = 0.01: filter = 0.0001/0.0101 = 0.0099. Its error is only 0.02, but 99% of the pattern itself is lost too. This is the price.
+
+<Diagram draw="plot" args={{f:'x*x/(x*x+0.01)',xmin:'0',xmax:'1',ymin:'0',ymax:'1.2',xl:'gain s',yl:'filter'}} caption="λ = 0.01. Patterns with a gain far above √λ = 0.1 pass, the others are cut off." />

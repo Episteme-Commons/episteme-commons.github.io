@@ -1,0 +1,54 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Count what goes in and out
+
+Think of a room with two doors. Ten people come in by one door, seven leave by the other one. Then the room holds three people more. You do not need to know where each person stands.
+
+This is the whole idea of a **finite volume**. Cut the body into small cells. For each cell, count what comes in and what goes out through its faces.
+
+<Ask id="R10-07.q01" />
+
+What leaves one cell enters the next one. They share the same face, so they use the same number. Nothing can get lost in between.
+
+<Diagram draw="boxes" args={{q:'90 / 70 / 60 / 40',k:'2',unit:'W',show:'1'}} caption="Three cells with four faces. The heat that leaves cell 1 is the heat that enters cell 2." />
+
+<Ask id="R10-07.q02" />
+
+### What passes through a face?
+
+There are two ways to pass. Heat **spreads** from hot to cold, also in a body at rest. And a flow **carries** its heat along, like a river carries a leaf.
+
+<Ask id="R10-07.q03" />
+
+What does a flow carry through a face? It carries what comes from **upwind**, the side where the flow comes from. The cell behind the face does not know it yet.
+
+<Ask id="R10-07.q04" />
+
+In one time step, the flow may cross at most one cell. This share of a cell is the **Courant number**:
+
+<Math tex={String.raw`C=\frac{u\,\Delta t}{\Delta x}\le 1`} display={true}/>
+
+<Explore id="R10-07" />
+
+### How small must the cells be?
+
+Smaller cells are closer to the truth, but they cost more. So do it again with half the size, and compare.
+
+<Ask id="R10-07.q05" />
+
+### Worked engineering example
+
+Water flows through a heated pipe that is 2 m long. The flow is 0.1 kg/s, and the wall gives 840 W to each metre. The water enters at 20 °C. How warm does it leave? Water needs 4200 J per kg and kelvin.
+
+1. **Cut:** two cells of 1 m each. Each one gets 840 W.
+2. **What the flow carries:** 0.1 × 4200 = 420 W for each kelvin.
+3. **Cell 1:** in = out. 420 × 20 + 840 = 420 × T1. So T1 = 20 + 2 = **22 °C**.
+4. **Cell 2:** what leaves cell 1 comes in. T2 = 22 + 2 = **24 °C**.
+5. **Check the whole pipe:** 420 × (24 − 20) = 1680 W = 2 × 840 W. Right!
+
+The check in step 5 always works in this method, also with very few cells. That is why it is so popular for flows.
+
+For more, read [the finite volume concept](https://doc.cfd.direct/notes/cfd-general-principles/the-finite-volume-concept) in the open notes by Greenshields and Weller.

@@ -37,3 +37,14 @@ The lessons M03-10 (Taylor expansions and numerical approximation), F00-05 (evid
 - Sources: OpenStax Calculus Volume 1 §4.9 and Volume 2 §3.6, the Templates book on iterative methods, and the slides on the diffusion equation by Langtangen and Linge. They are links for further reading. Their full texts were not compared line by line with the lessons.
 - Material data (α of steel 12 mm²/s, speed of sound 5000 m/s) are rounded common values.
 - No independent expert has reviewed these lessons.
+
+## Finite volumes, calibration, data-driven models, communication (R10-07 to R10-10)
+
+- Four levels each: 16 concepts, 19 relationships and 4 sources added to the atlas. With them, all 135 places of the lesson plan are filled.
+- Figures in `src/lib/model.mjs`: cells with flows through their faces, a front that is carried along (upwind, central, limited), a curve with one knob, a polynomial with used and hidden points, bars over a cut axis, and results with ranges. Two of them take the answer on the figure (flow through a face, value of the knob).
+- `scripts/test_figures.mjs` checks that the cells keep the total, that the front keeps its amount and stays between 0 and 1 with the limiter, and that the fits agree with formulas.
+- Sources: Greenshields and Weller on finite volumes, Preston et al. on identifiability, notes of the University of Edinburgh on regularization, and Mensh and Kording on papers. They were read as summaries only, and they are links for further reading.
+- Rules of thumb (balance error below 0.1–1%, about 2 minutes for each slide, two joint uncertainties) are common practice, not laws.
+- The examples with companies, seals, oils and pumps are invented.
+- The titles and channels of the linked videos were checked, but the videos were not watched.
+- No independent expert has reviewed these lessons.

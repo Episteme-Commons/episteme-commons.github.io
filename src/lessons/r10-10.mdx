@@ -1,0 +1,58 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Read with a pencil
+
+You read: "Our new coating saves 20% energy." Do not believe it, and do not reject it. Ask four small questions.
+
+1. **What** exactly do they claim?
+2. **Compared to what?**
+3. **How** did they measure it, and how often?
+4. **What else** could explain it?
+
+<Ask id="R10-10.q01" />
+
+A result without a range is only half a result.
+
+<Ask id="R10-10.q02" />
+
+If two values are x and y, with the uncertainties u and v, compare their distance with the joint uncertainty:
+
+<Math tex={String.raw`\frac{|x-y|}{\sqrt{u^2+v^2}}`} display={true}/>
+
+Below about 2, the difference may well be chance.
+
+<Diagram draw="ranges" args={{m:'10 / 12',u:'0.6 / 0.8',names:'old / new',min:'8',max:'14',xl:'strength in MPa',show:'1'}} caption="The two values differ by 2 MPa. The joint uncertainty is 1 MPa." />
+
+### Show numbers honestly
+
+A picture is faster than words. So it can also lie faster. Look at the axis first.
+
+<Ask id="R10-10.q03" />
+
+<Explore id="R10-10" />
+
+### Write one message
+
+A reader has little time. So a good text has **one** main message. Put it into the title, and say it again in the first lines.
+
+<Ask id="R10-10.q04" />
+
+Each part then has the same simple order: first the question, then what you found, and then what it means. Do not write what you did day by day.
+
+<Ask id="R10-10.q05" />
+
+### Worked engineering example
+
+You tested a new pump wheel. Old: 71.0% efficiency, new: 73.4%. Five runs each, with a standard uncertainty of 0.6% for both. Write the abstract.
+
+1. **Check first:** difference = 2.4%. Joint uncertainty = √(0.6² + 0.6²) = 0.85%. Ratio = **2.8**. Chance alone is unlikely.
+2. **Why it matters:** "Small pumps run day and night, and waste much energy at the inlet."
+3. **What was missing:** "It was not known if a rounder inlet edge helps at this size."
+4. **What we did and found:** "We compared two wheels in five runs each. The new one raised the efficiency from 71.0% to 73.4% (difference 2.4 ± 0.85%)."
+5. **What it means, with limits:** "For pumps of this size at the design flow, the edge is worth a change. Other flows were not tested."
+6. **Title:** "A rounder inlet edge raises the efficiency of a small pump by 2.4 points".
+
+For more, read [ten simple rules for structuring papers](https://pmc.ncbi.nlm.nih.gov/articles/PMC5619685/) by Mensh and Kording.

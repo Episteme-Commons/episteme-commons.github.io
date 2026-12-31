@@ -1,0 +1,58 @@
+---
+minutes: 60
+goals:
+  - Solve calibration problems with weights, logarithms and two unknowns.
+  - Find which combinations of parameters the data can fix.
+  - Judge a validation with numbers.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Weighted squares
+
+Points with small scatter should count more:
+
+<Math tex={String.raw`\chi^2=\sum\frac{(y_i-f_i)^2}{\sigma_i^2},\qquad \bar y=\frac{\sum y_i/\sigma_i^2}{\sum 1/\sigma_i^2}`} display={true}/>
+
+A good model gives about χ² ≈ n − m, with n points and m parameters. Much more means: the model is wrong, or the scatter is larger than you thought. Much less means: the scatter was set too large, or the model has too many knobs.
+
+**Example 1.** 10.0 ± 0.1 and 10.6 ± 0.2. Weights 100 and 25: mean = (1000 + 265)/125 = **10.12**. Scatter of the mean: 1/√125 = **0.089**.
+
+<Ask id="R10-08.q45" />
+
+### Which mix can you find?
+
+Write the model and look where the parameters stand.
+
+| Model | The data give | Not alone |
+|---|---|---|
+| Q = h·A·ΔT | h·A | h, A |
+| y = A·e^(−(k₁+k₂)t) | A, k₁ + k₂ | k₁, k₂ |
+| ω = √(k/m) | k/m | k, m |
+| y = a·x/(b + x), only small x | a/b | a, b |
+
+The last line is a trap: the structure is fine, but the **range** of the data is wrong. With large x, y goes to a, and both can be found.
+
+**Example 2.** A cooling body: T falls with k = h·A/(m·c). You measure k = 0.002 1/s. You know m·c = 500 J/K and A = 0.05 m². So h = 0.002 × 500/0.05 = **20 W/(m²·K)**. Without m·c, you would have only the ratio.
+
+<Ask id="R10-08.q46" />
+
+### How flat is the valley?
+
+Plot the smallest S for each fixed value of one parameter and let the others adapt. This is the **profile**.
+
+- A clear bowl: identifiable. The 95% range ends where χ² has grown by 3.84.
+- Flat on one side: only a lower or an upper limit.
+- Flat on both sides: not identifiable.
+
+<Diagram draw="plot" args={{f:'(x-2)*(x-2)*4 / 0.12*(x-2)*(x-2) / 3.84+0*x',xmin:'0',xmax:'4',ymin:'0',ymax:'6',xl:'fixed value of the parameter',yl:'growth of χ²'}} caption="The steep bowl crosses 3.84 close to 2: a well-known parameter. The flat one never reaches it here: a badly known one." />
+
+### Validation with numbers
+
+E = model − test. u = √(u_test² + u_input² + u_num²).
+
+- |E| ≤ about 2u: no model error can be seen. This is "as good as the test", not "right".
+- |E| > 2u: the model has an error of about E.
+
+**Example 3.** E = 6 K, with 2, 1.5 and 0.5 K: u = 2.55 K, 2u = 5.1 K. So the model has a visible error.

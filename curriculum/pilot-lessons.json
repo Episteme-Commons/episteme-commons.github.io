@@ -24273,6 +24273,735 @@
           "edge.807"
         ]
       }
+    },
+    {
+      "id": "R10-07",
+      "title": "Finite difference and finite volume models",
+      "prerequisites": [
+        "R10-06",
+        "E05-04",
+        "E06-02"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 220,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "volumes.face-flux",
+        "volumes.conservation",
+        "volumes.upwind",
+        "volumes.numerical-diffusion"
+      ],
+      "revisited_concepts": [
+        "numerics.discretisation",
+        "fluidlaw.control-volume",
+        "conduction.heat-equation"
+      ],
+      "source_ids": [
+        "cfd-direct-volume",
+        "langtangen-diffusion",
+        "cimbala-cv",
+        "lienhard-heat",
+        "mit-sources",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "R10-07.face",
+          "action": "Balance a cell from the flows through its faces.",
+          "level": "apply",
+          "evidence_task": "Do the balance for three cells in a row.",
+          "concept_ids": [
+            "volumes.face-flux",
+            "volumes.conservation"
+          ]
+        },
+        {
+          "id": "R10-07.carry",
+          "action": "Say what a flow carries through a face.",
+          "level": "apply",
+          "evidence_task": "Do two upwind steps by hand.",
+          "concept_ids": [
+            "volumes.upwind",
+            "volumes.numerical-diffusion"
+          ]
+        },
+        {
+          "id": "R10-07.grid",
+          "action": "Choose cells, and check that the answer does not depend on them.",
+          "level": "explain",
+          "evidence_task": "Compare the results of two grids.",
+          "concept_ids": [
+            "volumes.conservation"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Notes on Computational Fluid Dynamics §4.1 (Greenshields, Weller); original examples and exercises; see docs/RESEARCH_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How does a computer follow a flow without losing any of it?",
+        "explanation_ref": "src/lessons/r10-07.mdx",
+        "visual_model": "Interactive hot front that is carried through cells.",
+        "equations_and_assumptions": "in − out + source = change; C = u·Δt/Δx ≤ 1",
+        "worked_example": "Heated pipe, two cells: 20 °C, 22 °C, 24 °C.",
+        "exercises": [
+          {
+            "id": "r10-07.exercise.1",
+            "prompt": "Four cells at rest each make 15 W. The left end is closed. Find the flow through every face.",
+            "hints": [
+              "Start at the closed end.",
+              "Each cell adds 15 W."
+            ],
+            "solution": "0, 15, 30, 45 and 60 W. Check: 4 × 15 = 60 W leave at the right end. Mastery: all faces and the check of the total.",
+            "outcome_ids": [
+              "R10-07.face"
+            ]
+          },
+          {
+            "id": "r10-07.exercise.2",
+            "prompt": "Cells: 100, 100, 0, 0. The flow goes to the right with C = 0.5. Do two upwind steps.",
+            "hints": [
+              "new = old + 0.5 × (left − old).",
+              "After step 1: 100, 100, 50, 0."
+            ],
+            "solution": "After step 2: 100, 100, 75, 25. The true front would be sharp. Mastery: both steps, and the blur explained.",
+            "outcome_ids": [
+              "R10-07.carry"
+            ]
+          },
+          {
+            "id": "r10-07.exercise.3",
+            "prompt": "Three grids give 71, 74 and 75 °C, each with half the size of the last one. What do you expect for very small cells?",
+            "hints": [
+              "Changes: 3 and 1.",
+              "The changes get three times smaller each time."
+            ],
+            "solution": "The next ones are 1/3, 1/9 …, together 0.5. So about 75.5 °C. Mastery: the pattern and the sum of the rest.",
+            "outcome_ids": [
+              "R10-07.grid"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "r10-07.recall.1",
+            "prompt": "What do two neighbour cells share?",
+            "answer": "Their face, and so the same flow.",
+            "outcome_ids": [
+              "R10-07.face"
+            ]
+          },
+          {
+            "id": "r10-07.recall.2",
+            "prompt": "Why is the total always right?",
+            "answer": "The inner flows cancel in the sum.",
+            "outcome_ids": [
+              "R10-07.face"
+            ]
+          },
+          {
+            "id": "r10-07.recall.3",
+            "prompt": "What does upwind mean?",
+            "answer": "The side where the flow comes from.",
+            "outcome_ids": [
+              "R10-07.carry"
+            ]
+          },
+          {
+            "id": "r10-07.recall.4",
+            "prompt": "What must the Courant number be here?",
+            "answer": "One or below.",
+            "outcome_ids": [
+              "R10-07.carry"
+            ]
+          },
+          {
+            "id": "r10-07.recall.5",
+            "prompt": "How do you check the grid?",
+            "answer": "Halve the cells and compare the answers.",
+            "outcome_ids": [
+              "R10-07.grid"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain how a computer counts heat in a pipe with cells, and why nothing gets lost. Mastery: cell, face, in and out, and the sum of all cells.",
+        "limitations": "One row of equal cells; constant material and speed.",
+        "connection_ids": [
+          "edge.808",
+          "edge.809",
+          "edge.810",
+          "edge.811",
+          "edge.812",
+          "edge.813"
+        ]
+      }
+    },
+    {
+      "id": "R10-08",
+      "title": "Calibration, identifiability and validation",
+      "prerequisites": [
+        "R10-02",
+        "R10-03",
+        "M04-08"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 220,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "inference.calibration",
+        "inference.identifiability",
+        "inference.sensitivity",
+        "inference.independent-test"
+      ],
+      "revisited_concepts": [
+        "chance.least-squares",
+        "chance.residual",
+        "numerics.validation"
+      ],
+      "source_ids": [
+        "preston-think-before-fit",
+        "openstax-regression",
+        "nasa-grid",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "R10-08.fit",
+          "action": "Set an unknown number so that the model agrees with data.",
+          "level": "apply",
+          "evidence_task": "Calibrate a model with one unknown by hand.",
+          "concept_ids": [
+            "inference.calibration"
+          ]
+        },
+        {
+          "id": "R10-08.unique",
+          "action": "Say if the data can fix the number at all.",
+          "level": "explain",
+          "evidence_task": "Give one model with a parameter that can not be found.",
+          "concept_ids": [
+            "inference.identifiability",
+            "inference.sensitivity"
+          ]
+        },
+        {
+          "id": "R10-08.test",
+          "action": "Judge a model with new data, and say its limits.",
+          "level": "explain",
+          "evidence_task": "Write the test plan for one model.",
+          "concept_ids": [
+            "inference.independent-test"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Think before you fit (Preston, Wilkinson, Clayton, Chappell, Mirams); original examples and exercises; see docs/RESEARCH_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "When may you trust a model that you have tuned yourself?",
+        "explanation_ref": "src/lessons/r10-08.mdx",
+        "visual_model": "Interactive curve with one knob and its sum of squares.",
+        "equations_and_assumptions": "S = Σ(measured − model)²; best p for y = p·x: Σxy/Σx²",
+        "worked_example": "Room heater: G = 49.4 W/K from two runs.",
+        "exercises": [
+          {
+            "id": "r10-08.exercise.1",
+            "prompt": "Points (1, 2.1), (2, 3.9) and (3, 6.3). Find the best p for y = p·x and the sum of squares.",
+            "hints": [
+              "Σxy = 28.8, Σx² = 14.",
+              "p = 2.057."
+            ],
+            "solution": "Residuals: 0.043, −0.214, 0.129. S = 0.0643. Mastery: p, three distances with signs and the sum.",
+            "outcome_ids": [
+              "R10-08.fit"
+            ]
+          },
+          {
+            "id": "r10-08.exercise.2",
+            "prompt": "Heat loss = h·A·ΔT. You measure heat and ΔT. What can you find, and what must you measure in addition?",
+            "hints": [
+              "Only a product appears.",
+              "Measure the area."
+            ],
+            "solution": "Only h·A. With A from a ruler, h follows. Mastery: the product, and one extra measurement of another kind.",
+            "outcome_ids": [
+              "R10-08.unique"
+            ]
+          },
+          {
+            "id": "r10-08.exercise.3",
+            "prompt": "A pump model was set with three runs from 10 to 20 L/s. Plan a fair test, and say where the model may be used.",
+            "hints": [
+              "New runs.",
+              "Inside the range, and near its ends."
+            ],
+            "solution": "For example, runs at 12 and 18 L/s that were not used. Allowed use: 10 to 20 L/s, same water. Mastery: new data, a limit for the error fixed before, and the range.",
+            "outcome_ids": [
+              "R10-08.test"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "r10-08.recall.1",
+            "prompt": "What is calibration?",
+            "answer": "To set unknown numbers of a model with measurements.",
+            "outcome_ids": [
+              "R10-08.fit"
+            ]
+          },
+          {
+            "id": "r10-08.recall.2",
+            "prompt": "Why do we square the distances?",
+            "answer": "So that plus and minus do not cancel.",
+            "outcome_ids": [
+              "R10-08.fit"
+            ]
+          },
+          {
+            "id": "r10-08.recall.3",
+            "prompt": "What does identifiable mean?",
+            "answer": "The data can fix the value.",
+            "outcome_ids": [
+              "R10-08.unique"
+            ]
+          },
+          {
+            "id": "r10-08.recall.4",
+            "prompt": "Do many repeats split a sum a + b?",
+            "answer": "No, they only make the sum more exact.",
+            "outcome_ids": [
+              "R10-08.unique"
+            ]
+          },
+          {
+            "id": "r10-08.recall.5",
+            "prompt": "Which points are a fair test?",
+            "answer": "Points that did not help to set the model.",
+            "outcome_ids": [
+              "R10-08.test"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain with a room and a heater how to calibrate and how to test a model. Mastery: one knob, squares, new case, and the range.",
+        "limitations": "Independent measurements with errors of equal size.",
+        "connection_ids": [
+          "edge.814",
+          "edge.815",
+          "edge.816",
+          "edge.817",
+          "edge.820"
+        ]
+      }
+    },
+    {
+      "id": "R10-09",
+      "title": "Data-driven modelling and inverse problems",
+      "prerequisites": [
+        "R10-08",
+        "M04-08"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 220,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "datamodel.overfitting",
+        "datamodel.cross-validation",
+        "datamodel.inverse-problem",
+        "datamodel.regularization"
+      ],
+      "revisited_concepts": [
+        "chance.least-squares",
+        "inference.identifiability"
+      ],
+      "source_ids": [
+        "edinburgh-mlpr-regularization",
+        "openstax-regression",
+        "preston-think-before-fit",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "R10-09.learn",
+          "action": "Fit a flexible model without learning the noise.",
+          "level": "explain",
+          "evidence_task": "Compare a line and a high polynomial on the same points.",
+          "concept_ids": [
+            "datamodel.overfitting"
+          ]
+        },
+        {
+          "id": "R10-09.hold",
+          "action": "Judge a model with hidden data.",
+          "level": "apply",
+          "evidence_task": "Choose a degree by cross-validation.",
+          "concept_ids": [
+            "datamodel.cross-validation"
+          ]
+        },
+        {
+          "id": "R10-09.inverse",
+          "action": "Go from an effect back to its cause, and say how the errors grow.",
+          "level": "apply",
+          "evidence_task": "Find an inner temperature from one sensor, with its error.",
+          "concept_ids": [
+            "datamodel.inverse-problem",
+            "datamodel.regularization"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Linear regression, overfitting, and regularization (University of Edinburgh); original examples and exercises; see docs/RESEARCH_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How do you learn from data without learning the noise?",
+        "explanation_ref": "src/lessons/r10-09.mdx",
+        "visual_model": "Interactive polynomial that gets more and more flexible.",
+        "equations_and_assumptions": "misfit + λ·(size)²; error grows when you go back",
+        "worked_example": "Sensor in a wall: 60 °C inside the wall means 70 °C at the inner side.",
+        "exercises": [
+          {
+            "id": "r10-09.exercise.1",
+            "prompt": "Hidden errors for the degrees 1 to 5: 2.1, 0.9, 0.7, 0.8 and 3.0. Used errors: 1.9, 0.7, 0.5, 0.3 and 0.0. Which degree, and what happens at 5?",
+            "hints": [
+              "Look at the hidden errors.",
+              "The smallest one is 0.7."
+            ],
+            "solution": "Degree 3. At degree 5 the used error is zero, but the hidden one is 3.0: overfitting. Degree 2 is nearly as good and simpler. Mastery: the choice, and the two curves explained.",
+            "outcome_ids": [
+              "R10-09.hold"
+            ]
+          },
+          {
+            "id": "r10-09.exercise.2",
+            "prompt": "Six points lie on a rough line. Explain why a degree of 5 is a bad idea.",
+            "hints": [
+              "Six free numbers.",
+              "It hits all points."
+            ],
+            "solution": "It has as many free numbers as points, so it learns every jump and swings in between. Mastery: count, zero error, and the swings.",
+            "outcome_ids": [
+              "R10-09.learn"
+            ]
+          },
+          {
+            "id": "r10-09.exercise.3",
+            "prompt": "A 0.3 m wall has 25 °C outside. A sensor 0.2 m from the outside shows 65 °C ± 0.6 K. Find the inner side and its error.",
+            "hints": [
+              "Slope: 40 K in 0.2 m.",
+              "Go on for 0.1 m."
+            ],
+            "solution": "65 + 20 = 85 °C. The error grows by 0.3/0.2 = 1.5, so ± 0.9 K. Mastery: the value, the factor and the error.",
+            "outcome_ids": [
+              "R10-09.inverse"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "r10-09.recall.1",
+            "prompt": "What is overfitting?",
+            "answer": "The model also learns the noise.",
+            "outcome_ids": [
+              "R10-09.learn"
+            ]
+          },
+          {
+            "id": "r10-09.recall.2",
+            "prompt": "What helps against overfitting?",
+            "answer": "More data, a simpler model, or a punishment for wild answers.",
+            "outcome_ids": [
+              "R10-09.learn"
+            ]
+          },
+          {
+            "id": "r10-09.recall.3",
+            "prompt": "Why do you hide points?",
+            "answer": "They show how good the model is for new cases.",
+            "outcome_ids": [
+              "R10-09.hold"
+            ]
+          },
+          {
+            "id": "r10-09.recall.4",
+            "prompt": "What is an inverse problem?",
+            "answer": "To find the cause from the effect.",
+            "outcome_ids": [
+              "R10-09.inverse"
+            ]
+          },
+          {
+            "id": "r10-09.recall.5",
+            "prompt": "Why is it hard?",
+            "answer": "Small errors in the effect make large errors in the cause.",
+            "outcome_ids": [
+              "R10-09.inverse"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, explain overfitting with a student who learns the answers by heart. Mastery: used points, hidden points, noise, and one cure.",
+        "limitations": "Noise without a pattern; new cases are like the old ones.",
+        "connection_ids": [
+          "edge.818",
+          "edge.819",
+          "edge.820",
+          "edge.821"
+        ]
+      }
+    },
+    {
+      "id": "R10-10",
+      "title": "Scientific communication and critical appraisal",
+      "prerequisites": [
+        "R10-01",
+        "R10-08"
+      ],
+      "authoring_type": "A",
+      "stage": "authored",
+      "estimated_minutes": 210,
+      "estimate_status": "provisional",
+      "introduced_concepts": [
+        "communication.claim",
+        "communication.honest-figure",
+        "communication.single-message",
+        "communication.structure"
+      ],
+      "revisited_concepts": [
+        "science.evidence-strength",
+        "chance.uncertainty",
+        "research.question"
+      ],
+      "source_ids": [
+        "mensh-kording-ten-rules",
+        "hofler-hill",
+        "nist-propagation",
+        "keshav-paper",
+        "gate-2027-me-syllabus"
+      ],
+      "outcomes": [
+        {
+          "id": "R10-10.read",
+          "action": "Judge a claim by its comparison, its method and its range.",
+          "level": "explain",
+          "evidence_task": "Ask four questions about one advert or paper.",
+          "concept_ids": [
+            "communication.claim"
+          ]
+        },
+        {
+          "id": "R10-10.show",
+          "action": "Show numbers so that the picture does not lie.",
+          "level": "apply",
+          "evidence_task": "Repair one misleading chart.",
+          "concept_ids": [
+            "communication.honest-figure"
+          ]
+        },
+        {
+          "id": "R10-10.write",
+          "action": "Build a text around one message.",
+          "level": "apply",
+          "evidence_task": "Write one abstract of six sentences.",
+          "concept_ids": [
+            "communication.single-message",
+            "communication.structure"
+          ]
+        }
+      ],
+      "review": {
+        "scientific_status": "source-checked",
+        "publication_status": "preview",
+        "independent_reviewer": null,
+        "checks": [
+          {
+            "kind": "source",
+            "checker": "Claude (AI-assisted author/source check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Ten simple rules for structuring papers (Mensh, Kording); original examples and exercises; see docs/RESEARCH_LESSONS_REVIEW.md."
+          },
+          {
+            "kind": "solution",
+            "checker": "Claude (AI-assisted author self-check)",
+            "date": "2026-12-30",
+            "result": "pass",
+            "evidence": "Exercise answers and the worked example were recalculated by script or by hand. No independent review."
+          }
+        ],
+        "limitations": [
+          "Source check and self-check only; no human independent reviewer.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
+          "Preview only; study time and learning have not been measured."
+        ]
+      },
+      "content": {
+        "motivating_question": "How do you read, show and tell a result so that others can trust it?",
+        "explanation_ref": "src/lessons/r10-10.mdx",
+        "visual_model": "Interactive bar chart whose axis can be cut.",
+        "equations_and_assumptions": "|x − y|/√(u² + v²); why, what, so what",
+        "worked_example": "New pump wheel: +2.4 points, 2.8 joint uncertainties.",
+        "exercises": [
+          {
+            "id": "r10-10.exercise.1",
+            "prompt": "\"Our oil lowers friction by 30%.\" Write four questions that you ask before you buy.",
+            "hints": [
+              "Compared to what?",
+              "How, how often, and what else?"
+            ],
+            "solution": "For example: compared to which oil? At which load and temperature? How many runs, and what scatter? Who measured it? Mastery: comparison, method, scatter and another explanation.",
+            "outcome_ids": [
+              "R10-10.read"
+            ]
+          },
+          {
+            "id": "r10-10.exercise.2",
+            "prompt": "Bars show 201 and 207 kW, with an axis from 200 to 208. How does it look, how is it really, and how do you repair it?",
+            "hints": [
+              "Visible heights: 1 and 7.",
+              "Real ratio: 1.03."
+            ],
+            "solution": "It looks 7 times as high, but it is 3% more. Start at zero, or show points with ranges. Mastery: both ratios and one repair.",
+            "outcome_ids": [
+              "R10-10.show"
+            ]
+          },
+          {
+            "id": "r10-10.exercise.3",
+            "prompt": "Write the title and the first two sentences for this: a rougher plate cools 12 ± 2% better in moving air.",
+            "hints": [
+              "Finding in the title.",
+              "First why, then the gap."
+            ],
+            "solution": "For example: \"Rough plates cool 12% better in moving air\". \"Electronics fail when they get too hot. It was not known how much a rough surface helps at low speed.\" Mastery: finding in the title, reason, and gap.",
+            "outcome_ids": [
+              "R10-10.write"
+            ]
+          }
+        ],
+        "recall": [
+          {
+            "id": "r10-10.recall.1",
+            "prompt": "What do you ask first about \"20% better\"?",
+            "answer": "Better than what?",
+            "outcome_ids": [
+              "R10-10.read"
+            ]
+          },
+          {
+            "id": "r10-10.recall.2",
+            "prompt": "When is a difference probably real?",
+            "answer": "When it is more than about two joint uncertainties.",
+            "outcome_ids": [
+              "R10-10.read"
+            ]
+          },
+          {
+            "id": "r10-10.recall.3",
+            "prompt": "Where does a bar chart start?",
+            "answer": "At zero.",
+            "outcome_ids": [
+              "R10-10.show"
+            ]
+          },
+          {
+            "id": "r10-10.recall.4",
+            "prompt": "How many main messages has a paper?",
+            "answer": "One.",
+            "outcome_ids": [
+              "R10-10.write"
+            ]
+          },
+          {
+            "id": "r10-10.recall.5",
+            "prompt": "What is the order in each part?",
+            "answer": "Why, then what, then what it means.",
+            "outcome_ids": [
+              "R10-10.write"
+            ]
+          }
+        ],
+        "oral_challenge": "In 90 seconds, tell a friend the result of one of your tests, so that they know why, what and how sure. Mastery: reason, one message, number with range, limit.",
+        "limitations": "Honest reports; a reader who is smart, but new to the topic.",
+        "connection_ids": [
+          "edge.822",
+          "edge.823",
+          "edge.824",
+          "edge.825",
+          "edge.826"
+        ]
+      }
     }
   ]
 }

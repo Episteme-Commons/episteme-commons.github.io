@@ -1,0 +1,57 @@
+---
+minutes: 45
+goals:
+  - Explain what conservation gives and what it does not give.
+  - Choose a scheme for a front, and defend the choice.
+  - Plan and judge a flow calculation.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Right in total, wrong in place
+
+A conservative scheme keeps the total amount. It does not promise that the amount is in the right **place**. But without it, some things go wrong for ever: a shock or a water jump moves with the wrong speed, and no finer grid repairs that. So the flow equations are solved in the form "change + what flows through the faces".
+
+<Ask id="R10-07.q59" />
+
+### No free lunch for fronts
+
+Godunov showed: a **linear** scheme that never makes new peaks has at most order 1. So a scheme that is sharp **and** calm must be nonlinear. It looks at the data first:
+
+- Where the field is smooth, use second order.
+- Near a jump, go back to upwind.
+
+This switch is called a **limiter**. It compares the slopes on both sides.
+
+<Diagram draw="front" args={{C:'0.5',n:'30',way:'high',show:'1'}} caption="The same front with a limiter. It is sharper than upwind, and still between 0 and 1." />
+
+<Ask id="R10-07.q60" />
+
+### The pressure problem
+
+In a slow flow, density is constant. There is an equation for each velocity, but none for the pressure. The pressure has one job: it must make the flow free of leaks. Programs do this in rounds (**SIMPLE** and its relatives): guess the pressure, find the speeds, look at the leaks, correct the pressure, and again.
+
+If pressure and speed sit in the same places, a pattern high-low-high-low can hide: the mean over two cells does not see it. The cure is to store the speeds **at the faces** (staggered grid), or to add a special term.
+
+### Before you trust the colours
+
+1. **By hand first.** Mass flow, mean speed, Reynolds number, pressure loss from a formula.
+2. **Balances.** In minus out for mass and energy, below 0.1–1% of the flow.
+3. **Residuals** small is not enough: watch the number you want, until it stands still.
+4. **Three grids.** Report the change.
+5. **Walls.** The first cell must fit the wall model.
+6. **Edges.** Is the outlet far enough away? No backflow?
+7. **Then** compare with a test.
+
+**Example.** A pipe calculation: 2.000 kg/s in, 1.996 kg/s out: 0.2%. Pressure loss 412, 431 and 436 Pa on three grids (each halved): order log₂(19/5) = **1.9**, limit about 436 + 5/2.8 = **437.8 Pa**. The formula gives 445 Pa, so the difference is 1.6%.
+
+### Interview questions
+
+Answer aloud first.
+
+- **"Why finite volumes for flows?"** What leaves one cell enters the next one: mass and energy are kept, also on coarse grids.
+- **"What is numerical diffusion?"** Upwind acts like an extra spreading of u·Δx/2 · (1 − C).
+- **"When does the central value swing?"** When the cell Peclet number is above 2.
+- **"What does SIMPLE do?"** It corrects the pressure until each cell is free of leaks.
+- **"Your result looks good. What do you check?"** Balance, grid, wall cells, edges, hand calculation, and then a test.

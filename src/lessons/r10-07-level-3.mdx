@@ -1,0 +1,60 @@
+---
+minutes: 60
+goals:
+  - Solve small finite volume problems with sources and edges.
+  - Use the cell Peclet number and the time limits.
+  - Estimate the grid-free value and its error.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The full recipe for steady heat
+
+1. Draw the cells and number them.
+2. Write G for each face: kA/Δx inside, 2kA/Δx at an edge with a given temperature.
+3. One balance for each cell: sum of G·(neighbour − T) + source = 0.
+4. Solve, and check the total: all heat that is made must leave.
+
+**Example 1.** A plate, 40 mm thick, k = 20 W/(m·K), makes q = 1 MW/m³. Both sides have 100 °C. Use two cells. By symmetry, both have the same T, and no heat crosses the middle. One cell makes 10<sup>6</sup> × 0.02 = 20,000 W/m². It leaves through half a cell: 2 × 20/0.02 = 2000 W/(m²·K). So T = 100 + 10 = **110 °C**. The exact mean of the plate is 100 + qL²/(12k) = 106.7 °C. The flow through the wall is already exact.
+
+<Ask id="R10-07.q45" />
+
+### Carried or spread? The cell Peclet number
+
+<Math tex={String.raw`Pe=\frac{\rho u\,\Delta x}{\Gamma}=\frac{u\,\Delta x}{\alpha}`} display={true}/>
+
+It compares carrying with spreading over one cell. For steady flow with the **central** value, the neighbour downstream has the weight 1 − Pe/2 (times D). Above Pe = 2, this weight is negative, and the result may swing.
+
+- Pe ≤ 2: central is fine.
+- Pe > 2: finer cells, or upwind, or a mix.
+
+**Example 2.** Water, u = 0.01 m/s, α = 0.14 mm²/s. Pe ≤ 2 asks for Δx ≤ 2 × 0.14/10 = **0.028 mm**. This is very fine. That is why upwind-like methods are so common.
+
+### The price of upwind
+
+Taylor shows what the upwind step really solves: the flow **plus** an extra spreading with
+
+<Math tex={String.raw`\Gamma_{num}=\frac{u\,\Delta x}{2}(1-C)`} display={true}/>
+
+At C = 1 it disappears. For steady flow, it is u·Δx/2.
+
+<Ask id="R10-07.q46" />
+
+### Time limits together
+
+Explicit in time, upwind and spreading:
+
+<Math tex={String.raw`\Delta t\le\frac{1}{\dfrac{u}{\Delta x}+\dfrac{2\alpha}{\Delta x^2}}`} display={true}/>
+
+**Trap:** the mean value with simple explicit steps and no spreading is unstable for **every** C, also for tiny ones.
+
+<Diagram draw="front" args={{C:'0.3',n:'20',way:'mid',show:'1'}} caption="Central value with simple explicit steps, C = 0.3. The waves grow, although C is far below 1." />
+
+### Richardson: a better answer for free
+
+With the ratio 2 between the grids and the order p:
+
+<Math tex={String.raw`\phi_0\approx\phi_1+\frac{\phi_1-\phi_2}{2^p-1}`} display={true}/>
+
+φ₁ is the finest result. **Example 3.** 48.0, 51.0, 51.75 with p = 2: 51.75 + 0.75/3 = **52.0**.

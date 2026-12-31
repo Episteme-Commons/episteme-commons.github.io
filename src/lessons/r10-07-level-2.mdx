@@ -1,0 +1,61 @@
+---
+minutes: 55
+goals:
+  - Write the balance of a cell from its face flows, also at an edge.
+  - Choose the value at a face, and find the allowed time step.
+  - Compare grids, and find the order of a method.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### From the balance to an equation
+
+Take a rod with the cross-section A. Two cell centres are Δx apart. The heat through their face is
+
+<Math tex={String.raw`Q=\frac{kA}{\Delta x}(T_W-T_P)=G\,(T_W-T_P)`} display={true}/>
+
+G is the **conductance** of the face, in W/K. W is the neighbour in the west (left), E in the east (right), P is the cell itself. In − out + source = 0 gives
+
+<Math tex={String.raw`(G_W+G_E)\,T_P=G_W T_W+G_E T_E+S`} display={true}/>
+
+With equal cells and no source, T<sub>P</sub> is just the mean of its neighbours. That is the same as for finite differences.
+
+<Ask id="R10-07.q31" />
+
+**At the edge.** From the wall to the first centre it is only **half** a cell. So the conductance is twice as large: 2kA/Δx.
+
+**Two materials.** The resistances of both half cells add up. For equal cells, the face gets the harmonic mean:
+
+<Math tex={String.raw`k_f=\frac{2k_1k_2}{k_1+k_2}`} display={true}/>
+
+**Example 1.** Steel (k = 50) meets plastic (k = 0.2). The normal mean gives 25.1, the harmonic one **0.398 W/(m·K)**. The plastic holds the heat back, so only the second value makes sense.
+
+### A flow through the faces
+
+The flow carries ρ·u·A·c·T through a face. For T at the face there are two simple choices:
+
+- **Upwind:** the value of the cell where the flow comes from. Calm, but blurry.
+- **Central:** the mean of both cells. Sharper, but it can swing.
+
+<Ask id="R10-07.q32" />
+
+<Diagram draw="front" args={{C:'0.5',n:'30',show:'1'}} caption="Upwind after 30 steps with C = 0.5. The dashed line is the true front." />
+
+One explicit upwind step is
+
+<Math tex={String.raw`T_P^{new}=T_P-C\,(T_P-T_W)=(1-C)\,T_P+C\,T_W`} display={true}/>
+
+For C between 0 and 1, both weights are positive. The new value lies between the two old ones, so nothing can swing. This limit C ≤ 1 is the **CFL condition**, after Courant, Friedrichs and Lewy.
+
+**Example 2.** Air with 20 m/s, cells of 5 mm: Δt ≤ 0.005/20 = **0.25 ms**.
+
+### Is the grid fine enough?
+
+Use three grids, each with half the cell size of the last one. If the changes are d₁ and d₂, then
+
+<Math tex={String.raw`p=\log_2\frac{d_1}{d_2}`} display={true}/>
+
+is the order. Changes that halve mean order 1; changes that get four times smaller mean order 2.
+
+<Ask id="R10-07.q33" />

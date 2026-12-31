@@ -1,0 +1,56 @@
+---
+minutes: 55
+goals:
+  - Calibrate a line with two unknowns, and find the uncertainty of a parameter.
+  - Test with the sensitivity if a parameter can be found.
+  - Choose between models, and compare a model with a test.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two unknowns: the line
+
+For y = a + b·x, with the means x̄ and ȳ:
+
+<Math tex={String.raw`b=\frac{\sum (x-\bar x)(y-\bar y)}{\sum (x-\bar x)^2},\qquad a=\bar y-b\,\bar x`} display={true}/>
+
+**Example 1.** A spring: load 1, 2, 3 N gives 5.1, 6.9, 9.0 mm. Means: 2 and 7. b = (−1 × −1.9 + 0 + 1 × 2.0)/2 = **1.95 mm/N**, a = 7 − 3.9 = **3.1 mm**. The residuals are +0.05, −0.10, +0.05. Their sum is always zero.
+
+Many curves become lines with a trick. y = A·e^(−kt) gives ln y = ln A − k·t. y = A·xⁿ gives ln y = ln A + n·ln x.
+
+<Ask id="R10-08.q31" />
+
+### How sure is the parameter?
+
+If each point scatters with σ, the slope scatters with
+
+<Math tex={String.raw`\sigma_b=\frac{\sigma}{\sqrt{\sum (x-\bar x)^2}}`} display={true}/>
+
+So put the points **far apart**. Three times the range makes the slope three times more certain. For points with different scatter, give each one the weight 1/σ².
+
+### Can this knob be found?
+
+The **sensitivity** says how much the output moves when a parameter moves: s = ∂y/∂p. Two rules:
+
+- If s = 0 at all measured points, the parameter is invisible.
+- If two parameters have sensitivities with the same shape, only a mix of both can be found.
+
+<Ask id="R10-08.q32" />
+
+**Example 2.** y = A·e^(−kt). For k: s = −A·t·e^(−kt). It is zero at t = 0, and it is largest at t = 1/k. So measure around 1/k to find k, and at the start to find A.
+
+<Diagram draw="plot" args={{f:'x*exp(0-0.2*x)',xmin:'0',xmax:'20',ymin:'0',ymax:'2.5',xl:'time t in minutes',yl:'effect of k'}} caption="k = 0.2 per minute. The curve reacts most to k at t = 5 minutes. At t = 0 it does not react at all." />
+
+There are two kinds of trouble:
+
+- **Structural:** even perfect data without noise can not split the parameters. Only another model or another measurement helps.
+- **Practical:** the data are too few, too noisy or at the wrong place. More and better data help.
+
+### Verify, calibrate, validate
+
+1. **Verify:** is the program right? Test with a known answer.
+2. **Calibrate:** set the parameters with data set 1.
+3. **Validate:** compare with data set 2. Compare the difference with the joint uncertainty √(u_test² + u_input² + u_grid²).
+
+<Ask id="R10-08.q33" />

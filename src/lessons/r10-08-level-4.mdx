@@ -1,0 +1,63 @@
+---
+minutes: 45
+goals:
+  - Criticise a calibration that looks too good.
+  - Design an experiment that makes a parameter visible.
+  - State the domain in which a model may be used.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### The fit is perfect, and the answer is wrong
+
+A calibration always gives a number. It also gives one if the model is wrong. Then the parameter **swallows** the error of the model: a roughness that is really a forgotten bend, a heat transfer that is really a leak.
+
+How do you see it?
+
+- The parameter has a value that nature does not allow.
+- It changes when you use another part of the data.
+- The residuals have a pattern.
+
+<Ask id="R10-08.q58" />
+
+### Design the test for the parameter
+
+The scatter of a parameter comes from the sensitivities. For one parameter:
+
+<Math tex={String.raw`\sigma_p=\frac{\sigma}{\sqrt{\sum s_i^2}}`} display={true}/>
+
+So choose the points where |s| is large. For y = A·e^(−kt) with known A, the best single time is t = 1/k. But you do not know k yet! So design in rounds: rough test, first k, better times, better k.
+
+For two parameters, choose points where their sensitivities have **different shapes**. If one can be written as a multiple of the other, stop, and change the experiment.
+
+<Ask id="R10-08.q59" />
+
+### Fake data first
+
+This cheap test finds most of the trouble:
+
+1. Choose known parameters. Calculate the output.
+2. Add noise as in the real test.
+3. Fit, a hundred times with new noise.
+4. Look at the cloud of the results. A round, small cloud is good. A long, thin one means that only a mix is known.
+
+**Example.** Two resistances in series, 0.8 and 0.2 K/W, are fitted to one total value of 1.00 ± 0.02 K/W. All pairs with the sum 1.00 fit equally well. The cloud is a line. Each single value is unknown between 0 and 1, but the sum is known to 2%.
+
+This shows a nice thing: for a **prediction** that only needs the sum, the model is good, although its parameters are not known. For a prediction with only one of the layers changed, it is useless.
+
+### The domain of use
+
+Validation is not a stamp for ever. It holds for a **domain**: a range of Reynolds numbers, sizes and materials. Write it down. Outside of it, the uncertainty must grow, and you must say why the physics should still hold.
+
+A fair test can fail. So write down **before** the test: which quantity, which point, and which difference you will accept.
+
+### Interview questions
+
+Answer aloud first.
+
+- **"What is the difference between verification and validation?"** Solve the equations right; solve the right equations.
+- **"What does identifiable mean?"** Different parameter values give different data. Structural: with perfect data. Practical: with the data that you have.
+- **"Your fit has R² = 0.99. Is the model good?"** Not sure. I look at the residuals, the parameter values and new data.
+- **"Two parameters always move against each other in the fit. What do you do?"** Fix one from another measurement, or change the experiment, or report only the mix.
+- **"How do you know that a model may be used here?"** The case lies inside the tested domain, and the error there was small enough for this decision.
