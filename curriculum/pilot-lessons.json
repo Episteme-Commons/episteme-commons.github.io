@@ -4254,7 +4254,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 205,
+      "estimated_minutes": 240,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "integral.antiderivative",
@@ -5188,7 +5188,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 230,
+      "estimated_minutes": 263,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "taylor.polynomial",
@@ -10409,7 +10409,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 350,
+      "estimated_minutes": 391,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "material.grain",
@@ -15230,7 +15230,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 310,
+      "estimated_minutes": 337,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "machine.euler-equation",
@@ -17609,7 +17609,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 300,
+      "estimated_minutes": 325,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "gear.law",
@@ -18908,7 +18908,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 300,
+      "estimated_minutes": 327,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "joint.preload",

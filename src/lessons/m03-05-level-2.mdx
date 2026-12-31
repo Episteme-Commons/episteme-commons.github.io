@@ -1,10 +1,12 @@
 ---
-minutes: 45
+minutes: 60
 goals:
   - Use antiderivatives for definite integrals.
   - Find areas between curves.
   - Check each result by differentiating.
+  - Calculate a double integral over a rectangle and a triangle.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -44,6 +46,23 @@ F′ = f. Then the area from a to b is F(b) − F(a).
 ### Substitution
 
 x·e<sup>x²</sup>: set u = x², du = 2x dx. Change three things: the function, dx, and the **limits**.
+
+### Two directions: double integrals
+
+How much earth lies in a heap? Its height f(x, y) changes in two directions. Cut it into slices, find the area of each slice, and add the slices.
+
+<Math tex={String.raw`V=\int_a^b\left(\int_{y_1(x)}^{y_2(x)}f(x,y)\,dy\right)dx`} display={true}/>
+
+Work from the **inside out**. In the inner integral, x is a fixed number. Its limits may depend on x. The outer limits are always numbers.
+
+**Example 3.** The height is 4 − y over the triangle 0 ≤ x ≤ 4, 0 ≤ y ≤ x/2.
+
+1. Inner: [4y − y²/2] from 0 to x/2 = 2x − x²/8.
+2. Outer: [x² − x³/24] from 0 to 4 = 16 − 2.67 = **13.3**.
+
+<Lab id="twice-slice" />
+
+With f = 1, you get the **area** of the region. With f = y, divided by the area, you get the height of its centroid. If all limits are numbers and f = g(x)·h(y), the integral is a product of two simple ones.
 
 ### Always check
 

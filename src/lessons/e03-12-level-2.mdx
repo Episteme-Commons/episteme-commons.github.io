@@ -1,10 +1,11 @@
 ---
-minutes: 90
+minutes: 106
 goals:
   - Read the steel part of the iron-carbon diagram with the lever rule.
   - Compare crystal cells and find the size of the atoms in them.
   - Use cold work, grain size and particles to make a metal stronger.
   - Choose a material for stiffness, cold or wet places.
+  - Tell the four cast irons apart by their graphite.
 ---
 import Ask from '../components/Ask.astro';
 import Lab from '../components/Lab.astro';
@@ -29,6 +30,10 @@ Why does this matter? Fcc metals have many dense planes, so dislocations slide e
 
 <Lab id="metal-cell" />
 
+**Neighbours.** The **coordination number** counts the atoms that touch one atom: 8 in bcc, 12 in fcc. A third structure, **hcp**, stacks the same dense planes in another order: ABAB instead of ABCABC. It has 12 neighbours and 74% too, but few directions to slide. So magnesium and zinc are less ductile.
+
+**Which metals mix?** A foreign atom of similar size takes the place of a host atom. A tiny one, such as carbon, sits in a gap. The rules of **Hume-Rothery** say when metals mix in every ratio: sizes within 15%, the same crystal structure, a similar pull on electrons, and the same number of outer electrons. Copper and nickel pass all four.
+
 ### Two phases and the lever rule
 
 A **phase** is a region with one structure and one composition. In a two-phase region, ask two questions: which phases, and how much of each?
@@ -38,6 +43,16 @@ Let the alloy hold C₀ of the element B. Phase α holds C<sub>α</sub>, phase �
 <Math tex={String.raw`W_\beta=\frac{C_0-C_\alpha}{C_\beta-C_\alpha}`} display={true}/>
 
 It is a balance like a seesaw: the share of a phase belongs to the **opposite** arm.
+
+**Three reactions have a name.** All happen at one fixed temperature:
+
+| Name | On cooling | Example |
+| --- | --- | --- |
+| eutectic | liquid → two solids | solder, cast iron at 4.3% of carbon |
+| eutectoid | one solid → two solids | steel at 0.77% of carbon |
+| peritectic | liquid + solid → another solid | steel near 1495 °C |
+
+**Coring.** The first crystals are rich in the metal that melts at the higher temperature. In a fast casting, atoms have no time to even this out. So each grain keeps a different middle. A long anneal repairs it.
 
 ### Steel, cooled slowly
 
@@ -57,6 +72,17 @@ It is a balance like a seesaw: the share of a phase belongs to the **opposite** 
 <Lab id="metal-iron" />
 
 <Ask id="E03-12.q31" />
+
+### Cast irons
+
+Above 2.1% of carbon, an iron melts early and flows well. The carbon may form cementite or **graphite**. Slow cooling and silicon help graphite. Its shape decides everything:
+
+- **White iron:** no graphite. Very hard and brittle. It bears wear.
+- **Grey iron:** flakes. Each flake acts like a notch, so it is weak in pulling, but strong in pressing. It damps vibration and is easy to cut.
+- **Malleable iron:** white iron, heated for a long time. The graphite forms rough clusters.
+- **Nodular iron** (ductile iron): a little magnesium makes balls. It stretches almost like steel.
+
+<Lab id="age-iron" />
 
 ### Four ways to stop dislocations
 

@@ -33,7 +33,7 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E03-05 motion of rigid bodies | 12 | 113 |
 | E03-06 stress, strain and materials | 11 | 112 |
 | E03-07 stretched bars | 11 | 119 |
-| E03-12 metals and how to choose them | 11 | 118 |
+| E03-12 metals and how to choose them | 14 | 130 |
 | E03-08 shear force and bending moment | 11 | 146 |
 | E03-09 bending stress and sag | 14 | 152 |
 | E03-10 torsion and combined loads | 18 | 144 |
@@ -63,7 +63,7 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E05-09 Losses in pipes | 14 | 96 |
 | E05-10 Boundary layers, drag and lift | 13 | 95 |
 | E05-11 Fast flow of gases | 12 | 91 |
-| E05-12 Pumps and turbines | 13 | 97 |
+| E05-12 Pumps and turbines | 16 | 110 |
 | E06-01 The three ways of heat | 14 | 89 |
 | E06-02 Steady conduction | 11 | 91 |
 | E06-03 Fins and grids | 15 | 89 |
@@ -76,14 +76,14 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E06-10 Coupled heat and mass transfer | 14 | 92 |
 | E07-01 Mechanisms | 14 | 89 |
 | E07-02 Velocities and accelerations | 14 | 88 |
-| E07-03 Gears | 14 | 89 |
+| E07-03 Gears | 17 | 101 |
 | E07-04 Cams | 13 | 87 |
 | E07-05 Balancing and flywheels | 15 | 91 |
 | E07-06 Vibrations | 15 | 87 |
 | E07-07 Fatigue | 16 | 83 |
 | E07-08 Shafts, keys and couplings | 15 | 84 |
 | E07-09 Bearings and springs | 14 | 85 |
-| E07-10 Bolts, joints and brakes | 15 | 86 |
+| E07-10 Bolts, joints and brakes | 18 | 98 |
 | E08-01 Processes, tolerances and fits | 15 | 85 |
 | E08-02 Casting | 14 | 85 |
 | E08-03 Forming | 15 | 87 |

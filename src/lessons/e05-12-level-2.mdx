@@ -1,9 +1,10 @@
 ---
-minutes: 75
+minutes: 87
 goals:
   - Find speeds and head at a pump wheel.
   - Scale flow, head and power with the speed.
   - Choose a pump or turbine for a job.
+  - Find the flow, slip and power of a piston pump.
 ---
 import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
@@ -47,6 +48,30 @@ Change speed and size:
 Power of the shaft: P = ρgQH/η. **Example 2.** 30 l/s, 20 m, 70%: P = 9.81 × 0.03 × 20/0.7 = **8.4 kW**.
 
 **NPSH:** the head above the vapour pressure at the inlet. The plant must offer more than the pump needs.
+
+### Piston pumps
+
+A piston pump (**reciprocating pump**) does not use speed. It shuts a volume in and pushes it out. So the flow hardly depends on the head. That is why it suits small flows at very high pressure, such as in a high-pressure cleaner.
+
+With the piston area A, the stroke L and n turns per minute:
+
+| Pump | Flow |
+| --- | --- |
+| single acting | Q = A·L·n/60 |
+| double acting, thin rod | Q ≈ 2·A·L·n/60 |
+| double acting, rod area a | Q = (2A − a)·L·n/60 |
+
+The stroke is twice the crank radius. The power is ρgQ(h<sub>s</sub> + h<sub>d</sub>)/η, with the suction and the delivery head.
+
+**Slip** is the flow of the formula minus the real flow. Leaks and late valves cause it. It can even be **negative**: with a long suction pipe and a fast pump, the moving water keeps pushing, opens the delivery valve too early, and flows on by itself.
+
+**Example 3.** Double acting, piston 150 mm, stroke 300 mm, 60 rpm, thin rod. A = 0.01767 m². Q = 2 × 0.01767 × 0.3 × 1 = **10.6 l/s**. Measured: 10.2 l/s. Slip: 0.4/10.6 = **3.8%**.
+
+<Lab id="ram-flow" />
+
+Never start a piston pump against a closed valve. The pressure would grow until something breaks. So it needs a safety valve.
+
+**Two efficiencies of a spinning pump** have names. The **manometric** (or hydraulic) efficiency compares the real head with the head of Euler: gH/(u₂·c<sub>u2</sub>). The **volumetric** efficiency compares the delivered flow with the flow through the wheel.
 
 ### Which machine?
 

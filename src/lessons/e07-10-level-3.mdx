@@ -1,9 +1,10 @@
 ---
-minutes: 95
+minutes: 107
 goals:
   - Check a bolted joint against fatigue and separation.
   - Solve bolt groups, riveted joints and power screws.
   - Find forces in shoe, cone and band brakes, also when they lock.
+  - Include the turning force in fast belts, and find the best speed.
 ---
 import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
@@ -81,6 +82,23 @@ Close the clutch:
 
 <Lab id="bolt-slip" />
 
+
+### Fast belts and chains
+
+A belt of the mass m per metre needs a pull just to stay on its curve: **T<sub>c</sub> = m·v²**. It exists on both sides and gives no torque. So only the rest grips:
+
+<Math tex={String.raw`\frac{T_1-T_c}{T_2-T_c}=e^{\mu\theta}\qquad P=(T_1-T_c)\left(1-e^{-\mu\theta}\right)v`} display={true}/>
+
+T₁ is the largest pull that the belt bears. More speed helps at first, then T<sub>c</sub> eats the strength. Set dP/dv = 0: T₁ − 3mv² = 0. The power is largest if **T<sub>c</sub> = T₁/3**.
+
+**Example.** The belt bears 1500 N and has 0.6 kg/m. The ratio is 3. v = √(1500/(3 × 0.6)) = **28.9 m/s**. P = 1000 × (2/3) × 28.9 = **19.2 kW**.
+
+<Lab id="belt-fast" />
+
+- **Preload.** At rest, both sides carry about (T₁ + T₂)/2. If it is too small, the belt slips. If it is too large, it ruins the bearings.
+- **Creep.** The tight side is stretched more than the slack side. So the belt slides back a little on the pulley all the time, about 1%. This is not slip.
+- **Several V-belts** wear together. Replace the whole set, or the new one carries everything.
+- **Chains** do not slip, so the ratio is exact. But a chain wheel is a polygon. Its speed rises and falls by about 1 − cos(180°/z). So use at least 17 teeth. The pitch p gives d = p/sin(180°/z).
 
 ### Exam traps
 

@@ -1,10 +1,11 @@
 ---
-minutes: 105
+minutes: 130
 goals:
   - Calculate density, slip stress and phase shares.
   - Match each heat treatment to its cooling and its result.
   - Use diffusion for case hardening.
   - Select materials against fracture, corrosion and radiation.
+  - Explain ageing, and use the rule of mixtures.
 ---
 import Ask from '../components/Ask.astro';
 import Lab from '../components/Lab.astro';
@@ -29,6 +30,15 @@ A plane slips when the shear stress **in the slip direction** reaches a critical
 
 φ is the angle of the normal of the plane, λ that of the slip direction, both from the pull. The product is at most ½. So a single crystal needs at least σ = 2τ<sub>c</sub>. In a piece with many grains, each grain lies differently and must fit its neighbours, so about 3τ<sub>c</sub> is needed.
 
+This is the law of **Schmid**, and cos φ·cos λ is the Schmid factor.
+
+**What moves?** A **dislocation**. Its **Burgers vector** gives the step that is left behind.
+
+- **Edge:** a half plane ends inside the crystal. The Burgers vector is at a right angle to the line, and the line moves along the vector.
+- **Screw:** the planes wind like a stair. The Burgers vector is parallel to the line, and the line moves at a right angle to the vector. It can change its plane.
+
+Loading makes more of them: a pinned piece bows out until it closes to a ring, and then starts again (**Frank-Read source**). If slip is hard, as in the cold or in hcp metals, part of the crystal can flip into its mirror image instead. This is **twinning**.
+
 ### Steel with much carbon
 
 Above 0.77%, **cementite** forms first. It lies as a net around the grains.
@@ -51,11 +61,37 @@ The change from austenite needs time, because carbon must move. If you cool fast
 | Quench | in oil or water | martensite, hard and brittle |
 | Temper | reheat to 150 to 650 °C | less hard, much tougher |
 
+The next figure is a **TTT diagram** (time, temperature, transformation). Its two curves show the start and the end of the change if the steel is held at one temperature. The curve has a **nose** near 550 °C. Above it, the steel has little drive to change. Below it, carbon moves slowly. Martensite starts at the line **M<sub>s</sub>** and ends at **M<sub>f</sub>**. No waiting helps there: only a lower temperature gives more of it.
+
+For steady cooling, use a **CCT diagram**. Its curves lie a little lower and later. In plain steel with 0.77% of carbon, steady cooling gives no bainite, because pearlite uses up the austenite first. Many alloy steels do form bainite in air.
+
 Martensite needs a cooling faster than the **critical rate**. Its hardness depends almost only on the carbon. Its depth depends on the alloying elements, which delay pearlite.
 
 <Ask id="E03-12.q45" />
 
 <Lab id="metal-nose" />
+
+### Harder without carbon: ageing
+
+Aluminium with 4% of copper is soft after casting. Three steps change this:
+
+1. **Dissolve:** heat to about 530 °C. All copper goes into the crystal.
+2. **Quench:** the copper has no time to leave. It is trapped.
+3. **Age:** at 120 to 200 °C, or at room temperature. The copper gathers in very fine particles, which stop dislocations.
+
+After the peak, the large particles eat the small ones. The gaps get wider, and the alloy gets softer: it is **overaged**. A hotter oven gives an earlier but lower peak. This is why aged alloys must not get hot in service or in welding.
+
+<Lab id="age-oven" />
+
+### Fibres in resin
+
+Along the fibres, fibre and resin stretch **equally**. Across them, both carry the **same stress**. With the share V of fibres, the **rule of mixtures** says
+
+<Math tex={String.raw`E_\parallel=V E_f+(1-V)E_m\qquad\frac1{E_\perp}=\frac V{E_f}+\frac{1-V}{E_m}`} display={true}/>
+
+**Example.** 50% glass (72 GPa) in resin (3.5 GPa): along 37.8 GPa, across 6.7 GPa. Along, the fibres carry 36/37.75 = 95% of the load.
+
+<Lab id="age-fibre" />
 
 ### Hard skin, tough core
 

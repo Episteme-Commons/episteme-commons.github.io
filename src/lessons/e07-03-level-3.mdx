@@ -1,9 +1,10 @@
 ---
-minutes: 85
+minutes: 110
 goals:
   - Design trains with fitting shafts and torques.
   - Use contact ratio and undercut.
   - Solve planetary gears with two inputs.
+  - Check teeth with the Lewis formula, and use virtual teeth.
 ---
 import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
@@ -64,13 +65,56 @@ Cut a gear:
 | scratches at the tips | oil film breaks | better oil, better surface |
 | thin teeth | wear by dirt | seals, clean oil |
 
+### Will the tooth break? The Lewis formula
+
+Treat the tooth as a short beam that is clamped at its foot. The force F<sub>t</sub> acts at the tip, at the height h. The foot is t thick and b wide. So σ = 6F<sub>t</sub>h/(b·t²). Both t and h grow with the module, so all of the shape fits into one number Y:
+
+<Math tex={String.raw`F_t=\sigma\,b\,m\,Y\qquad Y=\pi y`} display={true}/>
+
+For full teeth at 20°, y ≈ 0.154 − 0.912/z. More teeth give a wider foot and a larger y.
+
+**Moving teeth get shocks.** Lower the allowed stress by a velocity factor, for example 3/(3 + v) for ordinary cut gears, with v in m/s.
+
+**Example 3.** m = 4 mm, z = 20, b = 40 mm, 600 rpm. The steel may carry 140 MPa.
+
+1. d = 80 mm, so v = π × 0.08 × 10 = 2.51 m/s. Factor: 3/5.51 = 0.544.
+2. y = 0.154 − 0.0456 = 0.1084, so Y = 0.341.
+3. F<sub>t</sub> = 140 × 0.544 × 40 × 4 × 0.341 = **4150 N**.
+4. Power: 4150 × 2.51 = **10.4 kW**.
+
+<Lab id="tooth-foot" />
+
+**Pinion or wheel?** Force, width and module are the same for both. So compare **σ·y**. With the same steel, the pinion is weaker, because it has fewer teeth. This is why it gets the better steel.
+
+<Lab id="tooth-weak" />
+
+**Three checks** belong to a full design:
+
+1. **Bending:** the Lewis force must exceed the dynamic load, which holds the shocks from errors in the teeth.
+2. **Wear:** Buckingham’s limit is F<sub>w</sub> = d<sub>p</sub>·b·Q·K, with Q = 2z<sub>g</sub>/(z<sub>g</sub> + z<sub>p</sub>). K grows with the square of the contact stress that the surface bears, so a hard skin helps a lot. It must exceed the dynamic load too.
+3. **Heat:** the oil must carry the losses away.
+
+### Helical and bevel gears
+
+The cutter works at a right angle to the slanted tooth. So the **normal** module m<sub>n</sub> is the standard one:
+
+<Math tex={String.raw`m_n=m_t\cos\beta\qquad\tan\alpha_n=\tan\alpha_t\cos\beta\qquad d=\frac{z\,m_n}{\cos\beta}`} display={true}/>
+
+Across the tooth, the gear looks like a larger spur gear with **z<sub>v</sub> = z/cos³β** teeth. Use z<sub>v</sub> for the Lewis factor and for undercut. A bevel gear with the cone angle δ behaves like one with z/cos δ teeth.
+
+**Example 4.** z = 14, β = 25°, m<sub>n</sub> = 4 mm. z<sub>v</sub> = 14/0.744 = **18.8**. That is above 17.1, so there is no undercut. d = 56/0.906 = 61.8 mm.
+
+<Lab id="tooth-helix" />
+
+πd/z is the pitch **around** the gear. The pitch along the axis is this value divided by tan β. If the gear is wider than that, one tooth always takes over from the next, and the gear runs smoothly.
+
 ### Two inputs
 
 The rule of the lever: put sun, carrier and ring on a line.
 
 <Math tex={String.raw`n_c=\frac{z_sn_s+z_rn_r}{z_s+z_r}`} display={true}/>
 
-**Example 2.** z<sub>s</sub> = 30, z<sub>r</sub> = 70. Sun 500, ring −100 rev/min. n<sub>c</sub> = (15 000 − 7000)/100 = **80 rev/min**.
+**Example 5.** z<sub>s</sub> = 30, z<sub>r</sub> = 70. Sun 500, ring −100 rev/min. n<sub>c</sub> = (15 000 − 7000)/100 = **80 rev/min**.
 
 Move the lever:
 

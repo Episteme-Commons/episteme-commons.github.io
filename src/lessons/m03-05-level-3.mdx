@@ -1,10 +1,12 @@
 ---
-minutes: 50
+minutes: 70
 goals:
   - Integrate by parts, by partial fractions and by substitution.
   - Handle endless ranges and poles.
   - Use integrals for beams, arcs and volumes.
+  - Turn the order of a double integral, and use polar coordinates.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -40,6 +42,30 @@ import Diagram from '../components/Diagram.astro';
 ∫₁^∞ x<sup>−p</sup> dx = 1/(p − 1) for p > 1. For p ≤ 1 it has no finite value.
 
 Look for poles **inside** the range. ∫ from −1 to 1 of 1/x² is not −2. It is not finite.
+
+### Turn the order round
+
+Some inner integrals have no formula. Then change the order. **Draw the region first.** Read the new limits from the drawing. Never just swap the two signs.
+
+**Example.** ∫₀¹ ∫ₓ¹ e<sup>y²</sup> dy dx. Nobody can write down the inner integral. The region is the triangle above y = x. As level strips, x runs from 0 to y, and y from 0 to 1:
+
+<Math tex={String.raw`\int_0^1\!\int_0^y e^{y^2}\,dx\,dy=\int_0^1 y\,e^{y^2}\,dy=\frac{e-1}2=0.859`} display={true}/>
+
+<Lab id="twice-order" />
+
+### Round regions
+
+With x = r·cos θ and y = r·sin θ, a small patch has the sides dr and **r·dθ**. So
+
+<Math tex={String.raw`dA=r\,dr\,d\theta`} display={true}/>
+
+**Example.** J of a full circle is ∫∫ r²·dA = 2π·∫₀ᴿ r³ dr = **πR⁴/2**. Here is the torsion formula again.
+
+<Lab id="twice-patch" />
+
+In general, new variables u and v bring the factor |∂(x, y)/∂(u, v)|, the **Jacobian**. For polar coordinates, it is r.
+
+**Three directions** work the same way. dV is dx·dy·dz, r·dr·dθ·dz for a cylinder, and ρ²·sin φ·dρ·dφ·dθ for a sphere, with φ from the axis. The full sphere: (R³/3) × 2 × 2π = 4πR³/3.
 
 ### In engineering
 
