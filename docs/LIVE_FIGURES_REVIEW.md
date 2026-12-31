@@ -52,6 +52,11 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E04-12 Engines and gas turbines | 12 | 105 |
 | E04-13 Refrigeration and heat pumps | 12 | 100 |
 | E04-14 Gas mixtures and moist air | 13 | 97 |
+| E05-01 Fluid properties and viscosity | 14 | 94 |
+| E05-02 Fluids at rest | 13 | 94 |
+| E05-03 Motion of fluids | 12 | 96 |
+| E05-04 Balance of mass | 13 | 94 |
+| E05-05 Forces of a flow | 14 | 93 |
 
 ## Checks
 
@@ -62,4 +67,4 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 ## Limits
 
 - No expert has reviewed the figures or the questions.
-- The other 109 topics do not have live figures yet.
+- The other 104 topics do not have live figures yet.

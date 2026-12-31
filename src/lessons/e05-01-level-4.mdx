@@ -1,11 +1,12 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Explain viscosity with molecules.
   - Judge films in bearings that heat up.
   - Explain damage by bubbles.
   - Say when a solid behaves like a fluid.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -30,6 +31,10 @@ Friction heats the oil. Then μ falls, and friction falls as well. Heat removal 
 
 The two lines meet at one point. This is the temperature that the bearing reaches.
 
+Let the bearing find its balance:
+
+<Lab id="vis-bear" />
+
 ### Bubbles as hammers
 
 If p falls to the vapour pressure, bubbles form at tiny gas pockets. Further on, p rises, and they fall in. Close to a wall, one side falls in first. A thin jet shoots through the bubble and hits the wall with more than 100 m/s.
@@ -45,11 +50,19 @@ Compare the time of the load with the relaxation time μ/G:
 - short load: the material springs back like a solid
 - long load: it flows
 
+Change the time of the load:
+
+<Lab id="vis-time" />
+
 Glass at 550 °C, pitch, ice in a glacier and the Earth's mantle all flow. The starch mixture is another case: its grains jam when it is pressed too fast.
 
 ### Small channels
 
 In a gas flow, slip starts at a Knudsen number of about 0.01. Then more gas passes than the normal formula says. If the free path is much longer than the channel is wide, viscosity loses its meaning. Vacuum technology lives in this range.
+
+Pump the air out of a channel:
+
+<Lab id="vis-thin" />
 
 ### Interview questions
 

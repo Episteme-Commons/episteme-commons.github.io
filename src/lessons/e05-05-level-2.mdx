@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Write the momentum balance in two directions.
   - Include the pressure at inlets and outlets.
   - Find the force of a jet on resting and moving blades.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -28,6 +29,10 @@ This is an equation for arrows. Write it once for x and once for y. The force **
 
 **Example 1.** 20 kg/s of water turn by 90° at 5 m/s, without pressure. Each direction needs 100 N. Total: √2 × 100 = **141 N**.
 
+The same rule works for sand:
+
+<Lab id="mom-belt" />
+
 ### Do not forget the pressure
 
 <Diagram draw="pipe" args={{parts:'50 5 / 22 5',names:'p₁, V₁ / air, V₂'}} />
@@ -37,6 +42,10 @@ A nozzle: p₁·A₁ − R = ṁ·(V₂ − V₁).
 <Ask id="E05-05.q32" />
 
 **Example 2.** p₁ = 100 kPa, A₁ = 0.01 m², ṁ = 20 kg/s, from 2 to 8 m/s. R = 1000 − 120 = **880 N**. The flange bolts pull the nozzle back with this force.
+
+Now a bend with pressure:
+
+<Lab id="mom-bend" />
 
 ### Jets and blades
 

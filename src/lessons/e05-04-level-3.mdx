@@ -1,10 +1,11 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Solve filling and emptying as a differential equation.
   - Use a control volume with flow through its side.
   - Find a missing velocity component.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -16,6 +17,10 @@ Write the balance, separate the variables, integrate. Three cases return again a
 **Mixing:** a full tank with volume V, and Q flows through it. The share of the old liquid is e<sup>−Qt/V</sup>.
 
 <Diagram draw="plot" args={{f:'100*exp(-0.01*x)',names:'old liquid in %',xmax:'300',ymax:'100',xl:'time in s',yl:'share in %'}} />
+
+Wash a tank:
+
+<Lab id="con-salt" />
 
 <Ask id="E05-04.q44" />
 
@@ -29,6 +34,10 @@ This is twice the time at the first speed.
 
 **A tank with sloping walls:** use the area of the surface at this moment: A(h)·dh/dt = Q. Do not use the volume divided by the height.
 
+Fill such a tank:
+
+<Lab id="con-slope" />
+
 **A vacuum pump** takes the same volume each second, but less and less mass: p = p₀·e<sup>−St/V</sup>.
 
 ### Flow through the side
@@ -37,7 +46,15 @@ Draw the box, give each side its flow, and set the sum to zero.
 
 **The box over a plate.** Air comes in with U over the height δ. At the end, the profile is slower. So less air leaves there, and the rest must leave through the top. For a straight profile, the end has U·δ/2, and the top the other half.
 
+Look for the missing air:
+
+<Lab id="con-plate" />
+
 **The gap that closes.** Two discs come together with V. The oil π·R²·V leaves through the edge 2π·R·h. So u = V·R/(2h).
+
+Press the oil out:
+
+<Lab id="con-gap" />
 
 **Porous walls:** what comes in through the wall adds to the mean speed.
 

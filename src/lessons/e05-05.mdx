@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -11,6 +12,10 @@ For a steady flow through a control volume with one inlet and one outlet, the la
 <Math tex={String.raw`\sum\vec F=\dot m\,(\vec V_{\text{out}}-\vec V_{\text{in}})`} display={true}/>
 
 **Where does this come from?** In each second, ṁ kilograms enter with the velocity V_in and leave with V_out. The change of momentum per second is the force. In the lesson on momentum you had F·Δt = m·ΔV. Here, m/Δt becomes ṁ.
+
+Turn a jet and watch its arrows:
+
+<Lab id="mom-turn" />
 
 <Ask id="E05-05.q01" />
 
@@ -29,6 +34,10 @@ The law contains the forces **on the fluid**. Most mistakes come from forgetting
 
 The air presses on everything from all sides. So use **gauge pressure**, and the air cancels. A free jet in the open air has a gauge pressure of zero. Inside a pipe, p·A pushes on each cut area, always towards the inside of the control volume.
 
+Look at the bolts of a nozzle:
+
+<Lab id="mom-nose" />
+
 <Ask id="E05-05.q03" />
 
 ### How hard does a jet push?
@@ -39,6 +48,10 @@ A jet with the speed V hits a plate at a right angle and flows off to the sides.
 
 Double the speed gives four times the force: twice the water, and each kilogram brings twice the momentum.
 
+Try the speed and the width:
+
+<Lab id="mom-plate" />
+
 If a curved blade turns the jet back by 180°, the velocity changes from +V to −V. The force is **twice** as large. Turn the blade and see.
 
 <Explore id="E05-05" />
@@ -46,6 +59,10 @@ If a curved blade turns the jet back by 180°, the velocity changes from +V to �
 <Ask id="E05-05.q04" />
 
 **If the blade moves away** with the speed U, sit on the blade. You see the jet arrive with V − U. Use this speed everywhere. This idea drives water turbines and, turned around, ship propellers and jet engines.
+
+Let the blade run away:
+
+<Lab id="mom-chase" />
 
 <Ask id="E05-05.q05" />
 

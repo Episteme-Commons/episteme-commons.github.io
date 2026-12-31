@@ -1,4 +1,5 @@
 // The figures to play with inside the lessons: they stay readable at every place, and their numbers agree with formulas by hand.
+import {muAir,muWater} from '../src/lib/labs/film.mjs';
 import {pg,om,dew,full,heat,wetBulb} from '../src/lib/labs/moist.mjs';
 import {FLUIDS,sat} from '../src/lib/labs/fridge.mjs';
 import test from 'node:test';
@@ -133,6 +134,28 @@ f=L['eng-step'].facts({n:1,x:1});near(f.eta,1-300/1200*10**(2/7),.001);near(L['e
  near(labs['wet-pane'].facts({f:50,o:-5,U:5.8}).Ts,20-5.8/7.7*25);{const f=labs['wet-press'].facts({p:600,T:25});near(f.w2,622*3.17/596.8,.03);near(f.w1-f.w2,f.drip)}
  {const f=labs['wet-hall'].facts({n:100,T:16});near(f.m,12.5/8.16);near(f.d*f.m*2.5,5.5)}near(labs['wet-pass'].facts({t:10,n:3}).T,10+.216*20);{const t=wetBulb(30,10);near(heat(t,full(t)),heat(30,10),.001);near(wetBulb(20,full(20)),20,.001)}
  near(labs['wet-cloud'].facts({T:28,d:16}).z,1.5);near(labs['wet-room'].facts({o:0,a:0}).phi,.611/2.487,.01);near(labs['wet-sort'].facts({y:Math.log10(.12),e:100}).w,56.69*Math.log(1/.12),.05);near(labs['wet-lake'].facts({t:14}).dw,0,.1);near(labs['wet-fog'].facts({o:2,m:50}).M.T,18)
+ // Fluids: honey, cube of air, film, table viscosities, slope and disc of the lesson, tube, pump, falling film, plate, bearing, thin air.
+ near(labs['vis-push'].facts({F:20,t:3}).fluid,.6);near(labs['vis-point'].facts({e:-6}).N/1e6,24.5,.1);near(labs['vis-film'].facts({h:.5,V:.5,m:0}).t,1);near(muAir(20)*1e6,18.13,.1);near(muWater(20)*1e3,1.002,.003);near(muWater(60)*1e3,.466,.004)
+ near(labs['vis-slope'].facts({a:15,h:.1}).V,1.02,.01);near(labs['vis-disc'].facts({r:.5,R:50}).T,.49,.002);near(labs['vis-tube'].facts({d:1,q:0}).h,29.8,.1);near(labs['vis-boil'].facts({p:100,T:80}).need,97.4,.6)
+ {const w=labs['vis-wall'],f=w.facts({y:.5,h:3}),e=1e-5;near((w.facts({y:.5+e,h:3}).u-w.facts({y:.5-e,h:3}).u)/(2*e*.003),f.g,.01);near(f.mean/f.max,2/3)}
+ {const m=labs['vis-mid'];near(m.facts({x:1/3,q:4}).F,.05/.002+.2/.004);assert.ok(m.facts({x:.3,q:4}).F>m.facts({x:1/3,q:4}).F)}{const t=labs['vis-bear'].facts({T:10,v:1}).t;near(50*Math.exp(-.03*t),.6*t,.001)}near(labs['vis-thin'].facts({p:2,d:-2}).l*1e6,68.9,.2)
+ // Fluids at rest: tube, wall, barge and arc of the lesson, tilted tube, leaning gate, hinge, log, moving tanks, loose water, dam, silo.
+ near(labs['hyd-tube'].facts({p:9.81,k:1}).h,1);near(labs['hyd-wall'].facts({H:2}).F,19.62);near(labs['hyd-ship'].facts({q:0,b:8,g:2.5}).GM,1.17,.005);near(labs['hyd-tilt'].facts({a:30,p:78.48}).L,20)
+ {const f=labs['hyd-gate'].facts({t:0,a:90});near(f.e,1/3);near(f.F,19.62)}{const f=labs['hyd-curve'].facts({R:1,k:0});near(f.F,9.13,.01)}near(labs['hyd-open'].facts({H:3,c:.8}).lim,2.667,.001);near(labs['hyd-log'].facts({s:.5,h:Math.SQRT1_2}).GM,0,1e-9)
+ {const f=labs['hyd-pull'].facts({a:7,f:.3}),t=7/9.81;near(f.back*f.x/2,.6,1e-6);near(f.back/f.x,t)}near(labs['hyd-spin'].facts({w:8,f:.2}).z,.13,.001)
+ {const f=labs['hyd-spin'].facts({w:16,f:.2});let v=0;for(let i=0;i<4000;i++){const r=(i+.5)/4000*.2;v+=2*Math.PI*r*Math.max(0,256*(r*r-f.r0**2)/19.62)*.2/4000}near(v/(Math.PI*.04),.2,.0005)}
+ near(labs['hyd-slop'].facts({w:10,k:2}).loss,20*1000/12/1200/4);near(labs['hyd-dam'].facts({B:30/(1.4*.7),u:100}).S,1,1e-9);near(labs['hyd-silo'].facts({z:30,D:2}).p,20,.02)
+ // Motion of fluids: acceleration in the nozzle, material rate, square in simple shear, swirl, drain, stretching, PIV
+ near(labs['kin-watch'].facts({d:0,p:0}).a,16);near(labs['kin-watch'].facts({d:1,p:0}).a,80);near(labs['kin-boat'].facts({v:2,g:.5}).all,4.5);
+ const sq_=labs['kin-patch'].facts({a:0,b:.6,c:0});near(sq_.w,-.3);near(sq_.M[1],.6);near(sq_.M[0],1);const str_=labs['kin-patch'].facts({a:1,b:0,c:0});near(str_.M[0]*str_.M[3],1);near(str_.M[0],Math.E);
+ near(labs['kin-jet'].facts({x:1.5,y:2}).a,10);near(labs['kin-tube'].facts({x:2,p:4}).b,1);near(labs['kin-swirl'].facts({r:.7,t:1,c:.35}).V,.5);near(labs['kin-drain'].facts({m:1,k:1}).a,45);near(labs['kin-turn'].facts({q:45}).e,.5);near(labs['kin-piv'].facts({t:100,v:10}).px,20);near(labs['kin-mix'].facts({t:7,k:1}).L,1096.6,.1);
+ // Balance of mass: pipe, hot gas, tank, profiles (1/2 and 2n²/((n+1)(2n+1))), joint pipe, mixing, cone, plate, discs, room, sound
+ near(labs['con-pipe'].facts({d:50}).v,4);near(labs['con-hot'].facts({T:600,p:100}).v,20);near(labs['con-tank'].facts({a:6,b:2,t:60}).h,.84);near(labs['con-prof'].facts({x:.7071,k:0}).mean,.5,.002);near(labs['con-prof'].facts({x:.7071,k:0}).share,.75,.005);near(labs['con-prof'].facts({x:1,k:.625}).mean,98/120,.003);
+ near(labs['con-join'].facts({d:50,v:4}).V,3);near(labs['con-salt'].facts({t:100,q:10}).c,.3679);near(labs['con-slope'].facts({h:1,k:1}).V,Math.PI*(1.2**3-.2**3)/3);near(labs['con-plate'].facts({d:40,k:0}).disp,20);near(labs['con-plate'].facts({d:40,k:1}).disp,5);near(labs['con-gap'].facts({h:1,r:100}).u,.5);near(labs['con-room'].facts({t:2,q:30,V:60}).c,420+600*(1-1/Math.E),.1);near(labs['con-sound'].facts({v:2,q:45}).dt,2*(.1*Math.SQRT2)*2*Math.SQRT1_2/1480**2*1e9,.1);
+ // Forces of a flow: turned jet, plate, nozzle, blades, bend, cup, step, gate, propeller, Betz, rocket, wave in the pipe
+ near(labs['mom-turn'].facts({q:60}).F,100);near(labs['mom-plate'].facts({v:10,d:20}).F,31.42);near(labs['mom-nose'].facts({d:50}).R,500*(16-1)*(.02/(Math.PI*.0025))**2*Math.PI*.0025-20*3*.02/(Math.PI*.0025),.5);near(labs['mom-chase'].facts({u:10,k:0}).P,4);near(labs['mom-chase'].facts({u:15,k:1}).P,6.75);near(labs['mom-bend'].facts({q:90,p:100,v:6}).F,Math.SQRT2*1360,.1);
+ near(labs['mom-cup'].facts({x:.5,q:180}).e,1);near(labs['mom-step'].facts({d:113.137}).dp,9,.001);{const g=labs['mom-gate'].facts({h:2,a:.4});near(g.V*g.V/2+9.81*2,g.v*g.v/2+9.81*.4,1e-6);near(g.F,9.81*1.6**3/(2*2.4),.01)}{const p=labs['mom-prop'].facts({A:.5,v:20});near(1.2*.5*(20+p.w/2)*p.w,1000,1e-6)}
+ near(labs['mom-wind'].facts({r:1/3}).c,16/27,1e-9);near(labs['mom-rocket'].facts({b:1-Math.exp(-2),c:3}).v,6);{const h=labs['mom-hammer'],s={c:.1,v:2};near(h.p(1,.5,s),2.4);near(h.p(1,1.5,s),-2.4);near(h.p(0,.7,s),0,1e-9);near(h.p(1,1,{c:2,v:2}),1.2)}
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));

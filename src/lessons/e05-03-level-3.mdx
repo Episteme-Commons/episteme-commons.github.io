@@ -1,11 +1,12 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Tell free and forced vortices apart.
   - Use streamfunction and potential.
   - Find paths in flows that change with time.
   - Find accelerations in nozzles and on curved paths.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -20,6 +21,10 @@ import Diagram from '../components/Diagram.astro';
 
 <Diagram draw="patch" args={{b:'-1',c:'1'}} />
 
+Put a cork into the vortex:
+
+<Lab id="kin-swirl" />
+
 <Ask id="E05-03.q45" />
 
 A cork in the forced vortex turns about itself. In the free one, it goes round but keeps its direction. In both, the acceleration is V²/r towards the middle, so the pressure falls inwards.
@@ -33,6 +38,10 @@ A cork in the forced vortex turns about itself. In the free one, it goes round b
 **Example 1.** φ = x² − y². u = 2x, v = −2y. So ψ = 2xy. At (1, 2): V = √(4 + 16) = **4.47 m/s**.
 
 <Ask id="E05-03.q44" />
+
+Add two such flows:
+
+<Lab id="kin-drain" />
 
 ### Paths when the flow changes with time
 
@@ -55,6 +64,10 @@ If Q changes with time, add ∂V/∂t.
 ### Rates and Mohr's circle
 
 Rates of strain follow the same rules as strains. In a shear flow with γ̇, the largest stretching is γ̇/2 at 45°. So a drop in a shear flow gets long and tilted.
+
+Turn a line in the shear flow:
+
+<Lab id="kin-turn" />
 
 ### Exam traps
 

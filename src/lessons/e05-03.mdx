@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -11,6 +12,10 @@ You want to describe the traffic in a city. You can sit in one car and note its 
 
 In a fluid there are far too many particles to follow. So we nearly always use the second view. A sensor in a pipe does the same: it stays in place.
 
+Take both views:
+
+<Lab id="kin-watch" />
+
 <Ask id="E05-03.q01" />
 
 If nothing changes with time at **any fixed place**, the flow is **steady**.
@@ -22,6 +27,10 @@ If nothing changes with time at **any fixed place**, the flow is **steady**.
 - **Streakline:** all particles that passed one point, like smoke from a chimney.
 
 In a steady flow, all three are the same. If the wind turns, they differ.
+
+Let the wind turn:
+
+<Lab id="kin-smoke" />
 
 <Ask id="E05-03.q02" />
 
@@ -42,6 +51,10 @@ Use the chain rule for several variables. For a flow along x:
 
 This sum is the **material derivative**, written Du/Dt. It works for the temperature of a particle too.
 
+Drive through a river with a thermometer:
+
+<Lab id="kin-boat" />
+
 <Ask id="E05-03.q03" />
 
 <Explore id="E05-03" />
@@ -60,6 +73,10 @@ Watch a tiny square of fluid. Four things can happen to it:
 <Math tex={String.raw`\omega=\frac12\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)\qquad\dot\gamma=\frac{\partial v}{\partial x}+\frac{\partial u}{\partial y}`} display={true}/>
 
 The rate γ̇ says how fast the right angle closes. Only a change of shape causes viscous stress. A fluid that turns like a solid wheel does not rub.
+
+Change the flow around the square:
+
+<Lab id="kin-patch" />
 
 <Ask id="E05-03.q05" />
 

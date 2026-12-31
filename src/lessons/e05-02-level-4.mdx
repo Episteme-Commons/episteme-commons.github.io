@@ -1,11 +1,12 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Explain uplift under dams.
   - Judge free surfaces, submarines and balloons.
   - Use rotation to separate and to measure.
   - Say where hydrostatics fails.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -17,6 +18,10 @@ Three forces decide: the water pushes, the weight presses down, and water in the
 <Ask id="E05-02.q57" />
 
 For a triangle of height H and base B without uplift, sliding starts at B = H/(2.4·μ). With full uplift at the water side, falling to zero at the other side, the 2.4 becomes 1.4. So a drain near the water side saves a huge amount of concrete. An **arch dam** works differently: it passes the force to the sides of the valley. Then the rock must hold.
+
+Find a safe dam:
+
+<Lab id="hyd-dam" />
 
 ### Stable or not?
 
@@ -40,6 +45,11 @@ In a centrifuge, ω²·r takes the place of g. The pressure grows as ½·ρ·ω�
 ### Where hydrostatics fails
 
 - **Grain in a silo:** it can hold shear at rest. The walls carry a part, and the pressure at the bottom has a limit.
+
+Fill a silo:
+
+<Lab id="hyd-silo" />
+
 - **Fast shaking:** liquid in a tank gets its own waves. The lower part moves with the wall, the upper part sloshes with its own period of several seconds.
 - **Very thin films:** the forces of the surface win over the weight.
 

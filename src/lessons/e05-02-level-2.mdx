@@ -1,11 +1,12 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Read tilted and double manometers.
   - Find force and place on flat and curved walls.
   - Find draught and GM of a floating box.
   - Weigh a body in water.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -13,6 +14,10 @@ import Diagram from '../components/Diagram.astro';
 ### Manometers in practice
 
 **Tilted tube:** only the height counts. h = L·sin α. A small angle gives a long, easy reading.
+
+Lay the tube down:
+
+<Lab id="hyd-tilt" />
 
 <Ask id="E05-02.q33" />
 
@@ -36,6 +41,10 @@ The force acts below the centroid. Along the wall, the distance is
 
 y is measured **along the wall** from the surface. For a rectangle, I<sub>c</sub>/A = L²/12. For a circle, it is d²/16.
 
+Move and tilt the gate:
+
+<Lab id="hyd-gate" />
+
 <Ask id="E05-02.q31" />
 
 ### Curved walls
@@ -44,6 +53,10 @@ Do not integrate. Split:
 
 - **Horizontal:** the force on a flat upright wall of the same height.
 - **Vertical:** the weight of the water above the wall. If the water is below the wall, take the weight of the water that is missing. It pushes up.
+
+Try both sides of the curve:
+
+<Lab id="hyd-curve" />
 
 **Example 2.** A quarter circle with R = 1 m at the surface, 1 m long: F<sub>h</sub> = ½ × 9.81 × 1 = 4.9 kN, F<sub>v</sub> = 9.81 × π/4 = 7.7 kN. Together **9.1 kN**. The line of the force passes through the centre of the circle.
 
