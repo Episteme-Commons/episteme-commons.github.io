@@ -5003,7 +5003,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 210,
+      "estimated_minutes": 360,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "ode.characteristic",
@@ -5188,7 +5188,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 215,
+      "estimated_minutes": 380,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "taylor.polynomial",
@@ -9481,7 +9481,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 305,
+      "estimated_minutes": 560,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "solid.axial-stretch",
@@ -10221,7 +10221,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 345,
+      "estimated_minutes": 655,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "stress.principal",
@@ -10298,7 +10298,7 @@
         ],
         "limitations": [
           "Source check and self-check only; no human independent reviewer.",
-          "The four levels were compared with past GATE papers by their author only. Level 4 introduces cracks and stress in three dimensions as an overview; it is not a course in fracture mechanics or a design code. Examples were recalculated by script or by hand.",
+          "Level 1 covers the simple cases only. The four levels were compared with past GATE papers by their author only. Level 4 is an overview, not a design code. Examples were recalculated by script or by hand.",
           "Preview only; study time and learning have not been measured."
         ]
       },
@@ -10409,7 +10409,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 300,
+      "estimated_minutes": 545,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "material.grain",
@@ -10965,7 +10965,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 285,
+      "estimated_minutes": 510,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "phase.saturation",
@@ -12100,7 +12100,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 305,
+      "estimated_minutes": 550,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "isentropic.process",
@@ -12657,7 +12657,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 325,
+      "estimated_minutes": 585,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "gascycle.air-standard",
@@ -14131,7 +14131,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 265,
+      "estimated_minutes": 465,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluidlaw.bernoulli",
@@ -15230,7 +15230,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 260,
+      "estimated_minutes": 470,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "machine.euler-equation",
@@ -17975,7 +17975,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 255,
+      "estimated_minutes": 455,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "balance.static",
@@ -19473,7 +19473,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 285,
+      "estimated_minutes": 505,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "forming.true-strain",
@@ -19663,7 +19663,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 280,
+      "estimated_minutes": 495,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "cutting.chip-ratio",
@@ -19846,7 +19846,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 240,
+      "estimated_minutes": 425,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "joining.heat-input",

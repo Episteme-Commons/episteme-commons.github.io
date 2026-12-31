@@ -1,5 +1,5 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Measure the wetness of steam with a valve and a separator.
   - Solve rigid tanks, also through the critical point.
@@ -52,6 +52,20 @@ For ice and water, Δv is negative. So the slope is negative: pressure lowers th
 Write energy and mass with h. The steam brings its heat of condensing **and** its mass.
 
 **Example 3.** 2 kg of dry steam at 100 kPa go into 20 kg of water at 20 °C. (20 × 83.6 + 2 × 2675)/22 = 319 kJ/kg, so T = 319/4.18 = **76 °C**.
+
+### From p, v and T to entropy
+
+You cannot measure s. **Maxwell's relations** give it from values that you can measure:
+
+<Math tex={String.raw`\left(\frac{\partial s}{\partial v}\right)_T=\left(\frac{\partial p}{\partial T}\right)_v,\qquad \left(\frac{\partial s}{\partial p}\right)_T=-\left(\frac{\partial v}{\partial T}\right)_p`} display={true}/>
+
+During boiling, the first one becomes the equation of Clapeyron: dp/dT = Δs/Δv = h<sub>fg</sub>/(T·Δv).
+
+**Joule–Thomson.** A valve keeps h. The coefficient μ = (∂T/∂p) at constant h tells what T does:
+
+- μ > 0: the gas cools. This holds for air, N₂ and CO₂ at room temperature.
+- μ = 0: ideal gas, or the inversion temperature.
+- μ < 0: the gas warms up. This holds for hydrogen and helium at room temperature.
 
 ### Exam traps
 

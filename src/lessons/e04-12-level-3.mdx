@@ -1,5 +1,5 @@
 ---
-minutes: 90
+minutes: 100
 goals:
   - Find the compression or pressure ratio that gives the most work.
   - Calculate gas turbines with losses, regeneration, intercooling and reheat.
@@ -85,6 +85,26 @@ The exhaust of a gas turbine still has about 550 °C. Let it make steam:
 P = p<sub>m</sub> × swept volume × working strokes per second
 
 A four-stroke engine has one working stroke in **two** turns, a two-stroke engine one in each turn. This factor 2 is a common trap.
+
+### An engine on the test bench
+
+| Name | Meaning |
+| --- | --- |
+| Indicated power IP | work of the gas on the piston |
+| Brake power BP | power at the shaft, 2πnT |
+| Friction power | IP − BP |
+| Mechanical efficiency | BP/IP |
+| Brake thermal efficiency | BP/(fuel per second × heating value) |
+| Volumetric efficiency | real air / air that fills the swept volume |
+| Specific fuel consumption | fuel per hour / BP |
+
+**Example.** BP = 30 kW, 7.5 kg/h of fuel with 43 MJ/kg. The fuel gives 89.6 kW. Efficiency = **33.5%**. Consumption = 7500/30 = **250 g/kWh**.
+
+**Morse test:** cut off one cylinder at the same speed. The loss of brake power is the indicated power of this cylinder.
+
+**Air and fuel:** C<sub>x</sub>H<sub>y</sub> needs x + y/4 of O₂, and 3.76 of N₂ comes with each O₂.
+
+**Knock:** petrol burns too early by itself, so it needs a cool charge and a high **octane** number. Diesel fuel waits too long, so it needs hot, dense air and a high **cetane** number.
 
 ### Exam traps
 

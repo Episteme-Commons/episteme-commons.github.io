@@ -1,5 +1,5 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Solve limit and coefficient questions of the GATE kind with series.
   - Find the best step between cut error and rounding error.
@@ -64,6 +64,22 @@ Errors for h, h/2: E₁ and E₂. Then
 <Math tex={String.raw`p=\frac{\ln(E_1/E_2)}{\ln 2}`} display={true}/>
 
 In Example 3: 0.02688/0.00668 = 4.02, so p = 2.01. As it should be.
+
+### Functions of a complex number
+
+z = x + i·y. A function f = u + i·v has a derivative only if u and v fit together (**Cauchy–Riemann**):
+
+<Math tex={String.raw`\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y}=-\frac{\partial v}{\partial x}`} display={true}/>
+
+Such a function has a Taylor series everywhere it is smooth. Close to a **pole**, it needs negative powers as well: the **Laurent series**. The number in front of 1/(z − z₀) is the **residue**.
+
+Go once round a closed way, against the clock:
+
+<Math tex={String.raw`\oint f\,dz=2\pi i\sum(\text{residues inside})`} display={true}/>
+
+**Example.** Take f = (z² + 2)/(z − 1) round |z| = 2. The pole z = 1 lies inside. Residue = 1² + 2 = 3. Integral = 6πi. Round |z| = ½, no pole lies inside, and the integral is **0**.
+
+Steps: find the poles, keep those inside, add their residues.
 
 ### Traps
 

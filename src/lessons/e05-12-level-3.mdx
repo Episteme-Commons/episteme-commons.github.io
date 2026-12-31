@@ -1,5 +1,5 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Use velocity triangles with blade angles.
   - Find operating points, NPSH and scaled machines.
@@ -52,6 +52,27 @@ are equal at similar points. For turbines: n·D/√H is equal.
 ### Stages
 
 For z wheels in series, use H/z in n<sub>q</sub>. For a wheel that sucks from both sides, use Q/2.
+
+### Steam stages and reaction
+
+The **degree of reaction** is the drop of enthalpy in the moving blades over the drop in the whole stage.
+
+| Stage | Pressure falls in | Best blade speed | Work at best speed |
+| --- | --- | --- | --- |
+| Impulse (0) | nozzles only | V·cos α/2 | 2u² |
+| 50% reaction | both rows, equally | V·cos α | u² |
+
+**Example.** V = 600 m/s, α = 20°, impulse: u = 600 × 0.940/2 = **282 m/s**.
+
+One wheel for the full drop of a boiler would turn too fast. So the drop is shared: many pressure stages, or two moving rows behind one nozzle (Curtis).
+
+### The draft tube
+
+A widening tube leads the water from a Francis or Kaplan wheel down to the lower level. It wins back the height above the water and most of the speed. At its top, the pressure is below the air pressure:
+
+<Math tex={String.raw`\frac{p}{\rho g}=-h-\frac{V_1^2-V_2^2}{2g}`} display={true}/>
+
+Too low a pressure means cavitation. This limits the height h.
 
 ### Exam traps
 

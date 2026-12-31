@@ -1,5 +1,5 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Find the reach of jets and the limits of a siphon.
   - Calculate Venturi meters and holes under water.
@@ -52,6 +52,17 @@ Write it once, cross out what is zero, then solve. **Example 2.** From a lake to
 ### Across the streamlines
 
 The pressure grows outwards in a bend: dp/dr = ρV²/r. In a free vortex, V·r is constant, and Bernoulli's sum is the same everywhere. In a turning bucket, it is not.
+
+### Notches and weirs
+
+Water flows over an edge. Each layer has its own speed √(2gy), so you add up the layers:
+
+- **Rectangular,** width b: Q = ⅔·C<sub>d</sub>·b·√(2g)·H<sup>1.5</sup>
+- **V-notch,** angle θ: Q = 8/15·C<sub>d</sub>·tan(θ/2)·√(2g)·H<sup>2.5</sup>
+
+**Example.** b = 0.5 m, H = 0.2 m, C<sub>d</sub> = 0.6: Q = ⅔ × 0.6 × 0.5 × 4.43 × 0.0894 = **0.079 m³/s**.
+
+An error of 1% in H gives 1.5% in Q for the rectangle and 2.5% for the V.
 
 ### Exam traps
 

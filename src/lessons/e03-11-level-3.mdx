@@ -1,5 +1,5 @@
 ---
-minutes: 120
+minutes: 130
 goals:
   - Find the state of stress hidden in a shaft, a vessel or a strain rosette.
   - Use all five classic failure theories, and know which one a question asks for.
@@ -135,6 +135,18 @@ Between 10³ and 10⁶ cycles, the S-N line is straight on log-log paper: S = a�
 - Closed cylinder: σ′ of von Mises = 0.866 × hoop stress. Tresca: the full hoop stress.
 - Sphere: <Math tex={String.raw`\tau_\text{max}`} /> = pd/(8t) and σ′ = pd/(4t).
 - Load from zero to a peak: amplitude = mean = half of the peak.
+
+### Thick pipes (Lamé)
+
+If the wall is thicker than about a tenth of the inner radius, the hoop stress is not even. For a pressure p inside, inner radius r and outer radius R:
+
+<Math tex={String.raw`\sigma_{\theta,\,inner}=p\,\frac{R^2+r^2}{R^2-r^2},\qquad \sigma_{\theta,\,outer}=\frac{2pr^2}{R^2-r^2}`} display={true}/>
+
+The radial stress is −p at the inner wall and 0 outside.
+
+**Example.** r = 40 mm, R = 80 mm, p = 60 MPa: inner 60 × 8000/4800 = **100 MPa**, outer **40 MPa**. By Tresca, the inner wall sees 100 − (−60) = 160 MPa.
+
+Yield starts at the inner wall. More wall helps less and less: even an endless wall has a hoop stress of p there.
 
 ### Traps that cost marks
 
