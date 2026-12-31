@@ -1,11 +1,12 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Explain flow work and total enthalpy without formulas.
   - Read level, flow and temperature signals of a plant correctly.
   - Judge strange devices with both laws.
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -25,6 +26,9 @@ In an insulated pipe, h + c²/2 stays constant, with or without friction. The pr
 Three instruments can lie, if you forget the balance behind them:
 
 - **Level** shows volume, not mass. When the pressure falls, bubbles lift the level, though water is missing. When the pressure rises, the level sinks for a moment.
+
+<Lab id="flow-level" />
+
 - **Volume flow** changes with temperature. Only the mass flow is constant along the pipe.
 - **Temperature rise** of a core is Q/(ṁ·c<sub>p</sub>). If it grows, either the heat grew or the flow fell.
 
@@ -35,6 +39,10 @@ So a plant measures the heat of the reactor twice: with neutrons, and with a hea
 ### Rockets
 
 A rocket turns the enthalpy of hot gas into speed: c = √(2·c<sub>p</sub>·(T₀ − T)). c<sub>p</sub> per kilogram is large for light molecules. So hydrogen gives fast exhaust gas. In a nuclear rocket, a reactor heats pure hydrogen. It would reach about 9 km/s, twice as much as chemical rockets.
+
+Pull the point towards lighter gas:
+
+<Lab id="flow-rocket" />
 
 <Ask id="E04-06.q57" />
 

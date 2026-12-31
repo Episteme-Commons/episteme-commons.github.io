@@ -1,11 +1,12 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Use mass and energy balances for any machine with flow.
   - Handle speed and height with the right units.
   - Analyse nozzles, mixers and heat exchangers.
   - Tell steady flow from filling and emptying.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -21,6 +22,10 @@ Draw the boundary. Write at each inlet and outlet what you know. Then two balanc
 **Units:** c²/2 is in J/kg. Divide by 1000. Keep in mind: 45 m/s and 100 m of height are each 1 kJ/kg.
 
 <Ask id="E04-06.q31" />
+
+Change the outlet of this turbine, and see which terms matter:
+
+<Lab id="flow-turbine" />
 
 ### Mass flow
 
@@ -50,9 +55,17 @@ Draw the boundary. Write at each inlet and outlet what you know. Then two balanc
 
 Put h into J/kg here. **Example 2.** Δh = 80 kJ/kg: √(160 000) = **400 m/s**.
 
+Pull the point along the curve:
+
+<Lab id="flow-nozzle" />
+
 **Valve:** h₂ = h₁. An ideal gas keeps its temperature. A liquid near boiling evaporates in part and gets cold.
 
 <Ask id="E04-06.q33" />
+
+Compare an ideal gas with a real one:
+
+<Lab id="flow-valve" />
 
 **Mixer:** each flow brings its own enthalpy:
 
@@ -63,5 +76,9 @@ Put h into J/kg here. **Example 2.** Δh = 80 kJ/kg: √(160 000) = **400 m/s**.
 **Heat exchanger:** take the full device as the system. The heat passes inside, so it does not appear. What one flow loses, the other gains.
 
 **Example 3.** 3 kg/s of hot water cool from 80 to 50 °C. 2 kg/s of cold water start at 15 °C: rise = 3 × 30/2 = 45 K, so **60 °C**. This is hotter than the outlet of the hot flow. With opposite directions, this is possible.
+
+Try both directions:
+
+<Lab id="flow-swap" />
 
 For more, read about [steady-flow devices](https://pressbooks.bccampus.ca/thermo1/chapter/5-5-application-of-the-mass-and-energy-conservation-equations-in-steady-flow-devices/) in Introduction to Engineering Thermodynamics.

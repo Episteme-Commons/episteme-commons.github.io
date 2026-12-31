@@ -11153,7 +11153,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 280,
+      "estimated_minutes": 525,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "transfer.heat",
@@ -11341,7 +11341,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 295,
+      "estimated_minutes": 545,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "firstlaw.closed",
@@ -11531,7 +11531,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 295,
+      "estimated_minutes": 550,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "flow.steady",

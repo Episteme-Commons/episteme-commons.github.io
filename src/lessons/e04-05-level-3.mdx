@@ -1,11 +1,12 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Split a problem where a piston starts to move.
   - Calculate gas cycles with the first law.
   - Treat fast expansion against a constant pressure.
   - Find k of gas mixtures and n from measurements.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -24,6 +25,10 @@ Ask first: **when does the piston move?** Until then, V is constant. Afterwards,
 
 With a spring, p grows evenly with V. The work is the area of a trapezium: mean pressure times ΔV.
 
+Add the heat slowly, and see the moment when the piston lifts:
+
+<Lab id="law-stop" />
+
 <Ask id="E04-05.q45" />
 
 ### Fast is not slow
@@ -33,6 +38,10 @@ p·V<sup>k</sup> = constant needs **two** conditions: no heat **and** no losses.
 c<sub>v</sub>·(T₁ − T₂) = p₂·(v₂ − v₁)
 
 **Example 2.** Air of 400 K and 500 kPa jumps to 100 kPa. 2.5·(400 − T₂) = T₂ − 400/5. So T₂ = 1080/3.5 = **309 K**. A slow expansion would reach 253 K, because it gives more work.
+
+Compare both ways for other pressures:
+
+<Lab id="law-jump" />
 
 This is a favourite trap. The word “suddenly” means: do not use p·V<sup>k</sup>.
 
@@ -48,11 +57,17 @@ For the efficiency, sort the steps:
 
 **Example 3.** For the picture: Q₁₂ = 2.5 × 20 = 50 kJ. Q₂₃ = 30·ln 3 = 33 kJ. Q₃₁ = −3.5 × 20 = −70 kJ. Net: 13 kJ. η = 13/83 = **16%**.
 
+Pull the corner of this simple cycle. Red steps take heat in, blue steps give heat out:
+
+<Lab id="law-cycle" />
+
 ### k of a gas and of a mixture
 
 <Ask id="E04-05.q46" />
 
 For a mixture, average the **energies**, not k:
+
+<Lab id="law-k" />
 
 1. Mean c<sub>v</sub> per mole = Σxᵢ·c<sub>v,i</sub>
 2. Mean c<sub>p</sub> = c<sub>v</sub> + R
@@ -66,6 +81,12 @@ One atom: c<sub>v</sub> = 1.5·R. Two atoms: 2.5·R.
 
 - n < k during compression: the gas gives heat to the wall.
 - n > k: heat comes in, or friction makes it.
+
+### Two systems in one cylinder
+
+Some problems need two views. Take everything as one system for the pressure. Then take one part alone for its temperature.
+
+<Lab id="law-half" />
 
 ### Exam traps
 
