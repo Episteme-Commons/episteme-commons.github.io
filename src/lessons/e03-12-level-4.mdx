@@ -1,5 +1,5 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Explain strength, seeds and grain boundaries from the atoms up.
   - Judge how long a part lives in heat and radiation.
@@ -7,6 +7,7 @@ goals:
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -26,6 +27,8 @@ An obstacle at the distance L forces a dislocation to bow. The stress is
 
 For G = 27 GPa, b = 0.29 nm and L = 50 nm: τ ≈ 160 MPa. Particles must be fine and close together. Heat lets the large ones grow and the small ones vanish. So a strong aluminium alloy fails in a fire long before it melts.
 
+<Lab id="metal-bow" />
+
 ### Why grains are born
 
 A small solid seed in a melt gains energy with its **volume** and pays for its **surface**. Below the critical radius r* = 2γ/ΔG, it melts again. Strong cooling makes ΔG larger and r* smaller. Then many seeds live, and the grains get fine.
@@ -43,6 +46,8 @@ At high stress, dislocations climb around obstacles, and n is 3 to 8. At low str
 The Larson-Miller rule joins time and temperature: T(20 + log₁₀ t) is constant at a given stress. **Example:** 1000 h at 900 K means 100 000 h at 900 × 23/25 = 828 K.
 
 Such a rule is a line through data, not a law of nature. If the structure of the steel changes after ten years, a test of six weeks does not see it.
+
+<Lab id="metal-creep" />
 
 ### Neutrons and metals
 
@@ -63,6 +68,8 @@ Glass and ceramics have no plastic flow at a crack tip. They break at their **wo
 <Math tex={String.raw`P_\text{survive}=\exp\left[-\frac{V}{V_0}\left(\frac{\sigma}{\sigma_0}\right)^m\right]`} display={true}/>
 
 m is large for a reliable material: about 5 for chalk, 10 to 20 for good ceramics, 100 for steel. You cannot say “the strength of this ceramic is 400 MPa” without a size and a probability.
+
+<Lab id="metal-flaws" />
 
 ### Interview questions
 

@@ -56,6 +56,15 @@ test('the numbers of the labs agree with formulas by hand',()=>{
  // Example values of the lesson on stretched bars
  near(labs['rod-drop'].facts({h:50,L:1.5}).f,116.5,.1);const hot=labs['rod-bolt'].facts({T:80,A:600});near(hot.s,56);near(hot.b,-28);near(labs['rod-fan'].facts({q:60}).V,48);const end=labs['rod-limit'];near(end.facts({x:5,off:false}).P,60);near(end.facts({x:5,off:true}).V,-18);near(end.facts({x:5,off:true}).O,18);
  near(labs['rod-heat'].facts({T:60,g:.8}).s,64);near(labs['rod-steps'].facts({a:-50,b:20}).end,-.25+20/60,.001);near(labs['rod-pillar'].at({b:Math.exp(.5)},40),2);near(labs['rod-pillar'].at({b:1},40),3);near(labs['rod-clamp'].facts({P:20,F:40}).b,45);near(labs['rod-walls'].facts({x:.3,g:0}).B,18);
+ // Metals: packing of the cubes, lever rule, two-phase field at 800 °C, growth of a skin with √t, flaws and the passing stress Gb/L
+ near(labs['metal-cell'].facts({c:'fcc',r:Math.SQRT2/4}).fill,Math.PI*Math.SQRT2/6);near(labs['metal-cell'].facts({c:'bcc',r:Math.sqrt(3)/4}).fill,Math.PI*Math.sqrt(3)/8);
+ near(labs['metal-iron'].facts({c:.4,T:600}).parts[1][1],.38/.75);{const {parts:[f,g]}=labs['metal-iron'].facts({c:.3,T:800});near(f[1]*f[2]+g[1]*g[2],.3);near(f[1]+g[1],1)}
+ near(labs['metal-skin'].facts({t:16,T:930}).depth/labs['metal-skin'].facts({t:4,T:930}).depth,2,.001);near(labs['metal-flaws'].facts({s:400,V:1,m:10}).P,Math.exp(-1));near(labs['metal-bow'].facts({L:80,t:0}).max,7830/80);
+ // Stress and strain: joint, punch, blocked pad, shear in a slanted joint, neck at ε = n, largest force of a bond
+ {const [q,b,e]=labs['stuff-joint'].facts({d:20,t:16}).s;near(q,40000/(2*Math.PI*100));near(b,125);near(e,62.5)}near(labs['stuff-punch'].facts({d:20,t:6}).F,113.097,.001);
+ {const f=labs['stuff-block'].facts({x:0,y:0,z:-60});near(f.z,-300);near(f.x,90);near(f.V,-120)}near(labs['stuff-pocket'].facts({w:2,v:.49}).k,1.49*.02/.51);
+ near(labs['stuff-scarf'].facts({a:45,P:24}).t,5);near(labs['stuff-scarf'].facts({a:30,P:24}).s,2.5);{const f=labs['stuff-neck'].facts({n:.25,e:.25});near(f.k,f.s);near(f.S,f.max)}
+ {const v=labs['stuff-valley'],a=4,top=1+Math.log(2)/a;for(const d of [-.01,.01])assert.ok(v.facts({a,r:top}).F>v.facts({a,r:top+d}).F)}
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));

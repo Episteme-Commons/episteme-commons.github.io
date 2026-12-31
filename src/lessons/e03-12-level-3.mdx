@@ -1,5 +1,5 @@
 ---
-minutes: 95
+minutes: 105
 goals:
   - Calculate density, slip stress and phase shares.
   - Match each heat treatment to its cooling and its result.
@@ -7,6 +7,7 @@ goals:
   - Select materials against fracture, corrosion and radiation.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -54,6 +55,8 @@ Martensite needs a cooling faster than the **critical rate**. Its hardness depen
 
 <Ask id="E03-12.q45" />
 
+<Lab id="metal-nose" />
+
 ### Hard skin, tough core
 
 For gears and shafts, only the surface must be hard.
@@ -63,6 +66,8 @@ For gears and shafts, only the surface must be hard.
 - **Induction or flame:** heat only the skin of a steel with enough carbon.
 
 Diffusion sets the time: **x is proportional to √(D·t)**. Twice the depth needs four times as long. D grows with exp(−Q/RT), so a few more degrees help much.
+
+<Lab id="metal-skin" />
 
 ### Cracks choose the stress
 
