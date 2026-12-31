@@ -1,5 +1,5 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Derive T/J = τ/r = Gθ/L, and use it for tubes and stepped shafts.
   - Draw the torque along a shaft with several pulleys.
@@ -7,6 +7,7 @@ goals:
   - Combine pulling, bending and torsion at one point.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -39,6 +40,8 @@ Cut the shaft. The torque in the section is the sum of all outer torques on one 
 3. J: 1.272 × 10⁶ and 0.2513 × 10⁶ mm⁴.
 4. Angles: 1.6 × 10⁶ × 800/(80 000 × 1.272 × 10⁶) = 0.01258 rad and 0.4 × 10⁶ × 500/(80 000 × 0.2513 × 10⁶) = 0.00995 rad.
 5. Sum: 0.0225 rad = **1.29°**.
+
+<Lab id="twist-steps" />
 
 **Where to put the pulleys?** If the power enters in the middle, it splits to both sides. No section then carries the full torque. The order of pulleys changes the size of the shaft.
 
@@ -74,6 +77,8 @@ For a solid round shaft with bending M and torque T:
 3. Check: √(24.4² + 32.6²) = 40.7. Good.
 
 **Which way does it pull hardest?** The largest tension acts at an angle θ from the axis, with tan 2θ = 2τ/σ. For torsion alone, σ = 0 and θ = 45°. That is why chalk breaks along a spiral when you twist it. Bending turns the direction towards the axis.
+
+<Lab id="twist-crack" />
 
 <Ask id="E03-10.q67" />
 

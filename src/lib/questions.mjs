@@ -159,7 +159,7 @@ export const secondsLeft=(a,now)=>Math.max(0,Math.min(examSeconds(a.items.length
 
 // ---- Browser record
 export const emptyRecord=()=>({version:1,seen:{},missed:[],closings:{},exam:null,exams:[]});
-const id=x=>typeof x==='string'&&/^[A-Z]\d\d-\d\d\.q\d\d$/.test(x);
+const id=x=>typeof x==='string'&&/^[A-Z]\d\d-\d\d\.q\d{2,3}$/.test(x);
 const lesson=x=>typeof x==='string'&&/^[A-Z]\d\d-\d\d(\.L[2-4])?$/.test(x);
 const count=(x,max)=>Number.isSafeInteger(x)&&x>=0&&x<=max;
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);

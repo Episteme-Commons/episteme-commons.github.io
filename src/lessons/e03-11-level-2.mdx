@@ -1,5 +1,5 @@
 ---
-minutes: 90
+minutes: 100
 goals:
   - Derive the stress on a turned cut, and find principal stresses with their angles.
   - Find the absolute largest shear stress from all three principal stresses.
@@ -7,6 +7,7 @@ goals:
   - Check a part with amplitude and mean stress by Soderberg, Goodman and Gerber.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -36,6 +37,8 @@ This formula gives two angles, 90° apart. Put one of them into σ(θ) to see wh
 
 **One more fact:** σx + σy stays the same for every cut. Use it to check each result.
 
+<Lab id="mohr-circle" />
+
 ### Example 1: a full analysis of one point
 
 A plate carries σx = 90 MPa, σy = −30 MPa and τxy = 45 MPa. Find the principal stresses, their angle, and the stresses on a cut at θ = 30°.
@@ -58,6 +61,8 @@ The radius R is the largest shear stress for cuts **at a right angle to the plat
 
 - If σ₁ and σ₂ have **opposite signs**, zero lies between them. Then <Math tex={String.raw`\tau_\text{max}`} /> = R.
 - If both have the **same sign**, zero is an end of the list. Then <Math tex={String.raw`\tau_\text{max}`} /> is half of the larger one, and this is more than R.
+
+<Lab id="mohr-three" />
 
 <Ask id="E03-11.q31" />
 
@@ -111,6 +116,8 @@ The second form saves time: you do not need the principal stresses at all. For a
 
 For example 1 with a yield stress of 250 MPa: von Mises gives √(105² + 105 × 45 + 45²) = 133 MPa and n = 1.88. Tresca gives 105 + 45 = 150 MPa and n = 1.67.
 
+<Lab id="mohr-yield" />
+
 <Ask id="E03-11.q32" />
 
 ### How do you size a shaft in one step?
@@ -134,6 +141,8 @@ A steady pull holds cracks open, so it leaves less room for the amplitude. Three
 <Math tex={String.raw`\text{Goodman: }\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_{ut}}=\frac1n\qquad\text{Soderberg: }\frac{\sigma_a}{S_e}+\frac{\sigma_m}{S_y}=\frac1n`} display={true}/>
 
 <Math tex={String.raw`\text{Gerber: }\frac{n\,\sigma_a}{S_e}+\left(\frac{n\,\sigma_m}{S_{ut}}\right)^2=1`} display={true}/>
+
+<Lab id="mohr-mean" />
 
 **Where does <Math tex={String.raw`S_e`} /> come from?** A small polished bar of steel in a bending test has a limit near half of its ultimate strength. A real part is rougher, larger and has notches. So multiply by factors below 1 for surface, size, load and reliability. A notch raises the amplitude by <Math tex={String.raw`K_f=1+q(K_t-1)`} />. Here <Math tex={String.raw`K_t`} /> comes from the shape, and q tells how much the material feels it.
 

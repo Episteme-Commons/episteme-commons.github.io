@@ -44,6 +44,17 @@ test('the numbers of the labs agree with formulas by hand',()=>{
  const sag=l=>-Math.min(...l.Y.map(p=>p[1]));near(sag(labs['bend-chain'].lines({kind:0,p:2})),10*64/(48*2),.01);near(sag(labs['bend-chain'].lines({kind:1,p:4})),10*64/(3*2),.01);
  near(labs['bend-pair'].facts({t:5,n:20}).plate,100);near(labs['bend-prop'].facts({R:9}).sag,0);near(labs['bend-prop'].facts({R:9}).wall,-12);near(labs['bend-prop'].facts({R:9}).span,6.75);
  near(labs['bend-log'].facts({b:1/Math.sqrt(3)}).S,1,1e-6);near(labs['bend-log'].facts({b:.5}).I,1,1e-6);near(labs['bend-yield'].facts({k:2}).m,1.375);near(labs['bend-yield'].facts({k:1e4,off:true}).stress(1),-.5,.001);
+ const st=labs['twist-steps'].facts({a:1200,b:400});near(st.end,1.29,.005);near(st.s1,37.7,.05);near(labs['twist-power'].facts({P:30,n:900}).T,318.3,.1);near(labs['twist-share'].facts({x:.4,d:50}).A,785.5,.1);
+ near(labs['twist-tube'].facts({w:100}).t,40);near(labs['twist-belt'].facts({a:5,b:1}).d,44.2,.05);near(labs['twist-crack'].facts({M:600,T:800}).tau,40.74,.01);near(labs['twist-coil'].facts({F:100,d:4}).sag,25);near(labs['twist-ring'].facts({k:1e4,off:true}).stress(1),-1/3,.001);
+ // Example values of the lesson on principal stresses, and Mohr's circle against the matrix of stresses.
+ const el=labs['mohr-matrix'];for(const q of [0,17,63,140]){const c=Math.cos(q*Math.PI/180),d=Math.sin(q*Math.PI/180),f=el.force({sx:70,sy:-20,t:40,q});near(f.s,70*c*c-20*d*d+80*c*d);near(f.t,-90*c*d+40*(c*c-d*d))}
+ near(labs['mohr-three'].facts({a:90,b:30}).top,45);near(labs['mohr-yield'].facts({a:105,b:-45}).vm,133.3,.1);near(labs['mohr-yield'].facts({a:105,b:-45}).tr,150);
+ ['2.00','1.33','1.74','1.61','1.51'].forEach((v,i)=>near(labs['mohr-five'].facts({a:140,b:-70})[i],Number(v),.006));near(labs['mohr-mean'].facts({m:250,a:150}).ger,1.0,.001);
+ const tank=labs['mohr-weld'];near(tank.at({q:35,t:0}).s,83.55,.01);near(Math.abs(tank.at({q:35,t:0}).t),23.49,.01);near(tank.at({q:90,t:0}).s,50);
+ const [ga,gb,gc]=labs['mohr-gauges'].read(12);near((ga+gc)/2,200);near(Math.hypot((ga-gc)/2,gb-200),400);near(labs['mohr-crack'].facts({a:10,s:150,K:100}).limit,141.5,.1);near(labs['mohr-crack'].facts({a:10,s:150,K:30}).limit,12.73,.01);
+ const slow=labs['mohr-grow'].facts({r:80,a:1}),fast=labs['mohr-grow'].facts({r:160,a:1});near(slow.end,4*fast.end,.01);assert.ok(slow.N/fast.N>8&&slow.N/fast.N<9.5);near(labs['mohr-life'].life({k:0,s:540}),3);near(labs['mohr-life'].life({k:0,s:200.0001}),6,.001);
+ // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
+ const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));
  near(number(/= ([\d.]+) kN·m/.exec(labs['beam-spread'].says({L:4,c:2}))[1]),15);
 });

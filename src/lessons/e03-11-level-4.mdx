@@ -1,5 +1,5 @@
 ---
-minutes: 90
+minutes: 100
 goals:
   - Build the topic from two ideas, balance and turning, without a formula sheet.
   - Say what each rule assumes, and show a case where it fails.
@@ -7,6 +7,7 @@ goals:
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -26,6 +27,8 @@ Now everything from the earlier levels follows:
 You can check this with the wedge of level 2. Take n = (cos θ, sin θ), and calculate n · σn. You get σ(θ) in one line.
 
 <Ask id="E03-11.q69" />
+
+<Lab id="mohr-matrix" />
 
 ### Split the stress in two
 
@@ -72,6 +75,8 @@ The crack runs when K reaches the **fracture toughness** <Math tex={String.raw`K
 
 <Ask id="E03-11.q70" />
 
+<Lab id="mohr-crack" />
+
 **Example 2: leak or burst?** The wall of a pressure vessel is 12 mm thick and carries a hoop stress of 150 MPa. A crack along the axis slowly grows through the wall. Take Y = 1.
 
 1. New steel, <Math tex={String.raw`K_{Ic}`} /> = 100 MPa·√m: the critical half length is a = (100/150)²/π = 0.141 m = **141 mm**.
@@ -90,6 +95,8 @@ In each cycle, a crack grows a little. Paris found a simple rule for the middle 
 For many steels, m is near 3. ΔK is proportional to the stress range, so half the range gives 2³ = 8 times the life. This is also the slope of the S-N lines for **welds**. Welds contain small cracks from the start, so their whole life is crack growth. A smooth bar needs most of its life to start a crack.
 
 Now the two pictures join. The S-N curve belongs to clean parts. The Paris rule belongs to parts with a crack that you can find and measure. Aircraft and reactors use the second one to plan inspections.
+
+<Lab id="mohr-grow" />
 
 ### Links to other subjects
 

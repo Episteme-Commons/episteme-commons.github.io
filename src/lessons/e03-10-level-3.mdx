@@ -1,5 +1,5 @@
 ---
-minutes: 90
+minutes: 100
 goals:
   - Solve shafts that are clamped at both ends or made of two materials.
   - Compare solid shafts and tubes by ratios.
@@ -7,6 +7,7 @@ goals:
   - Handle belts, gears, wrenches and pressure with torsion.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -24,6 +25,8 @@ The pattern from rods between walls returns. **Shape gives the missing equation:
 1. Stiffness J/L: 50⁴/0.4 = 15.6 and 40⁴/0.6 = 4.27 (in 10⁶, the factor π/32 cancels).
 2. Shares: 15.6/19.9 = 78.5%, so **785 N·m** and **215 N·m**.
 3. Stresses: 16 × 785 000/(π × 50³) = 32.0 MPa and 16 × 215 000/(π × 40³) = 17.1 MPa.
+
+<Lab id="twist-share" />
 
 ### Solid or hollow?
 
@@ -51,6 +54,8 @@ A is the area **inside the middle line** of the wall. This is the formula of **B
 
 **Example 2.** The box has 3 mm walls and carries 1200 N·m. A = 100 × 50 = 5000 mm². τ = 1.2 × 10⁶/(2 × 5000 × 3) = **40 MPa**.
 
+<Lab id="twist-tube" />
+
 ### Belts and gears bend the shaft
 
 A belt pulls with F₁ on the tight side and F₂ on the slack side.
@@ -66,6 +71,8 @@ A belt pulls with F₁ on the tight side and F₂ on the slack side.
 2. √(M² + T²) = 849 N·m.
 3. d³ = 16 × 849 000/(π × 50) = 86 400 mm³, so d = **44.2 mm**.
 4. With the torque alone, you would get 39.4 mm. The shaft would carry 41% too much stress.
+
+<Lab id="twist-belt" />
 
 <Ask id="E03-10.q44" />
 

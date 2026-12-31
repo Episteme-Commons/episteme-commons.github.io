@@ -1,5 +1,5 @@
 ---
-minutes: 130
+minutes: 140
 goals:
   - Find the state of stress hidden in a shaft, a vessel or a strain rosette.
   - Use all five classic failure theories, and know which one a question asks for.
@@ -7,6 +7,7 @@ goals:
   - Spot the usual traps, and choose the short way when the clock runs.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -46,6 +47,8 @@ Then draw the circle, and use Hooke’s law solved for the stresses:
 
 <Ask id="E03-11.q84" />
 
+<Lab id="mohr-gauges" />
+
 ### Example 2: a weld on a tank
 
 A closed tank has d = 1.5 m, t = 10 mm and p = 1.2 MPa. Its weld runs as a helix at 35° to the axis. Find the stresses on the weld, the absolute largest shear stress and the hoop strain (E = 200 GPa, ν = 0.3).
@@ -58,6 +61,8 @@ A closed tank has d = 1.5 m, t = 10 mm and p = 1.2 MPa. Its weld runs as a helix
 4. σ = 67.5 + 22.5 cos 70° = **75.2 MPa**, τ = 22.5 sin 70° = **21.1 MPa**.
 5. Largest shear stress: 90/2 = **45 MPa**, not 22.5 MPa.
 6. Hoop strain: (90 − 0.3 × 45)/200 000 = **383 µ**. With σ = Eε you would get 450 µ, 18% too much.
+
+<Lab id="mohr-weld" />
 
 ### Five failure theories side by side
 
@@ -84,6 +89,8 @@ With ν = 0.5, the total energy and the shape energy give the same rule. The rea
 - Tresca: 280/210 = **1.33**
 
 If the signs differ and σ₁ is the larger one, the order is always the same. If σ₁ and σ₂ have the **same** sign, Rankine and Tresca give the same result, and von Mises gives the largest factor of these three.
+
+<Lab id="mohr-five" />
 
 ### Example 4: from belt to diameter
 
