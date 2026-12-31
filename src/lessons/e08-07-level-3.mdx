@@ -1,10 +1,11 @@
 ---
-minutes: 65
+minutes: 79
 goals:
   - Combine uncertainties and apply Abbe’s and Taylor’s rules.
   - Find thread, cone and sine-bar errors.
   - Calculate Ra from the form of a profile.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,9 +20,19 @@ Independent errors add as **squares**:
 
 **Abbe's rule:** the scale should lie in one line with the length that you measure. In a caliper, it lies beside the part at the distance a. If the jaw tilts by δ, the error is a·tan δ. With 40 mm and 2′: 40 × 0.000582 = **23 µm**. A micrometer follows the rule, so it is better.
 
+Compare a caliper with a micrometer:
+
+<Lab id="gauge-abbe" />
+
+
 **Taylor's rule for gauges:** the GO gauge checks **all** sizes at once, so it has the full length and form. The NO-GO gauge checks **one** size at a time, so it is short. A short GO plug would pass through a bent hole.
 
 **Air gauge.** The ring between nozzle and part has the area π·d·x. It must stay smaller than the nozzle, πd²/4. So the gap must be smaller than **d/4**.
+
+Bring the nozzle close to the part:
+
+<Lab id="gauge-air" />
+
 
 ### Threads, cones and small angles
 
@@ -35,7 +46,18 @@ Independent errors add as **squares**:
 
 <Ask id="E08-07.q44" />
 
+**Any angle, any wire.** For a thread angle a and a wire w:
+
+<Math tex={String.raw`M=E+w\left(1+\frac1{\sin(a/2)}\right)-\frac p2\cot\frac a2`} display={true}/>
+
+With a = 60° this gives E + 3w − 0.866·p, the formula above.
+
 **Cone with two balls.** The line of the centres and the radii form a right triangle: sin α = (R − r)/distance. Balls of 30 and 20 mm, centres 40 mm apart: sin α = 5/40, α = 7.2°.
+
+Choose the balls and their distance:
+
+<Lab id="gauge-cone" />
+
 
 **Error of the sine bar.** Differentiate h = L·sin θ:
 
@@ -62,6 +84,11 @@ Ra is an area divided by a length. For known forms, you need no table:
 **Example 3.** A sharp tool with 45° and 45° leaves triangles with the height f/2. So Ra = f/8. For Ra = 12.5 µm, the feed may be **0.1 mm**.
 
 **The tip of the stylus** has a radius. A tip of 10 µm cannot reach the bottom of narrow valleys. It reads too small an Ra.
+
+Take a finer and a coarser needle:
+
+<Lab id="gauge-tip" />
+
 
 ### Exam traps
 

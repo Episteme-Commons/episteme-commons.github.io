@@ -1,10 +1,11 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Calculate the gap in ECM and the power in EDM.
   - Decide between processes by time and damage.
   - Calculate the energy, rate and steps of a print.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -16,6 +17,11 @@ The current per area is κ·U/y. It dissolves metal with the speed κ·U·E/(ρ�
 <Math tex={String.raw`y=\frac{\kappa\,(U-\Delta U)\,E}{\rho\,v}`} display={true}/>
 
 <Diagram draw="plot" args={{f:'0.06/x',names:'gap',xmin:0.1,xmax:1,ymax:0.6,xl:'feed in mm/min',yl:'gap in mm',mark:'0.3 0.2'}} caption="Twice the feed, half the gap." />
+
+Start with a wrong gap, and watch what happens:
+
+<Lab id="spark-even" />
+
 
 <Ask id="E08-06.q44" />
 
@@ -35,6 +41,11 @@ A small U<sub>s</sub> gives many weak sparks, a large one few strong sparks. The
 
 **Example 2.** R = 50 Ω, C = 10 µF, U<sub>s</sub> = 146 V: energy 0.1066 J, time 1.31 × 500 µs = 655 µs. Mean power **163 W**.
 
+Look for the best moment of the spark:
+
+<Lab id="spark-burst" />
+
+
 ### Time and damage
 
 EDM leaves a thin **white layer**: metal that melted and froze again, with fine cracks and pull stress. Under changing load, polish or etch it away.
@@ -49,11 +60,21 @@ Compare whole jobs, not only rates. 24 000 mm³ at 200 mm³/min need 2 h of roug
 
 **Example 3.** 200 W, 800 mm/s, h = 0.1 mm, t = 0.04 mm: 200/3.2 = **62.5 J/mm³**. Too little leaves holes between the lines. Too much opens a keyhole with round pores. The volume rate is v·h·t = 3.2 mm³/s, only 11.5 cm³/h.
 
+Find the window for dense metal:
+
+<Lab id="spark-melt" />
+
+
 **Steps on a slope.** A face that rises with θ from the horizontal shows steps of c = t·cos θ. Steep faces are smooth, flat slopes are rough.
 
 <Ask id="E08-06.q45" />
 
 **Fill the plate.** The powder time belongs to the layer, not to the part. With 10 s of powder and 6 s of laser per part, ten parts need 70 s per layer: 7 s each instead of 16 s.
+
+Try it:
+
+<Lab id="spark-plate" />
+
 
 ### Exam traps
 

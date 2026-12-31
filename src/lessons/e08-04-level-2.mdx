@@ -1,9 +1,10 @@
 ---
-minutes: 80
+minutes: 105
 goals:
   - Find the shear angle, the shear strain and Merchant’s angle.
   - Calculate time, power and friction in turning, drilling and milling.
   - Use Taylor’s equation and the roughness formula.
+  - Choose a machine tool, and set it for cones, holes and flat faces.
 ---
 import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
@@ -82,6 +83,33 @@ Try other tests:
 ### The surface
 
 A tool with the nose radius R leaves marks with the height h = f²/(8R). With R = 0.8 mm and f = 0.2 mm: 6 µm.
+
+### Which machine moves what?
+
+Each machine tool is a choice: who turns, and who moves along?
+
+| Machine | Main motion | Feed | Makes |
+| --- | --- | --- | --- |
+| Lathe | the part turns | the tool slides | round parts, cones, threads |
+| Drill press | the drill turns | the drill goes down | holes |
+| Milling machine | the cutter turns | the part slides | flat faces, slots, gears |
+| Shaper | the tool goes to and fro | the part steps sideways | flat faces, few parts |
+| Planer | the part goes to and fro | the tool steps sideways | long, large faces |
+| Broach | a long tool with rising teeth is pulled | built into the teeth | keyways, thousands of parts |
+
+**A cone on the lathe.** The half angle follows from tan α = (D − d)/(2l). For short cones, turn the small slide to α. For long, slim ones, shift the tailstock by L·(D − d)/(2l), where L is the length of the whole bar.
+
+<Lab id="lathe-cone" />
+
+**Holes.** A drill leaves a rough hole that is a little too large. A **reamer** takes away the last 0.1 to 0.3 mm and makes the size right, but it follows the old hole. Only **boring** with a single edge can move a hole to its right place. The tip of a drill needs an extra way of d/(2·tan(κ/2)), where κ is the full angle of the tip. For 118° this is 0.3·d.
+
+<Lab id="lathe-bore" />
+
+**To and fro.** A shaper cuts only on the way forward. If the way back takes m times the cutting time, one double stroke takes L/V·(1 + m). The number of strokes is the width divided by the feed.
+
+<Lab id="lathe-stroke" />
+
+**Example.** L = 300 mm, V = 15 m/min, m = 2/3. One double stroke takes 0.3/15 × 5/3 = 0.0333 min. That is **30 strokes per minute**. A width of 150 mm with a feed of 0.5 mm needs 300 strokes: **10 min**.
 
 ### Exam traps
 

@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Build a control chart from data and read both signals.
   - Find Cp, Cpk and the share of bad parts.
   - Find how likely a lot passes a sampling plan.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -24,6 +25,11 @@ You rarely know σ. So take it from the samples. The **range** R is the largest 
 
 The factors come from the normal law: σ = R̄/d₂, and A₂ = 3/(d₂·√n).
 
+Change the size of the sample:
+
+<Lab id="chart-span" />
+
+
 **Example 1.** Samples of 5, grand mean 40.00 mm, R̄ = 0.50 mm. Limits for the means: 40 ± 0.577 × 0.5 = 39.71 and 40.29 mm. Upper limit for the ranges: 2.115 × 0.5 = 1.06 mm.
 
 <Ask id="E08-08.q31" />
@@ -40,6 +46,11 @@ The factors come from the normal law: σ = R̄/d₂, and A₂ = 3/(d₂·√n).
 | faults per piece (c chart) | 9 pores | Poisson | c ± 3√c |
 
 **Example 2.** On average 9 pores per casting: 9 ± 3 × 3, so 0 to 18. A lower limit below 0 becomes 0.
+
+How many pores are too many?
+
+<Lab id="chart-pore" />
+
 
 ### Capability in numbers
 
@@ -62,6 +73,11 @@ The factors come from the normal law: σ = R̄/d₂, and A₂ = 3/(d₂·√n).
 A plan (n, c): test n parts, accept with up to c bad ones. Draw the chance to accept against the share p of bad parts. This is the **operating characteristic** (OC curve).
 
 **Example 4.** n = 50, c = 1, p = 2%. Mean number: 1. By Poisson, P = e<sup>−1</sup>(1 + 1) = 74%.
+
+Design a plan that is fair to both sides:
+
+<Lab id="chart-plan" />
+
 
 <Ask id="E08-08.q33" />
 

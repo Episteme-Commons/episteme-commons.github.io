@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Calculate how fast ECM, EDM and jets remove metal.
   - Choose the process from material, shape and number.
   - Calculate build time, thread speed and cost of a print.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -24,6 +25,11 @@ import Diagram from '../components/Diagram.astro';
 **EDM (spark erosion)** melts tiny craters. Each spark brings the energy ½·C·U² of a capacitor. 10 µF at 100 V: 0.05 J. Larger sparks remove more metal, but leave a rougher face.
 
 **Water jet.** The pressure turns into speed: v = √(2p/ρ). At 300 MPa: √(2 × 300·10<sup>6</sup>/1000) = **775 m/s**. Grains of sand in the jet do the cutting.
+
+Choose the pressure and the nozzle:
+
+<Lab id="spark-jet" />
+
 
 **Ultrasonic machining.** Grains hammer on the part some 20 000 times per second. A brittle part breaks out in small chips. A tough tool only gets dents. So soft steel can shape glass.
 
@@ -52,6 +58,11 @@ The number of layers is height/thickness. Each layer costs its own time plus the
 <Ask id="E08-06.q33" />
 
 **Thread printers:** what goes in must come out. Filament area × feed = width × height × speed. 0.4 × 0.2 × 60 mm/s = 4.8 mm³/s, and with 1.75 mm filament (2.405 mm²) the feed is **2.0 mm/s**.
+
+Print faster, until the heater cannot follow:
+
+<Lab id="spark-thread" />
+
 
 **Weak direction.** Layers hold together worse than the threads themselves. So turn the part until the pull runs **along** the layers.
 

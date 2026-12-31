@@ -374,6 +374,19 @@ f=L['eng-step'].facts({n:1,x:1});near(f.eta,1-300/1200*10**(2/7),.001);near(L['e
   near(F('twice-slice',{x:40,p:100}).V,40/3,1e-9);near(F('twice-slice',{x:20,p:100}).A,3.5,1e-9);near(F('twice-patch',{r:10,h:10,a:90}).A,.75*Math.PI,1e-9);
   near(F('sine-sift',{k:1,m:3}).b,4/3/Math.PI,1e-9);near(F('sine-add',{k:1,N:1}).miss,1-8/Math.PI**2,1e-9);near(F('sine-half',{k:1,N:5}).end,0,1e-9);
  }
+  { const F=(id,st)=>labs[id].facts(st);
+  near(F('weld-arc',{I:250,v:5,e:80}).H,1000,1e-6);near(F('weld-duty',{I:300,D:6}).q,1,1e-9);near(F('weld-mix',{c:20,m:60,r:50}).ce,.4,1e-9);near(F('weld-point',{u:80,m:20,L:5}).I,200,1e-6);
+  near(F('weld-cool',{T:200,H:1000}).R,30.79,.01);near(F('weld-echo',{t:10,a:0}).z,29.6,1e-6);near(F('weld-key',{P:6,d:4}).q,23.87,.01);near(F('weld-life',{S:71,c:2,f:235}).N,2,1e-9);
+  near(F('lathe-cone',{D:50,d:40,l:100}).off,15,1e-9);near(F('lathe-bore',{d:10,h:30,q:118}).A,3.004,.001);near(F('lathe-stroke',{L:300,V:20,m:5}).T,1.35,1e-9);const d=F('lathe-dial',{N:28,k:0});near(d.w+d.p/d.h,40/28,1e-9); }
+  { const F=(id,st)=>labs['spark-'+id].facts(st);
+  near(F('crater',{C:10,U:100}).E,50,1e-9);near(F('ion',{I:1000,m:2}).V,36.8,.05);near(F('slice',{t:20,q:60,p:30}).h,2.5,1e-9);near(F('price',{c:25,m:8000,n:1}).n0,347.83,.01);near(F('jet',{p:300,d:30}).v,774.6,.1);
+  near(F('thread',{v:60,w:40,h:20}).f,1.996,.001);near(F('even',{v:30,g:50,t:30}).e,.2,1e-9);near(F('burst',{q:73,R:50}).P,162.8,.2);near(F('melt',{P:200,v:800,h:10}).E,62.5,1e-9);near(F('soak',{p:24,m:1}).d,20,.05);near(F('powder',{q:60,s:40,N:12}).p,66.67,.01); }
+  { const F=(id,st)=>labs['gauge-'+id].facts(st);
+  near(F('warm',{T:30,L:80,m:0}).p,9.2,1e-9);near(F('bar',{q:15,L:1,e:2}).h,51.764,.001);near(F('bar',{q:15,L:1,e:2}).s,2.135,.001);near(F('rough',{h:12,f:1}).Ra,3,1e-9);near(F('rough',{h:10,f:0}).Ra,3.1831,.0001);
+  near(F('wire',{p:25,w:15}).dM,2.335,.001);near(F('share',{t:40,g:10,w:5}).left,30,1e-9);near(F('abbe',{a:40,q:10}).e,58.18,.01);near(F('cone',{R:30,r:20,h:40}).a,7.181,.001);near(F('guard',{x:25,U:8}).bad,.5,1e-6);near(F('notch',{d:5,r:20}).K,2,1e-9);near(F('lobe',{t:90,e:10,v:1}).d,20,1e-6); }
+  { const F=(id,st)=>labs['chart-'+id].facts(st);
+  near(F('bell',{m:10,s:8}).ck,.8333,.0001);near(F('bell',{m:0,s:10}).bad,.0027,1e-6);near(F('limit',{k:4,d:0,t:0}).L,1.5,1e-9);near(F('span',{k:5,R:50}).a,28.85,1e-9);near(F('pore',{c:9,x:0}).hi,18,1e-9);near(F('plan',{k:50,c:1,p:2}).P,.7358,.0001);
+  near(F('late',{d:0,k:4}).A,370.4,.5);near(F('pair',{h:12,w:9,g:50}).s,15,1e-9);near(F('meddle',{g:100,z:0}).t,Math.SQRT2,1e-9);near(F('mask',{p:3,g:4}).m,5,1e-9);near(F('loss',{m:3,s:4}).L,.5,1e-9);near(F('cost',{a:40,b:20,p:0}).p0,.02,1e-9); }
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));

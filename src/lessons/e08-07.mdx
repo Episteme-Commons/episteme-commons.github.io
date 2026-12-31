@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -8,9 +9,19 @@ Measure one part ten times. You get ten slightly different values. This is the *
 
 There is a second kind. If the instrument is off by 5 µm, all ten values are off by 5 µm. This is the **systematic error**. No mean removes it. You find it only by measuring something that you know.
 
+Take many readings with an instrument that is off:
+
+<Lab id="gauge-scatter" />
+
+
 <Ask id="E08-07.q01" />
 
 **The most common one is heat.** Steel grows by about 12 µm per metre and degree. Sizes on drawings hold at **20 °C**. Your warm hand is enough to spoil a reading.
+
+Warm the room and measure again:
+
+<Lab id="gauge-warm" />
+
 
 <Ask id="E08-07.q02" />
 
@@ -27,6 +38,11 @@ For 5000 holes per day, you only need yes or no. A **limit gauge** has two sides
 
 **Why is GO long and NO-GO short?** GO checks the whole form at once: a hole that is large enough but bent still blocks it. NO-GO checks single sizes. This is **Taylor's principle**.
 
+Test your own hole with both gauges:
+
+<Lab id="gauge-go" />
+
+
 <Ask id="E08-07.q03" />
 
 ### How do you measure an angle?
@@ -38,6 +54,11 @@ With lengths. A **sine bar** has two equal rollers, exactly 100 or 200 mm apart.
 <Ask id="E08-07.q04" />
 
 <Explore id="E08-07" />
+
+Which angles can a sine bar measure well?
+
+<Lab id="gauge-bar" />
+
 
 ### Can light measure?
 
@@ -61,6 +82,11 @@ Pull a fine needle over a surface and draw its way, much enlarged. You see mount
 <Ask id="E08-07.q05" />
 
 **Ra hides something.** A surface with one deep scratch and one with many small waves can have the same Ra. For seals and for fatigue, also ask for the total height.
+
+Give different surfaces the same height:
+
+<Lab id="gauge-rough" />
+
 
 ### Worked engineering example
 

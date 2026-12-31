@@ -1,10 +1,11 @@
 ---
-minutes: 50
+minutes: 60
 goals:
   - See when acting makes a process worse.
   - Question Cpk, six sigma and the gauge.
   - Decide when to test at all, and find real causes.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -21,6 +22,11 @@ The scatter grows by 41%. This is why a chart has a zone in which you do **nothi
 
 An automatic controller has the same problem. If it answers each noise with full force, it makes the process restless. It must know which part of a deviation will stay.
 
+Correct each error, and look at the result:
+
+<Lab id="chart-meddle" />
+
+
 ### What a control chart assumes
 
 - **Independent samples.** A slow furnace gives values that follow each other. The range inside a sample is then too small, and the limits are too narrow.
@@ -36,6 +42,11 @@ An automatic controller has the same problem. If it answers each noise with full
 
 **Example.** Measured σ = 5 µm, the gauge has 4 µm. True process: √(25 − 16) = 3 µm. More than half of the variance came from the gauge!
 
+See it as a triangle:
+
+<Lab id="chart-mask" />
+
+
 **"Six sigma"** promises 3.4 bad parts per million. A normal curve gives this at 4.5σ, not at 6σ. The difference is an agreed long-term drift of 1.5σ. It is a rule of thumb, not a law.
 
 <Ask id="E08-08.q59" />
@@ -48,6 +59,11 @@ A part at 19.99 is "good", one at 20.01 is "bad". But they work the same. Taguch
 
 So a narrow process in the middle is better than one that fills the tolerance, even if no part is outside.
 
+Compare the cost of scatter and of a wrong mean:
+
+<Lab id="chart-loss" />
+
+
 ### Test all or test none?
 
 Testing a part costs k₁. A bad part that slips through costs k₂. The share of bad parts is p, steady and known.
@@ -56,6 +72,11 @@ Testing a part costs k₁. A bad part that slips through costs k₂. The share o
 - p &lt; k₁/k₂: test **none**.
 
 A sample between both is never the cheapest one here. Samples are for lots that you do **not** know yet, and for tests that destroy the part.
+
+Find the point where both cost the same:
+
+<Lab id="chart-cost" />
+
 
 ### From sign to cause
 
