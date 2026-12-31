@@ -1,10 +1,11 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Explain rate, heat and grains in forming.
   - Explain the friction hill and typical inner cracks.
   - Explain anisotropy and the forming limit.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -16,6 +17,11 @@ Above about half of the melting temperature in kelvin, new grains replace the ha
 <Math tex={String.raw`\sigma=C\,\dot\varepsilon^{\,m}`} display={true}/>
 
 m is about 0 for cold metal and 0.05 to 0.3 for hot metal. Above 0.5, a neck slows itself down: it stretches faster, so it gets stronger. Such **superplastic** metals stretch to ten times their length. They need tiny grains and much time.
+
+Stretch hot metal:
+
+<Lab id="form-rate" />
+
 
 **Forming makes heat.** About 90% of the plastic work heats the metal: ΔT = 0.9·σ·ε/(ρ·c). A fast blow gives the heat no time to leave. It gathers in thin bands, the metal gets soft there, and cracks start.
 
@@ -32,6 +38,11 @@ Y' = 1.155·Y for plane strain. a is half of the width.
 <Ask id="E08-03.q56" />
 
 This explains many tricks:
+
+Shape the hill between two rolls:
+
+<Lab id="form-hill" />
+
 
 - Thin strip needs **thin rolls**, supported by thick ones.
 - **Pulling the strip** at both ends lowers the whole hill.
@@ -53,6 +64,11 @@ Rolling turns the grains. A tensile test shows it: **r** = width strain/thicknes
 <Ask id="E08-03.q57" />
 
 **The forming limit diagram.** Print small circles on a sheet and press it. The circles become ellipses. Plot their two strains. Above the limit curve, the sheet tears. The lowest point is **plane strain**: stretched one way, held the other way.
+
+Move the point in this diagram:
+
+<Lab id="form-limit" />
+
 
 **Strong and light.** New steels are twice as strong and spring back twice as much. The way out is **press hardening**: form at 900 °C, then harden in the cold die.
 

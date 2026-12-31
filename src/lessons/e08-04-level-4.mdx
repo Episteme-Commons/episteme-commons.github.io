@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Explain heat, saw-tooth chips and the smallest chip.
   - Judge bending, chatter and grinding burn.
   - Choose tools, coatings and strategies.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -25,13 +26,28 @@ The hottest place lies on the tool face, a little behind the edge. There, atoms 
 
 No edge is perfectly sharp. If the cut is thinner than about 0.3 × the edge radius, the metal is only pressed aside. It rubs, hardens and springs back. So a **too fine feed** gives a worse surface.
 
+Cut thinner and thinner:
+
+<Lab id="chip-edge" />
+
+
 <Diagram draw="plot" args={{f:'3*(0.2/x)^0.3',names:'energy',xmin:0.005,xmax:0.3,ymax:10,fine:1,xl:'thickness of the cut in mm',yl:'energy in J/mm³'}} caption="Thin cuts need far more energy per volume. Grinding lies at the far left." />
 
 ### Stiffness and chatter
 
 A long bar bends away from the tool, so it gets too thick there: the error of the diameter is **twice** the sag. The sag goes with L³/d⁴.
 
+Turn a long bar:
+
+<Lab id="chip-sag" />
+
+
 **Chatter** feeds itself. The tool cuts into the wave of its last pass, and the changing thickness shakes it again. Cures: a stiffer set-up, a smaller width of cut, another speed, or a cutter with uneven teeth.
+
+Find the quiet speeds:
+
+<Lab id="chip-lobes" />
+
 
 ### What stays in the surface
 

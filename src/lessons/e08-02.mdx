@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -22,7 +23,17 @@ V/A is the **modulus** of the casting. C depends on the metal and the mould.
 
 **Why the square?** The heat must soak into the sand. A layer of warm sand grows with the square root of the time. So twice as much heat per surface needs four times as long.
 
+Watch a casting freeze:
+
+<Lab id="cast-freeze" />
+
+
 **The riser must freeze last.** So its V/A must be larger than the one of the casting. A common choice is 1.2 times as large.
+
+Choose a riser:
+
+<Lab id="cast-riser" />
+
 
 <Explore id="E08-02" />
 
@@ -47,6 +58,11 @@ With the area A of the smallest section, the mould with the volume V fills in
 - **Too slow:** the metal freezes before the mould is full.
 - **Too fast:** it swirls, takes in air, and washes sand away.
 
+Fill a mould:
+
+<Lab id="cast-sprue" />
+
+
 **Why is a sprue narrow at its lower end?** Falling metal gets faster. The flow A·v stays the same, so the stream gets thinner. You see this at a water tap. In a straight sprue, the stream would leave the wall and suck in air. A tapered sprue follows the stream.
 
 <Ask id="E08-02.q04" />
@@ -58,6 +74,11 @@ Metal shrinks in **three steps**:
 1. **As a liquid**, while it cools down to the melting point. The riser makes up for it.
 2. **During freezing.** The riser makes up for it, too.
 3. **As a solid**, while it cools to room temperature. The **pattern** makes up for it: it is made a little larger, about 1 to 2%.
+
+Make the pattern:
+
+<Lab id="cast-pattern" />
+
 
 Typical defects:
 

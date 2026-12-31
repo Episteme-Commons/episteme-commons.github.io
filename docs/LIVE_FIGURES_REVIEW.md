@@ -35,9 +35,9 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E03-07 stretched bars | 11 | 119 |
 | E03-12 metals and how to choose them | 11 | 118 |
 | E03-08 shear force and bending moment | 11 | 146 |
-| E03-09 bending stress and sag | 10 | 137 |
-| E03-10 torsion and combined loads | 10 | 122 |
-| E03-11 principal stresses, failure and fatigue | 12 | 143 |
+| E03-09 bending stress and sag | 14 | 152 |
+| E03-10 torsion and combined loads | 18 | 144 |
+| E03-11 principal stresses, failure and fatigue | 15 | 153 |
 | E04-01 systems, states and properties | 12 | 112 |
 | E04-02 temperature and the ideal gas | 13 | 107 |
 | E04-03 boiling water and steam | 12 | 106 |
@@ -84,6 +84,10 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E07-08 Shafts, keys and couplings | 15 | 84 |
 | E07-09 Bearings and springs | 14 | 85 |
 | E07-10 Bolts, joints and brakes | 15 | 86 |
+| E08-01 Processes, tolerances and fits | 15 | 85 |
+| E08-02 Casting | 14 | 85 |
+| E08-03 Forming | 15 | 87 |
+| E08-04 Cutting metal | 15 | 87 |
 
 ## Checks
 
@@ -94,4 +98,4 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 ## Limits
 
 - No expert has reviewed the figures or the questions.
-- The other 77 topics do not have live figures yet.
+- The other 73 topics do not have live figures yet.

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -28,6 +29,11 @@ Two processes cost the same at the **break-even number**:
 
 Below it, take the process with the cheap start. Above it, take the one with the cheap part.
 
+Compare two processes:
+
+<Lab id="fit-cost" />
+
+
 <Explore id="E08-01" />
 
 <Ask id="E08-01.q02" />
@@ -47,6 +53,11 @@ There are standard grades, from IT01 (very fine) to IT16 (coarse). As a rough gu
 | Turning, milling | IT7 to IT10 | 0.021 to 0.084 mm |
 | Grinding | IT5 to IT7 | 0.009 to 0.021 mm |
 
+Ask for a tolerance:
+
+<Lab id="fit-grade" />
+
+
 <Ask id="E08-01.q03" />
 
 ### How does a shaft fit into a hole?
@@ -64,6 +75,11 @@ You only need two extreme pairs:
 
 If the tightest pair still has a gap, you have a clearance fit. If even the loosest pair has none, you have an interference fit.
 
+Move the two zones:
+
+<Lab id="fit-pairs" />
+
+
 **How to read 30 H7/g6.** The size is 30 mm. The capital letter belongs to the hole, the small one to the shaft. The letter gives the **position** of the tolerance, the number gives its **size**. H means: the hole starts exactly at 30 mm and goes up. This is the **hole basis**. It is common, because a drill or a reamer has a fixed size, but a shaft can be turned to any size.
 
 <Ask id="E08-01.q04" />
@@ -73,6 +89,11 @@ If the tightest pair still has a gap, you have a clearance fit. If even the loos
 Put three blocks in a row, each 20 ± 0.1 mm. In the worst case, all three are too long. The row is 60 ± 0.3 mm.
 
 **In the worst case, all tolerances add.** This also holds when you **subtract** a size. A gap is the housing minus the parts in it. It is smallest when the housing is small and the parts are large:
+
+Build a row:
+
+<Lab id="fit-row" />
+
 
 <Math tex={String.raw`T_\text{gap}=T_1+T_2+T_3+\dots`} display={true}/>
 

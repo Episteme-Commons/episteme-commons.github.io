@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Explain grains, pores and their effect on strength.
   - Judge special casting processes.
   - Improve a casting by its shape.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -13,10 +14,20 @@ import Diagram from '../components/Diagram.astro';
 
 At the cold wall, many small grains start: the **chill zone**. Then some of them grow inwards against the flow of heat: long **columns**. In the middle, grains float freely and grow in all directions.
 
+Look at the crystals:
+
+<Lab id="cast-arms" />
+
+
 Alloys do not freeze at one temperature. Between liquid and solid lies a **mushy zone** of tree-like crystals, the dendrites. The last liquid must flow between their arms. If it cannot, thousands of tiny pores remain.
 
 - **Short freezing range** (pure metals, eutectics): a smooth front, one large hole, easy to feed.
 - **Long freezing range:** spongy, many small pores, hard to feed.
+
+Change the alloy:
+
+<Lab id="cast-mush" />
+
 
 <Diagram draw="plot" args={{f:'50/x^0.333',names:'spacing',xmin:1,xmax:100,ymax:50,xl:'cooling rate in K/s',yl:'distance of the arms in µm'}} caption="Faster cooling gives finer crystals. Finer crystals mean smaller pores and more strength." />
 
@@ -26,6 +37,11 @@ Alloys do not freeze at one temperature. Between liquid and solid lies a **mushy
 
 - **Insulated or heated sleeves:** a small riser stays liquid for longer.
 - **Chills:** they cut a long wall into parts and pull the freezing towards the riser.
+
+Feed a long plate:
+
+<Lab id="cast-feed" />
+
 - **Filters and slow filling from below:** they keep oxide skins out. Folded skins are the most frequent hidden cracks in aluminium.
 - **A new shape:** even walls, round corners, no thick knots.
 

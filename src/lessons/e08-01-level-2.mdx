@@ -1,10 +1,11 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Read a fit and find its limits from the standard grades.
   - Compare processes with fixed and variable costs.
   - Calculate a chain of sizes in the worst case.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -21,6 +22,11 @@ A tolerance zone has two properties. The **letter** gives its position, the **nu
 | h | starts at zero: slides just so |
 | j to n | transition |
 | p to z | interference |
+
+Read real fits:
+
+<Lab id="fit-letter" />
+
 
 <Ask id="E08-01.q31" />
 
@@ -45,6 +51,11 @@ Each step is about 1.6 times as wide. Five steps make a factor of 10.
 
 **Selective assembly.** Sometimes you need a finer fit than your machines can make. Measure all parts, sort both kinds into groups, and join equal groups. Ball bearings are made like this.
 
+Sort the parts:
+
+<Lab id="fit-sort" />
+
+
 ### Cost of a batch
 
 Total cost: C = F + V·N. Draw the lines and look for the lowest one.
@@ -55,6 +66,11 @@ Total cost: C = F + V·N. Draw the lines and look for the lowest one.
 
 For a machine, the fixed part is the **setup time**. With t<sub>s</sub> for the setup and t for each part, one part takes t + t<sub>s</sub>/N. So a small batch needs a fast setup.
 
+Compare two lathes:
+
+<Lab id="fit-setup" />
+
+
 ### Chains of sizes
 
 1. Draw a loop: start at one side of the gap and go round to the other side.
@@ -63,6 +79,11 @@ For a machine, the fixed part is the **setup time**. With t<sub>s</sub> for the 
 4. The tolerance of the gap is the **sum of all tolerances**.
 
 **Example 2.** Slot 30 +0.1/0, ring 10 ± 0.05, washer 19.7 ± 0.05. Largest gap: 30.1 − 9.95 − 19.65 = **0.5 mm**. Smallest: 30 − 10.05 − 19.75 = **0.2 mm**. Difference: 0.3 = 0.1 + 0.1 + 0.1.
+
+Try this chain:
+
+<Lab id="fit-chain" />
+
 
 **Never close the chain.** If all parts and the total have tolerances, they contradict each other. Leave the least important size free.
 

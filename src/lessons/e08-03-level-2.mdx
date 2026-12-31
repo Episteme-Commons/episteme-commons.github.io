@@ -1,10 +1,11 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Use true strain and the mean flow stress.
   - Find draft, force and drawing stress.
   - Find the size of a blank and the force of a punch.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -34,6 +35,11 @@ Friction at the plates adds pressure. For a cylinder:
 
 **Example 1.** d = 40, h = 60 mm, pressed to 30 mm. σ = 400·ε<sup>0.2</sup>, μ = 0.15. ε = 0.693, σ = 372 MPa. d₁ = 56.6 mm, A₁ = 2513 mm². Factor: 1 + 0.4 × 0.15 × 56.6/30 = 1.11. F = **1.04 MN**.
 
+Press this block:
+
+<Lab id="form-press" />
+
+
 ### Rolling
 
 | Quantity | Formula |
@@ -58,11 +64,21 @@ Without friction, the pulling stress is
 
 It must stay below the flow stress of the thin wire.
 
+Pull a wire:
+
+<Lab id="form-wire" />
+
+
 ### Sheet
 
 **Cutting:** F = π·d·t·τ. The gap between punch and die is about 5% of the thickness on each side. Blanking: the die has the size of the disc. Piercing: the punch has the size of the hole.
 
 **Bending:** the bent part has the length of the neutral line: angle × (R + K·t), with K = 0.5 for wide bends and about 0.33 for sharp ones.
+
+Find the flat length:
+
+<Lab id="form-flat" />
+
 
 **Deep drawing:** the area of the sheet stays about the same. For a cup with the diameter d and the height h:
 

@@ -1,10 +1,12 @@
 ---
-minutes: 85
+minutes: 115
 goals:
   - Derive T/J = τ/r = Gθ/L, and use it for tubes and stepped shafts.
   - Draw the torque along a shaft with several pulleys.
   - Size a shaft from power and speed.
   - Combine pulling, bending and torsion at one point.
+  - Find the stress under a load beside the middle, and keep a pillar free of pull.
+  - Derive and use the Euler load of a hinged column.
 ---
 import Ask from '../components/Ask.astro';
 import Lab from '../components/Lab.astro';
@@ -83,5 +85,56 @@ For a solid round shaft with bending M and torque T:
 <Ask id="E03-10.q67" />
 
 **Find the worst point first.** Go through the shaft: where is M largest, where is T largest, where is the shaft thin? Then go around the section.
+
+### A push beside the middle
+
+A short block carries P at the distance e from its middle. Move the force to the middle, and add the moment M = P·e. So a push and a bending act together:
+
+<Math tex={String.raw`\sigma=\frac PA\pm\frac MZ=\frac P{bd}\left(1\pm\frac{6e}b\right)`} display={true}/>
+
+Here b is the side **along which** the load has moved, and pressing counts as positive.
+
+**Example 4.** A pillar of 300 × 200 mm carries 240 kN, 40 mm beside the middle along the long side.
+
+1. P/A = 240 000/60 000 = 4 MPa. 6e/b = 240/300 = 0.8.
+2. Near edge: 4 × 1.8 = **7.2 MPa**. Far edge: 4 × 0.2 = **0.8 MPa**. All is pressed.
+3. At e = 75 mm, 6e/b = 1.5. The far edge gets 4 × (1 − 1.5) = **−2 MPa**, a pull.
+
+<Lab id="post-off" />
+
+Brick, dry stone and soil bear almost no pull. So the load must keep e ≤ b/6. This is the **middle third rule**.
+
+If the load moves in both directions, the far corner loses two parts: 6e₁/b and 6e₂/d. Their sum may reach 1. So the safe places form a **diamond** with the diagonals b/3 and d/3. It is called the **kern**, or core, of the section. For a solid circle, the kern is a circle with the radius d/8.
+
+<Lab id="post-kern" />
+
+### Columns: when straight is not stable
+
+Press a long ruler from both ends. At a small force, it stays straight, and it springs back if you touch it. At a certain force, it bows out. It has not yielded. It has **buckled**.
+
+**Where does this load come from?** Let a hinged bar bow a little, by v at the place x. The force P now has the arm v.
+
+1. The moment in the section is M = −P·v.
+2. Bending gives EI·v″ = M. So EI·v″ + P·v = 0.
+3. A sine solves this: v = A·sin(κx), with κ² = P/(EI).
+4. The upper hinge does not move aside: sin(κL) = 0. The first answer above zero is κL = π.
+
+<Math tex={String.raw`P_E=\frac{\pi^2EI}{L^2}`} display={true}/>
+
+This is the **Euler load**. A drops out: at this load, the bar rests in any small bow. The yield stress does not appear. Only the stiffness E, the shape I and the length count.
+
+**What did we assume?** The bar is straight and even. The load acts exactly in its middle. The hinges are free of friction. The material stays elastic, and the bows are small.
+
+<Lab id="post-bow" />
+
+**Example 5.** A round steel bar of 40 mm is 2.5 m long, with hinged ends. E = 200 GPa.
+
+1. I = π × 40⁴/64 = 125 700 mm⁴.
+2. P = π² × 200 000 × 125 700/2500² = **39.7 kN**.
+3. The stress is only 39 700/1257 = 31.6 MPa. The steel would yield at 314 kN. So buckling decides by far.
+
+A bar bows in its **weak** direction. For a rectangle, use the smaller I, with the thin side to the third power.
+
+<Lab id="post-strut" />
 
 For more, read Roylance’s notes on [mechanics of materials](https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/).

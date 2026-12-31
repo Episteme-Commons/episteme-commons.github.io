@@ -1,10 +1,11 @@
 ---
-minutes: 85
+minutes: 95
 goals:
   - Find the start of a neck and the tensile strength.
   - Find limits, torque and power in rolling, drawing and extrusion.
   - Calculate shear on a punch, springback and several drawing steps.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -22,6 +23,11 @@ The tensile strength is this peak load over the **first** area:
 <Diagram draw="plot" args={{f:'700*x^0.25 / 175/x^0.75',names:'stress / slope',xmin:0.05,xmax:0.6,ymax:900,xl:'true strain',yl:'MPa',mark:'0.25 495'}} caption="K = 700 MPa, n = 0.25. Both curves meet at 0.25: here the neck starts." />
 
 **Example 1.** K = 700, n = 0.25: true stress 495 MPa, S<sub>ut</sub> = 495 × e<sup>−0.25</sup> = **385 MPa**. The engineering strain there is e<sup>0.25</sup> − 1 = 28%.
+
+Stretch a bar:
+
+<Lab id="form-neck" />
+
 
 **Work.** The ideal work per volume is the area under the curve: K·ε<sup>n+1</sup>/(n + 1). Real processes also need work for **friction** and for **redundant** shearing to and fro.
 
@@ -54,6 +60,11 @@ Ideal pressure: p = σ̄·ln(A₀/A₁) on the full area of the billet. In pract
 - **Forward:** the billet slides in the container. The force falls as the billet gets shorter.
 - **Backward:** no sliding, smaller and constant force.
 
+Compare both ways:
+
+<Lab id="form-push" />
+
+
 ### Shear on a punch
 
 A flat punch cuts the whole edge at once: a high, short peak. A slanted punch cuts step by step. **The work stays the same:**
@@ -61,6 +72,11 @@ A flat punch cuts the whole edge at once: a high, short peak. A slanted punch cu
 <Math tex={String.raw`F\,(K t+S)=F_\text{max}\,K t`} display={true}/>
 
 K is the share of the thickness before the break, S the slant. For **blanking**, slant the die. For **piercing**, slant the punch. So the good part stays flat.
+
+Slant the edge:
+
+<Lab id="form-slant" />
+
 
 <Ask id="E08-03.q45" />
 
@@ -87,6 +103,11 @@ The mass stays the same, so the lengths shrink by s:
 **Example.** From 6.4 to 7.2 g/cm³: 1 − s = 0.8889<sup>1/3</sup> = 0.9615, so s = **3.8%**.
 
 Good for hard metals, tungsten, bearings with oil in their pores, and small gears without waste. Bad for long, thin parts: friction at the die wall leaves the middle or the far end less dense.
+
+Sinter a part:
+
+<Lab id="form-powder" />
+
 
 ### Exam traps
 
