@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Choose a linkage for a wanted motion or force.
   - Use exact constraint in machines.
   - Judge a design with tolerances.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -15,9 +16,14 @@ A task often gives the swing of the rocker and the time ratio.
 
 1. Choose the rocker c. Its end must move by 2·c·sin(swing/2).
 2. For equal times, this is 2·r. So r = c·sin(swing/2).
-3. Choose the frame d. For equal times, b² + r² = c² + d².
+3. Choose the frame d. For equal times, b² + c² = d² + r². (Both ends of the rocker then lie on one line with the crank shaft.)
 4. Check Grashof and the worst transmission angle.
 5. If μ is too small, make the frame longer.
+
+Let the figure do these steps:
+
+<Lab id="link-design" />
+
 
 <Ask id="E07-01.q56" />
 
@@ -29,6 +35,11 @@ A toggle joins two links nearly in one line. The work is the same on both sides.
 
 **The limit** is the frame. It bends, and this keeps the links away from the straight line.
 
+Push the knee straight:
+
+<Lab id="link-toggle" />
+
+
 ### Exact constraint
 
 A body in a plane has 3 freedoms, in space 6. Give it just as many supports as you want to take away.
@@ -38,6 +49,11 @@ A body in a plane has 3 freedoms, in space 6. Give it just as many supports as y
 - **Too many:** it jams or wobbles, unless the parts are exact or soft.
 
 One bearing of a shaft is fixed along the axis, the other can slide. This is the same rule.
+
+Test all three cases:
+
+<Lab id="link-hold" />
+
 
 <Ask id="E07-01.q57" />
 
@@ -53,6 +69,11 @@ Real links differ by some tenths of a millimetre. Pins have play. Keep S + L wel
 | stiffness | low | high |
 | errors | add up | average out |
 | moving mass | motors move, too | small |
+
+Move an arm with two motors:
+
+<Lab id="link-arm" />
+
 
 ### Interview questions
 

@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Read vibration faults and balance on site.
   - Choose engine layouts and balance shafts.
   - Compare flywheels with other stores.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,6 +20,11 @@ You have no balancing machine, only a sensor for size and angle.
 4. Choose size and angle so that the effect becomes −A.
 
 This works as long as the swing is proportional to the weight. A loose machine does not fulfil this.
+
+Balance a fan this way:
+
+<Lab id="spin-trial" />
+
 
 ### Is it unbalance at all?
 
@@ -47,6 +53,11 @@ For a given stress, the energy per kilogram is
 <Math tex={String.raw`\frac Em=K\,\frac{\sigma}{\rho}`} display={true}/>
 
 K is 1 for the best disc (thick inside, thin outside), 0.6 for a flat disc and 0.5 for a thin ring. So **strength over density** decides. Carbon fibre beats steel.
+
+Compare shapes and materials:
+
+<Lab id="spin-store" />
+
 
 <Ask id="E07-05.q57" />
 

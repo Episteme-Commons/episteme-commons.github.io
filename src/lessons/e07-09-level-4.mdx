@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Diagnose damaged bearings.
   - Explain lubrication at extreme pressure and with water.
   - Judge springs under changing load.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -30,6 +31,11 @@ So do not only change the bearing. Ask why it died. Most bearings do not reach t
 - **Balls and gear teeth:** the pressure is above 1 GPa. The oil gets nearly solid, the metal bends, the film is below 1 µm. This is **elastohydrodynamic** lubrication.
 - **Hydrostatic:** a pump makes the pressure. It carries at rest too, but it needs power all the time.
 
+Load such a pad:
+
+<Lab id="ball-pad" />
+
+
 ### When the film pushes sideways
 
 In a journal bearing, the shaft does not sink straight down. It moves to the side as well. So the film gives a force at right angles to the motion, and this can feed a swing: **oil whirl** at a bit less than half of the speed. When the whirl meets the first natural frequency, it stays there and gets violent: **oil whip**.
@@ -37,6 +43,11 @@ In a journal bearing, the shaft does not sink straight down. It moves to the sid
 <Diagram draw="journal" args={{e:'0.25',on:1}} />
 
 A light load is dangerous here, since the shaft lies near the centre. Cures: more load per area, grooves, tilting pads.
+
+Let the oil push:
+
+<Lab id="ball-whirl" />
+
 
 <Ask id="E07-09.q57" />
 
@@ -50,6 +61,11 @@ A reactor pump may use its own water, a small gas turbine air, a fast compressor
 - **Setting** twists the surface against the load.
 - A coil spring has its own waves. If the natural frequency lies near a multiple of the working speed, the coils hit each other. Two springs inside each other, or uneven coils, help.
 - Hot springs slowly lose force: **relaxation**.
+
+Keep the spring away from the tones of the cam:
+
+<Lab id="ball-waves" />
+
 
 ### Interview questions
 

@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Find natural frequency and damping.
   - Read the answer to a swinging force.
   - Choose soft mounts.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,6 +20,11 @@ import Diagram from '../components/Diagram.astro';
 
 **Springs side by side** move by the same way: add k. **In a row**, they feel the same force: add 1/k.
 
+Join two springs:
+
+<Lab id="vib-springs" />
+
+
 ### Damping
 
 <Math tex={String.raw`\zeta=\frac{c}{2\sqrt{km}},\qquad \delta_{log}=\ln\frac{x_1}{x_2}\approx2\pi\zeta`} display={true}/>
@@ -28,6 +34,11 @@ import Diagram from '../components/Diagram.astro';
 - ζ > 1: it creeps back.
 
 **Example 1.** From 8 to 6 mm in one swing: δ = 0.288, ζ = **0.046**.
+
+Find the best damping for a door:
+
+<Lab id="vib-door" />
+
 
 ### Forced swing
 
@@ -45,6 +56,11 @@ A force F·sin ωt acts. With r = ω/ω<sub>n</sub>:
 
 At r = 1, the factor is 1/(2ζ).
 
+See who holds the force:
+
+<Lab id="vib-phase" />
+
+
 <Ask id="E07-06.q31" />
 
 ### Keep the force away from the floor
@@ -54,6 +70,11 @@ The **transmissibility** T is the part of the force that reaches the floor. With
 <Math tex={String.raw`T=\frac1{r^2-1}`} display={true}/>
 
 T is below 1 only for r > √2. So mounts must be **soft**.
+
+Choose mounts:
+
+<Lab id="vib-mount" />
+
 
 <Ask id="E07-06.q33" />
 

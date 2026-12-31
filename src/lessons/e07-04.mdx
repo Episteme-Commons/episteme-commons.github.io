@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -5,6 +6,11 @@ import Explore from '../components/Explore.astro';
 ### How does an engine know when to open a valve?
 
 It has a shaft with egg-shaped discs. When the egg turns, its nose lifts the valve. Such a disc is a **cam**, and the part that it moves is the **follower**. The form of the disc is a stored program: every angle has its own lift.
+
+Turn one:
+
+<Lab id="cam-turn" />
+
 
 <Ask id="E07-04.q01" />
 
@@ -37,6 +43,11 @@ Multiply the speeds by hω/β and the accelerations by hω²/β², with β in ra
 
 **Read the table with care.** The parabolic motion has the smallest peak, but the cycloidal one runs more smoothly at high speed. **The size of the peak is not everything. Jumps matter as well.**
 
+See the five motions:
+
+<Lab id="cam-law" />
+
+
 <Ask id="E07-04.q03" />
 
 The basic rule for fast cams: speed and acceleration must have **no jumps** over the whole turn, and the jerk must stay finite.
@@ -58,6 +69,11 @@ What helps?
 - **A larger cam.** The same lift is then spread over a longer way.
 - **More angle** β for the rise.
 - Moving the guide a little to the side. This helps the rise.
+
+Find a cam that works:
+
+<Lab id="cam-size" />
+
 
 <Explore id="E07-04" />
 

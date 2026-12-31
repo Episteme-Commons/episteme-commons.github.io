@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Find ratio, speed and torque of gear trains.
   - Use module, base circle and tooth forces.
   - Handle a simple planetary gear.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -25,6 +26,11 @@ In a row, the gears between cancel. They only change the direction and fill the 
 
 **Example 1.** 20 drives 50, on its shaft 18 drives 72. i = 2.5 × 4 = **10**.
 
+Build other ratios:
+
+<Lab id="gear-train" />
+
+
 ### Size of the teeth
 
 The **module** m tells the size: d = m·z. Two gears fit only with the same module and pressure angle.
@@ -37,6 +43,11 @@ Usual heights: 1·m above the pitch circle, 1.25·m below.
 
 The contact point moves on a **straight line**, the tangent of both base circles. So the force keeps its direction, and the ratio is constant, even if the shafts are a little too far apart.
 
+Pull two gears apart:
+
+<Lab id="gear-apart" />
+
+
 <Ask id="E07-03.q32" />
 
 ### Forces on a tooth
@@ -46,6 +57,11 @@ The contact point moves on a **straight line**, the tangent of both base circles
 - Helical teeth also push along the shaft: F<sub>a</sub> = F<sub>t</sub>·tan β.
 
 **Example 2.** 40 N·m, d = 80 mm. F<sub>t</sub> = **1000 N**, F<sub>r</sub> = 364 N.
+
+Change torque and angles:
+
+<Lab id="gear-force" />
+
 
 ### Planetary gears
 

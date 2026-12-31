@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -23,6 +24,11 @@ A hole, a groove or a sharp step squeezes the flow of force. The stress there is
 
 For one steady load, a ductile part forgives this. The hot spot yields a little and passes the load on. A brittle part cannot do that, so K_t counts in full.
 
+Pull a plate with a hole:
+
+<Lab id="tire-hole" />
+
+
 <Ask id="E07-07.q01" />
 
 ### How much can it bear for ever?
@@ -32,6 +38,11 @@ Bend a polished steel rod to and fro, with the same stress in both directions. F
 <Math tex={String.raw`S_e'\approx 0.5\,S_{ut}`} display={true}/>
 
 up to S_ut = 1400 MPa. Aluminium has no such limit. For it, you use the strength at a given number of cycles.
+
+Turn a rod until it breaks:
+
+<Lab id="tire-life" />
+
 
 <Ask id="E07-07.q02" />
 
@@ -44,6 +55,11 @@ But your part is not a polished rod. Each difference costs strength, so you mult
 - **k_c, load:** 1 for bending, about 0.58 for torsion.
 - **k_d, temperature,** and **k_e, reliability:** the data are mean values. If 99% of the parts must survive, take less.
 
+Go from the rod to a real part:
+
+<Lab id="tire-factors" />
+
+
 ### Does a notch count in full?
 
 Not quite. Small notches hurt less than K_t says. The **notch sensitivity** q goes from 0 (no effect) to 1 (full effect):
@@ -51,6 +67,11 @@ Not quite. Small notches hurt less than K_t says. The **notch sensitivity** q go
 <Math tex={String.raw`K_f=1+q\,(K_t-1)`} display={true}/>
 
 In fatigue, K_f counts **for ductile parts too**. A crack needs only one tiny hot spot.
+
+Change the corner of a shaft:
+
+<Lab id="tire-notch" />
+
 
 <Ask id="E07-07.q03" />
 
@@ -68,6 +89,11 @@ A steady pull holds the crack open, so the part bears less amplitude. The **Good
 - The **Gerber curve** is a parabola through the test points. It is the least careful one.
 - A steady **pressure** does no harm. It presses the crack shut. This is why springs and gears are shot-peened: small balls leave a skin under pressure.
 
+Move the load in this diagram:
+
+<Lab id="tire-goodman" />
+
+
 <Ask id="E07-07.q04" />
 
 <Explore id="E07-07" />
@@ -77,6 +103,11 @@ A steady pull holds the crack open, so the part bears less amplitude. The **Good
 ### And if it need not last for ever?
 
 Between about 10³ and 10⁶ cycles, the strength of steel falls from about 0.9 S_ut to S_e. On paper with two log scales, this is a straight line, S = a·Nᵇ. Then **Miner's rule** adds the shares of the life that each load uses.
+
+Fill the glass:
+
+<Lab id="tire-miner" />
+
 
 <Ask id="E07-07.q05" />
 

@@ -1,10 +1,11 @@
 ---
-minutes: 50
+minutes: 60
 goals:
   - Choose a law for high speed.
   - Judge contact stress, jamming and accuracy.
   - Compare cams with motors under program control.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -25,6 +26,11 @@ At high speed, the valve does not follow the cam exactly. Rod and lever swing. T
 
 So the best curve is not the one with the smallest peak, but the one with few high tones.
 
+Let the valve swing:
+
+<Lab id="cam-spring" />
+
+
 <Ask id="E07-04.q56" />
 
 ### Contact stress
@@ -35,11 +41,21 @@ A roller on a cam touches along a line. The stress grows with the **root** of th
 
 The nose has the smallest radius. At low speed, the spring force is not reduced by braking there. So cam noses often wear at idle speed.
 
+Check this:
+
+<Lab id="cam-nose" />
+
+
 <Ask id="E07-04.q57" />
 
 ### Jamming
 
 The side force presses the rod against both ends of its guide. Friction there works against the motion. With a short guide or a large φ, the rod locks. More force makes it worse.
+
+Try to lock it:
+
+<Lab id="cam-jam" />
+
 
 ### Cam or motor?
 

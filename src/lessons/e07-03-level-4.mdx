@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Choose ratio and type of gear for a drive.
   - Weigh strength, noise and play.
   - Explain planetary gears in cars and robots.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -17,6 +18,11 @@ A motor must also speed up itself. With a large ratio, most torque goes into its
 
 The best place is i = √(J<sub>L</sub>/J<sub>m</sub>). The curve is flat there. So ±30% hardly matters.
 
+Look for the best ratio:
+
+<Lab id="gear-best" />
+
+
 <Ask id="E07-03.q56" />
 
 ### Noise
@@ -26,6 +32,11 @@ Each time a tooth comes into contact, the load on the others changes. This gives
 - Helical teeth enter softly.
 - A little less material at the tip makes room for the bending of the loaded teeth.
 - Numbers of teeth without a common factor spread faults.
+
+Follow one bad tooth:
+
+<Lab id="gear-hunt" />
+
 
 <Ask id="E07-03.q57" />
 
@@ -40,6 +51,11 @@ Three planets share the load, and the radial forces cancel. So the gear is small
 - **Automatic car gear box:** brakes hold one part or another. The teeth never leave each other.
 - **Hybrid car:** engine at the carrier, generator at the sun, wheels at the ring. The torque splits in a fixed ratio, the speeds are free.
 - **Wind turbine:** the slow rotor turns the carrier.
+
+Drive the hybrid car:
+
+<Lab id="gear-hybrid" />
+
 
 ### Which gear for which job?
 

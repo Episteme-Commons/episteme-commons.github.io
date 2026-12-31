@@ -74,6 +74,16 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E06-08 Heat exchangers | 12 | 90 |
 | E06-09 Boiling and condensing | 13 | 87 |
 | E06-10 Coupled heat and mass transfer | 14 | 92 |
+| E07-01 Mechanisms | 14 | 89 |
+| E07-02 Velocities and accelerations | 14 | 88 |
+| E07-03 Gears | 14 | 89 |
+| E07-04 Cams | 13 | 87 |
+| E07-05 Balancing and flywheels | 15 | 91 |
+| E07-06 Vibrations | 15 | 87 |
+| E07-07 Fatigue | 16 | 83 |
+| E07-08 Shafts, keys and couplings | 15 | 84 |
+| E07-09 Bearings and springs | 14 | 85 |
+| E07-10 Bolts, joints and brakes | 15 | 86 |
 
 ## Checks
 
@@ -84,4 +94,4 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 ## Limits
 
 - No expert has reviewed the figures or the questions.
-- The other 87 topics do not have live figures yet.
+- The other 77 topics do not have live figures yet.

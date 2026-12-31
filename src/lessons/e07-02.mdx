@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -13,6 +14,11 @@ A point at the distance r from a fixed pin moves on a circle:
 - **Velocity:** v = ωr, at a right angle to the link.
 - **Normal acceleration:** a_n = ω²r = v²/r, always **towards the pin**. It is there even at constant speed, because the direction changes.
 - **Tangential acceleration:** a_t = αr, along the path. It is there only if ω changes.
+
+Add both parts:
+
+<Lab id="vel-spin" />
+
 
 <Ask id="E07-02.q01" />
 
@@ -32,6 +38,11 @@ The acceleration works in the same way, but v_BA now has two parts: ω²·AB fro
 
 At each moment, a moving link turns around one point that is at rest: the **instantaneous centre**. You find it where the lines at right angles to two velocities meet. Then v = ω × distance for every point of the link.
 
+A sliding ladder shows it best:
+
+<Lab id="vel-ladder" />
+
+
 Any two links have such a centre. So n links have
 
 <Math tex={String.raw`N=\frac{n(n-1)}2`} display={true}/>
@@ -41,6 +52,11 @@ of them. A four-bar has 6. Four are the pins. You find the other two with the **
 - **Pin:** the centre is the pin.
 - **Rolling without slipping:** it is the point of contact.
 - **Slide:** it is infinitely far away, at a right angle to the slide.
+
+Try the rolling wheel:
+
+<Lab id="vel-wheel" />
+
 
 <Ask id="E07-02.q03" />
 
@@ -54,6 +70,11 @@ Crank r, rod l, and n = l/r. θ is the angle from the top. For n of about 3 or m
 - **At the bottom**, a = rω²(1 − 1/n) in size. The rod makes the difference.
 - **Twice the speed gives four times the acceleration**, and four times the load on the rod.
 
+Run the engine:
+
+<Lab id="vel-piston" />
+
+
 <Explore id="E07-02" />
 
 <Ask id="E07-02.q04" />
@@ -65,6 +86,11 @@ You walk outwards on a turning disc. You get to places that move faster and fast
 <Math tex={String.raw`a_C=2\,\omega\,v_{rel}`} display={true}/>
 
 It is there only if a point **slides along a link that turns**. To get its direction, turn v_rel by 90° in the sense of ω. You need it for quick returns with a slotted bar, but not for a normal piston engine, because its cylinder does not turn.
+
+Walk on the disc yourself:
+
+<Lab id="vel-disc" />
+
 
 <Ask id="E07-02.q05" />
 

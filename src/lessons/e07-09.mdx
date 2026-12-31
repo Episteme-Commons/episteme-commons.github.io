@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -18,6 +19,11 @@ Balls or rollers run between two rings. Each point of the ring is pressed again 
 
 **Twice the load leaves one eighth of the life.** This holds for ball bearings.
 
+Load this bearing:
+
+<Lab id="ball-life" />
+
+
 <Ask id="E07-09.q01" />
 
 <Explore id="E07-09" />
@@ -27,6 +33,11 @@ If the shaft also pushes along its axis, use an equivalent load, with X and Y fr
 <Math tex={String.raw`P=X F_r+Y F_a`} display={true}/>
 
 **Which type?** Balls have low friction and take some axial load. Rollers touch along a line and carry more. Tapered rollers take large loads across and along the shaft at once. And one rule for each shaft: **one bearing holds it, the other lets it slide**. A warm shaft gets longer and would otherwise press the bearings apart.
+
+Try three types:
+
+<Lab id="ball-type" />
+
 
 <Ask id="E07-09.q02" />
 
@@ -45,6 +56,11 @@ What decides is the number **μN/P**: viscosity times speed, divided by the pres
 <Ask id="E07-09.q03" />
 
 **Most wear happens at the start and the stop.** Then there is no film.
+
+Start a shaft in oil:
+
+<Lab id="ball-start" />
+
 
 For a full film with a light load, **Petroff's law** gives the friction, with the radial clearance c:
 
@@ -69,6 +85,11 @@ The **spring index** C = D/d says how tight the coils are. Good values are 5 to 
 - **Cut a spring in half, and each half is twice as stiff.** It has half the coils.
 - **Side by side,** stiffnesses add. **One after the other,** the sags add, so 1/k = 1/k₁ + 1/k₂.
 - A long, thin spring **buckles**. Guide it with a rod.
+
+Press a spring:
+
+<Lab id="ball-spring" />
+
 
 <Ask id="E07-09.q05" />
 

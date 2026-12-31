@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -12,6 +13,11 @@ A shaft carries **torque** from one part to the next. The torque follows from th
 
 The second form takes P in kW and n in rev/min, and gives T in N·m. A slow shaft carries more torque at the same power, so **the slow shaft is the thick one**.
 
+Slow a shaft down:
+
+<Lab id="axle-power" />
+
+
 <Ask id="E07-08.q01" />
 
 ### How thick must it be?
@@ -22,11 +28,21 @@ The gears and belts also **bend** the shaft. At the surface, bending gives a nor
 
 Solve this for d. Because of the d³, a little more diameter helps a lot.
 
+Find a diameter:
+
+<Lab id="axle-both" />
+
+
 <Ask id="E07-08.q02" />
 
 <Explore id="E07-08" />
 
 **The shaft turns, but the load does not.** So each point of the surface is pulled and pressed once per turn. The bending is an amplitude, even when the load is steady. The torque is often a mean value. This is why the bending is the dangerous part, and why you check fatigue. For the start, codes multiply M and T with shock factors.
+
+Follow one point:
+
+<Lab id="axle-turn" />
+
 
 **Strength is not all.** A shaft can be strong enough and still be bad:
 
@@ -50,6 +66,11 @@ A square key has a width of about d/4. If it needs to be longer than about 1.5 d
 
 **The key should be the weakest part.** It is cheap. If the machine jams, the key breaks and saves the gear.
 
+Try to break this key:
+
+<Lab id="axle-key" />
+
+
 <Ask id="E07-08.q03" />
 
 The slot for the key weakens the shaft. A first guess is to count on only 75% of its strength.
@@ -69,6 +90,11 @@ The bolts of a flange sit at the radius R. If they carry the torque by shear, th
 <Ask id="E07-08.q04" />
 
 **The universal joint has a secret.** If the first shaft turns evenly, the second one does not. At the angle β, its speed changes between ω·cos β and ω/cos β, twice per turn. Two joints with equal angles and forks in line cancel this. Therefore trucks have two.
+
+See it:
+
+<Lab id="axle-joint" />
+
 
 <Ask id="E07-08.q05" />
 

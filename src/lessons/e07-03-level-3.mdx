@@ -1,10 +1,11 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Design trains with fitting shafts and torques.
   - Use contact ratio and undercut.
   - Solve planetary gears with two inputs.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,6 +20,11 @@ import Diagram from '../components/Diagram.astro';
 
 **Example 1.** Ratio 12 in line, equal modules. Take 3 and 4. z₁ = 20, z₂ = 60: sum 80. Second pair: z₃ + z₄ = 80 with z₄ = 4·z₃: **16 and 64**.
 
+Find these numbers yourself:
+
+<Lab id="gear-line" />
+
+
 **Hoists.** Power is the same everywhere, apart from losses. Work with P = T·ω at each shaft.
 
 ### Contact ratio
@@ -29,6 +35,11 @@ It must be above 1, better above 1.2. ε = 1.6 means: during 60% of the time, tw
 
 More teeth and a smaller pressure angle raise ε.
 
+See who carries the load:
+
+<Lab id="gear-contact" />
+
+
 ### Undercut
 
 The tip of the cutter digs into the foot if the gear is too small. For a rack:
@@ -36,6 +47,11 @@ The tip of the cutter digs into the foot if the gear is too small. For a rack:
 <Math tex={String.raw`z_{min}=\frac{2}{\sin^2\alpha}`} display={true}/>
 
 At 20°: 17.1. Ways out: shift the cutter, use shorter teeth, a larger angle, or helical teeth.
+
+Cut a gear:
+
+<Lab id="gear-cut" />
+
 
 <Ask id="E07-03.q45" />
 
@@ -55,6 +71,11 @@ The rule of the lever: put sun, carrier and ring on a line.
 <Math tex={String.raw`n_c=\frac{z_sn_s+z_rn_r}{z_s+z_r}`} display={true}/>
 
 **Example 2.** z<sub>s</sub> = 30, z<sub>r</sub> = 70. Sun 500, ring −100 rev/min. n<sub>c</sub> = (15 000 − 7000)/100 = **80 rev/min**.
+
+Move the lever:
+
+<Lab id="gear-lever" />
+
 
 The torques follow the same lever: T<sub>s</sub> : T<sub>r</sub> : T<sub>c</sub> = z<sub>s</sub> : z<sub>r</sub> : −(z<sub>s</sub> + z<sub>r</sub>). They do not depend on the speeds.
 

@@ -1,10 +1,11 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Choose a rolling bearing for a life in hours.
   - Calculate friction and film of a journal bearing.
   - Find stiffness, sag and stress of a helical spring.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -22,6 +23,11 @@ For rollers, take 10/3 in place of 3. Backwards: C = P·L<sub>10</sub><sup>1/3</
 <Ask id="E07-09.q31" />
 
 **Example 1.** P = 5 kN, 1200 rev/min, 15 000 h. L = 15 000 × 72 000 = 1080 million turns. C = 5 × 10.26 = **51 kN**.
+
+Choose from a catalogue:
+
+<Lab id="ball-catalogue" />
+
 
 ### Radial and axial load
 
@@ -45,6 +51,11 @@ One number describes the state, the **Sommerfeld number**. N is in turns per sec
 
 A large S means a shaft near the centre. The Petroff friction is f = 2π²·(μN/P)·(r/c).
 
+See where the shaft floats:
+
+<Lab id="ball-film" />
+
+
 <Ask id="E07-09.q32" />
 
 **Example 2.** μ = 0.02 Pa·s, N = 30 per second, P = 1.2 MPa, r/c = 1000. μN/P = 5 × 10⁻⁷. f = 19.7 × 5 × 10⁻⁷ × 1000 = **0.0099**. Dry metal would have 0.3 or more.
@@ -60,5 +71,10 @@ The force acts at the arm D/2, so the wire feels the torque F·D/2.
 <Ask id="E07-09.q33" />
 
 Watch the powers: a 10% thicker wire makes the spring 46% stiffer. The number of **active** coils is two less than the total for closed ends.
+
+See what the index D/d does:
+
+<Lab id="ball-index" />
+
 
 **Example 3.** Two springs with 6 and 12 N/mm. Side by side: 18 N/mm. One on top of the other: 1/(1/6 + 1/12) = 4 N/mm.
