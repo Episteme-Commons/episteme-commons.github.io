@@ -2,13 +2,13 @@
 import {pen} from '../pen.mjs';
 import {PAD,clamp,snap,mix,num,scaleX,glow,strip,chart,tag,grip,foot,solve,valueAt,peaks} from './beam.mjs';
 const {line,arrow,text,pathOf,n,INK,BLUE,WARM,MUTED,dash}=pen;
-const wave=u=>.5-.5*Math.cos(2*Math.PI*u);
-const area=(pts,c,o=.2,s='none')=>`<path d="M${pts.map(p=>n(p[0])+' '+n(p[1])).join('L')}Z" fill="${c}" fill-opacity="${o}" stroke="${s}" stroke-width="1.6"/>`;
-const rect=(x,y,w,h,c=BLUE,o=.16)=>area([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],c,o,INK);
+export const wave=u=>.5-.5*Math.cos(2*Math.PI*u);
+export const area=(pts,c,o=.2,s='none')=>`<path d="M${pts.map(p=>n(p[0])+' '+n(p[1])).join('L')}Z" fill="${c}" fill-opacity="${o}" stroke="${s}" stroke-width="1.6"/>`;
+export const rect=(x,y,w,h,c=BLUE,o=.16)=>area([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],c,o,INK);
 // One value as a bar with its name above it. full is the value at the right end.
-const bar=(W,y,name,share,c,value)=>text(PAD-30,y-13,name,'start',MUTED)+text(W-PAD+30,y-13,value,'end',c)+line(PAD-30,y,W-PAD+30,y,'var(--line)',9)+line(PAD-30,y,PAD-30+(W-2*PAD+60)*clamp(share,0,1),y,c,9);
+export const bar=(W,y,name,share,c,value)=>text(PAD-30,y-13,name,'start',MUTED)+text(W-PAD+30,y-13,value,'end',c)+line(PAD-30,y,W-PAD+30,y,'var(--line)',9)+line(PAD-30,y,PAD-30+(W-2*PAD+60)*clamp(share,0,1),y,c,9);
 // Stress over the height: arrows from a vertical line. f gives the stress at the height t (−1 top to 1 bottom).
-function profile(x,y,h,f,k,steps=8){
+export function profile(x,y,h,f,k,steps=8){
  const p=Array.from({length:41},(_,i)=>{const t=-1+i/20;return [x+k*f(t),y+t*h]});let o=line(x,y-h,x,y+h,INK,1.6);
  o+=area([[x,y-h],...p,[x,y+h]],MUTED,.14);
  for(let i=0;i<=steps;i++){const t=-1+2*i/steps,s=k*f(t);if(Math.abs(s)>9)o+=arrow(x,y+t*h,x+s,y+t*h,s>0?WARM:BLUE,2)}

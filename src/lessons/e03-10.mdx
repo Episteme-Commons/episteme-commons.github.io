@@ -1,4 +1,5 @@
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
 
@@ -7,6 +8,8 @@ import Explore from '../components/Explore.astro';
 Draw a straight line along a piece of foam and twist it. The line becomes a spiral. Each slice of the foam has turned a little against its neighbour.
 
 A moment about the long axis is called a **torque** T. The slices try to slide over each other, so a torque causes **shear stress**. In the centre nothing slides. At the surface the slices slide most. So the stress grows in a straight line from the centre to the surface.
+
+<Lab id="twist-grid" />
 
 <Ask id="E03-10.q01" />
 
@@ -41,6 +44,8 @@ A torque that turns a shaft does work. In one second, the shaft turns by an angl
 <Math tex={String.raw`P=T\,\omega\qquad\omega=2\pi n`} display={true}/>
 
 Here n is the number of revolutions per second. For the same power, a slow shaft needs a large torque. This is why the slow shaft of a gearbox is the thick one.
+
+<Lab id="twist-power" />
 
 <Ask id="E03-10.q03" />
 

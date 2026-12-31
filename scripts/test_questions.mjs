@@ -187,3 +187,7 @@ test('powers and indices become raised and lowered text',()=>{
  assert.equal(Q.markup(Q.fill('r^0.4 = 2^{a}, T_hot^(k−1) and 10^3. x < y',{a:2})),'r<sup>0.4</sup> = 2², T<sub>hot</sub><sup>k−1</sup> and 10³. x &lt; y');
  for(const q of all)for(const t of [q.prompt,q.working]){const plain=Q.parts(Q.fill(t.replace(/\{[^}]*\}/g,'1'),{})).filter(p=>!p.as).map(p=>p.text).join('');assert.doesNotMatch(plain,/[_^]/,q.id)}
 });
+test('every question of every bank can be saved in the browser record, also with a number above 99',()=>{
+ const s=store();for(const b of banks){const items=b.questions.slice(-5).map(q=>Q.drawItem(q,seeded(5)));const r=Q.writeRecord(s,x=>Q.startClosing(x,b.lesson,items,100));assert.ok(r.ok,b.lesson)}
+ assert.ok(Q.validateRecord({...Q.emptyRecord(),seen:Object.fromEntries(all.map(q=>[q.id,100]))}));assert.ok(Q.readRecord(s).ok);
+});

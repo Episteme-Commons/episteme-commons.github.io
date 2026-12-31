@@ -10037,7 +10037,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 315,
+      "estimated_minutes": 590,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "torsion.shear-stress",
@@ -10221,7 +10221,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 655,
+      "estimated_minutes": 995,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "stress.principal",

@@ -1,5 +1,5 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Explain why the simple formula belongs to round sections only.
   - Compare closed and open thin sections, and use the soap film picture.
@@ -7,6 +7,7 @@ goals:
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -33,6 +34,8 @@ Now you can see the answers. Over a long, thin strip, the film is a flat tunnel 
 
 It does not matter if the strip is straight or bent to an L, a U or an open ring.
 
+<Lab id="twist-film" />
+
 **Example: a slit tube.** r = 50 mm, t = 2.5 mm.
 
 1. Closed: J = 2πr³t = 1.96 × 10⁶ mm⁴.
@@ -50,6 +53,8 @@ With a steel that does not harden, the plastic zone grows from the surface inwar
 
 After unloading, the surface keeps **−τy/3**, and the core keeps a stress of the first sign. Torsion bars for vehicles are twisted beyond yield on purpose. The next load in the same direction then stays elastic for longer. In the other direction, it gets worse. So such bars are marked “left” and “right”.
 
+<Lab id="twist-ring" />
+
 ### Shafts that move
 
 - **Shock:** a torque that jumps to T gives a peak of 2T in a shaft with a heavy wheel at its end. Work Tθ equals energy kθ²/2.
@@ -64,6 +69,8 @@ Cut a helical spring. The section carries a torque FD/2 and a force F. The energ
 <Math tex={String.raw`\tau=\frac{8FD}{\pi d^3}\qquad\delta=\frac{8FD^3n}{Gd^4}`} display={true}/>
 
 Derive it in three lines: the wire has the length πDn, it twists by TL/(GJ), and the end moves by D/2 times this angle. On the inner side, direct shear and the short fibres raise the stress.
+
+<Lab id="twist-coil" />
 
 ### Six interview questions
 
