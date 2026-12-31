@@ -1,11 +1,12 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Combine the gas law with springs, columns and leaks.
   - Work with tanks at different temperatures.
   - Judge errors of thermometers.
   - Use the van der Waals equation.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -24,6 +25,8 @@ If a pipe joins two tanks, they share the **pressure**. The temperatures may dif
 
 **Example 1.** Two equal tanks of 300 K and 100 kPa. One is heated to 450 K. p = (2 × 100/300)/(1/300 + 1/450) = **120 kPa**. The cold tank now holds 1.5 times as much gas as the hot one.
 
+<Lab id="gas-join" />
+
 ### The gas and its load
 
 Here you have two equations: one for the gas, one for the piston.
@@ -34,6 +37,8 @@ Here you have two equations: one for the gas, one for the piston.
 
 **Example 2.** Air of 300 K and 400 kPa, valve at 500 kPa. It opens at 375 K. At 600 K, the share 500/600 × 300/400 = **62.5%** is left.
 
+<Lab id="gas-thread" />
+
 ### Pumping out
 
 A pump that takes the volume v at each stroke from a tank V gives
@@ -41,6 +46,8 @@ A pump that takes the volume v at each stroke from a tank V gives
 <Math tex={String.raw`p_n=p_0\left(\frac{V}{V+v}\right)^n`} display={true}/>
 
 Each stroke removes the same **share**, not the same amount.
+
+<Lab id="gas-pump" />
 
 ### What does a thermometer show?
 
@@ -68,6 +75,8 @@ At the critical point, the curve of constant T is flat and has its turning point
 <Math tex={String.raw`T_c=\frac{8c}{27Rb}\qquad p_c=\frac{c}{27b^2}\qquad v_c=3b\qquad Z_c=\frac38`} display={true}/>
 
 Real gases have Z<sub>c</sub> between 0.23 and 0.31. So the equation shows the right picture, but not exact numbers.
+
+<Lab id="gas-vdw" />
 
 At the **Boyle temperature** T<sub>B</sub> = c/(R·b), both effects cancel at low pressure.
 

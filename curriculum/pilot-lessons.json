@@ -10593,7 +10593,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 230,
+      "estimated_minutes": 435,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "thermo.system",
@@ -10781,7 +10781,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 245,
+      "estimated_minutes": 460,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "thermo.temperature",
@@ -10965,7 +10965,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 510,
+      "estimated_minutes": 765,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "phase.saturation",

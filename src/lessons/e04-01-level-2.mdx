@@ -1,11 +1,12 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Choose a boundary that makes a balance easy.
   - Read tubes with liquid and gauges.
   - Find the pressure under loaded pistons.
   - Pick two properties that really are independent.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -27,6 +28,8 @@ A liquid at rest carries its own weight. So the pressure grows with the depth:
 
 The form of the vessel plays no role. Several layers simply add up.
 
+<Lab id="sys-depth" />
+
 <Ask id="E04-01.q32" />
 
 A **bent tube** uses this as a gauge. The gas pushes down its side, until the higher column on the other side carries the difference:
@@ -34,6 +37,8 @@ A **bent tube** uses this as a gauge. The gas pushes down its side, until the hi
 <Diagram draw="tube" args={{h:'200',full:'350',left:'Gas',right:'Air',fluid:'water'}} />
 
 Read from level to level: Δp = ρ·g·h. With 200 mm of water, this is 1.96 kPa. Mercury is 13.6 times as heavy, so it is used for higher pressures.
+
+<Lab id="sys-tube" />
 
 <Ask id="E04-01.q31" />
 
@@ -48,6 +53,8 @@ A piston at rest gives you the pressure of the gas. Add all forces that press do
 - Piston held by pins: V stays constant.
 
 So **the machine outside** decides which process the gas goes through.
+
+<Lab id="sys-load" />
 
 **Example 2.** A piston of 15 kg and 0.005 m² is pressed by a spring with 200 N. p = 100 + 147/5 + 200/5 = 100 + 29.4 + 40 = **169.4 kPa**. (Newtons divided by 0.005 m² are pascals. Divide them by 1000 for kPa.)
 

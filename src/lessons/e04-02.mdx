@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -9,6 +10,8 @@ Your hand is a bad thermometer. A metal spoon feels colder than a wooden one fro
 Put a hot body and a cold body together. Heat flows until nothing changes any more. They are now in **thermal equilibrium**, and we say: they have the same **temperature**.
 
 The **zeroth law** makes this useful. If A is in equilibrium with B, and B with C, then A is in equilibrium with C. So B can be a thermometer. You can compare two rooms without carrying one into the other.
+
+<Lab id="gas-meet" />
 
 <Ask id="E04-02.q01" />
 
@@ -26,9 +29,17 @@ Warm a gas at constant pressure and it grows in a straight line. Draw the line b
 
 <Explore id="E04-02" />
 
+<Lab id="gas-zero" />
+
 ### What is an ideal gas?
 
-Think of molecules as tiny balls that take up no room and do not attract each other. They fly around and hit the walls. More molecules, more speed or less room means more pressure. In one line:
+Think of molecules as tiny balls that take up no room and do not attract each other. They fly around and hit the walls.
+
+Try it before you read the formula:
+
+<Lab id="gas-box" />
+
+More molecules, more speed or less room means more pressure. In one line:
 
 <Math tex={String.raw`pV=mRT\qquad pv=RT`} display={true}/>
 
@@ -43,6 +54,8 @@ For a fixed amount of gas, you often do not need R at all, because pV/T stays co
 <Math tex={String.raw`\frac{p_1V_1}{T_1}=\frac{p_2V_2}{T_2}`} display={true}/>
 
 Cross out what does not change. In a rigid tank, V cancels, and p is proportional to T.
+
+<Lab id="gas-state" />
 
 <Ask id="E04-02.q04" />
 

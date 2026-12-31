@@ -1,11 +1,12 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Explain temperature and pressure with moving molecules.
   - Say how the kelvin is defined today.
   - Use the virial equation.
   - Judge gases in vacuum, in hydrogen tanks and behind shocks.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -17,6 +18,8 @@ Molecules fly around at random. Pressure is the sum of their hits on the wall. I
 <Math tex={String.raw`c=\sqrt{3RT}\qquad\tfrac12 m c^2=\tfrac32 kT`} display={true}/>
 
 So **temperature measures the mean energy of random flight.** This holds for each molecule, light or heavy.
+
+<Lab id="gas-speed" />
 
 <Ask id="E04-02.q57" />
 
@@ -33,6 +36,8 @@ Three things follow at once:
 Since 2019, the Boltzmann constant has a fixed value, k = 1.380649 × 10⁻²³ J/K. This defines the kelvin. No sample of water is needed any more. For daily work, laboratories use a list of fixed points (melting gold, triple point of water and others) and platinum wires between them.
 
 **Without touching:** a hot body shines most strongly at λ = 2898 µm·K/T. A body of 1500 K has its peak at **1.9 µm**, in the infrared. You must know how well the surface radiates.
+
+<Lab id="gas-glow" />
 
 ### Better than van der Waals
 

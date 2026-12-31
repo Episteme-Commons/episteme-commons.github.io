@@ -1,11 +1,12 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Set up and read a temperature scale.
   - Use the gas law with changing mass.
   - Find the lift of a balloon.
   - Correct the ideal law with Z.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,6 +20,8 @@ Any property that changes with temperature can make a thermometer: the length of
 **Example 1.** A column is 4 cm long in ice and 24 cm in steam. At 11 cm: T = 100 × 7/20 = **35 °C**.
 
 But who says that the column grows evenly? Two different liquids agree at both fixed points and still differ between them.
+
+<Lab id="gas-scale" />
 
 <Ask id="E04-02.q33" />
 
@@ -51,6 +54,8 @@ Write m = p·V/(R·T) for each state. Then cross out what stays the same.
 
 **Example 2.** 2000 m³ of air at 350 K, outside 280 K and 1.26 kg/m³. Inside: 1.26 × 280/350 = 1.008 kg/m³. Lift: 2000 × 0.252 = **504 kg**.
 
+<Lab id="gas-lift" />
+
 ### If the gas is not ideal
 
 Put Z into the law: p·V = Z·m·R·T. You can read Z in a chart with the **reduced** values
@@ -60,6 +65,8 @@ Put Z into the law: p·V = Z·m·R·T. You can read Z in a chart with the **redu
 - p<sub>r</sub> below 0.1: ideal within a few percent, and even better far above T<sub>crit</sub>.
 - T<sub>r</sub> above 2: within about 5% of ideal, up to p<sub>r</sub> = 3.
 - Near T<sub>r</sub> = p<sub>r</sub> = 1: far from ideal.
+
+<Lab id="gas-z" />
 
 ### Common mistakes
 

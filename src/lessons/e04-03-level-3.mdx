@@ -1,11 +1,12 @@
 ---
-minutes: 85
+minutes: 95
 goals:
   - Measure the wetness of steam with a valve and a separator.
   - Solve rigid tanks, also through the critical point.
   - Use the equation of Clausius and Clapeyron.
   - Combine tables with balances of mass and energy.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -15,6 +16,8 @@ import Diagram from '../components/Diagram.astro';
 In wet steam, p and T do not give x. So bring the steam to a state where they do.
 
 **Throttling calorimeter.** A valve keeps h. Behind it, the steam is dry and superheated. Measure p and T, look up h, and go back.
+
+<Lab id="steam-valve" />
 
 <Ask id="E04-03.q44" />
 
@@ -31,6 +34,8 @@ Volume and mass are fixed, so v is fixed. All questions follow from this one lin
 - v < 0.00311 m³/kg: the water level **rises** when you heat, until the tank is full.
 - v > 0.00311 m³/kg: the level **falls**, until the tank is dry.
 
+<Lab id="steam-rigid" />
+
 **Example 1.** A tank of 0.5 m³ holds 2 kg at 200 kPa. v = 0.25. When is the last drop gone? Find the pressure with v<sub>g</sub> = 0.25: between 0.7 and 0.8 MPa (0.273 and 0.240). In a straight step: **0.77 MPa**, about 169 °C.
 
 ### The slope of the boiling line
@@ -45,6 +50,8 @@ For steam, Δv ≈ RT/p. Then the equation can be integrated:
 
 **Example 2.** L/R = 4890 K for water. At 200 kPa: ln(200/101.3) = 0.680. 1/T = 1/373 − 0.680/4890 = 0.002542. T = 393 K = **120 °C**. The table says 120.2 °C.
 
+<Lab id="steam-slope" />
+
 For ice and water, Δv is negative. So the slope is negative: pressure lowers the melting point.
 
 ### Steam into water
@@ -52,6 +59,8 @@ For ice and water, Δv is negative. So the slope is negative: pressure lowers th
 Write energy and mass with h. The steam brings its heat of condensing **and** its mass.
 
 **Example 3.** 2 kg of dry steam at 100 kPa go into 20 kg of water at 20 °C. (20 × 83.6 + 2 × 2675)/22 = 319 kJ/kg, so T = 319/4.18 = **76 °C**.
+
+<Lab id="steam-mix" />
 
 ### From p, v and T to entropy
 
