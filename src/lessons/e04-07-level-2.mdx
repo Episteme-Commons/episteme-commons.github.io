@@ -1,11 +1,12 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Calculate engines from the fuel to the river.
   - Use the limit in both directions: for efficiency and for temperature.
   - Compare refrigerators and heat pumps with the best possible ones.
   - Decide whether a machine is possible.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -23,6 +24,10 @@ The width of each beam shows its energy. What flows in must flow out: Q<sub>H</s
 
 **Example 1.** 800 MW with 36%. Fuel: 2222 MW. River: 1422 MW. With coal of 20 MJ/kg, the plant burns 111 kg/s.
 
+Change the efficiency of this plant:
+
+<Lab id="second-plant" />
+
 <Ask id="E04-07.q32" />
 
 ### The limit, used three ways
@@ -39,6 +44,10 @@ For an ideal engine, heat and temperature go together:
 
 **Example 2.** A plant should reach 45% at T<sub>L</sub> = 310 K. Real plants reach about 65% of the limit. So the limit must be 69%, and T<sub>H</sub> = 310/0.31 = **1000 K**.
 
+Compare both sides:
+
+<Lab id="second-side" />
+
 ### The machine runs backwards
 
 <Diagram draw="engine" args={{kind:'pump',H:'100',L:'75',hot:'House',cold:'Outside air',QH:'100 kJ',QL:'75 kJ',W:'25 kJ'}} />
@@ -50,6 +59,10 @@ For an ideal engine, heat and temperature go together:
 <Ask id="E04-07.q33" />
 
 **The difference counts twice.** A house that is twice as far from the outside temperature loses twice the heat. The COP also halves. So the power grows four times.
+
+Drag the day from mild to icy:
+
+<Lab id="second-house" />
 
 **Example 3.** A house loses 6 kW at 293 K inside and 278 K outside. The heat pump reaches 40% of the limit. COP = 0.4 × 293/15 = 7.8. Power: 6/7.8 = **0.77 kW**. Real values are lower, since the radiators need 35 to 50 °C.
 

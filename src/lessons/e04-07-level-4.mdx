@@ -1,11 +1,12 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Explain why real engines stay far below the limit.
   - Judge new ideas for energy with two numbers.
   - Say which machines the limit does not touch.
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -15,6 +16,10 @@ import Diagram from '../components/Diagram.astro';
 The limit has a hidden price: **time**. Ideal heat transfer needs a gap of zero, and then no heat flows. An ideal engine has no power.
 
 <Ask id="E04-07.q56" />
+
+Look for the top of the curve:
+
+<Lab id="second-pace" />
 
 This simple formula describes real plants surprisingly well:
 
@@ -47,6 +52,8 @@ They have other limits. A wind turbine cannot take more than 59% out of the wind
 ### Close to zero
 
 COP = T<sub>L</sub>/(T<sub>H</sub> − T<sub>L</sub>) goes to zero with T<sub>L</sub>. At 4 K, the ideal work is 74 W for each watt of cooling. Real machines need several hundred watts or more. So superconducting magnets hang in a vacuum, behind shields of 80 K that catch most of the heat.
+
+<Lab id="second-cold" />
 
 ### Interview questions
 

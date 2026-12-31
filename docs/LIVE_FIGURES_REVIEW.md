@@ -44,6 +44,10 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E04-04 work and heat | 12 | 101 |
 | E04-05 first law, closed systems | 13 | 107 |
 | E04-06 first law, flows | 13 | 99 |
+| E04-07 second law and Carnot | 13 | 97 |
+| E04-08 entropy | 12 | 97 |
+| E04-09 Isentropic processes and efficiency | 13 | 104 |
+| E04-10 Exergy | 13 | 93 |
 
 ## Checks
 
@@ -54,4 +58,4 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 ## Limits
 
 - No expert has reviewed the figures or the questions.
-- The other 117 topics do not have live figures yet.
+- The other 113 topics do not have live figures yet.

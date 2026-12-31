@@ -1,11 +1,12 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Calculate the change of entropy for gases, liquids and melting.
   - Find the entropy that a process generates.
   - Test whether a process is possible.
   - Read heat and work as areas in the T–s diagram.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -23,6 +24,10 @@ Entropy is a property. So first write down the two states. Then pick the formula
 | Large bath | Q/T |
 
 **Why two formulas for a gas?** Both give the same number. Use the one that fits the data. If p is constant, the second term of the first formula is gone.
+
+Move the state of the air on its map:
+
+<Lab id="ent-air" />
 
 **Example 1.** Air goes from 300 K and 100 kPa to 450 K and 400 kPa. Δs = 1.005·ln 1.5 − 0.287·ln 4 = 0.407 − 0.398 = **0.010 kJ/(kg·K)**. This is almost zero: the compression was nearly ideal.
 
@@ -45,6 +50,10 @@ Work in four steps:
 
 There is no heat across the outer boundary here. Still, entropy grows, because heat falls from hot to cold **inside**.
 
+Let the heat flow and watch the total entropy climb:
+
+<Lab id="ent-blocks" />
+
 <Ask id="E04-08.q32" />
 
 ### Read the T–s diagram
@@ -57,6 +66,10 @@ There is no heat across the outer boundary here. Still, entropy grows, because h
 - Straight up or down: no heat and no losses.
 
 Watch the axis. Many drawings do not start at 0 K. Then the area under the line looks too small.
+
+Drag the end of a way and compare the areas:
+
+<Lab id="ent-area" />
 
 <Ask id="E04-08.q33" />
 

@@ -1,11 +1,12 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Use exergy to judge prices, plants and new ideas.
   - Explain why low temperatures are so costly.
   - Find the best size of a machine, not only the smallest loss.
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -36,6 +37,10 @@ Mixing is easy, separation costs work. The least work for one mole out of a mixt
 
 This formula tells you which ideas have a chance. **Enriching uranium** needs only a tiny amount of ideal work. But the two kinds of atoms are so alike that real plants need many thousand times more. A centrifuge needs about 50 times less energy than the old method with membranes.
 
+Take CO₂ out of a gas:
+
+<Lab id="exg-sep" />
+
 ### Cold is precious
 
 At 20 K, friction of 1 kJ costs 15 kJ of work. So in very cold plants:
@@ -45,9 +50,17 @@ At 20 K, friction of 1 kJ costs 15 kJ of work. So in very cold plants:
 - the last expansion runs through a turbine, not through a valve
 - each watt that leaks in is counted
 
+Move the same gap from a boiler to a cold plant:
+
+<Lab id="exg-gap" />
+
 ### The best is not the smallest loss
 
 A larger heat exchanger destroys less but costs more. The sum of the cost of the machine and the cost of the lost exergy has a minimum. Engineers call this method **thermoeconomics**. It asks for each part: does one more square metre pay for itself?
+
+Find the best size:
+
+<Lab id="exg-cost" />
 
 ### Interview questions
 

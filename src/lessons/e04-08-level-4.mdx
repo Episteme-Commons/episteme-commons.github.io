@@ -1,11 +1,12 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Explain entropy with molecules and with information.
   - Turn generated entropy into lost work.
   - Judge real losses in plants, pipes and nature.
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -28,6 +29,12 @@ There are three pictures, and all give the same number.
 
 At 0 K, a perfect crystal has one arrangement. So S = k·ln 1 = 0. This is the **third law**. It gives absolute values for tables. It also says that no finite number of steps reaches 0 K: near zero, all lines in the T–s diagram run together.
 
+### Mixing two gases
+
+Each gas gets more room, so both gain entropy. For one mole of a mixture, ΔS = −R·Σx·ln x.
+
+<Lab id="ent-mix" />
+
 ### Lost work
 
 <Math tex={String.raw`W_{lost}=T_0\,S_{gen}`} display={true}/>
@@ -37,6 +44,10 @@ T₀ is the temperature of the surroundings. This is the most useful formula of 
 <Diagram draw="pair" args={{hot:'1500',cold:'500',Q:'1000 kJ',names:'Flame / Steam'}} />
 
 **Example 2.** 1000 kJ pass from 1500 K to 500 K. New: 2 − 0.67 = 1.33 kJ/K. With T₀ = 300 K, **400 kJ** of work are lost. This happens in every boiler, without any friction and without any leak.
+
+Look for the largest loss of a power station:
+
+<Lab id="ent-lost" />
 
 | Loss | Entropy |
 | --- | --- |

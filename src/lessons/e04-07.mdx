@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -7,6 +8,10 @@ import Explore from '../components/Explore.astro';
 A cup of coffee cools down. Energy flows from the cup into the room. The reverse, a cup that gets hot in a cold room by itself, would also keep the energy balance. But it never happens. The first law counts energy. It does not know a **direction**.
 
 The **second law** gives this direction.
+
+Move the coffee along the curve. Each point keeps the energy:
+
+<Lab id="second-way" />
 
 <Ask id="E04-07.q01" />
 
@@ -48,11 +53,19 @@ Sadi Carnot thought of an engine with only reversible steps:
 3. It is compressed at T_L and gives off heat.
 4. It is compressed without heat flow and warms up to T_H.
 
+Lead the point around the cycle yourself:
+
+<Lab id="second-carnot" />
+
 **No engine** between the same two temperatures can beat it. For this engine, Q_L/Q_H = T_L/T_H, so the limit is
 
 <Math tex={String.raw`\eta_{\max}=1-\frac{T_L}{T_H}\qquad\text{(kelvin!)}`} display={true}/>
 
 <Explore id="E04-07" />
+
+Test the promises of an inventor:
+
+<Lab id="second-claim" />
 
 <Ask id="E04-07.q05" />
 
@@ -61,6 +74,10 @@ The limit does not depend on the gas, the size or the maker. Only temperatures c
 For the reversed machine, the limits are
 
 <Math tex={String.raw`\mathrm{COP}_{\text{fridge}}=\frac{T_L}{T_H-T_L}\qquad\mathrm{COP}_{\text{heat pump}}=\frac{T_H}{T_H-T_L}`} display={true}/>
+
+See where the heat comes from:
+
+<Lab id="second-pump" />
 
 ### Worked engineering example
 

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -7,6 +8,10 @@ import Explore from '../components/Explore.astro';
 Heat flows from hot to cold, cream mixes with coffee, a bouncing ball comes to rest. All these processes have a direction. It would be useful to have one number that tells it. This number is the **entropy** S.
 
 One picture of it: a hot, spread-out, mixed state has very many arrangements of molecules. An ordered state has few. Nature drifts towards the many.
+
+Give the molecules more room and count:
+
+<Lab id="ent-ways" />
 
 For calculations, we use heat. For a **reversible** process:
 
@@ -33,6 +38,10 @@ Entropy is a **property**. So its change depends only on the two states. If the 
 
 The logarithm comes from adding many small steps dT/T, because the temperature changes on the way.
 
+Add up the steps yourself:
+
+<Lab id="ent-heat" />
+
 ### What does the second law say now?
 
 Heat can carry entropy across the boundary. And every irreversible process **generates** new entropy:
@@ -46,6 +55,10 @@ Let 600 kJ flow from a body at 600 K to a colder one. Compare what one loses and
 <Explore id="E04-08" />
 
 <Ask id="E04-08.q03" />
+
+Change both temperatures, and try to make the sum negative:
+
+<Lab id="ent-gap" />
 
 **Be careful with “entropy always grows”.** This is true for a system together with its surroundings. One body alone can lose entropy, if it gives off heat.
 
@@ -62,6 +75,10 @@ Put s on the horizontal axis and T on the vertical axis. For a reversible proces
 - boiling at constant pressure: a level line, because T is constant
 
 The Carnot cycle is a simple rectangle. Its area is the net work.
+
+Drag its corners:
+
+<Lab id="ent-carnot" />
 
 <Ask id="E04-08.q05" />
 

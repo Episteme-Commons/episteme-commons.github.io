@@ -1,11 +1,12 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Explain why machines with blades look as they do.
   - Compare machines fairly with the small-stage efficiency.
   - Use ideal processes for sound, air and measurement.
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -17,6 +18,10 @@ Fast processes leave no time for heat. Large ones have too little surface for it
 <Ask id="E04-09.q56" />
 
 **Air that rises** expands and cools by g/c<sub>p</sub> = 9.8 K per kilometre. If the real air above is colder than this, a warm bubble goes on rising: the air is unstable, and clouds and storms grow. If it is warmer, smoke stays near the ground. This matters for the chimney of every power station.
+
+Lift a bubble of air:
+
+<Lab id="isen-sky" />
 
 ### A fair comparison
 
@@ -50,6 +55,10 @@ The values are typical.
 ### Limits on the map
 
 Each turbo compressor has a map of pressure against flow. At the left, it ends at **surge**: the flow breaks away and swings back. At the right, it ends at **choking**: the gas reaches the speed of sound in the blades. Engineers keep a distance of 10 to 20% to the surge line. When the plant starts, valves blow off air to stay away from it.
+
+Close the valve slowly:
+
+<Lab id="isen-surge" />
 
 ### Interview questions
 

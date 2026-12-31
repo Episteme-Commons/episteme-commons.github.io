@@ -11722,7 +11722,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 295,
+      "estimated_minutes": 550,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "secondlaw.heat-engine",
@@ -11917,7 +11917,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 305,
+      "estimated_minutes": 565,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "entropy.entropy",
@@ -12100,7 +12100,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 550,
+      "estimated_minutes": 825,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "isentropic.process",
@@ -12288,7 +12288,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 275,
+      "estimated_minutes": 520,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "exergy.exergy",
