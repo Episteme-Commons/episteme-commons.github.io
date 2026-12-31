@@ -1,11 +1,12 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Judge fluids, temperatures and pressures of steam plants.
   - Explain where a plant really loses its ability to do work.
   - Describe what happens after a reactor is shut down.
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -25,6 +26,10 @@ So better plants need hotter steam, warmer feedwater, or a gas turbine that uses
 At 600 °C, steel under stress stretches slowly. This is **creep**. Tubes are designed for 100 000 to 200 000 hours. Each 10 to 20 K more halves the life. So the step from 540 to 600 °C took decades of new steels.
 
 Thick walls bring another problem: when the plant starts, the inside gets hot first. The wall wants to stretch unevenly and cracks after many starts. Plants that follow wind and sun start often.
+
+Choose the steam temperature and the wall:
+
+<Lab id="ran-creep" />
 
 ### Nuclear steam
 
@@ -46,6 +51,10 @@ P/P₀ ≈ 0.066·t<sup>−0.2</sup>
 
 This holds after a long time of operation. After 1 hour, it gives 1.3%. For 3000 MW of heat, this is 39 MW. It must be removed for months. Modern designs do this without pumps: warm water rises, cold water falls, and tanks stand high above the reactor.
 
+Follow the heat after a shutdown:
+
+<Lab id="ran-decay" />
+
 ### Interview questions
 
 Answer aloud first. Then read on.
@@ -55,3 +64,7 @@ Answer aloud first. Then read on.
 3. **Raise the boiler pressure at the same steam temperature. What happens to the efficiency?** It rises first, since boiling gets hotter. But less heat is needed for boiling, the outlet gets wet, and the pump work grows. At very high pressure, the gain vanishes. So pressure and temperature must grow together.
 4. **What is the deaerator for?** Oxygen in the water makes the boiler rust. Boiling water holds almost no gas. So steam boils it in an open heater, and the gases leave. It also stores water for the pump.
 5. **The power must fall quickly in a grid with much solar power. What is hard for a steam plant?** Thick parts must not cool too fast. The fire needs a minimum load. Below about 30 to 40%, the efficiency falls strongly. Sliding pressure helps.
+
+Compare the two ways to run at half power:
+
+<Lab id="ran-load" />

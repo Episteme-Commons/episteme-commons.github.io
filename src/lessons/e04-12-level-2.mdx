@@ -1,11 +1,12 @@
 ---
-minutes: 85
+minutes: 95
 goals:
   - Follow the Otto, Diesel and Brayton cycles in the p–v and the T–s diagram.
   - Find all temperatures, the heat and the work of an ideal cycle.
   - Use the mean effective pressure and the work ratio.
   - Compare cycles on fair terms.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -69,6 +70,10 @@ The last fraction is always larger than 1. So for the **same r**, Diesel is wors
 
 **A fair comparison** asks what limits the engine. For the same peak pressure, Diesel wins.
 
+Race both engines against the same limit:
+
+<Lab id="eng-peak" />
+
 ### Brayton: a flow through machines
 
 <Diagram draw="gas" args={{kind:'brayton',rp:'8',t:'4'}} />
@@ -79,6 +84,10 @@ Gas flows through each machine, so use **c<sub>p</sub>** for work and heat.
 - Turbine: w<sub>T</sub> = c<sub>p</sub>(T₃ − T₄)
 
 **Real machines** need the isentropic efficiency. The compressor needs more: divide the ideal rise by η<sub>C</sub>. The turbine gives less: multiply the ideal fall by η<sub>T</sub>.
+
+Make both machines worse:
+
+<Lab id="eng-loss" />
 
 <Ask id="E04-12.q32" />
 

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -18,6 +19,10 @@ In the ideal cycle, pump and turbine are isentropic.
 <Ask id="E04-11.q01" />
 
 **Why condense the steam at all?** The second law demands a cold side. And there is a practical reason. A liquid has a tiny volume, so the pump needs only about 1% of the turbine work. Pressing steam back to the high pressure would eat up most of the work.
+
+Try to press the steam back before it is water:
+
+<Lab id="ran-pump" />
 
 <Ask id="E04-11.q02" />
 
@@ -47,6 +52,10 @@ Here the steam always enters the turbine at 500 °C. Raise the pressure and watc
 
 <Explore id="E04-11" />
 
+Now you may change everything:
+
+<Lab id="ran-build" />
+
 <Ask id="E04-11.q05" />
 
 The efficiency grows, but the steam at the outlet gets wetter. Below a quality of about 0.9, drops damage the blades. **Reheating** solves this: the steam leaves the first turbine, goes back to the boiler and then enters a second turbine.
@@ -54,6 +63,10 @@ The efficiency grows, but the steam at the outlet gets wetter. Below a quality o
 **Feedwater heating** takes some steam from the turbine to warm the water before the boiler. The turbine gives a little less, but the fire no longer has to heat cold water. So the average temperature of the heat input rises.
 
 **Combined cycle:** a gas turbine works on top, at more than 1400 °C, and its hot exhaust makes the steam. Such stations exceed 60%.
+
+Put both machines together:
+
+<Lab id="ran-combi" />
 
 ### Worked engineering example
 

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -9,6 +10,10 @@ Air is a mixture. Molecules of an ideal gas do not notice each other. So each ga
 <Math tex={String.raw`p=p_1+p_2+\dots\qquad p_i=y_i\,p`} display={true}/>
 
 Here y_i is the share of the **molecules**, not of the mass. This is Dalton's law. For the whole mixture, use the average molar mass and R = 8.314/M.
+
+Fill the room with two gases:
+
+<Lab id="wet-share" />
 
 <Ask id="E04-14.q01" />
 
@@ -31,6 +36,10 @@ The 0.622 is the ratio of the molar masses, 18/29.
 
 **Do not mix them up.** The limit p_g grows fast with temperature: 0.61 kPa at 0 °C, 2.3 kPa at 20 °C, 7.4 kPa at 40 °C. So if you heat a room, ω stays the same, but φ falls. This is why heated rooms are dry in winter.
 
+Try it with a cold day:
+
+<Lab id="wet-room" />
+
 <Ask id="E04-14.q04" />
 
 ### What is the dew point?
@@ -42,6 +51,10 @@ The **psychrometric chart** shows all this in one picture: temperature on the ho
 <Explore id="E04-14" />
 
 <Ask id="E04-14.q05" />
+
+Now move the air yourself:
+
+<Lab id="wet-chart" />
 
 **How do you measure humidity?** Put a wet cloth around a thermometer and let air blow over it. Evaporating water takes heat from the cloth. The drier the air, the lower this **wet-bulb temperature**. If both thermometers show the same, the air is full.
 

@@ -1,11 +1,12 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Explain where real engines lose against the ideal cycle.
   - Judge gas turbines with hot blades, warm air and other gases.
   - Compare all cycles by mean temperatures.
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -33,13 +34,25 @@ For a line of constant pressure or volume, T<sub>m</sub> = (T₃ − T₂)/ln(T�
 
 These are typical values for a petrol engine near its best point. At part load, the **throttle** costs even more.
 
+Close the throttle:
+
+<Lab id="eng-thr" />
+
 **Knocking.** The flame needs a few milliseconds. It presses and heats the gas in front of it. If this rest lights by itself, a pressure wave hits the piston. Three things help: fuel with a high octane number, cooler air, later ignition.
 
 In a **diesel** engine, it is the opposite: the fuel should light fast. This is the cetane number. If it waits too long, much fuel burns at once, and the engine knocks too.
 
+Let both race:
+
+<Lab id="eng-knock" />
+
 ### Hot blades
 
 The turbine inlet limits everything. In 1940, it had about 1050 K. Today it is above 1900 K, hotter than the melting point of the blades. This works with air inside the blade, a film of cool air outside, a ceramic layer, and blades made of one single crystal.
+
+Cool the blade:
+
+<Lab id="eng-blade" />
 
 ### Small stages, large machines
 

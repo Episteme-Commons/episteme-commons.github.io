@@ -1,11 +1,12 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Explain how very low temperatures are made.
   - Choose refrigerants by pressure, safety and climate.
   - See the price of temperature differences in heat exchangers.
   - Answer open questions aloud, as in a BARC or PhD interview.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -17,6 +18,10 @@ The refrigerant must be colder than the room and hotter than the outside air. Wi
 COP = 247/(40 + 16) = 4.4 in place of 6.4.
 
 No compressor can bring this back. Larger surfaces and faster air reduce the difference, but they cost money and fan power. The best size is where one more euro of surface saves just one euro of power.
+
+Search for the best size:
+
+<Lab id="ref-gap" />
 
 <Ask id="E04-13.q59" />
 
@@ -32,6 +37,10 @@ The work for one joule of cooling grows fast:
 | 4.2 K, liquid helium | 70 J |
 
 **A cascade** uses several refrigerants. Each one gives its heat to the evaporator of the next. So each works in a range of good pressures.
+
+Go down step by step:
+
+<Lab id="ref-deep" />
 
 **The Linde process** uses throttling itself. Gas is compressed, cooled by the gas that comes back, and expands through a valve. It gets a bit colder each time, until a part becomes liquid.
 
@@ -52,6 +61,10 @@ There is no perfect one. Ask in this order:
 5. **Heat of evaporation, density, oil, price.**
 
 Today, old natural fluids return: propane, isobutane, ammonia, CO₂.
+
+Compare six fluids:
+
+<Lab id="ref-fluid" />
 
 ### Interview questions
 

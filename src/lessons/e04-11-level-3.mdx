@@ -1,11 +1,12 @@
 ---
-minutes: 90
+minutes: 100
 goals:
   - Calculate reheat and feedwater heating with losses.
   - Find the share of steam for a heater from a balance.
   - Analyse nuclear, supercritical and combined plants.
   - Explain what warm cooling water, air leaks and throttling do.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -27,6 +28,10 @@ The steam leaves the first turbine before it gets wet, goes back to the boiler a
 4. x₆ = 0.95 in place of 0.81.
 
 The efficiency grows a little. The dry outlet is the main gain.
+
+Search for the best pressure:
+
+<Lab id="ran-reheat" />
 
 <Ask id="E04-11.q46" />
 
@@ -52,6 +57,10 @@ Cold water in the boiler pulls the mean temperature down. So take some steam fro
 
 The turbine gives 8% less work per kilogram. But the boiler needs 14% less heat.
 
+Move the place where the steam is taken out:
+
+<Lab id="ran-feed" />
+
 ### Saturated steam from a reactor
 
 Pressurised and boiling water reactors make steam of about 6 to 7 MPa, almost without superheat.
@@ -59,6 +68,10 @@ Pressurised and boiling water reactors make steam of about 6 to 7 MPa, almost wi
 <Diagram draw="steam" args={{lo:'46',hi:'276'}} />
 
 An ideal expansion would end at x = 0.70. This would destroy the blades. So the steam goes through a **moisture separator** and a reheater between the turbines.
+
+Place the separator:
+
+<Lab id="ran-nuc" />
 
 ### Above the critical point
 
@@ -71,6 +84,10 @@ Draw gas and water temperatures over the heat. The gas line falls evenly. The wa
 m<sub>steam</sub>·(h<sub>out</sub> − h<sub>boiling water</sub>) = m<sub>gas</sub>·c<sub>p</sub>·(T<sub>in</sub> − T<sub>pinch</sub>)
 
 Two or three pressures bring both lines closer together.
+
+Change the pressure and the gap:
+
+<Lab id="ran-pinch" />
 
 ### Exam traps
 

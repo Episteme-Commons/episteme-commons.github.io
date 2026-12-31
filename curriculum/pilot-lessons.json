@@ -12470,7 +12470,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 325,
+      "estimated_minutes": 605,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "steam.rankine",
@@ -12657,7 +12657,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 585,
+      "estimated_minutes": 875,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "gascycle.air-standard",
@@ -12851,7 +12851,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 305,
+      "estimated_minutes": 575,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "refrigeration.vapour-compression",
@@ -13033,7 +13033,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 260,
+      "estimated_minutes": 480,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "moistair.partial-pressure",

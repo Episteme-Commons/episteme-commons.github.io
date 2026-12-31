@@ -48,6 +48,10 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E04-08 entropy | 12 | 97 |
 | E04-09 Isentropic processes and efficiency | 13 | 104 |
 | E04-10 Exergy | 13 | 93 |
+| E04-11 Steam power cycles | 13 | 97 |
+| E04-12 Engines and gas turbines | 12 | 105 |
+| E04-13 Refrigeration and heat pumps | 12 | 100 |
+| E04-14 Gas mixtures and moist air | 13 | 97 |
 
 ## Checks
 
@@ -58,4 +62,4 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 ## Limits
 
 - No expert has reviewed the figures or the questions.
-- The other 113 topics do not have live figures yet.
+- The other 109 topics do not have live figures yet.
