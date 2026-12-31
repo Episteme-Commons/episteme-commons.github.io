@@ -1,9 +1,10 @@
 ---
-minutes: 65
+minutes: 80
 goals:
   - Find the forces in a bolted joint with preload.
   - Compare the ways to fail of rivets and welds.
   - Calculate clutches, band brakes and brake heat.
+  - Find the power of flat belts and V-belts.
 ---
 import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
@@ -77,4 +78,30 @@ A brake turns ½·m·v² into heat. Twice the speed means four times the heat.
 Stop a car:
 
 <Lab id="bolt-stop" />
+
+### Belts: the same law, used to drive
+
+A band brake holds a drum. A **belt** turns one. The tight side pulls with T₁, the slack side with T₂.
+
+<Math tex={String.raw`\frac{T_1}{T_2}=e^{\mu\theta}\qquad P=(T_1-T_2)\,v`} display={true}/>
+
+The first formula holds at the point of slipping. **Where does it come from?** On a small angle dθ, the belt presses on the pulley with T·dθ. Friction can add μ·T·dθ to the pull. So dT/T = μ·dθ, and the sum gives the e-function.
+
+**The angle of contact** is smaller on the small pulley, so it slips first. For an open belt with the diameters D and d and the distance C:
+
+<Math tex={String.raw`\theta=180^\circ-2\arcsin\frac{D-d}{2C}`} display={true}/>
+
+A crossed belt has a plus sign and (D + d), on both pulleys. It turns the other shaft backwards and wears faster.
+
+**Example 3.** D = 400, d = 160, C = 800 mm, μ = 0.3, T₁ = 1200 N, v = 15 m/s.
+
+1. arcsin(240/1600) = 8.63°. So θ = 162.7° = 2.84 rad.
+2. T₁/T₂ = e<sup>0.852</sup> = 2.34, so T₂ = 512 N.
+3. P = 688 × 15 = **10.3 kW**.
+
+<Lab id="belt-wrap" />
+
+**V-belts** sit in a groove with the angle 2β. The wedge presses its sides with 1/sin β times the force. So use μ/sin β in place of μ. For a groove of 38°, this is about three times as much. The same pull needs far less tension, and so the bearings carry less.
+
+<Lab id="belt-grip" />
 

@@ -1,9 +1,10 @@
 ---
-minutes: 100
+minutes: 115
 goals:
   - Use velocity triangles with blade angles.
   - Find operating points, NPSH and scaled machines.
   - Work with specific speed and stages.
+  - Find the highest speed of a piston pump, and say what an air vessel does.
 ---
 import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
@@ -90,6 +91,33 @@ Too low a pressure means cavitation. This limits the height h.
 Widen the tube:
 
 <Lab id="rot-tube" />
+
+### Piston pumps: when the column tears
+
+The piston moves nearly like x = r(1 − cos θ). So it has its largest acceleration, ω²r, at the ends of the stroke. The water in the pipe must follow. The pipe is narrower, so the water there accelerates A/a times as much. To push a column of the length l, you need the **acceleration head**:
+
+<Math tex={String.raw`h_a=\frac lg\cdot\frac Aa\,\omega^2r\cos\theta`} display={true}/>
+
+At the start of the suction stroke, it adds to the suction height. If the head left in the cylinder falls below about 2.5 m of water, the water boils, and the column **separates** from the piston. Then it strikes back.
+
+**Example 4.** A/a = 4, l = 5 m, r = 0.15 m, 40 rpm, suction height 3 m. The air gives 10.3 m.
+
+1. ω = 4.19 rad/s, and ω²r = 2.63 m/s².
+2. h<sub>a</sub> = 5/9.81 × 4 × 2.63 = 5.4 m.
+3. Left: 10.3 − 3 − 5.4 = **1.9 m**. This is below 2.5 m, so the column tears.
+4. Allowed: h<sub>a</sub> = 4.8 m. h<sub>a</sub> goes with n², so n = 40 × √(4.8/5.37) = **37.8 rpm**.
+
+<Lab id="ram-suck" />
+
+**Indicator diagram.** Plot the head in the cylinder over the stroke. Its area is the work of one turn. The acceleration head tilts the lines: it takes at the start and gives back at the end. So it does **not** change the area. Pipe friction does. It grows with v², so it bulges the line by a parabola, and it adds two thirds of its largest value.
+
+**Air vessels.** Put a closed vessel with an air cushion close to the cylinder. The air takes up the beats, and behind the vessel the water flows evenly. Then the acceleration head almost vanishes, the pump may run faster, and friction costs less:
+
+- before: friction power goes with the mean of v³ of a sine
+- after: it goes with the cube of the mean speed
+- saved: **84.8%** for a single acting pump, **39.2%** for a double acting one
+
+<Lab id="ram-vessel" />
 
 ### Exam traps
 

@@ -1,10 +1,12 @@
 ---
-minutes: 65
+minutes: 80
 goals:
   - Solve limit and coefficient questions of the GATE kind with series.
   - Find the best step between cut error and rounding error.
   - Raise the order of a formula with one more value.
+  - Use half-range series, and say what happens at a jump.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -64,6 +66,22 @@ Errors for h, h/2: E₁ and E₂. Then
 <Math tex={String.raw`p=\frac{\ln(E_1/E_2)}{\ln 2}`} display={true}/>
 
 In Example 3: 0.02688/0.00668 = 4.02, so p = 2.01. As it should be.
+
+### Fourier series: half ranges and jumps
+
+Often, f is given only from 0 to L, such as the temperature of a rod. You may choose the other half. Continue it **odd** for a sine series or **even** for a cosine series:
+
+<Math tex={String.raw`b_n=\frac2L\int_0^L f\sin\frac{n\pi x}L\,dx\qquad a_n=\frac2L\int_0^L f\cos\frac{n\pi x}L\,dx`} display={true}/>
+
+<Lab id="sine-half" />
+
+**What does the series give at a jump?** The **middle** of the two values. This is the rule of Dirichlet. Close to the jump, every finite sum overshoots by about 9% of the jump (**Gibbs**).
+
+**How fast do the terms shrink?** With a jump: like 1/n. With a corner only: like 1/n². So expect many terms for a switch, and few for a triangle.
+
+**Sums as a gift.** The square wave is 4/π·(sin x + sin 3x/3 + sin 5x/5 + …). Put x = π/2: 1 = 4/π·(1 − 1/3 + 1/5 − …). So this sum is **π/4**.
+
+**Energy.** The mean of f² equals a₀²/4 + ½·Σ(a<sub>n</sub>² + b<sub>n</sub>²) (**Parseval**). For the square wave: 1 = ½·(16/π²)·(1 + 1/9 + 1/25 + …). The first wave alone holds 8/π² = 81% of the energy.
 
 ### Functions of a complex number
 

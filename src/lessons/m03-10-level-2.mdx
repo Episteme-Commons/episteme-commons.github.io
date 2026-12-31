@@ -1,10 +1,12 @@
 ---
-minutes: 55
+minutes: 73
 goals:
   - Expand a function around any point and combine known series.
   - Give a strict bound for the error.
   - Find first and second derivatives from a table and state the order.
+  - Find the Fourier coefficients of simple functions.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -54,6 +56,29 @@ If the signs change in turn and the terms fall, it is even easier: the error is 
 
 Outside this range, more terms make it **worse**.
 
+### Waves in place of powers: Fourier series
+
+A Taylor series fits one point. A **Fourier series** fits a full period. It builds a repeating function from sines and cosines. For the period 2π:
+
+<Math tex={String.raw`f(x)=\frac{a_0}2+\sum_{n=1}^\infty\left(a_n\cos nx+b_n\sin nx\right)`} display={true}/>
+
+<Lab id="sine-add" />
+
+**How do you find one coefficient?** Multiply f by that wave, and add up over a period. All other waves cancel:
+
+<Math tex={String.raw`a_n=\frac1\pi\int_{-\pi}^{\pi}f\cos nx\,dx\qquad b_n=\frac1\pi\int_{-\pi}^{\pi}f\sin nx\,dx`} display={true}/>
+
+<Lab id="sine-sift" />
+
+a₀/2 is the mean value. Look at the symmetry first. It saves half of the work:
+
+- **odd** function, f(−x) = −f(x): only sines
+- **even** function, f(−x) = f(x): only cosines and the mean value
+
+**Example 3.** f = −1 for −π < x < 0 and +1 for 0 < x < π. It is odd. b<sub>n</sub> = (2/π) times the integral of sin nx from 0 to π = (2/π)(1 − cos nπ)/n. This is **4/(πn)** for odd n and zero for even n.
+
+For another period 2L, write nπx/L in place of nx, and 1/L in place of 1/π.
+
 ### Derivatives from a table
 
 Write the expansion for one step to the right and one to the left:
@@ -70,7 +95,7 @@ Both have an error of the **order h²**.
 
 <Ask id="M03-10.q33" />
 
-**Example 3.** A car is at 0, 12 and 28 m at t = 0, 1 and 2 s. At t = 1 s: speed = (28 − 0)/2 = **14 m/s**, acceleration = (0 − 24 + 28)/1 = **4 m/s²**.
+**Example 4.** A car is at 0, 12 and 28 m at t = 0, 1 and 2 s. At t = 1 s: speed = (28 − 0)/2 = **14 m/s**, acceleration = (0 − 24 + 28)/1 = **4 m/s²**.
 
 ### Worked example: a root without a calculator
 

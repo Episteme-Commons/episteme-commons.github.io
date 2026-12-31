@@ -365,6 +365,15 @@ f=L['eng-step'].facts({n:1,x:1});near(f.eta,1-300/1200*10**(2/7),.001);near(L['e
   const c=F('cube-cut',{t:45,p:0});near(c.s,40,1e-9);near(c.tau,60,1e-9);
   const r=F('cube-roots',{z:-20,t:30,v:0}).r;near(r[0],50+Math.sqrt(1800),1e-6);near(r[2],-20,1e-6);near(F('cube-hooke',{x:10,y:0,z:3}).e[2],0,1e-9);
  }
+ { // Piston pumps, gear teeth, belts, ageing, double integrals, Fourier series
+  const F=(id,st)=>labs[id].facts(st);
+  near(F('ram-suck',{z:30,n:40,a:0}).ha,5.37,.01);near(F('ram-suck',{z:30,n:40,a:0}).low,1.93,.01);near(F('ram-vessel',{k:1,p:20}).save,1-3/(2*Math.PI**2),1e-9);near(F('ram-vessel',{k:2,p:20}).save,1-6/Math.PI**2,1e-9);
+  near(F('tooth-foot',{m:4,z:20,b:40}).s,3000/(160*.3406),.05);near(F('tooth-helix',{b:25,z:14}).zv,18.8,.02);near(F('tooth-helix',{b:25,z:14}).d,61.8,.02);
+  near(F('belt-wrap',{D:400,d:160,c:800}).th,162.75,.01);near(F('belt-fast',{v:20,m:6}).best,19.25,.01);near(F('belt-grip',{t:180,u:30,g:0}).r,Math.exp(.3*Math.PI),1e-9);
+  near(F('age-fibre',{V:50,k:1}).a,37.75,1e-9);near(F('age-fibre',{V:50,k:1}).c,6.675,.001);
+  near(F('twice-slice',{x:40,p:100}).V,40/3,1e-9);near(F('twice-slice',{x:20,p:100}).A,3.5,1e-9);near(F('twice-patch',{r:10,h:10,a:90}).A,.75*Math.PI,1e-9);
+  near(F('sine-sift',{k:1,m:3}).b,4/3/Math.PI,1e-9);near(F('sine-add',{k:1,N:1}).miss,1-8/Math.PI**2,1e-9);near(F('sine-half',{k:1,N:5}).end,0,1e-9);
+ }
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));
