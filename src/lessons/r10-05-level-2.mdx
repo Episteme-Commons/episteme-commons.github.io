@@ -1,0 +1,64 @@
+---
+minutes: 55
+goals:
+  - Integrate with the trapezoidal and the Simpson rule.
+  - Do steps of Euler, Heun and RK4.
+  - Find the largest stable step.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Two rules for areas
+
+Heights y₀ … yₙ with the distance h.
+
+**Trapezoidal rule:** weights ½, 1, 1, …, 1, ½, times h.
+
+**Simpson's rule** (n must be even): weights 1, 4, 2, 4, …, 2, 4, 1, times h/3.
+
+<Math tex={String.raw`E_{trap}\approx-\frac{(b-a)\,h^2}{12}\,f''\qquad E_{Simpson}\approx-\frac{(b-a)\,h^4}{180}\,f''''`} display={true}/>
+
+Trapezoidal rule: exact for straight lines. Simpson: exact up to the **third** degree.
+
+<Ask id="R10-05.q31" />
+
+**Example 1.** ∫ x³ dx from 0 to 2 with h = 1. Trapezoidal: 0/2 + 1 + 8/2 = **5**. Simpson: (0 + 4 + 8)/3 = **4**. Exact: 4.
+
+<Diagram draw="strips" args={{f:'x*x*x/2',a:'0',b:'2',n:'2',how:'trap',xmax:'2',ymax:'4.5'}} caption="The curve bends up, so the straight tops lie above it: the sum is too large." />
+
+**Trick.** From two trapezoidal values with h and h/2: (4 · fine − coarse)/3. This gives Simpson's value for free.
+
+### Steps in time
+
+y′ = f(t, y) with the start value y₀.
+
+- **Euler:** y + h·f(t, y). Order 1.
+- **Heun:** go with Euler to the end, look at the slope there, and take the mean of both slopes. Order 2.
+- **RK4:** four slopes, order 4:
+
+<Math tex={String.raw`y_{new}=y+\frac{h}{6}(k_1+2k_2+2k_3+k_4)`} display={true}/>
+
+k₁ at the start, k₂ and k₃ in the middle, k₄ at the end.
+
+<Ask id="R10-05.q32" />
+
+**Example 2.** y′ = −2y, y(0) = 1, h = 0.2. Euler: 1 − 0.4 = **0.6**. Heun: slopes −2 and −1.2, mean −1.6: 1 − 0.32 = **0.68**. Exact: e^(−0.4) = 0.6703.
+
+**A second derivative** becomes two equations. x″ = −4x: x′ = v and v′ = −4x. Step both with the old values.
+
+### Stability
+
+Test equation: y′ = −k·y. Each step multiplies y by a factor:
+
+| Method | Factor (z = k·h) | Stable for |
+|---|---|---|
+| Euler | 1 − z | z < 2 |
+| Backward Euler | 1/(1 + z) | all z > 0 |
+| RK4 | 1 − z + z²/2 − z³/6 + z⁴/24 | z < 2.79 |
+
+<Diagram draw="march" args={{g:'0-y',h:'1.6',n:'5',y0:'10',ymin:'-8',ymax:'10',e:'10*exp(0-x)',show:'1'}} caption="z = 1.6: stable, but useless. The real curve never swings." />
+
+<Ask id="R10-05.q33" />
+
+**Backward Euler** uses the slope at the end: y_new = y + h·f(t + h, y_new). You must solve for y_new. The gain: it does not explode.

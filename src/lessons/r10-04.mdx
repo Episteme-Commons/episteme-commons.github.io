@@ -1,0 +1,55 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Where is it zero?
+
+Many questions end like this: find x so that f(x) = 0. What diameter just holds the load? At what time is the tank empty? A formula for x often does not exist. So we **search**.
+
+<Ask id="R10-04.q01" />
+
+This gives the first method. Test the middle, and keep the half where the sign changes. Then do it again. It is called **bisection**.
+
+<Ask id="R10-04.q02" />
+
+Ten steps make the range about 1000 times smaller. It is slow, but it never fails, as long as the curve is smooth and changes its sign.
+
+### Use the slope
+
+If you also know the slope, you can do better. Draw the tangent, and follow it down to the axis. This is **Newton's method**.
+
+<Math tex={String.raw`x_{new}=x-\frac{f(x)}{f'(x)}`} display={true}/>
+
+<Ask id="R10-04.q03" />
+
+<Explore id="R10-04" />
+
+Close to the root, the number of right digits doubles in each step. But a flat tangent throws you far away.
+
+### Many unknowns at once
+
+A frame, a network of pipes or a grid of temperatures gives many equations with many unknowns.
+
+<Ask id="R10-04.q04" />
+
+**Elimination** does this in order: take a multiple of one equation away from the others, until one unknown stands alone. Then go back up. The work grows with the third power of the number of unknowns.
+
+For very large systems we go in **rounds**: guess, solve each equation for its own unknown, and use the new values at once.
+
+<Ask id="R10-04.q05" />
+
+<Diagram draw="zigzag" args={{m:'4 1 9 / 1 3 5',max:'5',n:'3',x0:'0',y0:'4',show:'1'}} caption="Go to line 1, then to line 2, and so on. The path ends where the lines cross." />
+
+### Worked engineering example
+
+A ball valve lets the flow Q = 10 L/s through a pipe. The pressure loss is p = 2·Q² + 0.5·Q (in kPa, with Q in L/s). The pump gives only 180 kPa. How large is the flow now?
+
+1. **As a root:** f(Q) = 2Q² + 0.5Q − 180 = 0.
+2. **Range:** f(9) = −13.5 and f(10) = +25. So the root lies between 9 and 10.
+3. **Halve once:** f(9.5) = 5.25. Keep 9 to 9.5.
+4. **Newton from 9.5:** slope = 4 × 9.5 + 0.5 = 38.5. New: 9.5 − 5.25/38.5 = **9.364**.
+5. **Once more:** f(9.364) = 0.05, slope 37.96. New: **9.3626 L/s**.
+6. **Check:** 2 × 87.66 + 4.68 = 180.0. Right!
+
+For more, read [Newton's method](https://openstax.org/books/calculus-volume-1/pages/4-9-newtons-method) in OpenStax Calculus.

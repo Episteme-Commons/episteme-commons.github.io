@@ -1,0 +1,63 @@
+---
+minutes: 65
+goals:
+  - Solve exam questions on Newton, LU and rounds.
+  - See when a method gets slow or fails.
+  - Say how many digits a system leaves you.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What the exam asks
+
+1. **One or two steps** of Newton, bisection or secant. Watch the start value and radians.
+2. **The error after n steps.** Read carefully: the width of the range, or the distance of the middle?
+3. **LU:** one missing number of L or U.
+4. **Does it converge?** Look at the slope of g, or at the diagonal.
+
+<Ask id="R10-04.q46" />
+
+**Example 1.** x·e^x = 1, start 0.5. f = 0.5·1.6487 − 1 = −0.1756. f′ = (1 + x)·e^x = 2.4731. New x = 0.5 + 0.0710 = **0.5710**. True: 0.5671.
+
+<Ask id="R10-04.q47" />
+
+### Where Newton gets slow or lost
+
+- **Double root,** as (x − 2)²: the error is only halved in each step. Use a double step, or look for the root of f′.
+- **Flat place** near the start: you are thrown far away.
+- **A cycle:** x³ − 2x + 2 from 0 jumps 0, 1, 0, 1 …
+
+<Diagram draw="roots" args={{f:'x*x*x-2*x+2',x0:'0',n:'3',xmin:'-2.5',xmax:'2',ymin:'-6',ymax:'6',show:'1'}} caption="From 0 to 1 and back again, for ever. The root lies at −1.77." />
+
+**The order of the common methods:** bisection 1 (factor 1/2), rounds x = g(x) 1 (factor |g′|), secant 1.62, Newton 2.
+
+### Two unknowns
+
+Newton also works for systems. The slope becomes a matrix, the **Jacobian** J:
+
+<Math tex={String.raw`J\,\Delta x=-f(x)`} display={true}/>
+
+So each Newton step solves a linear system. This is what a nonlinear finite element program does all day.
+
+**Example 2.** x² + y² = 5 and x·y = 2, start (2, 0.5). f = (−0.75, −1). J has the rows (4, 1) and (0.5, 2). Solve: 4a + b = 0.75, 0.5a + 2b = 1. a = 0.0667, b = 0.4833. New point: **(2.067, 0.983)**. True: (2, 1).
+
+### LU
+
+A = L·U: L holds the factors of the elimination, U is what is left. Then for each right side: go down with L, go up with U.
+
+**Example 3.** Rows (2, 4) and (6, 15). Factor 3. U has the rows (2, 4) and (0, 3). L has the rows (1, 0) and (3, 1). The determinant is 2 × 3 = **6**.
+
+The split costs n³/3, but each new right side only n². So never calculate the inverse only to solve a system.
+
+### How fast are the rounds?
+
+For two equations, with the matrix rows (a, b) and (c, d), one round of Gauss-Seidel multiplies the error by
+
+<Math tex={String.raw`\rho=\left|\frac{b\,c}{a\,d}\right|`} display={true}/>
+
+Jacobi has √ρ per round. If ρ is above 1, swap the rows.
+
+### The condition number
+
+It says how much a relative error in the data can grow in the answer. Rule: κ = 10ᵏ costs k digits. Pivoting does not lower it. Two nearly parallel lines have a large κ, and no program can cure this. Only better data or another question can.

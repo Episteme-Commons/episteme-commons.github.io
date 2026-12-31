@@ -1,0 +1,60 @@
+---
+minutes: 65
+goals:
+  - Test the stability of a scheme with one wave.
+  - Solve small plates by symmetry.
+  - Choose differences for a flow.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Stability with one wave
+
+Put the shortest wave of the grid into the scheme: +1, −1, +1, −1 … For the explicit heat step:
+
+u + r·(−u − 2u − u) = (1 − 4r)·u
+
+The factor must lie between −1 and 1. So 4r ≤ 2, and **r ≤ 1/2**. This is the idea of von Neumann. For each other wave, the factor is 1 − 4r·sin²(k·Δx/2), and this is less critical.
+
+<Diagram draw="rod" args={{v:'0 / 50 / -50 / 50 / -50 / 0',r:'0.6',n:'2',ymin:'-110',ymax:'110',ask:'2',show:'1'}} caption="r = 0.6: the zigzag wave turns over in each step and grows." />
+
+<Ask id="R10-06.q43" />
+
+**In a plate:** the factor is 1 − 8r, so r ≤ 1/4.
+
+### Implicit steps
+
+Use the neighbours at the **new** time. For the rod with one inner node, r = 1, ends 90 and 0, old value 0: T = 0 + 1 × (90 − 2T + 0), so T = 30. At rest it would be 45. No jump over the goal, for each r.
+
+The factor of the zigzag wave is 1/(1 + 4r): always between 0 and 1.
+
+**Crank-Nicolson** takes the mean of old and new. Order 2 in time, stable for each step. But for a large r, its factor (1 − 2r)/(1 + 2r) comes close to −1, and small waves stay for a long time.
+
+### Symmetry saves work
+
+**Example 1.** A square plate, 2 × 2 inner nodes, top edge 90 °C, the others 0. The upper two are equal (U), the lower two, too (L).
+
+- 4U = 90 + U + L + 0
+- 4L = L + U + 0 + 0, so U = 3L
+
+3 × 3L = 90 + L gives L = **11.25 °C** and U = **33.75 °C**. Check: put four such plates on top of each other, turned by 90° each. All edges are 90, so all nodes must be 90: 2U + 2L = 90. Right!
+
+<Ask id="R10-06.q44" />
+
+### When something flows
+
+u_t + c·u_x = 0 carries a shape to the right without a change.
+
+- Take the difference **against the flow** (upwind): (u_i − u_left)/Δx.
+- The **Courant number** C = c·Δt/Δx must not be above 1. In one step, the wave must not run further than one cell.
+
+<Math tex={String.raw`u_i^{new}=(1-C)\,u_i+C\,u_{i-1}`} display={true}/>
+
+At C = 1 it is exact. Below, a sharp front gets blunt: the first left-out term acts like extra diffusion, c·Δx·(1 − C)/2. This is called **numerical diffusion**.
+
+**Compare the limits:** diffusion Δt ~ Δx², flow Δt ~ Δx. On fine grids, diffusion rules.
+
+### Rounds on a fine grid
+
+Gauss-Seidel needs a number of rounds that grows with 1/h². Over-relaxation goes a bit too far on purpose, with a factor ω between 1 and 2, and needs only about 1/h rounds. **Multigrid** solves the smooth part of the error on a coarse grid, and needs about ten rounds for each size.

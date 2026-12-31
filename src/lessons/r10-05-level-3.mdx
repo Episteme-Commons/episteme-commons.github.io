@@ -1,0 +1,61 @@
+---
+minutes: 65
+goals:
+  - Solve exam questions on Simpson, Gauss and RK4.
+  - Compare methods by their work.
+  - Recognise a stiff problem.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What the exam asks
+
+1. Simpson or trapezoidal rule with 2 or 4 strips, and the error in percent.
+2. One step of Euler, Heun or RK4, often with y′ = x + y.
+3. The largest stable step.
+4. The number of strips for a given error.
+
+<Ask id="R10-05.q45" />
+
+**Example 1.** ∫ e^x dx from 0 to 1, Simpson with 2 strips: (1 + 4 × 1.64872 + 2.71828)/6 = **1.71886**. Exact: 1.71828. The error is 0.03%.
+
+**Example 2.** How many trapezoidal strips for ∫ sin x dx from 0 to π with an error below 10⁻⁴? The largest |f″| is 1: π·h²/12 < 10⁻⁴ gives h < 0.01954, so n > 160.7: **161** strips. (Safe: the largest f″ is not reached everywhere.)
+
+### Gauss points
+
+Why must the points lie at equal distances? If you may choose, two points are as good as Simpson's three:
+
+<Math tex={String.raw`\int_{-1}^{1}f\,dx\approx f\!\left(-\tfrac{1}{\sqrt3}\right)+f\!\left(\tfrac{1}{\sqrt3}\right)`} display={true}/>
+
+n Gauss points are exact up to the degree **2n − 1**. Finite element programs integrate each element in this way. For another range [a, b], use x = (a + b)/2 + t·(b − a)/2, and multiply by (b − a)/2.
+
+**Example 3.** ∫ x² dx from 0 to 2: x = 1 ± 0.57735, factor 1. 0.1786 + 2.4880 = **2.6667**. Exact.
+
+### RK4 by hand
+
+**Example 4.** y′ = x + y, y(0) = 1, h = 0.2.
+
+- k₁ = 0 + 1 = 1
+- k₂ = 0.1 + 1.1 = 1.2
+- k₃ = 0.1 + 1.12 = 1.22
+- k₄ = 0.2 + 1.244 = 1.444
+- y = 1 + 0.2/6 × (1 + 2.4 + 2.44 + 1.444) = **1.2428**
+
+Exact: 2·e^0.2 − 1.2 = 1.24281.
+
+<Ask id="R10-05.q46" />
+
+### Work
+
+RK4 needs 4 slopes per step, but its error falls by 16 if you halve the step. For a high precision it wins by far. For data with noise, or slopes with jumps, high orders do not help: they need a smooth curve.
+
+### Stiff problems
+
+y₁′ = −1000·y₁ and y₂′ = −y₂. The first part is over after 0.01 s, but its limit h < 0.002 s stays for ever. You need 5000 steps for 10 s, while the answer is a calm curve.
+
+- **Sign of it:** the program needs tiny steps, although nothing happens.
+- **Cure:** an implicit method (backward Euler, BDF).
+- **Ratio** of the largest to the smallest rate: the stiffness.
+
+**Swinging systems.** For y″ = −ω²y, Euler makes the amplitude grow by √(1 + (ω·h)²) in each step, for every step. It creates energy. Use leapfrog or RK4.

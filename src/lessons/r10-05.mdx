@@ -1,0 +1,58 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Add up strips
+
+A sensor gives you the speed each second. How far did the car go? The way is the area below the curve. Cut it into **strips** and add them.
+
+<Ask id="R10-05.q01" />
+
+With straight tops, this is the **trapezoidal rule**:
+
+<Math tex={String.raw`\int y\,dx\approx h\left(\tfrac{y_0}{2}+y_1+y_2+\dots+\tfrac{y_n}{2}\right)`} display={true}/>
+
+<Ask id="R10-05.q02" />
+
+Strips of half the width make the error four times smaller. **Simpson's rule** lays a parabola through three points at a time. Then the error gets 16 times smaller.
+
+### Walk through time
+
+Now a harder question. We do not know the curve. We only know **how fast it changes** at each moment. For example: hot water cools faster, the hotter it is.
+
+The simplest way is **Euler's method**: use the speed of now for a short step.
+
+<Math tex={String.raw`y_{new}=y+h\cdot(\text{speed now})`} display={true}/>
+
+<Ask id="R10-05.q03" />
+
+But the speed changes during the step.
+
+<Ask id="R10-05.q04" />
+
+Better methods look at the speed at some points inside the step. The one called **Runge-Kutta** uses four of them. It is the usual choice.
+
+### A step that is too long
+
+<Explore id="R10-05" />
+
+<Ask id="R10-05.q05" />
+
+So there are two questions about a step:
+
+- Is it **exact enough**? Halve it, and see what changes.
+- Is it **stable**? If not, the result explodes.
+
+### Worked engineering example
+
+A motor has 80 °C when it is switched off. The room has 20 °C. The motor loses 5% of the difference per minute. How warm is it after 10 minutes?
+
+1. **Speed at the start:** 0.05 × (80 − 20) = 3 K/min.
+2. **One step of 10 min:** 80 − 30 = 50 °C.
+3. **Two steps of 5 min:** 80 − 15 = 65 °C. New speed: 0.05 × 45 = 2.25 K/min. 65 − 11.25 = **53.75 °C**.
+4. **Exact:** 20 + 60·e^(−0.5) = **56.4 °C**.
+5. **Errors:** 6.4 K, then 2.6 K. The error of Euler's method gets about half as large with half the step, or even a bit better here.
+6. **Limit:** the step must stay below 2/0.05 = 40 min. Otherwise the result swings and grows.
+
+For more, read [numerical integration](https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration) in OpenStax Calculus.

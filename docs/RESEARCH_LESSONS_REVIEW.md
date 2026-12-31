@@ -28,3 +28,12 @@ The lessons M03-10 (Taylor expansions and numerical approximation), F00-05 (evid
 - The numbers of the 1991 clock error (24 binary digits, 100 hours, 0.34 s) are the widely published ones. They were recalculated here, but the official report was not read for this review.
 - All number questions are solved a second time by another method in `scripts/test_questions.py`.
 - No independent expert has reviewed these lessons.
+
+## Root finding, numerical integration, PDEs (R10-04 to R10-06)
+
+- Four levels each: 12 concepts, 16 relationships and 4 sources added to the atlas.
+- Figures in `src/lib/solve.mjs`: search for a root (tangent, secant, halving), two lines solved in rounds, steps in time on a field of slopes, a rod in nodes, and a grid point with its neighbours. Three of them take the answer on the figure (next point on the axis, value after one step, new temperature of a node).
+- `scripts/test_figures.mjs` compares these figures with exact answers and measures the order of the time stepping methods (1, 1, 2 and 4).
+- Sources: OpenStax Calculus Volume 1 §4.9 and Volume 2 §3.6, the Templates book on iterative methods, and the slides on the diffusion equation by Langtangen and Linge. They are links for further reading. Their full texts were not compared line by line with the lessons.
+- Material data (α of steel 12 mm²/s, speed of sound 5000 m/s) are rounded common values.
+- No independent expert has reviewed these lessons.

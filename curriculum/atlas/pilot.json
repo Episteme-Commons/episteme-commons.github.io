@@ -1889,6 +1889,38 @@
       "locator": "Tutorial: Examining Spatial (Grid) Convergence",
       "url": "https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html",
       "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "openstax-newton",
+      "author": "OpenStax",
+      "title": "Calculus Volume 1",
+      "locator": "§4.9 Newton’s Method",
+      "url": "https://openstax.org/books/calculus-volume-1/pages/4-9-newtons-method",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "netlib-templates",
+      "author": "R. Barrett et al.",
+      "title": "Templates for the Solution of Linear Systems: Building Blocks for Iterative Methods",
+      "locator": "Jacobi and Gauss-Seidel methods",
+      "url": "https://netlib.org/utk/papers/templates/node11.html",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "openstax-quadrature",
+      "author": "OpenStax",
+      "title": "Calculus Volume 2",
+      "locator": "§3.6 Numerical Integration",
+      "url": "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration",
+      "usage": "link-and-original-paraphrase-only"
+    },
+    {
+      "id": "langtangen-diffusion",
+      "author": "H. P. Langtangen and S. Linge",
+      "title": "Finite Difference Computing with PDEs",
+      "locator": "The 1D diffusion equation: slides of the open book",
+      "url": "https://hplgit.github.io/fdm-book/doc/pub/diffu/html/slides_diffu-1.html",
+      "usage": "link-and-original-paraphrase-only"
     }
   ],
   "concepts": [
@@ -7258,6 +7290,126 @@
       "definition": "Checking against reality that they are the right equations.",
       "source_ids": [
         "nasa-grid"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.bisection",
+      "title": "Bisection",
+      "lesson_id": "R10-04",
+      "definition": "The range that holds a root is halved again and again.",
+      "source_ids": [
+        "openstax-newton"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.newton",
+      "title": "Newton method",
+      "lesson_id": "R10-04",
+      "definition": "The tangent is followed to the axis to find a better guess of the root.",
+      "source_ids": [
+        "openstax-newton"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.pivoting",
+      "title": "Pivoting",
+      "lesson_id": "R10-04",
+      "definition": "Rows are swapped so that no small number is a divisor.",
+      "source_ids": [
+        "netlib-templates"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.iteration",
+      "title": "Iterative solution",
+      "lesson_id": "R10-04",
+      "definition": "A guess for a system of equations is made better in rounds.",
+      "source_ids": [
+        "netlib-templates"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.quadrature",
+      "title": "Numerical integration",
+      "lesson_id": "R10-05",
+      "definition": "An area is replaced by a sum of simple strips.",
+      "source_ids": [
+        "openstax-quadrature"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.time-stepping",
+      "title": "Time stepping",
+      "lesson_id": "R10-05",
+      "definition": "A differential equation is followed in short steps from a start value.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.stability",
+      "title": "Stability of a method",
+      "lesson_id": "R10-05",
+      "definition": "Small errors do not grow from step to step.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.stiffness",
+      "title": "Stiff equation",
+      "lesson_id": "R10-05",
+      "definition": "A very fast part forces tiny steps, although the answer changes slowly.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "pde.equation",
+      "title": "Partial differential equation",
+      "lesson_id": "R10-06",
+      "definition": "An equation that joins changes in several variables, such as place and time.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "pde.boundary-condition",
+      "title": "Boundary condition",
+      "lesson_id": "R10-06",
+      "definition": "The rule for the edge of the body.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.discretisation",
+      "title": "Discretisation",
+      "lesson_id": "R10-06",
+      "definition": "A smooth field is replaced by values at the nodes of a grid.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ],
+      "scientific_status": "draft"
+    },
+    {
+      "id": "numerics.explicit-scheme",
+      "title": "Explicit scheme",
+      "lesson_id": "R10-06",
+      "definition": "New values come directly from old ones, without solving a system.",
+      "source_ids": [
+        "langtangen-diffusion"
       ],
       "scientific_status": "draft"
     }
@@ -16195,6 +16347,182 @@
       "conditions": "Do the first one first.",
       "source_ids": [
         "nasa-grid"
+      ]
+    },
+    {
+      "id": "edge.792",
+      "from": "numerics.bisection",
+      "to": "numerics.newton",
+      "type": "distinguishes_from",
+      "reason": "Slow and safe, or fast and sometimes lost.",
+      "conditions": "One change of sign.",
+      "source_ids": [
+        "openstax-newton"
+      ]
+    },
+    {
+      "id": "edge.793",
+      "from": "taylor.polynomial",
+      "to": "numerics.newton",
+      "type": "prerequisite_for",
+      "reason": "The curve is replaced by its tangent, the first Taylor polynomial.",
+      "conditions": "Smooth curve.",
+      "source_ids": [
+        "openstax-newton"
+      ]
+    },
+    {
+      "id": "edge.794",
+      "from": "numerics.convergence",
+      "to": "numerics.newton",
+      "type": "relates_to",
+      "reason": "Close to the root, the error is squared in each step.",
+      "conditions": "Slope is not zero at the root.",
+      "source_ids": [
+        "openstax-newton"
+      ]
+    },
+    {
+      "id": "edge.795",
+      "from": "matrix.elimination",
+      "to": "numerics.pivoting",
+      "type": "prerequisite_for",
+      "reason": "Elimination divides by the number on the diagonal.",
+      "conditions": "Limited digits.",
+      "source_ids": [
+        "netlib-templates"
+      ]
+    },
+    {
+      "id": "edge.796",
+      "from": "numerics.rounding",
+      "to": "numerics.pivoting",
+      "type": "prerequisite_for",
+      "reason": "A small divisor makes rounding errors large.",
+      "conditions": "Limited digits.",
+      "source_ids": [
+        "netlib-templates"
+      ]
+    },
+    {
+      "id": "edge.797",
+      "from": "matrix.elimination",
+      "to": "numerics.iteration",
+      "type": "distinguishes_from",
+      "reason": "A direct way in a fixed number of steps, or rounds until the error is small.",
+      "conditions": "Same system.",
+      "source_ids": [
+        "netlib-templates"
+      ]
+    },
+    {
+      "id": "edge.798",
+      "from": "integral.net-change",
+      "to": "numerics.quadrature",
+      "type": "prerequisite_for",
+      "reason": "The sum of strips stands for the integral.",
+      "conditions": "Curve without jumps.",
+      "source_ids": [
+        "openstax-quadrature"
+      ]
+    },
+    {
+      "id": "edge.799",
+      "from": "numerics.convergence",
+      "to": "numerics.quadrature",
+      "type": "prerequisite_for",
+      "reason": "The order tells how the error falls with the width of the strips.",
+      "conditions": "Smooth curve.",
+      "source_ids": [
+        "openstax-quadrature"
+      ]
+    },
+    {
+      "id": "edge.800",
+      "from": "ode.initial-value",
+      "to": "numerics.time-stepping",
+      "type": "prerequisite_for",
+      "reason": "The steps begin at the start value.",
+      "conditions": "Start value is known.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ]
+    },
+    {
+      "id": "edge.801",
+      "from": "taylor.order",
+      "to": "numerics.time-stepping",
+      "type": "prerequisite_for",
+      "reason": "The error of a step is the first left-out Taylor term.",
+      "conditions": "Smooth solution.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ]
+    },
+    {
+      "id": "edge.802",
+      "from": "numerics.time-stepping",
+      "to": "numerics.stability",
+      "type": "prerequisite_for",
+      "reason": "Each step multiplies the old error by a factor.",
+      "conditions": "Factor below one in size.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ]
+    },
+    {
+      "id": "edge.803",
+      "from": "numerics.stability",
+      "to": "numerics.stiffness",
+      "type": "prerequisite_for",
+      "reason": "The fastest part sets the largest stable step.",
+      "conditions": "Explicit method.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ]
+    },
+    {
+      "id": "edge.804",
+      "from": "multivariable.partial",
+      "to": "pde.equation",
+      "type": "prerequisite_for",
+      "reason": "The equation is written with partial derivatives.",
+      "conditions": "At least two variables.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ]
+    },
+    {
+      "id": "edge.805",
+      "from": "pde.equation",
+      "to": "pde.boundary-condition",
+      "type": "prerequisite_for",
+      "reason": "Only equation, edges and start together give one answer.",
+      "conditions": "One rule for each edge.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ]
+    },
+    {
+      "id": "edge.806",
+      "from": "taylor.difference",
+      "to": "numerics.discretisation",
+      "type": "prerequisite_for",
+      "reason": "Derivatives become differences of values at the nodes.",
+      "conditions": "Smooth field.",
+      "source_ids": [
+        "langtangen-diffusion"
+      ]
+    },
+    {
+      "id": "edge.807",
+      "from": "numerics.stability",
+      "to": "numerics.explicit-scheme",
+      "type": "prerequisite_for",
+      "reason": "An explicit scheme for diffusion needs r of at most one half.",
+      "conditions": "One dimension, equal nodes.",
+      "source_ids": [
+        "langtangen-diffusion"
       ]
     }
   ]

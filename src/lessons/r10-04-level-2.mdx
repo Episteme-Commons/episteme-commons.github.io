@@ -1,0 +1,69 @@
+---
+minutes: 55
+goals:
+  - Count the halvings that a search needs.
+  - Do two steps of Newton or of the secant method.
+  - Solve a system by elimination and in rounds.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### How many halvings?
+
+The start width is b − a. After n halvings it is (b − a)/2ⁿ. To get below a width w:
+
+<Math tex={String.raw`n\ge\log_2\frac{b-a}{w}`} display={true}/>
+
+**Example 1.** Width 4, wanted 0.01: 4/0.01 = 400 < 512 = 2⁹. So **9** halvings. Ten halvings give three decimal digits.
+
+<Ask id="R10-04.q31" />
+
+Bisection needs only two things: a change of sign, and no jump. If the curve has a pole, as 1/(x − 0.4), it runs to the pole. So look at the size of f at the end.
+
+### Newton, and what to do without a slope
+
+<Math tex={String.raw`x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}`} display={true}/>
+
+It comes from Taylor: f(x + d) ≈ f(x) + f′(x)·d = 0. The first left-out term has d². This is why the error is **squared** in each step: 0.01 → 0.0001 → 0.00000001.
+
+<Diagram draw="roots" args={{f:'x*x*x-5',x0:'2.4',n:'2',xmin:'0',xmax:'3',ymin:'-8',ymax:'14',show:'1'}} caption="Two tangents bring you from 2.4 to 1.73. The root is 1.71." />
+
+<Ask id="R10-04.q32" />
+
+**Example 2.** √12 as the root of x² − 12: new x = (x + 12/x)/2. From 3: 3.5, then **3.4643**. True: 3.4641.
+
+**Secant method.** No formula for f′? Take the slope of the line through the last two points:
+
+<Math tex={String.raw`x_2=x_1-f(x_1)\,\frac{x_1-x_0}{f(x_1)-f(x_0)}`} display={true}/>
+
+It is a bit slower per step (order 1.6), but each step needs only one new value of f.
+
+### Rounds of the form x = g(x)
+
+Write the equation as x = g(x), and put the result in again and again. It works if the slope of g at the root is **below 1 in size**. The error is multiplied by this slope in each round.
+
+### Elimination
+
+**Example 3.**
+
+2x + y + z = 7, 4x + 4y + 3z = 21, 6x + 7y + 8z = 44.
+
+1. Row 2 − 2 · row 1: 2y + z = 7. Row 3 − 3 · row 1: 4y + 5z = 23.
+2. Row 3 − 2 · row 2: 3z = 9.
+3. Up again: z = 3, y = 2, x = **1**.
+
+<Ask id="R10-04.q33" />
+
+The work is about n³/3 multiplications. If the number on the diagonal is zero or very small, swap rows first.
+
+### Jacobi and Gauss-Seidel
+
+Solve each equation for its own unknown.
+
+- **Jacobi:** use only values of the last round.
+- **Gauss-Seidel:** use each new value at once. It needs about half as many rounds.
+
+**Example 4.** 5x + y = 10, x + 4y = 9, start 0, 0. Gauss-Seidel: x = 2, y = (9 − 2)/4 = 1.75; then x = 1.65, y = 1.8375. True: x = 1.632, y = 1.842.
+
+Both work for sure if the matrix is **diagonally dominant**: in each row, the diagonal number is larger than all the others together.

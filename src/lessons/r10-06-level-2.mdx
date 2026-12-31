@@ -1,0 +1,56 @@
+---
+minutes: 55
+goals:
+  - Name the kind of an equation and the conditions that it needs.
+  - Do explicit time steps and find their limit.
+  - Set up the equations for a plate at rest.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three kinds of equations
+
+| Kind | Example | How it behaves | It needs |
+|---|---|---|---|
+| **Parabolic** | heat: u_t = α·u_xx | spreads, smooths out | start values and edges |
+| **Hyperbolic** | wave: u_tt = c²·u_xx | travels with a finite speed | two start values and edges |
+| **Elliptic** | Laplace: u_xx + u_yy = 0 | at rest, all points feel all edges | edges all around |
+
+For A·u_xx + B·u_xy + C·u_yy + … = 0, look at B² − 4AC: below zero elliptic, zero parabolic, above zero hyperbolic.
+
+### Differences on the grid
+
+<Math tex={String.raw`u''\approx\frac{u_{i-1}-2u_i+u_{i+1}}{\Delta x^2}\qquad\text{error}\approx\frac{\Delta x^2}{12}\,u''''`} display={true}/>
+
+<Ask id="R10-06.q31" />
+
+### The explicit step
+
+<Math tex={String.raw`T_i^{new}=T_i+r\,(T_{i-1}-2T_i+T_{i+1}),\qquad r=\frac{\alpha\,\Delta t}{\Delta x^2}`} display={true}/>
+
+Write it as r·left + (1 − 2r)·old + r·right. If r is above 1/2, the old value gets a **negative** weight: a hot node would become colder because it was hot. This is against nature, and the method explodes.
+
+- Rod: r ≤ 1/2. Plate: r ≤ 1/4. Body in 3D: r ≤ 1/6 (equal distances).
+
+<Ask id="R10-06.q32" />
+
+**Example 1.** Nodes 100, 20, 20, 20; r = 0.25. Step 1: node 1 = 20 + 0.25 × (100 − 40 + 20) = **40**. Step 2: node 1 = 40 + 0.25 × (100 − 80 + 20) = **50**, node 2 = 20 + 0.25 × (40 − 40 + 20) = **25**.
+
+<Diagram draw="rod" args={{v:'100 / 20 / 20 / 20',r:'0.25',n:'2',ask:'1',show:'1'}} caption="After two steps. The dashed line is the start." />
+
+**The price of a fine grid:** half of Δx needs four times as many steps with twice as many nodes: 8 times the work in a rod, 16 times in a plate.
+
+### At rest: one equation per node
+
+For a plate with equal distances: 4T = left + right + top + bottom. A heat source adds q·Δx²/k on the right side.
+
+**Example 2.** Two inner nodes A and B in a row. A sees 80, 80, 0 and B. B sees 0, 0, 0 and A. 4A = 160 + B and 4B = A. So 15A = 640: A = **42.7 °C**, B = **10.7 °C**.
+
+<Ask id="R10-06.q33" />
+
+### Edges
+
+- **Given temperature:** the value is known.
+- **Insulated:** put a ghost node outside with the same value as the node inside. Then the inner neighbour counts twice.
+- **Air outside:** heat through the edge = h·(T − T_air). This also becomes one equation.

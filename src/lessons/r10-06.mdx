@@ -1,0 +1,58 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Place and time together
+
+The temperature in a rod changes along the rod and with the time. An equation that joins both kinds of change is a **partial differential equation**. For heat it says: a place warms up when the temperature curve bends upward there.
+
+A computer can not store a smooth curve. It keeps numbers at some **nodes**.
+
+<Ask id="R10-06.q01" />
+
+Slopes become differences:
+
+<Ask id="R10-06.q02" />
+
+And the bend becomes: left − 2 · middle + right.
+
+### Heat, step by step
+
+<Ask id="R10-06.q03" />
+
+So each node looks at its two neighbours:
+
+<Math tex={String.raw`T_{new}=T+r\,(T_{left}-2T+T_{right})\qquad r=\frac{\alpha\,\Delta t}{\Delta x^2}`} display={true}/>
+
+α tells how quickly heat spreads in the material. Δx is the distance of the nodes, and Δt is the time step.
+
+<Ask id="R10-06.q04" />
+
+<Explore id="R10-06" />
+
+r must not be larger than **1/2**. Above it, the new value jumps over the mean of the neighbours, and the error grows. So a grid that is two times finer needs four times as many time steps.
+
+### At rest
+
+After a long time, nothing changes any more. Then the bend is zero. In a plate, this means: each point is the **mean of its four neighbours**.
+
+<Ask id="R10-06.q05" />
+
+<Diagram draw="stencil" args={{v:'100 / 20 / 40 / 60',show:'1'}} caption="Each point of the grid gives one such equation. Then we solve them all together." />
+
+What happens at the edges is up to you: a fixed temperature, or no heat flow, or a given heat flow. Without a rule for each edge, there is no answer.
+
+### Worked engineering example
+
+A steel rod (α = 12 mm²/s) of 40 mm has 20 °C. The left end jumps to 120 °C, the right end stays at 20 °C.
+
+1. **Grid:** 4 pieces of 10 mm. Three unknown nodes.
+2. **Time step:** r ≤ 1/2 gives Δt ≤ 100/(2 × 12) = 4.2 s. Take 2.5 s: r = 12 × 2.5/100 = **0.3**.
+3. **Step 1:** first node 20 + 0.3 × (120 − 40 + 20) = **50 °C**. The others stay at 20 °C.
+4. **Step 2:** first node 50 + 0.3 × (120 − 100 + 20) = **62 °C**. Second node 20 + 0.3 × (50 − 40 + 20) = **29 °C**.
+5. **At rest:** a straight line: 95, 70 and 45 °C.
+6. **Check:** no node is ever hotter than 120 °C or colder than 20 °C. Good.
+7. **Next:** repeat with 8 pieces and see how much the result changes.
+
+For more, read [the 1D diffusion equation](https://hplgit.github.io/fdm-book/doc/pub/diffu/html/slides_diffu-1.html) by Langtangen and Linge.

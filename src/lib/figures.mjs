@@ -5,6 +5,7 @@ import {pidPlan} from './freq.mjs';
 import {statePlan} from './state.mjs';
 import {taylorPlan,gasPlan} from './deep.mjs';
 import {factorPlan} from './research.mjs';
+import {rootsPlan,marchPlan,rodPlan} from './solve.mjs';
 const num=(x,d=2)=>String(Number(x.toFixed(d))).replace('-','−');
 const line=(x1,y1,x2,y2,c='var(--line)',w=1,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
 const text=(x,y,t,anchor='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" ${extra}>${t}</text>`;
@@ -1134,6 +1135,26 @@ function straightCircle(k){
  return {svg,label:'A circle that is replaced by straight lines.',rows:[['Length / diameter',num(c(n),5)],['Error against π',num(e,5)],['Error before / error now',num(last/e,2)]],text:k<3?'The first steps are rough. The ratio is not yet 4.':k<5?'Twice as many lines, one quarter of the error.':'The eye sees a circle. The numbers still see the error.'};
 }
 
+function rootHunt(s){
+ const x0=s/100,p=rootsPlan({f:'x*x*x-2*x-2',x0:String(x0),n:4}),F=p.F,X=x=>90+x*85,Y=y=>150-y*5,cl=y=>Math.max(-8,Math.min(26,y)),pts=[];for(let i=0;i<=100;i++){const x=i*.042,y=F(x);if(y<=26)pts.push([X(x),Y(y)])}
+ let svg=line(80,150,450,150,'var(--muted)',2)+`<path d="${path(pts)}" fill="none" stroke="var(--accent)" stroke-width="5"/>`;
+ p.S.slice(0,3).forEach((q,i)=>{const near=Math.min(4.2,q.next);svg+=line(X(q.x),150,X(q.x),Y(cl(q.y)),'var(--muted)',2)+line(X(q.x),Y(cl(q.y)),X(near),Y(cl(q.y+q.g*(near-q.x))),'var(--warm)',3)+`<circle cx="${X(q.x).toFixed(1)}" cy="150" r="${7-i}" fill="${i?'var(--warm)':'var(--ink)'}"/>`});svg+=text(X(x0),176,'start');
+ const e=k=>Math.abs(p.S[k].next-1.7692923542386314);
+ return {svg,label:'A curve and tangents that lead step by step to its root.',rows:[['After 1 step',num(p.S[0].next,4)],['After 2 steps',num(p.S[1].next,4)],['After 4 steps',num(p.S[3].next,4)],['Error after 4 steps',num(e(3),4)]],text:x0<1.2?'The tangent is nearly flat at the start. It throws you far away, and you lose some steps.':e(1)<.001?'You start close. Two steps are enough.':'Each step is much better than the last one.'};
+}
+
+function coolSteps(s){
+ const h=s/10,N=Math.max(1,Math.floor(20/h+1e-9)),p=marchPlan({g:'0-0.5*(y-20)',y0:'90',h:String(h),n:N}),X=t=>90+t*17,Y=T=>190-(Math.max(-60,Math.min(160,T))+60)*.8,f=1-.5*h,pts=Array.from({length:81},(_,i)=>[X(i/4),Y(20+70*Math.exp(-i/8))]);
+ const svg=line(90,Y(20),440,Y(20),'var(--muted)',2)+text(84,Y(20)+5,'20 °C','end')+text(84,Y(90)+5,'90 °C','end')+`<path d="${path(pts)}" fill="none" stroke="var(--accent)" stroke-width="5"/><path d="${path(p.P.map(([t,y])=>[X(t),Y(y)]))}" fill="none" stroke="var(--warm)" stroke-width="4"/>`+p.P.map(([t,y])=>`<circle cx="${X(t).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4" fill="var(--warm)"/>`).join('')+text(440,216,'20 minutes','end');
+ return {svg,label:'Exact cooling curve and the result of steps in time.',rows:[['Factor per step',num(f,2)],['After the first step',num(p.P[1][1],1)+' °C'],['Exact at this time',num(20+70*Math.exp(-.5*h),1)+' °C']],text:h<=.5?'Short steps follow the curve.':h<=2?'The result is too cold, but calm.':h<4?'It swings around the room temperature, and gets calm again.':h===4?'It swings for ever.':'The swings grow. The method is unstable.'};
+}
+
+function warmNodes(s){
+ const r=s/100,p=rodPlan({v:'100'+' / 0'.repeat(8),r:String(r),n:'12'}),T=p.V.at(-1),X=j=>90+j*43,Y=t=>150-Math.max(-60,Math.min(160,t))*.8,hi=Math.max(...T.slice(1)),lo=Math.min(...T);
+ const svg=line(80,Y(0),440,Y(0),'var(--muted)',2)+text(74,Y(100)+5,'100 °C','end')+text(74,Y(0)+5,'0 °C','end')+`<path d="${path(T.map((t,j)=>[X(j),Y(t)]))}" fill="none" stroke="var(--accent)" stroke-width="5"/>`+T.map((t,j)=>`<circle cx="${X(j)}" cy="${Y(t).toFixed(1)}" r="6" fill="${j%8?'var(--accent)':'var(--ink)'}"/>`).join('')+text(262,214,'nodes of the rod after 12 steps');
+ return {svg,label:'Temperatures in nine nodes of a rod after twelve steps.',rows:[['Hottest inner node',num(hi,1)+' °C'],['Coldest node',num(lo,1)+' °C']],text:r<=.5?(r<.25?'Slow and smooth.':'Each node stays between its neighbours.'):lo<-1||hi>100?'The swings grow: hotter than the hot end, or colder than the cold one.':'Above 1/2, the first small waves appear.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1257,6 +1278,9 @@ export const figures={
  'P02-07':{title:'Heat a gas',control:'Temperature',min:100,max:1200,step:50,start:300,unit:'K',draw:hotCrowd},
  'R10-01':{title:'Open the drawer',control:'Studies without an effect that are published',min:0,max:100,step:10,start:10,unit:'%',draw:openDrawer},
  'R10-02':{title:'Move the last corner',control:'Wear when hot and fast',min:8,max:50,step:2,start:26,unit:'',draw:lastCorner},
- 'R10-03':{title:'Build a circle from straight lines',control:'Halvings of the step',min:2,max:7,step:1,start:2,unit:'',draw:straightCircle}
+ 'R10-03':{title:'Build a circle from straight lines',control:'Halvings of the step',min:2,max:7,step:1,start:2,unit:'',draw:straightCircle},
+ 'R10-04':{title:'Hunt the root with tangents',control:'Start value in hundredths',min:100,max:400,step:10,start:400,unit:'',draw:rootHunt},
+ 'R10-05':{title:'Make the step longer',control:'Step in tenths of a minute',min:5,max:50,step:5,start:5,unit:'',draw:coolSteps},
+ 'R10-06':{title:'Push r above one half',control:'r in hundredths',min:10,max:70,step:5,start:40,unit:'',draw:warmNodes}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');
