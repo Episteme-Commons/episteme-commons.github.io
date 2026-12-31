@@ -1,11 +1,12 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Walk through tubes with several liquids.
   - Find the line of a gas with a spring.
   - Test if a small amount belongs to a property.
   - Balance mass in a tank with time.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -28,6 +29,8 @@ In this question, g cancels: h = m/(ρ·A). Look for such cancelling before you 
 
 Two pistons on one rod are at rest if the **forces** are equal, not the pressures. Do not forget the pressure in the room between them. It acts on the difference of the two areas.
 
+<Lab id="sys-rod" />
+
 ### Gas with a spring
 
 Let the piston just touch a spring. If the volume grows by ΔV, the piston moves by ΔV/A. The spring presses with k·ΔV/A, and this adds a pressure:
@@ -35,6 +38,8 @@ Let the piston just touch a spring. If the volume grows by ΔV, the piston moves
 <Math tex={String.raw`p=p_1+\frac{k}{A^2}\,\Delta V`} display={true}/>
 
 <Diagram draw="path" args={{from:'150 0.01',go:'line 270 0.013',vmax:'0.017'}} />
+
+<Lab id="sys-spring" />
 
 A is squared. GATE uses this step again and again, later with the work: the area below this line.
 
@@ -74,6 +79,12 @@ For an open system: dm/dt = flow in − flow out. If the outflow grows with m, t
 ### Pressure of a gas with height
 
 In a gas, ρ depends on p. So dp = −ρ·g·dz with ρ = p/(R·T) gives p = p₀·e<sup>−g·z/(R·T)</sup>. For a column of a few metres, you may forget this. For mountains, you may not.
+
+<Lab id="sys-air" />
+
+Trapped gas under water shows the other side: here the liquid sets the pressure, and the gas gives way.
+
+<Lab id="sys-bell" />
 
 ### Exam traps
 

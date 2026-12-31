@@ -1,11 +1,12 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Say when a gas counts as continuous.
   - Explain why a mean over many molecules is a property.
   - Recognise steady states that are not in equilibrium.
   - Choose boundaries for real machines.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -28,6 +29,8 @@ Air at 100 kPa has λ ≈ 0.07 µm. At 0.1 Pa, it is about 7 cm.
 
 With N molecules, a property swings by about 1/√N of its value. For a litre of air, this is far below what you can measure. For a cube of 50 nm, it is about 2%. Very small systems have another speciality: their surface counts. The pressure in a drop is higher by 2σ/r.
 
+<Lab id="sys-grain" />
+
 ### Fast for one thing, slow for another
 
 “Slow enough” depends on what must even out:
@@ -36,6 +39,8 @@ With N molecules, a property swings by about 1/√N of its value. For a litre of
 - temperature: t ≈ L²/α
 
 **Example.** In a cylinder of 8 cm: 0.08/340 = 0.2 ms for the pressure, but 0.0064/0.00002 = **320 s** for the temperature. An engine stroke of 10 ms lies between them. So you may use one pressure, but no heat has time to cross the gas by conduction. Swirls mix it faster.
+
+<Lab id="sys-fast" />
 
 ### Steady is not equilibrium
 

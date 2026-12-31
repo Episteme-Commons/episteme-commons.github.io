@@ -1,11 +1,12 @@
 ---
-minutes: 75
+minutes: 85
 goals:
   - Find the state of water from any two values.
   - Calculate x from h, u, s or v.
   - Follow water in a rigid tank and under a piston.
   - Read and interpolate tables in both directions.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -31,6 +32,8 @@ The share of vapour is a ratio of lengths: the way from the water line, divided 
 1. Take the pressure (or the temperature) and find its row.
 2. Compare your second value with the values f and g.
 3. Below f: liquid. Above g: superheated. Between: mixture, so calculate x.
+
+<Lab id="steam-dome" />
 
 <Ask id="E04-03.q33" />
 
@@ -59,6 +62,8 @@ Between two rows, go in a straight line:
 
 **Example 2.** At 1 MPa: h = 2828 at 200 °C and 2943 at 250 °C. At 230 °C: 2828 + 0.6 × 115 = **2897 kJ/kg**. In reverse, h = 2900 gives 200 + 72/115 × 50 = **231 °C**.
 
+<Lab id="steam-step" />
+
 ### Pressure sets the boiling point
 
 <Ask id="E04-03.q32" />
@@ -66,5 +71,7 @@ Between two rows, go in a straight line:
 - A pressure cooker at 200 kPa: 120 °C.
 - A high mountain at 60 kPa: 86 °C.
 - A condenser at 10 kPa: 46 °C.
+
+<Lab id="steam-cooker" />
 
 For more, read about [phase diagrams](https://pressbooks.bccampus.ca/thermo1/chapter/phase-diagrams/) and [thermodynamic tables](https://pressbooks.bccampus.ca/thermo1/chapter/thermodynamic-tables/) in Introduction to Engineering Thermodynamics.

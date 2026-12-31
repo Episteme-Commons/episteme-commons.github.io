@@ -80,6 +80,20 @@ test('the numbers of the labs agree with formulas by hand',()=>{
  near(labs['go-slide'].facts({d:3,p:.5}).v,1.25);near(labs['go-slide'].facts({d:3,p:.5}).top,1.5);near(labs['go-skid'].facts({t:2,k:.5}).v,14/3);near(labs['go-fall'].facts({q:0}).F,.25);near(labs['go-race'].facts({k:1,t:1}).roll,labs['go-race'].facts({k:1,t:1}).block/2);
  {const c=labs['go-crank'],h=.01;near(c.facts({q:50}).v,-(c.facts({q:50+h}).x-c.facts({q:50-h}).x)/(2*h*Math.PI/180)*10,1e-5);const I=[4.25,9.25,13],p=labs['go-book'].facts({a:1,t:0}).p,sum=(v,k)=>v.w.reduce((t,w,i)=>t+I[i]**k*w*w,0);for(const k of [1,2])near(sum(p.at(-1),k)/sum(p[0],k),1,1e-3)}
  {const c=labs['go-chimney'];let M=0;const x=.4;for(let i=0;i<2000;i++){const v=x+(1-x)*(i+.5)/2000;M+=(v-x)*(1.5*v-1)*(1-x)/2000}near(M*27,c.facts({x}).M,1e-4)}
+ // States: loaded piston, two liquids, water gauge, bell, spring, path, two pistons, mountain and time scales.
+ near(labs['sys-load'].facts({m:50,T:300}).p,149.05);near(labs['sys-depth'].facts({d:2,o:1}).p,100+7.848+9.81);near(labs['sys-tube'].facts({g:.981,l:0}).h,100);
+ {const f=labs['sys-bell'].facts({d:20});near(f.p*(2-f.z),202.6);near(f.p,101.3+101.3/10.33*(20-f.z))}
+ near(labs['sys-spring'].facts({V:14,k:50}).p,275);near(labs['sys-spring'].facts({V:14,k:50}).W,.85);near(labs['sys-route'].facts({V:.5,p:400}).W,160);near(labs['sys-route'].facts({V:.1,p:100}).W,40);
+ near(labs['sys-rod'].facts({p:400,A:3}).q,200);near(labs['sys-air'].facts({z:8.484,T:290}).p,101.3/Math.E,1e-3);near(labs['sys-fast'].facts({t:0,d:8}).q,320);
+ // Gases: box, line to absolute zero, blocks, balloon, van der Waals, joined tanks, mercury thread, pump, speeds and glow.
+ near(labs['gas-box'].facts({V:.5,T:600}).p,400);near(labs['gas-zero'].facts({t:-273.15,m:1}).V,0);near(labs['gas-meet'].facts({t:40,c:2}).A,110/3,1e-4);near(labs['gas-state'].facts({V:.6,p:250}).T,500);
+ {const f=labs['gas-lift'].facts({T:340,V:1000});near(f.L,1000*101.3/.287*(1/280-1/340));near(labs['gas-join'].facts({T:450,V:1}).p,120);near(labs['gas-thread'].facts({a:90,h:200}).L,200*760/960);near(labs['gas-pump'].facts({n:4,v:5}).p,6.25)}
+ near(labs['gas-vdw'].facts({T:1,v:1}).p,1);near(labs['gas-z'].facts({p:1.001,T:1.05}).Z,labs['gas-z'].facts({p:1.0011,T:1.05}).Z,1e-3);{const Z=labs['gas-z'].facts({p:2,T:1.5}).Z,v=8*1.5*Z/3/2;near(12/(3*v-1)-3/v/v,2)}
+ near(labs['gas-speed'].facts({T:300,g:2}).c,Math.sqrt(3*8314*300/28));near(labs['gas-glow'].facts({T:1449}).l,2);
+ // Water and steam: kettle, map, shares, dome, cooker, table step, rigid tank, valve, slope, mixing, bubble and channel.
+ {const f=labs['steam-kettle'].facts({q:2300,p:100});near(f.x,(84+2300-417.5)/2257.4,2e-3);near(f.T,99.6,.05);near(10**labs['steam-map'].facts({T:100,p:0}).line,101.42,.01);near(labs['steam-share'].facts({x:.1,p:100}).v,.1*1.694+.9*.001043,3e-3);near(labs['steam-dome'].facts({v:Math.log10(.25),p:Math.log10(200)}).x,.282,5e-3)}
+ near(labs['steam-cooker'].facts({z:0,m:0}).T,100,.05);near(labs['steam-step'].facts({a:100,b:180,T:140}).l,(101.42+1002.6)/2);near(labs['steam-rigid'].facts({f:.5,T:100}).v,2/(1/.0010435+1/1.6719));near(labs['steam-valve'].facts({x:.98,p:1000}).h,.98*2777.1+.02*762.5,.5);
+ near(labs['steam-slope'].facts({a:90,b:110}).L,2257,40);near(labs['steam-mix'].facts({m:2,w:20}).T,76,.3);near(labs['steam-seed'].facts({r:1,d:10}).hold,11.78,.01);near(labs['steam-void'].facts({x:.1,S:1}).a,1/(1+9*.0494),5e-3);
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));

@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -9,6 +10,8 @@ Put 1 kg of cold water into a cylinder with a loose piston, so that the pressure
 First, the water gets warmer. At about 100 °C, bubbles appear. From now on you add more and more heat, but the temperature **does not rise**. The energy separates the molecules from each other. Only when the last drop is gone does the steam get hotter.
 
 <Explore id="E04-03" />
+
+<Lab id="steam-kettle" />
 
 <Ask id="E04-03.q01" />
 
@@ -42,6 +45,8 @@ So this is how you find the state: compare your temperature with the saturation 
 
 **Two special points.** At the **triple point**, solid, liquid and vapour exist together. At the **critical point**, liquid and vapour become the same. For water it lies at about 374 °C and 22 MPa. Above this pressure there is no boiling, only a smooth change.
 
+<Lab id="steam-map" />
+
 ### How do you describe a mixture?
 
 While water boils, p and T are tied to each other. So together they count as only **one** piece of information. You need a second one: how much has already turned into vapour? This is the **quality**:
@@ -49,6 +54,8 @@ While water boils, p and T are tied to each other. So together they count as onl
 <Math tex={String.raw`x=\frac{m_{\text{vapour}}}{m_{\text{total}}}`} display={true}/>
 
 It goes from 0 (saturated liquid) to 1 (saturated vapour). Outside the mixture, it has no meaning.
+
+<Lab id="steam-share" />
 
 <Ask id="E04-03.q04" />
 

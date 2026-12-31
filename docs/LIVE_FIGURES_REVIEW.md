@@ -38,6 +38,9 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 | E03-09 bending stress and sag | 10 | 137 |
 | E03-10 torsion and combined loads | 10 | 122 |
 | E03-11 principal stresses, failure and fatigue | 12 | 143 |
+| E04-01 systems, states and properties | 12 | 112 |
+| E04-02 temperature and the ideal gas | 13 | 107 |
+| E04-03 boiling water and steam | 12 | 106 |
 
 ## Checks
 
@@ -48,4 +51,4 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 ## Limits
 
 - No expert has reviewed the figures or the questions.
-- The other 123 topics do not have live figures yet.
+- The other 120 topics do not have live figures yet.
