@@ -1,11 +1,12 @@
 ---
-minutes: 65
+minutes: 75
 goals:
   - Integrate shear over discs, sleeves and curved profiles.
   - Combine films of different liquids.
   - Use yield stress and power law.
   - Calculate surface energy and pressure waves.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -22,6 +23,10 @@ If τ changes across the fluid, some other force must balance the change: a pres
 
 At the free surface, du/dy = 0, since air hardly rubs.
 
+Move through the film:
+
+<Lab id="vis-wall" />
+
 ### When the speed changes with the radius
 
 **Disc over a plate.** On a ring at r: V = ω·r, area 2πr·dr, lever r.
@@ -30,12 +35,20 @@ At the free surface, du/dy = 0, since air hardly rubs.
 
 **Example 1.** R = 0.05 m, h = 0.2 mm, μ = 0.1 Pa·s, ω = 100 rad/s. T = π × 0.1 × 100 × 6.25 × 10⁻⁶/(0.0004) = **0.49 N·m**. For a cone over a plate, h grows with r. Then the rate of shear is the same everywhere. This is why good viscosimeters use a cone.
 
+Find where the torque comes from:
+
+<Lab id="vis-disc" />
+
 ### Two liquids, two gaps
 
 - **One layer on top of the other:** both carry the same stress. V = τ·(h₁/μ₁ + h₂/μ₂).
 - **Side by side** (a plate in the middle of a gap): both have the same speed. Add the forces.
 
 Compare this with springs in a row and side by side.
+
+Find the best place for the plate:
+
+<Lab id="vis-mid" />
 
 <Ask id="E05-01.q44" />
 

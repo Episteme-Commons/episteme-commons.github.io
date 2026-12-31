@@ -1,10 +1,11 @@
 ---
-minutes: 50
+minutes: 60
 goals:
   - Explain why much slow air is better than little fast air.
   - Estimate forces in real plants.
   - Explain rockets and the limit of wind turbines.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -21,11 +22,19 @@ Much air with a small gain in speed is best. For this reason, helicopters have l
 
 **Example 1.** V₁ = 10 m/s, V₂ = 15 m/s: at most **80%**.
 
+Build a propeller:
+
+<Lab id="mom-prop" />
+
 ### The limit for wind
 
 A turbine must slow the wind. If it slows it too much, the air goes around. The best is V₂ = V₁/3. Then 16/27 = 59% of the wind energy becomes power (Betz).
 
 <Diagram draw="plot" args={{f:'0.5*(1+x)*(1-x*x)',names:'power share',xmax:'1',ymax:'0.7',xl:'speed after / before',yl:'share',mark:'0.333 0.593'}} />
+
+Slow the wind:
+
+<Lab id="mom-wind" />
 
 ### Rockets
 
@@ -38,6 +47,10 @@ F = ṁ·V<sub>e</sub> + (p<sub>e</sub> − p<sub>a</sub>)·A<sub>e</sub>. The n
 ### Forces in plants
 
 **Pipe bends** under pressure need anchors: √2·p·A at 90°. **A broken steam pipe** gets a thrust of ṁ·V + p·A, some 10 kN or more, and whips around. In nuclear plants, frames catch it. **A water hammer** is momentum, too: Δp = ρ·c·ΔV.
+
+Close a valve and watch the wave:
+
+<Lab id="mom-hammer" />
 
 ### Interview questions
 

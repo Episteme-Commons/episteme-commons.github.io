@@ -1,11 +1,12 @@
 ---
-minutes: 70
+minutes: 80
 goals:
   - Find moments and holding forces of gates.
   - Find the water level that opens a gate.
   - Find the limit height of floating bodies.
   - Treat tanks that speed up or turn.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -20,6 +21,10 @@ Take moments about the hinge. Then its unknown force drops out.
 
 **Gates that open by themselves.** The hinge lies between the edges. The gate is at the limit when the centre of pressure lies exactly at the hinge. When the water rises, the centre of pressure moves **up** towards the centroid. If it passes above the hinge, the gate turns.
 
+Raise the water until the gate opens:
+
+<Lab id="hyd-open" />
+
 **Water on both sides.** Draw both triangles of pressure. Their difference is a triangle above the lower level and a rectangle below it.
 
 ### Long walks through a tube
@@ -32,11 +37,19 @@ Set GM = 0. For an upright cylinder with the relative density s:
 
 <Math tex={String.raw`\frac{d^2}{16\,sH}=\frac{H(1-s)}{2}\quad\Rightarrow\quad\frac Hd=\frac{1}{\sqrt{8s(1-s)}}`} display={true}/>
 
+Test logs of every kind:
+
+<Lab id="hyd-log" />
+
 For a square beam that floats with one side level, b²/(12sH) takes the place of the left side. The worst case is s = 0.5.
 
 **Swinging:** T = 2π·k/√(g·GM). Small GM means slow, soft rolling.
 
 **A half-full tank** takes away ρ_l·I<sub>tank</sub>/(ρ·V) of GM. The width of the free surface counts with its cube.
+
+Put walls into the tank:
+
+<Lab id="hyd-slop" />
 
 <Ask id="E05-02.q46" />
 
@@ -46,6 +59,10 @@ The liquid rests relative to the tank. Add −a to g.
 
 **Level acceleration a:** the surface tilts with tan α = a/g. **Up:** use g + a.
 
+Speed up:
+
+<Lab id="hyd-pull" />
+
 **Turning with ω:** the surface is a parabola
 
 <Math tex={String.raw`z=\frac{\omega^2r^2}{2g}`} display={true}/>
@@ -53,6 +70,10 @@ The liquid rests relative to the tank. Add −a to g.
 <Diagram draw="plot" args={{f:'0.1835*x*x',xmin:'-3',xmax:'3',ymax:'2',xl:'r in dm',yl:'height in dm'}} />
 
 This is a tank with a radius of 0.3 m at 6 rad/s. Its volume is half of the cylinder around it. So, against the level at rest, the wall rises as much as the middle falls.
+
+Turn the bucket:
+
+<Lab id="hyd-spin" />
 
 **Example 2.** R = 0.2 m, 8 rad/s: z = 64 × 0.04/19.62 = **0.13 m**. The middle falls by 6.5 cm.
 

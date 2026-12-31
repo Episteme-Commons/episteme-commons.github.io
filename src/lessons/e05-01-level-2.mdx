@@ -1,11 +1,12 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Find the friction of a film in bearings and on slopes.
   - Read stress over rate of shear for fluids that are not Newtonian.
   - Find the height of a liquid in a thin tube.
   - Use bulk modulus and vapour pressure.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -32,6 +33,10 @@ Only the area A and the speed V change from case to case:
 
 **Example 1.** A block of 10 kg with a base of 0.05 m² slides down 15° on 0.1 mm of oil with 0.05 Pa·s. m·g·sin 15° = 25.4 N. V = 25.4 × 0.0001/(0.05 × 0.05) = **1.02 m/s**.
 
+Tilt the slope:
+
+<Lab id="vis-slope" />
+
 ### Fluids that do not follow Newton
 
 Plot τ over the rate of shear du/dy:
@@ -45,6 +50,10 @@ Plot τ over the rate of shear du/dy:
 
 The **apparent viscosity** is τ divided by du/dy at one point.
 
+Stir four fluids:
+
+<Lab id="vis-kind" />
+
 <Ask id="E05-01.q33" />
 
 ### Water in a thin tube
@@ -56,6 +65,10 @@ The edge of the liquid pulls along the wall with σ for each metre of edge. The 
 - θ < 90° (water on glass): the liquid climbs.
 - θ > 90° (mercury on glass): it goes down.
 
+Try tubes of different width:
+
+<Lab id="vis-tube" />
+
 <Ask id="E05-01.q32" />
 
 **Drop or bubble?** A drop has one surface: Δp = 2σ/R. A soap bubble has two: Δp = 4σ/R.
@@ -64,6 +77,10 @@ The edge of the liquid pulls along the wall with σ for each metre of edge. The 
 
 - Δp = K·ΔV/V. For water, 22 MPa change the volume by 1%.
 - Boiling starts when p falls to the vapour pressure. At 20 °C, this is 2.3 kPa, at 80 °C already 47 kPa. So pumps for hot water need more pressure at the inlet.
+
+Look into the pump:
+
+<Lab id="vis-boil" />
 
 **Example 2.** The lowest pressure in a pump is 50 kPa below its inlet. With water of 80 °C, the inlet needs at least 47 + 50 = **97 kPa** absolute.
 

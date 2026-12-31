@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -8,6 +9,10 @@ Push sideways on the top of a rubber block. It leans over and then stops. Do the
 
 A **fluid** cannot hold a sideways load (a shear stress) at rest. It flows, however small the load is. Liquids and gases are both fluids. A liquid keeps its volume and has a surface. A gas fills all the space it gets.
 
+Push both and wait:
+
+<Lab id="vis-push" />
+
 <Ask id="E05-01.q01" />
 
 ### Can we forget the molecules?
@@ -15,6 +20,10 @@ A **fluid** cannot hold a sideways load (a shear stress) at rest. It flows, howe
 Water and air consist of molecules with gaps between them. Yet we talk of “the density at a point”. How can this work?
 
 Take a tiny cube of air with sides of a thousandth of a millimetre. It still holds about 25 million molecules. Their average hardly changes from one moment to the next. So we treat the fluid as a smooth substance without gaps. This is the **continuum model**.
+
+Shrink the cube and watch:
+
+<Lab id="vis-point" />
 
 It fails when the space is as small as the distance a molecule flies between two hits, called the mean free path. In normal air this is less than a ten-thousandth of a millimetre. The ratio is the **Knudsen number**:
 
@@ -34,6 +43,10 @@ Place a fluid between two plates and pull the upper one. The fluid that touches 
 - du/dy says how fast the velocity changes across the layers, in 1/s.
 - μ is the **viscosity** in Pa·s. It is the inner friction of the fluid.
 
+Move the plate yourself:
+
+<Lab id="vis-film" />
+
 Fluids that follow this law are **Newtonian**: water, air, oil. Paint, blood and ketchup do not follow it.
 
 <Ask id="E05-01.q03" />
@@ -43,6 +56,10 @@ Fluids that follow this law are **Newtonian**: water, air, oil. Paint, blood and
 Some values at 20 °C: air 0.000018, water 0.001, glycerine 1.5 Pa·s.
 
 **What does heat do?** Hot oil runs more easily, because its molecules hold on to each other less. Hot **gas** is more viscous! In a gas, molecules jump between the layers and carry their speed with them. In a hotter gas they do this more often.
+
+Heat three fluids:
+
+<Lab id="vis-warm" />
 
 If you divide by the density, you get the **kinematic viscosity** ν = μ/ρ in m²/s. It says how fast motion spreads sideways into the fluid.
 

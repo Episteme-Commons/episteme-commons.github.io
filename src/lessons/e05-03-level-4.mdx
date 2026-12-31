@@ -1,11 +1,12 @@
 ---
-minutes: 50
+minutes: 60
 goals:
   - Say where vorticity comes from and how it is stretched.
   - Compare moving and fixed frames.
   - Explain how velocity fields are measured.
   - Explain mixing by stretching and folding.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -31,12 +32,20 @@ For a pump wheel, the flow is steady only in the frame that turns with it. Then 
 
 On the turning Earth, Coriolis decides for flows of hundreds of kilometres. For a bath tub, it does not: V = 0.1 m/s gives only 0.000 01 m/s².
 
+Watch the same drop from two frames:
+
+<Lab id="kin-wheel" />
+
 ### How do you measure a whole field?
 
 **PIV:** add tiny grains, light a thin sheet with two short laser flashes, take two pictures. A computer compares small windows of both. Shift divided by time gives the velocity in each window.
 
 - Time too short: the shift is too small to measure.
 - Time too long: grains leave the sheet.
+
+Choose the time yourself:
+
+<Lab id="kin-piv" />
 
 **Hot wire:** a thin heated wire is cooled by the flow. It is fast, but measures only one place. **Laser Doppler:** a grain crosses a pattern of light and dark lines, and its light flickers.
 
@@ -45,6 +54,10 @@ On the turning Earth, Coriolis decides for flows of hundreds of kilometres. For 
 In a stretching flow, a line of dye grows as e<sup>γt</sup>. In a simple shear flow, it grows only evenly with time. Good mixers stretch **and fold**, like a baker with dough. In micro-channels, there is no turbulence. There, bent channels with grooves do the folding.
 
 <Diagram draw="patch" args={{a:'1',d:'-1'}} />
+
+Mix some dye:
+
+<Lab id="kin-mix" />
 
 ### Interview questions
 

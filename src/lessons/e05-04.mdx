@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -20,6 +21,10 @@ In one second, a slice of water moves forward by the distance V. Its volume is V
 
 Only the velocity at a right angle to the area counts. Flow along a surface does not pass through it.
 
+Turn a net in a river:
+
+<Lab id="con-door" />
+
 In a real pipe, the water is fast in the middle and rests at the wall. V then means the **average** speed:
 
 <Math tex={String.raw`V=\frac1A\int u\,\mathrm dA`} display={true}/>
@@ -36,11 +41,19 @@ If nothing changes with time, the same mass flow passes every cross-section. For
 
 This is the **continuity equation**. Half the diameter means a quarter of the area, and so four times the speed.
 
+Squeeze a pipe and watch slices of equal volume:
+
+<Lab id="con-pipe" />
+
 <Ask id="E05-04.q03" />
 
 <Explore id="E05-04" />
 
 **Careful with gases:** if the density changes, use ρVA. In a hot exhaust pipe, the same mass needs more room, so the gas is faster.
+
+Heat the air:
+
+<Lab id="con-hot" />
 
 <Ask id="E05-04.q04" />
 
@@ -51,6 +64,10 @@ Then the storage term matters. For water in a tank with the base area A_T:
 <Math tex={String.raw`A_T\,\frac{\mathrm dh}{\mathrm dt}=Q_{\text{in}}-Q_{\text{out}}`} display={true}/>
 
 This is a differential equation of first order, as you know it from calculus.
+
+Open and close the taps:
+
+<Lab id="con-tank" />
 
 <Ask id="E05-04.q05" />
 

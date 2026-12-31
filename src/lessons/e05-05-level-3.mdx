@@ -1,10 +1,11 @@
 ---
-minutes: 80
+minutes: 90
 goals:
   - Find forces on bends, nozzles and gates.
   - Find the power of blades and their best speed.
   - Use momentum where energy is lost.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -17,6 +18,10 @@ For a wheel of flat blades: P = ṁ·(V − u)·u. It is zero at u = 0 and at u 
 
 The best speed is V/2. Flat blades then use 50% of the energy. Cups that turn the jet back by almost 180° use nearly all of it. For a **single** blade, P = ρ·A·(V − u)²·u, and the best speed is V/3.
 
+Look for the best cup and the best speed:
+
+<Lab id="mom-cup" />
+
 **Example 1.** 50 kg/s, V = 60 m/s, u = 30 m/s, cups with 165°: P = 50 × 30 × 30 × (1 + cos 15°) = **88 kW**. The jet has 90 kW.
 
 ### A plate at an angle
@@ -24,6 +29,10 @@ The best speed is V/2. Flat blades then use 50% of the energy. Cups that turn th
 Without friction, the plate pushes only at a right angle to itself: F = ρ·A·V²·sin θ. Along the plate, momentum stays. So the water splits into (1 + cos θ)/2 and (1 − cos θ)/2.
 
 <Diagram draw="jet" args={{turn:'90',split:'1'}} />
+
+Turn the plate:
+
+<Lab id="mom-split" />
 
 ### Bends and nozzles with pressure
 
@@ -39,13 +48,25 @@ At each cut, the arrow p·A + ṁ·V points **into** the box. Add these arrows. 
 
 <Math tex={String.raw`p_2-p_1=\rho V_2(V_1-V_2),\qquad h_{loss}=\frac{(V_1-V_2)^2}{2g}`} display={true}/>
 
+Make a step in the pipe:
+
+<Lab id="mom-step" />
+
 **A gate in a channel.** The pressure at both ends is a triangle with ½·ρ·g·h². Then F = ½ρg(h₁² − h₂²) − ρq(V₂ − V₁).
+
+Open a gate:
+
+<Lab id="mom-gate" />
 
 **Drag from the wake.** Add up ρ·u·(U − u) behind the body. The factor (U − u) already includes the air that leaves at the sides.
 
 ### Boxes that speed up
 
 In a frame that accelerates, add the force −m·a. For a rocket without drag and weight: ΔV = V<sub>e</sub>·ln(m₀/m).
+
+Burn the fuel of a rocket:
+
+<Lab id="mom-rocket" />
 
 ### Exam traps
 

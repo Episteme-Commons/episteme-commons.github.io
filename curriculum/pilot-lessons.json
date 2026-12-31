@@ -13218,7 +13218,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 235,
+      "estimated_minutes": 440,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluid.fluid",
@@ -13406,7 +13406,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 255,
+      "estimated_minutes": 470,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluid.manometer",
@@ -13583,7 +13583,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 240,
+      "estimated_minutes": 445,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "flow.eulerian",
@@ -13766,7 +13766,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 235,
+      "estimated_minutes": 445,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluidlaw.control-volume",
@@ -13953,7 +13953,7 @@
       ],
       "authoring_type": "A",
       "stage": "authored",
-      "estimated_minutes": 260,
+      "estimated_minutes": 480,
       "estimate_status": "provisional",
       "introduced_concepts": [
         "fluidlaw.momentum-balance",

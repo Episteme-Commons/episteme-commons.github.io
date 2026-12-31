@@ -1,3 +1,4 @@
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Explore from '../components/Explore.astro';
@@ -9,6 +10,10 @@ In a liquid at rest, the pressure grows with the depth: Δp = ρgh. It is the sa
 ### How does a bent tube measure pressure?
 
 A **manometer** is a U-shaped tube with a liquid, often mercury. One end is open, the other one is joined to the pipe. The difference of the two levels shows the pressure.
+
+Press on one side:
+
+<Lab id="hyd-tube" />
 
 Walk through the tube from one end to the other:
 
@@ -27,6 +32,10 @@ The pressure is small at the top and large at the bottom. For a flat plate, use 
 <Math tex={String.raw`F=\rho g\,h_c\,A`} display={true}/>
 
 **Why is this allowed?** The pressure grows in a straight line. So its average is the value in the middle.
+
+Raise the water:
+
+<Lab id="hyd-wall" />
 
 <Ask id="E05-02.q02" />
 
@@ -61,6 +70,10 @@ For a **floating** body, something surprising happens. A ship can be stable alth
 <Math tex={String.raw`GM=\underbrace{\frac{I}{V}}_{BM}-BG>0`} display={true}/>
 
 I is the second moment of area of the **water line** about the long axis, and V is the volume under water. For a box of width b, I = Lb³/12. So a wide ship is much more stable than a narrow one.
+
+Lean the ship yourself:
+
+<Lab id="hyd-ship" />
 
 <Ask id="E05-02.q05" />
 

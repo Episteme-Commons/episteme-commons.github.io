@@ -1,10 +1,11 @@
 ---
-minutes: 45
+minutes: 55
 goals:
   - Choose and check a flow meter.
   - Use a mass balance for real systems.
   - Explain what stores mass when a flow changes.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -15,6 +16,10 @@ import Diagram from '../components/Diagram.astro';
 
 <Ask id="E05-04.q57" />
 
+Send sound through a pipe:
+
+<Lab id="con-sound" />
+
 **Example 1.** B = 0.02 T, D = 0.1 m, 4 mV: V = 0.004/0.002 = **2 m/s**.
 
 ### Balance the substance, too
@@ -22,6 +27,10 @@ import Diagram from '../components/Diagram.astro';
 Not only the total mass is balanced. So are salt, heat, radon and oxygen. In the end state, in = out:
 
 **Example 2.** 100 m³/h of fresh air enter a room. 50 g of water vapour are released each hour. The air holds **0.5 g/m³** more than outside. The size of the room only decides how long this takes.
+
+Air a room:
+
+<Lab id="con-room" />
 
 Water that mixes shows its share by a tracer: salt, dye or temperature.
 
@@ -38,6 +47,10 @@ If a flow changes in time, in = out does not hold. The difference is stored:
 Above the straight line, the tower gives water. Below it, the tower fills.
 
 <Ask id="E05-04.q56" />
+
+Run the pumps of a town for one day:
+
+<Lab id="con-tower" />
 
 ### From balance to simulation
 

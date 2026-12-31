@@ -1,10 +1,11 @@
 ---
-minutes: 60
+minutes: 70
 goals:
   - Find the flow from a velocity profile.
   - Use continuity with changing area and density.
   - Balance the mass in a tank that fills or empties.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -26,6 +27,10 @@ For a round pipe, a ring has dA = 2π·r·dr. The outer rings are longer, so slo
 | parabola in a round pipe | 2 |
 | turbulent, in a round pipe | about 1.2 |
 
+Add up the rings yourself:
+
+<Lab id="con-prof" />
+
 <Ask id="E05-04.q31" />
 
 **Only the part across the area counts.** If the flow meets the area at an angle, use V·cos θ.
@@ -41,6 +46,10 @@ In steady flow, ρ·V·A stays the same. For liquids, ρ is constant, and V·A s
 **Gases:** find each density from p/(R·T). **Example 1.** Air at 200 kPa and 350 K has 2.0 kg/m³. With 20 m/s in 0.05 m², this makes 2.0 kg/s.
 
 **Branches:** add volume flows, not speeds. **Example 2.** 100 mm with 2 m/s and 50 mm with 4 m/s join in a pipe of 100 mm. V = (2 × 100² + 4 × 50²)/100² = **3 m/s**.
+
+Let two pipes join:
+
+<Lab id="con-join" />
 
 ### Storage
 

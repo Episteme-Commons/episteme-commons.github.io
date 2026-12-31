@@ -1,11 +1,12 @@
 ---
-minutes: 55
+minutes: 65
 goals:
   - Check if a velocity field keeps the volume.
   - Find streamlines and the streamfunction.
   - Find accelerations in given fields.
   - Find rotation and shear of a small square.
 ---
+import Lab from '../components/Lab.astro';
 import Ask from '../components/Ask.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
@@ -19,6 +20,10 @@ A velocity field gives two numbers at each place: u to the right and v upwards. 
 Watch the signs. They tell you in which quarter the arrow points.
 
 <Ask id="E05-03.q31" />
+
+Read the arrows of a real field:
+
+<Lab id="kin-jet" />
 
 ### First check: is it possible?
 
@@ -44,6 +49,10 @@ The **streamfunction** ψ does this for you:
 - The difference between two streamlines is the volume flow between them.
 
 **Example 1.** u = 4x, v = −4y. ψ = 4xy. Between ψ = 4 and ψ = 12, 8 m²/s flow for each metre of width.
+
+Follow the water between two lines:
+
+<Lab id="kin-tube" />
 
 ### Acceleration in a field
 
