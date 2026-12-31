@@ -26,6 +26,8 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 
 | Topic | Live figures | Questions |
 | --- | --- | --- |
+| E03-01 free-body diagrams | 11 | 101 |
+| E03-02 balance and trusses | 11 | 100 |
 | E03-06 stress, strain and materials | 11 | 112 |
 | E03-07 stretched bars | 11 | 119 |
 | E03-12 metals and how to choose them | 11 | 118 |
@@ -43,4 +45,4 @@ The bank of E03-08 grew from 71 to 146 questions: 40, 41, 43 and 22 in levels 1 
 ## Limits
 
 - No expert has reviewed the figures or the questions.
-- The other 128 topics do not have live figures yet.
+- The other 126 topics do not have live figures yet.

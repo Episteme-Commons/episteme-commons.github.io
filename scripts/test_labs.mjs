@@ -65,6 +65,11 @@ test('the numbers of the labs agree with formulas by hand',()=>{
  {const f=labs['stuff-block'].facts({x:0,y:0,z:-60});near(f.z,-300);near(f.x,90);near(f.V,-120)}near(labs['stuff-pocket'].facts({w:2,v:.49}).k,1.49*.02/.51);
  near(labs['stuff-scarf'].facts({a:45,P:24}).t,5);near(labs['stuff-scarf'].facts({a:30,P:24}).s,2.5);{const f=labs['stuff-neck'].facts({n:.25,e:.25});near(f.k,f.s);near(f.S,f.max)}
  {const v=labs['stuff-valley'],a=4,top=1+Math.log(2)/a;for(const d of [-.01,.01])assert.ok(v.facts({a,r:top}).F>v.facts({a,r:top+d}).F)}
+ // Free bodies and balance: example values of the lessons
+ near(labs['free-push'].facts({F:40,a:3,b:5}).C,25);near(labs['free-two'].facts({a:5,b:3}).T,37.5);near(labs['free-spread'].facts({a:0,b:4}).B,8);near(labs['free-step'].facts({h:20,fx:0,fy:0}).need,160);near(labs['free-balls'].facts({w:20+Math.sqrt(300)}).C,200);near(labs['free-flat'].facts({s:.2}).T,5000,2);
+ {const f=labs['free-third'].facts({d:0});near(f.B,1.25*40);near(f.A,.375*40);near(f.MB,-10*16/8)}{const f=labs['free-meet'].facts({x:1.7,h:2.6});near(f.Ay/f.Ax,2.6*(4-1.7)/4/1.7)}
+ near(labs['rest-lamp'].facts({a:30,b:45}).A,146.4,.1);near(labs['rest-lamp'].facts({a:30,b:45}).B,179.3,.1);near(labs['rest-arch'].facts({h:3}).H,30);near(labs['rest-lift'].facts({q:10}).F,5671,1);
+ ['15','15','7.5','-25','30','-7.5','-12.5','10','-12.5'].forEach((v,i)=>near(labs['rest-section'].F[i],Number(v),1e-6));assert.ok(labs['rest-rock'].U({h:1.9},.02)>0&&labs['rest-rock'].U({h:2.1},.02)<0);assert.ok(labs['rest-pole'].U({P:19.9},.02)>0&&labs['rest-pole'].U({P:20.1},.02)<0);
  // Saint-Venant: J = 0.1406 c⁴ and T/(0.208 c³) for a square
  const film=labs['twist-film'],sq=film.facts({r:1,m:0});near(sq.J/60**4,.1406,.0002);near(film.slope(60,60,0)/sq.J*60**3,1/.208,.02);near(film.facts({r:3,m:1}).share,0);
  near(labs['bend-fibres'].stress({M:6,y:50}),60);const line=labs['beam-influence'];near(line.M(2.4,3),10*2.4*5/8);near(line.M(3,2.4),line.M(2.4,3));

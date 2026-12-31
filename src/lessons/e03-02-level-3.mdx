@@ -1,5 +1,5 @@
 ---
-minutes: 85
+minutes: 95
 goals:
   - Cut a truss and find one bar force in one line.
   - See which bars carry nothing.
@@ -7,6 +7,7 @@ goals:
   - Find forces in mechanisms with virtual work.
 ---
 import Ask from '../components/Ask.astro';
+import Lab from '../components/Lab.astro';
 import Math from '../components/Math.astro';
 import Diagram from '../components/Diagram.astro';
 
@@ -26,6 +27,8 @@ You often need only one bar. Do not walk through all joints. **Cut the truss int
 3. Upright: only EC is slanted. F(EC) × 4/5 = 10 kN. So EC carries **12.5 kN**. The support pushes the right part up, so EC must push it down: it is pressed.
 
 Three lines instead of seven steps.
+
+<Lab id="rest-section" />
 
 <Ask id="E03-02.q44" />
 
@@ -50,6 +53,8 @@ In a frame, some parts have more than two forces, so they also bend. **Take the 
 
 The formula is H = qL²/(8h). A flat arch needs strong feet. The top hinge gives the extra equation: without it, balance would not be enough.
 
+<Lab id="rest-arch" />
+
 ### Balls and boxes
 
 For smooth balls that touch, the force between them goes **through both centres**. Draw the triangle of the centres first. It gives the angle.
@@ -69,6 +74,8 @@ Some machines have many hinges and only one possible movement. Then a trick save
 3. F × L sin θ = W × L cos θ, so **F = W/tan θ**.
 
 At 45°, F equals the load. At 10°, it is 5.7 times the load. This is why a flat lift starts so slowly. The hinges, the supports and the cross in the middle did not appear at all.
+
+<Lab id="rest-lift" />
 
 ### Traps that cost marks
 
