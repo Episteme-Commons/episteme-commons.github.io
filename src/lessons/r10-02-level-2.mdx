@@ -1,0 +1,62 @@
+---
+minutes: 50
+goals:
+  - Plan tests with two levels for each factor.
+  - Calculate main effects and interactions.
+  - Build an uncertainty budget.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### All combinations of two levels
+
+Take a low and a high value for each factor, and test **all** combinations. This is a full factorial plan. With k factors and r repeats:
+
+<Math tex={String.raw`N=r\cdot 2^k`} display={true}/>
+
+Then add three things:
+
+- **Order by chance.** Then a slow drift does not look like an effect.
+- **Repeats.** Without them you do not know the scatter.
+- **Blocks.** If only four samples fit into the furnace, put one of each setting into each run.
+
+<Ask id="R10-02.q31" />
+
+Why not change one factor after the other? Because you would test only one line of the square. You would miss what happens when both change, and each effect would use only a few of the tests.
+
+### Effects
+
+**Main effect of A:** mean of all results at high A, minus mean of all results at low A.
+
+**Interaction AB:** one half of (effect of A at high B − effect of A at low B). If it is zero, the two lines in the plot are parallel.
+
+<Diagram draw="factors" args={{y:'20 / 30 / 24 / 44',A:'A',B:'B',unit:'result',show:'1'}} caption="The lines are not parallel: A helps more when B is high." />
+
+**Example 1.** Results: 20 (low, low), 30 (A high), 24 (B high), 44 (both). Effect of A at low B: 10. At high B: 20. So A = **15**, AB = (20 − 10)/2 = **5**. And B = (24 + 44)/2 − (20 + 30)/2 = **9**.
+
+<Ask id="R10-02.q32" />
+
+**Is an effect real?** With n tests in each corner and the scatter s of a single test, the uncertainty of an effect is
+
+<Math tex={String.raw`u_{effect}=\frac{s}{\sqrt n}\quad(\text{for two factors})`} display={true}/>
+
+An effect above two of these is probably real. Above three, it is very likely.
+
+**Centre points.** Two levels show only straight lines. Test some points at the centre. If their mean is far from the mean of the corners, the surface is bent.
+
+### The uncertainty budget
+
+A result y depends on some inputs. Each input has a standard uncertainty u. Carry each one over to y, then add the squares:
+
+<Math tex={String.raw`u_y=\sqrt{\left(\frac{\partial y}{\partial x_1}u_1\right)^2+\left(\frac{\partial y}{\partial x_2}u_2\right)^2+\dots}`} display={true}/>
+
+For products and powers, use relative values. If y = x₁·x₂², then the part of x₂ counts twice.
+
+<Diagram draw="budget" args={{v:'1 / 4',names:'from v / from d',unit:'%',show:'1'}} caption="Q = v·π·d²/4 with 1% for v and 2% for d. The diameter rules." />
+
+**Example 2.** 1% for v and 2% for d: √(1² + 4²) = **4.1%** for Q. A better sensor for v would change nearly nothing.
+
+<Ask id="R10-02.q33" />
+
+**From a range to a standard value.** A data sheet says ±a, and each value inside is equally likely. Then u = a/√3. For a report, multiply the joint value by k = 2. This covers about 95%.

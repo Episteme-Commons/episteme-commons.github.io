@@ -1,0 +1,59 @@
+---
+minutes: 55
+goals:
+  - Find the chance that a positive result is true.
+  - Join studies, and see when published studies give a wrong mean.
+  - Count the hidden choices in an analysis.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### What does a positive result tell you?
+
+Three numbers decide:
+
+- the **prior** p: the share of true ideas among those that are tested,
+- the **power** 1 − β: the chance that a true idea gives a positive result,
+- the **limit** α: the chance that a false idea gives one, often 5%.
+
+<Math tex={String.raw`P(\text{true}\mid\text{positive})=\frac{p\,(1-\beta)}{p\,(1-\beta)+(1-p)\,\alpha}`} display={true}/>
+
+**Example 1.** 20% of the ideas are true, the power is 80%. Of 1000 ideas, 200 are true, and 160 of them give a positive result. 800 are false, and 40 of them do. So 160/200 = **80%** of the positive results are true.
+
+**Example 2.** The same with a power of 20%: 40 true and 40 false ones. Now only **50%** are true. A weak test also makes your positive results weak.
+
+<Ask id="R10-01.q45" />
+
+### How much power do you have?
+
+Say the true effect is d, and the uncertainty of the measured effect is u. The limit for "significant" lies at 1.96·u. The power is about the share of a bell curve around d that lies above this limit.
+
+<Diagram draw="bell" args={{m:'3',s:'1',lo:'1.96',side:'right',xl:'measured effect, in uncertainties'}} caption="The true effect is 3 uncertainties. Then 85% of all tests find it." />
+
+If d = 1.96·u, only one half of the tests succeed. For 80%, you need d = 2.8·u. Since u falls with 1/√n, two times the precision needs four times the tests.
+
+**The winner's curse.** With low power, only results far above the truth pass the limit. So the first published effect is often too large, and the repeat finds less.
+
+### Join several studies
+
+Give each study the weight w = 1/u²:
+
+<Math tex={String.raw`\bar x=\frac{\sum x_i/u_i^2}{\sum 1/u_i^2}\qquad u=\frac{1}{\sqrt{\sum 1/u_i^2}}`} display={true}/>
+
+**Example 3.** Study 1: 6 ± 1. Study 2: 9 ± 2. Weights 1 and 0.25. Mean: (6 + 2.25)/1.25 = **6.6**. Uncertainty: 1/√1.25 = **0.89**.
+
+This is a **meta-analysis**. It is only as good as the studies that go into it. If studies without an effect stay in the drawer, the mean is too high.
+
+<Ask id="R10-01.q46" />
+
+**How to see it:** plot the effect of each study against its uncertainty. Without a drawer, the points form a funnel that is the same on both sides. If the corner "small study, no effect" is empty, be careful.
+
+### The hidden choices
+
+Which cases do you drop? Which model, which limit, which time range? With 5 choices of two options, there are 2⁵ = **32** analyses. If you try them all and show the best, a "significant" result is nearly sure, even without any effect.
+
+Two ways out:
+
+- **Preregistration:** store the plan with a date before you take data.
+- **All paths:** run each sensible analysis, and show how the result spreads.

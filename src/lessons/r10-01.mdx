@@ -1,0 +1,80 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+
+### From a topic to a question
+
+"Pipes" is a topic. You can not answer it. A **research question** has three parts:
+
+1. **The case:** this kind of pipe, this range of speed.
+2. **The change:** smooth or rough wall.
+3. **The result that you measure:** the loss of pressure.
+
+<Ask id="R10-01.q01" />
+
+And one more thing: nobody knows the answer yet.
+
+<Ask id="R10-01.q02" />
+
+**The test of a good question:** can you name a result that would **surprise** you? If each result is fine for you, you do not test anything.
+
+| Loose | Sharp |
+| --- | --- |
+| Is our pump good? | Is its efficiency at 5 L/s above 70%? |
+| Heat and seals | How much force does this seal lose in 1000 h at 80, 100 and 120 °C? |
+| Better batteries | Does preheating to 15 °C raise the range at −10 °C by more than 10%? |
+
+### Read with a plan
+
+There are millions of papers. So do not read them from the first word to the last. S. Keshav proposes **three passes**:
+
+1. **5 to 10 minutes:** title, summary, headings, conclusion. Is it for me?
+2. **Up to an hour:** figures and main idea. Leave out the proofs.
+3. **Some hours:** rebuild the work in your head. Only for the few papers that matter most.
+
+<Ask id="R10-01.q03" />
+
+<Diagram draw="sieve" args={{v:'420 / 60 / 22 / 14',names:'found / title fits / text fits / method is good'}} caption="A search as a sieve. Write down the numbers and the reasons for dropping." />
+
+<Ask id="R10-01.q04" />
+
+**Two directions.** The list of sources in a paper leads back in time. "Cited by" leads forward.
+
+**Notes.** For each good paper, write four lines in your own words: question, method, result, doubt.
+
+### The drawer
+
+What if studies that found nothing are never published?
+
+<Explore id="R10-01" />
+
+This is why you should look for reports and data as well, and why you should publish your own "nothing".
+
+### Can others repeat it?
+
+<Ask id="R10-01.q05" />
+
+Two words that people often mix up:
+
+- **Reproduce:** same data, same steps, same result.
+- **Replicate:** a new study with new data finds the same thing.
+
+What you need for both:
+
+- raw data that nobody changes,
+- a note for each step, with date and settings,
+- the program with its version,
+- a list of what was left out, and why.
+
+### Worked engineering example
+
+A student wants to "do something with rough pipes".
+
+1. **First question:** "How does roughness change friction?" A book answers it. Not new.
+2. **Search:** 420 papers, 14 good ones. All use sand on the wall. Nobody has tested the thin lines that a 3D printer leaves.
+3. **Sharp question:** "By how much do printed lines of 0.1 to 0.3 mm **across** the flow raise the loss of pressure at 1 to 3 m/s, compared with lines **along** the flow?"
+4. **Surprise:** if both give the same loss, the idea is wrong.
+5. **Plan:** six pipes, three speeds, three repeats, order by chance.
+6. **At the end:** all 54 values and the drawing files are open for everybody.
+
+For more, read [How to Read a Paper](https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf) by S. Keshav and the summary of [Reproducibility and Replicability in Science](https://www.nationalacademies.org/read/25303/chapter/2).

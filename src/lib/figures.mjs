@@ -4,6 +4,7 @@ import {below} from './questions.mjs';
 import {pidPlan} from './freq.mjs';
 import {statePlan} from './state.mjs';
 import {taylorPlan,gasPlan} from './deep.mjs';
+import {factorPlan} from './research.mjs';
 const num=(x,d=2)=>String(Number(x.toFixed(d))).replace('-','−');
 const line=(x1,y1,x2,y2,c='var(--line)',w=1,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
 const text=(x,y,t,anchor='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" ${extra}>${t}</text>`;
@@ -1114,6 +1115,25 @@ function hotCrowd(T){
  return {svg,label:'The share of nitrogen particles for each speed. The dashed curve belongs to 300 K.',rows:[['Temperature',num(T-273,0)+' °C'],['Typical speed',num(p.rms,0)+' m/s'],['Energy of a particle',num(.0207*T,2)+' × 10⁻²¹ J']],text:T<290?'Cold: most particles are slow, and their speeds are alike.':T<=310?'Room temperature: about as quick as a bullet of a small gun.':'Hot: the curve gets flat and wide. Some particles are very quick.'};
 }
 
+function openDrawer(s){
+ const none=Math.round(70*s/100),shown=30+none,share=30/shown;let svg='';
+ for(let i=0;i<100;i++){const hit=i<30,seen=hit||i<shown,x=70+(i%20)*18,y=36+Math.floor(i/20)*24;svg+=`<circle cx="${x}" cy="${y}" r="8" fill="${hit?'var(--warm)':'none'}" stroke="${hit?'var(--warm)':'var(--accent)'}" stroke-width="2.5" opacity="${seen?1:.18}"/>`}
+ svg+=text(62,178,'filled: found an effect','start')+text(62,202,'empty: found nothing','start');
+ return {svg,label:'One hundred studies. Pale ones lie in the drawer and are not published.',rows:[['Studies with an effect','30 of 100'],['Published studies',String(shown)],['Share with an effect that a reader sees',num(100*share,0)+'%']],text:s<25?'The reader thinks that the effect is nearly sure.':s<80?'The picture is still too good.':'With all studies on the table, the reader sees the truth.'};
+}
+
+function lastCorner(y){
+ const p=factorPlan({y:`10 / 20 / 16 / ${y}`}),X=[170,370],Y=v=>196-v*3.2;const row=(a,b,c,t)=>line(X[0],Y(a),X[1],Y(b),c,5)+`<circle cx="${X[0]}" cy="${Y(a)}" r="7" fill="${c}"/><circle cx="${X[1]}" cy="${Y(b)}" r="7" fill="${c}"/>`+text(150,Y(a)+(t==='hot'?-4:14),t,'end');
+ const svg=line(130,196,430,196,'var(--ink)',3)+line(130,196,130,22,'var(--ink)',3)+text(X[0],218,'slow')+text(X[1],218,'fast')+text(122,30,'wear','end')+row(10,20,'var(--accent)','cold')+row(16,y,'var(--warm)','hot');
+ return {svg,label:'Wear for slow and fast, with one line for cold and one for hot.',rows:[['Effect of speed, cold',num(p.A1,0)],['Effect of speed, hot',num(p.A2,0)],['Interaction (half the difference)',num(p.AB,1)]],text:Math.abs(p.AB)<.01?'Parallel lines: no interaction.':p.AB>0?'Heat makes the speed worse.':p.A2<0?'The lines cross: when it is hot, fast is even better.':'Heat makes the speed less important.'};
+}
+
+function straightCircle(k){
+ const c=n=>n*Math.sin(Math.PI/n),n=2**k,P=Array.from({length:n+1},(_,i)=>[250+92*Math.cos(2*Math.PI*i/n),112-92*Math.sin(2*Math.PI*i/n)]),e=Math.PI-c(n),last=Math.PI-c(n/2);
+ const svg=`<circle cx="250" cy="112" r="92" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="6 6"/><path d="${path(P)}Z" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>`+text(250,118,`${n} lines`);
+ return {svg,label:'A circle that is replaced by straight lines.',rows:[['Length / diameter',num(c(n),5)],['Error against π',num(e,5)],['Error before / error now',num(last/e,2)]],text:k<3?'The first steps are rough. The ratio is not yet 4.':k<5?'Twice as many lines, one quarter of the error.':'The eye sees a circle. The numbers still see the error.'};
+}
+
 export const figures={
  'M01-03':{title:'Scale one length and compare',control:'Scale factor',min:.5,max:3,step:.1,start:2,unit:'×',draw:scaling},
  'M01-04':{title:'Solve v = u + at for t',control:'Step',min:0,max:2,step:1,start:0,unit:'',draw:balance,shift:1},
@@ -1234,6 +1254,9 @@ export const figures={
  'C09-10':{title:'Make the computer slower',control:'Step time h',min:.1,max:1.2,step:.1,start:.1,unit:'s',draw:slowComputer},
  'M03-10':{title:'Add terms to a polynomial',control:'Degree',min:1,max:13,step:2,start:1,unit:'',draw:moreTerms},
  'F00-05':{title:'Look for ten cracked parts',control:'False alarms per 100 good parts',min:0,max:20,step:1,start:5,unit:'',draw:rareCracks},
- 'P02-07':{title:'Heat a gas',control:'Temperature',min:100,max:1200,step:50,start:300,unit:'K',draw:hotCrowd}
+ 'P02-07':{title:'Heat a gas',control:'Temperature',min:100,max:1200,step:50,start:300,unit:'K',draw:hotCrowd},
+ 'R10-01':{title:'Open the drawer',control:'Studies without an effect that are published',min:0,max:100,step:10,start:10,unit:'%',draw:openDrawer},
+ 'R10-02':{title:'Move the last corner',control:'Wear when hot and fast',min:8,max:50,step:2,start:26,unit:'',draw:lastCorner},
+ 'R10-03':{title:'Build a circle from straight lines',control:'Halvings of the step',min:2,max:7,step:1,start:2,unit:'',draw:straightCircle}
 };
 export const shown=(f,v)=>num(v+(f.shift??0))+(f.unit?(f.unit==='°'?'':' ')+f.unit:'');

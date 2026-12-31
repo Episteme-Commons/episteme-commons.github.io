@@ -1,0 +1,64 @@
+---
+minutes: 60
+goals:
+  - Find the observed order from three grids, and give an error range.
+  - Say how many digits survive.
+  - Judge if a model and a test agree.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Three grids
+
+You do not know the exact answer. But three grids with the same ratio r are enough. f₁ is the fine one, f₃ the coarse one:
+
+<Math tex={String.raw`p=\frac{\ln\left(\dfrac{f_3-f_2}{f_2-f_1}\right)}{\ln r}`} display={true}/>
+
+**Example 1.** f₃ = 12.4, f₂ = 10.6, f₁ = 10.0, r = 2. Changes 1.8 and 0.6. p = ln 3/ln 2 = **1.58**. If the method has order 2 in theory, the grids are still a bit coarse, or something at the edge has a lower order.
+
+<Diagram draw="grids" args={{f:'10 / 10.6 / 12.4',show:'1'}} caption="The changes get smaller. The value at h = 0 lies a bit below the fine result." />
+
+<Ask id="R10-03.q45" />
+
+### An error range for the report
+
+The **grid convergence index** gives a careful range around the fine result:
+
+<Math tex={String.raw`GCI=F_s\,\frac{|f_2-f_1|/|f_1|}{r^p-1}`} display={true}/>
+
+F<sub>s</sub> is a safety factor: 1.25 with three grids, 3 with only two.
+
+**Example 2.** Continue: 0.6/10 = 6%. 2^1.58 − 1 = 2. GCI = 1.25 × 6/2 = **3.75%**. So report 10.0 ± 0.4 from the grid.
+
+**When it is not allowed:** if the changes have different signs, if they grow, or if only one direction was refined.
+
+### Work against error
+
+A 3D flow with time steps: h/2 means 8 times the cells and 2 times the time steps, so 16 times the work.
+
+A method of order 1 needs 100 times more steps for 1/100 of the error. A method of order 2 needs only 10 times more. In 3D with time, this is 10⁸ against 10⁴ times the work.
+
+But the order comes from Taylor's formula. At a sharp corner, a shock or a jump, the solution is not smooth, and the order falls, often below 1.
+
+### How many digits survive?
+
+For x + y, the relative rounding error grows by
+
+<Math tex={String.raw`\kappa=\frac{|x|+|y|}{|x+y|}`} display={true}/>
+
+**Example 3.** 1000 − 999: κ = 1999. About 3 digits are lost.
+
+For a system of linear equations, the **condition number** plays this role. Rule: κ = 10ᵏ costs about k digits. With 16 digits and κ = 10¹⁰, 6 are left. This has nothing to do with the program. The problem itself is touchy.
+
+### Model against test
+
+Three parts of uncertainty: the numbers (grid), the inputs, and the test itself:
+
+<Math tex={String.raw`\frac{|S-D|}{\sqrt{u_{num}^2+u_{input}^2+u_{test}^2}}`} display={true}/>
+
+S is the simulation, D the test. Below about 2: model and test agree **within what is known**. A large uncertainty makes it easy to agree, so always give the number itself, too.
+
+**Tuning is not validating.** If you turn a constant until the curve fits, you have used up this test. You need another one to see if the model can predict.
+
+<Ask id="R10-03.q46" />

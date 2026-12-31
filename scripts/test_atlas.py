@@ -48,7 +48,7 @@ class AtlasTests(unittest.TestCase):
         e=self.a["relationships"][0]
         self.a["relationships"].append(dict(e,id="edge.999",to=e["from"]))
         self.a["relationships"][-1]["from"]=e["to"]
-        self.assertEqual(self.check()["relationships"],776)
+        self.assertEqual(self.check()["relationships"],792)
     def test_duplicate_concept(self):
         self.reject(lambda:self.a["concepts"].append(dict(self.a["concepts"][0],title="Other")))
     def test_invalid_outcome_concept(self):

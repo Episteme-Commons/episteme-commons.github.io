@@ -119,7 +119,10 @@ const figures=[
  ['c09-10','0.1','1.2','not stable'],
  ['m03-10','1','13','half a wave'],
  ['f00-05','5','20','Most alarms are false'],
- ['p02-07','300','1200','flat and wide']
+ ['p02-07','300','1200','flat and wide'],
+ ['r10-01','10','100','sees the truth'],
+ ['r10-02','26','8','lines cross'],
+ ['r10-03','2','7','still see the error']
 ];
 for(const [id,start,value,caption] of figures)test('figure in '+id+' responds to its slider and works without scripts',async({page,browser,baseURL})=>{
  await page.goto('/learn/'+id+'/');

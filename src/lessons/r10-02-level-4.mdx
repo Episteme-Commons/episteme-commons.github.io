@@ -1,0 +1,65 @@
+---
+minutes: 45
+goals:
+  - Spend a test budget in steps.
+  - Compare and join results of two laboratories.
+  - Use an interaction to make a product robust.
+---
+import Ask from '../components/Ask.astro';
+import Math from '../components/Math.astro';
+import Diagram from '../components/Diagram.astro';
+
+### Learn in steps
+
+Do not spend all tests at once. After the first ones, you know more than before, and you will want to change the plan.
+
+1. **Screen:** many factors, few tests. Which ones matter?
+2. **Model:** the two to four important ones, all corners and the centre.
+3. **Follow the slope:** step in the direction in which the result gets better, until it stops.
+4. **Find the best point:** more levels around it, so that you can see the bend.
+5. **Confirm:** test the best point again, with new samples.
+
+A common rule: at most a quarter of the budget for the first step.
+
+<Ask id="R10-02.q58" />
+
+**Example 1.** 15 factors without any effect, each with a limit of 5%. The chance of no false alarm is 0.95¹⁵ = **46%**. So in more than half of such plans, at least one "effect" is only chance. This is why step 5 is needed.
+
+### Robust design
+
+Some things you can control: pressure, time. Others you can not: humidity, the hand of the user. Put both kinds into the plan, and look at their interaction.
+
+<Diagram draw="factors" args={{y:'20 / 38 / 36 / 40',A:'humidity',B:'pressure',unit:'strength',show:'1'}} caption="At high pressure the line is nearly flat: there, humidity does little harm." />
+
+At low pressure, humidity changes the strength by 18. At high pressure, only by 4. So choose high pressure: not since the mean is a bit higher, but since the process stays calm.
+
+### Two laboratories
+
+Lab 1: x₁ ± u₁. Lab 2: x₂ ± u₂. First ask if they agree: |x₁ − x₂|/√(u₁² + u₂²).
+
+- Below 2: join them with the weights 1/u².
+- Above 2 or 3: do **not** take the mean. One budget has forgotten something. Swap the samples, and look for it.
+
+<Ask id="R10-02.q59" />
+
+**Example 2.** 10.0 ± 0.1 and 10.2 ± 0.2: 0.2/0.224 = 0.9, so they agree. Mean: (4 × 10.0 + 10.2)/5 = **10.04**, with 1/√125 = **0.09**.
+
+### What the budget forgets
+
+A budget holds only what you thought of. In real tests, these parts are often missing:
+
+- the thing itself is not well defined: *the* temperature of a room?
+- the sensor changes what it measures,
+- the sample is not like the rest,
+- the formula leaves something out.
+
+The best protection is a second method that works in a completely different way.
+
+### Interview questions
+
+Answer aloud first.
+
+- **"Why not one factor at a time?"** It misses interactions and uses each test only once.
+- **"Why a random order?"** So that hidden changes with time do not look like an effect.
+- **"Your uncertainty is dominated by one part. What do you do?"** Improve this part only. The others hardly count, since the squares add.
+- **"You have money for half of the tests you want."** Fewer factors, lower scatter, or a part of the plan. Not fewer repeats without telling.

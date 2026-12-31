@@ -1,0 +1,73 @@
+import Ask from '../components/Ask.astro';
+import Diagram from '../components/Diagram.astro';
+import Explore from '../components/Explore.astro';
+import Math from '../components/Math.astro';
+
+### Numbers with an end
+
+A computer keeps a number as a row of zeros and ones. Behind the point, the places stand for 1/2, 1/4, 1/8 and so on.
+
+<Ask id="R10-03.q01" />
+
+Some numbers fit. Many do not.
+
+<Ask id="R10-03.q02" />
+
+A usual number has 64 bits, so about **16 decimal digits**. This is much. But there are two traps:
+
+- **Many steps:** small errors add up.
+- **A difference of nearly equal numbers:** the good digits cancel, and only the bad ones are left.
+
+So never ask "is x equal to y?". Ask "is the distance of x and y very small?".
+
+### Steps with a size
+
+The larger error mostly comes from somewhere else. A computer can not follow a smooth curve. It takes **steps** or **cells**. What gets lost is called the **cut error**.
+
+<Explore id="R10-03" />
+
+Each time you double the number of lines, the error falls to one quarter. We say: the method has the **order 2**.
+
+<Math tex={String.raw`\text{error}\approx C\,h^{\,p}`} display={true}/>
+
+h is the step, and p is the order.
+
+<Ask id="R10-03.q03" />
+
+<Ask id="R10-03.q04" />
+
+### No exact answer? Take three grids
+
+In real life, you do not know the exact answer. But you can calculate three times, with steps of 4, 2 and 1.
+
+<Diagram draw="grids" args={{f:'10.4 / 11.6 / 16.4',show:'1'}} caption="Three results and the curve through them. Carried on to a step of zero, it says 10." />
+
+- The changes are 4.8 and 1.2. Their ratio is 4 = 2². So the order is 2.
+- The rest is about one third of the last change: 1.2/3 = 0.4. So the limit is 10.4 − 0.4 = **10**.
+
+If the changes do **not** get smaller in a regular way, do not trust any of the results.
+
+### Right equations, solved right
+
+<Ask id="R10-03.q05" />
+
+| | Question | How |
+| --- | --- | --- |
+| **Verification** | Are the equations solved right? | exact case, finer grid, balance |
+| **Validation** | Are they the right equations? | compare with a test |
+
+First verify, then validate. Otherwise two mistakes can hide each other.
+
+### Worked engineering example
+
+A program gives the largest stress at a hole in a plate.
+
+1. **Limits:** far away, the stress is 50 MPa, as it should be. The forces are in balance to 0.01%.
+2. **Three grids** (4, 2, 1 mm): 131, 143 and 147 MPa.
+3. **Changes:** 12 and 4. Ratio 3 = 2ᵖ, so p = ln 3/ln 2 = **1.58**.
+4. **Limit:** 147 + 4/(3 − 1) = **149 MPa**.
+5. **Error of the fine grid:** 2/149 = **1.3%**. Fine for a design with a safety factor of 2.
+6. **Book:** a small hole in a wide plate has 3 × 50 = 150 MPa. The program is right.
+7. **Validation:** a strain gauge beside the hole shows if the load and the material are right, too.
+
+For more, read [examining grid convergence](https://www.grc.nasa.gov/www/wind/valid/tutorial/spatconv.html) by NASA Glenn Research Center.
